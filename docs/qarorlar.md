@@ -13,6 +13,21 @@
 
 Rad etilganlar rasmi: `dizayn/avvalgi/`.
 
+## Mahsulot va texnik qarorlar (2026-12-09)
+
+Egasining javoblari. Tafsilot: `docs/texnik-topshiriq.md`.
+
+| № | Mavzu | Qaror |
+|---|---|---|
+| 7 | Maqsad | Hozir bepul, keyin pullik obuna |
+| 8 | 1-versiya doirasi | Bugun, Savol, Oʻsish va kunlik eslatma boti |
+| 9 | Bola yoshi | Tugʻilgan sana soʻraladi, yosh avtomatik hisoblanadi |
+| 10 | Tillar | Oʻzbek (lotin) va rus |
+| 11 | CDC koʻnikmalari | Tarjima koʻrsatilmaydi: mazmuni oʻz soʻzimiz bilan, CDC manba sifatida |
+| 12 | Chiqarish | Hammaga ochiq, «Qoralama» belgisi bilan; mutaxassis tekshiruvi parallel |
+| 13 | Server | Oʻz serverimiz yoʻq: Telegram imkoniyatlari va serverless funksiya |
+| 14 | Rus matnlari | Claude tarjima qiladi, rusiyzabon mutaxassis tekshiradi |
+
 ## Saqlanib qolgan qarorlar
 
 - Auditoriya: 20–35 yoshli onalar.

@@ -9,7 +9,7 @@ Claude Code bilan boshlash: `BOSHLASH.md`.
 | Papka | Nima |
 |---|---|
 | `CLAUDE.md` | Claude Code har sessiyada oʻqiydigan qoidalar |
-| `docs/` | Konsepsiya, dizayn qoidalari, qarorlar, ochiq savollar |
+| `docs/` | Texnik topshiriq, konsepsiya, dizayn qoidalari, qarorlar, ochiq savollar |
 | `bilim-bazasi/` | 80 karta, kutubxonalar, sxema, dalillar sharhi (qoralama) |
 | `kontent/` | Ilova uchun qisqa matn formati va namunalar |
 | `dizayn/` | Tokenlar, SVG belgilar, ekran rasmlari, namuna HTML |

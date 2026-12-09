@@ -1,25 +1,28 @@
 # Ochiq savollar
 
-## Egasi hal qiladi
+Asosiy roʻyxat endi texnik topshiriqda: `docs/texnik-topshiriq.md`, 12-boʻlim (har savol tavsiya bilan). Bu yerda faqat qisqa holat.
 
-1. Konsepsiya tasdiqlanganmi? «Bugun, Savol, Oʻsish» taklif qilingan, egasi hali «ha» demagan.
-2. Hosting. (Stek hal qilindi: Vite + React + TypeScript, `docs/qarorlar.md`.)
-3. Nom: Telegram username va tovar belgisi tekshirilmagan.
-4. Polaponning rasmiy maskot va logo fayllari qayerda?
-5. Kartalardagi rasmlarni kim chizadi? Hozir oddiy SVG qismlardan yigʻilgan. 80 karta x 3 varaq uchun usul kerak.
-6. Bola yoshi qanday soʻraladi va qayerda saqlanadi?
+## Hal qilinganlar (2026-12-09)
 
-## Kontent
+| № | Savol | Qaror |
+|---|---|---|
+| 1 | Konsepsiya tasdiqlanganmi? | Ha: Bugun, Savol, Oʻsish 1-versiyaga kiradi |
+| 2 | Stek | Vite + React + TypeScript |
+| 6 | Bola yoshi qanday soʻraladi va qayerda saqlanadi? | Tugʻilgan sana; Telegram CloudStorage (TZ 5.2, 7.2) |
+| 9 | Boʻsh karta | Xato yozilgan edi: boʻsh karta `12oy_qalb`, `15oy_qalb` emas. Ataylab: CDC ning 12 oylik roʻyxatida bu soha yoʻq (TZ 6.4) |
+| 11 | Oʻsish savollari soni va tartibi | Hozirgi nuqtaning muhitsiz barcha koʻnikmalari, 10–19 ta; natija qoidasi TZ 5.5 da (mutaxassis tasdiqlaydi) |
+| 14 | Oddiy apostrof | Ekranga chiqarishda avtomatik oʻgiriladi (TZ 6.4) |
 
-7. Bazadagi matnlar uzun. Ekranlar uchun qisqa matnlar hali yoʻq, faqat uchta namuna bor (`kontent/`).
-8. Qisqa matnlarni va bazaning oʻzini mutaxassis koʻrishi kerak: pediatr, bolalar psixologi, logoped.
-9. `15oy_qalb` kartasida `normal_holat` boʻsh.
-10. Savol ekranidagi yorliqlar («Gapirmaydi», «Jahl qiladi») uchun bazadagi 48 muammoga ona tilidagi qisqa nom kerak.
-11. Oʻsish natijasi: barcha koʻnikmalar soʻralmaguncha xulosa berilmaydi. Savollar soni va tartibi hal qilinmagan.
+## Hali ochiq
 
-## Texnik
-
-12. Ekranlar faqat emulyatorda sinalgan, haqiqiy telefonda va Telegram ichida emas.
-13. Tungi rejim chizilmagan, faqat ranglari bor.
-14. Bazadagi matnlarda oddiy apostrof (') ishlatilgan. Ekranga chiqarishda ʻ va ʼ ga oʻgirish kerak: oʻ, gʻ dan keyin ʻ, qolgan joyda ʼ.
-15. `dizayn/ekranlar/` dagi rasmlar Nunito bilan emas, zaxira shrift bilan chizilgan. Ilovada haqiqiy Nunito: harflar yumaloqroq, ʻ belgisi kengroq («boʻlyapti» da oraliq seziladi). Shu holicha qoldiramizmi yoki ʻ ni torroq qilamizmi?
+| № | Savol | Qayerda |
+|---|---|---|
+| 3 | Nom: Telegram username va tovar belgisi | TZ 12.9 |
+| 4 | Polaponning rasmiy maskot va logo fayllari | TZ 12.8 |
+| 5 | Rasmlar: narsa belgilarini kim chizadi | TZ 12.7 |
+| 7 | Qisqa matnlar: faqat 3 namuna bor, taxminan 1 200 ta kerak | TZ 6.2 |
+| 8 | Mutaxassislar: pediatr, bolalar psixologi, logoped, rusiyzabon muharrir | TZ 12.12 |
+| 10 | Savol yorliqlari (48 muammoga ona tilidagi nom) | TZ 5.4 |
+| 12 | Haqiqiy telefonda va Telegram ichida sinash | TZ 10, 6-bosqich |
+| 13 | Tungi rejim | TZ 12.4 |
+| 15 | Dizayn rasmlari Nunito bilan emas, zaxira shrift bilan chizilgan. Ilovada haqiqiy Nunito: harflar yumaloqroq, ʻ kengroq («boʻlyapti» da oraliq seziladi). Shu holicha qoldiramizmi yoki ʻ ni torroq qilamizmi? | Egasi |

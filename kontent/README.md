@@ -19,6 +19,8 @@ Ekranlar bazadagi uzun matnni emas, undan olingan qisqa matnni koʻrsatadi. Bu p
 | `namuna_savol_jahl.json` | Savol | 48 ta (har muammo uchun) |
 | `namuna_osish_24oy.json` | Oʻsish | 16 ta (har yosh uchun, barcha koʻnikmalar bilan) |
 
+Bu jadval birinchi namunalar uchun. Toʻliq hajm (taxminan 1 200 ta oʻzbekcha qisqa matn va ularning ruschasi) va kunlik karta tanlash qoidasi: `docs/texnik-topshiriq.md`, 5.3 va 6.2.
+
 ## Yaratish tartibi (taklif)
 
 1. Skript bazadan har yozuv uchun manba matnlarini yigʻadi.

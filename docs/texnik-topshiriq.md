@@ -1,0 +1,355 @@
+# Texnik topshiriq: Polapon Olami, 1-versiya
+
+| | |
+|---|---|
+| Holat | Qoralama, egasi tasdiqlashi kerak |
+| Sana | 2026-12-09 |
+| Asos | `CLAUDE.md`, `docs/`, `bilim-bazasi/` v0.3, `kontent/`, `dizayn/`, `ilova/` prototipi, egasining 2026-12-09 dagi javoblari |
+
+Talablar raqamlangan (F1, B2, S3 …): ish, test va qabul shu raqamlarga tayanadi.
+
+## 1. Maqsad
+
+Polapon Olami: 0–8 yoshli bola onalari uchun Telegram Mini App va bot. Ona uch savolga tez javob oladi:
+
+| Savol | Ekran |
+|---|---|
+| Bugun nima qilay? | Bugun |
+| Bu normalmi? | Savol |
+| Biz qayerdamiz? | Oʻsish |
+
+Rivojlanish va sogʻliqqa oid har bir matn dalilga asoslangan bilim bazasidan olinadi (`bilim-bazasi/`).
+
+1-versiya natijasi: Telegram ichida ishlaydigan ilova (Bugun, Savol, Oʻsish), har kuni eslatma yuboradigan bot, oʻzbek va rus tillari. Ilova hammaga ochiq boʻladi, «Qoralama» belgisi bilan; mutaxassis tekshiruvi bunga parallel boradi.
+
+Biznes: hozir bepul, keyin pullik obuna. Toʻlov 1-versiyaga kirmaydi, lekin arxitektura unga tayyor boʻladi.
+
+## 2. Kelishilgan qarorlar
+
+| № | Mavzu | Qaror |
+|---|---|---|
+| 1 | Maqsad | Hozir bepul, keyin pullik obuna |
+| 2 | 1-versiya doirasi | Bugun, Savol, Oʻsish va kunlik bot |
+| 3 | Bola yoshi | Tugʻilgan sana soʻraladi, yosh har kuni avtomatik hisoblanadi |
+| 4 | Tillar | Oʻzbek (lotin) va rus |
+| 5 | CDC koʻnikmalari | Tarjima koʻrsatilmaydi: mazmuni oʻz soʻzimiz bilan, CDC manba sifatida |
+| 6 | Chiqarish | Hammaga ochiq, «Qoralama» belgisi bilan; tekshiruv parallel |
+| 7 | Server | Oʻz serverimiz yoʻq: Telegram imkoniyatlari va serverless funksiya (7-boʻlim) |
+| 8 | Rus matnlari | Claude tarjima qiladi, rusiyzabon mutaxassis tekshiradi |
+| 9 | Stek | Vite + React + TypeScript |
+| 10 | Mahsulot | Bitta ekran, bitta fikr; menyuda uch band; ball, seriya, 3D yoʻq (`docs/qarorlar.md`) |
+
+## 3. Foydalanuvchi va ssenariylar
+
+Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram orqali keladi: botni ochadi yoki doʻsti yuborgan havolani bosadi. Tili oʻzbek yoki rus.
+
+1. **Birinchi kirish.** Til aniqlanadi, ogohlantirishni oʻqiydi, bola ismi (ixtiyoriy) va tugʻilgan sanasini kiritadi, «Bugun» ochiladi.
+2. **Har kuni.** Bot eslatma yuboradi, tugma ilovani ochadi, ona kunlik kartani varaqlaydi.
+3. **Tashvish.** «Savol»da tashvishni tanlaydi yoki yozadi. Bir jumla javob, svetofor holati, «Nima qilay?» va «Shifokorga qachon?» chiqadi.
+4. **Tekshiruv.** «Oʻsish»da hozirgi bosqich savollariga «Ha / Hali yoʻq» deb javob beradi; hammasiga javob berilgach natija chiqadi.
+
+## 4. 1-versiya doirasi
+
+**Kiradi:** birinchi kirish va profil, yosh hisoblash, «Bugun» (kunlik karta va «Batafsil»), «Savol», «Oʻsish», kunlik eslatma boti, xato haqida xabar, oʻzbek va rus tillari, Telegram mavzusiga moslashish.
+
+**Kirmaydi (13-boʻlim):** pullik obuna, AI maslahatchi, bir nechta bola, chala tugʻilganlik uchun tuzatilgan yosh, kitob tavsiyalari, chop etiladigan varaqalar, «Dadasiga yuborish», kirill yozuvi.
+
+## 5. Funksional talablar
+
+### 5.1 Birinchi kirish va profil
+
+- **F1.** Til: Telegram foydalanuvchi tili `ru` boʻlsa rus, aks holda oʻzbek. Profilda almashtiriladi.
+- **F2.** Ogohlantirish ekrani, bir marta, «Tushundim» tugmasi bilan: ilova shifokor oʻrnini bosmaydi; matnlar mutaxassis tekshiruvida; tashvish boʻlsa shifokorga murojaat qiling. Matni yuridik koʻrikdan oʻtadi (12-boʻlim).
+- **F3.** Bola: ism (ixtiyoriy, 30 belgigacha) va tugʻilgan sana. Sana kelajakda boʻlmaydi; bola 107 oydan katta boʻlmaydi (ilova 8 yoshgacha).
+- **F4.** Profil oynasi bola chipini bosganda ochiladi (menyu uch bandligicha qoladi). Ichida: ism, sana, til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
+- **F5.** «Maʼlumotlarimni oʻchirish»: profil va javoblar oʻchadi, chat bot roʻyxatidan chiqariladi.
+
+### 5.2 Yosh hisoblash
+
+- **Y1.** Bugungi sana Toshkent vaqti (UTC+5) bilan olinadi.
+- **Y2.** Yosh oyda: toʻliq oylar soni. Tugʻilgan kun shu oyda boʻlmasa (masalan 31-sana), oyning oxirgi kuni olinadi.
+- **Y3.** Yosh nuqtasi: `kontent/yoshlar.json` dagi 16 nuqtadan bola yoshidan kichik yoki teng eng kattasi. 96–107 oy: 96 nuqtasi.
+- **Y4.** Chipda haqiqiy yosh: 1 yoshgacha «N oy», 1–3 yosh «N yosh M oy», 3 yoshdan «N yosh». Ism boʻlsa oldida: «Asal · 2 yosh».
+- **Y5.** Yangi nuqtaga oʻtganda «Bugun» va «Oʻsish» yangi nuqta kontentiga oʻtadi; «Oʻsish»da yangi bosqich belgisi chiqadi.
+
+### 5.3 Bugun
+
+Prototip tayyor (`ilova/`): uch varaq, surish, sariq tugma, klaviatura, pastki menyu.
+
+- **B1. Kunlik karta tanlash.** Server kerak emas, ilova oʻzi hisoblaydi:
+  - `d`: bola tugʻilganidan beri oʻtgan kunlar.
+  - Shu nuqtada «Nima boʻlyapti» matni bor sohalar roʻyxati (`n` ta; masalan 12 oyda qalb koʻnikmasi yoʻq, `n = 4`). Kun sohasi: `roʻyxat[d mod n]`.
+  - Shu sohaning nechanchi chiqishi: `k = floor(d / n)`. Koʻnikma `normal_holat[k mod L1]`, mashgʻulot `mashgulotlar[k mod L2]`, afsona `afsonalar[k mod L3]`.
+  - Bir kun ichida karta oʻzgarmaydi.
+- **B2. Takrorlanish.** 3–8 yoshda bitta nuqta 365 kun davom etadi, unikal koʻnikmalar esa 17–25 ta. Har koʻnikma yiliga oʻrtacha 15–20 marta qaytadi. Bitta koʻnikmali sohada (masalan 36 oy, tana) esa oʻsha koʻnikma har 5 kunda chiqadi. Uch roʻyxat uzunligi har xil, shuning uchun aynan bir xil karta kamdan-kam takrorlanadi. Chastota boʻyicha qaror: 12-boʻlim, 5-savol.
+- **B3. «Batafsil».** Varaq manbasining toʻliq mazmuni:
+  - koʻnikma: oʻz soʻzimiz bilan berilgan matn, `oraliq_izoh`, `nega_muhim`;
+  - mashgʻulot: maqsad, daqiqa, materiallar, barcha qadamlar, xavfsizlik, «osonroq», «qiyinroq»;
+  - afsona: afsona, haqiqat, dalil darajasi.
+
+  Har birida manbalar roʻyxati (nomi va havolasi) bor. Telegramda «Orqaga» tugmasi bilan yopiladi.
+- **B4. Rasm.** SVG qismlardan yigʻiladi (`ilova/src/rasmlar.ts`). Mashgʻulot va afsona kontentida `rasm` maydoni boʻladi (narsa belgisi). Maydon boʻlmasa, polapon yolgʻiz chiziladi.
+- **B5.** Varaqlash: surish, sariq tugma, klaviatura strelkalari (bor).
+
+### 5.4 Savol
+
+- **S1.** Ekranda: sarlavha «Nima bezovta qilyapti?», qidiruv, shu yoshda koʻp soʻraladigan 6 ta tashvish va «Hammasi» (yoshga mos barcha tashvishlar).
+- **S2.** Manba: `kutubxona/muammolar.json` (48 ta). Tashvishning yosh oraligʻi bola yosh nuqtasini qamrasa, u yoshga mos hisoblanadi. 6 ta tashvish kontentdagi `tartib` maydoni boʻyicha chiqadi.
+- **S3.** Har tashvish uchun qisqa kontent:
+  - yorliq: ona tilida, 1–2 soʻz («Gapirmaydi»);
+  - belgi: SVG;
+  - holat: yashil, sariq yoki qizil, shakli va soʻzi bilan;
+  - javob: 15 soʻzgacha;
+  - «Nima qilay?»: 3 tagacha qisqa band;
+  - «Shifokorga qachon?»: bazadagi `qachon_shifokorga`, maʼnosi toʻliq saqlanadi.
+- **S4.** Bazada holat rangi va «Nima qilay?» maydoni yoʻq (6.4). Ular kontentda manba bilan yoziladi. Holat rangi eng xavfli joy: pediatr birinchi navbatda shuni tekshiradi.
+- **S5. Qidiruv** qurilmaning oʻzida ishlaydi. Yorliq, sinonimlar (uz va ru) va bazadagi nom boʻyicha qidiradi. Apostrof turlari (oʻ, o', o‘) va harf katta-kichikligi farq qilmaydi. Topilmasa: «Topilmadi», «Tashvish boʻlsa, shifokorga murojaat qiling» va tashvishlar roʻyxati chiqadi. AI ishlatilmaydi.
+- **S6.** Qizil holatda javob kartasi tepasida «Kutmasdan shifokorga» yozuvi turadi.
+
+### 5.5 Oʻsish
+
+- **O1. Yoʻl.** 16 nuqta. Hozirgisi katta sariq doirada, oʻtgan va kelgusilari xira. Boshqa nuqtani bosib koʻrish mumkin, savollar esa faqat hozirgi nuqtada.
+- **O2. Savollar.** Hozirgi nuqtaning tana, aql, qalb va jamiyat koʻnikmalari (nuqtaga qarab 10–19 ta). Muhit bandlari koʻnikma emas, tavsiya (uyqu, ekran, skrining): ular savol boʻlmaydi, «Shu yoshda tavsiyalar» roʻyxatida chiqadi.
+- **O3.** Har savolda: soha qahramoni, qisqa koʻnikma (oʻz soʻzimiz bilan), «Ha» va «Hali yoʻq» tugmalari, «Batafsil». Javoblar saqlanadi va oʻzgartirilishi mumkin.
+- **O4.** Natija faqat hamma savolga javob berilgach chiqadi. Undan oldin «19 tadan 7 tasiga javob berildi» kabi holat koʻrinadi.
+- **O5. Natija qoidasi, 0–60 oy.** Bazadagi `svetofor` matnidan olingan, mutaxassis tasdiqlaydi:
+  - qizil: «Avval qila olgan narsasini qila olmay qoldimi?» degan qoʻshimcha savolga «Ha» javobi; yoki «Hali yoʻq» boʻlgan sohada oldingi nuqta koʻnikmalaridan ham «Hali yoʻq» bor (bu holda oldingi nuqtaning shu soha savollari qoʻshimcha soʻraladi);
+  - sariq: kamida bitta «Hali yoʻq», qizil shart yoʻq;
+  - yashil: hammasi «Ha», orqaga ketish yoʻq.
+
+  Umumiy natija eng ogʻir holat boʻyicha chiqadi, ostida «Hali yoʻq» koʻnikmalar roʻyxati turadi.
+- **O6. Natija qoidasi, 72–96 oy.** Bazada noaniq shart («koʻpchiligi bor») va aniq qizil belgilar bor. Qizil belgilar alohida savol sifatida soʻraladi. Mutaxassis chegara belgilaguncha: hammasi «Ha» boʻlsa yashil, aks holda sariq. 6–8 yosh bandlari skrining meʼyori emasligi ekranda aytiladi.
+- **O7.** Natija matni bazadagi `svetofor.harakat` dan, oʻz soʻzimiz bilan qisqartiriladi. Tashxis soʻzlari ishlatilmaydi. Sariq va qizilda shifokorga yoʻnaltiriladi.
+- **O8.** «Qaytadan tekshirish»: javoblar tozalanadi. Oxirgi natija sanasi saqlanadi.
+
+### 5.6 Kunlik bot
+
+- **K1.** `/start`: salom, «Ilovani ochish» tugmasi (Mini App) va «Har kuni eslatma yuborilsinmi?» savoli.
+- **K2.** Eslatma kuniga bir marta yuboriladi, standart vaqt 09:00 Toshkent (12-boʻlim, 2-savol). Matn umumiy: «Bugungi karta tayyor» va tugma. Bola maʼlumoti serverga bormaydi, shuning uchun xabarda karta mazmuni boʻlmaydi.
+- **K3.** Buyruqlar: `/start`, `/stop` (eslatmani oʻchirish), `/til`. Eslatma ilova profilidan ham yoqiladi va oʻchiriladi.
+- **K4.** Botni bloklagan foydalanuvchi roʻyxatdan avtomatik chiqariladi.
+- **K5.** Ilovadagi «Xato haqida xabar» egasining admin chatiga keladi: karta id, varaq, til va ona yozgan matn.
+- **K6.** `/stat` (obunachilar soni, kecha yuborilgan eslatmalar) faqat egasining Telegram ID si uchun ishlaydi.
+
+### 5.7 Til
+
+- **T1.** Interfeys matnlari kodda emas, til fayllarida turadi (`uz`, `ru`).
+- **T2.** Kontent tilga qarab ajratiladi: `kontent/uz/`, `kontent/ru/`. Ikkala tilda id va `manba_maydon` bir xil.
+- **T3.** Oʻzbekcha: lotin, ʻ (U+02BB), ʼ (U+02BC), « ». Ruscha: « ».
+- **T4.** Rus kontenti 100% boʻlmaguncha rus tili yoqilmaydi; tekshiruv skripti buni nazorat qiladi. Bir ekranda ikki til aralashmaydi.
+- **T5.** Nunito shriftining kirill toʻplami ham ulanadi (hozir faqat lotin).
+
+### 5.8 Qoralama va xavfsizlik
+
+- **X1.** Ekrandagi matnlardan biri `qoralama` boʻlsa, «Qoralama» belgisi koʻrinadi; bosilganda izoh chiqadi.
+- **X2.** Ogohlantirish (F2) profilda doim ochiq turadi.
+- **X3.** Svetofor holati doim shakl, soʻz va rang bilan beriladi: doira, uchburchak, kvadrat. Tashxis qoʻyilmaydi.
+- **X4.** CDC asosidagi matnlar tarjima emas, mazmuni oʻz soʻzimiz bilan beriladi. «Batafsil»da «CDC maʼlumotlari asosida» deb yoziladi. CDC va HHS logotiplari ishlatilmaydi.
+- **X5.** «Xato haqida xabar» har «Batafsil» sahifasida va javob kartasida bor.
+
+## 6. Kontent
+
+### 6.1 Qoidalar
+
+- Har bir jumla bazadagi maydondan olinadi va `manba_maydon` bilan saqlanadi. Yangi fakt, raqam yoki yosh chegarasi qoʻshilmaydi.
+- Asosiy jumla 15 soʻzgacha. Raqamlar va yosh chegaralari bazadagidek qoladi.
+- CDC koʻnikmalari (2 oy – 5 yosh): bazadagi `normal_holat.matn` CDC tarjimasi, shuning uchun ekranga chiqmaydi, faqat ichki manba boʻlib qoladi. Ekranga mazmuni oʻz soʻzimiz bilan chiqadi.
+- Healthwise, ASHA, AAP matnlari bazada allaqachon oʻz soʻzimiz bilan berilgan (`bilim-bazasi/README.md`), shunday qoladi.
+- Bilim bazasi faqat oʻqiladi. Oʻzgartirish kerak boʻlsa, egasidan soʻraladi.
+
+### 6.2 Kerakli matnlar hajmi
+
+| Tur | Manba | Oʻzbekcha | Ruscha |
+|---|---|---|---|
+| «Nima boʻlyapti» jumlasi | `normal_holat` | 319 | 319 |
+| «Oʻsish» savoli (qisqa koʻnikma) | `normal_holat`, muhitsiz | 231 | 231 |
+| «Bugun sinab koʻring» jumlasi | `mashgulotlar` | 160 | 160 |
+| «Xavotir olmang» jumlasi | `afsonalar` | 33 | 33 |
+| Savol: yorliq, holat, javob, nima qilay, sinonimlar | `muammolar` | 48 ta, har biri 5 maydon | 48 x 5 |
+| «Oʻsish» natija matnlari | `svetofor` | 80 karta x 3 | 80 x 3 |
+| «Batafsil» uchun baza matni | mashgʻulot, afsona, muammo, karta izohlari | bor (apostrof oʻgiriladi) | taxminan 20 000 soʻz tarjima |
+| Interfeys matnlari | — | taxminan 150 | taxminan 150 |
+| Narsa belgilari (SVG) | mashgʻulot va afsonalar | taxminan 100 | — |
+
+Jami taxminan 1 200 ta oʻzbekcha qisqa matn (319 + 231 + 160 + 33 + 240 + 240) va shuncha ruscha.
+
+### 6.3 Ishlab chiqarish tartibi
+
+1. Skript bazadan har birlik uchun manba matnini yigʻadi: id, `manba_maydon`, asl matn.
+2. Claude oʻzbekcha qisqa variantni yozadi (holat `qoralama`).
+3. Avtomatik tekshiruv (har commit da):
+   - soʻz soni;
+   - raqamlar va yosh chegaralari manbadagi bilan bir xilmi;
+   - ʻ ʼ « » belgilari;
+   - boʻsh maydonlar;
+   - id lar bazada bormi;
+   - rus tili qamrovi.
+4. Egasi koʻradi.
+5. Mutaxassis tekshiruvi jadval orqali boradi: eksport, «holat» va «izoh» ustunlari, keyin import. Import qilinganda holat yangilanadi.
+6. Claude rus tiliga tarjima qiladi, rusiyzabon mutaxassis tekshiradi.
+7. Ilova yangi kontent bilan yigʻiladi va chiqariladi.
+
+### 6.4 Bazada topilgan kamchiliklar
+
+| № | Kamchilik | Yechim |
+|---|---|---|
+| 1 | Matnlarda 10 661 ta oddiy apostrof ('), ʻ va ʼ umuman yoʻq | Ekranga chiqarishda avtomatik oʻgiriladi: oʻ, gʻ (katta harf bilan ham) va ʼ. Istisnolar (inglizcha nomlar, havolalar) roʻyxat bilan |
+| 2 | Qoʻshtirnoqlar aralash: “ ” 428 ta, « » 485 ta | « » ga keltiriladi |
+| 3 | Holat nomlari mos emas: baza `qoralama / mutaxassis_tekshiruvida / tasdiqlangan`, kontent `qoralama / tekshirilgan` | Bitta roʻyxat: bazadagi uchtasi |
+| 4 | `muammolar.json` da holat rangi va «Nima qilay?» yoʻq | Kontentda yoziladi, pediatr birinchi tekshiradi |
+| 5 | `12oy_qalb` da koʻnikma yoʻq (`ochiq-savollar.md` da xato bilan 15oy_qalb deb yozilgan) | Ataylab: CDC ning 12 oylik roʻyxatida bu soha yoʻq. B1 qoidasi bu sohani oʻtkazib yuboradi |
+| 6 | Muhit bandlari koʻnikma emas, tavsiya | «Oʻsish»da savol boʻlmaydi (O2) |
+| 7 | 72–96 oy svetofor sharti noaniq («koʻpchiligi») | O6, mutaxassis chegara belgilaydi |
+| 8 | `tavsiya_kitob`: 13 kartada «Ilk kitobim (Polapon)» seriyasi, nomi «tanlanadi» | Keyingi versiya |
+| 9 | Afsona atigi 33 ta, bittasi 12 kartagacha takrorlanadi | «Xavotir olmang» varagʻi tez-tez qaytadi; afsonalarni koʻpaytirish keyingi kontent ishi |
+| 10 | 80 kartaning hammasi `qoralama`, tekshiruvchi va sana boʻsh | X1 va 6.3 |
+
+Ijobiy tomoni: 80 kartaning hammasi sxemaga toʻliq mos keladi. Alohida fayllar `kartalar_hammasi.json` bilan bir xil. Har kartada kamida bitta mashgʻulot va bitta afsona bor.
+
+## 7. Arxitektura
+
+### 7.1 Umumiy sxema
+
+```
+Ona (Telegram)
+ ├─ Bot chati ───────────────► Bot webhook (serverless funksiya)
+ │                               ├─ KV: chat_id, til, eslatma
+ │                               └─ Cron: har kuni eslatma
+ └─ Mini App (statik sayt, Vite + React)
+      ├─ Kontent: JSON, ilova bilan birga yigʻiladi
+      ├─ Telegram CloudStorage: bola, javoblar, sozlamalar
+      └─ /api (Telegram initData imzosi bilan): eslatma, xato xabari
+```
+
+Bot Telegram CloudStorage ni oʻqiy olmaydi (rasmiy hujjatdan tekshiriladi). Shuning uchun eslatma umumiy boʻladi, kartani esa ilova oʻzi hisoblaydi.
+
+### 7.2 Qayerda nima saqlanadi
+
+| Maʼlumot | Qayerda | Izoh |
+|---|---|---|
+| Bola ismi, tugʻilgan sana | Telegram CloudStorage | Bizning serverga bormaydi |
+| «Oʻsish» javoblari, til, ogohlantirish koʻrilgani | Telegram CloudStorage | |
+| chat_id, til, eslatma holati, qoʻshilgan sana | Serverless KV | Faqat eslatma uchun |
+| Xato xabarlari | Egasining admin chatida | Bazada saqlanmaydi |
+| Kontent | Ilova ichida | |
+
+CloudStorage cheklovlari (kalitlar soni, qiymat uzunligi) va mavjudligi rasmiy hujjatdan tekshiriladi. CloudStorage ishlamasa, qurilmadagi xotira zaxira sifatida ishlatiladi va bu haqda ogohlantiriladi.
+
+### 7.3 Serverless variantlari
+
+| | A. Cloudflare, TypeScript (tavsiya) | B. Python, aiogram 3 |
+|---|---|---|
+| Mini App | Cloudflare Pages | Istalgan statik hosting |
+| Bot va API | Workers (webhook) | Yandex Cloud Functions yoki kichik VPS |
+| Maʼlumot | KV yoki D1 | Yandex YDB yoki SQLite |
+| Kunlik eslatma | Cron Triggers | Taymer trigger |
+| Afzallik | Frontend bilan bitta til, bitta provayder, kichik hajmda bepul | Egasi aiogram 3 ni biladi |
+| Kamchilik | Egasi uchun yangi muhit | aiogram doimiy jarayon uchun qurilgan, serverlessda noqulay; ikkinchi til |
+
+### 7.4 Telegram integratsiyasi
+
+Bu muhitdan Telegram rasmiy hujjatiga (core.telegram.org) kirib boʻlmadi. Quyidagilar ishga kirishishdan oldin rasmiy hujjatdan tekshiriladi, xotiradan yozilmaydi:
+
+- SDK ulanishi;
+- mavzu ranglari va `colorScheme`;
+- xavfsiz hudud (safe area);
+- «Orqaga» tugmasi va titrash (haptic);
+- CloudStorage;
+- initData imzosini serverda tekshirish;
+- botdagi Mini App tugmasi va havola formati;
+- xabar yuborish chegaralari;
+- Mini App uchun maxfiylik siyosati talabi.
+
+### 7.5 Xavfsizlik
+
+- Bot tokeni faqat serverless muhit sirlarida turadi, frontendda boʻlmaydi.
+- Har API chaqiruvida initData imzosi va muddati tekshiriladi.
+- Admin buyruqlari faqat egasining ID si uchun ishlaydi.
+- Kontent matn sifatida chiqariladi, HTML sifatida emas.
+- «Maʼlumotlarimni oʻchirish» CloudStorage ni ham, KV ni ham tozalaydi.
+
+### 7.6 Papkalar
+
+| Papka | Nima |
+|---|---|
+| `ilova/` | Mini App (bor) |
+| `bot/` | Serverless bot va API |
+| `skriptlar/` | Kontent yigʻish, tekshirish, eksport va import |
+| `kontent/uz/`, `kontent/ru/` | Qisqa matnlar |
+
+## 8. Nofunksional talablar
+
+- **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir 73 KB). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari.
+- **N2. Qurilmalar.** Telegram iOS va Android asosiy, Telegram Desktop qoʻshimcha. Ekran kengligi 360–480px.
+- **N3. Qulaylik.** Bosish maydoni kamida 44px. Matn kontrasti kamida 4,5:1. Svetofor shakl va soʻz bilan. Ekran oʻquvchi uchun yorliqlar. «Harakatni kamaytirish» sozlamasi hurmat qilinadi.
+- **N4. Dizayn.** Faqat `dizayn/tokens.*` ishlatiladi, `docs/dizayn.md` qoidalari amal qiladi. Chizilmagan ekran avval maket qilinadi va egasi tasdiqlaydi: kirish, profil, «Batafsil», javob kartasi holatlari, «Oʻsish» natijasi, boʻsh va xato holatlari, tungi rejim.
+- **N5. Maxfiylik.** Faqat kerakli maʼlumot yigʻiladi (7.2). Maxfiylik siyosati oʻzbek va rus tilida boʻladi.
+- **N6. Ishonchlilik.** Kontent xatosi oq ekran emas, tushunarli xabar chiqaradi (prototipda bor).
+
+## 9. Test va qabul
+
+- Unit testlar: yosh hisoblash (oy oxiri, kabisa yil), kunlik karta tanlash (B1), svetofor qoidasi (O5, O6), qidiruvda harflarni tenglashtirish (S5).
+- Kontent tekshiruvi (6.3) har commit da ishlaydi.
+- Ekranlar 360, 390 va 430px da rasmga olinadi va dizayn bilan solishtiriladi.
+- Telegram ichida: iOS, Android, Desktop; yorugʻ va qorongʻi mavzu.
+- Bot: start va stop, eslatma, bloklangan foydalanuvchi, admin buyruqlari.
+
+## 10. Bosqichlar
+
+Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
+
+| № | Bosqich | Natija | Qabul mezoni |
+|---|---|---|---|
+| 0 | Tayyorgarlik (egasi) | Bot nomi va username, logo, mutaxassislar, hosting akkaunti, Telegram hujjatiga kirish | Roʻyxat yopilgan yoki muddati belgilangan |
+| 1 | «Bugun» prototipi | Tayyor | Bajarildi |
+| 2 | Profil va yosh | F1–F5, Y1–Y5, interfeys tillari | Sana kiritilganda toʻgʻri nuqta va chip; maʼlumot qayta ochganda saqlanib qoladi |
+| 3 | Kontent tartibi va «Bugun» toʻliq | Skriptlar, tekshiruv, 319 + 160 + 33 oʻzbekcha matn, B1–B4 | 16 nuqtaning hammasida karta ochiladi; tekshiruv xatosiz |
+| 4 | «Savol» | 48 tashvish kontenti, S1–S6 | Har yosh uchun 6 ta tashvish; qidiruv ishlaydi |
+| 5 | «Oʻsish» | O1–O8, natija ekrani | Qoida testlari oʻtadi; qisman javobda natija chiqmaydi |
+| 6 | Telegram ichida | SDK, mavzu, «Orqaga», joylash | iOS va Androidda Telegram ichida ishlaydi |
+| 7 | Bot | K1–K6, serverless | Eslatma kelib, tugma ilovani ochadi; `/stop` ishlaydi |
+| 8 | Rus tili | Tarjima, kirill shrift, T1–T5 | Rus qamrovi 100%; mutaxassis koʻrgan |
+| 9 | Chiqarish | Yopiq sinov, keyin hammaga | Sinovchilardan kelgan xatolar tuzatilgan |
+
+## 11. Xavflar
+
+| № | Xavf | Kamaytirish |
+|---|---|---|
+| 1 | Mutaxassis tekshiruvisiz ochiq chiqarish: notoʻgʻri tibbiy yoʻnaltirish | «Qoralama» belgisi, ogohlantirish, xato tugmasi. Tavsiya: uch joyni pediatr koʻrmaguncha hammaga ochmaslik: «Savol» holat ranglari, «Shifokorga qachon?» va «Oʻsish» qizil qoidasi |
+| 2 | Shaxsiy maʼlumotlar qonuni: maʼlumot Telegram va xorijdagi serverless provayderda turadi | Minimal maʼlumot (7.2); yurist bilan tekshirish |
+| 3 | 3–8 yoshda kunlik karta tez-tez takrorlanadi | Chastota qarori (12-boʻlim, 5-savol), keyin kontentni koʻpaytirish |
+| 4 | Telegram imkoniyatlari bu yerda tekshirilmagan | 7.4 dagi roʻyxat rasmiy hujjatdan tekshiriladi |
+| 5 | Rus tibbiy matnining aniqligi | Rusiyzabon mutaxassis tekshiruvi (T4) |
+| 6 | Rasmiy logo va maskot yoʻq | Vaqtinchalik oʻrinbosar; chiqarishdan oldin kerak |
+
+## 12. Ochiq savollar
+
+| № | Savol | Tavsiya |
+|---|---|---|
+| 1 | Bot texnologiyasi: A yoki B (7.3)? | A: Cloudflare va TypeScript |
+| 2 | Eslatma vaqti hamma uchun bir xilmi yoki ona tanlaydimi? | 1-versiyada 09:00; tanlash keyin |
+| 3 | Bir nechta bola kerakmi? | 1-versiyada bitta, maʼlumot tuzilmasi koʻpga tayyor |
+| 4 | Tungi rejim 1-versiyadami? | Ha: ona koʻpincha kechasi foydalanadi, Telegram mavzusiga ergashadi |
+| 5 | 3–8 yoshda karta har kuni chiqadimi? | Har kuni, takrorlanishni kuzatib, keyin qaror |
+| 6 | Koʻp soʻraladigan 6 tashvish tartibini kim belgilaydi? | Claude taklif qiladi, egasi tasdiqlaydi, pediatr koʻradi |
+| 7 | Narsa belgilarini (taxminan 100 ta SVG) kim chizadi? | Claude shu uslubda chizadi, egasi tasdiqlaydi |
+| 8 | Rasmiy logo va maskot fayllari qachon keladi? | Chiqarishdan oldin |
+| 9 | Bot nomi va username | Egasi tanlaydi |
+| 10 | Qizil holatda shoshilinch yordam raqami koʻrsatilsinmi? | Ha, raqam rasmiy manbadan tasdiqlangach |
+| 11 | Analitika 1-versiyada qanday? | Faqat bot statistikasi (K6), ilova ichida kuzatuv yoʻq |
+| 12 | Mutaxassislar kim, tekshiruv qachon? | Pediatr birinchi: Savol va Oʻsish qizil qoidasi |
+| 13 | Maxfiylik siyosati va foydalanish shartlarini kim yozadi? | Claude qoralama yozadi, yurist koʻradi |
+| 14 | 2-versiyada qaysi qism pullik boʻladi? | Keyin hal qilinadi |
+| 15 | Ochiq chiqarishdan oldin pediatr minimal tekshiruvi (11-boʻlim, 1-xavf) | Ha |
+
+## 13. Keyingi versiyalar
+
+- Pullik obuna (Telegram Stars imkoniyati tekshiriladi).
+- AI maslahatchi: faqat baza va manbalardan javob beradi, topmasa shifokorga yoʻnaltiradi (`bilim-bazasi/README.md`).
+- Bir nechta bola.
+- Chala tugʻilgan bolalar uchun tuzatilgan yosh.
+- Polapon kitoblari tavsiyasi (`tavsiya_kitob`).
+- Chop etiladigan kuzatuv varaqalari (`chop_etiladigan`).
+- «Dadasiga yuborish».
+- Kirill yozuvi.
+- Eslatma vaqtini tanlash.
