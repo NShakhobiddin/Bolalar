@@ -1,0 +1,322 @@
+{
+  "id": "6oy_jamiyat",
+  "bosqich": {
+    "kod": "6oy",
+    "nomi": "6 oy",
+    "oy": 6
+  },
+  "qita": "jamiyat",
+  "sohalar": [
+    "Muloqot"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Tanish odamlarni taniydi",
+      "asl_matn": "Knows familiar people",
+      "soha": "Muloqot",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 6 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "manba": [
+      "S01",
+      "S02"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "9 oyda: ismini aytib chaqirsangiz, qaraydi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "9 oyda: “Ku-ku” o'ynaganingizda jilmayadi yoki kuladi",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "Ismini aytganda qarash va navbatma-navbat o'yin — 9 oy atrofidagi muhim ko'nikmalar. Ular keyingi muloqot uchun zamin bo'ladi.",
+    "manba": [
+      "S01",
+      "S13"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "j_ism",
+      "nomi": "Ismini ayt",
+      "maqsad": "Ismiga javob berish",
+      "daqiqa": 3,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "O'yin paytida ismini aytib chaqiring",
+        "Qarasa — jilmayib, quvonch bilan javob bering",
+        "Turli tomondan, turli masofadan chaqiring"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_navbat",
+      "nomi": "Navbatma-navbat o'yin",
+      "maqsad": "Navbat, birgalikdagi o'yin",
+      "daqiqa": 5,
+      "materiallar": [
+        "O'yinchoq"
+      ],
+      "qadamlar": [
+        "O'yinchoqni bolaga uzating: “Ol!”",
+        "Qo'lingizni cho'zib so'rang: “Menga ber”",
+        "Navbatni so'z bilan ayting: “Endi men, endi sen”"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_kuku",
+      "nomi": "Ku-ku",
+      "maqsad": "Navbat, kutish, quvonch",
+      "daqiqa": 5,
+      "materiallar": [
+        "Ro'mol yoki qo'llar"
+      ],
+      "qadamlar": [
+        "Yuzingizni qo'l yoki ro'mol bilan yoping",
+        "“Ku-ku!” deb oching",
+        "Bola kulsa — takrorlang; keyin uning yuzini yoping"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": true
+    },
+    {
+      "id": "j_ota",
+      "nomi": "Ota ham parvarishda",
+      "maqsad": "Oilaning boshqa a'zolari bilan bog'lanish",
+      "daqiqa": 15,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Otasi ham chaqaloqni ko'tarib gaplashsin, alla aytsin",
+        "Cho'miltirish yoki tagliq almashtirishni navbatma-navbat qiling",
+        "Ona dam olishi uchun tunda navbat oling"
+      ],
+      "manba": [
+        "S31",
+        "S30"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_navbat",
+      "nomi": "Navbatma-navbat gaplashuv",
+      "maqsad": "Muloqot navbati, tovush chiqarish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Bola tovush chiqarsa — xuddi shunday tovush bilan javob bering",
+        "Javob bergach, kuting — u yana “gapirsin”",
+        "Jilmayish va mimika bilan qo'shib boring"
+      ],
+      "manba": [
+        "S01",
+        "S13"
+      ],
+      "milliy": false
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "6oy_jamiyat_p1",
+      "nomi": "6 oy kuzatuv varaqasi — Jamiyat",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "CDC ko'nikmalarining o'zbekcha tarjimasi, belgilash katakchalari bilan. CDC/HHS logotipisiz; tarqatishdan oldin tarjima CDC ga yuboriladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "6oy_jamiyat_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "5 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi 1 ta ko'nikmaning hammasi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring, 9 oy ro'yxatini oching",
+      "manba": [
+        "S01"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir yoki bir nechta ko'nikma hali yo'q",
+      "harakat": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S01",
+        "S02"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (4 oy) ko'nikmalari ham yo'q",
+      "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_jilmay",
+      "nomi": "Yuzingizga qaramaydi, jilmaymaydi",
+      "izoh": "2 oyda yuzingizga qarash va siz jilmaysangiz jilmayish, 4 oyda e'tiboringizni o'zi tortish — CDC ko'nikmalari",
+      "qachon_shifokorga": "2 oyda yuzga qaramasa yoki jilmaymasa, 4 oyda e'tibor tortishga urinmasa — shifokorga ayting",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_erkalash",
+      "afsona": "Chaqaloqni ko'p ko'tarsangiz, erkalanib qoladi",
+      "haqiqat": "CDC chaqaloqni tez-tez bag'ringizga bosishni maslahat beradi — bu unga xavfsizlik hissini beradi",
+      "manba": [
+        "S01"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_owl",
+      "nomi": "OWL: Kuzat, Kut, Tingla",
+      "muallif": "Hanen markazi (Kanada)",
+      "goya": "Bolaga gapirish imkonini berish uchun kattalar kamroq gapirib, ko'proq kutadi.",
+      "dalil": "B",
+      "dalil_izoh": "Ota-ona orqali nutqni rivojlantirish dasturlari meta-tahlili (Roberts va Kaiser 2011) ijobiy ta'sir ko'rsatgan; OWL shunday dasturlarning asosiy qismi.",
+      "manba": [
+        "S79"
+      ]
+    },
+    {
+      "id": "mt_pikler",
+      "nomi": "Erkin harakat va hurmatli parvarish (Pikler / RIE)",
+      "muallif": "Emmi Pikler (pediatr), Magda Gerber",
+      "goya": "Chaqaloqni o'zi chiqa olmaydigan holatga qo'ymaslik, xavfsiz makonda erkin harakatlantirish, parvarishni muloqot vaqti deb bilish.",
+      "dalil": "C",
+      "dalil_izoh": "Asosan kuzatuv va tajribaga asoslangan; erkin harakat tamoyili WHO'ning cheklamaslik tavsiyasiga mos.",
+      "manba": [
+        "S86",
+        "S04"
+      ]
+    },
+    {
+      "id": "mt_sears",
+      "nomi": "«Bog'lanish tarbiyasi» (Sears)",
+      "muallif": "William Sears (pediatr), Martha Sears",
+      "goya": "Ko'krak suti, ko'p ko'tarib yurish va yig'iga tez javob yaqinlikni kuchaytiradi.",
+      "dalil": "C",
+      "dalil_izoh": "Sezgir parvarish foydali, ammo Sears yondashuvining odatiy tarbiyadan ustunligi isbotlanmagan. Bir to'shakda birga uxlash haqidagi fikri AAP tavsiyasiga zid.",
+      "manba": [
+        "S108",
+        "S06"
+      ],
+      "ehtiyot": "AAP: chaqaloq bilan bir to'shakda uxlamang — bir xonada, alohida tekis joyda"
+    },
+    {
+      "id": "mt_serve",
+      "nomi": "«Xizmat va qaytarish» (serve and return)",
+      "muallif": "Harvard Bola rivojlanishi markazi",
+      "goya": "Bola «to'p tashlaydi» — qaraydi, g'o'ldiraydi, ko'rsatadi; kattalar uni «qaytaradi». Shunday almashinuvlar miyadagi aloqalarni quradi.",
+      "dalil": "B",
+      "dalil_izoh": "Tamoyil ko'p tadqiqotlarga asoslangan; aynan shu 5 qadam alohida dastur sifatida sinalmagan.",
+      "manba": [
+        "S13"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/6-months.html"
+    },
+    {
+      "id": "S02",
+      "nomi": "Zubler va boshq., Pediatrics 2022 — ko'nikmalar metodologiyasi",
+      "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
+    },
+    {
+      "id": "S04",
+      "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
+      "url": "https://www.who.int/publications/i/item/9789241550536"
+    },
+    {
+      "id": "S06",
+      "nomi": "AAP xavfsiz uyqu tavsiyalari (2022)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+    },
+    {
+      "id": "S13",
+      "nomi": "Harvard Center on the Developing Child",
+      "url": "https://developingchild.harvard.edu"
+    },
+    {
+      "id": "S30",
+      "nomi": "StatPearls: Postpartum Blues (NBK554546)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK554546/"
+    },
+    {
+      "id": "S31",
+      "nomi": "AAP HealthyChildren: How Your Newborn Behaves",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/How-Your-Newborn-Behaves.aspx"
+    },
+    {
+      "id": "S79",
+      "nomi": "Hanen «It Takes Two to Talk»; Roberts va Kaiser, AJSLP 2011 meta-tahlili",
+      "url": "https://doi.org/10.1044/1058-0360(2011/10-0055)"
+    },
+    {
+      "id": "S86",
+      "nomi": "Pikler va RIE (Magda Gerber) yondashuvi",
+      "url": "https://www.rie.org"
+    },
+    {
+      "id": "S108",
+      "nomi": "Sears «The Baby Book» (1993) va AAP xavfsiz uyqu tavsiyasi bilan farqi",
+      "url": "https://doi.org/10.1542/peds.2022-057990"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "Ko'nikmalar CDC (2022) dan; o'zbekcha tarjima tarqatishdan oldin CDC talablari bo'yicha CDC ga yuboriladi"
+    ]
+  }
+}

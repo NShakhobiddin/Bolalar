@@ -1,0 +1,468 @@
+{
+  "id": "15oy_aql",
+  "bosqich": {
+    "kod": "15oy",
+    "nomi": "15 oy",
+    "oy": 15
+  },
+  "qita": "aql",
+  "sohalar": [
+    "Fikrlash",
+    "Nutq"
+  ],
+  "normal_holat": [
+    {
+      "matn": "“Mama”, “dada”dan tashqari bir-ikki so'z aytishga urinadi (masalan, to'p uchun “to”)",
+      "asl_matn": "Tries to say one or two words besides \"mama\" or \"dada,\" like \"ba\" for ball or \"da\" for dog",
+      "soha": "Nutq",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Tanish narsaning nomini aytsangiz, unga qaraydi",
+      "asl_matn": "Looks at a familiar object when you name it",
+      "soha": "Nutq",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Imo va so'z bilan berilgan ko'rsatmani bajaradi (qo'lingizni cho'zib “o'yinchoqni ber” desangiz, beradi)",
+      "asl_matn": "Follows directions given with both a gesture and words (e.g., gives you a toy when you hold out your hand and say \"Give me the toy\")",
+      "soha": "Nutq",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Biror narsa so'rash yoki yordam olish uchun barmog'i bilan ko'rsatadi",
+      "asl_matn": "Points to ask for something or to get help",
+      "soha": "Nutq",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Narsalarni to'g'ri ishlatishga urinadi (telefon, piyola, kitob)",
+      "asl_matn": "Tries to use things the right way, like a phone, cup, or book",
+      "soha": "Fikrlash",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Kamida ikkita kichik narsani (kubiklarni) ustma-ust qo'yadi",
+      "asl_matn": "Stacks at least two small objects, like blocks",
+      "soha": "Fikrlash",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 15 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "manba": [
+      "S01",
+      "S02"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "18 oyda: “Mama”, “dada”dan tashqari uch yoki undan ko'p so'z aytishga urinadi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "18 oyda: imosiz bir bosqichli ko'rsatmani bajaradi (“menga ber” desangiz, o'yinchoqni beradi)",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "18 oyda: uy ishlarida sizga taqlid qiladi (supurgi bilan supuradi)",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "18 oyda: o'yinchoqlar bilan oddiy o'ynaydi (mashinachani itaradi)",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "Bola tovush, imo yoki yig'i bilan “gap boshlaganda” kattalar nigoh, so'z yoki quchoq bilan javob qaytarsa, miyadagi bog'lanishlar quriladi va mustahkamlanadi. Bu yoshda har bir “xayr”, ko'rsatish va g'o'ldirashga javob berish — nutq va fikrlashning poydevori.",
+    "manba": [
+      "S13"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "a_minora",
+      "nomi": "Kubik minorasi",
+      "maqsad": "Ustma-ust qo'yish, sabab-oqibat",
+      "daqiqa": 10,
+      "materiallar": [
+        "Yirik kubiklar yoki qopqoqsiz piyolalar"
+      ],
+      "qadamlar": [
+        "Ikki kubikni ustma-ust qo'yishni ko'rsating",
+        "Bola qo'ysin, keyin yiqitib quvonsin",
+        "“Baland”, “yiqildi” so'zlarini ishlating"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_kengaytir",
+      "nomi": "So'zini kengaytir",
+      "maqsad": "Gap tuzishga o'tish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Bola bitta so'z aytsa, uni ikki-uch so'zga kengaytiring: “Sut” → “Sut ichamiz”",
+        "Ko'rsatgan narsasini darhol nomlang",
+        "Ko'z darajasiga tushib gapiring"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_sol",
+      "nomi": "Sol va chiqar",
+      "maqsad": "Sabab-oqibat, “ichida/tashqarida” tushunchasi, mayda harakat",
+      "daqiqa": 10,
+      "materiallar": [
+        "Katta plastik idish yoki kastryulka",
+        "4–5 ta katta kubik yoki yumshoq to'p"
+      ],
+      "qadamlar": [
+        "Kubikni idishga solib ko'rsating: “Ichiga!”",
+        "Bolaga navbat bering, kuting",
+        "Hammasini to'kib: “Tashqariga!” deng",
+        "Har harakatni so'z bilan ayting"
+      ],
+      "manba": [
+        "S01",
+        "S14"
+      ],
+      "milliy": false,
+      "xavfsizlik": "Har bir narsa bolaning og'ziga sig'maydigan darajada katta bo'lsin; tanga, munchoq, mayda qismli o'yinchoq bermang",
+      "qiyinroq": "Tor og'izli idish (shisha emas) — kubikni teshikdan o'tkazsin"
+    },
+    {
+      "id": "a_nomla",
+      "nomi": "Nomini ayt",
+      "maqsad": "So'z boyligi va birgalikdagi diqqat",
+      "daqiqa": 10,
+      "materiallar": [
+        "Hech narsa kerak emas — uydagi narsalar"
+      ],
+      "qadamlar": [
+        "Bola qarayotgan yoki ko'rsatgan narsaga siz ham qarang",
+        "Narsani aniq va qisqa nomlang: “Bu — mushuk”",
+        "U tovush chiqarsa, kuting va javob bering — navbatma-navbat",
+        "Kundalik ishlarni sharhlab boring: “Endi qo'lni yuvamiz”"
+      ],
+      "manba": [
+        "S01",
+        "S13"
+      ],
+      "milliy": false,
+      "osonroq": "Faqat 3–4 ta tanish narsani nomlang",
+      "qiyinroq": "“Mushuk qani?” deb so'rang va ko'rsatishini kuting"
+    },
+    {
+      "id": "a_yashir",
+      "nomi": "Qayerda yashirindi?",
+      "maqsad": "Narsa ko'rinmasa ham borligini tushunish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Yoqtirgan o'yinchog'i",
+        "Ro'mol yoki kichik sochiq"
+      ],
+      "qadamlar": [
+        "Bola ko'rib turganda o'yinchoqni ro'mol bilan yoping",
+        "“Qani o'yinchoq?” deb so'rang va kuting",
+        "Topsa — quvonib nomlang: “Mana, ayiqcha!”",
+        "Keyin ikkita ro'mol bilan o'ynang"
+      ],
+      "manba": [
+        "S01",
+        "S12"
+      ],
+      "milliy": false,
+      "xavfsizlik": "Ro'molni bolaning boshiga yopmang; o'yindan keyin olib qo'ying",
+      "qiyinroq": "Ikki ro'moldan birining ostiga yashiring, keyin o'rnini almashtiring"
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "15oy_aql_p1",
+      "nomi": "15 oy kuzatuv varaqasi — Aql",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "CDC ko'nikmalarining o'zbekcha tarjimasi, belgilash katakchalari bilan. CDC/HHS logotipisiz; tarqatishdan oldin tarjima CDC ga yuboriladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "15oy_aql_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "5 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    },
+    {
+      "id": "15oy_aql_p3",
+      "nomi": "So'zlar va imolar kundaligi",
+      "turi": "kundalik",
+      "tavsif": "Bola aytgan so'z va imolarni sana bilan yozib borish — shifokorga ko'rsatish uchun ham qulay"
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi 6 ta ko'nikmaning hammasi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring, 18 oy ro'yxatini oching",
+      "manba": [
+        "S01"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir yoki bir nechta ko'nikma hali yo'q",
+      "harakat": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S01",
+        "S02"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (12 oy) ko'nikmalari ham yo'q",
+      "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang; eshitish tekshiruvini ham so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_soz12",
+      "nomi": "Hali so'z aytmaydi",
+      "izoh": "12 oyda “mama”, “dada”dan boshqa so'z bo'lmasligi odatiy; 1–2 so'z 15 oyga kelib kutiladi",
+      "qachon_shifokorga": "12 oyda imolar (xayr, “ko'tar” deb qo'l cho'zish) bo'lmasa yoki 15 oyda ham so'z bo'lmasa — shifokorga, eshitishni tekshirtiring",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "p_nutq",
+      "nomi": "Nutq kechikishi",
+      "izoh": "Har yoshdagi nutq ko'nikmalari — kuzatuv varaqasida",
+      "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — shifokor bilan gaplashing va eshitish tekshiruvi so'rang; kutib turmang",
+      "manba": [
+        "S01",
+        "S08"
+      ]
+    },
+    {
+      "id": "p_ikkitil",
+      "nomi": "Uyda ikki tilda gaplashamiz",
+      "izoh": "Ikki tillilik nutqni kechiktirmaydi; har bir tilda ko'p va sifatli nutq eshitishi kerak",
+      "qachon_shifokorga": "Ikkala tilni qo'shib hisoblaganda ham yoshidagi ko'nikmalar bo'lmasa — buni ikki tillilikka yo'ymang, shifokorga",
+      "manba": [
+        "S17"
+      ]
+    },
+    {
+      "id": "p_autizm",
+      "nomi": "Autizm belgilarini kuzatish",
+      "izoh": "9 oyda ismiga qaraydi; 15 oyda so'rash uchun, 18 oyda qiziq narsani ko'rsatish uchun barmog'ini ishlatadi",
+      "qachon_shifokorga": "Bu ko'nikmalar yo'q bo'lsa yoki xavotiringiz bo'lsa — skrining so'rang (18 va 24 oyda rejali)",
+      "manba": [
+        "S01",
+        "S09"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_kutish",
+      "afsona": "Gapirmasa, kutib turing — o'zi gapirib ketadi",
+      "haqiqat": "CDC ro'yxatlari aynan “kutib turish”dan qochish uchun qayta tuzilgan: ko'nikma yo'q bo'lsa — shifokor bilan gaplashing",
+      "manba": [
+        "S01",
+        "S02"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_doman",
+      "afsona": "Kartochka va videolar bilan chaqaloqni o'qishga o'rgatish mumkin",
+      "haqiqat": "RCT'da (9–18 oylik bolalar, 7 oy kundalik video, kartochka va kitob) chaqaloqlar o'qishni o'rganmagan, garchi ota-onalar o'rganyapti deb ishongan bo'lsa ham. Chaqaloqqa eng yaxshi «dastur» — jonli suhbat va birga kitob ko'rish.",
+      "manba": [
+        "S102"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_ikkitil",
+      "afsona": "Ikki tilda gaplashsak, bola kech gapiradi",
+      "haqiqat": "Ikki tillilik nutq kechikishiga sabab bo'lmaydi. Muhimi — har bir tilda yetarli va sifatli nutq eshitishi",
+      "manba": [
+        "S17"
+      ],
+      "dalil": "B"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_son_suhbati",
+      "nomi": "Kundalik «son suhbati»",
+      "muallif": "Susan Levine va hamk.",
+      "goya": "Kundalik hayotda narsalarni sanash va «nechta?» haqida gapirish son tushunchasini rivojlantiradi.",
+      "dalil": "B",
+      "dalil_izoh": "Kuzatuv tadqiqoti (Levine 2010): 14–30 oylikda ota-onaning son haqidagi gapi 46 oyda kardinal son tushunchasini bashorat qilgan.",
+      "manba": [
+        "S90"
+      ]
+    },
+    {
+      "id": "mt_maqtov",
+      "nomi": "Aniq va harakatni maqtash",
+      "muallif": "Tadqiqotlar: Mueller va Dweck; Leijten va hamk.",
+      "goya": "«Aqlli bola» emas — nima qilganini aniq tasvirlab, mehnati, usuli va qat'iyatini maqtash.",
+      "dalil": "A",
+      "dalil_izoh": "Maqtov — ota-ona dasturlarining eng samarali komponentlaridan (Leijten 2019). «Aqlli»ni maqtash qiyinchilikda motivatsiyani pasaytirgan (Mueller va Dweck 1998); o'ziga past baho beradigan bolalarga oshirib maqtash zararli bo'lishi mumkin (Brummelman 2014).",
+      "manba": [
+        "S69",
+        "S115"
+      ]
+    },
+    {
+      "id": "mt_montessori",
+      "nomi": "Montessori yondashuvi (uyda)",
+      "muallif": "Mariya Montessori (shifokor)",
+      "goya": "Tayyorlangan muhit, bola o'zi tanlaydigan amaliy mashg'ulotlar va mustaqillik.",
+      "dalil": "B",
+      "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
+      "manba": [
+        "S85"
+      ]
+    },
+    {
+      "id": "mt_ijro_oyinlari",
+      "nomi": "Ijro funksiyasi o'yinlari",
+      "muallif": "Harvard Bola rivojlanishi markazi",
+      "goya": "Diqqat, ishchi xotira va o'zini tiyishni yoshga mos o'yinlar bilan mashq qilish.",
+      "dalil": "B",
+      "dalil_izoh": "Mashq qilingan ko'nikma yaxshilanadi, ammo boshqa ko'nikmalarga avtomatik o'tmaydi (Kassai 2019) — shuning uchun turli, kundalik hayotga bog'langan o'yinlar kerak.",
+      "manba": [
+        "S66",
+        "S95"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": {
+    "seriya": "Ilk kitobim (Polapon)",
+    "nomi": "tanlanadi",
+    "nega": "Yoshga mos, nomlash va suhbat uchun rasmli kitob — “kitob” mashg'ulotiga mos"
+  },
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/15-months.html"
+    },
+    {
+      "id": "S02",
+      "nomi": "Zubler va boshq., Pediatrics 2022 — ko'nikmalar metodologiyasi",
+      "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
+    },
+    {
+      "id": "S08",
+      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
+      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
+    },
+    {
+      "id": "S09",
+      "nomi": "AAP/CDC rivojlanish skriningi jadvali",
+      "url": "https://www.cdc.gov/ncbddd/actearly/screening.html"
+    },
+    {
+      "id": "S12",
+      "nomi": "WHO/UNICEF Care for Child Development (2012)",
+      "url": "https://www.unicef.org/documents/care-child-development"
+    },
+    {
+      "id": "S13",
+      "nomi": "Harvard Center on the Developing Child",
+      "url": "https://developingchild.harvard.edu"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S17",
+      "nomi": "Ikki tilli chaqaloqlar nutqi bo'yicha sharh (PMC8866745)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8866745"
+    },
+    {
+      "id": "S66",
+      "nomi": "Harvard: Enhancing and Practicing Executive Function Skills (2014) — yosh bo'yicha o'yinlar",
+      "url": "https://developingchild.harvard.edu/resources/activities-guide/"
+    },
+    {
+      "id": "S69",
+      "nomi": "Leijten va hamk., JAACAP 2019: ota-ona dasturlari komponentlari meta-tahlili",
+      "url": "https://doi.org/10.1016/j.jaac.2018.07.900"
+    },
+    {
+      "id": "S85",
+      "nomi": "Montessori: Lillard va Else-Quest 2006; Lillard va hamk. 2017; Lillard va hamk. 2025 (milliy RCT)",
+      "url": "https://doi.org/10.3389/fpsyg.2017.01783"
+    },
+    {
+      "id": "S90",
+      "nomi": "Levine va hamk., Dev Psychol 2010: ota-onaning son haqidagi gapi",
+      "url": "https://doi.org/10.1037/a0019671"
+    },
+    {
+      "id": "S95",
+      "nomi": "Kassai va hamk., Psychol Bull 2019: ijro funksiyasi mashqlarining ko'chishi",
+      "url": "https://doi.org/10.1037/bul0000180"
+    },
+    {
+      "id": "S102",
+      "nomi": "Neuman va hamk., J Educ Psychol 2014: chaqaloqlar o'qishni o'rgana oladimi (RCT)",
+      "url": "https://doi.org/10.1037/a0035937"
+    },
+    {
+      "id": "S115",
+      "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
+      "url": "https://doi.org/10.1037/0022-3514.75.1.33"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "Ko'nikmalar CDC (2022) dan; o'zbekcha tarjima tarqatishdan oldin CDC talablari bo'yicha CDC ga yuboriladi"
+    ]
+  }
+}

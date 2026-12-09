@@ -1,0 +1,549 @@
+{
+  "id": "48oy_aql",
+  "bosqich": {
+    "kod": "48oy",
+    "nomi": "4 yosh",
+    "oy": 48
+  },
+  "qita": "aql",
+  "sohalar": [
+    "Fikrlash",
+    "Nutq"
+  ],
+  "normal_holat": [
+    {
+      "matn": "To'rt va undan ko'p so'zli gaplar aytadi",
+      "asl_matn": "Says sentences with four or more words",
+      "soha": "Nutq",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Qo'shiq, ertak yoki bolalar she'ridan ba'zi so'zlarni aytadi",
+      "asl_matn": "Says some words from a song, story, or nursery rhyme",
+      "soha": "Nutq",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Kun davomida bo'lgan kamida bitta voqea haqida gapiradi, masalan: “Futbol o'ynadim”",
+      "asl_matn": "Talks about at least one thing that happened during her day, like “I played soccer.”",
+      "soha": "Nutq",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Oddiy savollarga javob beradi, masalan: “Kurtka nima uchun kerak?” yoki “Rangli qalam nima uchun kerak?”",
+      "asl_matn": "Answers simple questions like “What is a coat for?” or “What is a crayon for?”",
+      "soha": "Nutq",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Narsalarning bir nechta rangini aytadi",
+      "asl_matn": "Names a few colors of items",
+      "soha": "Fikrlash",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Yaxshi tanish ertakda keyin nima bo'lishini aytadi",
+      "asl_matn": "Tells what comes next in a well-known story",
+      "soha": "Fikrlash",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Kamida uchta tana qismi bor odam chizadi",
+      "asl_matn": "Draws a person with three or more body parts",
+      "soha": "Fikrlash",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 4 yoshga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi.",
+    "manba": [
+      "S01",
+      "S02"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "5 yoshda: eshitgan yoki o'zi to'qigan, kamida ikki voqeali hikoyani aytadi. Masalan, mushuk daraxtda qolib ketdi va o't o'chiruvchi uni qutqardi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "5 yoshda: kitob yoki ertakni o'qib yoki aytib berganingizdan keyin u haqidagi oddiy savollarga javob beradi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "5 yoshda: suhbatni uch martadan ko'p navbatma-navbat almashinuv bilan davom ettiradi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "5 yoshda: oddiy qofiyalarni ishlatadi yoki taniydi (masalan: tosh – bosh, qo'l – yo'l)",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "Maktabgacha boy nutq, fonologik ong va erta hisob — keyingi o'qish va matematikaning asosi. Kitob o'qib berish va son o'yinlari kabi oddiy uy mashg'ulotlari bu ko'nikmalarni sezilarli oshiradi.",
+    "manba": [
+      "S77",
+      "S92",
+      "S89"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "a_birinchi_tovush",
+      "nomi": "Birinchi tovush ovi",
+      "maqsad": "So'zning boshidagi tovushni eshitish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "«Men «m» bilan boshlanadigan narsani ko'ryapman…» — bola topadi (mashina, mushuk)",
+        "Uyda yoki yo'lda navbat bilan o'ynang",
+        "Harf nomini emas, tovushini ayting: «mmm»"
+      ],
+      "manba": [
+        "S92",
+        "S35"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_qofiya",
+      "nomi": "Qofiya o'yini",
+      "maqsad": "Fonologik ong (o'qishga tayyorgarlik)",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "«Tosh» — bunga o'xshash so'z ayt: bosh, qosh, osh",
+        "Bema'ni so'zlar ham mumkin: «gosh» — kulgili, lekin qofiya!",
+        "Qofiyali qisqa she'rlarni birga ayting va oxirgi so'zni bola topsin"
+      ],
+      "manba": [
+        "S92",
+        "S35",
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_son_yoli",
+      "nomi": "Son yo'li taxtasi",
+      "maqsad": "Son kattaligi, sanash",
+      "daqiqa": 15,
+      "materiallar": [
+        "1–10 raqamli taxta (chop etiladigan)",
+        "Zar yoki 1–2 strelka",
+        "2 ta figura"
+      ],
+      "qadamlar": [
+        "Navbat bilan zar tashlab, figurani oldinga suring",
+        "Har qadamda katakdagi raqamni ovoz chiqarib ayting: «4, 5»",
+        "Kim birinchi 10 ga yetsa — g'olib",
+        "Haftada 3–4 marta 15 daqiqadan; keyin 1–20 taxta"
+      ],
+      "manba": [
+        "S89"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_bogin",
+      "nomi": "Bo'g'in chapagi",
+      "maqsad": "So'zni bo'g'inlarga ajratish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "So'zni bo'g'inlab ayting va har bo'g'inga chapak chaling: «ma-shi-na» — 3 chapak",
+        "Bola o'z ismini, oila a'zolari ismini chapaklasin",
+        "Kim ko'proq bo'g'inli so'z topadi?"
+      ],
+      "manba": [
+        "S92",
+        "S39"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_hikoya",
+      "nomi": "Hikoyani davom ettir",
+      "maqsad": "Hikoya qilish, tasavvur",
+      "daqiqa": 10,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Siz bir gap boshlaysiz: «Bir kuni kichkina quyon…»",
+        "Bola keyingi gapni qo'shadi, keyin yana siz",
+        "Oxirida hikoyaga nom qo'ying, kattaroq bola rasmini chizsin"
+      ],
+      "manba": [
+        "S01",
+        "S39"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_tez_aytish",
+      "nomi": "Tez aytish",
+      "maqsad": "Talaffuz, fonologik ong",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Qisqa tez aytishni avval sekin, aniq ayting",
+        "Asta-sekin tezlashtiring",
+        "Kulgi bilan — xatoga tanbeh bermang"
+      ],
+      "manba": [
+        "S110"
+      ],
+      "milliy": true
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "48oy_aql_p1",
+      "nomi": "4 yosh kuzatuv varaqasi — Aql",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "CDC ko'nikmalarining o'zbekcha tarjimasi, belgilash katakchalari bilan. CDC/HHS logotipisiz; tarqatishdan oldin tarjima CDC ga yuboriladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "48oy_aql_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "6 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    },
+    {
+      "id": "48oy_aql_p3",
+      "nomi": "Harf–tovush kartalari",
+      "turi": "rasm_kartalar",
+      "tavsif": "Lotin alifbosidagi har bir harf, uning tovushi va shu tovush bilan boshlanadigan narsa rasmi",
+      "manba": [
+        "S92",
+        "S93"
+      ]
+    },
+    {
+      "id": "48oy_aql_p4",
+      "nomi": "Son yo'li taxtasi (1–10 va 1–20)",
+      "turi": "oyin_kartasi",
+      "tavsif": "Chiziqli son taxtasi o'yini uchun: raqamli kataklar, zar va figuralar",
+      "manba": [
+        "S89"
+      ]
+    },
+    {
+      "id": "48oy_aql_p5",
+      "nomi": "O'qish kundaligi",
+      "turi": "kundalik",
+      "tavsif": "Birga yoki mustaqil o'qilgan kitoblar, daqiqalar va bola yoqtirgan voqea",
+      "manba": [
+        "S107"
+      ]
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi 7 ta ko'nikmaning hammasi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring, 5 yosh ro'yxatini oching",
+      "manba": [
+        "S01"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir yoki bir nechta ko'nikma hali yo'q",
+      "harakat": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S01",
+        "S02"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (3 yosh) ko'nikmalari ham yo'q",
+      "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang; eshitish tekshiruvini ham so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_disleksiya",
+      "nomi": "O'qish va yozishdagi qiyinchilik (disleksiya belgilari)",
+      "izoh": "Disleksiya — aqlga bog'liq emas, tovush va harfni bog'lashdagi qiyinchilik; ko'pincha irsiy. Erta (bog'cha va 1-sinfda) yordam berilsa, natija ancha yaxshi.",
+      "qachon_shifokorga": "Maktabgacha: qofiyani sezmaydi, tanish she'rni yodlay olmaydi, ismidagi harflarni tanimaydi, oilada o'qish qiyinchiligi bor. 1-sinfda: oddiy so'zni tovushlab o'qiy olmaydi, harf va tovushni bog'lamaydi, o'qishdan qochadi — o'qituvchi, logoped va shifokor bilan gaplashing",
+      "manba": [
+        "S53",
+        "S92"
+      ]
+    },
+    {
+      "id": "p_eshitish2",
+      "nomi": "Eshitish pasayishi",
+      "izoh": "Nutq yoki o'qishdagi orqada qolish ba'zan eshitish muammosidan bo'ladi. 4, 5, 6 va 8 yoshda eshitish tekshiruvi tavsiya etiladi.",
+      "qachon_shifokorga": "Qayta-qayta so'raydi, televizorni baland qo'yadi, chaqirsangiz javob bermaydi, quloq og'rig'i yoki oqishi bor — shifokorga, eshitish tekshiruviga",
+      "manba": [
+        "S48",
+        "S37"
+      ]
+    },
+    {
+      "id": "p_sdvg",
+      "nomi": "Diqqat yetishmasligi va giperaktivlik belgilari",
+      "izoh": "Kichik bolalar tabiatan faol — tashxis faqat belgilar kamida 6 oy, uyda ham, bog'cha/maktabda ham bo'lsa qo'yiladi. 4–6 yoshda birinchi yordam — ota-onaning xulqni boshqarish treningi.",
+      "qachon_shifokorga": "Diqqatsizlik, tinim bilmaslik yoki impulsivlik o'qish, do'stlik yoki oilaviy hayotga doimiy xalaqit bersa — pediatrga; baholash uchun ota-ona va o'qituvchi so'rovnomalari ishlatiladi",
+      "manba": [
+        "S52"
+      ]
+    },
+    {
+      "id": "p_talaffuz",
+      "nomi": "Talaffuz xatolari",
+      "izoh": "5 yoshga kelib bolalar ko'p tillarda undoshlarning kamida 93% ini to'g'ri aytadi; «r», «sh», «s», «z», «l» kabi tovushlar eng kech o'zlashtiriladi. O'zbek tili uchun alohida me'yor tadqiqoti topilmadi.",
+      "qachon_shifokorga": "5 yoshda nutqi begona odamga ko'pincha tushunarsiz bo'lsa; 5–6 yoshda ko'p tovushlarni almashtirsa; 7 yoshda ham talaffuz xatolari qolsa; bola gapirishdan uyalsa yoki qochsa — logopedga",
+      "manba": [
+        "S51",
+        "S36"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_shaxmat",
+      "afsona": "Shaxmat yoki musiqa darslari bolaning aqlini (IQ) oshiradi",
+      "haqiqat": "Meta-tahlillar ko'rsatishicha, tadqiqot sifati nazorat qilinsa, musiqa va shaxmatning boshqa ko'nikmalarga (IQ, matematika) ta'siri juda kichik yoki yo'q (Sala va Gobet 2016, 2017, 2020). Ular qiziqarli va o'zi uchun qadrli mashg'ulot.",
+      "manba": [
+        "S96"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_uslub",
+      "afsona": "Bolani o'z «o'rganish uslubi» (vizual, audial) bo'yicha o'qitish kerak",
+      "haqiqat": "Bu g'oyani tasdiqlovchi to'g'ri tuzilgan tajriba topilmagan (Pashler 2008). Hamma bolalar uchun turli usullarni (ko'rish, eshitish, qo'l bilan qilish) birga qo'llash foydali.",
+      "manba": [
+        "S98"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_erta_oqish",
+      "afsona": "Qancha erta o'qishni o'rgansa, keyin shuncha yaxshi o'qiydi",
+      "haqiqat": "5 yoshda o'qishni boshlagan bolalar bilan 7 yoshda boshlaganlar ~10–11 yoshda tenglashgan (Suggate 2013). Maktabgacha eng muhimi — boy og'zaki nutq, kitob o'qib berish va fonologik o'yinlar, majburiy o'qitish emas.",
+      "manba": [
+        "S94"
+      ],
+      "dalil": "B"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_son_yoli",
+      "nomi": "Son yo'li (chiziqli son taxtasi o'yini)",
+      "muallif": "Robert Siegler, Geetha Ramani",
+      "goya": "1–10 raqamli, chapdan o'ngga chiziqli taxtada yurish sonlar kattaligini «his qilishga» yordam beradi.",
+      "dalil": "A",
+      "dalil_izoh": "RCT (Siegler va Ramani 2008): 4 seans × 15 daqiqa kam ta'minlangan bolalarning son taxminidagi farqini yo'qotgan; raqamsiz (rangli) taxta bunday natija bermagan, aylana taxta ham samarasiz (2009).",
+      "manba": [
+        "S89"
+      ]
+    },
+    {
+      "id": "mt_fonologik",
+      "nomi": "Fonologik ong va harf–tovush (fonika)",
+      "muallif": "Milliy o'qish paneli (AQSh) tadqiqotlari",
+      "goya": "O'qishdan oldin so'zlarni tovush va bo'g'inlarga ajratish va qo'shishni o'yin orqali o'rganish; keyin harf va tovushni tizimli bog'lash.",
+      "dalil": "A",
+      "dalil_izoh": "Milliy o'qish paneli meta-tahlili (Ehri 2001): tizimli fonika o'qishni o'rganishga yordam beradi, eng ko'p bog'cha va 1-sinfda. O'zbek imlosi tovushga yaqin, shuning uchun dekodlash tez o'zlashtirilishi kutiladi (shaffof imlolar misolida — Seymour 2003; o'zbek tilida alohida tadqiqot topilmadi).",
+      "manba": [
+        "S92",
+        "S93"
+      ]
+    },
+    {
+      "id": "mt_dialogik",
+      "nomi": "Dialogik o'qish (PEER va CROWD)",
+      "muallif": "Grover Whitehurst va hamk.",
+      "goya": "Kitobni faqat o'qib bermaysiz — u haqida bola bilan gaplashasiz: savol berasiz, javobini kengaytirasiz. Bola tinglovchidan hikoyachiga aylanadi.",
+      "dalil": "A",
+      "dalil_izoh": "Mol va hamk. (2008) meta-tahlili: so'z boyligiga ijobiy ta'sir, 2–3 yoshda kattaroq, 4–5 yoshda kichikroq. AAP dialogik o'qishni tavsiya qiladi.",
+      "manba": [
+        "S77",
+        "S107"
+      ]
+    },
+    {
+      "id": "mt_tools",
+      "nomi": "O'yin rejasi va tashqi yordamchilar (Tools of the Mind)",
+      "muallif": "Elena Bodrova, Deborah Leong (Vigotskiy nazariyasi)",
+      "goya": "O'yindan oldin reja tuzish, rollarni kelishish va «eslatuvchi belgilar» o'zini boshqarishni o'rgatadi.",
+      "dalil": "B",
+      "dalil_izoh": "Diamond 2007 (Science): ijro funksiyasiga ijobiy ta'sir; Blair va Raver 2014 (RCT): ijobiy; boshqa yirik sinovlarda natijalar aralash.",
+      "manba": [
+        "S88"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": {
+    "guruh": "Bog'cha, 4–5 yosh",
+    "natijalar": [
+      "Narsalarni 2–3 belgi bo'yicha guruhlaydi, o'lcham va miqdorni solishtiradi, geometrik shakllarni taniydi",
+      "10 ichida sanaydi va oddiy qo'shish-ayirishni bajaradi",
+      "Rasm yoki voqea bo'yicha hikoya tuzadi, ertakni davom ettiradi, so'zning birinchi tovushini eshitadi, bo'g'inlarni ajratadi",
+      "Oddiy tajribalarda qatnashadi, tabiatdagi o'zgarishlarni tushuntirishga harakat qiladi"
+    ],
+    "izoh": "O'zbekiston davlat talablari (2018) — bog'cha dasturi shu yosh oxirigacha intiladigan maqsadlar. Bu skrining me'yori emas: bandlardan biri bo'lmasa, bu kechikish degani emas.",
+    "manba": [
+      "S39"
+    ]
+  },
+  "tavsiya_kitob": {
+    "seriya": "Ilk kitobim (Polapon)",
+    "nomi": "tanlanadi",
+    "nega": "Yoshga mos, nomlash va suhbat uchun rasmli kitob — “kitob” mashg'ulotiga mos"
+  },
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/4-years.html"
+    },
+    {
+      "id": "S02",
+      "nomi": "Zubler va boshq., Pediatrics 2022 — ko'nikmalar metodologiyasi",
+      "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
+    },
+    {
+      "id": "S35",
+      "nomi": "ASHA: nutq va muloqot bosqichlari (4–5 yosh; bog'cha, 1- va 2-sinf)",
+      "url": "https://www.asha.org/public/developmental-milestones/communication-milestones-4-to-5-years/"
+    },
+    {
+      "id": "S36",
+      "nomi": "Healthwise: Milestones for 6-, 7- and 8-Year-Olds (HealthLinkBC, 2023)",
+      "url": "https://www.healthlinkbc.ca/healthwise/milestones-6-year-olds"
+    },
+    {
+      "id": "S37",
+      "nomi": "MedlinePlus: School-age children development",
+      "url": "https://medlineplus.gov/ency/article/002017.htm"
+    },
+    {
+      "id": "S39",
+      "nomi": "O'zbekiston: Ilk va maktabgacha yoshdagi bolalar rivojlanishiga qo'yiladigan davlat talablari (2018)",
+      "url": "https://www.unicef.org/uzbekistan/media/3761/file"
+    },
+    {
+      "id": "S48",
+      "nomi": "Bright Futures/AAP: profilaktik ko'riklar jadvali (Periodicity Schedule, 2025)",
+      "url": "https://downloads.aap.org/AAP/PDF/periodicity_schedule.pdf"
+    },
+    {
+      "id": "S51",
+      "nomi": "McLeod va Crowe, AJSLP 2018: 27 tilda undoshlarni o'zlashtirish",
+      "url": "https://doi.org/10.1044/2018_AJSLP-17-0100"
+    },
+    {
+      "id": "S52",
+      "nomi": "AAP: ADHD klinik qo'llanmasi (2019)",
+      "url": "https://doi.org/10.1542/peds.2019-2528"
+    },
+    {
+      "id": "S53",
+      "nomi": "Yale Center for Dyslexia & Creativity: Signs of Dyslexia",
+      "url": "https://www.dyslexia.yale.edu/couldyoubedyslexic.html"
+    },
+    {
+      "id": "S77",
+      "nomi": "Whitehurst va hamk. 1988; Mol va hamk. 2008 meta-tahlili — dialogik o'qish",
+      "url": "https://doi.org/10.1080/10409280701838603"
+    },
+    {
+      "id": "S88",
+      "nomi": "Tools of the Mind: Diamond va hamk., Science 2007; Blair va Raver, PLoS ONE 2014",
+      "url": "https://doi.org/10.1126/science.1151148"
+    },
+    {
+      "id": "S89",
+      "nomi": "Siegler va Ramani, Dev Sci 2008 (va 2009): chiziqli son taxtasi o'yini",
+      "url": "https://doi.org/10.1111/j.1467-7687.2008.00714.x"
+    },
+    {
+      "id": "S92",
+      "nomi": "Ehri va hamk., Rev Educ Res 2001: tizimli fonika (Milliy o'qish paneli meta-tahlili)",
+      "url": "https://doi.org/10.3102/00346543071003393"
+    },
+    {
+      "id": "S93",
+      "nomi": "Seymour, Aro, Erskine, Br J Psychol 2003: Yevropa imlolarida savod poydevori",
+      "url": "https://doi.org/10.1348/000712603321661859"
+    },
+    {
+      "id": "S94",
+      "nomi": "Suggate, Schaughency, Reese, ECRQ 2013: kech o'qishni boshlaganlar yetib oladi",
+      "url": "https://doi.org/10.1016/j.ecresq.2012.04.004"
+    },
+    {
+      "id": "S96",
+      "nomi": "Sala va Gobet: shaxmat (2016), musiqa (2017, 2020) meta-tahlillari",
+      "url": "https://doi.org/10.3758/s13421-020-01060-2"
+    },
+    {
+      "id": "S98",
+      "nomi": "Pashler va hamk., Psychol Sci Public Interest 2008: «o'rganish uslublari»",
+      "url": "https://doi.org/10.1111/j.1539-6053.2009.01038.x"
+    },
+    {
+      "id": "S107",
+      "nomi": "AAP Literacy Promotion (2014; 2024 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2024-069090"
+    },
+    {
+      "id": "S110",
+      "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
+      "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "Ko'nikmalar CDC (2022) dan; o'zbekcha tarjima tarqatishdan oldin CDC talablari bo'yicha CDC ga yuboriladi"
+    ]
+  }
+}

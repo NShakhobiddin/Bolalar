@@ -1,0 +1,57 @@
+# Konsepsiya
+
+## Kim uchun
+
+Asosiy auditoriya: 20–35 yoshli onalar. Oʻqishga vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Ilova sodda, chiroyli va koʻzni charchatmaydigan boʻlishi kerak.
+
+## Ona ilovani nima uchun ochadi
+
+| Savol | Ekran |
+|---|---|
+| Bugun nima qilay? | Bugun |
+| Bu normalmi? | Savol |
+| Biz qayerdamiz? | Oʻsish |
+
+Shuning uchun menyuda faqat shu uch band bor.
+
+## 1. Bugun
+
+Rasm: `dizayn/ekranlar/1-bugun-1.png`, `-2.png`, `-3.png`. Namuna: `dizayn/namuna-html/bugun.html`.
+
+- Kuniga bitta karta, uch varaq. Instagram «stories» kabi varaqlanadi.
+- Varaq tuzilishi: tepada uch boʻlakli chiziq va bola chipi, katta rasm, sariq yorliq, bitta jumla (30px), kulrang izoh, «Batafsil» va sariq «keyingi» tugmasi.
+- Varaqlar:
+  1. «Nima boʻlyapti»: shu yoshdagi bitta koʻnikma. Manba: `normal_holat`.
+  2. «Bugun sinab koʻring»: bitta mashgʻulotning bitta qadami va davomiyligi. Manba: `mashgulotlar`.
+  3. «Xavotir olmang»: bitta afsonaning rad etilishi. Manba: `afsonalar`.
+- Karta foni sohaning och rangi. Kun sohasi kunlar boʻyicha almashadi.
+- «Batafsil»: shu kartaning bazadagi toʻliq matni (hali chizilmagan).
+
+## 2. Savol
+
+Rasm: `dizayn/ekranlar/2-savol.png`. Namuna: `dizayn/namuna-html/savol.html`.
+
+- Sarlavha «Nima bezovta qilyapti?», qidiruv maydoni, shu yoshda koʻp soʻraladigan 6 ta tashvish (belgi va 1–2 soʻz).
+- Tashvish bosilganda javob kartasi: svetofor yorligʻi («Bu yoshda odatiy»), bitta jumla, ikki tugma: «Nima qilay?» va «Shifokorga qachon?».
+- Manba: `kartalar/kutubxona/muammolar.json` (`nomi`, `izoh`, `qachon_shifokorga`, `yosh`).
+- Tashvish yorliqlari onaning tilida yoziladi: bazada «Nutq kechikishi», ekranda «Gapirmaydi».
+
+## 3. Oʻsish
+
+Rasm: `dizayn/ekranlar/3-osish.png`. Namuna: `dizayn/namuna-html/osish.html`.
+
+- Yoʻl: tuxumdan katta polapongacha. Hozirgi bosqich katta va sariq doirada, oʻtgan va kelgusi bosqichlar xira.
+- Ostida «2 yoshda odatda» kartasi: koʻnikma va ikki tugma, «Ha» va «Hali yoʻq».
+- Natija bazadagi `svetofor` qoidasi bilan beriladi (yashil, sariq, qizil: `shart` va `harakat`).
+- Muhim: natija uchun shu yoshning barcha koʻnikmalari soʻralishi kerak. Rasmda uchtasi koʻrsatilgan, bu faqat koʻrinish. Qisman javobdan «hammasi joyida» degan xulosa chiqarilmaydi.
+
+## Ekrandan tashqari gʻoyalar
+
+- Bot har kuni kartani Telegramga yuboradi, bosilganda ilova ochiladi.
+- «Dadasiga yuborish»: kartani oilaga ulashish.
+- Har bosqichda shu yoshga mos Polapon kitobi tavsiyasi (bazada `tavsiya_kitob` maydoni bor, hozir boʻsh).
+- Kuzatuv varaqasini chop etish (bazada `chop_etiladigan`).
+
+## Hali chizilmagan
+
+Kirish va yosh tanlash, «Batafsil» sahifasi, javob kartasining «Nima qilay?» va «Shifokorga qachon?» holatlari, Oʻsish natijasi, tungi rejim, boʻsh va xato holatlar.

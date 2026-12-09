@@ -1,0 +1,485 @@
+{
+  "id": "84oy_jamiyat",
+  "bosqich": {
+    "kod": "84oy",
+    "nomi": "7 yosh",
+    "oy": 84
+  },
+  "qita": "jamiyat",
+  "sohalar": [
+    "Do'stlik",
+    "Muloqot",
+    "Munosabat"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Do'st orttiradi, ko'pincha o'z jinsidagi bolalar bilan",
+      "asl_matn": null,
+      "soha": "Do'stlik",
+      "manba": [
+        "S36"
+      ]
+    },
+    {
+      "matn": "Ba'zan guruhda o'ynaydi, lekin yolg'iz qolishga ham ehtiyoji bor",
+      "asl_matn": null,
+      "soha": "Do'stlik",
+      "manba": [
+        "S36"
+      ]
+    },
+    {
+      "matn": "Tengdoshlari uni qabul qilishi u uchun muhim",
+      "asl_matn": null,
+      "soha": "Munosabat",
+      "manba": [
+        "S37"
+      ]
+    },
+    {
+      "matn": "Suhbatda mavzudan chetga chiqmaydi va navbat bilan gapiradi",
+      "asl_matn": null,
+      "soha": "Muloqot",
+      "manba": [
+        "S35"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "6 yoshdan keyin CDC'da «75% bolalar» ro'yxati yo'q. Bu yerdagilar — 7 yoshdagi ko'pchilik bolalarda kuzatiladigan tipik ko'nikmalar (pediatrlar ko'rib chiqqan manbalar). Bu sinov emas: bolalar bu yoshda ancha farq qiladi. Lekin bir nechta band yo'q bo'lsa, avval bilganini yo'qotsa yoki o'qituvchi xavotir bildirsa — shifokor bilan gaplashing, kutib turmang.",
+    "manba": [
+      "S35",
+      "S36",
+      "S37"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "8 yoshda: do'stlari bilan bo'lishni yoqtiradi; ularning fikri muhim bo'lib boradi, tengdosh bosimi paydo bo'lishi mumkin",
+      "manba": [
+        "S36"
+      ]
+    },
+    {
+      "matn": "8 yoshda: guruh mashg'ulotlarida (to'garak, sport jamoasi) o'zini xavfsiz his qiladi",
+      "manba": [
+        "S36"
+      ]
+    },
+    {
+      "matn": "8 yoshda: o'zi tuzishda qatnashgan qoidalarga ko'proq amal qiladi",
+      "manba": [
+        "S36"
+      ]
+    },
+    {
+      "matn": "8 yoshda: pulga qiziqadi — yig'ish yoki topish rejalarini tuzadi",
+      "manba": [
+        "S36"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "Tengdoshlar qabul qilishi va do'stlik bolaning maktabdagi farovonligiga kuchli ta'sir qiladi; uy yumushlari va qoidalarni birga tuzish mas'uliyat va mustaqillikni oshiradi.",
+    "manba": [
+      "S38",
+      "S37",
+      "S36"
+    ],
+    "dalil": "B"
+  },
+  "mashgulotlar": [
+    {
+      "id": "j_tejash",
+      "nomi": "Tejash idishi",
+      "maqsad": "Pul tushunchasi, kutish, maqsad qo'yish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Uchta shaffof idish: «sarflash», «yig'ish», «yordam»"
+      ],
+      "qadamlar": [
+        "Bolaga kichik pul bering (masalan, uy yumushi uchun emas, o'rganish uchun)",
+        "Uch idishga bo'lsin",
+        "Yig'ish idishiga maqsad (rasm) yopishtiring va to'lishini kuzating"
+      ],
+      "manba": [
+        "S36",
+        "S38"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_oila_kengash",
+      "nomi": "Oilaviy kengash",
+      "maqsad": "Qoidalarni birga tuzish, muzokara",
+      "daqiqa": 15,
+      "materiallar": [
+        "Qog'oz va qalam"
+      ],
+      "qadamlar": [
+        "Haftada bir marta oila yig'iladi",
+        "Bitta masala: masalan, ekran vaqti yoki uy yumushlari",
+        "Har kim fikr aytadi, birga qoida yoziladi va ilinadi"
+      ],
+      "manba": [
+        "S36",
+        "S38"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_qoshilish",
+      "nomi": "O'yinga qo'shilishni mashq qilish",
+      "maqsad": "Do'st orttirish ko'nikmasi",
+      "daqiqa": 10,
+      "materiallar": [
+        "Qo'g'irchoqlar"
+      ],
+      "qadamlar": [
+        "Qo'g'irchoqlar bilan sahna: bolalar o'ynayapti, yangi bola qo'shilmoqchi",
+        "Birga mashq qiling: avval kuzatish, keyin «Men ham o'ynasam bo'ladimi?» deb so'rash",
+        "«Yo'q» desa nima qilish kerak — boshqa bola yoki boshqa o'yin"
+      ],
+      "manba": [
+        "S36",
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_muammo_yech",
+      "nomi": "Muammoni birga yechamiz",
+      "maqsad": "Muzokara, hamdardlik",
+      "daqiqa": 10,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Tinch vaqtda muammoni ayting: «Ertalab kiyinish qiyin bo'lyapti»",
+        "Bolaning fikrini so'rang va tinglang",
+        "O'z xavotiringizni ayting, keyin ikkalangizga mos yechim topib, bir hafta sinang"
+      ],
+      "manba": [
+        "S117"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_uy_yumush",
+      "nomi": "Yoshga mos uy yumushlari",
+      "maqsad": "Mas'uliyat, o'ziga ishonch",
+      "daqiqa": 10,
+      "materiallar": [
+        "Yumushlar jadvali (chop etiladigan)"
+      ],
+      "qadamlar": [
+        "4–5 yosh: o'yinchoqni yig'ishtirish, paypoq juftlash, dasturxonga qoshiq qo'yish",
+        "6–8 yosh: dasturxonni yozish va yig'ish, gul sug'orish, karavotni yig'ish",
+        "Jadvalda belgilang; mukammallik emas, harakat muhim"
+      ],
+      "manba": [
+        "S01",
+        "S38"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_bekinmachoq",
+      "nomi": "Bekinmachoq",
+      "maqsad": "Qoidalar, sanash, fazoviy fikrlash",
+      "daqiqa": 15,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Biri ko'zini yumib 10 (yoki 20) gacha sanaydi, qolganlar bekinadi",
+        "Izlovchi topgach, keyingi izlovchi bo'ladi",
+        "Xavfsiz joylarni oldindan kelishib oling"
+      ],
+      "manba": [
+        "S110",
+        "S01"
+      ],
+      "milliy": true,
+      "xavfsizlik": "Muzlatkich, sandiq, mashina yukxonasiga bekinish mumkin emas"
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "84oy_jamiyat_p1",
+      "nomi": "7 yosh kuzatuv varaqasi — Jamiyat",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "Tipik ko'nikmalar ro'yxati, belgilash katakchalari va o'qituvchi izohi uchun joy bilan (skrining vositasi emas)",
+      "manba": [
+        "S35",
+        "S36",
+        "S37"
+      ]
+    },
+    {
+      "id": "84oy_jamiyat_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "6 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    },
+    {
+      "id": "84oy_jamiyat_p3",
+      "nomi": "Ertalabki va kechki tartib — rasmli jadval",
+      "turi": "jadval",
+      "tavsif": "Kiyinish, yuvinish, uxlashga tayyorlanish bosqichlari rasmlarda"
+    },
+    {
+      "id": "84oy_jamiyat_p4",
+      "nomi": "Uy yumushlari jadvali",
+      "turi": "stiker_chart",
+      "tavsif": "Yoshga mos yumushlar va hafta kunlari bo'yicha stiker katakchalari",
+      "manba": [
+        "S01",
+        "S38"
+      ]
+    },
+    {
+      "id": "84oy_jamiyat_p5",
+      "nomi": "Oilaviy kengash varag'i",
+      "turi": "jadval",
+      "tavsif": "Birga tuzilgan qoidalar va kelishuvlar uchun",
+      "manba": [
+        "S36"
+      ]
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Ro'yxatdagi ko'nikmalarning ko'pchiligi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring, 8 yosh ro'yxatini oching",
+      "manba": [
+        "S35",
+        "S36",
+        "S37"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir nechta ko'nikma hali yo'q yoki o'qituvchi xavotir bildirdi",
+      "harakat": "Bu tashxis emas. Shifokor va o'qituvchi bilan gaplashing; nutq yoki o'qish bo'lsa — ko'rish va eshitishni tekshirtiring. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S48",
+        "S35",
+        "S36",
+        "S37"
+      ]
+    },
+    "qizil": {
+      "shart": "Do'sti umuman yo'q va bundan qiynaladi; bulling belgilari; haftalab maktabga borishdan qochadi; avval bilgan ijtimoiy ko'nikmalarni yo'qotdi",
+      "harakat": "O'qituvchi va shifokor yoki bolalar psixologi bilan gaplashing — kutib turmang",
+      "manba": [
+        "S59",
+        "S56",
+        "S37"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_maktab_istamaslik",
+      "nomi": "Maktab yoki bog'chaga borishni istamaslik",
+      "izoh": "Yangi joyga moslashish odatiy qiyinchilik. Lekin uzoq davom etsa, sabab xavotir, bulling, o'qishdagi qiyinchilik yoki tana muammosi bo'lishi mumkin.",
+      "qachon_shifokorga": "Bir necha hafta davomida maktabdan qochsa, ertalab tez-tez og'riq shikoyati bo'lsa, ko'p yig'lasa — o'qituvchi va shifokor bilan gaplashing",
+      "manba": [
+        "S56",
+        "S59",
+        "S37"
+      ]
+    },
+    {
+      "id": "p_dostsizlik",
+      "nomi": "Do'st topishdagi qiyinchilik",
+      "izoh": "Ba'zi bolalar tabiatan uyatchan — bu kasallik emas. Kichik guruhda o'yin, oldindan mashq qilish va bitta do'st bilan uchrashuvlar yordam beradi.",
+      "qachon_shifokorga": "Umuman do'sti bo'lmasa va bundan qiynalsa, boshqalar bilan o'ynashga qiziqmasa, ijtimoiy ko'nikmalar yo'qolsa yoki bulling belgilari bo'lsa — shifokor yoki psixologga",
+      "manba": [
+        "S37",
+        "S36"
+      ]
+    },
+    {
+      "id": "p_bulling",
+      "nomi": "Bulling (tazyiq)",
+      "izoh": "Ko'p bolalar uyat yoki qo'rquv tufayli aytmaydi. Belgilar: tushuntirib bo'lmaydigan jarohat, yo'qolgan yoki buzilgan buyumlar, tez-tez bosh/qorin og'rig'i, maktabga borgisi kelmasligi, do'stlarning yo'qolishi, uyqu va ishtahaning o'zgarishi.",
+      "qachon_shifokorga": "Bulling belgilari bo'lsa — xotirjam gaplashing («sening aybing emas»), o'qituvchi va maktab rahbariyatiga ayting; tajovuzkorning ota-onasi bilan o'zingiz to'qnashmang; bola qayg'uli, umidsiz bo'lsa — psixologga",
+      "manba": [
+        "S59"
+      ]
+    },
+    {
+      "id": "p_yolgon",
+      "nomi": "Yolg'on gapirish",
+      "izoh": "Yolg'on — fikrlash rivojlanishining odatiy bosqichi: bola boshqalar boshqacha o'ylashini tushuna boshlaydi. Qattiq jazo yolg'onni kamaytirmaydi, aksincha ko'paytirishi mumkin. Rostgo'ylikni maqtang, o'zingiz namuna bo'ling, «yolg'onchi» deb tamg'a bosmang.",
+      "qachon_shifokorga": "Yolg'on juda tez-tez, o'g'irlik, tajovuz yoki boshqa xulq muammolari bilan birga bo'lsa — bolalar psixologiga",
+      "manba": [
+        "S58"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_yolgonchi",
+      "afsona": "Yolg'on gapirgan bola — yomon bola bo'lib o'sadi",
+      "haqiqat": "Kichik bolalarda yolg'on — fikrlash rivojlanishining odatiy belgisi (Talwar va Lee 2008). Qattiq jazolanadigan muhitda bolalar ko'proq va mohirroq yolg'on gapirgan (Talwar va Lee 2011).",
+      "manba": [
+        "S58"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_urish",
+      "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "manba": [
+        "S67",
+        "S68"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_oqibat",
+      "nomi": "Tabiiy va mantiqiy oqibatlar",
+      "muallif": "Dalillangan ota-ona dasturlari",
+      "goya": "Oqibat xulqqa bog'liq, qisqa va hurmatli bo'lsa, bola sabab-oqibatni o'rganadi.",
+      "dalil": "A",
+      "dalil_izoh": "154 RCT meta-tahlili (Leijten 2019): maqtov va tabiiy/mantiqiy oqibatlar — ta'siri kuchliroq bo'lgan dastur komponentlari.",
+      "manba": [
+        "S69"
+      ]
+    },
+    {
+      "id": "mt_incredible",
+      "nomi": "«Tarbiya piramidasi» (Incredible Years)",
+      "muallif": "Carolyn Webster-Stratton",
+      "goya": "Piramida asosi — o'yin va diqqat, keyin maqtov va rag'bat, keyin aniq qoidalar; eng tepada — kamroq ishlatiladigan e'tiborsiz qoldirish, time-out va oqibatlar.",
+      "dalil": "A",
+      "dalil_izoh": "50 tadqiqot meta-tahlili (Menting 2013): buzg'unchi xulqqa o'rtacha ta'sir d=0,27; xulqi og'irroq bolalarda ta'sir kattaroq.",
+      "manba": [
+        "S70"
+      ]
+    },
+    {
+      "id": "mt_kazdin",
+      "nomi": "ABC va «ijobiy qarama-qarshi»",
+      "muallif": "Alan Kazdin (Yel universiteti)",
+      "goya": "Yomon xulqni to'xtatish uchun uning o'rnini bosadigan yaxshi xulqni o'rgatish va mashq qildirish.",
+      "dalil": "A",
+      "dalil_izoh": "Ota-onani xulqni boshqarishga o'rgatish (PMT) — eng ko'p o'rganilgan yondashuvlardan (Kazdin 1997); ijobiy rag'batlantirish va maqtov komponentlari kuchliroq ta'sir bilan bog'liq (Leijten 2019).",
+      "manba": [
+        "S87",
+        "S69"
+      ]
+    },
+    {
+      "id": "mt_cps",
+      "nomi": "Hamkorlikda muammo yechish (CPS)",
+      "muallif": "Ross Greene (psixolog)",
+      "goya": "«Bola qila olsa, yaxshi qiladi»: yomon xulq orqasida yetishmayotgan ko'nikma yoki hal qilinmagan muammo turadi.",
+      "dalil": "B",
+      "dalil_izoh": "Qarshilik ko'rsatuvchi bolalar bo'yicha RCT'da (Ollendick va Greene 2016) ota-ona xulq treningi bilan teng natija.",
+      "manba": [
+        "S117"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/2-months.html"
+    },
+    {
+      "id": "S35",
+      "nomi": "ASHA: nutq va muloqot bosqichlari (4–5 yosh; bog'cha, 1- va 2-sinf)",
+      "url": "https://www.asha.org/public/developmental-milestones/communication-milestones-4-to-5-years/"
+    },
+    {
+      "id": "S36",
+      "nomi": "Healthwise: Milestones for 6-, 7- and 8-Year-Olds (HealthLinkBC, 2023)",
+      "url": "https://www.healthlinkbc.ca/healthwise/milestones-6-year-olds"
+    },
+    {
+      "id": "S37",
+      "nomi": "MedlinePlus: School-age children development",
+      "url": "https://medlineplus.gov/ency/article/002017.htm"
+    },
+    {
+      "id": "S38",
+      "nomi": "CDC Positive Parenting Tips: Middle Childhood (6–8 yosh), 2024",
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/middle-childhood-6-8-years.html"
+    },
+    {
+      "id": "S48",
+      "nomi": "Bright Futures/AAP: profilaktik ko'riklar jadvali (Periodicity Schedule, 2025)",
+      "url": "https://downloads.aap.org/AAP/PDF/periodicity_schedule.pdf"
+    },
+    {
+      "id": "S56",
+      "nomi": "CDC: Anxiety and Depression in Children",
+      "url": "https://www.cdc.gov/children-mental-health/about/about-anxiety-and-depression-in-children.html"
+    },
+    {
+      "id": "S58",
+      "nomi": "Talwar va Lee, Child Dev 2008 va 2011: bolalarda yolg'on",
+      "url": "https://doi.org/10.1111/j.1467-8624.2008.01164.x"
+    },
+    {
+      "id": "S59",
+      "nomi": "StopBullying.gov: Warning Signs for Bullying",
+      "url": "https://www.stopbullying.gov/bullying/warning-signs"
+    },
+    {
+      "id": "S67",
+      "nomi": "Gershoff va Grogan-Kaylor, J Fam Psychol 2016: urish va bola natijalari meta-tahlili",
+      "url": "https://doi.org/10.1037/fam0000191"
+    },
+    {
+      "id": "S68",
+      "nomi": "AAP: Effective Discipline to Raise Healthy Children (2018)",
+      "url": "https://doi.org/10.1542/peds.2018-3112"
+    },
+    {
+      "id": "S69",
+      "nomi": "Leijten va hamk., JAACAP 2019: ota-ona dasturlari komponentlari meta-tahlili",
+      "url": "https://doi.org/10.1016/j.jaac.2018.07.900"
+    },
+    {
+      "id": "S70",
+      "nomi": "Menting va hamk., Clin Psychol Rev 2013: Incredible Years meta-tahlili",
+      "url": "https://doi.org/10.1016/j.cpr.2013.07.006"
+    },
+    {
+      "id": "S87",
+      "nomi": "Kazdin, JAACAP 1997: Parent Management Training",
+      "url": "https://doi.org/10.1097/00004583-199710000-00016"
+    },
+    {
+      "id": "S110",
+      "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
+      "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+    },
+    {
+      "id": "S117",
+      "nomi": "Ollendick, Greene va hamk., J Clin Child Adolesc Psychol 2016: CPS va PMT RCT",
+      "url": "https://doi.org/10.1080/15374416.2015.1004681"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "6–8 yosh ko'nikmalari tipik ro'yxat (Healthwise, MedlinePlus, ASHA, CDC) — o'z so'zimiz bilan; skrining me'yori emas"
+    ]
+  }
+}

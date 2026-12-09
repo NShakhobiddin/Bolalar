@@ -1,0 +1,64 @@
+# Bola rivojlanishi — kartalar to'plami v0.3 (qoralama)
+
+80 ta karta: 16 ta yosh nuqtasi × 5 ta qit'a, tug'ilgandan 8 yoshgacha.
+
+- **Yosh nuqtalari:** yangi tug'ilgan (0–1 oy), 2, 4, 6, 9, 12, 15, 18 oy, 2 yosh, 2,5 yosh, 3, 4, 5, 6, 7, 8 yosh.
+- **Qit'alar:** tana, aql, qalb, jamiyat, muhit.
+
+## v0.3 da nima yangi
+
+- 4–8 yosh uchun 25 ta yangi karta va 85 ta yangi ko'nikma.
+- 160 ta o'yin va mashg'ulot (74 tasi yangi), shu jumladan 18 ta o'zbek milliy o'yin va an'ana (12 tasi yangi, xavfsizlik izohi bilan).
+- 41 ta metod: mashhur kitoblar, pediatrlar va dalillangan ota-ona dasturlari, har biri A/B/C dalil darajasi bilan.
+- 48 ta muammo (23 tasi yangi) va 33 ta afsona (18 tasi yangi).
+- O'zbekiston davlat talablari (2018) bo'yicha bog'cha dasturi maqsadlari — kartada alohida bo'lim.
+- 119 ta manba (S01–S119); ilmiy maqolalar DOI havolasi bilan.
+- `Dalillar_sharhi_v0.3.md` — har bir bo'lim qaysi dalilga tayanishi, bahsli joylar va mutaxassis tekshiradigan joylar.
+
+## Tuzilma
+
+| Fayl | Nima |
+|---|---|
+| `karta_shablon.schema.json` | Har bir karta mos kelishi kerak bo'lgan JSON sxema (v0.3) |
+| `kartalar/<oy>oy_<qita>.json` | Bitta karta, masalan `72oy_aql.json` (6 yosh, aql) |
+| `kartalar/kartalar_hammasi.json` | 80 ta kartaning hammasi bitta faylda |
+| `kartalar/kutubxona/mashgulotlar.json` | 160 ta o'yin va mashg'ulot: yosh oralig'i, qit'alar, qadamlar, xavfsizlik |
+| `kartalar/kutubxona/metodlar.json` | 41 ta metod: g'oya, qadamlar, dalil darajasi va izohi, ehtiyot |
+| `kartalar/kutubxona/muammolar.json` | 48 ta muammo: izoh va «qachon shifokorga» |
+| `kartalar/kutubxona/afsonalar.json` | 33 ta afsona va dalil |
+| `kartalar/kutubxona/ozbekiston_dasturi.json` | Davlat talablari (2018): 3–4, 4–5, 5–6, 6–7 yosh guruhlari |
+| `kartalar/kutubxona/manbalar.json` | 119 ta manba: havola, foydalanish sharti, holat |
+| `Bola_rivojlanishi_bilim_bazasi_0-8.xlsx` | Hammasi jadval ko'rinishida (oflayn nusxa) |
+| `Dalillar_sharhi_v0.3.md` | Dalillar sharhi |
+
+## Karta qanday yig'ilgan
+
+| Bo'lim | Qayerdan olingan |
+|---|---|
+| Ko'nikmalar, 2 oy – 5 yosh | CDC "Learn the Signs. Act Early" (2022): bolalarning kamida 75% i shu yoshda qiladigan ko'nikmalar, asl inglizcha matni bilan |
+| Ko'nikmalar, 6–8 yosh | CDC'da ro'yxat yo'q. Healthwise, MedlinePlus, ASHA va CDC 6–8 bo'yicha tipik ko'nikmalar, o'z so'zimiz bilan. Skrining me'yori emas |
+| Yangi tug'ilgan | AAP HealthyChildren |
+| Muhit kartalari | Ko'nikma emas, shu yoshdagi rasmiy tavsiyalar: WHO, AAP, AASM, CDC |
+| Svetofor, 6–8 yosh | Ko'nikma soniga emas, aniq qizil belgilarga tayanadi: ko'nikmani yo'qotish, tushunarsiz nutq, o'qishdagi qiyinchilik, o'ziga zarar, erta balog'at |
+| Mashg'ulotlar, muammolar, afsonalar, metodlar | Kutubxonalardan yosh oralig'i bo'yicha avtomatik tanlangan: yoshga xos va kam ishlatilganlari oldin, milliy o'yin bo'lsa bittasi albatta |
+
+Har bir fakt `manba` maydoni orqali manbalar ro'yxatidagi ID ga bog'langan. Manbasiz fakt kartaga kirmaydi.
+
+**Dalil darajasi:** A — rasmiy tavsiya yoki RCT meta-tahlili; B — alohida tadqiqot yoki aralash natijalar; C — kitob yoki ekspert fikri.
+
+## Holat
+
+Hamma kartalar hali **qoralama**. Ilovaga chiqarishdan oldin:
+
+1. Pediatr, bolalar psixologi va logoped tekshiradi; holatni bilim bazasi jadvalidagi "Kartalar" varag'ida belgilang.
+2. CDC ko'nikmalarining tarjimasi tarqatishdan oldin ActEarly@cdc.gov ga yuboriladi; CDC/HHS logotiplari ishlatilmaydi.
+3. Healthwise, ASHA va AAP matnlari ko'chirilmagan, o'z so'zimiz bilan berilgan; ularni ham shunday saqlang.
+4. Milliy o'yinlar qoidalari etnograf va jismoniy tarbiya mutaxassisi bilan, davlat talablari bandlari esa hujjatning aniq matni bilan tekshiriladi.
+5. Ochiq savollar pediatr bilan hal qilinadi: o'zbek beshigi va xavfsiz uyqu; 12–23 oylik bolaga qanday sut berish; o'zbek tili uchun talaffuz me'yorlari.
+
+## Ilovada ishlatish
+
+- Ilova `kartalar_hammasi.json` faylini yuklaydi; yosh bo'yicha `bosqich.oy`, bo'lim bo'yicha `qita` maydoni.
+- Svetofor uch darajali: `yashil`, `sariq`, `qizil`.
+- `metodlar` va `ozbekiston_dasturi` — ixtiyoriy maydonlar; `ozbekiston_dasturi` 3–7 yosh kartalarida bor.
+- Tibbiy savollarga AI maslahatchi faqat shu kartalar va manbalardan javob beradi. Javob topilmasa, "shifokorga murojaat qiling" deydi.

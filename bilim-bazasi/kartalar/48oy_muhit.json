@@ -1,0 +1,571 @@
+{
+  "id": "48oy_muhit",
+  "bosqich": {
+    "kod": "48oy",
+    "nomi": "4 yosh",
+    "oy": 48
+  },
+  "qita": "muhit",
+  "sohalar": [
+    "Uyqu",
+    "Xavfsizlik",
+    "Ekran",
+    "Ovqatlanish",
+    "Harakat",
+    "Ko'riklar"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Uyqu: kuniga 10–13 soat (kunduzgi bilan); yotishdan 1–2 soat oldin ekran yo'q, yotoqxonada ekran yo'q",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S05",
+        "S01"
+      ]
+    },
+    {
+      "matn": "Harakat: kuniga kamida 180 daqiqa turli faollik, shundan kamida 60 daqiqasi o'rta-yuqori intensivlikda; bir martada 1 soatdan ko'p o'tirmaslik",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S04"
+      ]
+    },
+    {
+      "matn": "Ekran: kuniga 1 soatgacha sifatli bolalar dasturi, katta odam bilan birga",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S01",
+        "S114"
+      ]
+    },
+    {
+      "matn": "Avtokreslo: kamarli o'rindiq maksimal chegaragacha, keyin buster; 13 yoshgacha orqa o'rindiq",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S42"
+      ]
+    },
+    {
+      "matn": "Tish: no'xatdek ftorli pasta, kuniga 2 marta, katta odam yordamida",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S45"
+      ]
+    },
+    {
+      "matn": "Ko'rish (har yili) va eshitish tekshiruvi",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S48"
+      ]
+    },
+    {
+      "matn": "Suv: kichik bola suv yonida — qo'l yetadigan masofada nazorat; suzish darslari",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S43"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu karta bolaning ko'nikmasi emas — shu yoshdagi rasmiy tavsiyalar (WHO, AAP, CDC). Ularni bajarish bolaning rivojlanishi uchun muhit yaratadi.",
+    "manba": [
+      "S41",
+      "S114"
+    ]
+  },
+  "keyingi_bosqich": [],
+  "nega_muhim": {
+    "matn": "Bu yoshda asosiy xavf — jarohatlar (yo'l, suv, yiqilish): avtokreslo, nazorat va qoidalar hayot saqlaydi. Uyqu va ekran tartibi xulq va diqqatga bevosita ta'sir qiladi.",
+    "manba": [
+      "S42",
+      "S43",
+      "S05"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "m_ism_raqam",
+      "nomi": "Ism, telefon va favqulodda raqamlar",
+      "maqsad": "Adashganda yordam topish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Telefon raqami yozilgan kartochka"
+      ],
+      "qadamlar": [
+        "To'liq ismi, ota-onasining ismi va telefon raqamini qo'shiq qilib yodlang",
+        "Adashsa — kassir yoki bolali onadan yordam so'rashni rolli o'yinda mashq qiling",
+        "103 (tez yordam) va 112 ni o'rgating: qachon qo'ng'iroq qilinadi"
+      ],
+      "manba": [
+        "S01",
+        "S65"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_ichimlik",
+      "nomi": "Suv — asosiy ichimlik",
+      "maqsad": "Tish va vazn salomatligi",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Chanqoqqa — suv, ovqatda — sut",
+        "Sharbat: 4–6 yoshda kuniga 120–180 ml dan ko'p emas, 7 yoshdan 240 ml dan ko'p emas; butun meva afzal",
+        "Gazli va shirin ichimliklarni uyda saqlamang"
+      ],
+      "manba": [
+        "S46"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_ochiq_havo",
+      "nomi": "Kuniga ochiq havoda o'yin",
+      "maqsad": "Ko'z salomatligi, faollik",
+      "daqiqa": 60,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Har kuni kamida 1–2 soat ochiq havoda",
+        "Kitob va ekran bilan uzoq ishlaganda tanaffus",
+        "Ko'rish tekshiruvini o'z vaqtida o'tkazing"
+      ],
+      "manba": [
+        "S47"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_skrining2",
+      "nomi": "Ko'rish va eshitish tekshiruvlari",
+      "maqsad": "Muammoni erta aniqlash",
+      "daqiqa": 30,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "3–5 yoshda har yili ko'rishni tekshirtiring; keyin 6 va 8 yoshda",
+        "4, 5, 6 va 8 yoshda eshitish tekshiruvi",
+        "Nutqi yoki o'qishi orqada qolsa — avval eshitishni tekshirtiring"
+      ],
+      "manba": [
+        "S48",
+        "S37"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_yol",
+      "nomi": "Yo'l xavfsizligi",
+      "maqsad": "Transport jarohatlarining oldini olish",
+      "daqiqa": 10,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Yo'ldan faqat katta odam bilan qo'l ushlab o'tish; svetofor va o'tish joyini birga o'rganing",
+        "Velosipedda doim dubulg'a",
+        "6–8 yoshda ham maktabga yo'lda kattalar nazorati — xavfsiz yo'nalishni birga tanlang"
+      ],
+      "manba": [
+        "S38",
+        "S37"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_ekranreja",
+      "nomi": "Oilaviy ekran rejasi",
+      "maqsad": "Ekran vaqtini boshqarish",
+      "daqiqa": 15,
+      "materiallar": [
+        "Oilaviy ekran qoidalari varag'i (chop etiladi)"
+      ],
+      "qadamlar": [
+        "Kuniga ko'pi bilan 1 soat sifatli kontent, kattalar bilan birga",
+        "Yotoqxonada, ovqat paytida va yotishdan 1 soat oldin ekran yo'q",
+        "Ekran o'rniga: kitob, o'yin, ochiq havo"
+      ],
+      "manba": [
+        "S08",
+        "S04"
+      ],
+      "milliy": false
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "48oy_muhit_p1",
+      "nomi": "Kun tartibi jadvali",
+      "turi": "jadval",
+      "tavsif": "Uyqu, ovqat, o'yin vaqtlari — devorga ilish uchun",
+      "manba": [
+        "S05",
+        "S41"
+      ]
+    },
+    {
+      "id": "48oy_muhit_p2",
+      "nomi": "Uy xavfsizligi tekshiruv ro'yxati",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "Xonama-xona tekshirish: dori, kimyo, rozetka, zina, mayda narsalar",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "48oy_muhit_p3",
+      "nomi": "Bo'g'ilish xavfi bor ovqatlar — oshxona varag'i",
+      "turi": "jadval",
+      "tavsif": "Nimani bermaslik va qanday to'g'rash kerak",
+      "manba": [
+        "S14"
+      ]
+    },
+    {
+      "id": "48oy_muhit_p4",
+      "nomi": "Oilaviy media reja varag'i",
+      "turi": "jadval",
+      "tavsif": "Ekransiz joylar va vaqtlar, kunlik chegaralar, kattalar uchun ham qoidalar",
+      "manba": [
+        "S114"
+      ]
+    },
+    {
+      "id": "48oy_muhit_p5",
+      "nomi": "Avtokreslo bosqichlari varag'i",
+      "turi": "jadval",
+      "tavsif": "Orqaga qaragan → kamarli → buster → avtomobil kamari; o'tish shartlari",
+      "manba": [
+        "S42"
+      ]
+    },
+    {
+      "id": "48oy_muhit_p6",
+      "nomi": "Favqulodda raqamlar va ism-telefon kartochkasi",
+      "turi": "rasm_kartalar",
+      "tavsif": "103, 112 va ota-ona telefoni; bolaning ryukzagiga solish uchun",
+      "manba": [
+        "S65"
+      ]
+    },
+    {
+      "id": "48oy_muhit_p7",
+      "nomi": "Suv xavfsizligi qoidalari varag'i",
+      "turi": "jadval",
+      "tavsif": "Suv qo'riqchisi, teginish nazorati, qutqaruv kamzuli",
+      "manba": [
+        "S43"
+      ]
+    },
+    {
+      "id": "48oy_muhit_p8",
+      "nomi": "Ko'rish, eshitish va tish ko'riklari kalendari",
+      "turi": "jadval",
+      "tavsif": "Yosh bo'yicha qachon qaysi tekshiruv",
+      "manba": [
+        "S48",
+        "S45"
+      ]
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi tavsiyalar bajarilmoqda",
+      "harakat": "Shunday davom eting",
+      "manba": [
+        "S41"
+      ]
+    },
+    "sariq": {
+      "shart": "Ba'zilarini bajarish qiyin bo'lmoqda",
+      "harakat": "Bittadan boshlang; uyqu, ovqat yoki ekran bo'yicha savol bo'lsa — shifokor bilan maslahatlashing",
+      "manba": [
+        "S114",
+        "S05"
+      ]
+    },
+    "qizil": {
+      "shart": "Isitma 40°C dan qayta-qayta oshsa yoki 3 kundan (72 soat) uzoq davom etsa; isitma tushgach ham bola juda kasal ko'rinsa; bo'yin qotishi, kuchli bosh og'rig'i, nafas qiynalishi, tushunarsiz toshma yoki tutqanoq; bo'g'ilish yoki zaharlanish belgilari",
+      "harakat": "Darhol shifokorga; tutqanoq, nafas qiynalishi yoki bo'g'ilishda — tez yordam (103 yoki 112)",
+      "manba": [
+        "S119",
+        "S14",
+        "S65"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_yol",
+      "nomi": "Yo'l-transport jarohatlari",
+      "izoh": "Avtohalokatlar maktab yoshidagi bolalarning tasodifiy o'limining asosiy sabablaridan. To'g'ri avtokreslo va kamar — eng kuchli himoya.",
+      "qachon_shifokorga": "Har qanday avtohalokatdan keyin bola tekshiruvdan o'tsin; bosh jarohati, qusish, uyquchanlik bo'lsa — darhol 103 yoki 112",
+      "manba": [
+        "S42",
+        "S38"
+      ]
+    },
+    {
+      "id": "p_ekran2",
+      "nomi": "Ekranga haddan tashqari berilish",
+      "izoh": "Ko'p ekran vaqti keyinchalik rivojlanish skriningi natijalarining pasayishi bilan bog'liq; uyqu, harakat va oila vaqtini siqib chiqaradi. Oilaviy media reja tuzing.",
+      "qachon_shifokorga": "Ekransiz qolsa kuchli jahl chiqsa, uyqusi buzilsa, do'st va o'yinga qiziqishi yo'qolsa — pediatr bilan gaplashing",
+      "manba": [
+        "S100",
+        "S114"
+      ]
+    },
+    {
+      "id": "p_bogilish",
+      "nomi": "Bo'g'ilish",
+      "izoh": "Bo'g'ilishdan o'lgan bolalarning ko'pi 5 yoshgacha, uchdan ikkisi 1 yoshgacha",
+      "qachon_shifokorga": "Nafas ololmasa, ovozi chiqmasa, ko'karsa — darhol tez yordam (103)",
+      "manba": [
+        "S14"
+      ]
+    },
+    {
+      "id": "p_chokish",
+      "nomi": "Cho'kish xavfi",
+      "izoh": "Cho'kish tez va ovozsiz bo'ladi; kichik bolalar ko'pincha «suzish vaqti» bo'lmagan paytda suvga tushib ketadi. Hovuz, ariq, kanal, tog'ora va chelaklardagi suv — xavf.",
+      "qachon_shifokorga": "Bola suvdan chiqarilgandan keyin yo'talsa, qiynalib nafas olsa yoki holsiz bo'lsa — darhol tez yordam (103 yoki 112)",
+      "manba": [
+        "S43"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_peshona",
+      "afsona": "Isitmani peshonaga qo'l tekkizib bilsa bo'ladi",
+      "haqiqat": "Qo'l bilan ushlab bilish aniq emas — termometr ishlating",
+      "manba": [
+        "S28"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_ekrantinch",
+      "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
+      "haqiqat": "AAP ekranni bolani tinchlantirishning yagona usuli qilmaslikni tavsiya qiladi; tinchlanishning boshqa usullarini o'rgating",
+      "manba": [
+        "S08"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_obro",
+      "afsona": "Mashhur shifokor aytgan bo'lsa — demak to'g'ri",
+      "haqiqat": "Doktor Spokning mashhur kitobi uzoq yillar chaqaloqni qorni bilan uxlatishni tavsiya qilgan. Tizimli sharh (Gilbert 2005) xavf 1970-yildayoq dalillardan ko'rinishi mumkin bo'lganini va bu maslahat o'n minglab oldini olish mumkin bo'lgan o'limlarga olib kelgan bo'lishi mumkinligini ko'rsatgan. Har qanday maslahatni dalil va rasmiy tavsiyalar (AAP, WHO) bilan solishtiring.",
+      "manba": [
+        "S103"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_ochiq_havo",
+      "nomi": "Har kuni ochiq havoda o'yin (ko'z uchun ham)",
+      "muallif": "WHO; Mingguang He va hamk.",
+      "goya": "Kunduzgi yorug'likda ko'proq vaqt o'tkazish yaqindan ko'rish (miopiya) xavfini kamaytiradi va jismoniy faollikni oshiradi.",
+      "dalil": "A",
+      "dalil_izoh": "Klaster RCT (He 2015, 1-sinf o'quvchilari): kuniga qo'shimcha 40 daqiqa ochiq havo 3 yilda yangi miopiya holatlarini 39,5% dan 30,4% ga kamaytirgan.",
+      "manba": [
+        "S47",
+        "S41"
+      ]
+    },
+    {
+      "id": "mt_media_reja",
+      "nomi": "Oilaviy media reja",
+      "muallif": "Amerika Pediatriya Akademiyasi",
+      "goya": "Ekran qachon, qayerda, qancha va nima uchun — oila birga kelishib, yozib qo'yadi.",
+      "dalil": "B",
+      "dalil_izoh": "AAP 2016 tavsiyalari; ekran vaqti va keyingi rivojlanish skriningi natijalari o'rtasidagi yo'naltirilgan bog'liqlik (Madigan 2019).",
+      "manba": [
+        "S114",
+        "S100"
+      ]
+    },
+    {
+      "id": "mt_tana_xavfsizligi",
+      "nomi": "Tana xavfsizligi suhbatlari",
+      "muallif": "Amerika Pediatriya Akademiyasi",
+      "goya": "Bolaga tanasi o'ziga tegishli ekanini, shaxsiy joylarni, «yo'q» deyish huquqini va xavfli sirlarni ishonchli kattaga aytishni o'rgatish.",
+      "dalil": "B",
+      "dalil_izoh": "AAP tavsiyasi (2023); ekspertlar konsensusi.",
+      "manba": [
+        "S44"
+      ]
+    },
+    {
+      "id": "mt_triplep",
+      "nomi": "Ijobiy tarbiyaning 5 tamoyili (Triple P)",
+      "muallif": "Matthew Sanders (Avstraliya)",
+      "goya": "Xavfsiz muhit, ijobiy o'rganish muhiti, qat'iyatli intizom, real kutishlar va ota-onaning o'z salomatligi.",
+      "dalil": "B",
+      "dalil_izoh": "Dastur mualliflari meta-tahlili ijobiy (Sanders 2014); mustaqil tahlil (Wilson 2012) onalar hisobotida ta'sir bo'lsa-da, tadqiqotlar xolisligiga shubha va uzoq muddatli foyda isbotlanmaganini ko'rsatgan.",
+      "manba": [
+        "S72",
+        "S71"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": {
+    "guruh": "Bog'cha, 4–5 yosh",
+    "natijalar": [
+      "Shaxsiy gigiena, xavfli narsa va joylar, yo'l harakati qoidalari va favqulodda raqamlar o'rgatiladi"
+    ],
+    "izoh": "O'zbekiston davlat talablari (2018) — bog'cha dasturi shu yosh oxirigacha intiladigan maqsadlar. Bu skrining me'yori emas: bandlardan biri bo'lmasa, bu kechikish degani emas.",
+    "manba": [
+      "S39"
+    ]
+  },
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/4-years.html"
+    },
+    {
+      "id": "S04",
+      "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
+      "url": "https://www.who.int/publications/i/item/9789241550536"
+    },
+    {
+      "id": "S05",
+      "nomi": "AASM: bolalar uyqu davomiyligi konsensusi (2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308"
+    },
+    {
+      "id": "S08",
+      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
+      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S28",
+      "nomi": "AAP HealthyChildren: Fever and Your Baby",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-and-Your-Baby.aspx"
+    },
+    {
+      "id": "S37",
+      "nomi": "MedlinePlus: School-age children development",
+      "url": "https://medlineplus.gov/ency/article/002017.htm"
+    },
+    {
+      "id": "S38",
+      "nomi": "CDC Positive Parenting Tips: Middle Childhood (6–8 yosh), 2024",
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/middle-childhood-6-8-years.html"
+    },
+    {
+      "id": "S39",
+      "nomi": "O'zbekiston: Ilk va maktabgacha yoshdagi bolalar rivojlanishiga qo'yiladigan davlat talablari (2018)",
+      "url": "https://www.unicef.org/uzbekistan/media/3761/file"
+    },
+    {
+      "id": "S41",
+      "nomi": "WHO 2020: jismoniy faollik va kam harakat bo'yicha qo'llanma (5–17 yosh)",
+      "url": "https://doi.org/10.1136/bjsports-2020-102955"
+    },
+    {
+      "id": "S42",
+      "nomi": "AAP: Child Passenger Safety (2018)",
+      "url": "https://doi.org/10.1542/peds.2018-2460"
+    },
+    {
+      "id": "S43",
+      "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2021-052227"
+    },
+    {
+      "id": "S44",
+      "nomi": "AAP: Body safety and boundaries — 10 tips (2023)",
+      "url": "https://www.aap.org/en/news-room/news-releases/health--safety-tips/10-tips-for-parents-to-teach-children-about-body-safety-and-boundaries/"
+    },
+    {
+      "id": "S45",
+      "nomi": "AAP: Fluoride Use in Caries Prevention (2014) + HealthyChildren tish cho'tkalash",
+      "url": "https://doi.org/10.1542/peds.2014-1699"
+    },
+    {
+      "id": "S46",
+      "nomi": "AAP: Fruit Juice in Infants, Children, and Adolescents (2017)",
+      "url": "https://doi.org/10.1542/peds.2017-0967"
+    },
+    {
+      "id": "S47",
+      "nomi": "He va hamk., JAMA 2015: maktabda ochiq havo va miopiya (klaster RCT)",
+      "url": "https://doi.org/10.1001/jama.2015.10803"
+    },
+    {
+      "id": "S48",
+      "nomi": "Bright Futures/AAP: profilaktik ko'riklar jadvali (Periodicity Schedule, 2025)",
+      "url": "https://downloads.aap.org/AAP/PDF/periodicity_schedule.pdf"
+    },
+    {
+      "id": "S65",
+      "nomi": "O'zbekiston favqulodda xizmatlar raqamlari: 101, 102, 103, 104, 1050; 112 yagona xizmati",
+      "url": "https://oldmy.gov.uz/oz/life-situations/14"
+    },
+    {
+      "id": "S71",
+      "nomi": "Thomas va Zimmer-Gembeck, J Abnorm Child Psychol 2007: PCIT va Triple P meta-tahlili",
+      "url": "https://doi.org/10.1007/s10802-007-9104-9"
+    },
+    {
+      "id": "S72",
+      "nomi": "Wilson va hamk., BMC Med 2012: Triple P bo'yicha mustaqil meta-tahlil; Sanders va hamk. 2014",
+      "url": "https://doi.org/10.1186/1741-7015-10-130"
+    },
+    {
+      "id": "S100",
+      "nomi": "Madigan va hamk., JAMA Pediatr 2019: ekran vaqti va rivojlanish skriningi",
+      "url": "https://doi.org/10.1001/jamapediatrics.2018.5056"
+    },
+    {
+      "id": "S103",
+      "nomi": "Gilbert va hamk., Int J Epidemiol 2005: uyqu holati va SIDS, tavsiyalar tarixi",
+      "url": "https://doi.org/10.1093/ije/dyi088"
+    },
+    {
+      "id": "S114",
+      "nomi": "AAP 2016: Media and Young Minds; Media Use in School-Aged Children and Adolescents",
+      "url": "https://doi.org/10.1542/peds.2016-2591"
+    },
+    {
+      "id": "S119",
+      "nomi": "AAP HealthyChildren: Fever — When to Call the Pediatrician (2022)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped"
+    ]
+  }
+}

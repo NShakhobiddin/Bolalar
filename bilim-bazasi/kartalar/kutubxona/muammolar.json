@@ -1,0 +1,809 @@
+[
+  {
+    "id": "p_sariq",
+    "qitalar": [
+      "tana",
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      0
+    ],
+    "nomi": "Sariqlik",
+    "izoh": "Ko'p chaqaloqlarda yengil sarg'ayish bo'ladi va zararsiz o'tadi",
+    "qachon_shifokorga": "Sarg'ayish kuchaysa, qorin yoki qo'l-oyoqqa tarqalsa, ko'z oqi sarg'aysa yoki chaqaloq uyquchan bo'lib yaxshi emmasa — shifokorga",
+    "manba": [
+      "S29"
+    ]
+  },
+  {
+    "id": "p_vazn",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      0,
+      0
+    ],
+    "nomi": "Vazn yo'qotish",
+    "izoh": "Dastlabki kunlarda hamma chaqaloq vazn yo'qotadi; taxminan 2 haftada tiklanadi",
+    "qachon_shifokorga": "10% dan ortiq yo'qotsa yoki 3 haftada ham tug'ilgandagi vazniga qaytmasa — shifokorga",
+    "manba": [
+      "S26",
+      "S33"
+    ]
+  },
+  {
+    "id": "p_isitma3",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      2
+    ],
+    "nomi": "3 oygacha isitma",
+    "izoh": "Bu yoshda isitma jiddiy infeksiya belgisi bo'lishi mumkin",
+    "qachon_shifokorga": "38°C va undan yuqori — kutmasdan shifokorga",
+    "manba": [
+      "S28"
+    ]
+  },
+  {
+    "id": "p_kozqiy",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      0,
+      2
+    ],
+    "nomi": "Ko'zning qiyshayishi",
+    "izoh": "Dastlabki 2 oyda ko'zlar ba'zan qiyshayishi yoki chetga surilishi me'yor",
+    "qachon_shifokorga": "2 oydan keyin ham davom etsa — ko'rikda shifokorga ayting",
+    "manba": [
+      "S25",
+      "S31"
+    ]
+  },
+  {
+    "id": "p_ona",
+    "qitalar": [
+      "muhit",
+      "qalb"
+    ],
+    "yosh": [
+      0,
+      4
+    ],
+    "nomi": "Onaning kayfiyati tushishi",
+    "izoh": "Ko'pchilik onalarda dastlabki haftalarda yengil kayfiyat tushishi bo'ladi va 2 hafta ichida o'tadi",
+    "qachon_shifokorga": "2 haftadan oshsa, kuchaysa yoki bolaga g'amxo'rlik qilishga xalaqit bersa — shifokorga murojaat qiling",
+    "manba": [
+      "S30"
+    ]
+  },
+  {
+    "id": "p_kolika",
+    "qitalar": [
+      "qalb",
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      4
+    ],
+    "nomi": "Kechki yig'i va kolika",
+    "izoh": "Kunlik injiqlik 6 haftada kuniga ~3 soatgacha yetadi, 3–4 oyda 1–2 soatga tushadi; har 5 chaqaloqdan birida kolika bo'ladi",
+    "qachon_shifokorga": "Yig'i keskin kuchaysa yoki kun bo'yi to'xtamasa; isitma, qusish, ovqatdan bosh tortish, vazn olmaslik bo'lsa",
+    "manba": [
+      "S14"
+    ]
+  },
+  {
+    "id": "p_hushyor",
+    "qitalar": [
+      "jamiyat",
+      "qalb"
+    ],
+    "yosh": [
+      0,
+      0
+    ],
+    "nomi": "Ko'p uxlaydi, kam muloqot qiladi",
+    "izoh": "Dastlab chaqaloq asosan ovqatlanadi, uxlaydi va yig'laydi; birinchi oy oxiriga borib ancha hushyor va javob qaytaradigan bo'ladi",
+    "qachon_shifokorga": "Juda sust bo'lsa, uyg'otish qiyin bo'lsa yoki yaxshi emmasa — shifokorga",
+    "manba": [
+      "S25",
+      "S29"
+    ]
+  },
+  {
+    "id": "p_jilmay",
+    "qitalar": [
+      "jamiyat",
+      "qalb"
+    ],
+    "yosh": [
+      2,
+      6
+    ],
+    "nomi": "Yuzingizga qaramaydi, jilmaymaydi",
+    "izoh": "2 oyda yuzingizga qarash va siz jilmaysangiz jilmayish, 4 oyda e'tiboringizni o'zi tortish — CDC ko'nikmalari",
+    "qachon_shifokorga": "2 oyda yuzga qaramasa yoki jilmaymasa, 4 oyda e'tibor tortishga urinmasa — shifokorga ayting",
+    "manba": [
+      "S01"
+    ]
+  },
+  {
+    "id": "p_eshitish",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      2,
+      9
+    ],
+    "nomi": "Tovushlarga javob bermaydi",
+    "izoh": "2 oyda baland tovushga reaksiya, 4 oyda ovozingiz tomon burilish — CDC ko'nikmalari",
+    "qachon_shifokorga": "Tovush va ovozga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
+    "manba": [
+      "S01"
+    ]
+  },
+  {
+    "id": "p_refleks",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      2,
+      12
+    ],
+    "nomi": "Saqlanib qolgan reflekslar",
+    "izoh": "Har bir refleks ma'lum yoshda yo'qoladi (“Reflekslar” jadvali)",
+    "qachon_shifokorga": "Refleks odatdagi yoshdan keyin ham saqlanib qolsa — shifokorga ko'rsating",
+    "manba": [
+      "S24",
+      "S14"
+    ]
+  },
+  {
+    "id": "p_isitma",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      4,
+      96
+    ],
+    "nomi": "Isitma",
+    "izoh": "Isitma — tana infeksiyaga qarshi kurashayotganining belgisi",
+    "qachon_shifokorga": "3–6 oyda 38,3°C va undan yuqori, 6 oydan keyin 39,4°C va undan yuqori bo'lsa — shifokorga xabar bering",
+    "manba": [
+      "S28"
+    ]
+  },
+  {
+    "id": "p_tish",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      4,
+      18
+    ],
+    "nomi": "Tish chiqishi",
+    "izoh": "Yengil injiqlik, ko'p so'lak, qattiq narsani tishlash istagi, milk shishishi",
+    "qachon_shifokorga": "38,3°C dan yuqori isitma — bu tish emas, boshqa sabab; shifokorga",
+    "manba": [
+      "S14"
+    ]
+  },
+  {
+    "id": "p_emakla",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      6,
+      12
+    ],
+    "nomi": "Emaklamaydi",
+    "izoh": "Ayrim sog'lom bolalar umuman emaklamaydi — bu me'yor",
+    "qachon_shifokorga": "9 oyda tayanchsiz o'tirmasa yoki boshqa harakat ko'nikmalari ham yo'q bo'lsa — shifokor bilan gaplashing",
+    "manba": [
+      "S03",
+      "S01"
+    ]
+  },
+  {
+    "id": "p_ovqatrad",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      6,
+      72
+    ],
+    "nomi": "Yangi ovqatni rad etish",
+    "izoh": "Yangi ovqatni bir necha marta rad etish odatiy",
+    "qachon_shifokorga": "Vazn olmasa, yutishda qiynalsa yoki juda oz turdagi ovqat yesa",
+    "manba": [
+      "S01"
+    ]
+  },
+  {
+    "id": "p_bogilish",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      6,
+      48
+    ],
+    "nomi": "Bo'g'ilish",
+    "izoh": "Bo'g'ilishdan o'lgan bolalarning ko'pi 5 yoshgacha, uchdan ikkisi 1 yoshgacha",
+    "qachon_shifokorga": "Nafas ololmasa, ovozi chiqmasa, ko'karsa — darhol tez yordam (103)",
+    "manba": [
+      "S14"
+    ]
+  },
+  {
+    "id": "p_ajralish",
+    "qitalar": [
+      "qalb"
+    ],
+    "yosh": [
+      6,
+      72
+    ],
+    "nomi": "Begonalardan qo'rqish, ajralish xavotiri",
+    "izoh": "9 oyda begonalardan uyalish va siz ketganda yig'lash — me'yoriy ko'nikma; 3 yoshda siz ketgach 10 daqiqada tinchlanadi",
+    "qachon_shifokorga": "3 yoshda ham ajralganda uzoq tinchlana olmasa — ko'rikda ayting",
+    "manba": [
+      "S01"
+    ]
+  },
+  {
+    "id": "p_ism",
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "yosh": [
+      9,
+      12
+    ],
+    "nomi": "Ismiga qaramaydi",
+    "izoh": "Ismiga qarash — 9 oylik ko'nikma",
+    "qachon_shifokorga": "12 oyda ham ismiga qaramasa — shifokorga: eshitish va rivojlanish skriningi",
+    "manba": [
+      "S01",
+      "S09"
+    ]
+  },
+  {
+    "id": "p_ikkitil",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      9,
+      72
+    ],
+    "nomi": "Uyda ikki tilda gaplashamiz",
+    "izoh": "Ikki tillilik nutqni kechiktirmaydi; har bir tilda ko'p va sifatli nutq eshitishi kerak",
+    "qachon_shifokorga": "Ikkala tilni qo'shib hisoblaganda ham yoshidagi ko'nikmalar bo'lmasa — buni ikki tillilikka yo'ymang, shifokorga",
+    "manba": [
+      "S17"
+    ]
+  },
+  {
+    "id": "p_autizm",
+    "qitalar": [
+      "jamiyat",
+      "aql"
+    ],
+    "yosh": [
+      9,
+      24
+    ],
+    "nomi": "Autizm belgilarini kuzatish",
+    "izoh": "9 oyda ismiga qaraydi; 15 oyda so'rash uchun, 18 oyda qiziq narsani ko'rsatish uchun barmog'ini ishlatadi",
+    "qachon_shifokorga": "Bu ko'nikmalar yo'q bo'lsa yoki xavotiringiz bo'lsa — skrining so'rang (18 va 24 oyda rejali)",
+    "manba": [
+      "S01",
+      "S09"
+    ]
+  },
+  {
+    "id": "p_soz12",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      12,
+      15
+    ],
+    "nomi": "Hali so'z aytmaydi",
+    "izoh": "12 oyda “mama”, “dada”dan boshqa so'z bo'lmasligi odatiy; 1–2 so'z 15 oyga kelib kutiladi",
+    "qachon_shifokorga": "12 oyda imolar (xayr, “ko'tar” deb qo'l cho'zish) bo'lmasa yoki 15 oyda ham so'z bo'lmasa — shifokorga, eshitishni tekshirtiring",
+    "manba": [
+      "S01"
+    ]
+  },
+  {
+    "id": "p_yurish",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      12,
+      18
+    ],
+    "nomi": "Hali yurmaydi",
+    "izoh": "Mustaqil yurish 8,2–17,6 oy oralig'ida me'yor",
+    "qachon_shifokorga": "18 oyda hech narsani ushlamay yurmasa — shifokor bilan gaplashing",
+    "manba": [
+      "S03",
+      "S01"
+    ]
+  },
+  {
+    "id": "p_nutq",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      15,
+      48
+    ],
+    "nomi": "Nutq kechikishi",
+    "izoh": "Har yoshdagi nutq ko'nikmalari — kuzatuv varaqasida",
+    "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — shifokor bilan gaplashing va eshitish tekshiruvi so'rang; kutib turmang",
+    "manba": [
+      "S01",
+      "S08"
+    ]
+  },
+  {
+    "id": "p_tantrum",
+    "qitalar": [
+      "qalb"
+    ],
+    "yosh": [
+      12,
+      48
+    ],
+    "nomi": "Jahl chiqishi (tantrum)",
+    "izoh": "1–3 yoshda odatiy; 18 oy – 3 yoshda 2–15 daqiqa davom etadi; 3 yoshdan keyin kamayadi",
+    "qachon_shifokorga": "Xavfli tajovuz, o'ziga zarar, tinchlana olmaslik, 25 daqiqadan uzoq yoki juda tez-tez bo'lsa",
+    "manba": [
+      "S14",
+      "S15"
+    ]
+  },
+  {
+    "id": "p_hojat",
+    "qitalar": [
+      "jamiyat"
+    ],
+    "yosh": [
+      18,
+      60
+    ],
+    "nomi": "Hojatxonaga o'rgatishda qiyinchilik",
+    "izoh": "Tayyorlik 18–30 oyda paydo bo'ladi; AQShda ko'pchilik bolalar 4 yoshgacha o'rganadi",
+    "qachon_shifokorga": "4 yoshdan keyin ham kunduzi nazorat bo'lmasa yoki og'riq, ich qotishi bo'lsa",
+    "manba": [
+      "S14",
+      "S16"
+    ]
+  },
+  {
+    "id": "p_ekran",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      48
+    ],
+    "nomi": "Ekranga bog'lanish",
+    "izoh": "18 oygacha ekran tavsiya etilmaydi; 2 yoshdan kuniga ≤1 soat",
+    "qachon_shifokorga": "Nutq yoki muloqot ko'nikmalari orqada qolsa — shifokor bilan gaplashing",
+    "manba": [
+      "S08",
+      "S04"
+    ]
+  },
+  {
+    "id": "p_enurez",
+    "qitalar": [
+      "tana",
+      "qalb"
+    ],
+    "yosh": [
+      60,
+      96
+    ],
+    "nomi": "Kechasi siydik tutolmaslik (enurez)",
+    "izoh": "Juda ko'p uchraydi: 5 yoshda taxminan 6 boladan 1 tasi, 7 yoshda 10 tadan 1 tasi; har yili ko'pchilik o'z-o'zidan to'xtaydi. Bola ataylab qilmaydi — jazolamang, uyaltirmang. Kechqurun ko'p suyuqlikni cheklash, yotishdan oldin hojatxona, ich qotishiga e'tibor.",
+    "qachon_shifokorga": "7 yoshda ham davom etsa yoki bola qiynalsa; kunduzi ham siyib qo'ysa; 6 oy quruq bo'lgandan keyin qayta boshlansa; siyganda og'riq, ko'p chanqash yoki ko'p siyish bo'lsa",
+    "manba": [
+      "S49"
+    ]
+  },
+  {
+    "id": "p_enkoprez",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "nomi": "Ich qotishi va ichki kiyimni ifloslash",
+    "izoh": "4 yoshdan keyin ichki kiyimga najas tushishi ko'pincha surunkali ich qotishidan — bola ko'pincha buni sezmaydi ham. Tola (meva, sabzavot, butun don), suv, harakat; ovqatdan keyin hojatxonada qisqa o'tirish odati; jazolamang.",
+    "qachon_shifokorga": "Ichki kiyim tez-tez ifloslansa, najas juda qattiq yoki katta bo'lsa, qorin og'risa, najasda qon bo'lsa — shifokorga; surgi va shamni faqat shifokor buyrug'i bilan",
+    "manba": [
+      "S60"
+    ]
+  },
+  {
+    "id": "p_xurrak",
+    "qitalar": [
+      "tana",
+      "muhit"
+    ],
+    "yosh": [
+      24,
+      96
+    ],
+    "nomi": "Xurrak va uyquda nafas to'xtashi",
+    "izoh": "Muntazam xurrak — e'tibor beriladigan belgi: kattalashgan bodomcha yoki adenoid, semizlik sabab bo'lishi mumkin. Uyqu buzilsa kunduzi xulq va diqqat ham yomonlashadi.",
+    "qachon_shifokorga": "Haftaning ko'p kunida xurrak otsa, uyquda nafasi to'xtasa yoki xirillasa, og'zi ochiq uxlasa, kunduzi juda charchoq yoki giperaktiv bo'lsa — shifokorga (uyqu tekshiruvi)",
+    "manba": [
+      "S54"
+    ]
+  },
+  {
+    "id": "p_barmoq",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      48,
+      84
+    ],
+    "nomi": "Barmoq so'rish",
+    "izoh": "Ko'pchilik bolalar 2–4 yoshda o'zi tashlaydi; 4 yoshlilarning qariyb yarmi hali so'rishi mumkin. Doimiy tishlar chiqqanda (taxminan 6 yosh) davom etsa, tishlar qiyshayishi mumkin. Jazolamang; sababini (zerikish, xavotir) toping va maqtang.",
+    "qachon_shifokorga": "Doimiy tishlar chiqqanda ham kuchli so'rsa yoki tishlar o'zgarsa — stomatologga",
+    "manba": [
+      "S64"
+    ]
+  },
+  {
+    "id": "p_balogat",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      72,
+      96
+    ],
+    "nomi": "Erta balog'at belgilari",
+    "izoh": "Odatda balog'at qizlarda 8–13, o'g'il bolalarda 9–14 yoshda boshlanadi. Ortiqcha vazn erta balog'at xavfini oshiradi.",
+    "qachon_shifokorga": "Qizlarda 8 yoshdan oldin ko'krak o'sishi yoki qov/qo'ltiq tuki; o'g'il bolalarda 9 yoshdan oldin moyak kattalashishi, tuk yoki ovoz o'zgarishi; to'satdan tez bo'y o'sishi — shifokorga (endokrinolog)",
+    "manba": [
+      "S62"
+    ]
+  },
+  {
+    "id": "p_vazn_bmi",
+    "qitalar": [
+      "tana",
+      "muhit"
+    ],
+    "yosh": [
+      24,
+      96
+    ],
+    "nomi": "Ortiqcha vazn yoki ozg'inlik",
+    "izoh": "Vazn bo'y va yoshga nisbatan (WHO egri chiziqlari) baholanadi. 5 yoshdan keyin WHO bo'yicha +1 SD dan yuqori — ortiqcha vazn, +2 SD dan yuqori — semizlik. Butun oila uchun sog'lom ovqat, faollik, uyqu, ekranni cheklash; bolaga parhez qo'ymang va vazni haqida uyaltirmang.",
+    "qachon_shifokorga": "Vazn egri chizig'idan keskin chiqsa, bo'y o'sishi to'xtasa, tez ozish yoki tez semirish — shifokorga",
+    "manba": [
+      "S61"
+    ]
+  },
+  {
+    "id": "p_korish",
+    "qitalar": [
+      "aql",
+      "tana"
+    ],
+    "yosh": [
+      36,
+      96
+    ],
+    "nomi": "Ko'rish muammolari",
+    "izoh": "Ko'p bolalar yomon ko'rishini aytmaydi. Ochiq havoda ko'proq vaqt yaqindan ko'rishning oldini olishga yordam beradi. 3–5 yoshda har yili, keyin 6 va 8 yoshda tekshiruv.",
+    "qachon_shifokorga": "Ko'zini qisadi, kitobni juda yaqin tutadi, bosh og'rig'idan shikoyat qiladi, doskani ko'rmaydi, ko'zi qiyshayadi — ko'z shifokoriga",
+    "manba": [
+      "S48",
+      "S47"
+    ]
+  },
+  {
+    "id": "p_eshitish2",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "nomi": "Eshitish pasayishi",
+    "izoh": "Nutq yoki o'qishdagi orqada qolish ba'zan eshitish muammosidan bo'ladi. 4, 5, 6 va 8 yoshda eshitish tekshiruvi tavsiya etiladi.",
+    "qachon_shifokorga": "Qayta-qayta so'raydi, televizorni baland qo'yadi, chaqirsangiz javob bermaydi, quloq og'rig'i yoki oqishi bor — shifokorga, eshitish tekshiruviga",
+    "manba": [
+      "S48",
+      "S37"
+    ]
+  },
+  {
+    "id": "p_duduq",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      24,
+      72
+    ],
+    "nomi": "Duduqlanish",
+    "izoh": "Ko'pincha 2–6 yoshda boshlanadi; ko'p bolalarda 6 oydan kam davom etadigan odatiy duduqlanish bo'ladi va ko'pchilik 1–2 yilda o'z-o'zidan o'tadi. Ota-ona sababchi emas. Sekin, xotirjam gapiring, bolaning gapini bo'lmang va tugatib bermang, «sekin gapir» demang.",
+    "qachon_shifokorga": "6–12 oydan uzoq davom etsa; 3,5 yoshdan keyin boshlansa; kuchaysa; gapirganda zo'riqsa yoki so'zlardan qochsa; oilada hali duduqlanadigan qarindosh bo'lsa; bola yoki siz xavotirda bo'lsangiz — logopedga",
+    "manba": [
+      "S50"
+    ]
+  },
+  {
+    "id": "p_talaffuz",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "nomi": "Talaffuz xatolari",
+    "izoh": "5 yoshga kelib bolalar ko'p tillarda undoshlarning kamida 93% ini to'g'ri aytadi; «r», «sh», «s», «z», «l» kabi tovushlar eng kech o'zlashtiriladi. O'zbek tili uchun alohida me'yor tadqiqoti topilmadi.",
+    "qachon_shifokorga": "5 yoshda nutqi begona odamga ko'pincha tushunarsiz bo'lsa; 5–6 yoshda ko'p tovushlarni almashtirsa; 7 yoshda ham talaffuz xatolari qolsa; bola gapirishdan uyalsa yoki qochsa — logopedga",
+    "manba": [
+      "S51",
+      "S36"
+    ]
+  },
+  {
+    "id": "p_disleksiya",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "nomi": "O'qish va yozishdagi qiyinchilik (disleksiya belgilari)",
+    "izoh": "Disleksiya — aqlga bog'liq emas, tovush va harfni bog'lashdagi qiyinchilik; ko'pincha irsiy. Erta (bog'cha va 1-sinfda) yordam berilsa, natija ancha yaxshi.",
+    "qachon_shifokorga": "Maktabgacha: qofiyani sezmaydi, tanish she'rni yodlay olmaydi, ismidagi harflarni tanimaydi, oilada o'qish qiyinchiligi bor. 1-sinfda: oddiy so'zni tovushlab o'qiy olmaydi, harf va tovushni bog'lamaydi, o'qishdan qochadi — o'qituvchi, logoped va shifokor bilan gaplashing",
+    "manba": [
+      "S53",
+      "S92"
+    ]
+  },
+  {
+    "id": "p_sdvg",
+    "qitalar": [
+      "aql",
+      "qalb"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "nomi": "Diqqat yetishmasligi va giperaktivlik belgilari",
+    "izoh": "Kichik bolalar tabiatan faol — tashxis faqat belgilar kamida 6 oy, uyda ham, bog'cha/maktabda ham bo'lsa qo'yiladi. 4–6 yoshda birinchi yordam — ota-onaning xulqni boshqarish treningi.",
+    "qachon_shifokorga": "Diqqatsizlik, tinim bilmaslik yoki impulsivlik o'qish, do'stlik yoki oilaviy hayotga doimiy xalaqit bersa — pediatrga; baholash uchun ota-ona va o'qituvchi so'rovnomalari ishlatiladi",
+    "manba": [
+      "S52"
+    ]
+  },
+  {
+    "id": "p_tantrum2",
+    "qitalar": [
+      "qalb"
+    ],
+    "yosh": [
+      36,
+      72
+    ],
+    "nomi": "Jahl chiqishi: qachon xavotirlanish kerak",
+    "izoh": "Maktabgacha yoshda jahl chiqishi odatiy va ko'pincha bir necha daqiqada tugaydi. Charchagan, och yoki kasal bola ba'zan qattiqroq ham qilishi mumkin — muhimi doimiy naqsh.",
+    "qachon_shifokorga": "Jahl paytida ataylab o'ziga zarar yetkazsa (hatto bir marta); ko'p jahllarida kattalarga zo'ravonlik qilsa yoki narsalarni sindirsa; odatda yordamsiz tinchlana olmasa; o'rtacha 25 daqiqadan uzoq davom etsa; uyda oyiga 10–20 marta yoki bir necha kun davomida kuniga 5 martadan ko'p bo'lsa — shifokor yoki bolalar psixologiga. Bu chegaralar tashxis emas, maslahatlashish uchun signal",
+    "manba": [
+      "S63"
+    ]
+  },
+  {
+    "id": "p_xavotir",
+    "qitalar": [
+      "qalb"
+    ],
+    "yosh": [
+      36,
+      96
+    ],
+    "nomi": "Kuchli xavotir va qo'rquv",
+    "izoh": "Qo'rquv va xavotir bolalarda odatiy. Lekin ular doimiy, juda kuchli bo'lib, kundalik hayotga xalaqit bersa — xavotir buzilishi bo'lishi mumkin. Belgilar: jizzakilik, uyqu buzilishi, bosh yoki qorin og'rig'i, ajralishdan o'ta qo'rqish.",
+    "qachon_shifokorga": "Qo'rquv tufayli bog'chaga/maktabga bormasa, uxlay olmasa, tez-tez tana og'rig'idan shikoyat qilsa, haftalar davomida o'tmasa — pediatr yoki bolalar psixologiga; samarali davolash bor (kognitiv-xulq terapiyasi)",
+    "manba": [
+      "S56"
+    ]
+  },
+  {
+    "id": "p_tungi",
+    "qitalar": [
+      "qalb",
+      "tana"
+    ],
+    "yosh": [
+      24,
+      96
+    ],
+    "nomi": "Dahshatli tushlar va tungi qo'rquv",
+    "izoh": "Dahshatli tushlar 3–12 yoshda ko'p uchraydi: yupating, xavfsizligini ayting. Tungi qo'rquvda bola qichqiradi, lekin uyg'oq emas va ertalab eslamaydi — uyg'otmang, faqat xavfsizligini ta'minlang. Charchoq qo'zg'atadi — yetarli uyqu.",
+    "qachon_shifokorga": "So'lak oqishi, tortishish yoki qotib qolish bo'lsa; tez-tez takrorlanib uyquni buzsa; 30 daqiqadan uzoq davom etsa; bola uyqusida xavfli ish qilsa — shifokorga",
+    "manba": [
+      "S55"
+    ]
+  },
+  {
+    "id": "p_tik",
+    "qitalar": [
+      "qalb",
+      "tana"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "nomi": "Tiklar (ko'z qisish, yelka qisish, tovush chiqarish)",
+    "izoh": "Vaqtinchalik tiklar maktab yoshining boshida juda ko'p uchraydi va ko'pincha haftalar–oylar ichida o'tadi. Charchoq, stress va hayajon kuchaytiradi. Tikka e'tibor qaratmang va tanbeh bermang.",
+    "qachon_shifokorga": "Tik 1 yildan uzoq davom etsa, o'qish, do'stlik yoki kundalik hayotga xalaqit bersa, og'riq bersa yoki diqqat/obsessiv belgilar bilan birga bo'lsa — shifokorga",
+    "manba": [
+      "S57"
+    ]
+  },
+  {
+    "id": "p_yolgon",
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "yosh": [
+      36,
+      96
+    ],
+    "nomi": "Yolg'on gapirish",
+    "izoh": "Yolg'on — fikrlash rivojlanishining odatiy bosqichi: bola boshqalar boshqacha o'ylashini tushuna boshlaydi. Qattiq jazo yolg'onni kamaytirmaydi, aksincha ko'paytirishi mumkin. Rostgo'ylikni maqtang, o'zingiz namuna bo'ling, «yolg'onchi» deb tamg'a bosmang.",
+    "qachon_shifokorga": "Yolg'on juda tez-tez, o'g'irlik, tajovuz yoki boshqa xulq muammolari bilan birga bo'lsa — bolalar psixologiga",
+    "manba": [
+      "S58"
+    ]
+  },
+  {
+    "id": "p_bulling",
+    "qitalar": [
+      "jamiyat",
+      "qalb"
+    ],
+    "yosh": [
+      60,
+      96
+    ],
+    "nomi": "Bulling (tazyiq)",
+    "izoh": "Ko'p bolalar uyat yoki qo'rquv tufayli aytmaydi. Belgilar: tushuntirib bo'lmaydigan jarohat, yo'qolgan yoki buzilgan buyumlar, tez-tez bosh/qorin og'rig'i, maktabga borgisi kelmasligi, do'stlarning yo'qolishi, uyqu va ishtahaning o'zgarishi.",
+    "qachon_shifokorga": "Bulling belgilari bo'lsa — xotirjam gaplashing («sening aybing emas»), o'qituvchi va maktab rahbariyatiga ayting; tajovuzkorning ota-onasi bilan o'zingiz to'qnashmang; bola qayg'uli, umidsiz bo'lsa — psixologga",
+    "manba": [
+      "S59"
+    ]
+  },
+  {
+    "id": "p_maktab_istamaslik",
+    "qitalar": [
+      "jamiyat",
+      "qalb"
+    ],
+    "yosh": [
+      60,
+      96
+    ],
+    "nomi": "Maktab yoki bog'chaga borishni istamaslik",
+    "izoh": "Yangi joyga moslashish odatiy qiyinchilik. Lekin uzoq davom etsa, sabab xavotir, bulling, o'qishdagi qiyinchilik yoki tana muammosi bo'lishi mumkin.",
+    "qachon_shifokorga": "Bir necha hafta davomida maktabdan qochsa, ertalab tez-tez og'riq shikoyati bo'lsa, ko'p yig'lasa — o'qituvchi va shifokor bilan gaplashing",
+    "manba": [
+      "S56",
+      "S59",
+      "S37"
+    ]
+  },
+  {
+    "id": "p_dostsizlik",
+    "qitalar": [
+      "jamiyat"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "nomi": "Do'st topishdagi qiyinchilik",
+    "izoh": "Ba'zi bolalar tabiatan uyatchan — bu kasallik emas. Kichik guruhda o'yin, oldindan mashq qilish va bitta do'st bilan uchrashuvlar yordam beradi.",
+    "qachon_shifokorga": "Umuman do'sti bo'lmasa va bundan qiynalsa, boshqalar bilan o'ynashga qiziqmasa, ijtimoiy ko'nikmalar yo'qolsa yoki bulling belgilari bo'lsa — shifokor yoki psixologga",
+    "manba": [
+      "S37",
+      "S36"
+    ]
+  },
+  {
+    "id": "p_ekran2",
+    "qitalar": [
+      "muhit",
+      "qalb"
+    ],
+    "yosh": [
+      36,
+      96
+    ],
+    "nomi": "Ekranga haddan tashqari berilish",
+    "izoh": "Ko'p ekran vaqti keyinchalik rivojlanish skriningi natijalarining pasayishi bilan bog'liq; uyqu, harakat va oila vaqtini siqib chiqaradi. Oilaviy media reja tuzing.",
+    "qachon_shifokorga": "Ekransiz qolsa kuchli jahl chiqsa, uyqusi buzilsa, do'st va o'yinga qiziqishi yo'qolsa — pediatr bilan gaplashing",
+    "manba": [
+      "S100",
+      "S114"
+    ]
+  },
+  {
+    "id": "p_chokish",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      12,
+      96
+    ],
+    "nomi": "Cho'kish xavfi",
+    "izoh": "Cho'kish tez va ovozsiz bo'ladi; kichik bolalar ko'pincha «suzish vaqti» bo'lmagan paytda suvga tushib ketadi. Hovuz, ariq, kanal, tog'ora va chelaklardagi suv — xavf.",
+    "qachon_shifokorga": "Bola suvdan chiqarilgandan keyin yo'talsa, qiynalib nafas olsa yoki holsiz bo'lsa — darhol tez yordam (103 yoki 112)",
+    "manba": [
+      "S43"
+    ]
+  },
+  {
+    "id": "p_yol",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      36,
+      96
+    ],
+    "nomi": "Yo'l-transport jarohatlari",
+    "izoh": "Avtohalokatlar maktab yoshidagi bolalarning tasodifiy o'limining asosiy sabablaridan. To'g'ri avtokreslo va kamar — eng kuchli himoya.",
+    "qachon_shifokorga": "Har qanday avtohalokatdan keyin bola tekshiruvdan o'tsin; bosh jarohati, qusish, uyquchanlik bo'lsa — darhol 103 yoki 112",
+    "manba": [
+      "S42",
+      "S38"
+    ]
+  }
+]

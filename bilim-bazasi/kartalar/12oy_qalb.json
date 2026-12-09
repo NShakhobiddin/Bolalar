@@ -1,0 +1,304 @@
+{
+  "id": "12oy_qalb",
+  "bosqich": {
+    "kod": "12oy",
+    "nomi": "12 oy (1 yosh)",
+    "oy": 12
+  },
+  "qita": "qalb",
+  "sohalar": [],
+  "normal_holat": [],
+  "oraliq_izoh": {
+    "matn": "CDC'ning 12 oylik ro'yxatida bu sohada alohida ko'nikma yo'q. 9 oydagi hissiy ko'nikmalar (begonalardan uyalish, siz ketganda javob qaytarish) saqlanadi; 15 oyda mehr ko'rsatish kutiladi.",
+    "manba": [
+      "S01"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "15 oyda: hayajonlanganda chapak chaladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "15 oyda: yumshoq qo'g'irchoq yoki boshqa o'yinchoqni quchoqlaydi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "15 oyda: sizga mehr ko'rsatadi (quchoqlaydi, erkalanadi, o'padi)",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "Bu yoshda jahl chiqishi odatiy. Hissiyotni nomlash va kattalarning xotirjam javobi bolaga o'z holatini tushunish va boshqarishni o'rgatadi.",
+    "manba": [
+      "S14",
+      "S15",
+      "S01"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "q_maqta",
+      "nomi": "Maqta va e'tiborni bur",
+      "maqsad": "Yaxshi xulqni mustahkamlash",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Istalgan xulqni darhol maqtang: “Qoshiqni o'zing ushlading!”",
+        "Istalmagan xulqqa kamroq e'tibor bering",
+        "“Yo'q”ni ko'p aytish o'rniga e'tiborini boshqa narsaga buring"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "q_nomla",
+      "nomi": "Hissiyotni nomla",
+      "maqsad": "Hissiyotlarni so'z bilan bog'lash",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Bolaning holatini so'z bilan ayting: “Xafa bo'lding”, “Xursandsan”",
+        "Ko'rgan narsalarini tasvirlang",
+        "O'z hissiyotingizni ham nomlang"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "q_xayr",
+      "nomi": "Quvnoq xayrlashuv",
+      "maqsad": "Ajralishga moslashish",
+      "daqiqa": 3,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Ketayotganda qisqa va quvnoq xayrlashing — aldab, bildirmay ketmang",
+        "Qaytib kelishingizni ayting",
+        "Qaytgach — quchoqlab tinchlantiring"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "12oy_qalb_p1",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "3 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "9 oylik hissiy ko'nikmalar saqlanmoqda",
+      "harakat": "Mashg'ulotlarni davom ettiring, 15 oy ro'yxatini oching",
+      "manba": [
+        "S01"
+      ]
+    },
+    "sariq": {
+      "shart": "Ulardan biri yo'qolgandek tuyulsa yoki xavotir bo'lsa",
+      "harakat": "Shifokorga ayting — kutib turmang",
+      "manba": [
+        "S01"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (9 oy) ko'nikmalari ham yo'q",
+      "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_tantrum",
+      "nomi": "Jahl chiqishi (tantrum)",
+      "izoh": "1–3 yoshda odatiy; 18 oy – 3 yoshda 2–15 daqiqa davom etadi; 3 yoshdan keyin kamayadi",
+      "qachon_shifokorga": "Xavfli tajovuz, o'ziga zarar, tinchlana olmaslik, 25 daqiqadan uzoq yoki juda tez-tez bo'lsa",
+      "manba": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "id": "p_ajralish",
+      "nomi": "Begonalardan qo'rqish, ajralish xavotiri",
+      "izoh": "9 oyda begonalardan uyalish va siz ketganda yig'lash — me'yoriy ko'nikma; 3 yoshda siz ketgach 10 daqiqada tinchlanadi",
+      "qachon_shifokorga": "3 yoshda ham ajralganda uzoq tinchlana olmasa — ko'rikda ayting",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_urish",
+      "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "manba": [
+        "S67",
+        "S68"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_sakrash",
+      "afsona": "Har chaqaloq ma'lum haftalarda “sakrash” qiladi",
+      "haqiqat": "“Wonder Weeks” sakrashlari ilmiy tasdiqlanmagan va natijalari takrorlanmagan; har bola o'z sur'atida rivojlanadi",
+      "manba": [
+        "S20"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_ekrantinch",
+      "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
+      "haqiqat": "AAP ekranni bolani tinchlantirishning yagona usuli qilmaslikni tavsiya qiladi; tinchlanishning boshqa usullarini o'rgating",
+      "manba": [
+        "S08"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_aap_intizom",
+      "nomi": "Samarali intizom",
+      "muallif": "Amerika Pediatriya Akademiyasi",
+      "goya": "Intizom — o'rgatish, jazolash emas: kutilgan xulqni ko'rsatish, maqtash, chegara va oqibatlar; urish va haqoratsiz.",
+      "dalil": "A",
+      "dalil_izoh": "AAP klinik hisoboti dalillarga tayanadi; urishning zarari meta-tahlilda ko'rsatilgan (Gershoff 2016).",
+      "manba": [
+        "S68",
+        "S67"
+      ]
+    },
+    {
+      "id": "mt_maqtov",
+      "nomi": "Aniq va harakatni maqtash",
+      "muallif": "Tadqiqotlar: Mueller va Dweck; Leijten va hamk.",
+      "goya": "«Aqlli bola» emas — nima qilganini aniq tasvirlab, mehnati, usuli va qat'iyatini maqtash.",
+      "dalil": "A",
+      "dalil_izoh": "Maqtov — ota-ona dasturlarining eng samarali komponentlaridan (Leijten 2019). «Aqlli»ni maqtash qiyinchilikda motivatsiyani pasaytirgan (Mueller va Dweck 1998); o'ziga past baho beradigan bolalarga oshirib maqtash zararli bo'lishi mumkin (Brummelman 2014).",
+      "manba": [
+        "S69",
+        "S115"
+      ]
+    },
+    {
+      "id": "mt_ijro_oyinlari",
+      "nomi": "Ijro funksiyasi o'yinlari",
+      "muallif": "Harvard Bola rivojlanishi markazi",
+      "goya": "Diqqat, ishchi xotira va o'zini tiyishni yoshga mos o'yinlar bilan mashq qilish.",
+      "dalil": "B",
+      "dalil_izoh": "Mashq qilingan ko'nikma yaxshilanadi, ammo boshqa ko'nikmalarga avtomatik o'tmaydi (Kassai 2019) — shuning uchun turli, kundalik hayotga bog'langan o'yinlar kerak.",
+      "manba": [
+        "S66",
+        "S95"
+      ]
+    },
+    {
+      "id": "mt_urmaslik",
+      "nomi": "Urishsiz va haqoratsiz tarbiya",
+      "muallif": "AAP; WHO",
+      "goya": "Urish xulqni bir zumga to'xtatishi mumkin, lekin uni uzoq muddat yaxshilamaydi; aksincha tajovuz, xulq va ruhiy muammolar bilan bog'liq.",
+      "dalil": "A",
+      "dalil_izoh": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff va Grogan-Kaylor 2016): urish 17 natijadan 13 tasida zararli natija bilan bog'liq, birorta foydali natija topilmagan (darhol bo'ysunish bu tahlilda alohida tekshirilmagan). AAP (2018) urish va qattiq so'kishga qarshi.",
+      "manba": [
+        "S67",
+        "S68"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/1-year.html"
+    },
+    {
+      "id": "S08",
+      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
+      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S15",
+      "nomi": "AACAP Facts for Families: Temper Tantrums (2025)",
+      "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Temper_Tantrums-136.aspx"
+    },
+    {
+      "id": "S20",
+      "nomi": "Wonder Weeks “sakrashlari”",
+      "url": "—"
+    },
+    {
+      "id": "S66",
+      "nomi": "Harvard: Enhancing and Practicing Executive Function Skills (2014) — yosh bo'yicha o'yinlar",
+      "url": "https://developingchild.harvard.edu/resources/activities-guide/"
+    },
+    {
+      "id": "S67",
+      "nomi": "Gershoff va Grogan-Kaylor, J Fam Psychol 2016: urish va bola natijalari meta-tahlili",
+      "url": "https://doi.org/10.1037/fam0000191"
+    },
+    {
+      "id": "S68",
+      "nomi": "AAP: Effective Discipline to Raise Healthy Children (2018)",
+      "url": "https://doi.org/10.1542/peds.2018-3112"
+    },
+    {
+      "id": "S69",
+      "nomi": "Leijten va hamk., JAACAP 2019: ota-ona dasturlari komponentlari meta-tahlili",
+      "url": "https://doi.org/10.1016/j.jaac.2018.07.900"
+    },
+    {
+      "id": "S95",
+      "nomi": "Kassai va hamk., Psychol Bull 2019: ijro funksiyasi mashqlarining ko'chishi",
+      "url": "https://doi.org/10.1037/bul0000180"
+    },
+    {
+      "id": "S115",
+      "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
+      "url": "https://doi.org/10.1037/0022-3514.75.1.33"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "Ko'nikmalar CDC (2022) dan; o'zbekcha tarjima tarqatishdan oldin CDC talablari bo'yicha CDC ga yuboriladi"
+    ]
+  }
+}

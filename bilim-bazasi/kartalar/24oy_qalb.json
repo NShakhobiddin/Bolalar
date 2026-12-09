@@ -1,0 +1,375 @@
+{
+  "id": "24oy_qalb",
+  "bosqich": {
+    "kod": "24oy",
+    "nomi": "24 oy (2 yosh)",
+    "oy": 24
+  },
+  "qita": "qalb",
+  "sohalar": [
+    "Bog'lanish",
+    "Empatiya"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Boshqalar og'riganda yoki xafa bo'lganda sezadi (kimdir yig'lasa, to'xtab qoladi yoki ma'yus qaraydi)",
+      "asl_matn": "Notices when others are hurt or upset, like pausing or looking sad when someone is crying",
+      "soha": "Empatiya",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Yangi vaziyatda qanday javob berishni bilish uchun yuzingizga qaraydi",
+      "asl_matn": "Looks at your face to see how to react in a new situation",
+      "soha": "Bog'lanish",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2 yoshga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "manba": [
+      "S01",
+      "S02"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "2,5 yoshda: “Menga qara!” deb nimalar qila olishini ko'rsatadi",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "3 yoshga kelib bola siz ketgach 10 daqiqada tinchlana oladi va boshqalarning xafa bo'lganini sezadi. CDC bu yoshda tinchlanish usullarini (chuqur nafas, o'yinchoqni quchoqlash) o'rgatishni maslahat beradi.",
+    "manba": [
+      "S01"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "q_mehr",
+      "nomi": "Mehribon javob",
+      "maqsad": "Empatiya",
+      "daqiqa": 5,
+      "materiallar": [
+        "Qo'g'irchoq yoki ayiqcha"
+      ],
+      "qadamlar": [
+        "Kimdir xafa bo'lsa, nima his qilayotganini birga gapiring",
+        "Qo'g'irchoq yiqilsa — “Og'ridimi? Silab qo'yamiz” deb ko'rsating",
+        "Bola mehribonlik qilsa — maqtang"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "q_qilaolaman",
+      "nomi": "Men qila olaman!",
+      "maqsad": "O'ziga ishonch",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "“Menga qara!” desa — to'xtab, qarab, quvoning",
+        "Yordam berganini aniq maqtang",
+        "Kichik ishlarni o'zi tugatishiga vaqt bering"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "q_maxsus_vaqt",
+      "nomi": "5 daqiqalik «maxsus vaqt» (PRIDE)",
+      "maqsad": "Iliq munosabat, yaxshi xulqni kuchaytirish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Kubik, qo'g'irchoq yoki rang qalamlar (ekran emas)"
+      ],
+      "qadamlar": [
+        "Har kuni 5 daqiqa bola tanlagan o'yinni u boshqarsin",
+        "Faqat maqtang, gapini qaytaring, taqlid qiling va nima qilayotganini tasvirlang",
+        "Bu vaqtda buyruq, savol va tanqid bermang",
+        "Oxirida: «Sen bilan o'ynash juda yoqdi»"
+      ],
+      "manba": [
+        "S71"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "q_maqta",
+      "nomi": "Maqta va e'tiborni bur",
+      "maqsad": "Yaxshi xulqni mustahkamlash",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Istalgan xulqni darhol maqtang: “Qoshiqni o'zing ushlading!”",
+        "Istalmagan xulqqa kamroq e'tibor bering",
+        "“Yo'q”ni ko'p aytish o'rniga e'tiborini boshqa narsaga buring"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "q_xayr",
+      "nomi": "Quvnoq xayrlashuv",
+      "maqsad": "Ajralishga moslashish",
+      "daqiqa": 3,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Ketayotganda qisqa va quvnoq xayrlashing — aldab, bildirmay ketmang",
+        "Qaytib kelishingizni ayting",
+        "Qaytgach — quchoqlab tinchlantiring"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "24oy_qalb_p1",
+      "nomi": "2 yosh kuzatuv varaqasi — Qalb",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "CDC ko'nikmalarining o'zbekcha tarjimasi, belgilash katakchalari bilan. CDC/HHS logotipisiz; tarqatishdan oldin tarjima CDC ga yuboriladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "24oy_qalb_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "5 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    },
+    {
+      "id": "24oy_qalb_p3",
+      "nomi": "Hissiyotlar kartalari",
+      "turi": "rasm_kartalar",
+      "tavsif": "Yuz ifodalari: xursand, xafa, jahldor, qo'rqqan — hissiyotni nomlash uchun"
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi 2 ta ko'nikmaning hammasi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring, 2,5 yosh ro'yxatini oching",
+      "manba": [
+        "S01"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir yoki bir nechta ko'nikma hali yo'q",
+      "harakat": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S01",
+        "S02"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (18 oy) ko'nikmalari ham yo'q",
+      "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_tantrum",
+      "nomi": "Jahl chiqishi (tantrum)",
+      "izoh": "1–3 yoshda odatiy; 18 oy – 3 yoshda 2–15 daqiqa davom etadi; 3 yoshdan keyin kamayadi",
+      "qachon_shifokorga": "Xavfli tajovuz, o'ziga zarar, tinchlana olmaslik, 25 daqiqadan uzoq yoki juda tez-tez bo'lsa",
+      "manba": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "id": "p_tungi",
+      "nomi": "Dahshatli tushlar va tungi qo'rquv",
+      "izoh": "Dahshatli tushlar 3–12 yoshda ko'p uchraydi: yupating, xavfsizligini ayting. Tungi qo'rquvda bola qichqiradi, lekin uyg'oq emas va ertalab eslamaydi — uyg'otmang, faqat xavfsizligini ta'minlang. Charchoq qo'zg'atadi — yetarli uyqu.",
+      "qachon_shifokorga": "So'lak oqishi, tortishish yoki qotib qolish bo'lsa; tez-tez takrorlanib uyquni buzsa; 30 daqiqadan uzoq davom etsa; bola uyqusida xavfli ish qilsa — shifokorga",
+      "manba": [
+        "S55"
+      ]
+    },
+    {
+      "id": "p_ajralish",
+      "nomi": "Begonalardan qo'rqish, ajralish xavotiri",
+      "izoh": "9 oyda begonalardan uyalish va siz ketganda yig'lash — me'yoriy ko'nikma; 3 yoshda siz ketgach 10 daqiqada tinchlanadi",
+      "qachon_shifokorga": "3 yoshda ham ajralganda uzoq tinchlana olmasa — ko'rikda ayting",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_tantrum",
+      "afsona": "Jahl chiqishi — yomon tarbiya belgisi",
+      "haqiqat": "1–3 yoshda jahl chiqishi odatiy rivojlanish qismi; 3 yoshdan keyin kamayadi",
+      "manba": [
+        "S14",
+        "S15"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_aqlli",
+      "afsona": "«Sen juda aqllisan» deb maqtash bolaning o'ziga ishonchini oshiradi",
+      "haqiqat": "Aqlni maqtash qiyin vazifadan keyin motivatsiya va natijani pasaytirgan (Mueller va Dweck 1998); o'ziga past baho beradigan bolalarga oshirib maqtash zararli bo'lishi mumkin (Brummelman 2014). Harakat va usulni aniq maqtang.",
+      "manba": [
+        "S115"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_shakar",
+      "afsona": "Shirinlik bolani giperaktiv qiladi",
+      "haqiqat": "Ikki tomonlama ko'r tajribalar meta-tahlili (Wolraich 1995) shakarning xulq yoki diqqatga ta'sirini topmagan; ota-onaning kutishi idrokka ta'sir qiladi. Lekin shakar tish va vazn uchun zararli — baribir cheklang.",
+      "manba": [
+        "S99"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_pride",
+      "nomi": "PRIDE ko'nikmalari va kundalik «maxsus vaqt»",
+      "muallif": "Sheila Eyberg (PCIT asoschisi)",
+      "goya": "Har kuni 5 daqiqa bola boshqaradigan o'yin: kattalar faqat maqtaydi, qaytaradi, taqlid qiladi, tasvirlaydi va zavqlanadi.",
+      "dalil": "A",
+      "dalil_izoh": "PCIT bo'yicha meta-tahlil (Thomas va Zimmer-Gembeck 2007): ota-ona hisobotida katta ijobiy ta'sir, kuzatilgan xulq ham yaxshilangan. PRIDE — uning birinchi bosqichi.",
+      "manba": [
+        "S71"
+      ]
+    },
+    {
+      "id": "mt_incredible",
+      "nomi": "«Tarbiya piramidasi» (Incredible Years)",
+      "muallif": "Carolyn Webster-Stratton",
+      "goya": "Piramida asosi — o'yin va diqqat, keyin maqtov va rag'bat, keyin aniq qoidalar; eng tepada — kamroq ishlatiladigan e'tiborsiz qoldirish, time-out va oqibatlar.",
+      "dalil": "A",
+      "dalil_izoh": "50 tadqiqot meta-tahlili (Menting 2013): buzg'unchi xulqqa o'rtacha ta'sir d=0,27; xulqi og'irroq bolalarda ta'sir kattaroq.",
+      "manba": [
+        "S70"
+      ]
+    },
+    {
+      "id": "mt_kazdin",
+      "nomi": "ABC va «ijobiy qarama-qarshi»",
+      "muallif": "Alan Kazdin (Yel universiteti)",
+      "goya": "Yomon xulqni to'xtatish uchun uning o'rnini bosadigan yaxshi xulqni o'rgatish va mashq qildirish.",
+      "dalil": "A",
+      "dalil_izoh": "Ota-onani xulqni boshqarishga o'rgatish (PMT) — eng ko'p o'rganilgan yondashuvlardan (Kazdin 1997); ijobiy rag'batlantirish va maqtov komponentlari kuchliroq ta'sir bilan bog'liq (Leijten 2019).",
+      "manba": [
+        "S87",
+        "S69"
+      ]
+    },
+    {
+      "id": "mt_emotsiya",
+      "nomi": "Hissiyot murabbiyligi (5 qadam)",
+      "muallif": "John Gottman",
+      "goya": "Bolaning salbiy his-tuyg'usi — yaqinlashish va o'rgatish fursati. His-tuyg'u qabul qilinadi, xulq esa chegaralanadi.",
+      "dalil": "B",
+      "dalil_izoh": "Gottman 1996 — kuzatuv tadqiqoti; shu yondashuvga asoslangan «Tuning in to Kids» dasturi RCT'da ota-ona amaliyoti va bola xulqini yaxshilagan (Havighurst 2010).",
+      "manba": [
+        "S73"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/2-years.html"
+    },
+    {
+      "id": "S02",
+      "nomi": "Zubler va boshq., Pediatrics 2022 — ko'nikmalar metodologiyasi",
+      "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S15",
+      "nomi": "AACAP Facts for Families: Temper Tantrums (2025)",
+      "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Temper_Tantrums-136.aspx"
+    },
+    {
+      "id": "S55",
+      "nomi": "AAP HealthyChildren: Nightmares, Night Terrors & Sleepwalking; Petit va hamk., JAMA Pediatr 2015",
+      "url": "https://doi.org/10.1001/jamapediatrics.2015.127"
+    },
+    {
+      "id": "S69",
+      "nomi": "Leijten va hamk., JAACAP 2019: ota-ona dasturlari komponentlari meta-tahlili",
+      "url": "https://doi.org/10.1016/j.jaac.2018.07.900"
+    },
+    {
+      "id": "S70",
+      "nomi": "Menting va hamk., Clin Psychol Rev 2013: Incredible Years meta-tahlili",
+      "url": "https://doi.org/10.1016/j.cpr.2013.07.006"
+    },
+    {
+      "id": "S71",
+      "nomi": "Thomas va Zimmer-Gembeck, J Abnorm Child Psychol 2007: PCIT va Triple P meta-tahlili",
+      "url": "https://doi.org/10.1007/s10802-007-9104-9"
+    },
+    {
+      "id": "S73",
+      "nomi": "Gottman, Katz, Hooven 1996; Havighurst va hamk. 2010 (Tuning in to Kids RCT)",
+      "url": "https://doi.org/10.1111/j.1469-7610.2010.02303.x"
+    },
+    {
+      "id": "S87",
+      "nomi": "Kazdin, JAACAP 1997: Parent Management Training",
+      "url": "https://doi.org/10.1097/00004583-199710000-00016"
+    },
+    {
+      "id": "S99",
+      "nomi": "Wolraich, Wilson, White, JAMA 1995: shakar va xulq meta-tahlili",
+      "url": "https://doi.org/10.1001/jama.1995.03530200053037"
+    },
+    {
+      "id": "S115",
+      "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
+      "url": "https://doi.org/10.1037/0022-3514.75.1.33"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "Ko'nikmalar CDC (2022) dan; o'zbekcha tarjima tarqatishdan oldin CDC talablari bo'yicha CDC ga yuboriladi"
+    ]
+  }
+}

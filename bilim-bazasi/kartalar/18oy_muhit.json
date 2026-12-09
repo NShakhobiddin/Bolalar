@@ -1,0 +1,429 @@
+{
+  "id": "18oy_muhit",
+  "bosqich": {
+    "kod": "18oy",
+    "nomi": "18 oy",
+    "oy": 18
+  },
+  "qita": "muhit",
+  "sohalar": [
+    "Uyqu",
+    "Xavfsizlik",
+    "Ekran",
+    "Ovqatlanish"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Sutkasiga 11–14 soat uyqu",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S04",
+        "S05"
+      ]
+    },
+    {
+      "matn": "18 oyda rejali rivojlanish va autizm skriningi",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S09"
+      ]
+    },
+    {
+      "matn": "Ekran: ota-ona xohlasa — faqat sifatli kontent va kattalar bilan birga",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S08"
+      ]
+    },
+    {
+      "matn": "Kuniga kamida 180 daqiqa har xil harakat",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S04"
+      ]
+    },
+    {
+      "matn": "Bo'g'ilish xavfi bor ovqatlar 4 yoshgacha berilmaydi yoki mayda to'g'raladi",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S14"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu karta bolaning ko'nikmasi emas — shu yoshdagi rasmiy tavsiyalar (WHO, AAP, CDC). Ularni bajarish bolaning rivojlanishi uchun muhit yaratadi.",
+    "manba": [
+      "S04",
+      "S08"
+    ]
+  },
+  "keyingi_bosqich": [],
+  "nega_muhim": {
+    "matn": "18 oygacha ekran tavsiya etilmaydi. 9, 18 va 30 oyda rejali rivojlanish skriningi muammoni erta topish imkonini beradi.",
+    "manba": [
+      "S08",
+      "S09"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "m_skrining",
+      "nomi": "Skriningga tayyorgarlik",
+      "maqsad": "Muammoni erta topish",
+      "daqiqa": 10,
+      "materiallar": [
+        "Kuzatuv varaqasi (chop etiladi)"
+      ],
+      "qadamlar": [
+        "Ko'rikdan oldin shu yoshning kuzatuv varaqasini to'ldiring",
+        "Xavotirlaringizni yozib oling",
+        "9, 18 va 30 oyda standart rivojlanish skriningini, 18 va 24 oyda autizm skriningini so'rang"
+      ],
+      "manba": [
+        "S09",
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_bogilish",
+      "nomi": "Bo'g'ilishdan himoya",
+      "maqsad": "Bo'g'ilish xavfini kamaytirish",
+      "daqiqa": 10,
+      "materiallar": [
+        "Xavfli ovqatlar ro'yxati (chop etiladi)"
+      ],
+      "qadamlar": [
+        "Butun uzum, yong'oq va urug'lar, popkorn, xom sabzi, qattiq konfet bermang yoki juda mayda to'g'rang",
+        "Tanga, shar, mayda qismli o'yinchoq, qalam qopqog'ini qo'l yetmas joyga olib qo'ying",
+        "Ovqat paytida bola o'tirsin va kattalar kuzatsin; birinchi yordam kursida o'qing"
+      ],
+      "manba": [
+        "S14"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_tartib",
+      "nomi": "Kun tartibi",
+      "maqsad": "Bashorat qilinadigan kun — xotirjam bola",
+      "daqiqa": 10,
+      "materiallar": [
+        "Kun tartibi jadvali (chop etiladi)"
+      ],
+      "qadamlar": [
+        "Uyqu va ovqatlanish vaqtini har kuni taxminan bir xil qiling",
+        "Uxlashdan oldin doimiy marosim: cho'miltirish, kitob, alla",
+        "Jadvalni ko'rinadigan joyga iling"
+      ],
+      "manba": [
+        "S01",
+        "S04"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_suv",
+      "nomi": "Suv xavfsizligi qoidalari",
+      "maqsad": "Cho'kishning oldini olish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Suvda yoki suv yonida kichik bola bo'lsa — suzishni biladigan katta odam qo'l uzatsa yetadigan masofada",
+        "Bitta «suv qo'riqchisi» tayinlang — telefonsiz, chalg'imasdan; 15–20 daqiqada almashing",
+        "Hovuz, ariq, kanal yonida doim nazorat; chelak va tog'oralardagi suvni darhol to'king",
+        "Ko'l va daryoda qutqaruv kamzuli"
+      ],
+      "manba": [
+        "S43"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_sharbat",
+      "nomi": "Sharbat o'rniga suv",
+      "maqsad": "Sog'lom ichimliklar",
+      "daqiqa": 3,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Chanqaganda suv yoki oddiy sut bering",
+        "Sharbatni juda kam bering yoki umuman bermang",
+        "Shirin ichimliklarni uyda saqlamang"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "18oy_muhit_p1",
+      "nomi": "Kun tartibi jadvali",
+      "turi": "jadval",
+      "tavsif": "Uyqu, ovqat, o'yin vaqtlari — devorga ilish uchun",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "18oy_muhit_p2",
+      "nomi": "Uy xavfsizligi tekshiruv ro'yxati",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "Xonama-xona tekshirish: dori, kimyo, rozetka, zina, mayda narsalar",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "18oy_muhit_p3",
+      "nomi": "Bo'g'ilish xavfi bor ovqatlar — oshxona varag'i",
+      "turi": "jadval",
+      "tavsif": "Nimani bermaslik va qanday to'g'rash kerak",
+      "manba": [
+        "S14"
+      ]
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi tavsiyalar bajarilmoqda",
+      "harakat": "Shunday davom eting",
+      "manba": [
+        "S04"
+      ]
+    },
+    "sariq": {
+      "shart": "Ba'zilarini bajarish qiyin bo'lmoqda",
+      "harakat": "Bittadan boshlang; uyqu, ovqat yoki ekran bo'yicha savol bo'lsa — shifokor bilan maslahatlashing",
+      "manba": [
+        "S01"
+      ]
+    },
+    "qizil": {
+      "shart": "39,4°C va undan yuqori isitma yoki 24 soatdan uzoq davom etgan isitma; isitma bilan tutqanoq yoki nafas qiynalishi; bo'g'ilish yoki zaharlanish belgilari",
+      "harakat": "Darhol shifokorga; tutqanoq, nafas qiynalishi yoki bo'g'ilishda — tez yordam (103 yoki 112)",
+      "manba": [
+        "S28",
+        "S119",
+        "S14"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_bogilish",
+      "nomi": "Bo'g'ilish",
+      "izoh": "Bo'g'ilishdan o'lgan bolalarning ko'pi 5 yoshgacha, uchdan ikkisi 1 yoshgacha",
+      "qachon_shifokorga": "Nafas ololmasa, ovozi chiqmasa, ko'karsa — darhol tez yordam (103)",
+      "manba": [
+        "S14"
+      ]
+    },
+    {
+      "id": "p_chokish",
+      "nomi": "Cho'kish xavfi",
+      "izoh": "Cho'kish tez va ovozsiz bo'ladi; kichik bolalar ko'pincha «suzish vaqti» bo'lmagan paytda suvga tushib ketadi. Hovuz, ariq, kanal, tog'ora va chelaklardagi suv — xavf.",
+      "qachon_shifokorga": "Bola suvdan chiqarilgandan keyin yo'talsa, qiynalib nafas olsa yoki holsiz bo'lsa — darhol tez yordam (103 yoki 112)",
+      "manba": [
+        "S43"
+      ]
+    },
+    {
+      "id": "p_isitma",
+      "nomi": "Isitma",
+      "izoh": "Isitma — tana infeksiyaga qarshi kurashayotganining belgisi",
+      "qachon_shifokorga": "3–6 oyda 38,3°C va undan yuqori, 6 oydan keyin 39,4°C va undan yuqori bo'lsa — shifokorga xabar bering",
+      "manba": [
+        "S28"
+      ]
+    },
+    {
+      "id": "p_ekran",
+      "nomi": "Ekranga bog'lanish",
+      "izoh": "18 oygacha ekran tavsiya etilmaydi; 2 yoshdan kuniga ≤1 soat",
+      "qachon_shifokorga": "Nutq yoki muloqot ko'nikmalari orqada qolsa — shifokor bilan gaplashing",
+      "manba": [
+        "S08",
+        "S04"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_obro",
+      "afsona": "Mashhur shifokor aytgan bo'lsa — demak to'g'ri",
+      "haqiqat": "Doktor Spokning mashhur kitobi uzoq yillar chaqaloqni qorni bilan uxlatishni tavsiya qilgan. Tizimli sharh (Gilbert 2005) xavf 1970-yildayoq dalillardan ko'rinishi mumkin bo'lganini va bu maslahat o'n minglab oldini olish mumkin bo'lgan o'limlarga olib kelgan bo'lishi mumkinligini ko'rsatgan. Har qanday maslahatni dalil va rasmiy tavsiyalar (AAP, WHO) bilan solishtiring.",
+      "manba": [
+        "S103"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_peshona",
+      "afsona": "Isitmani peshonaga qo'l tekkizib bilsa bo'ladi",
+      "haqiqat": "Qo'l bilan ushlab bilish aniq emas — termometr ishlating",
+      "manba": [
+        "S28"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_kahrabo",
+      "afsona": "Kahrabo marjon tish og'rig'iga yordam beradi",
+      "haqiqat": "Foydasi isbotlanmagan va bo'g'ilish xavfi bor",
+      "manba": [
+        "S14"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_kechki_tartib",
+      "nomi": "Kechki tartib",
+      "muallif": "Jodi Mindell va hamk.",
+      "goya": "Har kuni bir xil, 3–4 bosqichli sokin tartib uyquga ketishni tezlashtiradi va tungi uyg'onishni kamaytiradi.",
+      "dalil": "A",
+      "dalil_izoh": "RCT (Mindell 2009, 7–36 oylik bolalar): 2–3 haftada uyquga ketish tezlashgan, tungi uyg'onish kamaygan, onalar kayfiyati yaxshilangan.",
+      "manba": [
+        "S82"
+      ]
+    },
+    {
+      "id": "mt_komarovskiy",
+      "nomi": "Komarovskiy tavsiyalari (mashhur qarash)",
+      "muallif": "Yevgeniy Komarovskiy (Ukraina pediatri)",
+      "goya": "Salqin, nam havo, ko'p suyuqlik, ortiqcha dori bermaslik va bolani majburan ovqatlantirmaslik.",
+      "dalil": "C",
+      "dalil_izoh": "Ko'p tavsiyalari AAP/WHO bilan mos, ammo ilmiy maqola emas — ilovada asosiy manba sifatida AAP/WHO ishlatiladi.",
+      "manba": [
+        "S109"
+      ],
+      "ehtiyot": "Isitma chegaralari va dori dozasi — faqat shifokor va dori yo'riqnomasi bo'yicha"
+    },
+    {
+      "id": "mt_uyqu_mustaqil",
+      "nomi": "Mustaqil uxlashga bosqichma-bosqich o'rgatish",
+      "muallif": "Richard Ferber va boshq.; tadqiqot — Michael Gradisar",
+      "goya": "6 oydan keyin bolani asta-sekin o'zi uxlashga o'rgatish mumkin: bosqichma-bosqich kutish yoki yotish vaqtini surish.",
+      "dalil": "A",
+      "dalil_izoh": "RCT (Gradisar 2016, 6–16 oylik): ikkala usul ham uyquni yaxshilagan, 12 oyda bog'lanish va hissiy muammolarda farq yo'q; 5 yillik kuzatuvda zarar topilmagan (Price 2012).",
+      "manba": [
+        "S81"
+      ],
+      "ehtiyot": "6 oydan kichik chaqaloqqa tavsiya etilmaydi; ochlik, kasallik yoki isitma bo'lsa — avval shifokor"
+    },
+    {
+      "id": "mt_urmaslik",
+      "nomi": "Urishsiz va haqoratsiz tarbiya",
+      "muallif": "AAP; WHO",
+      "goya": "Urish xulqni bir zumga to'xtatishi mumkin, lekin uni uzoq muddat yaxshilamaydi; aksincha tajovuz, xulq va ruhiy muammolar bilan bog'liq.",
+      "dalil": "A",
+      "dalil_izoh": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff va Grogan-Kaylor 2016): urish 17 natijadan 13 tasida zararli natija bilan bog'liq, birorta foydali natija topilmagan (darhol bo'ysunish bu tahlilda alohida tekshirilmagan). AAP (2018) urish va qattiq so'kishga qarshi.",
+      "manba": [
+        "S67",
+        "S68"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/18-months.html"
+    },
+    {
+      "id": "S04",
+      "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
+      "url": "https://www.who.int/publications/i/item/9789241550536"
+    },
+    {
+      "id": "S05",
+      "nomi": "AASM: bolalar uyqu davomiyligi konsensusi (2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308"
+    },
+    {
+      "id": "S08",
+      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
+      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
+    },
+    {
+      "id": "S09",
+      "nomi": "AAP/CDC rivojlanish skriningi jadvali",
+      "url": "https://www.cdc.gov/ncbddd/actearly/screening.html"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S28",
+      "nomi": "AAP HealthyChildren: Fever and Your Baby",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-and-Your-Baby.aspx"
+    },
+    {
+      "id": "S43",
+      "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2021-052227"
+    },
+    {
+      "id": "S67",
+      "nomi": "Gershoff va Grogan-Kaylor, J Fam Psychol 2016: urish va bola natijalari meta-tahlili",
+      "url": "https://doi.org/10.1037/fam0000191"
+    },
+    {
+      "id": "S68",
+      "nomi": "AAP: Effective Discipline to Raise Healthy Children (2018)",
+      "url": "https://doi.org/10.1542/peds.2018-3112"
+    },
+    {
+      "id": "S81",
+      "nomi": "Gradisar va hamk., Pediatrics 2016 (RCT); Price va hamk., Pediatrics 2012 (5 yillik kuzatuv)",
+      "url": "https://doi.org/10.1542/peds.2015-1486"
+    },
+    {
+      "id": "S82",
+      "nomi": "Mindell va hamk., Sleep 2009: kechki tartib RCT",
+      "url": "https://doi.org/10.1093/sleep/32.5.599"
+    },
+    {
+      "id": "S103",
+      "nomi": "Gilbert va hamk., Int J Epidemiol 2005: uyqu holati va SIDS, tavsiyalar tarixi",
+      "url": "https://doi.org/10.1093/ije/dyi088"
+    },
+    {
+      "id": "S109",
+      "nomi": "Komarovskiy — mashhur qarash (ilmiy manba emas)",
+      "url": "https://www.komarovskiy.net"
+    },
+    {
+      "id": "S119",
+      "nomi": "AAP HealthyChildren: Fever — When to Call the Pediatrician (2022)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped"
+    ]
+  }
+}

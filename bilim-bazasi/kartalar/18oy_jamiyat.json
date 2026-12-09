@@ -1,0 +1,400 @@
+{
+  "id": "18oy_jamiyat",
+  "bosqich": {
+    "kod": "18oy",
+    "nomi": "18 oy",
+    "oy": 18
+  },
+  "qita": "jamiyat",
+  "sohalar": [
+    "Muloqot",
+    "Mustaqillik"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Qiziq narsani sizga ko'rsatish uchun barmog'i bilan ko'rsatadi",
+      "asl_matn": "Points to show you something interesting",
+      "soha": "Muloqot",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Yuvib qo'yishingiz uchun qo'llarini tutadi",
+      "asl_matn": "Puts hands out for you to wash them",
+      "soha": "Mustaqillik",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Siz bilan birga kitobning bir necha sahifasini ko'radi",
+      "asl_matn": "Looks at a few pages in a book with you",
+      "soha": "Muloqot",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Kiyintirganingizda yordam beradi: qo'lini yengga suqadi yoki oyog'ini ko'taradi",
+      "asl_matn": "Helps you dress him by pushing arm through sleeve or lifting up foot",
+      "soha": "Mustaqillik",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Qopqoqsiz piyoladan ichadi, ba'zan to'kib yuboradi",
+      "asl_matn": "Drinks from a cup without a lid and may spill sometimes",
+      "soha": "Mustaqillik",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Barmoqlari bilan o'zi ovqatlanadi",
+      "asl_matn": "Feeds himself with his fingers",
+      "soha": "Mustaqillik",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Qoshiq ishlatishga urinadi",
+      "asl_matn": "Tries to use a spoon",
+      "soha": "Mustaqillik",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 18 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "manba": [
+      "S01",
+      "S02"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "2 yoshda: qoshiq bilan ovqatlanadi",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "Uy ishlariga taqlid, kiyinishga yordam, qoshiq bilan yeyish — mustaqillikning boshlanishi. CDC bolani kundalik ishlarga jalb qilishni maslahat beradi.",
+    "manba": [
+      "S01"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "j_yigishtir",
+      "nomi": "Yig'ishtirish qo'shig'i",
+      "maqsad": "Tartib, kun ritmi",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "O'yindan keyin har doim bir xil qo'shiq ayting",
+        "Birga o'yinchoqlarni savatga yig'ing",
+        "Bajarsa — maqtang"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_hojat",
+      "nomi": "Hojatxonaga tayyorlik",
+      "maqsad": "Tayyorlik belgilarini tanish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Tayyorlik belgilarini kuzating: 2 soat quruq turadi, yechina oladi, hojatini sezdiradi",
+        "Majburlamang, ijobiy so'zlar ishlating",
+        "O'zingiz namuna bo'ling"
+      ],
+      "manba": [
+        "S14",
+        "S16"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_yordamchi",
+      "nomi": "Kichik yordamchi",
+      "maqsad": "Mustaqillik, taqlid",
+      "daqiqa": 10,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Kundalik ishlarga jalb qiling: kiyimni savatga solish, supurish",
+        "Harakatni ko'rsating, u takrorlasin",
+        "Yordam berganini aniq maqtang"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_tanlov",
+      "nomi": "Ikki tanlov",
+      "maqsad": "Mustaqillik, nazorat hissi",
+      "daqiqa": 3,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Ikki variant bering: “Qizil ko'ylakmi, ko'k ko'ylakmi?”",
+        "Ikkalasi ham siz uchun maqbul bo'lsin",
+        "Tanlovini hurmat qiling"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_piyola",
+      "nomi": "Ochiq piyola va qoshiq",
+      "maqsad": "Mustaqil ovqatlanish",
+      "daqiqa": 15,
+      "materiallar": [
+        "Qopqoqsiz kichik piyola",
+        "Bolalar qoshig'i"
+      ],
+      "qadamlar": [
+        "Ochiq piyoladan ichishni mashq qilsin — to'kilsa ham",
+        "Qoshiq bilan o'zi yeyishiga ruxsat bering",
+        "Oila bilan birga dasturxonda o'tirsin"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": true
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "18oy_jamiyat_p1",
+      "nomi": "18 oy kuzatuv varaqasi — Jamiyat",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "CDC ko'nikmalarining o'zbekcha tarjimasi, belgilash katakchalari bilan. CDC/HHS logotipisiz; tarqatishdan oldin tarjima CDC ga yuboriladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "18oy_jamiyat_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "5 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    },
+    {
+      "id": "18oy_jamiyat_p3",
+      "nomi": "Ertalabki va kechki tartib — rasmli jadval",
+      "turi": "jadval",
+      "tavsif": "Kiyinish, yuvinish, uxlashga tayyorlanish bosqichlari rasmlarda"
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi 7 ta ko'nikmaning hammasi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring, 2 yosh ro'yxatini oching",
+      "manba": [
+        "S01"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir yoki bir nechta ko'nikma hali yo'q",
+      "harakat": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S01",
+        "S02"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (15 oy) ko'nikmalari ham yo'q",
+      "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_hojat",
+      "nomi": "Hojatxonaga o'rgatishda qiyinchilik",
+      "izoh": "Tayyorlik 18–30 oyda paydo bo'ladi; AQShda ko'pchilik bolalar 4 yoshgacha o'rganadi",
+      "qachon_shifokorga": "4 yoshdan keyin ham kunduzi nazorat bo'lmasa yoki og'riq, ich qotishi bo'lsa",
+      "manba": [
+        "S14",
+        "S16"
+      ]
+    },
+    {
+      "id": "p_autizm",
+      "nomi": "Autizm belgilarini kuzatish",
+      "izoh": "9 oyda ismiga qaraydi; 15 oyda so'rash uchun, 18 oyda qiziq narsani ko'rsatish uchun barmog'ini ishlatadi",
+      "qachon_shifokorga": "Bu ko'nikmalar yo'q bo'lsa yoki xavotiringiz bo'lsa — skrining so'rang (18 va 24 oyda rejali)",
+      "manba": [
+        "S01",
+        "S09"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_hojatyosh",
+      "afsona": "Hojatxonaga o'rgatishning aniq yoshi bor",
+      "haqiqat": "Yosh emas, tayyorlik belgilari muhim; madaniyatlarda boshlash yoshi har xil, sog'lom bolalarda erta o'rgatishning zarari aniqlanmagan",
+      "manba": [
+        "S14",
+        "S16"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_kutish",
+      "afsona": "Gapirmasa, kutib turing — o'zi gapirib ketadi",
+      "haqiqat": "CDC ro'yxatlari aynan “kutib turish”dan qochish uchun qayta tuzilgan: ko'nikma yo'q bo'lsa — shifokor bilan gaplashing",
+      "manba": [
+        "S01",
+        "S02"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_urish",
+      "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "manba": [
+        "S67",
+        "S68"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_aap_intizom",
+      "nomi": "Samarali intizom",
+      "muallif": "Amerika Pediatriya Akademiyasi",
+      "goya": "Intizom — o'rgatish, jazolash emas: kutilgan xulqni ko'rsatish, maqtash, chegara va oqibatlar; urish va haqoratsiz.",
+      "dalil": "A",
+      "dalil_izoh": "AAP klinik hisoboti dalillarga tayanadi; urishning zarari meta-tahlilda ko'rsatilgan (Gershoff 2016).",
+      "manba": [
+        "S68",
+        "S67"
+      ]
+    },
+    {
+      "id": "mt_owl",
+      "nomi": "OWL: Kuzat, Kut, Tingla",
+      "muallif": "Hanen markazi (Kanada)",
+      "goya": "Bolaga gapirish imkonini berish uchun kattalar kamroq gapirib, ko'proq kutadi.",
+      "dalil": "B",
+      "dalil_izoh": "Ota-ona orqali nutqni rivojlantirish dasturlari meta-tahlili (Roberts va Kaiser 2011) ijobiy ta'sir ko'rsatgan; OWL shunday dasturlarning asosiy qismi.",
+      "manba": [
+        "S79"
+      ]
+    },
+    {
+      "id": "mt_3t",
+      "nomi": "3T: Diqqat qil, Ko'proq gapir, Navbat ber",
+      "muallif": "Dana Suskind (pediatr-jarroh)",
+      "goya": "Bola miyasini o'stiradigan asosiy «ozuqa» — kattalarning nutqi, ayniqsa navbatma-navbat suhbat.",
+      "dalil": "B",
+      "dalil_izoh": "Navbatma-navbat suhbat soni bolaning miyasidagi nutq faolligi bilan bog'liq (Romeo 2018); Suskind dasturining kichik RCT'si ijobiy. Lekin mashhur «30 mln so'z farqi» keyingi tadqiqotlarda tasdiqlanmagan (Sperry 2019) — muhimi so'z soni emas, suhbat sifati.",
+      "manba": [
+        "S78"
+      ]
+    },
+    {
+      "id": "mt_montessori",
+      "nomi": "Montessori yondashuvi (uyda)",
+      "muallif": "Mariya Montessori (shifokor)",
+      "goya": "Tayyorlangan muhit, bola o'zi tanlaydigan amaliy mashg'ulotlar va mustaqillik.",
+      "dalil": "B",
+      "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
+      "manba": [
+        "S85"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/18-months.html"
+    },
+    {
+      "id": "S02",
+      "nomi": "Zubler va boshq., Pediatrics 2022 — ko'nikmalar metodologiyasi",
+      "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
+    },
+    {
+      "id": "S09",
+      "nomi": "AAP/CDC rivojlanish skriningi jadvali",
+      "url": "https://www.cdc.gov/ncbddd/actearly/screening.html"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S16",
+      "nomi": "AAFP: Toilet Training — savol-javoblar (2019)",
+      "url": "https://www.aafp.org/pubs/afp/issues/2019/1015/p468.html"
+    },
+    {
+      "id": "S67",
+      "nomi": "Gershoff va Grogan-Kaylor, J Fam Psychol 2016: urish va bola natijalari meta-tahlili",
+      "url": "https://doi.org/10.1037/fam0000191"
+    },
+    {
+      "id": "S68",
+      "nomi": "AAP: Effective Discipline to Raise Healthy Children (2018)",
+      "url": "https://doi.org/10.1542/peds.2018-3112"
+    },
+    {
+      "id": "S78",
+      "nomi": "Suskind «Thirty Million Words» (2015); Romeo va hamk. 2018; Sperry va hamk. 2019",
+      "url": "https://doi.org/10.1177/0956797617742725"
+    },
+    {
+      "id": "S79",
+      "nomi": "Hanen «It Takes Two to Talk»; Roberts va Kaiser, AJSLP 2011 meta-tahlili",
+      "url": "https://doi.org/10.1044/1058-0360(2011/10-0055)"
+    },
+    {
+      "id": "S85",
+      "nomi": "Montessori: Lillard va Else-Quest 2006; Lillard va hamk. 2017; Lillard va hamk. 2025 (milliy RCT)",
+      "url": "https://doi.org/10.3389/fpsyg.2017.01783"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "Ko'nikmalar CDC (2022) dan; o'zbekcha tarjima tarqatishdan oldin CDC talablari bo'yicha CDC ga yuboriladi"
+    ]
+  }
+}

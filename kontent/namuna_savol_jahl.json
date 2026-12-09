@@ -1,0 +1,15 @@
+{
+ "id": "p_tantrum",
+ "yorliq": "Jahl qiladi",
+ "yoshlar_oy": [
+  18,
+  24,
+  30
+ ],
+ "holat_rangi": "yashil",
+ "holat_matni": "Bu yoshda odatiy",
+ "javob": "Jahl 2–15 daqiqa davom etadi, 3 yoshdan keyin kamayadi.",
+ "shifokorga_qachon": "Xavfli tajovuz, oʻziga zarar, tinchlana olmaslik, 25 daqiqadan uzoq yoki juda tez-tez boʻlsa",
+ "manba_maydon": "kutubxona/muammolar.json: p_tantrum",
+ "holat": "qoralama"
+}

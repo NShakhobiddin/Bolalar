@@ -1,0 +1,438 @@
+{
+  "id": "9oy_aql",
+  "bosqich": {
+    "kod": "9oy",
+    "nomi": "9 oy",
+    "oy": 9
+  },
+  "qita": "aql",
+  "sohalar": [
+    "Fikrlash",
+    "Nutq"
+  ],
+  "normal_holat": [
+    {
+      "matn": "“Mamamama”, “babababa” kabi ko'p xil tovushlar chiqaradi",
+      "asl_matn": "Makes a lot of different sounds like \"mamamama\" and \"bababababa\"",
+      "soha": "Nutq",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Ko'tarib olishingiz uchun qo'llarini yuqoriga cho'zadi",
+      "asl_matn": "Lifts arms up to be picked up",
+      "soha": "Nutq",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Ko'zdan g'oyib bo'lib tushib ketgan narsani (qoshiq, o'yinchoq) qidiradi",
+      "asl_matn": "Looks for objects when dropped out of sight (like his spoon or toy)",
+      "soha": "Fikrlash",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Ikki narsani bir-biriga uradi",
+      "asl_matn": "Bangs two things together",
+      "soha": "Fikrlash",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 9 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "manba": [
+      "S01",
+      "S02"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "12 oyda: qo'l silkitib “xayr” qiladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "12 oyda: ota-onasini “mama”, “dada” yoki boshqa o'ziga xos nom bilan chaqiradi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "12 oyda: “Yo'q” so'zini tushunadi (aytsangiz, bir lahza to'xtaydi yoki to'xtatadi)",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "12 oyda: narsani idishga soladi (masalan, kubikni piyolaga)",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "Bola g'o'ldirash, imo va qarash bilan muloqot boshlaydi. Kattalar har safar javob qaytarsa, miyadagi bog'lanishlar mustahkamlanadi — bu keyingi so'zlar va fikrlashning asosi.",
+    "manba": [
+      "S13"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "a_chapak",
+      "nomi": "Xayr-xayr va chapak",
+      "maqsad": "Imo orqali muloqot, birga o'yin",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Kimdir ketayotganda birga qo'l silkiting va “xayr” deng",
+        "“Chapak-chapak” qo'shig'ini aytib, qo'l urishni ko'rsating",
+        "Takrorlasa, quvonib maqtang",
+        "“Yo'q” deb bosh chayqash, “ber” deb qo'l cho'zishni ham o'ynang"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": true
+    },
+    {
+      "id": "a_imo",
+      "nomi": "Imolar",
+      "maqsad": "Imo orqali muloqot",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "“Xayr” deb qo'l silkitishni ko'rsating",
+        "“Yo'q” deb bosh chayqashni ko'rsating",
+        "Takrorlasa — quvonib maqtang"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_yashir",
+      "nomi": "Qayerda yashirindi?",
+      "maqsad": "Narsa ko'rinmasa ham borligini tushunish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Yoqtirgan o'yinchog'i",
+        "Ro'mol yoki kichik sochiq"
+      ],
+      "qadamlar": [
+        "Bola ko'rib turganda o'yinchoqni ro'mol bilan yoping",
+        "“Qani o'yinchoq?” deb so'rang va kuting",
+        "Topsa — quvonib nomlang: “Mana, ayiqcha!”",
+        "Keyin ikkita ro'mol bilan o'ynang"
+      ],
+      "manba": [
+        "S01",
+        "S12"
+      ],
+      "milliy": false,
+      "xavfsizlik": "Ro'molni bolaning boshiga yopmang; o'yindan keyin olib qo'ying",
+      "qiyinroq": "Ikki ro'moldan birining ostiga yashiring, keyin o'rnini almashtiring"
+    },
+    {
+      "id": "a_rasmkitob",
+      "nomi": "Rasmli kitob",
+      "maqsad": "So'z eshitish, diqqat",
+      "daqiqa": 10,
+      "materiallar": [
+        "Rangli rasmli kitob"
+      ],
+      "qadamlar": [
+        "Har kuni rangli rasmlarni birga ko'ring",
+        "Rasmlarni nomlang",
+        "G'o'ldirasa — javob bering"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_sayr",
+      "nomi": "Sayrda nomla",
+      "maqsad": "So'z boyligi, diqqat",
+      "daqiqa": 15,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Sayrda ko'rgan narsalarni ko'rsatib nomlang: mashina, daraxt, mushuk",
+        "Bola qarayotgan narsani ham nomlang",
+        "Tovushlarini chiqaring: “mushuk — miyov”"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "9oy_aql_p1",
+      "nomi": "9 oy kuzatuv varaqasi — Aql",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "CDC ko'nikmalarining o'zbekcha tarjimasi, belgilash katakchalari bilan. CDC/HHS logotipisiz; tarqatishdan oldin tarjima CDC ga yuboriladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "9oy_aql_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "5 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    },
+    {
+      "id": "9oy_aql_p3",
+      "nomi": "So'zlar va imolar kundaligi",
+      "turi": "kundalik",
+      "tavsif": "Bola aytgan so'z va imolarni sana bilan yozib borish — shifokorga ko'rsatish uchun ham qulay"
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi 4 ta ko'nikmaning hammasi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring, 12 oy ro'yxatini oching",
+      "manba": [
+        "S01"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir yoki bir nechta ko'nikma hali yo'q",
+      "harakat": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S01",
+        "S02"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (6 oy) ko'nikmalari ham yo'q",
+      "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang; eshitish tekshiruvini ham so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_ism",
+      "nomi": "Ismiga qaramaydi",
+      "izoh": "Ismiga qarash — 9 oylik ko'nikma",
+      "qachon_shifokorga": "12 oyda ham ismiga qaramasa — shifokorga: eshitish va rivojlanish skriningi",
+      "manba": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "p_autizm",
+      "nomi": "Autizm belgilarini kuzatish",
+      "izoh": "9 oyda ismiga qaraydi; 15 oyda so'rash uchun, 18 oyda qiziq narsani ko'rsatish uchun barmog'ini ishlatadi",
+      "qachon_shifokorga": "Bu ko'nikmalar yo'q bo'lsa yoki xavotiringiz bo'lsa — skrining so'rang (18 va 24 oyda rejali)",
+      "manba": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "p_ikkitil",
+      "nomi": "Uyda ikki tilda gaplashamiz",
+      "izoh": "Ikki tillilik nutqni kechiktirmaydi; har bir tilda ko'p va sifatli nutq eshitishi kerak",
+      "qachon_shifokorga": "Ikkala tilni qo'shib hisoblaganda ham yoshidagi ko'nikmalar bo'lmasa — buni ikki tillilikka yo'ymang, shifokorga",
+      "manba": [
+        "S17"
+      ]
+    },
+    {
+      "id": "p_eshitish",
+      "nomi": "Tovushlarga javob bermaydi",
+      "izoh": "2 oyda baland tovushga reaksiya, 4 oyda ovozingiz tomon burilish — CDC ko'nikmalari",
+      "qachon_shifokorga": "Tovush va ovozga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_ikkitil",
+      "afsona": "Ikki tilda gaplashsak, bola kech gapiradi",
+      "haqiqat": "Ikki tillilik nutq kechikishiga sabab bo'lmaydi. Muhimi — har bir tilda yetarli va sifatli nutq eshitishi",
+      "manba": [
+        "S17"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_mozart",
+      "afsona": "Mozart tinglagan bola aqlliroq bo'ladi",
+      "haqiqat": "Asl tajriba (1993) kattalarda qisqa muddatli kichik effektni topgan; keyingi o'nlab tadqiqotlar meta-tahlili (Pietschnig 2010) «Mozart effekti» yo'qligini ko'rsatgan. Musiqa — o'zi uchun quvonch, IQ uchun emas.",
+      "manba": [
+        "S97"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_babyvideo",
+      "afsona": "Rivojlantiruvchi videolar chaqaloqni aqlli qiladi",
+      "haqiqat": "Chaqaloqlar videodan so'z o'rganmagan (DeLoache 2010); 8–16 oyliklarda har kuni ko'rilgan videolar kichikroq so'z boyligi bilan bog'liq bo'lgan (Zimmerman 2007). 18 oygacha ekran tavsiya etilmaydi.",
+      "manba": [
+        "S101",
+        "S08"
+      ],
+      "dalil": "B"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_owl",
+      "nomi": "OWL: Kuzat, Kut, Tingla",
+      "muallif": "Hanen markazi (Kanada)",
+      "goya": "Bolaga gapirish imkonini berish uchun kattalar kamroq gapirib, ko'proq kutadi.",
+      "dalil": "B",
+      "dalil_izoh": "Ota-ona orqali nutqni rivojlantirish dasturlari meta-tahlili (Roberts va Kaiser 2011) ijobiy ta'sir ko'rsatgan; OWL shunday dasturlarning asosiy qismi.",
+      "manba": [
+        "S79"
+      ]
+    },
+    {
+      "id": "mt_ijro_oyinlari",
+      "nomi": "Ijro funksiyasi o'yinlari",
+      "muallif": "Harvard Bola rivojlanishi markazi",
+      "goya": "Diqqat, ishchi xotira va o'zini tiyishni yoshga mos o'yinlar bilan mashq qilish.",
+      "dalil": "B",
+      "dalil_izoh": "Mashq qilingan ko'nikma yaxshilanadi, ammo boshqa ko'nikmalarga avtomatik o'tmaydi (Kassai 2019) — shuning uchun turli, kundalik hayotga bog'langan o'yinlar kerak.",
+      "manba": [
+        "S66",
+        "S95"
+      ]
+    },
+    {
+      "id": "mt_3t",
+      "nomi": "3T: Diqqat qil, Ko'proq gapir, Navbat ber",
+      "muallif": "Dana Suskind (pediatr-jarroh)",
+      "goya": "Bola miyasini o'stiradigan asosiy «ozuqa» — kattalarning nutqi, ayniqsa navbatma-navbat suhbat.",
+      "dalil": "B",
+      "dalil_izoh": "Navbatma-navbat suhbat soni bolaning miyasidagi nutq faolligi bilan bog'liq (Romeo 2018); Suskind dasturining kichik RCT'si ijobiy. Lekin mashhur «30 mln so'z farqi» keyingi tadqiqotlarda tasdiqlanmagan (Sperry 2019) — muhimi so'z soni emas, suhbat sifati.",
+      "manba": [
+        "S78"
+      ]
+    },
+    {
+      "id": "mt_oqish_aap",
+      "nomi": "Tug'ilgandan ovoz chiqarib o'qish",
+      "muallif": "Amerika Pediatriya Akademiyasi; Reach Out and Read",
+      "goya": "Har kuni birga kitob o'qish munosabatni mustahkamlaydi, nutq va savodga zamin yaratadi.",
+      "dalil": "A",
+      "dalil_izoh": "AAP siyosiy bayonotlari (2014, 2024): ota-onaga chaqaloqlikdan o'qishni tavsiya etish.",
+      "manba": [
+        "S107"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": {
+    "seriya": "Ilk kitobim (Polapon)",
+    "nomi": "tanlanadi",
+    "nega": "Yoshga mos, nomlash va suhbat uchun rasmli kitob — “kitob” mashg'ulotiga mos"
+  },
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/9-months.html"
+    },
+    {
+      "id": "S02",
+      "nomi": "Zubler va boshq., Pediatrics 2022 — ko'nikmalar metodologiyasi",
+      "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
+    },
+    {
+      "id": "S08",
+      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
+      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
+    },
+    {
+      "id": "S09",
+      "nomi": "AAP/CDC rivojlanish skriningi jadvali",
+      "url": "https://www.cdc.gov/ncbddd/actearly/screening.html"
+    },
+    {
+      "id": "S12",
+      "nomi": "WHO/UNICEF Care for Child Development (2012)",
+      "url": "https://www.unicef.org/documents/care-child-development"
+    },
+    {
+      "id": "S13",
+      "nomi": "Harvard Center on the Developing Child",
+      "url": "https://developingchild.harvard.edu"
+    },
+    {
+      "id": "S17",
+      "nomi": "Ikki tilli chaqaloqlar nutqi bo'yicha sharh (PMC8866745)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8866745"
+    },
+    {
+      "id": "S66",
+      "nomi": "Harvard: Enhancing and Practicing Executive Function Skills (2014) — yosh bo'yicha o'yinlar",
+      "url": "https://developingchild.harvard.edu/resources/activities-guide/"
+    },
+    {
+      "id": "S78",
+      "nomi": "Suskind «Thirty Million Words» (2015); Romeo va hamk. 2018; Sperry va hamk. 2019",
+      "url": "https://doi.org/10.1177/0956797617742725"
+    },
+    {
+      "id": "S79",
+      "nomi": "Hanen «It Takes Two to Talk»; Roberts va Kaiser, AJSLP 2011 meta-tahlili",
+      "url": "https://doi.org/10.1044/1058-0360(2011/10-0055)"
+    },
+    {
+      "id": "S95",
+      "nomi": "Kassai va hamk., Psychol Bull 2019: ijro funksiyasi mashqlarining ko'chishi",
+      "url": "https://doi.org/10.1037/bul0000180"
+    },
+    {
+      "id": "S97",
+      "nomi": "Pietschnig, Voracek, Formann, Intelligence 2010: «Mozart effekti» meta-tahlili",
+      "url": "https://doi.org/10.1016/j.intell.2010.03.001"
+    },
+    {
+      "id": "S101",
+      "nomi": "Zimmerman va hamk., J Pediatr 2007; DeLoache va hamk., Psychol Sci 2010 — chaqaloq videolari",
+      "url": "https://doi.org/10.1016/j.jpeds.2007.04.071"
+    },
+    {
+      "id": "S107",
+      "nomi": "AAP Literacy Promotion (2014; 2024 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2024-069090"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "Ko'nikmalar CDC (2022) dan; o'zbekcha tarjima tarqatishdan oldin CDC talablari bo'yicha CDC ga yuboriladi"
+    ]
+  }
+}

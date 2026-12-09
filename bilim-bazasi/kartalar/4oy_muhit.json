@@ -1,0 +1,391 @@
+{
+  "id": "4oy_muhit",
+  "bosqich": {
+    "kod": "4oy",
+    "nomi": "4 oy",
+    "oy": 4
+  },
+  "qita": "muhit",
+  "sohalar": [
+    "Uyqu",
+    "Xavfsizlik",
+    "Ekran",
+    "Ovqatlanish"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Sutkasiga 12–16 soat uyqu (kunduzgi bilan)",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S04",
+        "S05"
+      ]
+    },
+    {
+      "matn": "Xavfsiz uyqu: chalqancha, tekis joy, yumshoq narsalarsiz",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S06"
+      ]
+    },
+    {
+      "matn": "Taxminan 6 oygacha faqat ona suti yoki aralashma",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Belanchak, aravacha yoki ko'targichda bir martada 1 soatdan ko'p emas",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S04",
+        "S01"
+      ]
+    },
+    {
+      "matn": "Ekran yo'q (video qo'ng'iroqdan tashqari)",
+      "asl_matn": null,
+      "soha": "Tavsiya",
+      "manba": [
+        "S08"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu karta bolaning ko'nikmasi emas — shu yoshdagi rasmiy tavsiyalar (WHO, AAP, CDC). Ularni bajarish bolaning rivojlanishi uchun muhit yaratadi.",
+    "manba": [
+      "S04",
+      "S08"
+    ]
+  },
+  "keyingi_bosqich": [],
+  "nega_muhim": {
+    "matn": "Doimiy kun tartibi va xavfsiz uyqu — bolaning ham, ota-onaning ham dam olishi uchun asos. CDC uyqu va ovqat tartibini doimiy qilishni maslahat beradi.",
+    "manba": [
+      "S01",
+      "S06"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "m_belanchak",
+      "nomi": "Uzoq o'tirmasin",
+      "maqsad": "Harakat uchun vaqt",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Belanchak, aravacha, avtokreslo yoki ko'targichda bir martada 1 soatdan ko'p qoldirmang",
+        "Uyg'oq vaqtining ko'pi polda o'tsin",
+        "Bu orada bola bilan gaplashing yoki kitob o'qing"
+      ],
+      "manba": [
+        "S01",
+        "S04"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_silkitma",
+      "nomi": "Hech qachon silkitmang",
+      "maqsad": "Yig'i paytidagi xavfsizlik",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Yig'i to'xtamasa va asabiylashsangiz — bolani xavfsiz joyga chalqancha yotqizing",
+        "Bir necha daqiqa boshqa xonaga chiqib, nafas oling",
+        "Yaqinlaringizdan yordam so'rang"
+      ],
+      "manba": [
+        "S01",
+        "S14"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_uyqu",
+      "nomi": "Xavfsiz uyqu joyi",
+      "maqsad": "Uyqudagi xavflarni kamaytirish",
+      "daqiqa": 10,
+      "materiallar": [
+        "Qattiq, tekis matras"
+      ],
+      "qadamlar": [
+        "Chaqaloq har uyquda chalqancha yotsin",
+        "Qattiq, tekis joy; yostiq, ko'rpa, yumshoq o'yinchoqsiz",
+        "Ota-ona xonasida, lekin alohida o'rinda — kamida 6 oy"
+      ],
+      "manba": [
+        "S06"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_ekran0",
+      "nomi": "Ekransiz chaqaloqlik",
+      "maqsad": "Ekran vaqtini cheklash",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "18 oygacha ekran bermang — yaqinlar bilan video qo'ng'iroqdan tashqari",
+        "Bola oldida o'z telefon vaqtingizni ham kamaytiring",
+        "Yig'ini ekran bilan to'xtatmang"
+      ],
+      "manba": [
+        "S08",
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_tartib",
+      "nomi": "Kun tartibi",
+      "maqsad": "Bashorat qilinadigan kun — xotirjam bola",
+      "daqiqa": 10,
+      "materiallar": [
+        "Kun tartibi jadvali (chop etiladi)"
+      ],
+      "qadamlar": [
+        "Uyqu va ovqatlanish vaqtini har kuni taxminan bir xil qiling",
+        "Uxlashdan oldin doimiy marosim: cho'miltirish, kitob, alla",
+        "Jadvalni ko'rinadigan joyga iling"
+      ],
+      "manba": [
+        "S01",
+        "S04"
+      ],
+      "milliy": false
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "4oy_muhit_p1",
+      "nomi": "Kun tartibi jadvali",
+      "turi": "jadval",
+      "tavsif": "Uyqu, ovqat, o'yin vaqtlari — devorga ilish uchun",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi tavsiyalar bajarilmoqda",
+      "harakat": "Shunday davom eting",
+      "manba": [
+        "S04"
+      ]
+    },
+    "sariq": {
+      "shart": "Ba'zilarini bajarish qiyin bo'lmoqda",
+      "harakat": "Bittadan boshlang; uyqu, ovqat yoki ekran bo'yicha savol bo'lsa — shifokor bilan maslahatlashing",
+      "manba": [
+        "S01"
+      ]
+    },
+    "qizil": {
+      "shart": "38,3°C va undan yuqori isitma yoki bo'g'ilish belgilari",
+      "harakat": "Darhol shifokorga yoki tez yordam (103)",
+      "manba": [
+        "S28",
+        "S14"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_isitma",
+      "nomi": "Isitma",
+      "izoh": "Isitma — tana infeksiyaga qarshi kurashayotganining belgisi",
+      "qachon_shifokorga": "3–6 oyda 38,3°C va undan yuqori, 6 oydan keyin 39,4°C va undan yuqori bo'lsa — shifokorga xabar bering",
+      "manba": [
+        "S28"
+      ]
+    },
+    {
+      "id": "p_ekran",
+      "nomi": "Ekranga bog'lanish",
+      "izoh": "18 oygacha ekran tavsiya etilmaydi; 2 yoshdan kuniga ≤1 soat",
+      "qachon_shifokorga": "Nutq yoki muloqot ko'nikmalari orqada qolsa — shifokor bilan gaplashing",
+      "manba": [
+        "S08",
+        "S04"
+      ]
+    },
+    {
+      "id": "p_ona",
+      "nomi": "Onaning kayfiyati tushishi",
+      "izoh": "Ko'pchilik onalarda dastlabki haftalarda yengil kayfiyat tushishi bo'ladi va 2 hafta ichida o'tadi",
+      "qachon_shifokorga": "2 haftadan oshsa, kuchaysa yoki bolaga g'amxo'rlik qilishga xalaqit bersa — shifokorga murojaat qiling",
+      "manba": [
+        "S30"
+      ]
+    },
+    {
+      "id": "p_kolika",
+      "nomi": "Kechki yig'i va kolika",
+      "izoh": "Kunlik injiqlik 6 haftada kuniga ~3 soatgacha yetadi, 3–4 oyda 1–2 soatga tushadi; har 5 chaqaloqdan birida kolika bo'ladi",
+      "qachon_shifokorga": "Yig'i keskin kuchaysa yoki kun bo'yi to'xtamasa; isitma, qusish, ovqatdan bosh tortish, vazn olmaslik bo'lsa",
+      "manba": [
+        "S14"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_kahrabo",
+      "afsona": "Kahrabo marjon tish og'rig'iga yordam beradi",
+      "haqiqat": "Foydasi isbotlanmagan va bo'g'ilish xavfi bor",
+      "manba": [
+        "S14"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_qorinuyqu",
+      "afsona": "Qorni bilan yotsa yaxshiroq uxlaydi",
+      "haqiqat": "Har uyquda faqat chalqancha yotqizish tavsiya etiladi; qorin bilan yotish — faqat uyg'oq paytda va kuzatuv ostida",
+      "manba": [
+        "S06",
+        "S04"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_obro",
+      "afsona": "Mashhur shifokor aytgan bo'lsa — demak to'g'ri",
+      "haqiqat": "Doktor Spokning mashhur kitobi uzoq yillar chaqaloqni qorni bilan uxlatishni tavsiya qilgan. Tizimli sharh (Gilbert 2005) xavf 1970-yildayoq dalillardan ko'rinishi mumkin bo'lganini va bu maslahat o'n minglab oldini olish mumkin bo'lgan o'limlarga olib kelgan bo'lishi mumkinligini ko'rsatgan. Har qanday maslahatni dalil va rasmiy tavsiyalar (AAP, WHO) bilan solishtiring.",
+      "manba": [
+        "S103"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_komarovskiy",
+      "nomi": "Komarovskiy tavsiyalari (mashhur qarash)",
+      "muallif": "Yevgeniy Komarovskiy (Ukraina pediatri)",
+      "goya": "Salqin, nam havo, ko'p suyuqlik, ortiqcha dori bermaslik va bolani majburan ovqatlantirmaslik.",
+      "dalil": "C",
+      "dalil_izoh": "Ko'p tavsiyalari AAP/WHO bilan mos, ammo ilmiy maqola emas — ilovada asosiy manba sifatida AAP/WHO ishlatiladi.",
+      "manba": [
+        "S109"
+      ],
+      "ehtiyot": "Isitma chegaralari va dori dozasi — faqat shifokor va dori yo'riqnomasi bo'yicha"
+    },
+    {
+      "id": "mt_urmaslik",
+      "nomi": "Urishsiz va haqoratsiz tarbiya",
+      "muallif": "AAP; WHO",
+      "goya": "Urish xulqni bir zumga to'xtatishi mumkin, lekin uni uzoq muddat yaxshilamaydi; aksincha tajovuz, xulq va ruhiy muammolar bilan bog'liq.",
+      "dalil": "A",
+      "dalil_izoh": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff va Grogan-Kaylor 2016): urish 17 natijadan 13 tasida zararli natija bilan bog'liq, birorta foydali natija topilmagan (darhol bo'ysunish bu tahlilda alohida tekshirilmagan). AAP (2018) urish va qattiq so'kishga qarshi.",
+      "manba": [
+        "S67",
+        "S68"
+      ]
+    },
+    {
+      "id": "mt_who_tarbiya",
+      "nomi": "Ota-ona tarbiyasi bo'yicha WHO qo'llanmasi",
+      "muallif": "Jahon sog'liqni saqlash tashkiloti",
+      "goya": "Barcha oilalarga sezgir parvarish va ijobiy, zo'ravonliksiz tarbiya bo'yicha dalillangan yordam.",
+      "dalil": "A",
+      "dalil_izoh": "WHO tizimli sharhlarga asoslangan qo'llanma (2022).",
+      "manba": [
+        "S118"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/4-months.html"
+    },
+    {
+      "id": "S04",
+      "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
+      "url": "https://www.who.int/publications/i/item/9789241550536"
+    },
+    {
+      "id": "S05",
+      "nomi": "AASM: bolalar uyqu davomiyligi konsensusi (2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308"
+    },
+    {
+      "id": "S06",
+      "nomi": "AAP xavfsiz uyqu tavsiyalari (2022)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+    },
+    {
+      "id": "S08",
+      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
+      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S28",
+      "nomi": "AAP HealthyChildren: Fever and Your Baby",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-and-Your-Baby.aspx"
+    },
+    {
+      "id": "S30",
+      "nomi": "StatPearls: Postpartum Blues (NBK554546)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK554546/"
+    },
+    {
+      "id": "S67",
+      "nomi": "Gershoff va Grogan-Kaylor, J Fam Psychol 2016: urish va bola natijalari meta-tahlili",
+      "url": "https://doi.org/10.1037/fam0000191"
+    },
+    {
+      "id": "S68",
+      "nomi": "AAP: Effective Discipline to Raise Healthy Children (2018)",
+      "url": "https://doi.org/10.1542/peds.2018-3112"
+    },
+    {
+      "id": "S103",
+      "nomi": "Gilbert va hamk., Int J Epidemiol 2005: uyqu holati va SIDS, tavsiyalar tarixi",
+      "url": "https://doi.org/10.1093/ije/dyi088"
+    },
+    {
+      "id": "S109",
+      "nomi": "Komarovskiy — mashhur qarash (ilmiy manba emas)",
+      "url": "https://www.komarovskiy.net"
+    },
+    {
+      "id": "S118",
+      "nomi": "WHO guidelines on parenting interventions to prevent maltreatment and enhance parent–child relationships (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240065505"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped"
+    ]
+  }
+}

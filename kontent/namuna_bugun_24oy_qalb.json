@@ -1,0 +1,29 @@
+{
+ "id": "24oy_qalb",
+ "yosh_oy": 24,
+ "qita": "qalb",
+ "holat": "qoralama",
+ "varaqlar": [
+  {
+   "tur": "nima_bolyapti",
+   "yorliq": "Nima boʻlyapti",
+   "matn": "2 yoshda bola boshqalar xafa boʻlganini seza boshlaydi.",
+   "izoh": "Qalb · shu yoshda odatiy",
+   "manba_maydon": "normal_holat[0]"
+  },
+  {
+   "tur": "sinab_koring",
+   "yorliq": "Bugun sinab koʻring",
+   "matn": "Ayiqcha «yiqilsa», birga silab, achinib qoʻying.",
+   "izoh": "5 daqiqa",
+   "manba_maydon": "mashgulotlar[0] (q_mehr)"
+  },
+  {
+   "tur": "xavotir_olmang",
+   "yorliq": "Xavotir olmang",
+   "matn": "Jahl qilishi yomon tarbiya emas. 1–3 yoshda bu odatiy.",
+   "izoh": "Manba: AAP",
+   "manba_maydon": "afsonalar[0] (f_tantrum)"
+  }
+ ]
+}

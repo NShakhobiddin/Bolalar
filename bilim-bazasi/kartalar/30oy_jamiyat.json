@@ -1,0 +1,375 @@
+{
+  "id": "30oy_jamiyat",
+  "bosqich": {
+    "kod": "30oy",
+    "nomi": "30 oy (2,5 yosh)",
+    "oy": 30
+  },
+  "qita": "jamiyat",
+  "sohalar": [
+    "Mustaqillik",
+    "O'yin",
+    "Tartib"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Boshqa bolalar yonida o'ynaydi, ba'zan ular bilan birga o'ynaydi",
+      "asl_matn": "Plays next to other children and sometimes plays with them",
+      "soha": "O'yin",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Aytilganda oddiy tartibga amal qiladi (“yig'ishtirish vaqti” desangiz, o'yinchoqlarni yig'ishga yordam beradi)",
+      "asl_matn": "Follows simple routines when told, like helping to pick up toys when you say, \"It's clean-up time.\"",
+      "soha": "Tartib",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Ba'zi kiyimlarini o'zi yechadi (keng shim, ochiq kurtka)",
+      "asl_matn": "Takes some clothes off by himself, like loose pants or an open jacket",
+      "soha": "Mustaqillik",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2,5 yoshga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi.",
+    "manba": [
+      "S01",
+      "S02"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "3 yoshda: boshqa bolalarni payqaydi va o'yiniga qo'shiladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "3 yoshda: ba'zi kiyimlarni o'zi kiyadi (keng shim, kurtka)",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "3 yoshda: sanchqi ishlatadi",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "2–3 yoshda bola boshqa bolalar yonida, keyin ular bilan birga o'ynay boshlaydi. Bo'lishish va navbatni kattalar o'z namunasida ko'rsatadi.",
+    "manba": [
+      "S01"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "j_qoida",
+      "nomi": "Oddiy qoidalar",
+      "maqsad": "Tartib, chegaralar",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Bir nechta aniq qoida qo'ying: “Ovqatdan oldin qo'l yuvamiz”",
+        "Qoidani har safar bir xil ayting",
+        "Amal qilsa — maqtang"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_dost",
+      "nomi": "Do'stlar bilan o'yin",
+      "maqsad": "Birgalikda o'ynash",
+      "daqiqa": 30,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Boshqa bolalar bilan o'ynash imkonini yarating: qo'shnilar, qarindoshlar, bog'",
+        "O'yinni boshlashga yordam bering, keyin chetga chiqing",
+        "Nizo bo'lsa — so'z bilan hal qilishga yordam bering"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_bolishish",
+      "nomi": "Bo'lishish va navbat",
+      "maqsad": "Ijtimoiy ko'nikma",
+      "daqiqa": 15,
+      "materiallar": [
+        "2–3 ta o'yinchoq"
+      ],
+      "qadamlar": [
+        "Boshqa bolalar bilan o'yinni kuzating",
+        "Bo'lishish va navbatni o'zingiz ko'rsating",
+        "Nizoni so'z bilan hal qilishga yordam bering: “Sen ham o'ynamoqchimisan? So'ra”"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_oshxona",
+      "nomi": "Oshxona yordamchisi",
+      "maqsad": "Mustaqillik, ko'nikma",
+      "daqiqa": 15,
+      "materiallar": [
+        "Bolalar uchun xavfsiz idishlar"
+      ],
+      "qadamlar": [
+        "Oddiy ishlar bering: yuvilgan sabzavotni idishga solish, aralashtirish",
+        "Nima qilayotganingizni tushuntiring",
+        "Issiq va o'tkir narsalardan uzoqda bo'lsin"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_dasturxon",
+      "nomi": "Dasturxon yordamchisi",
+      "maqsad": "Mas'uliyat, oilaviy an'ana",
+      "daqiqa": 10,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Dasturxon tuzashga jalb qiling: non, piyola, salfetka tashisin",
+        "Har kuni bitta doimiy vazifa bering",
+        "Oila oldida maqtang"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": true
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "30oy_jamiyat_p1",
+      "nomi": "2,5 yosh kuzatuv varaqasi — Jamiyat",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "CDC ko'nikmalarining o'zbekcha tarjimasi, belgilash katakchalari bilan. CDC/HHS logotipisiz; tarqatishdan oldin tarjima CDC ga yuboriladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "30oy_jamiyat_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "5 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    },
+    {
+      "id": "30oy_jamiyat_p3",
+      "nomi": "Ertalabki va kechki tartib — rasmli jadval",
+      "turi": "jadval",
+      "tavsif": "Kiyinish, yuvinish, uxlashga tayyorlanish bosqichlari rasmlarda"
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi 3 ta ko'nikmaning hammasi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring, 3 yosh ro'yxatini oching",
+      "manba": [
+        "S01"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir yoki bir nechta ko'nikma hali yo'q",
+      "harakat": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S01",
+        "S02"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (2 yosh) ko'nikmalari ham yo'q",
+      "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_hojat",
+      "nomi": "Hojatxonaga o'rgatishda qiyinchilik",
+      "izoh": "Tayyorlik 18–30 oyda paydo bo'ladi; AQShda ko'pchilik bolalar 4 yoshgacha o'rganadi",
+      "qachon_shifokorga": "4 yoshdan keyin ham kunduzi nazorat bo'lmasa yoki og'riq, ich qotishi bo'lsa",
+      "manba": [
+        "S14",
+        "S16"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_hojatyosh",
+      "afsona": "Hojatxonaga o'rgatishning aniq yoshi bor",
+      "haqiqat": "Yosh emas, tayyorlik belgilari muhim; madaniyatlarda boshlash yoshi har xil, sog'lom bolalarda erta o'rgatishning zarari aniqlanmagan",
+      "manba": [
+        "S14",
+        "S16"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_kutish",
+      "afsona": "Gapirmasa, kutib turing — o'zi gapirib ketadi",
+      "haqiqat": "CDC ro'yxatlari aynan “kutib turish”dan qochish uchun qayta tuzilgan: ko'nikma yo'q bo'lsa — shifokor bilan gaplashing",
+      "manba": [
+        "S01",
+        "S02"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_urish",
+      "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "manba": [
+        "S67",
+        "S68"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_kazdin",
+      "nomi": "ABC va «ijobiy qarama-qarshi»",
+      "muallif": "Alan Kazdin (Yel universiteti)",
+      "goya": "Yomon xulqni to'xtatish uchun uning o'rnini bosadigan yaxshi xulqni o'rgatish va mashq qildirish.",
+      "dalil": "A",
+      "dalil_izoh": "Ota-onani xulqni boshqarishga o'rgatish (PMT) — eng ko'p o'rganilgan yondashuvlardan (Kazdin 1997); ijobiy rag'batlantirish va maqtov komponentlari kuchliroq ta'sir bilan bog'liq (Leijten 2019).",
+      "manba": [
+        "S87",
+        "S69"
+      ]
+    },
+    {
+      "id": "mt_triplep",
+      "nomi": "Ijobiy tarbiyaning 5 tamoyili (Triple P)",
+      "muallif": "Matthew Sanders (Avstraliya)",
+      "goya": "Xavfsiz muhit, ijobiy o'rganish muhiti, qat'iyatli intizom, real kutishlar va ota-onaning o'z salomatligi.",
+      "dalil": "B",
+      "dalil_izoh": "Dastur mualliflari meta-tahlili ijobiy (Sanders 2014); mustaqil tahlil (Wilson 2012) onalar hisobotida ta'sir bo'lsa-da, tadqiqotlar xolisligiga shubha va uzoq muddatli foyda isbotlanmaganini ko'rsatgan.",
+      "manba": [
+        "S72",
+        "S71"
+      ]
+    },
+    {
+      "id": "mt_pride",
+      "nomi": "PRIDE ko'nikmalari va kundalik «maxsus vaqt»",
+      "muallif": "Sheila Eyberg (PCIT asoschisi)",
+      "goya": "Har kuni 5 daqiqa bola boshqaradigan o'yin: kattalar faqat maqtaydi, qaytaradi, taqlid qiladi, tasvirlaydi va zavqlanadi.",
+      "dalil": "A",
+      "dalil_izoh": "PCIT bo'yicha meta-tahlil (Thomas va Zimmer-Gembeck 2007): ota-ona hisobotida katta ijobiy ta'sir, kuzatilgan xulq ham yaxshilangan. PRIDE — uning birinchi bosqichi.",
+      "manba": [
+        "S71"
+      ]
+    },
+    {
+      "id": "mt_emotsiya",
+      "nomi": "Hissiyot murabbiyligi (5 qadam)",
+      "muallif": "John Gottman",
+      "goya": "Bolaning salbiy his-tuyg'usi — yaqinlashish va o'rgatish fursati. His-tuyg'u qabul qilinadi, xulq esa chegaralanadi.",
+      "dalil": "B",
+      "dalil_izoh": "Gottman 1996 — kuzatuv tadqiqoti; shu yondashuvga asoslangan «Tuning in to Kids» dasturi RCT'da ota-ona amaliyoti va bola xulqini yaxshilagan (Havighurst 2010).",
+      "manba": [
+        "S73"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/30-months.html"
+    },
+    {
+      "id": "S02",
+      "nomi": "Zubler va boshq., Pediatrics 2022 — ko'nikmalar metodologiyasi",
+      "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S16",
+      "nomi": "AAFP: Toilet Training — savol-javoblar (2019)",
+      "url": "https://www.aafp.org/pubs/afp/issues/2019/1015/p468.html"
+    },
+    {
+      "id": "S67",
+      "nomi": "Gershoff va Grogan-Kaylor, J Fam Psychol 2016: urish va bola natijalari meta-tahlili",
+      "url": "https://doi.org/10.1037/fam0000191"
+    },
+    {
+      "id": "S68",
+      "nomi": "AAP: Effective Discipline to Raise Healthy Children (2018)",
+      "url": "https://doi.org/10.1542/peds.2018-3112"
+    },
+    {
+      "id": "S69",
+      "nomi": "Leijten va hamk., JAACAP 2019: ota-ona dasturlari komponentlari meta-tahlili",
+      "url": "https://doi.org/10.1016/j.jaac.2018.07.900"
+    },
+    {
+      "id": "S71",
+      "nomi": "Thomas va Zimmer-Gembeck, J Abnorm Child Psychol 2007: PCIT va Triple P meta-tahlili",
+      "url": "https://doi.org/10.1007/s10802-007-9104-9"
+    },
+    {
+      "id": "S72",
+      "nomi": "Wilson va hamk., BMC Med 2012: Triple P bo'yicha mustaqil meta-tahlil; Sanders va hamk. 2014",
+      "url": "https://doi.org/10.1186/1741-7015-10-130"
+    },
+    {
+      "id": "S73",
+      "nomi": "Gottman, Katz, Hooven 1996; Havighurst va hamk. 2010 (Tuning in to Kids RCT)",
+      "url": "https://doi.org/10.1111/j.1469-7610.2010.02303.x"
+    },
+    {
+      "id": "S87",
+      "nomi": "Kazdin, JAACAP 1997: Parent Management Training",
+      "url": "https://doi.org/10.1097/00004583-199710000-00016"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "Ko'nikmalar CDC (2022) dan; o'zbekcha tarjima tarqatishdan oldin CDC talablari bo'yicha CDC ga yuboriladi"
+    ]
+  }
+}

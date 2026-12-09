@@ -1,0 +1,1166 @@
+[
+  {
+    "id": "mt_dialogik",
+    "nomi": "Dialogik o'qish (PEER va CROWD)",
+    "muallif": "Grover Whitehurst va hamk.",
+    "asar": "Whitehurst va boshq., 1988",
+    "turkum": "Nutq va savod",
+    "yosh": [
+      24,
+      72
+    ],
+    "qitalar": [
+      "aql"
+    ],
+    "goya": "Kitobni faqat o'qib bermaysiz — u haqida bola bilan gaplashasiz: savol berasiz, javobini kengaytirasiz. Bola tinglovchidan hikoyachiga aylanadi.",
+    "qadamlar": [
+      "Undang: rasm yoki voqea haqida so'rang — «Bu kim?», «Nima bo'lyapti?»",
+      "Baholang: javobini quvvatlang yoki muloyim tuzating — «Ha, bu mushuk»",
+      "Kengaytiring: javobiga yangi so'z qo'shing — «Ha, kulrang mushuk daraxtga chiqdi»",
+      "Takrorlating: bola kengaytirilgan gapni o'zi aytsin",
+      "Savollarni almashtiring: gapni tugatish, oldingi voqeani eslash, ochiq savol, kim/nima/qayerda, kitobni hayotiga bog'lash («Biz ham hayvonot bog'iga borganmiz-a?»)"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "Mol va hamk. (2008) meta-tahlili: so'z boyligiga ijobiy ta'sir, 2–3 yoshda kattaroq, 4–5 yoshda kichikroq. AAP dialogik o'qishni tavsiya qiladi.",
+    "manba": [
+      "S77",
+      "S107"
+    ]
+  },
+  {
+    "id": "mt_3t",
+    "nomi": "3T: Diqqat qil, Ko'proq gapir, Navbat ber",
+    "muallif": "Dana Suskind (pediatr-jarroh)",
+    "asar": "«Thirty Million Words», 2015",
+    "turkum": "Nutq",
+    "yosh": [
+      0,
+      60
+    ],
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "goya": "Bola miyasini o'stiradigan asosiy «ozuqa» — kattalarning nutqi, ayniqsa navbatma-navbat suhbat.",
+    "qadamlar": [
+      "Diqqat qiling: bola nimaga qarayotgan yoki qiziqayotganini payqang va o'sha haqida gapiring",
+      "Ko'proq gapiring: kundalik ishlarni ovoz chiqarib tasvirlang — kiyinish, ovqat, sayr",
+      "Navbat bering: bola g'o'ldirasa yoki gapirsa — javob bering va uning navbatini kuting",
+      "Suhbat paytida televizor va telefonni o'chiring"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Navbatma-navbat suhbat soni bolaning miyasidagi nutq faolligi bilan bog'liq (Romeo 2018); Suskind dasturining kichik RCT'si ijobiy. Lekin mashhur «30 mln so'z farqi» keyingi tadqiqotlarda tasdiqlanmagan (Sperry 2019) — muhimi so'z soni emas, suhbat sifati.",
+    "manba": [
+      "S78"
+    ]
+  },
+  {
+    "id": "mt_owl",
+    "nomi": "OWL: Kuzat, Kut, Tingla",
+    "muallif": "Hanen markazi (Kanada)",
+    "asar": "«It Takes Two to Talk»",
+    "turkum": "Nutq",
+    "yosh": [
+      6,
+      60
+    ],
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "goya": "Bolaga gapirish imkonini berish uchun kattalar kamroq gapirib, ko'proq kutadi.",
+    "qadamlar": [
+      "Kuzating: bolaning yuzi, imosi va nimaga qiziqayotganiga qarang",
+      "Kuting: savol bermay jim turing — 5–10 soniya kutish bolaga gapirish fursatini beradi",
+      "Tinglang: bola nima desa, diqqat bilan tinglang, so'zini bo'lmang",
+      "Keyin uning tashabbusiga ergashib javob bering"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Ota-ona orqali nutqni rivojlantirish dasturlari meta-tahlili (Roberts va Kaiser 2011) ijobiy ta'sir ko'rsatgan; OWL shunday dasturlarning asosiy qismi.",
+    "manba": [
+      "S79"
+    ]
+  },
+  {
+    "id": "mt_serve",
+    "nomi": "«Xizmat va qaytarish» (serve and return)",
+    "muallif": "Harvard Bola rivojlanishi markazi",
+    "asar": "Center on the Developing Child",
+    "turkum": "Munosabat",
+    "yosh": [
+      0,
+      36
+    ],
+    "qitalar": [
+      "jamiyat",
+      "aql",
+      "qalb"
+    ],
+    "goya": "Bola «to'p tashlaydi» — qaraydi, g'o'ldiraydi, ko'rsatadi; kattalar uni «qaytaradi». Shunday almashinuvlar miyadagi aloqalarni quradi.",
+    "qadamlar": [
+      "Bolaning «to'pini» payqang: nimaga qarayapti, nima qilyapti",
+      "Qo'llab-quvvatlang: jilmayish, so'z yoki quchoq bilan javob bering",
+      "Nomlang: u qarayotgan narsa yoki his-tuyg'uga nom bering",
+      "Navbatma-navbat davom eting va kuting",
+      "Bola qiziqishini yo'qotsa — tugating, yangi boshlanishni kuting"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Tamoyil ko'p tadqiqotlarga asoslangan; aynan shu 5 qadam alohida dastur sifatida sinalmagan.",
+    "manba": [
+      "S13"
+    ]
+  },
+  {
+    "id": "mt_oqish_aap",
+    "nomi": "Tug'ilgandan ovoz chiqarib o'qish",
+    "muallif": "Amerika Pediatriya Akademiyasi; Reach Out and Read",
+    "asar": "AAP, 2014 va 2024",
+    "turkum": "Savod",
+    "yosh": [
+      0,
+      96
+    ],
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "goya": "Har kuni birga kitob o'qish munosabatni mustahkamlaydi, nutq va savodga zamin yaratadi.",
+    "qadamlar": [
+      "Chaqaloqlikdan boshlang: rasm, ovoz, ritm muhim",
+      "Har kuni bir xil vaqtda (masalan, uxlashdan oldin)",
+      "Bola tanlasin; bir kitobni qayta-qayta o'qish odatiy",
+      "O'qish qiyin bo'lsa ham, rasmlar haqida gaplashib «o'qish» mumkin",
+      "Maktab yoshida ham to'xtatmang — navbatma-navbat o'qing"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "AAP siyosiy bayonotlari (2014, 2024): ota-onaga chaqaloqlikdan o'qishni tavsiya etish.",
+    "manba": [
+      "S107"
+    ]
+  },
+  {
+    "id": "mt_fonologik",
+    "nomi": "Fonologik ong va harf–tovush (fonika)",
+    "muallif": "Milliy o'qish paneli (AQSh) tadqiqotlari",
+    "asar": "Ehri va hamk., 2001",
+    "turkum": "Savod",
+    "yosh": [
+      48,
+      96
+    ],
+    "qitalar": [
+      "aql"
+    ],
+    "goya": "O'qishdan oldin so'zlarni tovush va bo'g'inlarga ajratish va qo'shishni o'yin orqali o'rganish; keyin harf va tovushni tizimli bog'lash.",
+    "qadamlar": [
+      "Qofiya o'yinlari: tosh – bosh – qosh",
+      "Bo'g'inlarni chapak bilan sanash: ma-shi-na",
+      "Birinchi tovushni topish: «Qaysi so'z «m» bilan boshlanadi?»",
+      "Tovushlarni qo'shish: «o… sh» → «osh»",
+      "Harfni ko'rsatib uning tovushini ayting (nomini emas): «m» — «mmm»",
+      "Kuniga 5–10 daqiqa, o'yin tarzida"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "Milliy o'qish paneli meta-tahlili (Ehri 2001): tizimli fonika o'qishni o'rganishga yordam beradi, eng ko'p bog'cha va 1-sinfda. O'zbek imlosi tovushga yaqin, shuning uchun dekodlash tez o'zlashtirilishi kutiladi (shaffof imlolar misolida — Seymour 2003; o'zbek tilida alohida tadqiqot topilmadi).",
+    "manba": [
+      "S92",
+      "S93"
+    ]
+  },
+  {
+    "id": "mt_emotsiya",
+    "nomi": "Hissiyot murabbiyligi (5 qadam)",
+    "muallif": "John Gottman",
+    "asar": "«Raising an Emotionally Intelligent Child», 1997",
+    "turkum": "Hissiyot",
+    "yosh": [
+      24,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "Bolaning salbiy his-tuyg'usi — yaqinlashish va o'rgatish fursati. His-tuyg'u qabul qilinadi, xulq esa chegaralanadi.",
+    "qadamlar": [
+      "Payqang: bolaning his-tuyg'usini, kichik bo'lsa ham, seziling",
+      "Fursat deb biling: «Hozir yaqinlashish va o'rgatish vaqti»",
+      "Hamdardlik bilan tinglang va tan oling: «Xafa bo'lding, tushunaman»",
+      "Nomlashga yordam bering: «Bu jahl… bu hafsalasizlik»",
+      "Chegara qo'yib, birga yechim izlang: «Urish mumkin emas. Nima qilsak bo'ladi?»"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Gottman 1996 — kuzatuv tadqiqoti; shu yondashuvga asoslangan «Tuning in to Kids» dasturi RCT'da ota-ona amaliyoti va bola xulqini yaxshilagan (Havighurst 2010).",
+    "manba": [
+      "S73"
+    ]
+  },
+  {
+    "id": "mt_siegel",
+    "nomi": "Bog'lan va yo'naltir; Nomla — tinchlantir",
+    "muallif": "Daniel Siegel (psixiatr), Tina Payne Bryson",
+    "asar": "«The Whole-Brain Child», 2011",
+    "turkum": "Hissiyot",
+    "yosh": [
+      24,
+      96
+    ],
+    "qitalar": [
+      "qalb"
+    ],
+    "goya": "Kuchli his-tuyg'u paytida bola mantiqni eshitmaydi: avval hissiy bog'lanish, keyin tushuntirish.",
+    "qadamlar": [
+      "Bog'laning: yoniga cho'king, muloyim ovoz, teginish, his-tuyg'uni ayting",
+      "Tinchlangach yo'naltiring: nima bo'lganini va keyingi safar nima qilishni gaplashing",
+      "Nomla — tinchlantir: qo'rqinchli yoki og'ir voqeani bola o'z so'zi bilan qayta hikoya qilsin",
+      "Jahl paytida nasihat qilmang — avval tinchlantiring, keyin gaplashing"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Kitob strategiyalari to'g'ridan-to'g'ri RCT'da sinalmagan. His-tuyg'uni so'z bilan nomlash kattalarda amigdala faolligini pasaytirgan (Lieberman 2007); hissiyot murabbiyligi dalillari ham shu yo'nalishda.",
+    "manba": [
+      "S75",
+      "S73"
+    ]
+  },
+  {
+    "id": "mt_faber",
+    "nomi": "Bolalar tinglashi uchun gapirish ko'nikmalari",
+    "muallif": "Adele Faber, Elaine Mazlish; Joanna Faber, Julie King",
+    "asar": "«How to Talk So Kids Will Listen…», 1980; «…Little Kids…», 2017",
+    "turkum": "Muloqot",
+    "yosh": [
+      24,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "Buyruq va nasihat o'rniga — his-tuyg'uni tan olish va hamkorlikka chorlaydigan qisqa, hurmatli gaplar.",
+    "qadamlar": [
+      "His-tuyg'uni tan oling: «Hmm… tushunaman», nom bering, xohishini xayolda bering («Qani endi hozir sehrli muzqaymoq paydo bo'lsa!»)",
+      "Ko'rganingizni tasvirlang: «Polda o'yinchoqlar yotibdi»",
+      "Ma'lumot bering: «Yopilmagan yelim qurib qoladi»",
+      "Bitta so'z bilan ayting: «Poyabzal!»",
+      "Kichiklarga o'yinchoq ovozida yoki o'yin tarzida ayting; kattaroqlarga yozib qoldiring",
+      "Nima qila olishini ayting va ikki yaxshi tanlov bering"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Keng tarqalgan amaliy kitoblar (Ginott an'anasi). Ko'nikmalar dalillangan ota-ona dasturlari tamoyillariga mos, lekin kitobning o'zi RCT'da kam sinalgan.",
+    "manba": [
+      "S74"
+    ]
+  },
+  {
+    "id": "mt_faol_tinglash",
+    "nomi": "Faol tinglash va «Men-xabar»",
+    "muallif": "Yuliya Gippenreyter (MDU professori)",
+    "asar": "«Общаться с ребенком. Как?», 1997",
+    "turkum": "Muloqot",
+    "yosh": [
+      36,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "Bolani tinglash — uning his-tuyg'usini ovoz chiqarib qaytarish; o'z noroziligingizni esa «men» bilan boshlab aytish.",
+    "qadamlar": [
+      "Bolaga yuzlaning, ko'zlaringiz bir darajada bo'lsin",
+      "His-tuyg'usini tasdiq ohangida qaytaring: «Sen xafa bo'lding, chunki…» (savol ohangida emas)",
+      "Pauza qiling — bola o'zi davom etsin",
+      "O'z his-tuyg'uingizni «men» bilan ayting: «Ko'chada qo'limni qo'yib yuborsang, men qo'rqaman»",
+      "Bolani emas, aniq harakatni baholang"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Rus tilida eng mashhur ota-ona kitoblaridan; Gordon (P.E.T.) an'anasi. Ilmiy sinovlari kam.",
+    "manba": [
+      "S76"
+    ]
+  },
+  {
+    "id": "mt_aap_intizom",
+    "nomi": "Samarali intizom",
+    "muallif": "Amerika Pediatriya Akademiyasi",
+    "asar": "Sege va Siegel, 2018",
+    "turkum": "Intizom",
+    "yosh": [
+      12,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "Intizom — o'rgatish, jazolash emas: kutilgan xulqni ko'rsatish, maqtash, chegara va oqibatlar; urish va haqoratsiz.",
+    "qadamlar": [
+      "Namunali bo'ling — bola sizning xulqingizni ko'chiradi",
+      "Aniq qoida va oqibatlarni oldindan ayting",
+      "Bolani «yaxshi xulq ustida tuting» va aniq maqtang",
+      "Kichikroq bolani boshqa narsaga chalg'iting (yo'naltiring)",
+      "Xavfsiz bo'lsa, arzimas yomon xulqni e'tiborsiz qoldiring",
+      "Kerak bo'lsa — qisqa time-out (taxminan har yosh uchun 1 daqiqa)"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "AAP klinik hisoboti dalillarga tayanadi; urishning zarari meta-tahlilda ko'rsatilgan (Gershoff 2016).",
+    "manba": [
+      "S68",
+      "S67"
+    ]
+  },
+  {
+    "id": "mt_pride",
+    "nomi": "PRIDE ko'nikmalari va kundalik «maxsus vaqt»",
+    "muallif": "Sheila Eyberg (PCIT asoschisi)",
+    "asar": "Parent–Child Interaction Therapy",
+    "turkum": "Munosabat va xulq",
+    "yosh": [
+      24,
+      84
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "Har kuni 5 daqiqa bola boshqaradigan o'yin: kattalar faqat maqtaydi, qaytaradi, taqlid qiladi, tasvirlaydi va zavqlanadi.",
+    "qadamlar": [
+      "Maqtang: aniq maqtov — «Kubiklarni ehtiyot qilib qo'yganing yoqdi»",
+      "Qaytaring: bolaning gapini takrorlang",
+      "Taqlid qiling: u nima qilsa, siz ham qiling",
+      "Tasvirlang: «Sen qizil kubikni tepaga qo'yding»",
+      "Zavqlaning: quvonchingizni ko'rsating",
+      "Shu 5 daqiqada buyruq, savol va tanqid bermang"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "PCIT bo'yicha meta-tahlil (Thomas va Zimmer-Gembeck 2007): ota-ona hisobotida katta ijobiy ta'sir, kuzatilgan xulq ham yaxshilangan. PRIDE — uning birinchi bosqichi.",
+    "manba": [
+      "S71"
+    ]
+  },
+  {
+    "id": "mt_kazdin",
+    "nomi": "ABC va «ijobiy qarama-qarshi»",
+    "muallif": "Alan Kazdin (Yel universiteti)",
+    "asar": "«The Kazdin Method», 2008",
+    "turkum": "Xulq",
+    "yosh": [
+      24,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "Yomon xulqni to'xtatish uchun uning o'rnini bosadigan yaxshi xulqni o'rgatish va mashq qildirish.",
+    "qadamlar": [
+      "Oldidan (A): aniq, xotirjam iltimos, tanlov, oldindan ogohlantirish",
+      "Xulq (B): istalgan xulqni nomlang — «baqirma» o'rniga «sekin gapir»; kerak bo'lsa o'ynab mashq qiling",
+      "Oqibat (C): xulqdan keyin darhol aniq, iliq maqtov",
+      "Kichik qadamdan boshlang, talabni asta-sekin oshiring",
+      "Jazoga emas, rag'batga tayaning"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "Ota-onani xulqni boshqarishga o'rgatish (PMT) — eng ko'p o'rganilgan yondashuvlardan (Kazdin 1997); ijobiy rag'batlantirish va maqtov komponentlari kuchliroq ta'sir bilan bog'liq (Leijten 2019).",
+    "manba": [
+      "S87",
+      "S69"
+    ]
+  },
+  {
+    "id": "mt_incredible",
+    "nomi": "«Tarbiya piramidasi» (Incredible Years)",
+    "muallif": "Carolyn Webster-Stratton",
+    "asar": "«The Incredible Years»",
+    "turkum": "Xulq",
+    "yosh": [
+      24,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "Piramida asosi — o'yin va diqqat, keyin maqtov va rag'bat, keyin aniq qoidalar; eng tepada — kamroq ishlatiladigan e'tiborsiz qoldirish, time-out va oqibatlar.",
+    "qadamlar": [
+      "Har kuni bola boshqaradigan o'yin",
+      "Ko'p maqtov, kichik rag'batlar (stiker jadvali)",
+      "Qisqa, aniq iltimos va qoidalar",
+      "Arzimas yomon xulqni e'tiborsiz qoldirish",
+      "Tajovuz uchun qisqa time-out; mantiqiy oqibatlar",
+      "Muammoni birga yechishni o'rgatish"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "50 tadqiqot meta-tahlili (Menting 2013): buzg'unchi xulqqa o'rtacha ta'sir d=0,27; xulqi og'irroq bolalarda ta'sir kattaroq.",
+    "manba": [
+      "S70"
+    ]
+  },
+  {
+    "id": "mt_triplep",
+    "nomi": "Ijobiy tarbiyaning 5 tamoyili (Triple P)",
+    "muallif": "Matthew Sanders (Avstraliya)",
+    "asar": "Triple P — Positive Parenting Program",
+    "turkum": "Xulq",
+    "yosh": [
+      24,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat",
+      "muhit"
+    ],
+    "goya": "Xavfsiz muhit, ijobiy o'rganish muhiti, qat'iyatli intizom, real kutishlar va ota-onaning o'z salomatligi.",
+    "qadamlar": [
+      "Xavfsiz va qiziqarli muhit yarating",
+      "Bola yordam so'rasa — bu o'rgatish fursati",
+      "Aniq qoidalar va bir xil oqibatlar",
+      "Yoshiga mos, real kutishlar",
+      "O'zingizga ham g'amxo'rlik qiling"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Dastur mualliflari meta-tahlili ijobiy (Sanders 2014); mustaqil tahlil (Wilson 2012) onalar hisobotida ta'sir bo'lsa-da, tadqiqotlar xolisligiga shubha va uzoq muddatli foyda isbotlanmaganini ko'rsatgan.",
+    "manba": [
+      "S72",
+      "S71"
+    ]
+  },
+  {
+    "id": "mt_timeout",
+    "nomi": "To'g'ri qo'llanadigan time-out",
+    "muallif": "AAP; dalillangan ota-ona dasturlari",
+    "asar": "PCIT, Incredible Years",
+    "turkum": "Intizom",
+    "yosh": [
+      36,
+      96
+    ],
+    "qitalar": [
+      "qalb"
+    ],
+    "goya": "Time-out — qo'rqitish emas, ijobiy e'tibordan qisqa uzilish; iliq munosabat fonida qo'llansa samarali.",
+    "qadamlar": [
+      "Faqat jiddiy xulq (urish, tishlash) uchun va oldindan kelishib qo'yiladi",
+      "Xotirjam va qisqa ayting: «Urding — time-out»",
+      "Davomiyligi taxminan har yosh uchun 1 daqiqa, xavfsiz va zerikarli joyda",
+      "Tugagach — gina yo'q, yangi boshlanish; keyin yaxshi xulqni maqtang",
+      "Ko'p ishlatmang — asosiy vosita maqtov va o'yin"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "Time-out samarali dasturlar tarkibida; to'g'ri qo'llanganda bog'lanishga zarari ko'rsatilmagan (Dadds va Tully 2019).",
+    "manba": [
+      "S116",
+      "S68"
+    ],
+    "ehtiyot": "Qorong'i xona, eshikni qulflash, qo'rqitish, uzoq yolg'iz qoldirish — mumkin emas"
+  },
+  {
+    "id": "mt_oqibat",
+    "nomi": "Tabiiy va mantiqiy oqibatlar",
+    "muallif": "Dalillangan ota-ona dasturlari",
+    "asar": "Leijten va hamk., 2019",
+    "turkum": "Intizom",
+    "yosh": [
+      36,
+      96
+    ],
+    "qitalar": [
+      "jamiyat",
+      "qalb"
+    ],
+    "goya": "Oqibat xulqqa bog'liq, qisqa va hurmatli bo'lsa, bola sabab-oqibatni o'rganadi.",
+    "qadamlar": [
+      "Tabiiy oqibat (xavfsiz bo'lsa): kurtkani kiymasa — biroz soviydi",
+      "Mantiqiy oqibat: devorga chizsa — devorni birga tozalaydi",
+      "Oldindan ayting va xotirjam bajaring",
+      "Uzoq va xulqqa aloqasiz jazodan qoching"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "154 RCT meta-tahlili (Leijten 2019): maqtov va tabiiy/mantiqiy oqibatlar — ta'siri kuchliroq bo'lgan dastur komponentlari.",
+    "manba": [
+      "S69"
+    ]
+  },
+  {
+    "id": "mt_maqtov",
+    "nomi": "Aniq va harakatni maqtash",
+    "muallif": "Tadqiqotlar: Mueller va Dweck; Leijten va hamk.",
+    "asar": "1998; 2019",
+    "turkum": "Rag'bat",
+    "yosh": [
+      12,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "aql"
+    ],
+    "goya": "«Aqlli bola» emas — nima qilganini aniq tasvirlab, mehnati, usuli va qat'iyatini maqtash.",
+    "qadamlar": [
+      "Aniq ayting: «Hamma o'yinchoqlarni qutiga joylading»",
+      "Harakat va usulni maqtang: «Qiyin bo'lsa ham to'xtamading»",
+      "Haddan oshirib maqtamang («dunyodagi eng zo'r rasm!»)",
+      "Maqtovni darhol bering"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "Maqtov — ota-ona dasturlarining eng samarali komponentlaridan (Leijten 2019). «Aqlli»ni maqtash qiyinchilikda motivatsiyani pasaytirgan (Mueller va Dweck 1998); o'ziga past baho beradigan bolalarga oshirib maqtash zararli bo'lishi mumkin (Brummelman 2014).",
+    "manba": [
+      "S69",
+      "S115"
+    ]
+  },
+  {
+    "id": "mt_urmaslik",
+    "nomi": "Urishsiz va haqoratsiz tarbiya",
+    "muallif": "AAP; WHO",
+    "asar": "Gershoff va Grogan-Kaylor, 2016",
+    "turkum": "Intizom",
+    "yosh": [
+      0,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat",
+      "muhit"
+    ],
+    "goya": "Urish xulqni bir zumga to'xtatishi mumkin, lekin uni uzoq muddat yaxshilamaydi; aksincha tajovuz, xulq va ruhiy muammolar bilan bog'liq.",
+    "qadamlar": [
+      "Avval o'zingiz tinchlaning: chuqur nafas, 10 gacha sanash, kerak bo'lsa xonadan chiqing",
+      "Bolani xavfsiz joyga oling",
+      "Boshqa usulni qo'llang: yo'naltirish, oqibat, time-out",
+      "Baqirib yuborgan bo'lsangiz — kechirim so'rang; bu ham o'rgatadi",
+      "Charchoq va stressda o'zingizga yordam so'rang"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff va Grogan-Kaylor 2016): urish 17 natijadan 13 tasida zararli natija bilan bog'liq, birorta foydali natija topilmagan (darhol bo'ysunish bu tahlilda alohida tekshirilmagan). AAP (2018) urish va qattiq so'kishga qarshi.",
+    "manba": [
+      "S67",
+      "S68"
+    ]
+  },
+  {
+    "id": "mt_cps",
+    "nomi": "Hamkorlikda muammo yechish (CPS)",
+    "muallif": "Ross Greene (psixolog)",
+    "asar": "«The Explosive Child», 1998",
+    "turkum": "Xulq",
+    "yosh": [
+      48,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "«Bola qila olsa, yaxshi qiladi»: yomon xulq orqasida yetishmayotgan ko'nikma yoki hal qilinmagan muammo turadi.",
+    "qadamlar": [
+      "Hamdardlik: xotirjam vaqtda bolaning nuqtai nazarini so'rang — «Ertalab kiyinish qiyin bo'lyapti, nima bo'lyapti?»",
+      "Kattalar xavotirini ayting — «Men kech qolishimizdan xavotirdaman»",
+      "Taklif: ikkalangizni ham qoniqtiradigan yechimni birga toping va sinab ko'ring"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Qarshilik ko'rsatuvchi bolalar bo'yicha RCT'da (Ollendick va Greene 2016) ota-ona xulq treningi bilan teng natija.",
+    "manba": [
+      "S117"
+    ]
+  },
+  {
+    "id": "mt_kechki_tartib",
+    "nomi": "Kechki tartib",
+    "muallif": "Jodi Mindell va hamk.",
+    "asar": "Mindell va boshq., 2009",
+    "turkum": "Uyqu",
+    "yosh": [
+      6,
+      96
+    ],
+    "qitalar": [
+      "muhit",
+      "tana",
+      "qalb"
+    ],
+    "goya": "Har kuni bir xil, 3–4 bosqichli sokin tartib uyquga ketishni tezlashtiradi va tungi uyg'onishni kamaytiradi.",
+    "qadamlar": [
+      "Har kuni bir xil vaqtda boshlang",
+      "3–4 bosqich: yuvinish yoki cho'milish, pijama yoki massaj, kitob yoki alla, chiroqni o'chirish",
+      "Yotishdan 1–2 soat oldin ekran yo'q",
+      "Xona salqin, qorong'i va sokin bo'lsin",
+      "Kichik bolani uyquchan, ammo uyg'oq holda yotqizing"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "RCT (Mindell 2009, 7–36 oylik bolalar): 2–3 haftada uyquga ketish tezlashgan, tungi uyg'onish kamaygan, onalar kayfiyati yaxshilangan.",
+    "manba": [
+      "S82"
+    ]
+  },
+  {
+    "id": "mt_uyqu_mustaqil",
+    "nomi": "Mustaqil uxlashga bosqichma-bosqich o'rgatish",
+    "muallif": "Richard Ferber va boshq.; tadqiqot — Michael Gradisar",
+    "asar": "Gradisar va hamk., 2016",
+    "turkum": "Uyqu",
+    "yosh": [
+      6,
+      48
+    ],
+    "qitalar": [
+      "muhit",
+      "tana",
+      "qalb"
+    ],
+    "goya": "6 oydan keyin bolani asta-sekin o'zi uxlashga o'rgatish mumkin: bosqichma-bosqich kutish yoki yotish vaqtini surish.",
+    "qadamlar": [
+      "Avval kechki tartibni yo'lga qo'ying",
+      "Bosqichli kutish: yotqizib chiqing; yig'lasa, oldindan belgilangan, asta uzayib boradigan oraliqlarda kirib qisqa yupating",
+      "Yoki yotish vaqtini surish: bola haqiqatan uyquchan bo'ladigan vaqtni toping, keyin har kuni 15 daqiqa oldinga suring",
+      "Izchillik — eng muhim omil",
+      "Kasal, tish chiqarayotgan yoki yangi joyda bo'lsa — keyinga qoldiring"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "RCT (Gradisar 2016, 6–16 oylik): ikkala usul ham uyquni yaxshilagan, 12 oyda bog'lanish va hissiy muammolarda farq yo'q; 5 yillik kuzatuvda zarar topilmagan (Price 2012).",
+    "manba": [
+      "S81"
+    ],
+    "ehtiyot": "6 oydan kichik chaqaloqqa tavsiya etilmaydi; ochlik, kasallik yoki isitma bo'lsa — avval shifokor"
+  },
+  {
+    "id": "mt_5s",
+    "nomi": "«5 S» tinchlantirish",
+    "muallif": "Harvey Karp (pediatr)",
+    "asar": "«The Happiest Baby on the Block», 2002",
+    "turkum": "Chaqaloq",
+    "yosh": [
+      0,
+      4
+    ],
+    "qitalar": [
+      "qalb",
+      "tana"
+    ],
+    "goya": "Ona qornidagi sharoitni eslatuvchi 5 usul yig'layotgan chaqaloqni tinchlantirishga yordam berishi mumkin.",
+    "qadamlar": [
+      "Yo'rgaklash — mahkam, lekin sonlar erkin; ag'darila boshlasa to'xtating",
+      "Yonboshlatib ushlash — FAQAT qo'lda, uxlatish hech qachon",
+      "Shivirlash: «shhh» ovozi yoki oq shovqin",
+      "Muloyim tebratish — hech qachon silkitmang",
+      "So'rish: ko'krak yoki so'rg'ich"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Kitob juda mashhur, ammo RCT'da (McRury va Zolotor 2010) yig'ini kamaytirishda nazorat guruhidan farq topilmagan. Yo'rgaklash ag'darila boshlagandan keyin SIDS xavfini oshiradi (Pease 2016).",
+    "manba": [
+      "S80",
+      "S06"
+    ],
+    "ehtiyot": "Chaqaloqni hech qachon silkitmang; uxlatish faqat chalqancha, alohida tekis joyda"
+  },
+  {
+    "id": "mt_satter",
+    "nomi": "Ovqatlanishda mas'uliyatni bo'lish",
+    "muallif": "Ellyn Satter (dietolog)",
+    "asar": "Satter modeli",
+    "turkum": "Ovqatlanish",
+    "yosh": [
+      6,
+      96
+    ],
+    "qitalar": [
+      "tana",
+      "muhit",
+      "qalb"
+    ],
+    "goya": "Ota-ona — nima, qachon va qayerda; bola — qancha va yeydimi-yo'qmi.",
+    "qadamlar": [
+      "Muntazam ovqat va yengil tamaddi vaqtlari",
+      "Dasturxonga 1 ta yangi va 1–2 ta bola yoqtiradigan taom qo'ying",
+      "Majburlamang, pora bermang, shirinlikni mukofot qilmang",
+      "Birga, ekransiz ovqatlaning",
+      "Yangi taomni ko'p marta xotirjam taklif qiling"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Keng qo'llanadigan amaliy model (Satter 2007); takroriy, bosimsiz taklif sabzavotni qabul qilishni oshirgan (Wardle 2003, RCT). Modelning o'zi to'liq RCT'da kam sinalgan.",
+    "manba": [
+      "S83"
+    ]
+  },
+  {
+    "id": "mt_bliss",
+    "nomi": "Bola boshchiligidagi qo'shimcha ovqat (BLISS)",
+    "muallif": "Otago universiteti (Yangi Zelandiya)",
+    "asar": "BLISS",
+    "turkum": "Ovqatlanish",
+    "yosh": [
+      6,
+      12
+    ],
+    "qitalar": [
+      "tana",
+      "muhit"
+    ],
+    "goya": "6 oydan bola o'zi ushlab yeydigan yumshoq bo'laklar; bo'g'ilish xavfini kamaytirish va temirga e'tibor qo'shilgan.",
+    "qadamlar": [
+      "6 oydan, bola tayanchsiz o'tira olsa boshlang",
+      "Har ovqatda temirga boy taom (go'sht, jigar, loviya), energiyaga boy taom va meva-sabzavot",
+      "Barmoqdek uzunchoq, milk bilan ezsa bo'ladigan yumshoq bo'laklar",
+      "Butun yong'oq, butun uzum, xom sabzi, qattiq olma — bermang",
+      "Doim o'tirgan holda va katta odam yonida"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "RCT (Fangupo 2016): o'zgartirilgan usulda bo'g'ilish ko'paymagan; vazn va BMIga ta'sir yo'q (Taylor 2017).",
+    "manba": [
+      "S84"
+    ]
+  },
+  {
+    "id": "mt_montessori",
+    "nomi": "Montessori yondashuvi (uyda)",
+    "muallif": "Mariya Montessori (shifokor)",
+    "asar": "XX asr boshi",
+    "turkum": "Ta'lim yondashuvi",
+    "yosh": [
+      12,
+      96
+    ],
+    "qitalar": [
+      "aql",
+      "jamiyat",
+      "tana"
+    ],
+    "goya": "Tayyorlangan muhit, bola o'zi tanlaydigan amaliy mashg'ulotlar va mustaqillik.",
+    "qadamlar": [
+      "Bolaning bo'yiga mos javon, stul, ilgak",
+      "Amaliy hayot: suv quyish, artish, kiyim ilish, sabzavot yuvish",
+      "Bir paytda kam o'yinchoq, vaqti-vaqti bilan almashtiring",
+      "Diqqat bilan ishlayotgan bolani bo'lmang",
+      "Xatoni o'zi topadigan materiallar (vkladishlar, juftlash)"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
+    "manba": [
+      "S85"
+    ]
+  },
+  {
+    "id": "mt_pikler",
+    "nomi": "Erkin harakat va hurmatli parvarish (Pikler / RIE)",
+    "muallif": "Emmi Pikler (pediatr), Magda Gerber",
+    "asar": "Budapesht «Lóczy», 1946; RIE, 1978",
+    "turkum": "Chaqaloq",
+    "yosh": [
+      0,
+      24
+    ],
+    "qitalar": [
+      "tana",
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "Chaqaloqni o'zi chiqa olmaydigan holatga qo'ymaslik, xavfsiz makonda erkin harakatlantirish, parvarishni muloqot vaqti deb bilish.",
+    "qadamlar": [
+      "Uyg'oq paytda tekis, xavfsiz polda erkin harakat",
+      "Hali o'zi o'tira olmasa, yostiq bilan o'tqazib qo'ymang",
+      "Kiyintirish, yuvintirishda nima qilayotganingizni ayting va javobini kuting",
+      "Bola mustaqil o'ynayotganda shoshilib aralashmang"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Asosan kuzatuv va tajribaga asoslangan; erkin harakat tamoyili WHO'ning cheklamaslik tavsiyasiga mos.",
+    "manba": [
+      "S86",
+      "S04"
+    ]
+  },
+  {
+    "id": "mt_tools",
+    "nomi": "O'yin rejasi va tashqi yordamchilar (Tools of the Mind)",
+    "muallif": "Elena Bodrova, Deborah Leong (Vigotskiy nazariyasi)",
+    "asar": "Tools of the Mind",
+    "turkum": "Ijro funksiyasi",
+    "yosh": [
+      36,
+      84
+    ],
+    "qitalar": [
+      "aql",
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "O'yindan oldin reja tuzish, rollarni kelishish va «eslatuvchi belgilar» o'zini boshqarishni o'rgatadi.",
+    "qadamlar": [
+      "O'yindan oldin reja: «Men kim bo'laman, nima qilaman?» — rasm chizib yoki aytib",
+      "Rollar va qoidalarni kelishib oling",
+      "Tashqi yordamchi: «quloq» rasmi — tinglovchi, «og'iz» rasmi — gapiruvchi navbati",
+      "O'yindan keyin: reja bajarildimi?"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Diamond 2007 (Science): ijro funksiyasiga ijobiy ta'sir; Blair va Raver 2014 (RCT): ijobiy; boshqa yirik sinovlarda natijalar aralash.",
+    "manba": [
+      "S88"
+    ]
+  },
+  {
+    "id": "mt_yonaltirilgan_oyin",
+    "nomi": "Yo'naltirilgan o'yin",
+    "muallif": "Kathy Hirsh-Pasek, Roberta Golinkoff va hamk.",
+    "asar": "Weisberg va hamk., 2016",
+    "turkum": "O'yin",
+    "yosh": [
+      24,
+      96
+    ],
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "goya": "Bola boshqaradi, kattalar o'rganish maqsadini o'yinga yashiradi: savol, kichik ishora, imkoniyat.",
+    "qadamlar": [
+      "Bola qiziqqan o'yinni tanlang",
+      "O'yinga o'rganish maqsadini qo'shing (masalan, «do'kon»da sanash)",
+      "Ochiq savollar bering: «Nima deb o'ylaysan?»",
+      "Javobni aytib qo'ymang — kichik ishora bering"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "AAP «O'yin kuchi» hisoboti (Yogman 2018) va yo'naltirilgan o'yin bo'yicha sharh (Weisberg 2016).",
+    "manba": [
+      "S106"
+    ]
+  },
+  {
+    "id": "mt_xavfli_oyin",
+    "nomi": "Tavakkalli ochiq o'yinga imkon berish",
+    "muallif": "Mariana Brussoni va hamk.",
+    "asar": "Brussoni va boshq., 2015",
+    "turkum": "O'yin",
+    "yosh": [
+      36,
+      96
+    ],
+    "qitalar": [
+      "tana",
+      "qalb"
+    ],
+    "goya": "Tirmashish, yugurish, balandlik, tezlik — nazorat ostidagi tavakkal o'ziga ishonch, faollik va xavfni baholashni oshiradi.",
+    "qadamlar": [
+      "Har kuni ochiq havoda erkin o'yin vaqti",
+      "Tavakkal (baland daraxt) va xatarni (singan narvon, yo'l, suv) ajrating",
+      "«Ehtiyot bo'l!» o'rniga so'rang: «Oyog'ingni qayerga qo'yasan?»",
+      "Yoshga mos himoya: dubulg'a; suv yonida doim nazorat"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Tizimli sharh (Brussoni 2015): tavakkalli ochiq o'yin jismoniy faollik va ijtimoiy salomatlik bilan ijobiy bog'liq.",
+    "manba": [
+      "S111"
+    ],
+    "ehtiyot": "Suv, yo'l, elektr, olov — tavakkal emas, xatar: bu yerda doim to'liq nazorat"
+  },
+  {
+    "id": "mt_ijro_oyinlari",
+    "nomi": "Ijro funksiyasi o'yinlari",
+    "muallif": "Harvard Bola rivojlanishi markazi",
+    "asar": "Harvard, 2014",
+    "turkum": "Ijro funksiyasi",
+    "yosh": [
+      6,
+      96
+    ],
+    "qitalar": [
+      "aql",
+      "qalb"
+    ],
+    "goya": "Diqqat, ishchi xotira va o'zini tiyishni yoshga mos o'yinlar bilan mashq qilish.",
+    "qadamlar": [
+      "Chaqaloq: kuku, yashirib topish, taqlid",
+      "Kichik bola: qotib qol, barmoq o'yinlari, saralash",
+      "3–5 yosh: rejali rolli o'yin, «Simon aytadi», «Uchdi-uchdi», qoidasi o'zgaradigan saralash",
+      "5–8 yosh: karta va stol o'yinlari, xotira o'yinlari, qoidali sport",
+      "Asta-sekin qiyinlashtiring va quvonchli bo'lsin"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Mashq qilingan ko'nikma yaxshilanadi, ammo boshqa ko'nikmalarga avtomatik o'tmaydi (Kassai 2019) — shuning uchun turli, kundalik hayotga bog'langan o'yinlar kerak.",
+    "manba": [
+      "S66",
+      "S95"
+    ]
+  },
+  {
+    "id": "mt_son_yoli",
+    "nomi": "Son yo'li (chiziqli son taxtasi o'yini)",
+    "muallif": "Robert Siegler, Geetha Ramani",
+    "asar": "Siegler va Ramani, 2008",
+    "turkum": "Hisob",
+    "yosh": [
+      42,
+      72
+    ],
+    "qitalar": [
+      "aql"
+    ],
+    "goya": "1–10 raqamli, chapdan o'ngga chiziqli taxtada yurish sonlar kattaligini «his qilishga» yordam beradi.",
+    "qadamlar": [
+      "10 katakli taxta (chop etiladigan) va 1 yoki 2 chiqadigan strelka yoki zar",
+      "Har qadamda katakdagi raqamni ovoz chiqarib ayting: «5, 6»",
+      "Haftada 3–4 marta, 15 daqiqadan",
+      "Keyin 1–20, so'ng 1–100 taxtaga o'ting"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "RCT (Siegler va Ramani 2008): 4 seans × 15 daqiqa kam ta'minlangan bolalarning son taxminidagi farqini yo'qotgan; raqamsiz (rangli) taxta bunday natija bermagan, aylana taxta ham samarasiz (2009).",
+    "manba": [
+      "S89"
+    ]
+  },
+  {
+    "id": "mt_son_suhbati",
+    "nomi": "Kundalik «son suhbati»",
+    "muallif": "Susan Levine va hamk.",
+    "asar": "Levine va boshq., 2010",
+    "turkum": "Hisob",
+    "yosh": [
+      12,
+      72
+    ],
+    "qitalar": [
+      "aql"
+    ],
+    "goya": "Kundalik hayotda narsalarni sanash va «nechta?» haqida gapirish son tushunchasini rivojlantiradi.",
+    "qadamlar": [
+      "Zinapoya, qoshiq, mashinalarni birga sanang",
+      "Ko'rinib turgan narsalar soni haqida gapiring: «Uchta olma»",
+      "«Ko'p–kam», «katta–kichik»ni solishtiring",
+      "Ovqatda bo'lishish: «Senga 2 ta, menga 2 ta»"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Kuzatuv tadqiqoti (Levine 2010): 14–30 oylikda ota-onaning son haqidagi gapi 46 oyda kardinal son tushunchasini bashorat qilgan.",
+    "manba": [
+      "S90"
+    ]
+  },
+  {
+    "id": "mt_fazoviy",
+    "nomi": "Kubik, boshqotirma va fazoviy so'zlar",
+    "muallif": "Nora Newcombe, Kathy Hirsh-Pasek va hamk.",
+    "asar": "Verdine va boshq., 2014",
+    "turkum": "Hisob",
+    "yosh": [
+      18,
+      96
+    ],
+    "qitalar": [
+      "aql",
+      "tana"
+    ],
+    "goya": "Qurish, boshqotirma va «ustida, ostida, yonida» so'zlari fazoviy fikrlashni — keyingi matematikaga muhim ko'nikmani rivojlantiradi.",
+    "qadamlar": [
+      "Namuna bo'yicha kubikdan qurish",
+      "Yoshga mos boshqotirmalar",
+      "Fazoviy so'zlarni ishlating: «Ko'k kubik qizilning ustida»",
+      "6 yoshdan: tangram, konstruktor, xarita o'yinlari"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "3 yoshdagi fazoviy yig'ish ko'nikmasi matematik ko'nikmalar bilan bog'liq (Verdine 2014) — kuzatuv tadqiqoti.",
+    "manba": [
+      "S91"
+    ]
+  },
+  {
+    "id": "mt_ochiq_havo",
+    "nomi": "Har kuni ochiq havoda o'yin (ko'z uchun ham)",
+    "muallif": "WHO; Mingguang He va hamk.",
+    "asar": "He va boshq., 2015",
+    "turkum": "Salomatlik",
+    "yosh": [
+      36,
+      96
+    ],
+    "qitalar": [
+      "tana",
+      "muhit"
+    ],
+    "goya": "Kunduzgi yorug'likda ko'proq vaqt o'tkazish yaqindan ko'rish (miopiya) xavfini kamaytiradi va jismoniy faollikni oshiradi.",
+    "qadamlar": [
+      "Har kuni kamida 1–2 soat ochiq havoda (bog'cha/maktab va undan keyin)",
+      "Uzoq vaqt yaqindan ishlaganda (kitob, ekran) tanaffus",
+      "Ekran vaqtini cheklang",
+      "Ko'rish tekshiruvini o'tkazib yubormang"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "Klaster RCT (He 2015, 1-sinf o'quvchilari): kuniga qo'shimcha 40 daqiqa ochiq havo 3 yilda yangi miopiya holatlarini 39,5% dan 30,4% ga kamaytirgan.",
+    "manba": [
+      "S47",
+      "S41"
+    ]
+  },
+  {
+    "id": "mt_media_reja",
+    "nomi": "Oilaviy media reja",
+    "muallif": "Amerika Pediatriya Akademiyasi",
+    "asar": "AAP, 2016",
+    "turkum": "Muhit",
+    "yosh": [
+      24,
+      96
+    ],
+    "qitalar": [
+      "muhit",
+      "qalb"
+    ],
+    "goya": "Ekran qachon, qayerda, qancha va nima uchun — oila birga kelishib, yozib qo'yadi.",
+    "qadamlar": [
+      "Ekransiz joylar: yotoqxona, dasturxon",
+      "Ekransiz vaqt: ovqat va yotishdan 1 soat oldin",
+      "2–5 yosh: kuniga 1 soatgacha sifatli dastur, birga ko'rish",
+      "6 yoshdan: izchil chegaralar — uyqu, harakat, dars va oilaga joy qolsin",
+      "Kattalar ham qoidaga amal qilsin"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "AAP 2016 tavsiyalari; ekran vaqti va keyingi rivojlanish skriningi natijalari o'rtasidagi yo'naltirilgan bog'liqlik (Madigan 2019).",
+    "manba": [
+      "S114",
+      "S100"
+    ]
+  },
+  {
+    "id": "mt_tana_xavfsizligi",
+    "nomi": "Tana xavfsizligi suhbatlari",
+    "muallif": "Amerika Pediatriya Akademiyasi",
+    "asar": "AAP, 2023",
+    "turkum": "Xavfsizlik",
+    "yosh": [
+      24,
+      96
+    ],
+    "qitalar": [
+      "muhit",
+      "jamiyat",
+      "qalb"
+    ],
+    "goya": "Bolaga tanasi o'ziga tegishli ekanini, shaxsiy joylarni, «yo'q» deyish huquqini va xavfli sirlarni ishonchli kattaga aytishni o'rgatish.",
+    "qadamlar": [
+      "Tana a'zolarini, jumladan jinsiy a'zolarni to'g'ri nomlari bilan o'rgating",
+      "Shaxsiy joylar — cho'milish kiyimi yopadigan joylar va og'iz: ruxsatsiz hech kim ko'rmaydi va tegmaydi",
+      "Kimga mumkin: masalan, ota-ona yonida shifokor tekshiruvi",
+      "Quvonchli syurpriz sir bo'lishi mumkin; noxush sir — har doim aytiladi",
+      "Majburan quchoqlatmang yoki o'pdirmang — qo'l berib salomlashish ham hurmat",
+      "Takrorlang: «Menga aytsang, seni urishmayman, senga ishonaman»"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "AAP tavsiyasi (2023); ekspertlar konsensusi.",
+    "manba": [
+      "S44"
+    ]
+  },
+  {
+    "id": "mt_who_tarbiya",
+    "nomi": "Ota-ona tarbiyasi bo'yicha WHO qo'llanmasi",
+    "muallif": "Jahon sog'liqni saqlash tashkiloti",
+    "asar": "WHO, 2022",
+    "turkum": "Umumiy",
+    "yosh": [
+      0,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat",
+      "muhit"
+    ],
+    "goya": "Barcha oilalarga sezgir parvarish va ijobiy, zo'ravonliksiz tarbiya bo'yicha dalillangan yordam.",
+    "qadamlar": [
+      "0–3 yosh: sezgir parvarish, o'yin va muloqot",
+      "2–10 yosh: ijobiy tarbiya va zo'ravonliksiz intizom",
+      "Ota-onaning o'z ruhiy salomatligini qo'llab-quvvatlash"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "WHO tizimli sharhlarga asoslangan qo'llanma (2022).",
+    "manba": [
+      "S118"
+    ]
+  },
+  {
+    "id": "mt_sears",
+    "nomi": "«Bog'lanish tarbiyasi» (Sears)",
+    "muallif": "William Sears (pediatr), Martha Sears",
+    "asar": "«The Baby Book», 1993",
+    "turkum": "Chaqaloq",
+    "yosh": [
+      0,
+      24
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "Ko'krak suti, ko'p ko'tarib yurish va yig'iga tez javob yaqinlikni kuchaytiradi.",
+    "qadamlar": [
+      "Yig'iga tez va iliq javob bering",
+      "Slingda ko'tarish — yuzi ochiq, iyagi ko'kragidan uzoq",
+      "Ko'krak suti bilan ovqatlantirish",
+      "Bir xonada uxlang, lekin alohida xavfsiz o'rinda (AAP)"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Sezgir parvarish foydali, ammo Sears yondashuvining odatiy tarbiyadan ustunligi isbotlanmagan. Bir to'shakda birga uxlash haqidagi fikri AAP tavsiyasiga zid.",
+    "manba": [
+      "S108",
+      "S06"
+    ],
+    "ehtiyot": "AAP: chaqaloq bilan bir to'shakda uxlamang — bir xonada, alohida tekis joyda"
+  },
+  {
+    "id": "mt_komarovskiy",
+    "nomi": "Komarovskiy tavsiyalari (mashhur qarash)",
+    "muallif": "Yevgeniy Komarovskiy (Ukraina pediatri)",
+    "asar": "Kitoblar va videolar",
+    "turkum": "Salomatlik",
+    "yosh": [
+      0,
+      96
+    ],
+    "qitalar": [
+      "muhit",
+      "tana"
+    ],
+    "goya": "Salqin, nam havo, ko'p suyuqlik, ortiqcha dori bermaslik va bolani majburan ovqatlantirmaslik.",
+    "qadamlar": [
+      "Xona havosi salqin va toza, ko'p suyuqlik",
+      "Isitmada bolaning holatiga qarang; dorini faqat shifokor aytgani va yo'riqnoma bo'yicha",
+      "Majburlab ovqatlantirmang",
+      "«Tahlilni emas, bolani davolang»"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Ko'p tavsiyalari AAP/WHO bilan mos, ammo ilmiy maqola emas — ilovada asosiy manba sifatida AAP/WHO ishlatiladi.",
+    "manba": [
+      "S109"
+    ],
+    "ehtiyot": "Isitma chegaralari va dori dozasi — faqat shifokor va dori yo'riqnomasi bo'yicha"
+  },
+  {
+    "id": "mt_milliy",
+    "nomi": "Milliy o'yin va folklor orqali tarbiya",
+    "muallif": "O'zbek xalq pedagogikasi",
+    "asar": "Alla, erkalama, sanama, tez aytish, topishmoq, xalq o'yinlari",
+    "turkum": "O'yin",
+    "yosh": [
+      0,
+      96
+    ],
+    "qitalar": [
+      "jamiyat",
+      "qalb",
+      "tana",
+      "aql"
+    ],
+    "goya": "Alla, erkalama, sanama, tez aytish, topishmoq va harakatli xalq o'yinlari — nutq, o'zini tiyish, jamoaviylik va harakat uchun tayyor vosita.",
+    "qadamlar": [
+      "Chaqaloqqa alla va erkalama aytish",
+      "2–4 yosh: chapak va barmoq o'yinlari, sanamalar",
+      "4–6 yosh: «Uchdi-uchdi», «Bekinmachoq», «Ko'z bog'lash»",
+      "6–8 yosh: «Oq terakmi, ko'k terak», «Besh tosh», «Lanka», «Arqon tortish»",
+      "Tez aytish va topishmoqlar — oilaviy kechalarda"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Milliy o'yinlar ilmiy sinalmagan, lekin tarkibi (navbat, qoida, o'zini tiyish, harakat, nutq ritmi) dalillangan nutq va ijro funksiyasi o'yinlariga o'xshaydi.",
+    "manba": [
+      "S110",
+      "S66"
+    ]
+  }
+]

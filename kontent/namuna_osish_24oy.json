@@ -1,0 +1,21 @@
+{
+ "yosh_oy": 24,
+ "holat": "qoralama",
+ "savollar": [
+  {
+   "qita": "tana",
+   "matn": "Toʻpni tepadi",
+   "manba_maydon": "24oy_tana.normal_holat[0]"
+  },
+  {
+   "qita": "aql",
+   "matn": "Rasmni koʻrsatadi",
+   "manba_maydon": "24oy_aql.normal_holat[0]"
+  },
+  {
+   "qita": "qalb",
+   "matn": "Xafalikni sezadi",
+   "manba_maydon": "24oy_qalb.normal_holat[0]"
+  }
+ ]
+}

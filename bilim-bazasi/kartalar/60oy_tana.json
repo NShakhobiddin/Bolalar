@@ -1,0 +1,468 @@
+{
+  "id": "60oy_tana",
+  "bosqich": {
+    "kod": "60oy",
+    "nomi": "5 yosh",
+    "oy": 60
+  },
+  "qita": "tana",
+  "sohalar": [
+    "Mayda harakat",
+    "Yirik harakat"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Ba'zi tugmalarni qadaydi",
+      "asl_matn": "Buttons some buttons",
+      "soha": "Mayda harakat",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Bir oyoqda sakraydi",
+      "asl_matn": "Hops on one foot",
+      "soha": "Yirik harakat",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 5 yoshga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi.",
+    "manba": [
+      "S01",
+      "S02"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "6 yoshda: yugurish, sakrash, bir oyoqdan ikkinchisiga sakrab yurish kabi harakatlarni muvozanat bilan bajaradi",
+      "manba": [
+        "S36"
+      ]
+    },
+    {
+      "matn": "6 yoshda: to'pni ushlab oladi; ko'z va qo'l muvofiqligi yaxshilanib boradi",
+      "manba": [
+        "S36",
+        "S37"
+      ]
+    },
+    {
+      "matn": "6 yoshda: o'zi kiyinadi, lekin qiyin tugma yoki bog'ichda yordam kerak bo'lishi mumkin",
+      "manba": [
+        "S36"
+      ]
+    },
+    {
+      "matn": "6 yoshda: ismini yozadi, shakllarni ko'chiradi, kamida 8 qismli odam chizadi",
+      "manba": [
+        "S36"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "4–5 yoshda yirik va mayda harakatlar bolaga o'yinda qatnashish, o'ziga xizmat qilish va yozishga tayyorlanish imkonini beradi. Kuniga ko'p harakat qilgan bolalarning yuragi, suyaklari va uyqusi yaxshiroq.",
+    "manba": [
+      "S04",
+      "S41"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "t_arqon",
+      "nomi": "Arqon bilan sakrash",
+      "maqsad": "Ritm, chidamlilik, koordinatsiya",
+      "daqiqa": 10,
+      "materiallar": [
+        "Sakrash arqoni"
+      ],
+      "qadamlar": [
+        "Avval arqonni yerga qo'yib, ustidan oldinga-orqaga sakrash",
+        "Keyin ikki kishi arqonni sekin aylantiradi, bola sakraydi",
+        "So'ng o'zi aylantirib sakrashni o'rganadi; sakrashlarni sanang"
+      ],
+      "manba": [
+        "S39",
+        "S41"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "t_arqon_tortish",
+      "nomi": "Arqon tortish",
+      "maqsad": "Kuch, jamoaviylik",
+      "daqiqa": 10,
+      "materiallar": [
+        "Uzun arqon",
+        "Yumshoq yer"
+      ],
+      "qadamlar": [
+        "Ikki jamoa arqonning ikki uchidan ushlaydi, o'rtada belgi",
+        "Ishora bilan tortishni boshlang",
+        "Belgini o'z tomoniga o'tkazgan jamoa yutadi"
+      ],
+      "manba": [
+        "S110"
+      ],
+      "milliy": true,
+      "xavfsizlik": "Arqonni qo'lga o'ramang; yumshoq yerda o'ynang"
+    },
+    {
+      "id": "t_besh_tosh",
+      "nomi": "Besh tosh",
+      "maqsad": "Mayda motorika, ko'z-qo'l, diqqat",
+      "daqiqa": 10,
+      "materiallar": [
+        "5 ta silliq tosh yoki yong'oqdek mayda to'pchalar"
+      ],
+      "qadamlar": [
+        "Toshlarni yerga sochib, bittasini havoga oting",
+        "U tushguncha yerdan bitta toshni olib, havodagisini iling",
+        "Keyin ikkitadan, uchtadan oling"
+      ],
+      "manba": [
+        "S110"
+      ],
+      "milliy": true,
+      "xavfsizlik": "3 yoshgacha kichik bolalar bor joyda o'ynamang — mayda tosh bo'g'ilish xavfi"
+    },
+    {
+      "id": "t_bogich",
+      "nomi": "Bog'ich bog'lashni o'rganish",
+      "maqsad": "Mayda motorika, mustaqillik",
+      "daqiqa": 10,
+      "materiallar": [
+        "Bog'ichli oyoq kiyim yoki karton maket"
+      ],
+      "qadamlar": [
+        "Avval stol ustida karton maketda mashq qiling",
+        "Bosqichlarni sanab ayting: «chalishtir — tortish — halqa — aylantir — tortish»",
+        "Har kuni ertalab bir marta o'zi bog'lab ko'rsin"
+      ],
+      "manba": [
+        "S36"
+      ],
+      "milliy": false,
+      "osonroq": "Ikki rangli bog'ich bilan bosqichlarni ajratish oson"
+    },
+    {
+      "id": "t_oq_terak",
+      "nomi": "Oq terakmi, ko'k terak",
+      "maqsad": "Kuch, jamoa, qoidalar",
+      "daqiqa": 20,
+      "materiallar": [
+        "Kamida 6–8 bola"
+      ],
+      "qadamlar": [
+        "Ikki guruh qo'l ushlashib qarama-qarshi saf tortadi",
+        "Bir guruh: «Oq terakmi, ko'k terak, bizdan sizga kim kerak?» — ikkinchisi bir bolani chaqiradi",
+        "Chaqirilgan bola yugurib kelib zanjirni uzishga harakat qiladi: uzsa — bir bolani o'z guruhiga olib ketadi, uza olmasa — shu guruhda qoladi"
+      ],
+      "manba": [
+        "S110"
+      ],
+      "milliy": true,
+      "xavfsizlik": "Qo'llarni bilakdan emas, kaftdan ushlash; kichiklar sekin yugursin"
+    },
+    {
+      "id": "a_tangram",
+      "nomi": "Tangram va boshqotirma",
+      "maqsad": "Fazoviy fikrlash",
+      "daqiqa": 15,
+      "materiallar": [
+        "Tangram yoki 24–100 bo'lakli boshqotirma"
+      ],
+      "qadamlar": [
+        "Namunaga qarab shakl yasang (uy, mushuk, qayiq)",
+        "Avval namuna ustiga qo'yib, keyin yonida qarab",
+        "Boshqotirmada avval chetlarini yig'ing"
+      ],
+      "manba": [
+        "S91"
+      ],
+      "milliy": false
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "60oy_tana_p1",
+      "nomi": "5 yosh kuzatuv varaqasi — Tana",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "CDC ko'nikmalarining o'zbekcha tarjimasi, belgilash katakchalari bilan. CDC/HHS logotipisiz; tarqatishdan oldin tarjima CDC ga yuboriladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "60oy_tana_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "6 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    },
+    {
+      "id": "60oy_tana_p3",
+      "nomi": "Haftalik harakat jadvali",
+      "turi": "stiker_chart",
+      "tavsif": "Har kuni kamida 60 daqiqa faollik uchun stiker katakchalari",
+      "manba": [
+        "S41"
+      ]
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi 2 ta ko'nikmaning hammasi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring, 6 yosh ro'yxatini oching",
+      "manba": [
+        "S01"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir yoki bir nechta ko'nikma hali yo'q",
+      "harakat": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S01",
+        "S02"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (4 yosh) ko'nikmalari ham yo'q",
+      "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_enurez",
+      "nomi": "Kechasi siydik tutolmaslik (enurez)",
+      "izoh": "Juda ko'p uchraydi: 5 yoshda taxminan 6 boladan 1 tasi, 7 yoshda 10 tadan 1 tasi; har yili ko'pchilik o'z-o'zidan to'xtaydi. Bola ataylab qilmaydi — jazolamang, uyaltirmang. Kechqurun ko'p suyuqlikni cheklash, yotishdan oldin hojatxona, ich qotishiga e'tibor.",
+      "qachon_shifokorga": "7 yoshda ham davom etsa yoki bola qiynalsa; kunduzi ham siyib qo'ysa; 6 oy quruq bo'lgandan keyin qayta boshlansa; siyganda og'riq, ko'p chanqash yoki ko'p siyish bo'lsa",
+      "manba": [
+        "S49"
+      ]
+    },
+    {
+      "id": "p_barmoq",
+      "nomi": "Barmoq so'rish",
+      "izoh": "Ko'pchilik bolalar 2–4 yoshda o'zi tashlaydi; 4 yoshlilarning qariyb yarmi hali so'rishi mumkin. Doimiy tishlar chiqqanda (taxminan 6 yosh) davom etsa, tishlar qiyshayishi mumkin. Jazolamang; sababini (zerikish, xavotir) toping va maqtang.",
+      "qachon_shifokorga": "Doimiy tishlar chiqqanda ham kuchli so'rsa yoki tishlar o'zgarsa — stomatologga",
+      "manba": [
+        "S64"
+      ]
+    },
+    {
+      "id": "p_enkoprez",
+      "nomi": "Ich qotishi va ichki kiyimni ifloslash",
+      "izoh": "4 yoshdan keyin ichki kiyimga najas tushishi ko'pincha surunkali ich qotishidan — bola ko'pincha buni sezmaydi ham. Tola (meva, sabzavot, butun don), suv, harakat; ovqatdan keyin hojatxonada qisqa o'tirish odati; jazolamang.",
+      "qachon_shifokorga": "Ichki kiyim tez-tez ifloslansa, najas juda qattiq yoki katta bo'lsa, qorin og'risa, najasda qon bo'lsa — shifokorga; surgi va shamni faqat shifokor buyrug'i bilan",
+      "manba": [
+        "S60"
+      ]
+    },
+    {
+      "id": "p_tik",
+      "nomi": "Tiklar (ko'z qisish, yelka qisish, tovush chiqarish)",
+      "izoh": "Vaqtinchalik tiklar maktab yoshining boshida juda ko'p uchraydi va ko'pincha haftalar–oylar ichida o'tadi. Charchoq, stress va hayajon kuchaytiradi. Tikka e'tibor qaratmang va tanbeh bermang.",
+      "qachon_shifokorga": "Tik 1 yildan uzoq davom etsa, o'qish, do'stlik yoki kundalik hayotga xalaqit bersa, og'riq bersa yoki diqqat/obsessiv belgilar bilan birga bo'lsa — shifokorga",
+      "manba": [
+        "S57"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_enurez",
+      "afsona": "Siyib qo'ygan bolani uyaltirish yoki jazolash kerak — ataylab qiladi",
+      "haqiqat": "Kechasi siyib qo'yish ataylab emas; 5 yoshda har 6 boladan biri va 7 yoshda har 10 boladan biri shunday. Jazo yordam bermaydi, aksincha stressni oshiradi.",
+      "manba": [
+        "S49"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_chapaqay",
+      "afsona": "Chapaqay bolani o'ng qo'lga o'rgatish kerak",
+      "haqiqat": "Odamlarning qariyb 10% i chapaqay — bu me'yor (Papadatou-Pastou 2020). Majburan o'zgartirishning foydasi yo'q; bola tanlagan qo'lni qo'llab-quvvatlang.",
+      "manba": [
+        "S113"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_shakar",
+      "afsona": "Shirinlik bolani giperaktiv qiladi",
+      "haqiqat": "Ikki tomonlama ko'r tajribalar meta-tahlili (Wolraich 1995) shakarning xulq yoki diqqatga ta'sirini topmagan; ota-onaning kutishi idrokka ta'sir qiladi. Lekin shakar tish va vazn uchun zararli — baribir cheklang.",
+      "manba": [
+        "S99"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_xavfli_oyin",
+      "nomi": "Tavakkalli ochiq o'yinga imkon berish",
+      "muallif": "Mariana Brussoni va hamk.",
+      "goya": "Tirmashish, yugurish, balandlik, tezlik — nazorat ostidagi tavakkal o'ziga ishonch, faollik va xavfni baholashni oshiradi.",
+      "dalil": "B",
+      "dalil_izoh": "Tizimli sharh (Brussoni 2015): tavakkalli ochiq o'yin jismoniy faollik va ijtimoiy salomatlik bilan ijobiy bog'liq.",
+      "manba": [
+        "S111"
+      ],
+      "ehtiyot": "Suv, yo'l, elektr, olov — tavakkal emas, xatar: bu yerda doim to'liq nazorat"
+    },
+    {
+      "id": "mt_ochiq_havo",
+      "nomi": "Har kuni ochiq havoda o'yin (ko'z uchun ham)",
+      "muallif": "WHO; Mingguang He va hamk.",
+      "goya": "Kunduzgi yorug'likda ko'proq vaqt o'tkazish yaqindan ko'rish (miopiya) xavfini kamaytiradi va jismoniy faollikni oshiradi.",
+      "dalil": "A",
+      "dalil_izoh": "Klaster RCT (He 2015, 1-sinf o'quvchilari): kuniga qo'shimcha 40 daqiqa ochiq havo 3 yilda yangi miopiya holatlarini 39,5% dan 30,4% ga kamaytirgan.",
+      "manba": [
+        "S47",
+        "S41"
+      ]
+    },
+    {
+      "id": "mt_fazoviy",
+      "nomi": "Kubik, boshqotirma va fazoviy so'zlar",
+      "muallif": "Nora Newcombe, Kathy Hirsh-Pasek va hamk.",
+      "goya": "Qurish, boshqotirma va «ustida, ostida, yonida» so'zlari fazoviy fikrlashni — keyingi matematikaga muhim ko'nikmani rivojlantiradi.",
+      "dalil": "B",
+      "dalil_izoh": "3 yoshdagi fazoviy yig'ish ko'nikmasi matematik ko'nikmalar bilan bog'liq (Verdine 2014) — kuzatuv tadqiqoti.",
+      "manba": [
+        "S91"
+      ]
+    },
+    {
+      "id": "mt_montessori",
+      "nomi": "Montessori yondashuvi (uyda)",
+      "muallif": "Mariya Montessori (shifokor)",
+      "goya": "Tayyorlangan muhit, bola o'zi tanlaydigan amaliy mashg'ulotlar va mustaqillik.",
+      "dalil": "B",
+      "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
+      "manba": [
+        "S85"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": {
+    "guruh": "Bog'cha, 5–6 yosh",
+    "natijalar": [
+      "Murakkabroq yugurish, sakrash va muvozanat mashqlarini bajaradi, arqon bilan sakraydi"
+    ],
+    "izoh": "O'zbekiston davlat talablari (2018) — bog'cha dasturi shu yosh oxirigacha intiladigan maqsadlar. Bu skrining me'yori emas: bandlardan biri bo'lmasa, bu kechikish degani emas.",
+    "manba": [
+      "S39"
+    ]
+  },
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/5-years.html"
+    },
+    {
+      "id": "S02",
+      "nomi": "Zubler va boshq., Pediatrics 2022 — ko'nikmalar metodologiyasi",
+      "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
+    },
+    {
+      "id": "S04",
+      "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
+      "url": "https://www.who.int/publications/i/item/9789241550536"
+    },
+    {
+      "id": "S36",
+      "nomi": "Healthwise: Milestones for 6-, 7- and 8-Year-Olds (HealthLinkBC, 2023)",
+      "url": "https://www.healthlinkbc.ca/healthwise/milestones-6-year-olds"
+    },
+    {
+      "id": "S37",
+      "nomi": "MedlinePlus: School-age children development",
+      "url": "https://medlineplus.gov/ency/article/002017.htm"
+    },
+    {
+      "id": "S39",
+      "nomi": "O'zbekiston: Ilk va maktabgacha yoshdagi bolalar rivojlanishiga qo'yiladigan davlat talablari (2018)",
+      "url": "https://www.unicef.org/uzbekistan/media/3761/file"
+    },
+    {
+      "id": "S41",
+      "nomi": "WHO 2020: jismoniy faollik va kam harakat bo'yicha qo'llanma (5–17 yosh)",
+      "url": "https://doi.org/10.1136/bjsports-2020-102955"
+    },
+    {
+      "id": "S47",
+      "nomi": "He va hamk., JAMA 2015: maktabda ochiq havo va miopiya (klaster RCT)",
+      "url": "https://doi.org/10.1001/jama.2015.10803"
+    },
+    {
+      "id": "S49",
+      "nomi": "NIDDK: Bladder Control Problems & Bedwetting in Children",
+      "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-control-problems-bedwetting-children/all-content"
+    },
+    {
+      "id": "S57",
+      "nomi": "Black va hamk., F1000Research 2016: yangi boshlangan tiklar (provizional tik buzilishi)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850871/"
+    },
+    {
+      "id": "S60",
+      "nomi": "StatPearls: Encopresis (NBK560560)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK560560/"
+    },
+    {
+      "id": "S64",
+      "nomi": "ADA MouthHealthy: Thumbsucking; StatPearls NBK556112",
+      "url": "https://www.mouthhealthy.org/all-topics-a-z/thumbsucking"
+    },
+    {
+      "id": "S85",
+      "nomi": "Montessori: Lillard va Else-Quest 2006; Lillard va hamk. 2017; Lillard va hamk. 2025 (milliy RCT)",
+      "url": "https://doi.org/10.3389/fpsyg.2017.01783"
+    },
+    {
+      "id": "S91",
+      "nomi": "Verdine va hamk., Child Dev 2014: fazoviy yig'ish va matematika",
+      "url": "https://doi.org/10.1111/cdev.12165"
+    },
+    {
+      "id": "S99",
+      "nomi": "Wolraich, Wilson, White, JAMA 1995: shakar va xulq meta-tahlili",
+      "url": "https://doi.org/10.1001/jama.1995.03530200053037"
+    },
+    {
+      "id": "S110",
+      "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
+      "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+    },
+    {
+      "id": "S111",
+      "nomi": "Brussoni va hamk., IJERPH 2015: tavakkalli ochiq o'yin va salomatlik (tizimli sharh)",
+      "url": "https://doi.org/10.3390/ijerph120606423"
+    },
+    {
+      "id": "S113",
+      "nomi": "Papadatou-Pastou va hamk., Psychol Bull 2020: odam qo'lliligi meta-tahlili",
+      "url": "https://doi.org/10.1037/bul0000229"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "Ko'nikmalar CDC (2022) dan; o'zbekcha tarjima tarqatishdan oldin CDC talablari bo'yicha CDC ga yuboriladi"
+    ]
+  }
+}

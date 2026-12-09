@@ -1,0 +1,33 @@
+:root {
+  --sut: #FFFAF4;
+  --oq: #FFFFFF;
+  --qaymoq: #F6EDE4;
+  --tun: #141B34;
+  --matn: #2B3050;
+  --kulrang: #4A5270;
+  --quyosh: #FFC21A;
+  --quyosh-och: #FFF0BF;
+  --anor: #FF4A3D;
+  --pushti: #FF9A8B;
+  --tana: #E3A886;
+  --tana-fon: #F7E1D3;
+  --tana-qahramon: #E0793E;
+  --aql: #9AB7E4;
+  --aql-fon: #E1E6EF;
+  --aql-qahramon: #6495E6;
+  --qalb: #E6A3B0;
+  --qalb-fon: #F8E0E0;
+  --qalb-qahramon: #E66F8A;
+  --jamiyat: #C0ACE3;
+  --jamiyat-fon: #ECE3EF;
+  --jamiyat-qahramon: #A683E2;
+  --muhit: #7CC2B4;
+  --muhit-fon: #D8E9E1;
+  --muhit-qahramon: #34A59A;
+  --yashil: #86C99A;
+  --sariq: #F2CB6B;
+  --qizil: #EC8A88;
+  --kontur: 2px solid #141B34;
+  --qattiq-soya: 0 4px 0 #141B34;
+  --shrift: Nunito, system-ui, sans-serif;
+}

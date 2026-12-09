@@ -1,0 +1,554 @@
+[
+  {
+    "id": "f_erkalash",
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "yosh": [
+      0,
+      9
+    ],
+    "afsona": "Chaqaloqni ko'p ko'tarsangiz, erkalanib qoladi",
+    "haqiqat": "CDC chaqaloqni tez-tez bag'ringizga bosishni maslahat beradi — bu unga xavfsizlik hissini beradi",
+    "manba": [
+      "S01"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_qorinuyqu",
+    "qitalar": [
+      "muhit",
+      "tana"
+    ],
+    "yosh": [
+      0,
+      12
+    ],
+    "afsona": "Qorni bilan yotsa yaxshiroq uxlaydi",
+    "haqiqat": "Har uyquda faqat chalqancha yotqizish tavsiya etiladi; qorin bilan yotish — faqat uyg'oq paytda va kuzatuv ostida",
+    "manba": [
+      "S06",
+      "S04"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_peshona",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      96
+    ],
+    "afsona": "Isitmani peshonaga qo'l tekkizib bilsa bo'ladi",
+    "haqiqat": "Qo'l bilan ushlab bilish aniq emas — termometr ishlating",
+    "manba": [
+      "S28"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_sakrash",
+    "qitalar": [
+      "aql",
+      "qalb"
+    ],
+    "yosh": [
+      0,
+      18
+    ],
+    "afsona": "Har chaqaloq ma'lum haftalarda “sakrash” qiladi",
+    "haqiqat": "“Wonder Weeks” sakrashlari ilmiy tasdiqlanmagan va natijalari takrorlanmagan; har bola o'z sur'atida rivojlanadi",
+    "manba": [
+      "S20"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_ekrannutq",
+    "qitalar": [
+      "aql",
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      24
+    ],
+    "afsona": "Multfilm va telefon gapirishni o'rgatadi",
+    "haqiqat": "18 oygacha ekran tavsiya etilmaydi (video qo'ng'iroqdan tashqari). Bola nutqni jonli, navbatma-navbat muloqotdan o'rganadi",
+    "manba": [
+      "S08",
+      "S13"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_ekrantinch",
+    "qitalar": [
+      "muhit",
+      "qalb"
+    ],
+    "yosh": [
+      0,
+      96
+    ],
+    "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
+    "haqiqat": "AAP ekranni bolani tinchlantirishning yagona usuli qilmaslikni tavsiya qiladi; tinchlanishning boshqa usullarini o'rgating",
+    "manba": [
+      "S08"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_tishisitma",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      4,
+      18
+    ],
+    "afsona": "Tish chiqqanda yuqori isitma bo'ladi",
+    "haqiqat": "Tish chiqishi 38,3°C dan yuqori isitma bermaydi — yuqori isitma boshqa sababdan",
+    "manba": [
+      "S14"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_kahrabo",
+    "qitalar": [
+      "tana",
+      "muhit"
+    ],
+    "yosh": [
+      4,
+      18
+    ],
+    "afsona": "Kahrabo marjon tish og'rig'iga yordam beradi",
+    "haqiqat": "Foydasi isbotlanmagan va bo'g'ilish xavfi bor",
+    "manba": [
+      "S14"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_emakla",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      6,
+      12
+    ],
+    "afsona": "Emaklamagan bola keyin orqada qoladi",
+    "haqiqat": "WHO tadqiqotida sog'lom bolalarning 4,3% i umuman emaklamagan — bu ham me'yor",
+    "manba": [
+      "S03"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_yurgich",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      9,
+      15
+    ],
+    "afsona": "Yurgich (xodunok) yurishni tezlashtiradi",
+    "haqiqat": "CDC yurgich ishlatmaslikni maslahat beradi; yurishni itariladigan o'yinchoq bilan xavfsiz mashq qilish yaxshiroq",
+    "manba": [
+      "S01"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_ikkitil",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      9,
+      96
+    ],
+    "afsona": "Ikki tilda gaplashsak, bola kech gapiradi",
+    "haqiqat": "Ikki tillilik nutq kechikishiga sabab bo'lmaydi. Muhimi — har bir tilda yetarli va sifatli nutq eshitishi",
+    "manba": [
+      "S17"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_kutish",
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "yosh": [
+      12,
+      60
+    ],
+    "afsona": "Gapirmasa, kutib turing — o'zi gapirib ketadi",
+    "haqiqat": "CDC ro'yxatlari aynan “kutib turish”dan qochish uchun qayta tuzilgan: ko'nikma yo'q bo'lsa — shifokor bilan gaplashing",
+    "manba": [
+      "S01",
+      "S02"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_sharbat",
+    "qitalar": [
+      "tana",
+      "muhit"
+    ],
+    "yosh": [
+      12,
+      96
+    ],
+    "afsona": "Meva sharbati bolaga foydali",
+    "haqiqat": "CDC suv yoki oddiy sut berishni, sharbatni minimal qilishni maslahat beradi",
+    "manba": [
+      "S01"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_tantrum",
+    "qitalar": [
+      "qalb"
+    ],
+    "yosh": [
+      15,
+      60
+    ],
+    "afsona": "Jahl chiqishi — yomon tarbiya belgisi",
+    "haqiqat": "1–3 yoshda jahl chiqishi odatiy rivojlanish qismi; 3 yoshdan keyin kamayadi",
+    "manba": [
+      "S14",
+      "S15"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_hojatyosh",
+    "qitalar": [
+      "jamiyat"
+    ],
+    "yosh": [
+      18,
+      48
+    ],
+    "afsona": "Hojatxonaga o'rgatishning aniq yoshi bor",
+    "haqiqat": "Yosh emas, tayyorlik belgilari muhim; madaniyatlarda boshlash yoshi har xil, sog'lom bolalarda erta o'rgatishning zarari aniqlanmagan",
+    "manba": [
+      "S14",
+      "S16"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_doman",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      0,
+      48
+    ],
+    "afsona": "Kartochka va videolar bilan chaqaloqni o'qishga o'rgatish mumkin",
+    "haqiqat": "RCT'da (9–18 oylik bolalar, 7 oy kundalik video, kartochka va kitob) chaqaloqlar o'qishni o'rganmagan, garchi ota-onalar o'rganyapti deb ishongan bo'lsa ham. Chaqaloqqa eng yaxshi «dastur» — jonli suhbat va birga kitob ko'rish.",
+    "manba": [
+      "S102"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_babyvideo",
+    "qitalar": [
+      "aql",
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      24
+    ],
+    "afsona": "Rivojlantiruvchi videolar chaqaloqni aqlli qiladi",
+    "haqiqat": "Chaqaloqlar videodan so'z o'rganmagan (DeLoache 2010); 8–16 oyliklarda har kuni ko'rilgan videolar kichikroq so'z boyligi bilan bog'liq bo'lgan (Zimmerman 2007). 18 oygacha ekran tavsiya etilmaydi.",
+    "manba": [
+      "S101",
+      "S08"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_mozart",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      0,
+      96
+    ],
+    "afsona": "Mozart tinglagan bola aqlliroq bo'ladi",
+    "haqiqat": "Asl tajriba (1993) kattalarda qisqa muddatli kichik effektni topgan; keyingi o'nlab tadqiqotlar meta-tahlili (Pietschnig 2010) «Mozart effekti» yo'qligini ko'rsatgan. Musiqa — o'zi uchun quvonch, IQ uchun emas.",
+    "manba": [
+      "S97"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_uslub",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "afsona": "Bolani o'z «o'rganish uslubi» (vizual, audial) bo'yicha o'qitish kerak",
+    "haqiqat": "Bu g'oyani tasdiqlovchi to'g'ri tuzilgan tajriba topilmagan (Pashler 2008). Hamma bolalar uchun turli usullarni (ko'rish, eshitish, qo'l bilan qilish) birga qo'llash foydali.",
+    "manba": [
+      "S98"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_shakar",
+    "qitalar": [
+      "qalb",
+      "tana"
+    ],
+    "yosh": [
+      24,
+      96
+    ],
+    "afsona": "Shirinlik bolani giperaktiv qiladi",
+    "haqiqat": "Ikki tomonlama ko'r tajribalar meta-tahlili (Wolraich 1995) shakarning xulq yoki diqqatga ta'sirini topmagan; ota-onaning kutishi idrokka ta'sir qiladi. Lekin shakar tish va vazn uchun zararli — baribir cheklang.",
+    "manba": [
+      "S99"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_urish",
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "yosh": [
+      12,
+      96
+    ],
+    "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
+    "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+    "manba": [
+      "S67",
+      "S68"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_erta_oqish",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      36,
+      84
+    ],
+    "afsona": "Qancha erta o'qishni o'rgansa, keyin shuncha yaxshi o'qiydi",
+    "haqiqat": "5 yoshda o'qishni boshlagan bolalar bilan 7 yoshda boshlaganlar ~10–11 yoshda tenglashgan (Suggate 2013). Maktabgacha eng muhimi — boy og'zaki nutq, kitob o'qib berish va fonologik o'yinlar, majburiy o'qitish emas.",
+    "manba": [
+      "S94"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_chapaqay",
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "yosh": [
+      24,
+      96
+    ],
+    "afsona": "Chapaqay bolani o'ng qo'lga o'rgatish kerak",
+    "haqiqat": "Odamlarning qariyb 10% i chapaqay — bu me'yor (Papadatou-Pastou 2020). Majburan o'zgartirishning foydasi yo'q; bola tanlagan qo'lni qo'llab-quvvatlang.",
+    "manba": [
+      "S113"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_shaxmat",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "afsona": "Shaxmat yoki musiqa darslari bolaning aqlini (IQ) oshiradi",
+    "haqiqat": "Meta-tahlillar ko'rsatishicha, tadqiqot sifati nazorat qilinsa, musiqa va shaxmatning boshqa ko'nikmalarga (IQ, matematika) ta'siri juda kichik yoki yo'q (Sala va Gobet 2016, 2017, 2020). Ular qiziqarli va o'zi uchun qadrli mashg'ulot.",
+    "manba": [
+      "S96"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_marshmallou",
+    "qitalar": [
+      "qalb"
+    ],
+    "yosh": [
+      36,
+      96
+    ],
+    "afsona": "Marshmallou testi bolaning kelajagini aniqlaydi",
+    "haqiqat": "Katta va xilma-xil namunada (Watts 2018) bog'liqlik asl tadqiqotlarnikidan ancha kichik bo'lgan va oila sharoiti hisobga olinganda yana kamaygan. O'zini tiyish muhim, lekin u o'rgatiladi va muhitga bog'liq.",
+    "manba": [
+      "S105"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_aqlli",
+    "qitalar": [
+      "qalb",
+      "aql"
+    ],
+    "yosh": [
+      24,
+      96
+    ],
+    "afsona": "«Sen juda aqllisan» deb maqtash bolaning o'ziga ishonchini oshiradi",
+    "haqiqat": "Aqlni maqtash qiyin vazifadan keyin motivatsiya va natijani pasaytirgan (Mueller va Dweck 1998); o'ziga past baho beradigan bolalarga oshirib maqtash zararli bo'lishi mumkin (Brummelman 2014). Harakat va usulni aniq maqtang.",
+    "manba": [
+      "S115"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_osish_tafakkuri",
+    "qitalar": [
+      "qalb",
+      "aql"
+    ],
+    "yosh": [
+      60,
+      96
+    ],
+    "afsona": "«O'sish tafakkuri» darslari bolaning o'qishini keskin yaxshilaydi",
+    "haqiqat": "Meta-tahlillarda ta'sir zaif (Sisk 2018) va sifatli tadqiqotlarda deyarli yo'q (Macnamara 2023); ba'zi kam ta'minlangan o'quvchilarga kichik foyda bo'lishi mumkin. Harakatni maqtash baribir foydali.",
+    "manba": [
+      "S104"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_duduq",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      24,
+      72
+    ],
+    "afsona": "Duduqlanishni qo'rquv yoki noto'g'ri tarbiya keltirib chiqaradi",
+    "haqiqat": "Duduqlanish — neyrorivojlanish farqi; uni ota-onaning tarbiyasi, bitta qo'rqinchli voqea yoki taqlid keltirib chiqarmaydi. Asabiylik esa gapirishni qiyinlashtirishi mumkin.",
+    "manba": [
+      "S50"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_yolgonchi",
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "yosh": [
+      36,
+      96
+    ],
+    "afsona": "Yolg'on gapirgan bola — yomon bola bo'lib o'sadi",
+    "haqiqat": "Kichik bolalarda yolg'on — fikrlash rivojlanishining odatiy belgisi (Talwar va Lee 2008). Qattiq jazolanadigan muhitda bolalar ko'proq va mohirroq yolg'on gapirgan (Talwar va Lee 2011).",
+    "manba": [
+      "S58"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_enurez",
+    "qitalar": [
+      "tana",
+      "qalb"
+    ],
+    "yosh": [
+      60,
+      96
+    ],
+    "afsona": "Siyib qo'ygan bolani uyaltirish yoki jazolash kerak — ataylab qiladi",
+    "haqiqat": "Kechasi siyib qo'yish ataylab emas; 5 yoshda har 6 boladan biri va 7 yoshda har 10 boladan biri shunday. Jazo yordam bermaydi, aksincha stressni oshiradi.",
+    "manba": [
+      "S49"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_tik",
+    "qitalar": [
+      "qalb"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "afsona": "Tikka tanbeh bersangiz, to'xtaydi",
+    "haqiqat": "Tiklar ixtiyorsiz; ularga e'tibor qaratish va tanbeh ko'pincha kuchaytiradi. Ko'pchilik vaqtinchalik tiklar o'zi o'tadi.",
+    "manba": [
+      "S57"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_ikkitil_aql",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      36,
+      96
+    ],
+    "afsona": "Ikki tilli bolalar albatta aqlliroq bo'ladi",
+    "haqiqat": "Ikki tillilikning «kognitiv ustunligi» haqidagi natijalar bahsli — chop etilmagan salbiy natijalar ko'p bo'lgan (de Bruin 2015). Ikkinchi til — boylik, lekin IQ va'dasi emas; ikki tillilik nutqni kechiktirmaydi ham.",
+    "manba": [
+      "S112",
+      "S17"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_obro",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      96
+    ],
+    "afsona": "Mashhur shifokor aytgan bo'lsa — demak to'g'ri",
+    "haqiqat": "Doktor Spokning mashhur kitobi uzoq yillar chaqaloqni qorni bilan uxlatishni tavsiya qilgan. Tizimli sharh (Gilbert 2005) xavf 1970-yildayoq dalillardan ko'rinishi mumkin bo'lganini va bu maslahat o'n minglab oldini olish mumkin bo'lgan o'limlarga olib kelgan bo'lishi mumkinligini ko'rsatgan. Har qanday maslahatni dalil va rasmiy tavsiyalar (AAP, WHO) bilan solishtiring.",
+    "manba": [
+      "S103"
+    ],
+    "dalil": "A"
+  }
+]

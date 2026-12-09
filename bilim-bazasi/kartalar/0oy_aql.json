@@ -1,0 +1,388 @@
+{
+  "id": "0oy_aql",
+  "bosqich": {
+    "kod": "0oy",
+    "nomi": "Yangi tug'ilgan (0–1 oy)",
+    "oy": 0
+  },
+  "qita": "aql",
+  "sohalar": [
+    "Eshitish",
+    "Ko'rish"
+  ],
+  "normal_holat": [
+    {
+      "matn": "20–30 sm masofadagi narsaga ko'zini qarata oladi",
+      "asl_matn": "Focuses vision 8 to 12 inches (20.3 to 30.4 cm) away",
+      "soha": "Ko'rish",
+      "manba": [
+        "S25"
+      ]
+    },
+    {
+      "matn": "Ko'zlari ba'zan qiyshayadi yoki chetga suriladi",
+      "asl_matn": "Eyes wander and occasionally cross or drift outward",
+      "soha": "Ko'rish",
+      "manba": [
+        "S25"
+      ]
+    },
+    {
+      "matn": "Oq-qora va keskin kontrastli naqshlarni afzal ko'radi",
+      "asl_matn": "Prefers black-and-white or high-contrast patterns",
+      "soha": "Ko'rish",
+      "manba": [
+        "S25"
+      ]
+    },
+    {
+      "matn": "Eshitishi to'liq rivojlangan",
+      "asl_matn": "Hearing is fully mature",
+      "soha": "Eshitish",
+      "manba": [
+        "S25"
+      ]
+    },
+    {
+      "matn": "Baland tovushni taniydi va unga javob qaytaradi",
+      "asl_matn": "Recognizes and reacts to loud sounds",
+      "soha": "Eshitish",
+      "manba": [
+        "S25"
+      ]
+    },
+    {
+      "matn": "Tanish tovush va ovozlar tomon qarashi yoki burilishi mumkin",
+      "asl_matn": "May look or turn toward familiar sounds and voices",
+      "soha": "Eshitish",
+      "manba": [
+        "S25"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "CDC'da yangi tug'ilgan chaqaloq uchun ro'yxat yo'q; bu yerdagilar — AAP shu yosh uchun odatiy deb ko'rsatgan belgilar. Har chaqaloq o'z sur'atida rivojlanadi; xavotir bo'lsa — shifokorga ayting.",
+    "manba": [
+      "S25"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "2 oyda: yig'idan boshqa tovushlar chiqaradi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "2 oyda: baland tovushlarga reaksiya qiladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "2 oyda: siz harakatlanganingizda ko'zi bilan kuzatadi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "2 oyda: o'yinchoqqa bir necha soniya qarab turadi",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "Yangi tug'ilgan chaqaloq 20–30 sm masofani yaxshi ko'radi — bu qo'lingizda turganda yuzingizgacha bo'lgan masofa. Eshitishi to'liq rivojlangan, onasining ovozini tez taniydi. Yaqin masofadagi yuz va ovoz — uning birinchi “darsligi”.",
+    "manba": [
+      "S25",
+      "S31"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "a_kontrast",
+      "nomi": "Kontrast kartalar",
+      "maqsad": "Ko'rishni rag'batlantirish",
+      "daqiqa": 3,
+      "materiallar": [
+        "Oq-qora kontrast kartalar (chop etiladi)"
+      ],
+      "qadamlar": [
+        "Kartani 20–30 sm masofada ko'rsating",
+        "Bir necha soniya qarasin, keyin boshqasiga almashtiring",
+        "Charchash belgisi bo'lsa — to'xtating"
+      ],
+      "manba": [
+        "S25"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_yuz",
+      "nomi": "Yuzma-yuz",
+      "maqsad": "Ko'rish, diqqat, ovozni tanish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Yuzingizni chaqaloq yuzidan 20–30 sm masofaga keltiring",
+        "Sekin, mayin ovozda gapiring, jilmaying",
+        "Nigohini olib qochsa — dam bering"
+      ],
+      "manba": [
+        "S25",
+        "S13"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "a_alla",
+      "nomi": "Ovoz va alla",
+      "maqsad": "Eshitish, ovozni tanish, tinchlanish",
+      "daqiqa": 10,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Kundalik ishlarni bajarayotganda nima qilayotganingizni aytib boring",
+        "Alla ayting yoki mayin musiqa qo'ying",
+        "Qanday javob berishini kuzating: jimib qolish, harakatlanish"
+      ],
+      "manba": [
+        "S25",
+        "S31",
+        "S01"
+      ],
+      "milliy": true
+    },
+    {
+      "id": "a_3t",
+      "nomi": "3T suhbati: diqqat qil, gapir, navbat ber",
+      "maqsad": "Nutq va miya rivojlanishi",
+      "daqiqa": 10,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Bola nimaga qarayotganini payqang va o'sha narsani nomlang",
+        "Kundalik ishni ovoz chiqarib tasvirlang: «Endi paypog'ingni kiyamiz — bitta, ikkita»",
+        "Bola tovush chiqarsa yoki gapirsa — javob bering va jim turib uning navbatini kuting"
+      ],
+      "manba": [
+        "S78"
+      ],
+      "milliy": false
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "0oy_aql_p1",
+      "nomi": "Yangi tug'ilgan kuzatuv varaqasi — Aql",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "AAP belgilari asosida, belgilash katakchalari bilan",
+      "manba": [
+        "S25"
+      ]
+    },
+    {
+      "id": "0oy_aql_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "4 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    },
+    {
+      "id": "0oy_aql_p3",
+      "nomi": "Oq-qora kontrast kartalar",
+      "turi": "rasm_kartalar",
+      "tavsif": "20–30 sm masofada ko'rsatish uchun keskin kontrastli naqshlar",
+      "manba": [
+        "S25"
+      ]
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi belgilar kuzatilmoqda",
+      "harakat": "Mashg'ulotlarni davom ettiring, 2 oylik ro'yxatni oldindan ko'rib qo'ying",
+      "manba": [
+        "S25"
+      ]
+    },
+    "sariq": {
+      "shart": "Biror belgi kuzatilmayapti yoki xavotir bor",
+      "harakat": "Keyingi ko'rikda shifokorga ayting",
+      "manba": [
+        "S25"
+      ]
+    },
+    "qizil": {
+      "shart": "Baland tovushga umuman javob bermaydi",
+      "harakat": "Shifokorga — eshitish tekshiruvini so'rang",
+      "manba": [
+        "S25"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_kozqiy",
+      "nomi": "Ko'zning qiyshayishi",
+      "izoh": "Dastlabki 2 oyda ko'zlar ba'zan qiyshayishi yoki chetga surilishi me'yor",
+      "qachon_shifokorga": "2 oydan keyin ham davom etsa — ko'rikda shifokorga ayting",
+      "manba": [
+        "S25",
+        "S31"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_sakrash",
+      "afsona": "Har chaqaloq ma'lum haftalarda “sakrash” qiladi",
+      "haqiqat": "“Wonder Weeks” sakrashlari ilmiy tasdiqlanmagan va natijalari takrorlanmagan; har bola o'z sur'atida rivojlanadi",
+      "manba": [
+        "S20"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_babyvideo",
+      "afsona": "Rivojlantiruvchi videolar chaqaloqni aqlli qiladi",
+      "haqiqat": "Chaqaloqlar videodan so'z o'rganmagan (DeLoache 2010); 8–16 oyliklarda har kuni ko'rilgan videolar kichikroq so'z boyligi bilan bog'liq bo'lgan (Zimmerman 2007). 18 oygacha ekran tavsiya etilmaydi.",
+      "manba": [
+        "S101",
+        "S08"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_ekrannutq",
+      "afsona": "Multfilm va telefon gapirishni o'rgatadi",
+      "haqiqat": "18 oygacha ekran tavsiya etilmaydi (video qo'ng'iroqdan tashqari). Bola nutqni jonli, navbatma-navbat muloqotdan o'rganadi",
+      "manba": [
+        "S08",
+        "S13"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_oqish_aap",
+      "nomi": "Tug'ilgandan ovoz chiqarib o'qish",
+      "muallif": "Amerika Pediatriya Akademiyasi; Reach Out and Read",
+      "goya": "Har kuni birga kitob o'qish munosabatni mustahkamlaydi, nutq va savodga zamin yaratadi.",
+      "dalil": "A",
+      "dalil_izoh": "AAP siyosiy bayonotlari (2014, 2024): ota-onaga chaqaloqlikdan o'qishni tavsiya etish.",
+      "manba": [
+        "S107"
+      ]
+    },
+    {
+      "id": "mt_3t",
+      "nomi": "3T: Diqqat qil, Ko'proq gapir, Navbat ber",
+      "muallif": "Dana Suskind (pediatr-jarroh)",
+      "goya": "Bola miyasini o'stiradigan asosiy «ozuqa» — kattalarning nutqi, ayniqsa navbatma-navbat suhbat.",
+      "dalil": "B",
+      "dalil_izoh": "Navbatma-navbat suhbat soni bolaning miyasidagi nutq faolligi bilan bog'liq (Romeo 2018); Suskind dasturining kichik RCT'si ijobiy. Lekin mashhur «30 mln so'z farqi» keyingi tadqiqotlarda tasdiqlanmagan (Sperry 2019) — muhimi so'z soni emas, suhbat sifati.",
+      "manba": [
+        "S78"
+      ]
+    },
+    {
+      "id": "mt_serve",
+      "nomi": "«Xizmat va qaytarish» (serve and return)",
+      "muallif": "Harvard Bola rivojlanishi markazi",
+      "goya": "Bola «to'p tashlaydi» — qaraydi, g'o'ldiraydi, ko'rsatadi; kattalar uni «qaytaradi». Shunday almashinuvlar miyadagi aloqalarni quradi.",
+      "dalil": "B",
+      "dalil_izoh": "Tamoyil ko'p tadqiqotlarga asoslangan; aynan shu 5 qadam alohida dastur sifatida sinalmagan.",
+      "manba": [
+        "S13"
+      ]
+    },
+    {
+      "id": "mt_milliy",
+      "nomi": "Milliy o'yin va folklor orqali tarbiya",
+      "muallif": "O'zbek xalq pedagogikasi",
+      "goya": "Alla, erkalama, sanama, tez aytish, topishmoq va harakatli xalq o'yinlari — nutq, o'zini tiyish, jamoaviylik va harakat uchun tayyor vosita.",
+      "dalil": "C",
+      "dalil_izoh": "Milliy o'yinlar ilmiy sinalmagan, lekin tarkibi (navbat, qoida, o'zini tiyish, harakat, nutq ritmi) dalillangan nutq va ijro funksiyasi o'yinlariga o'xshaydi.",
+      "manba": [
+        "S110",
+        "S66"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/2-months.html"
+    },
+    {
+      "id": "S08",
+      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
+      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
+    },
+    {
+      "id": "S13",
+      "nomi": "Harvard Center on the Developing Child",
+      "url": "https://developingchild.harvard.edu"
+    },
+    {
+      "id": "S20",
+      "nomi": "Wonder Weeks “sakrashlari”",
+      "url": "—"
+    },
+    {
+      "id": "S25",
+      "nomi": "AAP HealthyChildren: Developmental Milestones at 1 Month",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-1-Month.aspx"
+    },
+    {
+      "id": "S31",
+      "nomi": "AAP HealthyChildren: How Your Newborn Behaves",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/How-Your-Newborn-Behaves.aspx"
+    },
+    {
+      "id": "S66",
+      "nomi": "Harvard: Enhancing and Practicing Executive Function Skills (2014) — yosh bo'yicha o'yinlar",
+      "url": "https://developingchild.harvard.edu/resources/activities-guide/"
+    },
+    {
+      "id": "S78",
+      "nomi": "Suskind «Thirty Million Words» (2015); Romeo va hamk. 2018; Sperry va hamk. 2019",
+      "url": "https://doi.org/10.1177/0956797617742725"
+    },
+    {
+      "id": "S101",
+      "nomi": "Zimmerman va hamk., J Pediatr 2007; DeLoache va hamk., Psychol Sci 2010 — chaqaloq videolari",
+      "url": "https://doi.org/10.1016/j.jpeds.2007.04.071"
+    },
+    {
+      "id": "S107",
+      "nomi": "AAP Literacy Promotion (2014; 2024 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2024-069090"
+    },
+    {
+      "id": "S110",
+      "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
+      "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped"
+    ]
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "id": "18oy_tana",
+  "bosqich": {
+    "kod": "18oy",
+    "nomi": "18 oy",
+    "oy": 18
+  },
+  "qita": "tana",
+  "sohalar": [
+    "Harakat",
+    "Mayda harakat"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Hech kimni yoki hech narsani ushlamasdan yuradi",
+      "asl_matn": "Walks without holding on to anyone or anything",
+      "soha": "Harakat",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Qalam bilan chizg'ilaydi",
+      "asl_matn": "Scribbles",
+      "soha": "Mayda harakat",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Divan yoki stulga yordamsiz chiqib-tushadi",
+      "asl_matn": "Climbs on and off a couch or chair without help",
+      "soha": "Harakat",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 18 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi. Mustaqil yurish 8,2–17,6 oy oralig'ida me'yor (WHO) — 18 oyda yurmasa, shifokor bilan gaplashing.",
+    "manba": [
+      "S01",
+      "S02",
+      "S03"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "2 yoshda: to'pni tepadi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "2 yoshda: yuguradi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "2 yoshda: yordam bilan yoki yordamsiz bir necha zinaga yurib (emaklab emas) chiqadi",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "Mustaqil yurish 8,2–17,6 oy oralig'ida me'yor. Barmoq bilan ovqat, qoshiq, chizg'ilash kabi mayda harakatlar bolaning mustaqilligini oshiradi.",
+    "manba": [
+      "S03",
+      "S01"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "t_dumalat",
+      "nomi": "Dumalat, itar, ustma-ust",
+      "maqsad": "Muvozanat, qo'l-ko'z hamkorligi",
+      "daqiqa": 10,
+      "materiallar": [
+        "To'p",
+        "Kubiklar",
+        "Tortiladigan o'yinchoq"
+      ],
+      "qadamlar": [
+        "To'pni bir-biringizga dumalating",
+        "Kubiklardan minora qurib, bolaga yiqitishga ruxsat bering",
+        "Ipli o'yinchoqni ortidan tortib yurishga undang"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "t_pufak",
+      "nomi": "Pufak quv",
+      "maqsad": "Yugurish, qo'l bilan ushlash, ko'z bilan kuzatish",
+      "daqiqa": 10,
+      "materiallar": [
+        "Pufak puflash idishi"
+      ],
+      "qadamlar": [
+        "Pufaklarni puflang, bola ushlab yorsin",
+        "Pufaklar haqida gapiring: “katta”, “kichik”, “uchib ketdi”",
+        "Navbat bilan siz va bola puflang"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "t_chiz",
+      "nomi": "Chiz va bo'ya",
+      "maqsad": "Mayda harakat, qalam ushlash",
+      "daqiqa": 15,
+      "materiallar": [
+        "Yo'g'on qalam yoki bo'r",
+        "Katta qog'oz",
+        "Barmoq bo'yog'i"
+      ],
+      "qadamlar": [
+        "Katta qog'ozga erkin chizg'ilashiga ruxsat bering",
+        "2,5 yoshdan chiziq va doira chizishni ko'rsating",
+        "Chizganini so'z bilan tasvirlang: “uzun chiziq”, “dumaloq”"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_faol",
+      "nomi": "Faol kun",
+      "maqsad": "Yetarli harakat",
+      "daqiqa": 10,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Kuniga jami kamida 180 daqiqa harakat — ko'pi yaxshiroq",
+        "3 yoshdan shundan kamida 60 daqiqasi jadal bo'lsin: yugurish, sakrash",
+        "Aravacha yoki stulda bir martada 1 soatdan ko'p o'tirmasin"
+      ],
+      "manba": [
+        "S04"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_piyola",
+      "nomi": "Ochiq piyola va qoshiq",
+      "maqsad": "Mustaqil ovqatlanish",
+      "daqiqa": 15,
+      "materiallar": [
+        "Qopqoqsiz kichik piyola",
+        "Bolalar qoshig'i"
+      ],
+      "qadamlar": [
+        "Ochiq piyoladan ichishni mashq qilsin — to'kilsa ham",
+        "Qoshiq bilan o'zi yeyishiga ruxsat bering",
+        "Oila bilan birga dasturxonda o'tirsin"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": true
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "18oy_tana_p1",
+      "nomi": "18 oy kuzatuv varaqasi — Tana",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "CDC ko'nikmalarining o'zbekcha tarjimasi, belgilash katakchalari bilan. CDC/HHS logotipisiz; tarqatishdan oldin tarjima CDC ga yuboriladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "18oy_tana_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "5 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi 3 ta ko'nikmaning hammasi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring, 2 yosh ro'yxatini oching",
+      "manba": [
+        "S01"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir yoki bir nechta ko'nikma hali yo'q",
+      "harakat": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S01",
+        "S02"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (15 oy) ko'nikmalari ham yo'q",
+      "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_yurish",
+      "nomi": "Hali yurmaydi",
+      "izoh": "Mustaqil yurish 8,2–17,6 oy oralig'ida me'yor",
+      "qachon_shifokorga": "18 oyda hech narsani ushlamay yurmasa — shifokor bilan gaplashing",
+      "manba": [
+        "S03",
+        "S01"
+      ]
+    },
+    {
+      "id": "p_tish",
+      "nomi": "Tish chiqishi",
+      "izoh": "Yengil injiqlik, ko'p so'lak, qattiq narsani tishlash istagi, milk shishishi",
+      "qachon_shifokorga": "38,3°C dan yuqori isitma — bu tish emas, boshqa sabab; shifokorga",
+      "manba": [
+        "S14"
+      ]
+    },
+    {
+      "id": "p_ovqatrad",
+      "nomi": "Yangi ovqatni rad etish",
+      "izoh": "Yangi ovqatni bir necha marta rad etish odatiy",
+      "qachon_shifokorga": "Vazn olmasa, yutishda qiynalsa yoki juda oz turdagi ovqat yesa",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_tishisitma",
+      "afsona": "Tish chiqqanda yuqori isitma bo'ladi",
+      "haqiqat": "Tish chiqishi 38,3°C dan yuqori isitma bermaydi — yuqori isitma boshqa sababdan",
+      "manba": [
+        "S14"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_kahrabo",
+      "afsona": "Kahrabo marjon tish og'rig'iga yordam beradi",
+      "haqiqat": "Foydasi isbotlanmagan va bo'g'ilish xavfi bor",
+      "manba": [
+        "S14"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_sharbat",
+      "afsona": "Meva sharbati bolaga foydali",
+      "haqiqat": "CDC suv yoki oddiy sut berishni, sharbatni minimal qilishni maslahat beradi",
+      "manba": [
+        "S01"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_fazoviy",
+      "nomi": "Kubik, boshqotirma va fazoviy so'zlar",
+      "muallif": "Nora Newcombe, Kathy Hirsh-Pasek va hamk.",
+      "goya": "Qurish, boshqotirma va «ustida, ostida, yonida» so'zlari fazoviy fikrlashni — keyingi matematikaga muhim ko'nikmani rivojlantiradi.",
+      "dalil": "B",
+      "dalil_izoh": "3 yoshdagi fazoviy yig'ish ko'nikmasi matematik ko'nikmalar bilan bog'liq (Verdine 2014) — kuzatuv tadqiqoti.",
+      "manba": [
+        "S91"
+      ]
+    },
+    {
+      "id": "mt_montessori",
+      "nomi": "Montessori yondashuvi (uyda)",
+      "muallif": "Mariya Montessori (shifokor)",
+      "goya": "Tayyorlangan muhit, bola o'zi tanlaydigan amaliy mashg'ulotlar va mustaqillik.",
+      "dalil": "B",
+      "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
+      "manba": [
+        "S85"
+      ]
+    },
+    {
+      "id": "mt_pikler",
+      "nomi": "Erkin harakat va hurmatli parvarish (Pikler / RIE)",
+      "muallif": "Emmi Pikler (pediatr), Magda Gerber",
+      "goya": "Chaqaloqni o'zi chiqa olmaydigan holatga qo'ymaslik, xavfsiz makonda erkin harakatlantirish, parvarishni muloqot vaqti deb bilish.",
+      "dalil": "C",
+      "dalil_izoh": "Asosan kuzatuv va tajribaga asoslangan; erkin harakat tamoyili WHO'ning cheklamaslik tavsiyasiga mos.",
+      "manba": [
+        "S86",
+        "S04"
+      ]
+    },
+    {
+      "id": "mt_satter",
+      "nomi": "Ovqatlanishda mas'uliyatni bo'lish",
+      "muallif": "Ellyn Satter (dietolog)",
+      "goya": "Ota-ona — nima, qachon va qayerda; bola — qancha va yeydimi-yo'qmi.",
+      "dalil": "B",
+      "dalil_izoh": "Keng qo'llanadigan amaliy model (Satter 2007); takroriy, bosimsiz taklif sabzavotni qabul qilishni oshirgan (Wardle 2003, RCT). Modelning o'zi to'liq RCT'da kam sinalgan.",
+      "manba": [
+        "S83"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/18-months.html"
+    },
+    {
+      "id": "S02",
+      "nomi": "Zubler va boshq., Pediatrics 2022 — ko'nikmalar metodologiyasi",
+      "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
+    },
+    {
+      "id": "S03",
+      "nomi": "WHO Motor Development Study (2006)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16817682/"
+    },
+    {
+      "id": "S04",
+      "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
+      "url": "https://www.who.int/publications/i/item/9789241550536"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S83",
+      "nomi": "Satter: Eating Competence va mas'uliyatni bo'lish modeli (2007); Wardle va hamk. 2003 (takroriy taklif RCT)",
+      "url": "https://doi.org/10.1016/j.jneb.2007.01.006"
+    },
+    {
+      "id": "S85",
+      "nomi": "Montessori: Lillard va Else-Quest 2006; Lillard va hamk. 2017; Lillard va hamk. 2025 (milliy RCT)",
+      "url": "https://doi.org/10.3389/fpsyg.2017.01783"
+    },
+    {
+      "id": "S86",
+      "nomi": "Pikler va RIE (Magda Gerber) yondashuvi",
+      "url": "https://www.rie.org"
+    },
+    {
+      "id": "S91",
+      "nomi": "Verdine va hamk., Child Dev 2014: fazoviy yig'ish va matematika",
+      "url": "https://doi.org/10.1111/cdev.12165"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "Ko'nikmalar CDC (2022) dan; o'zbekcha tarjima tarqatishdan oldin CDC talablari bo'yicha CDC ga yuboriladi"
+    ]
+  }
+}

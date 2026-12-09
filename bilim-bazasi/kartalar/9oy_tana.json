@@ -1,0 +1,391 @@
+{
+  "id": "9oy_tana",
+  "bosqich": {
+    "kod": "9oy",
+    "nomi": "9 oy",
+    "oy": 9
+  },
+  "qita": "tana",
+  "sohalar": [
+    "Harakat"
+  ],
+  "normal_holat": [
+    {
+      "matn": "O'zi o'tirib oladi",
+      "asl_matn": "Gets to a sitting position by herself",
+      "soha": "Harakat",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Narsani bir qo'lidan ikkinchi qo'liga o'tkazadi",
+      "asl_matn": "Moves things from one hand to her other hand",
+      "soha": "Harakat",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Barmoqlari bilan ovqatni o'ziga “tirmalab” tortadi",
+      "asl_matn": "Uses fingers to \"rake\" food towards himself",
+      "soha": "Harakat",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "Tayanchsiz o'tiradi",
+      "asl_matn": "Sits without support",
+      "soha": "Harakat",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 9 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi. Mustaqil o'tirish 3,8–9,2 oy, emaklash 5,2–13,5 oy oralig'ida me'yor; ayrim sog'lom bolalar umuman emaklamaydi (WHO).",
+    "manba": [
+      "S01",
+      "S02",
+      "S03"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "12 oyda: biror narsaga tortilib, turib oladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "12 oyda: mebelni ushlab yuradi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "12 oyda: mayda narsalarni (ovqat bo'laklarini) bosh va ko'rsatkich barmog'i bilan oladi",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "O'tirish va emaklash yoshi bolalarda keng farq qiladi: mustaqil o'tirish 3,8–9,2 oy oralig'ida me'yor, ayrim sog'lom bolalar umuman emaklamaydi. Eng muhimi — polda harakat uchun vaqt va xavfsiz joy.",
+    "manba": [
+      "S03",
+      "S04"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "t_barmoqovqat",
+      "nomi": "Barmoq bilan ovqat",
+      "maqsad": "Mayda harakat va mustaqil ovqatlanish",
+      "daqiqa": 15,
+      "materiallar": [
+        "Yumshoq, mayda to'g'ralgan ovqat"
+      ],
+      "qadamlar": [
+        "Bola o'tirgan holda turli teksturali ovqatni qayta-qayta taklif qiling",
+        "Barmog'i bilan o'zi olib yesin — to'kilishi tabiiy",
+        "Yangi ovqatni bir necha marta rad etsa ham, keyingi kunlari yana taklif qiling"
+      ],
+      "manba": [
+        "S01",
+        "S14"
+      ],
+      "milliy": false,
+      "xavfsizlik": "Butun uzum, yong'oq, qattiq xom sabzavot bermang; ovqat paytida doim kuzating"
+    },
+    {
+      "id": "t_emakla",
+      "nomi": "Emaklashga yo'l",
+      "maqsad": "Emaklash yoki sudralish orqali harakatlanish",
+      "daqiqa": 10,
+      "materiallar": [
+        "O'yinchoq",
+        "Yostiq (to'siq sifatida)"
+      ],
+      "qadamlar": [
+        "O'yinchoqni sal uzoqroqqa qo'ying, unga yetishga undang",
+        "Yostiqdan kichik “tepalik” yasab, ustidan o'tishga undang",
+        "Ba'zi sog'lom bolalar umuman emaklamaydi — bu ham me'yor"
+      ],
+      "manba": [
+        "S01",
+        "S03"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "t_pol",
+      "nomi": "Pol vaqti",
+      "maqsad": "Erkin harakat: o'tirish, burilish, sudralish",
+      "daqiqa": 20,
+      "materiallar": [
+        "Toza gilam yoki o'yin gilamchasi",
+        "2–3 ta o'yinchoq"
+      ],
+      "qadamlar": [
+        "Har kuni bir necha marta polda o'ynashga joy bering",
+        "Aravacha, baland stul yoki ko'targichda bir martada 1 soatdan ko'p qoldirmang",
+        "O'yinchoqlarni atrofiga sochib qo'ying — o'zi yetib olishga harakat qilsin"
+      ],
+      "manba": [
+        "S01",
+        "S04"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_qoshimcha",
+      "nomi": "Birinchi qo'shimcha ovqat",
+      "maqsad": "Xavfsiz va xilma-xil ovqatlanish boshlanishi",
+      "daqiqa": 15,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Qo'shimcha ovqatni odatda 6 oyda boshlang; qachon va nimadan boshlashni shifokor bilan kelishing",
+        "Ona sutini davom ettiring",
+        "Bola o'tirgan holda va kuzatuv ostida yesin"
+      ],
+      "manba": [
+        "S07",
+        "S01",
+        "S14"
+      ],
+      "milliy": false
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "9oy_tana_p1",
+      "nomi": "9 oy kuzatuv varaqasi — Tana",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "CDC ko'nikmalarining o'zbekcha tarjimasi, belgilash katakchalari bilan. CDC/HHS logotipisiz; tarqatishdan oldin tarjima CDC ga yuboriladi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "id": "9oy_tana_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "4 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi 4 ta ko'nikmaning hammasi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring, 12 oy ro'yxatini oching",
+      "manba": [
+        "S01"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir yoki bir nechta ko'nikma hali yo'q",
+      "harakat": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S01",
+        "S02"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (6 oy) ko'nikmalari ham yo'q",
+      "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang",
+      "manba": [
+        "S01"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_emakla",
+      "nomi": "Emaklamaydi",
+      "izoh": "Ayrim sog'lom bolalar umuman emaklamaydi — bu me'yor",
+      "qachon_shifokorga": "9 oyda tayanchsiz o'tirmasa yoki boshqa harakat ko'nikmalari ham yo'q bo'lsa — shifokor bilan gaplashing",
+      "manba": [
+        "S03",
+        "S01"
+      ]
+    },
+    {
+      "id": "p_tish",
+      "nomi": "Tish chiqishi",
+      "izoh": "Yengil injiqlik, ko'p so'lak, qattiq narsani tishlash istagi, milk shishishi",
+      "qachon_shifokorga": "38,3°C dan yuqori isitma — bu tish emas, boshqa sabab; shifokorga",
+      "manba": [
+        "S14"
+      ]
+    },
+    {
+      "id": "p_refleks",
+      "nomi": "Saqlanib qolgan reflekslar",
+      "izoh": "Har bir refleks ma'lum yoshda yo'qoladi (“Reflekslar” jadvali)",
+      "qachon_shifokorga": "Refleks odatdagi yoshdan keyin ham saqlanib qolsa — shifokorga ko'rsating",
+      "manba": [
+        "S24",
+        "S14"
+      ]
+    },
+    {
+      "id": "p_ovqatrad",
+      "nomi": "Yangi ovqatni rad etish",
+      "izoh": "Yangi ovqatni bir necha marta rad etish odatiy",
+      "qachon_shifokorga": "Vazn olmasa, yutishda qiynalsa yoki juda oz turdagi ovqat yesa",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_yurgich",
+      "afsona": "Yurgich (xodunok) yurishni tezlashtiradi",
+      "haqiqat": "CDC yurgich ishlatmaslikni maslahat beradi; yurishni itariladigan o'yinchoq bilan xavfsiz mashq qilish yaxshiroq",
+      "manba": [
+        "S01"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_emakla",
+      "afsona": "Emaklamagan bola keyin orqada qoladi",
+      "haqiqat": "WHO tadqiqotida sog'lom bolalarning 4,3% i umuman emaklamagan — bu ham me'yor",
+      "manba": [
+        "S03"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_tishisitma",
+      "afsona": "Tish chiqqanda yuqori isitma bo'ladi",
+      "haqiqat": "Tish chiqishi 38,3°C dan yuqori isitma bermaydi — yuqori isitma boshqa sababdan",
+      "manba": [
+        "S14"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_bliss",
+      "nomi": "Bola boshchiligidagi qo'shimcha ovqat (BLISS)",
+      "muallif": "Otago universiteti (Yangi Zelandiya)",
+      "goya": "6 oydan bola o'zi ushlab yeydigan yumshoq bo'laklar; bo'g'ilish xavfini kamaytirish va temirga e'tibor qo'shilgan.",
+      "dalil": "B",
+      "dalil_izoh": "RCT (Fangupo 2016): o'zgartirilgan usulda bo'g'ilish ko'paymagan; vazn va BMIga ta'sir yo'q (Taylor 2017).",
+      "manba": [
+        "S84"
+      ]
+    },
+    {
+      "id": "mt_uyqu_mustaqil",
+      "nomi": "Mustaqil uxlashga bosqichma-bosqich o'rgatish",
+      "muallif": "Richard Ferber va boshq.; tadqiqot — Michael Gradisar",
+      "goya": "6 oydan keyin bolani asta-sekin o'zi uxlashga o'rgatish mumkin: bosqichma-bosqich kutish yoki yotish vaqtini surish.",
+      "dalil": "A",
+      "dalil_izoh": "RCT (Gradisar 2016, 6–16 oylik): ikkala usul ham uyquni yaxshilagan, 12 oyda bog'lanish va hissiy muammolarda farq yo'q; 5 yillik kuzatuvda zarar topilmagan (Price 2012).",
+      "manba": [
+        "S81"
+      ],
+      "ehtiyot": "6 oydan kichik chaqaloqqa tavsiya etilmaydi; ochlik, kasallik yoki isitma bo'lsa — avval shifokor"
+    },
+    {
+      "id": "mt_kechki_tartib",
+      "nomi": "Kechki tartib",
+      "muallif": "Jodi Mindell va hamk.",
+      "goya": "Har kuni bir xil, 3–4 bosqichli sokin tartib uyquga ketishni tezlashtiradi va tungi uyg'onishni kamaytiradi.",
+      "dalil": "A",
+      "dalil_izoh": "RCT (Mindell 2009, 7–36 oylik bolalar): 2–3 haftada uyquga ketish tezlashgan, tungi uyg'onish kamaygan, onalar kayfiyati yaxshilangan.",
+      "manba": [
+        "S82"
+      ]
+    },
+    {
+      "id": "mt_satter",
+      "nomi": "Ovqatlanishda mas'uliyatni bo'lish",
+      "muallif": "Ellyn Satter (dietolog)",
+      "goya": "Ota-ona — nima, qachon va qayerda; bola — qancha va yeydimi-yo'qmi.",
+      "dalil": "B",
+      "dalil_izoh": "Keng qo'llanadigan amaliy model (Satter 2007); takroriy, bosimsiz taklif sabzavotni qabul qilishni oshirgan (Wardle 2003, RCT). Modelning o'zi to'liq RCT'da kam sinalgan.",
+      "manba": [
+        "S83"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/9-months.html"
+    },
+    {
+      "id": "S02",
+      "nomi": "Zubler va boshq., Pediatrics 2022 — ko'nikmalar metodologiyasi",
+      "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
+    },
+    {
+      "id": "S03",
+      "nomi": "WHO Motor Development Study (2006)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16817682/"
+    },
+    {
+      "id": "S04",
+      "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
+      "url": "https://www.who.int/publications/i/item/9789241550536"
+    },
+    {
+      "id": "S07",
+      "nomi": "WHO qo'shimcha ovqatlantirish qo'llanmasi (2023)",
+      "url": "https://www.who.int/publications/i/item/9789240081864"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S24",
+      "nomi": "MedlinePlus: Infant reflexes",
+      "url": "https://medlineplus.gov/ency/article/003292.htm"
+    },
+    {
+      "id": "S81",
+      "nomi": "Gradisar va hamk., Pediatrics 2016 (RCT); Price va hamk., Pediatrics 2012 (5 yillik kuzatuv)",
+      "url": "https://doi.org/10.1542/peds.2015-1486"
+    },
+    {
+      "id": "S82",
+      "nomi": "Mindell va hamk., Sleep 2009: kechki tartib RCT",
+      "url": "https://doi.org/10.1093/sleep/32.5.599"
+    },
+    {
+      "id": "S83",
+      "nomi": "Satter: Eating Competence va mas'uliyatni bo'lish modeli (2007); Wardle va hamk. 2003 (takroriy taklif RCT)",
+      "url": "https://doi.org/10.1016/j.jneb.2007.01.006"
+    },
+    {
+      "id": "S84",
+      "nomi": "BLISS: Fangupo va hamk., Pediatrics 2016; Taylor va hamk., JAMA Pediatr 2017",
+      "url": "https://doi.org/10.1542/peds.2016-0772"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "Ko'nikmalar CDC (2022) dan; o'zbekcha tarjima tarqatishdan oldin CDC talablari bo'yicha CDC ga yuboriladi"
+    ]
+  }
+}

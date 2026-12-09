@@ -1,0 +1,464 @@
+{
+  "id": "96oy_tana",
+  "bosqich": {
+    "kod": "96oy",
+    "nomi": "8 yosh",
+    "oy": 96
+  },
+  "qita": "tana",
+  "sohalar": [
+    "Mayda harakat",
+    "O'sish",
+    "Yirik harakat"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Oyoq kiyimi bog'ichini o'zi bog'laydi",
+      "asl_matn": null,
+      "soha": "Mayda harakat",
+      "manba": [
+        "S36"
+      ]
+    },
+    {
+      "matn": "Romb chizadi; 16 qismli odam chizadi",
+      "asl_matn": null,
+      "soha": "Mayda harakat",
+      "manba": [
+        "S36"
+      ]
+    },
+    {
+      "matn": "Sport, harakatli o'yin va sevimli mashg'ulotlarda mahorati oshib boradi",
+      "asl_matn": null,
+      "soha": "Yirik harakat",
+      "manba": [
+        "S36"
+      ]
+    },
+    {
+      "matn": "Yiliga ~6 sm o'sadi, ~3 kg qo'shadi; qo'l-oyog'i tanasiga nisbatan uzunroq ko'rinishi mumkin",
+      "asl_matn": null,
+      "soha": "O'sish",
+      "manba": [
+        "S36"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "6 yoshdan keyin CDC'da «75% bolalar» ro'yxati yo'q. Bu yerdagilar — 8 yoshdagi ko'pchilik bolalarda kuzatiladigan tipik ko'nikmalar (pediatrlar ko'rib chiqqan manbalar). Bu sinov emas: bolalar bu yoshda ancha farq qiladi. Lekin bir nechta band yo'q bo'lsa, avval bilganini yo'qotsa yoki o'qituvchi xavotir bildirsa — shifokor bilan gaplashing, kutib turmang.",
+    "manba": [
+      "S36"
+    ]
+  },
+  "keyingi_bosqich": [],
+  "nega_muhim": {
+    "matn": "6–8 yoshda muntazam jismoniy faollik yurak-o'pka, mushak va suyak salomatligini, diqqat va kayfiyatni yaxshilaydi; ochiq havodagi vaqt ko'zni yaqindan ko'rishdan himoya qiladi.",
+    "manba": [
+      "S41",
+      "S47"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "t_lanka",
+      "nomi": "Lanka",
+      "maqsad": "Muvozanat, koordinatsiya",
+      "daqiqa": 10,
+      "materiallar": [
+        "Lanka (yengil, patli yoki matoli to'pcha)"
+      ],
+      "qadamlar": [
+        "Lankani oyoqning ichki tomoni bilan yerga tushirmay tepib turing",
+        "Necha marta tepganini sanang",
+        "Navbat bilan o'ynang va o'z rekordingizni yangilang"
+      ],
+      "manba": [
+        "S110"
+      ],
+      "milliy": true
+    },
+    {
+      "id": "t_oq_terak",
+      "nomi": "Oq terakmi, ko'k terak",
+      "maqsad": "Kuch, jamoa, qoidalar",
+      "daqiqa": 20,
+      "materiallar": [
+        "Kamida 6–8 bola"
+      ],
+      "qadamlar": [
+        "Ikki guruh qo'l ushlashib qarama-qarshi saf tortadi",
+        "Bir guruh: «Oq terakmi, ko'k terak, bizdan sizga kim kerak?» — ikkinchisi bir bolani chaqiradi",
+        "Chaqirilgan bola yugurib kelib zanjirni uzishga harakat qiladi: uzsa — bir bolani o'z guruhiga olib ketadi, uza olmasa — shu guruhda qoladi"
+      ],
+      "manba": [
+        "S110"
+      ],
+      "milliy": true,
+      "xavfsizlik": "Qo'llarni bilakdan emas, kaftdan ushlash; kichiklar sekin yugursin"
+    },
+    {
+      "id": "t_bogbon",
+      "nomi": "Kichik bog'bon",
+      "maqsad": "Mayda va yirik harakat, tabiatni kuzatish",
+      "daqiqa": 15,
+      "materiallar": [
+        "Tuvak yoki ariqcha, tuproq, urug' (loviya, rayhon)",
+        "Kichik suv idishi"
+      ],
+      "qadamlar": [
+        "Urug' eking va sug'oring",
+        "Har kuni o'sishini kuzating, rasmini chizing",
+        "Kattaroq bola o'sishni chizg'ich bilan o'lchasin"
+      ],
+      "manba": [
+        "S39",
+        "S106"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "t_tirmashish",
+      "nomi": "Tirmashish va osilish",
+      "maqsad": "Kuch, muvozanat, o'ziga ishonch",
+      "daqiqa": 20,
+      "materiallar": [
+        "O'yin maydonchasi, turnik, past daraxt"
+      ],
+      "qadamlar": [
+        "Bola o'zi tanlagan balandlikka chiqsin; yonida turing, lekin ko'tarib qo'ymang",
+        "«Ehtiyot bo'l!» o'rniga: «Oyog'ingni qayerga qo'yasan?»",
+        "Turnikda osilib turish, arg'imchoqni o'zi uchirish"
+      ],
+      "manba": [
+        "S111",
+        "S01"
+      ],
+      "milliy": false,
+      "xavfsizlik": "Pastda yumshoq yer; singan jihoz, yo'l yoki suv yonida emas"
+    },
+    {
+      "id": "t_tish2",
+      "nomi": "2 daqiqalik tish cho'tkalash",
+      "maqsad": "Tish salomatligi, odat",
+      "daqiqa": 4,
+      "materiallar": [
+        "Yumshoq cho'tka",
+        "No'xatdek ftorli pasta",
+        "Qum soat yoki 2 daqiqalik qo'shiq"
+      ],
+      "qadamlar": [
+        "Kuniga 2 marta: nonushtadan keyin va yotishdan oldin",
+        "Pastani katta odam qo'yadi — no'xatdek",
+        "Qo'shiq tugaguncha cho'tkalang; pastani tupuring, chayqamang",
+        "Taxminan 8 yoshgacha oxirida siz «tekshirib» qo'ying"
+      ],
+      "manba": [
+        "S45"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "t_velosiped",
+      "nomi": "Velosiped haydashni o'rganish",
+      "maqsad": "Muvozanat, o'ziga ishonch, faollik",
+      "daqiqa": 20,
+      "materiallar": [
+        "Bolaga mos velosiped yoki muvozanat velosipedi",
+        "Dubulg'a"
+      ],
+      "qadamlar": [
+        "Avval pedalsiz muvozanat velosipedi yoki yon g'ildirakli velosiped",
+        "Muvozanatni o'rgangach — yon g'ildiraklarsiz, siz egardan ushlab yuguring",
+        "Faqat yo'ldan uzoq, tekis joyda (bog', hovli)"
+      ],
+      "manba": [
+        "S37",
+        "S38"
+      ],
+      "milliy": false,
+      "xavfsizlik": "Doim dubulg'a; avtomobil yo'lida haydamang"
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "96oy_tana_p1",
+      "nomi": "8 yosh kuzatuv varaqasi — Tana",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "Tipik ko'nikmalar ro'yxati, belgilash katakchalari va o'qituvchi izohi uchun joy bilan (skrining vositasi emas)",
+      "manba": [
+        "S36"
+      ]
+    },
+    {
+      "id": "96oy_tana_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "6 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    },
+    {
+      "id": "96oy_tana_p3",
+      "nomi": "Haftalik harakat jadvali",
+      "turi": "stiker_chart",
+      "tavsif": "Har kuni kamida 60 daqiqa faollik uchun stiker katakchalari",
+      "manba": [
+        "S41"
+      ]
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Ro'yxatdagi ko'nikmalarning ko'pchiligi bor",
+      "harakat": "Mashg'ulotlarni davom ettiring; maktab va o'qituvchi bilan aloqani saqlang",
+      "manba": [
+        "S36"
+      ]
+    },
+    "sariq": {
+      "shart": "Bir nechta ko'nikma hali yo'q yoki o'qituvchi xavotir bildirdi",
+      "harakat": "Bu tashxis emas. Shifokor va o'qituvchi bilan gaplashing; nutq yoki o'qish bo'lsa — ko'rish va eshitishni tekshirtiring. Shu sohadagi mashg'ulotlarni ko'paytiring",
+      "manba": [
+        "S48",
+        "S36"
+      ]
+    },
+    "qizil": {
+      "shart": "Avval qila olgan harakat ko'nikmasini yo'qotdi; qizlarda 8 yoshdan, o'g'il bolalarda 9 yoshdan oldin balog'at belgilari; vazn yoki bo'y o'sish egri chizig'idan keskin chiqdi",
+      "harakat": "Kutmasdan shifokorga",
+      "manba": [
+        "S37",
+        "S62",
+        "S61"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_balogat",
+      "nomi": "Erta balog'at belgilari",
+      "izoh": "Odatda balog'at qizlarda 8–13, o'g'il bolalarda 9–14 yoshda boshlanadi. Ortiqcha vazn erta balog'at xavfini oshiradi.",
+      "qachon_shifokorga": "Qizlarda 8 yoshdan oldin ko'krak o'sishi yoki qov/qo'ltiq tuki; o'g'il bolalarda 9 yoshdan oldin moyak kattalashishi, tuk yoki ovoz o'zgarishi; to'satdan tez bo'y o'sishi — shifokorga (endokrinolog)",
+      "manba": [
+        "S62"
+      ]
+    },
+    {
+      "id": "p_enurez",
+      "nomi": "Kechasi siydik tutolmaslik (enurez)",
+      "izoh": "Juda ko'p uchraydi: 5 yoshda taxminan 6 boladan 1 tasi, 7 yoshda 10 tadan 1 tasi; har yili ko'pchilik o'z-o'zidan to'xtaydi. Bola ataylab qilmaydi — jazolamang, uyaltirmang. Kechqurun ko'p suyuqlikni cheklash, yotishdan oldin hojatxona, ich qotishiga e'tibor.",
+      "qachon_shifokorga": "7 yoshda ham davom etsa yoki bola qiynalsa; kunduzi ham siyib qo'ysa; 6 oy quruq bo'lgandan keyin qayta boshlansa; siyganda og'riq, ko'p chanqash yoki ko'p siyish bo'lsa",
+      "manba": [
+        "S49"
+      ]
+    },
+    {
+      "id": "p_enkoprez",
+      "nomi": "Ich qotishi va ichki kiyimni ifloslash",
+      "izoh": "4 yoshdan keyin ichki kiyimga najas tushishi ko'pincha surunkali ich qotishidan — bola ko'pincha buni sezmaydi ham. Tola (meva, sabzavot, butun don), suv, harakat; ovqatdan keyin hojatxonada qisqa o'tirish odati; jazolamang.",
+      "qachon_shifokorga": "Ichki kiyim tez-tez ifloslansa, najas juda qattiq yoki katta bo'lsa, qorin og'risa, najasda qon bo'lsa — shifokorga; surgi va shamni faqat shifokor buyrug'i bilan",
+      "manba": [
+        "S60"
+      ]
+    },
+    {
+      "id": "p_korish",
+      "nomi": "Ko'rish muammolari",
+      "izoh": "Ko'p bolalar yomon ko'rishini aytmaydi. Ochiq havoda ko'proq vaqt yaqindan ko'rishning oldini olishga yordam beradi. 3–5 yoshda har yili, keyin 6 va 8 yoshda tekshiruv.",
+      "qachon_shifokorga": "Ko'zini qisadi, kitobni juda yaqin tutadi, bosh og'rig'idan shikoyat qiladi, doskani ko'rmaydi, ko'zi qiyshayadi — ko'z shifokoriga",
+      "manba": [
+        "S48",
+        "S47"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_enurez",
+      "afsona": "Siyib qo'ygan bolani uyaltirish yoki jazolash kerak — ataylab qiladi",
+      "haqiqat": "Kechasi siyib qo'yish ataylab emas; 5 yoshda har 6 boladan biri va 7 yoshda har 10 boladan biri shunday. Jazo yordam bermaydi, aksincha stressni oshiradi.",
+      "manba": [
+        "S49"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_chapaqay",
+      "afsona": "Chapaqay bolani o'ng qo'lga o'rgatish kerak",
+      "haqiqat": "Odamlarning qariyb 10% i chapaqay — bu me'yor (Papadatou-Pastou 2020). Majburan o'zgartirishning foydasi yo'q; bola tanlagan qo'lni qo'llab-quvvatlang.",
+      "manba": [
+        "S113"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_sharbat",
+      "afsona": "Meva sharbati bolaga foydali",
+      "haqiqat": "CDC suv yoki oddiy sut berishni, sharbatni minimal qilishni maslahat beradi",
+      "manba": [
+        "S01"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_xavfli_oyin",
+      "nomi": "Tavakkalli ochiq o'yinga imkon berish",
+      "muallif": "Mariana Brussoni va hamk.",
+      "goya": "Tirmashish, yugurish, balandlik, tezlik — nazorat ostidagi tavakkal o'ziga ishonch, faollik va xavfni baholashni oshiradi.",
+      "dalil": "B",
+      "dalil_izoh": "Tizimli sharh (Brussoni 2015): tavakkalli ochiq o'yin jismoniy faollik va ijtimoiy salomatlik bilan ijobiy bog'liq.",
+      "manba": [
+        "S111"
+      ],
+      "ehtiyot": "Suv, yo'l, elektr, olov — tavakkal emas, xatar: bu yerda doim to'liq nazorat"
+    },
+    {
+      "id": "mt_ochiq_havo",
+      "nomi": "Har kuni ochiq havoda o'yin (ko'z uchun ham)",
+      "muallif": "WHO; Mingguang He va hamk.",
+      "goya": "Kunduzgi yorug'likda ko'proq vaqt o'tkazish yaqindan ko'rish (miopiya) xavfini kamaytiradi va jismoniy faollikni oshiradi.",
+      "dalil": "A",
+      "dalil_izoh": "Klaster RCT (He 2015, 1-sinf o'quvchilari): kuniga qo'shimcha 40 daqiqa ochiq havo 3 yilda yangi miopiya holatlarini 39,5% dan 30,4% ga kamaytirgan.",
+      "manba": [
+        "S47",
+        "S41"
+      ]
+    },
+    {
+      "id": "mt_komarovskiy",
+      "nomi": "Komarovskiy tavsiyalari (mashhur qarash)",
+      "muallif": "Yevgeniy Komarovskiy (Ukraina pediatri)",
+      "goya": "Salqin, nam havo, ko'p suyuqlik, ortiqcha dori bermaslik va bolani majburan ovqatlantirmaslik.",
+      "dalil": "C",
+      "dalil_izoh": "Ko'p tavsiyalari AAP/WHO bilan mos, ammo ilmiy maqola emas — ilovada asosiy manba sifatida AAP/WHO ishlatiladi.",
+      "manba": [
+        "S109"
+      ],
+      "ehtiyot": "Isitma chegaralari va dori dozasi — faqat shifokor va dori yo'riqnomasi bo'yicha"
+    },
+    {
+      "id": "mt_milliy",
+      "nomi": "Milliy o'yin va folklor orqali tarbiya",
+      "muallif": "O'zbek xalq pedagogikasi",
+      "goya": "Alla, erkalama, sanama, tez aytish, topishmoq va harakatli xalq o'yinlari — nutq, o'zini tiyish, jamoaviylik va harakat uchun tayyor vosita.",
+      "dalil": "C",
+      "dalil_izoh": "Milliy o'yinlar ilmiy sinalmagan, lekin tarkibi (navbat, qoida, o'zini tiyish, harakat, nutq ritmi) dalillangan nutq va ijro funksiyasi o'yinlariga o'xshaydi.",
+      "manba": [
+        "S110",
+        "S66"
+      ]
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/2-months.html"
+    },
+    {
+      "id": "S36",
+      "nomi": "Healthwise: Milestones for 6-, 7- and 8-Year-Olds (HealthLinkBC, 2023)",
+      "url": "https://www.healthlinkbc.ca/healthwise/milestones-6-year-olds"
+    },
+    {
+      "id": "S37",
+      "nomi": "MedlinePlus: School-age children development",
+      "url": "https://medlineplus.gov/ency/article/002017.htm"
+    },
+    {
+      "id": "S38",
+      "nomi": "CDC Positive Parenting Tips: Middle Childhood (6–8 yosh), 2024",
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/middle-childhood-6-8-years.html"
+    },
+    {
+      "id": "S39",
+      "nomi": "O'zbekiston: Ilk va maktabgacha yoshdagi bolalar rivojlanishiga qo'yiladigan davlat talablari (2018)",
+      "url": "https://www.unicef.org/uzbekistan/media/3761/file"
+    },
+    {
+      "id": "S41",
+      "nomi": "WHO 2020: jismoniy faollik va kam harakat bo'yicha qo'llanma (5–17 yosh)",
+      "url": "https://doi.org/10.1136/bjsports-2020-102955"
+    },
+    {
+      "id": "S45",
+      "nomi": "AAP: Fluoride Use in Caries Prevention (2014) + HealthyChildren tish cho'tkalash",
+      "url": "https://doi.org/10.1542/peds.2014-1699"
+    },
+    {
+      "id": "S47",
+      "nomi": "He va hamk., JAMA 2015: maktabda ochiq havo va miopiya (klaster RCT)",
+      "url": "https://doi.org/10.1001/jama.2015.10803"
+    },
+    {
+      "id": "S48",
+      "nomi": "Bright Futures/AAP: profilaktik ko'riklar jadvali (Periodicity Schedule, 2025)",
+      "url": "https://downloads.aap.org/AAP/PDF/periodicity_schedule.pdf"
+    },
+    {
+      "id": "S49",
+      "nomi": "NIDDK: Bladder Control Problems & Bedwetting in Children",
+      "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-control-problems-bedwetting-children/all-content"
+    },
+    {
+      "id": "S60",
+      "nomi": "StatPearls: Encopresis (NBK560560)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK560560/"
+    },
+    {
+      "id": "S61",
+      "nomi": "WHO: Growth reference 5–19 yosh — BMI-for-age",
+      "url": "https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age"
+    },
+    {
+      "id": "S62",
+      "nomi": "MedlinePlus: Precocious puberty",
+      "url": "https://medlineplus.gov/ency/article/001168.htm"
+    },
+    {
+      "id": "S66",
+      "nomi": "Harvard: Enhancing and Practicing Executive Function Skills (2014) — yosh bo'yicha o'yinlar",
+      "url": "https://developingchild.harvard.edu/resources/activities-guide/"
+    },
+    {
+      "id": "S106",
+      "nomi": "AAP «The Power of Play» (Yogman 2018); Weisberg va hamk. 2016 (yo'naltirilgan o'yin)",
+      "url": "https://doi.org/10.1542/peds.2018-2058"
+    },
+    {
+      "id": "S109",
+      "nomi": "Komarovskiy — mashhur qarash (ilmiy manba emas)",
+      "url": "https://www.komarovskiy.net"
+    },
+    {
+      "id": "S110",
+      "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
+      "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+    },
+    {
+      "id": "S111",
+      "nomi": "Brussoni va hamk., IJERPH 2015: tavakkalli ochiq o'yin va salomatlik (tizimli sharh)",
+      "url": "https://doi.org/10.3390/ijerph120606423"
+    },
+    {
+      "id": "S113",
+      "nomi": "Papadatou-Pastou va hamk., Psychol Bull 2020: odam qo'lliligi meta-tahlili",
+      "url": "https://doi.org/10.1037/bul0000229"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped",
+      "6–8 yosh ko'nikmalari tipik ro'yxat (Healthwise, MedlinePlus, ASHA, CDC) — o'z so'zimiz bilan; skrining me'yori emas"
+    ]
+  }
+}

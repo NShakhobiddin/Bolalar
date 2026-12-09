@@ -1,0 +1,413 @@
+{
+  "id": "0oy_qalb",
+  "bosqich": {
+    "kod": "0oy",
+    "nomi": "Yangi tug'ilgan (0–1 oy)",
+    "oy": 0
+  },
+  "qita": "qalb",
+  "sohalar": [
+    "Bog'lanish",
+    "Hissiyot"
+  ],
+  "normal_holat": [
+    {
+      "matn": "Mayin musiqa yangrasa, jimib tinglashi yoki unga moslab sekin harakatlanishi mumkin",
+      "asl_matn": "If you play soothing music, they may become quiet as they listen or move gently in time with it.",
+      "soha": "Hissiyot",
+      "manba": [
+        "S31"
+      ]
+    },
+    {
+      "matn": "Onasining ovozini tez taniydi",
+      "asl_matn": "They'll quickly recognize their mother's voice",
+      "soha": "Bog'lanish",
+      "manba": [
+        "S31"
+      ]
+    },
+    {
+      "matn": "Keskin tovush yoki kuchli hiddan cho'chishi yoki yig'lashi mumkin",
+      "asl_matn": "A shrill sound or a strong odor may be all it takes to make them jump or cry.",
+      "soha": "Hissiyot",
+      "manba": [
+        "S31"
+      ]
+    }
+  ],
+  "oraliq_izoh": {
+    "matn": "CDC'da yangi tug'ilgan chaqaloq uchun ro'yxat yo'q; bu yerdagilar — AAP shu yosh uchun odatiy deb ko'rsatgan belgilar. Har chaqaloq o'z sur'atida rivojlanadi; xavotir bo'lsa — shifokorga ayting.",
+    "manba": [
+      "S25"
+    ]
+  },
+  "keyingi_bosqich": [
+    {
+      "matn": "2 oyda: gapirganda yoki qo'lga olganda tinchlanadi",
+      "manba": [
+        "S01"
+      ]
+    },
+    {
+      "matn": "2 oyda: yoniga kelganingizda sizni ko'rib xursand bo'lgandek bo'ladi",
+      "manba": [
+        "S01"
+      ]
+    }
+  ],
+  "nega_muhim": {
+    "matn": "Chaqaloq yig'i orqali ehtiyojini bildiradi. Tez va iliq javob — sezgir g'amxo'rlik, WHO ramkasining asosiy qismi. CDC chaqaloqni tez-tez bag'ringizga bosishni maslahat beradi, chunki bu unga xavfsizlik hissini beradi.",
+    "manba": [
+      "S11",
+      "S01"
+    ],
+    "dalil": "A"
+  },
+  "mashgulotlar": [
+    {
+      "id": "q_teri",
+      "nomi": "Teri-teriga",
+      "maqsad": "Bog'lanish, tinchlanish, ovqatlanishga yordam",
+      "daqiqa": 20,
+      "materiallar": [
+        "Yupqa adyol"
+      ],
+      "qadamlar": [
+        "Chaqaloqni faqat tagliqda yalang'och ko'kragingizga qorni bilan qo'ying",
+        "Ustidan adyol yoping",
+        "Uxlab qolsa yoki siz charchasangiz — o'z o'rniga chalqancha yotqizing"
+      ],
+      "manba": [
+        "S32",
+        "S06"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "q_belgi",
+      "nomi": "Ehtiyoj belgilarini o'qish",
+      "maqsad": "Ota-ona bola signalini tanishi",
+      "daqiqa": 5,
+      "materiallar": [
+        "Daftar yoki ilovadagi kundalik"
+      ],
+      "qadamlar": [
+        "Kun davomida bola qachon och, to'q, charchagan yoki dam olishni xohlayotganini kuzating",
+        "Har holatda qanday harakat qilishini yozib boring",
+        "Belgini ko'rsangiz, tez javob bering"
+      ],
+      "manba": [
+        "S01"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "q_tinch",
+      "nomi": "Tinchlantirish usullari",
+      "maqsad": "Xavfsizlik hissi, o'zini tinchlantirishga yordam",
+      "daqiqa": 10,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Bag'ringizga bosib, sekin tebrating",
+        "Mayin ovozda gapiring yoki alla ayting",
+        "Yordam bermasa va siz charchasangiz — bolani xavfsiz joyga chalqancha yotqizib, bir oz dam oling. Hech qachon silkitmang"
+      ],
+      "manba": [
+        "S01",
+        "S31"
+      ],
+      "milliy": true
+    },
+    {
+      "id": "m_ona",
+      "nomi": "Onaning holati",
+      "maqsad": "Ota-ona farovonligi",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Dastlabki 2 haftada ko'z yoshi va kayfiyat tushishi ko'p onalarda bo'ladi",
+        "2 haftadan oshsa yoki kundalik ishga xalaqit bersa — shifokorga ayting",
+        "Oila a'zolari tunda navbat olsin, ona dam olsin"
+      ],
+      "manba": [
+        "S30",
+        "S11"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "j_ota",
+      "nomi": "Ota ham parvarishda",
+      "maqsad": "Oilaning boshqa a'zolari bilan bog'lanish",
+      "daqiqa": 15,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Otasi ham chaqaloqni ko'tarib gaplashsin, alla aytsin",
+        "Cho'miltirish yoki tagliq almashtirishni navbatma-navbat qiling",
+        "Ona dam olishi uchun tunda navbat oling"
+      ],
+      "manba": [
+        "S31",
+        "S30"
+      ],
+      "milliy": false
+    }
+  ],
+  "chop_etiladigan": [
+    {
+      "id": "0oy_qalb_p1",
+      "nomi": "Yangi tug'ilgan kuzatuv varaqasi — Qalb",
+      "turi": "kuzatuv_varaqasi",
+      "tavsif": "AAP belgilari asosida, belgilash katakchalari bilan",
+      "manba": [
+        "S25"
+      ]
+    },
+    {
+      "id": "0oy_qalb_p2",
+      "nomi": "Haftalik o'yin kartasi",
+      "turi": "oyin_kartasi",
+      "tavsif": "5 ta mashg'ulot: har kuni bittasi, belgilash uchun katakchalar"
+    }
+  ],
+  "svetofor": {
+    "yashil": {
+      "shart": "Yuqoridagi belgilar kuzatilmoqda",
+      "harakat": "Mashg'ulotlarni davom ettiring, 2 oylik ro'yxatni oldindan ko'rib qo'ying",
+      "manba": [
+        "S25"
+      ]
+    },
+    "sariq": {
+      "shart": "Biror belgi kuzatilmayapti yoki xavotir bor",
+      "harakat": "Keyingi ko'rikda shifokorga ayting",
+      "manba": [
+        "S25"
+      ]
+    },
+    "qizil": {
+      "shart": "Hech narsa bilan tinchlanmaydigan, kuchayib borayotgan yig'i yoki isitma bilan birga yig'i",
+      "harakat": "Kutmasdan shifokorga",
+      "manba": [
+        "S14",
+        "S28"
+      ]
+    }
+  },
+  "muammolar": [
+    {
+      "id": "p_kolika",
+      "nomi": "Kechki yig'i va kolika",
+      "izoh": "Kunlik injiqlik 6 haftada kuniga ~3 soatgacha yetadi, 3–4 oyda 1–2 soatga tushadi; har 5 chaqaloqdan birida kolika bo'ladi",
+      "qachon_shifokorga": "Yig'i keskin kuchaysa yoki kun bo'yi to'xtamasa; isitma, qusish, ovqatdan bosh tortish, vazn olmaslik bo'lsa",
+      "manba": [
+        "S14"
+      ]
+    },
+    {
+      "id": "p_hushyor",
+      "nomi": "Ko'p uxlaydi, kam muloqot qiladi",
+      "izoh": "Dastlab chaqaloq asosan ovqatlanadi, uxlaydi va yig'laydi; birinchi oy oxiriga borib ancha hushyor va javob qaytaradigan bo'ladi",
+      "qachon_shifokorga": "Juda sust bo'lsa, uyg'otish qiyin bo'lsa yoki yaxshi emmasa — shifokorga",
+      "manba": [
+        "S25",
+        "S29"
+      ]
+    },
+    {
+      "id": "p_ona",
+      "nomi": "Onaning kayfiyati tushishi",
+      "izoh": "Ko'pchilik onalarda dastlabki haftalarda yengil kayfiyat tushishi bo'ladi va 2 hafta ichida o'tadi",
+      "qachon_shifokorga": "2 haftadan oshsa, kuchaysa yoki bolaga g'amxo'rlik qilishga xalaqit bersa — shifokorga murojaat qiling",
+      "manba": [
+        "S30"
+      ]
+    }
+  ],
+  "afsonalar": [
+    {
+      "id": "f_erkalash",
+      "afsona": "Chaqaloqni ko'p ko'tarsangiz, erkalanib qoladi",
+      "haqiqat": "CDC chaqaloqni tez-tez bag'ringizga bosishni maslahat beradi — bu unga xavfsizlik hissini beradi",
+      "manba": [
+        "S01"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_sakrash",
+      "afsona": "Har chaqaloq ma'lum haftalarda “sakrash” qiladi",
+      "haqiqat": "“Wonder Weeks” sakrashlari ilmiy tasdiqlanmagan va natijalari takrorlanmagan; har bola o'z sur'atida rivojlanadi",
+      "manba": [
+        "S20"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_ekrantinch",
+      "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
+      "haqiqat": "AAP ekranni bolani tinchlantirishning yagona usuli qilmaslikni tavsiya qiladi; tinchlanishning boshqa usullarini o'rgating",
+      "manba": [
+        "S08"
+      ],
+      "dalil": "A"
+    }
+  ],
+  "metodlar": [
+    {
+      "id": "mt_urmaslik",
+      "nomi": "Urishsiz va haqoratsiz tarbiya",
+      "muallif": "AAP; WHO",
+      "goya": "Urish xulqni bir zumga to'xtatishi mumkin, lekin uni uzoq muddat yaxshilamaydi; aksincha tajovuz, xulq va ruhiy muammolar bilan bog'liq.",
+      "dalil": "A",
+      "dalil_izoh": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff va Grogan-Kaylor 2016): urish 17 natijadan 13 tasida zararli natija bilan bog'liq, birorta foydali natija topilmagan (darhol bo'ysunish bu tahlilda alohida tekshirilmagan). AAP (2018) urish va qattiq so'kishga qarshi.",
+      "manba": [
+        "S67",
+        "S68"
+      ]
+    },
+    {
+      "id": "mt_who_tarbiya",
+      "nomi": "Ota-ona tarbiyasi bo'yicha WHO qo'llanmasi",
+      "muallif": "Jahon sog'liqni saqlash tashkiloti",
+      "goya": "Barcha oilalarga sezgir parvarish va ijobiy, zo'ravonliksiz tarbiya bo'yicha dalillangan yordam.",
+      "dalil": "A",
+      "dalil_izoh": "WHO tizimli sharhlarga asoslangan qo'llanma (2022).",
+      "manba": [
+        "S118"
+      ]
+    },
+    {
+      "id": "mt_sears",
+      "nomi": "«Bog'lanish tarbiyasi» (Sears)",
+      "muallif": "William Sears (pediatr), Martha Sears",
+      "goya": "Ko'krak suti, ko'p ko'tarib yurish va yig'iga tez javob yaqinlikni kuchaytiradi.",
+      "dalil": "C",
+      "dalil_izoh": "Sezgir parvarish foydali, ammo Sears yondashuvining odatiy tarbiyadan ustunligi isbotlanmagan. Bir to'shakda birga uxlash haqidagi fikri AAP tavsiyasiga zid.",
+      "manba": [
+        "S108",
+        "S06"
+      ],
+      "ehtiyot": "AAP: chaqaloq bilan bir to'shakda uxlamang — bir xonada, alohida tekis joyda"
+    },
+    {
+      "id": "mt_5s",
+      "nomi": "«5 S» tinchlantirish",
+      "muallif": "Harvey Karp (pediatr)",
+      "goya": "Ona qornidagi sharoitni eslatuvchi 5 usul yig'layotgan chaqaloqni tinchlantirishga yordam berishi mumkin.",
+      "dalil": "C",
+      "dalil_izoh": "Kitob juda mashhur, ammo RCT'da (McRury va Zolotor 2010) yig'ini kamaytirishda nazorat guruhidan farq topilmagan. Yo'rgaklash ag'darila boshlagandan keyin SIDS xavfini oshiradi (Pease 2016).",
+      "manba": [
+        "S80",
+        "S06"
+      ],
+      "ehtiyot": "Chaqaloqni hech qachon silkitmang; uxlatish faqat chalqancha, alohida tekis joyda"
+    }
+  ],
+  "ozbekiston_dasturi": null,
+  "tavsiya_kitob": null,
+  "manbalar": [
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones/2-months.html"
+    },
+    {
+      "id": "S06",
+      "nomi": "AAP xavfsiz uyqu tavsiyalari (2022)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+    },
+    {
+      "id": "S08",
+      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
+      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
+    },
+    {
+      "id": "S11",
+      "nomi": "WHO Nurturing Care Framework (2018)",
+      "url": "https://nurturing-care.org"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S20",
+      "nomi": "Wonder Weeks “sakrashlari”",
+      "url": "—"
+    },
+    {
+      "id": "S25",
+      "nomi": "AAP HealthyChildren: Developmental Milestones at 1 Month",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-1-Month.aspx"
+    },
+    {
+      "id": "S28",
+      "nomi": "AAP HealthyChildren: Fever and Your Baby",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-and-Your-Baby.aspx"
+    },
+    {
+      "id": "S29",
+      "nomi": "AAP HealthyChildren: Jaundice in Newborns",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Jaundice.aspx"
+    },
+    {
+      "id": "S30",
+      "nomi": "StatPearls: Postpartum Blues (NBK554546)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK554546/"
+    },
+    {
+      "id": "S31",
+      "nomi": "AAP HealthyChildren: How Your Newborn Behaves",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/How-Your-Newborn-Behaves.aspx"
+    },
+    {
+      "id": "S32",
+      "nomi": "Johns Hopkins Medicine: Breastfeeding — Getting Started",
+      "url": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/breastfeeding-your-baby/breastfeeding-chart"
+    },
+    {
+      "id": "S67",
+      "nomi": "Gershoff va Grogan-Kaylor, J Fam Psychol 2016: urish va bola natijalari meta-tahlili",
+      "url": "https://doi.org/10.1037/fam0000191"
+    },
+    {
+      "id": "S68",
+      "nomi": "AAP: Effective Discipline to Raise Healthy Children (2018)",
+      "url": "https://doi.org/10.1542/peds.2018-3112"
+    },
+    {
+      "id": "S80",
+      "nomi": "Karp «The Happiest Baby on the Block» (2002); McRury va Zolotor 2010 (RCT); Pease va hamk. 2016 (yo'rgaklash va SIDS)",
+      "url": "https://doi.org/10.3122/jabfm.2010.03.090142"
+    },
+    {
+      "id": "S108",
+      "nomi": "Sears «The Baby Book» (1993) va AAP xavfsiz uyqu tavsiyasi bilan farqi",
+      "url": "https://doi.org/10.1542/peds.2022-057990"
+    },
+    {
+      "id": "S118",
+      "nomi": "WHO guidelines on parenting interventions to prevent maltreatment and enhance parent–child relationships (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240065505"
+    }
+  ],
+  "meta": {
+    "versiya": "0.3",
+    "holat": "qoralama",
+    "tekshiruvchi": null,
+    "tekshirilgan_sana": null,
+    "til": "uz",
+    "izohlar": [
+      "Avtomatik yig'ilgan qoralama — mutaxassis tekshiruvi kerak: pediatr, bolalar psixologi, logoped"
+    ]
+  }
+}
