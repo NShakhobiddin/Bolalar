@@ -3,7 +3,7 @@
 ## Egasi hal qiladi
 
 1. Konsepsiya tasdiqlanganmi? «Bugun, Savol, Oʻsish» taklif qilingan, egasi hali «ha» demagan.
-2. Stek va hosting.
+2. Hosting. (Stek hal qilindi: Vite + React + TypeScript, `docs/qarorlar.md`.)
 3. Nom: Telegram username va tovar belgisi tekshirilmagan.
 4. Polaponning rasmiy maskot va logo fayllari qayerda?
 5. Kartalardagi rasmlarni kim chizadi? Hozir oddiy SVG qismlardan yigʻilgan. 80 karta x 3 varaq uchun usul kerak.
@@ -22,3 +22,4 @@
 12. Ekranlar faqat emulyatorda sinalgan, haqiqiy telefonda va Telegram ichida emas.
 13. Tungi rejim chizilmagan, faqat ranglari bor.
 14. Bazadagi matnlarda oddiy apostrof (') ishlatilgan. Ekranga chiqarishda ʻ va ʼ ga oʻgirish kerak: oʻ, gʻ dan keyin ʻ, qolgan joyda ʼ.
+15. `dizayn/ekranlar/` dagi rasmlar Nunito bilan emas, zaxira shrift bilan chizilgan. Ilovada haqiqiy Nunito: harflar yumaloqroq, ʻ belgisi kengroq («boʻlyapti» da oraliq seziladi). Shu holicha qoldiramizmi yoki ʻ ni torroq qilamizmi?

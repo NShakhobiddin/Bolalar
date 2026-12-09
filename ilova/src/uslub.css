@@ -1,0 +1,360 @@
+/* Ranglar, kontur, soya va shrift: yagona manba dizayn/tokens.css.
+   Qoidalar: docs/dizayn.md. Bu yerda faqat joylashuv. */
+@import '../../dizayn/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#ildiz {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--shrift);
+  font-weight: 600;
+  color: var(--tun);
+  background: var(--qaymoq);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tun);
+  outline-offset: 3px;
+}
+
+.yashirin {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Ekran: telefonda toʻliq, kompyuterda oʻrtada 480px gacha. */
+.ekran {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--fon, var(--sut));
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+/* ---------- Bugun ---------- */
+
+.bugun {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.bugun-tepa {
+  padding: 14px 16px 0;
+}
+
+.chiziqlar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.chiziq {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(20 27 52 / 0.18);
+  transition: background-color 0.2s;
+}
+
+.chiziq.toliq {
+  background: var(--tun);
+}
+
+.tepa-qator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  margin-top: 14px;
+}
+
+.chip {
+  margin-right: auto;
+  padding: 0 12px;
+  border: var(--kontur);
+  border-radius: 999px;
+  background: var(--oq);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+/* Baza hali mutaxassis tekshiruvidan oʻtmagan: buni yashirmaymiz (CLAUDE.md). */
+.qoralama {
+  position: relative;
+  padding: 0 10px;
+  border: 2px dashed var(--tun);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.55);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 24px;
+}
+
+/* Bosish maydonini 44px gacha kengaytiradi, koʻrinishni oʻzgartirmaydi. */
+.qoralama::after {
+  content: '';
+  position: absolute;
+  inset: -10px -6px;
+}
+
+.hisob {
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Varaqlar lentasi: brauzerning oʻz surishi, har varaq ekran eniga teng. */
+.varaqlar {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.varaqlar::-webkit-scrollbar {
+  display: none;
+}
+
+.varaqlar:focus-visible {
+  outline-offset: -3px;
+}
+
+.varaq {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 28px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.rasm-joyi {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  padding: 10px 0 14px;
+}
+
+.rasm {
+  width: 100%;
+  max-width: 330px;
+  height: 100%;
+  max-height: 290px;
+}
+
+.rasm-soya {
+  fill: var(--tun);
+  opacity: 0.1;
+}
+
+.rasm-uchqun {
+  fill: var(--quyosh);
+  stroke: var(--tun);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.matn-blok {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.yorliq {
+  padding: 0 12px;
+  border: var(--kontur);
+  border-radius: 999px;
+  background: var(--quyosh);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 28px;
+}
+
+.jumla {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.16;
+  text-wrap: pretty;
+}
+
+.izoh {
+  margin: 0;
+  color: var(--kulrang);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.amallar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px 18px 24px;
+}
+
+.batafsil {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Ekrandagi yagona sariq tugma. */
+.keyingi {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
+  padding: 0;
+  border: var(--kontur);
+  border-radius: 999px;
+  background: var(--quyosh);
+  box-shadow: var(--qattiq-soya);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+
+.keyingi:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--tun);
+}
+
+/* ---------- Pastki menyu ---------- */
+
+.menyu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  height: 64px;
+  margin: 0 16px 14px;
+  padding: 0 8px;
+  border: var(--kontur);
+  border-radius: 999px;
+  background: var(--oq);
+}
+
+.menyu-band {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.menyu-band[aria-current='page'] {
+  border-color: var(--tun);
+  background: var(--quyosh);
+}
+
+@media (max-width: 380px) {
+  .menyu-band {
+    gap: 6px;
+    padding: 0 10px;
+  }
+}
+
+/* ---------- Qisqa xabar ---------- */
+
+.xabar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  max-width: calc(100% - 48px);
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--tun);
+  color: var(--oq);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.2s;
+}
+
+.xabar.korinadi {
+  opacity: 1;
+}
+
+/* ---------- Xato ---------- */
+
+.xato {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  background: var(--sut);
+}
+
+.xato h1 {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.xato p {
+  color: var(--matn);
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

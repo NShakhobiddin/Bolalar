@@ -9,6 +9,7 @@
 | 3 | Oʻyin halqasi: kunlik gul, «Oʻynadik!», maqtov | Rad | Egasi: onalarga oʻyin emas, maʼlumot kerak |
 | 4 | Maʼlumot paneli: bosh ekran, uch boʻlimli soha kartasi | Rad | Egasi: matn koʻp, chalkash |
 | 5 | Bitta ekran, bitta fikr: Bugun, Savol, Oʻsish | Tanlangan | Kam matn, katta rasm, uch aniq vazifa |
+| 6 | Stek: Vite + React + TypeScript (Preact va oddiy HTML bilan solishtirildi) | Tanlangan | Misol va yordam koʻp, keyin dasturchi topish oson; kerak boʻlsa Preact ga oʻtish mumkin |
 
 Rad etilganlar rasmi: `dizayn/avvalgi/`.
 

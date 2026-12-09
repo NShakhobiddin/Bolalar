@@ -1,6 +1,6 @@
 # Polapon Olami
 
-Onalar uchun bola rivojlanishi boʻyicha Telegram Mini App (0–8 yosh). Dalilga asoslangan bilim bazasi tayyor, dizayn yoʻnalishi tanlangan, kod hali yozilmagan. Bu papka claude.ai dagi ishdan koʻchirilgan.
+Onalar uchun bola rivojlanishi boʻyicha Telegram Mini App (0–8 yosh). Dalilga asoslangan bilim bazasi tayyor, dizayn yoʻnalishi tanlangan. Kod `ilova/` papkasida, 1-bosqich: «Bugun» ekrani. Bu papka claude.ai dagi ishdan koʻchirilgan.
 
 Egasi: Shakhobiddin. U bilan oʻzbekcha, qisqa va aniq gaplash. Tez iteratsiya qiladi: variant koʻrsat, bir soʻzli tasdiq kut.
 
@@ -47,14 +47,14 @@ Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 - `dizayn/`: tokenlar, SVG belgilar, ekran rasmlari, namuna HTML, rad etilgan variantlar rasmlari.
 - `docs/`: konsepsiya, dizayn qoidalari, qarorlar tarixi, ochiq savollar.
 
-## Texnik yoʻnalish (taklif, hali tasdiqlanmagan)
+## Texnik yoʻnalish
 
-- Statik frontend (masalan Vite + React + TypeScript), maʼlumot JSON fayllardan, 1-versiyada backend yoʻq.
+- Stek tasdiqlangan (2026-12-09): Vite + React + TypeScript, `ilova/` papkasida. Maʼlumot JSON fayllardan, 1-versiyada backend yoʻq.
+- Ilova `kontent/`, `dizayn/belgilar/` va `dizayn/tokens.css` ni nusxalamasdan toʻgʻridan-toʻgʻri oʻqiydi. Rang yoki matnni kodga qattiq yozma.
 - Telegram Mini Apps SDK va saqlash usulini joriy rasmiy hujjatdan tekshir, xotiradan yozma.
 - Kunlik kartani yuboradigan bot keyingi bosqich (egasi aiogram 3 ni biladi).
 - Yengil boʻlsin: ogʻir kutubxonalar va 3D kerak emas.
 
-Stekni tanlashdan oldin egasiga 2–3 variantni qisqa solishtirib koʻrsat.
 
 ## Ish tartibi
 
