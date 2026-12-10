@@ -8,7 +8,7 @@ const UZUNLIK = 500
 
 /** «Xato haqida xabar»: matn bot orqali tahririyatga boradi (TZ 5.6). */
 export function XatoXabari({ joy, yopish }: { joy: string; yopish(): void }) {
-  const { t } = useTil()
+  const { t, til } = useTil()
   const { xabarBer } = useIlova()
   const [matn, setMatn] = useState('')
   const [band, setBand] = useState(false)
@@ -20,7 +20,7 @@ export function XatoXabari({ joy, yopish }: { joy: string; yopish(): void }) {
     if (!toza || band) return
     setBand(true)
     try {
-      await telegram.server('xato', { matn: toza.slice(0, UZUNLIK), joy })
+      await telegram.server('xato', { matn: toza.slice(0, UZUNLIK), joy, til })
       xabarBer(t('xabar.yuborildi'))
       yopish()
     } catch {

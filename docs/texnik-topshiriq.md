@@ -248,18 +248,20 @@ CloudStorage (Bot API 6.9+): har foydalanuvchiga 1024 kalit, kalit 1–128 belgi
 | Modul | Vazifa |
 |---|---|
 | `schema.js` | `obunachilar` jadvali |
-| `handlers/message.js` | `/start`, `/stop`, `/til`, `/stat`, `/admin` |
+| `handlers/message.js` | `/start`, `/stop`, `/til`; admin uchun `/admin`, `/stat`, `/url` |
 | `handlers/callback_query.js` | Tugmalar: eslatma «Ha / Yoʻq», til tanlash |
 | `handlers/my_chat_member.js` | Botni bloklagan foydalanuvchini roʻyxatdan chiqarish (K4) |
 | `endpoints/holat.js`, `endpoints/eslatma.js` | Profil oynasi: eslatma holatini oʻqish va oʻzgartirish, tilni saqlash |
 | `endpoints/xato.js` | «Xato haqida xabar»ni admin chatiga yuborish (K5) |
 | `endpoints/ochirish.js` | «Maʼlumotlarimni oʻchirish» (F5) |
 | `tasks/eslatma.js` | Kunlik eslatma: 25 tadan yuboradi, davomini oʻzi navbatga qoʻyadi, `retry_after` ga amal qiladi |
-| `lib/` | Matnlar (uz, ru), umumiy funksiyalar |
+| `lib/` | Bot matnlari (uz, ru), baza va sozlama yordamchilari |
 
 Jadval `tgcloud.jsonc` da: `"kunlik-eslatma": { "task": "eslatma", "cron": "0 4 * * *" }`. Cron doim UTC, foydalanuvchiga alohida jadval yoʻq.
 
-Admin: `/admin` buyrugʻini birinchi yuborgan foydalanuvchi admin boʻladi (kv da saqlanadi). Egasi botni ochgach darhol shuni yuboradi.
+Admin: `/admin` buyrugʻini birinchi yuborgan foydalanuvchi admin boʻladi (kv da saqlanadi). Egasi botni ochgach darhol shuni yuboradi. `/url <manzil>` Mini App manzilini saqlaydi (eslatma tugmasi va menyu tugmasi uchun): kod bu manzilni platformadan ololmaydi.
+
+Sinov: `ilova/sinov/` (soxta `sdk` bilan, `npm run sinov:server`); GitHub Actions: `.github/workflows/joylash.yml` (har push da tekshiruv; `TGCLOUD_TOKEN` boʻlsa `main` dan joylash).
 
 ### 7.4 Telegram integratsiyasi (rasmiy hujjatdan tekshirildi, Bot API 10.1)
 
@@ -302,9 +304,12 @@ Hali tekshirilmagan: Mini App uchun maxfiylik siyosati talabi (BotFather sozlama
 1. @BotFather da bot yaratish (nom va username).
 2. Bot sozlamalarida **Serverless** ni yoqish, **CLI Access** dan token olish.
 3. Kompyuterda: `cd ilova && npm install && npx tgcloud login` (token soʻraladi), keyin `npm run deploy` va `npx tgcloud migrate`.
-4. `push` chiqargan manzilni (`https://app<id>.tgcloud.ai/`) BotFather da Mini App manzili qilib qoʻyish (Main Mini App va menyu tugmasi).
-5. Botga `/admin` yuborish.
-6. Ixtiyoriy: GitHub repozitoriy sirlariga `TGCLOUD_TOKEN` qoʻshish, shunda har oʻzgarish avtomatik joylanadi.
+4. Botga darhol `/admin` yuborish.
+5. Botga `/url https://app<id>.tgcloud.ai/` yuborish (`deploy` chiqargan manzil) va shu manzilni BotFather da **Main Mini App** qilib qoʻyish.
+6. Tekshirish: `/start`, «Ha», profildagi eslatma, «Xato haqida xabar», `/stat`; eslatmani darhol: `npx tgcloud run tasks/eslatma '{ majburiy: true }'`.
+7. Ixtiyoriy: GitHub repozitoriy sirlariga `TGCLOUD_TOKEN` qoʻshish, shunda `main` ga har push da avtomatik joylanadi.
+
+Batafsil: `ilova/README.md`, «Joylash».
 
 ## 8. Nofunksional talablar
 

@@ -1,0 +1,53 @@
+# Tekshirish va Telegram Serverless ga joylash.
+# Har push da: kontent tekshiruvi, tiplar, bot sinovlari, yigʻish.
+# Joylash faqat `main` ga push da yoki qoʻlda («Run workflow»), va faqat
+# repozitoriy sirlarida TGCLOUD_TOKEN boʻlsa (Settings → Secrets → Actions).
+
+name: Tekshirish va joylash
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: joylash-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tekshir:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ilova
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ilova/package-lock.json
+      - run: npm ci
+      - name: Kontent tekshiruvi
+        run: node ../skriptlar/tekshir.mjs
+      - name: Bot sinovlari
+        run: npm run sinov:server
+      - name: Yigʻish
+        run: npm run build
+
+      - name: Joylash
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        env:
+          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+        run: |
+          if [ -z "$TGCLOUD_TOKEN" ]; then
+            echo "TGCLOUD_TOKEN yoʻq: joylash oʻtkazib yuborildi."
+            exit 0
+          fi
+          # GitHub dagi kod asosiy manba: bulutdagisini ustidan yozadi.
+          npx tgcloud push --force
+          # Faqat xavfsiz baza oʻzgarishlari; oʻchiradiganlari qoʻlda (npx tgcloud migrate).
+          npx tgcloud migrate --safe

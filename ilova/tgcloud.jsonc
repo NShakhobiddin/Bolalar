@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  // Mini App: Vite yigʻgan papka. Avval `npm run build`, keyin `tgcloud push` (`npm run deploy` ikkalasini qiladi).
+  "static": { "source": "dist" },
+  // Toʻliq roʻyxat: bu yerda yoʻq jadval push da oʻchadi. Vaqt UTC: 04:00 UTC = 09:00 Toshkent.
+  "schedules": {
+    "kunlik-eslatma": { "task": "eslatma", "cron": "0 4 * * *" }
+  }
+}

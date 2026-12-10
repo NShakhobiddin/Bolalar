@@ -1,8 +1,8 @@
 # Ilova
 
-Polaponim Telegram Mini App ning frontendi: Vite + React + TypeScript. Oʻz serverimiz yoʻq; bot va eslatma Telegram Serverless da ishlaydi (`tgcloud/`, hali yozilmagan).
+Polaponim Telegram Mini App: frontend (Vite + React + TypeScript) va bot (Telegram Serverless, `tgcloud/`). Oʻz serverimiz yoʻq.
 
-Hozirgi holat: uchala ekran («Bugun», «Savol», «Oʻsish»), kirish, profil, «Batafsil», tungi rejim tayyor. Oʻzbekcha kontent toʻliq, `qoralama` holatida. Bot, joylash va rus tili navbatda (`../docs/texnik-topshiriq.md`, 10-boʻlim).
+Hozirgi holat: uchala ekran («Bugun», «Savol», «Oʻsish»), kirish, profil, «Batafsil», tungi rejim va bot kodi tayyor. Oʻzbekcha kontent toʻliq, `qoralama` holatida. Botni Telegramga joylash egasining qadamlarini kutyapti (pastda), rus tili navbatda.
 
 Ilova maʼlumotni nusxalamaydi, repozitoriydan toʻgʻridan-toʻgʻri oʻqiydi:
 
@@ -32,6 +32,9 @@ Telefonda koʻrish: kompyuter va telefon bitta Wi-Fi da boʻlsa, `npm run dev` c
 | `npm run preview` | Yigʻilgan `dist/` ni koʻrsatish |
 | `npm run tekshir` | Faqat TypeScript tekshiruvi |
 | `node ../skriptlar/tekshir.mjs` | Faqat kontent tekshiruvi (qamrov, soʻz soni, raqamlar, manba maydonlari) |
+| `npm run sinov:server` | Bot sinovlari (soxta SDK bilan, internetsiz) |
+| `npm run deploy` | Yigʻish va Telegramga joylash (`tgcloud push`) |
+| `npm run migrate` | Baza jadvalini yangilash (`tgcloud migrate`) |
 
 ## Kontent qanday yetib keladi
 
@@ -63,8 +66,45 @@ Kontentda xato boʻlsa (manba maydoni yoʻq, raqam bazadagidan farq qiladi, soʻ
 | `src/qismlar/Batafsil.tsx` | «Batafsil» sahifalari: manba, dalil darajasi, «Qoralama» belgisi |
 | `src/uslub.css` | Joylashuv (ranglar faqat tokenlardan) |
 
+## Bot (`tgcloud/`)
+
+Telegram Serverless da ishlaydi. Faqat `tgcloud/` ichidagi `.js` fayllar serverga boradi; qoidalari `AGENTS.md` va `docs/tgcloud-sdk.md` da (platforma hujjati, oʻzgartirilmaydi). Oddiy JavaScript, npm paketlarsiz, `sdk` dan import.
+
+| Fayl | Nima |
+|---|---|
+| `tgcloud/schema.js` | `obunachilar` jadvali: faqat tg_id, til, eslatma, qoʻshilgan vaqt |
+| `tgcloud/handlers/message.js` | `/start`, `/stop`, `/til`; admin uchun `/admin`, `/stat`, `/url` |
+| `tgcloud/handlers/callback_query.js` | Tugmalar: eslatma «Ha / Kerak emas», til |
+| `tgcloud/handlers/my_chat_member.js` | Botni bloklagan odam roʻyxatdan chiqadi |
+| `tgcloud/endpoints/holat.js`, `eslatma.js` | Profil: eslatma holati, yoqish va oʻchirish |
+| `tgcloud/endpoints/xato.js` | «Xato haqida xabar» admin chatiga (kim yozgani yuborilmaydi, soatiga 5 ta) |
+| `tgcloud/endpoints/ochirish.js` | «Maʼlumotlarimni oʻchirish»: bazadagi qator |
+| `tgcloud/tasks/eslatma.js` | Kunlik eslatma: 25 tadan, davomini oʻzi navbatga qoʻyadi |
+| `tgcloud/lib/` | Bot matnlari (uz, ru), baza va sozlama yordamchilari |
+| `tgcloud.jsonc` | Mini App papkasi (`dist`) va jadval: har kuni 04:00 UTC (09:00 Toshkent) |
+| `sinov/` | Mahalliy sinovlar; `sdk` oʻrniga xotiradagi soxta modul |
+
+Bot matnlari `tgcloud/lib/matnlar.js` da, chunki server `kontent/` papkasini oʻqiy olmaydi. Unda tibbiy gap yoʻq. Rus tili `YOQILGAN_TILLAR` ga `'ru'` qoʻshilganda yoqiladi.
+
+### Joylash (egasi, bir marta)
+
+1. @BotFather: bot yaratish, keyin **Bot Settings → Serverless** ni yoqish va **CLI Access** tokenini olish. Token hech kimga va chatga yuborilmaydi.
+2. Kompyuterda:
+   ```bash
+   cd ilova
+   npm install
+   npx tgcloud login
+   npm run deploy
+   npx tgcloud migrate
+   ```
+   `login` tokenni soʻraydi va `.tgcloud/` ga saqlaydi (git ga tushmaydi). `deploy` oxirida ilova manzilini chiqaradi: `https://app<id>.tgcloud.ai/`.
+3. Telegramda botga darhol `/admin` yuboring: birinchi yuborgan admin boʻladi, xato xabarlari shu chatga keladi.
+4. Botga `/url https://app<id>.tgcloud.ai/` yuboring: eslatma tugmasi va menyu tugmasi ilovani ochadi. BotFather da shu manzilni **Main Mini App** qilib ham qoʻying.
+5. Tekshirish: `/start`, «Ha», profilda eslatma tugmasi, «Xato haqida xabar», `/stat`. Eslatmani darhol sinash: `npx tgcloud run tasks/eslatma '{ majburiy: true }'`.
+6. Ixtiyoriy: GitHub → Settings → Secrets → Actions ga `TGCLOUD_TOKEN` qoʻshilsa, `main` ga har push da (yoki Actions dan qoʻlda) avtomatik joylanadi: `.github/workflows/joylash.yml`.
+
 ## Hali yoʻq
 
-- Bot va kunlik eslatma (`tgcloud/`): profil ichidagi eslatma tugmasi va «Xato haqida xabar» serversiz oʻchiq turadi.
+- Botni Telegramga joylash (egasining qadamlari, yuqorida). Joylanmaguncha profildagi eslatma tugmasi va «Xato haqida xabar» oʻchiq turadi.
 - Rus tili: til tanlovi ikkinchi til qoʻshilganda oʻzi paydo boʻladi.
 - Avtomatik testlar (yosh hisobi, karta tanlovi, natija qoidasi, qidiruv).
