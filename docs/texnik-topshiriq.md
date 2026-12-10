@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Holat | Qoralama, egasi tasdiqlashi kerak |
-| Sana | 2026-12-09 |
-| Asos | `CLAUDE.md`, `docs/`, `bilim-bazasi/` v0.3, `kontent/`, `dizayn/`, `ilova/` prototipi, egasining 2026-12-09 dagi javoblari |
+| Sana | 2026-12-09, yangilandi 2026-12-10 |
+| Asos | `CLAUDE.md`, `docs/`, `bilim-bazasi/` v0.3, `kontent/`, `dizayn/`, `ilova/` prototipi, egasining 2026-12-09 va 2026-12-10 dagi javoblari, Telegram rasmiy hujjati (Mini Apps, Serverless) |
 
 Talablar raqamlangan (F1, B2, S3 …): ish, test va qabul shu raqamlarga tayanadi.
 
@@ -34,10 +34,12 @@ Biznes: hozir bepul, keyin pullik obuna. Toʻlov 1-versiyaga kirmaydi, lekin arx
 | 4 | Tillar | Oʻzbek (lotin) va rus |
 | 5 | CDC koʻnikmalari | Tarjima koʻrsatilmaydi: mazmuni oʻz soʻzimiz bilan, CDC manba sifatida |
 | 6 | Chiqarish | Hammaga ochiq, «Qoralama» belgisi bilan; tekshiruv parallel |
-| 7 | Server | Oʻz serverimiz yoʻq: Telegram imkoniyatlari va serverless funksiya (7-boʻlim) |
+| 7 | Server | Oʻz serverimiz yoʻq. Kod GitHub da, ilova va bot Telegram Serverless da ishlaydi (7-boʻlim) |
 | 8 | Rus matnlari | Claude tarjima qiladi, rusiyzabon mutaxassis tekshiradi |
 | 9 | Stek | Vite + React + TypeScript |
 | 10 | Mahsulot | Bitta ekran, bitta fikr; menyuda uch band; ball, seriya, 3D yoʻq (`docs/qarorlar.md`) |
+| 11 | Tungi rejim | 1-versiyada bor, Telegram mavzusiga ergashadi |
+| 12 | Ochiq chiqarish | Pediatr tekshiruvi kutilmaydi: ilova «Qoralama» belgisi bilan ochiladi, tekshiruv parallel boradi |
 
 ## 3. Foydalanuvchi va ssenariylar
 
@@ -208,74 +210,101 @@ Ijobiy tomoni: 80 kartaning hammasi sxemaga toʻliq mos keladi. Alohida fayllar 
 
 ## 7. Arxitektura
 
+Platforma: **Telegram Serverless** (rasmiy hujjat: core.telegram.org/bots/serverless, 2026-12-10 da oʻqilgan). Telegramning oʻzi Mini App fayllarini joylaydi va botning server kodini ishga tushiradi. Alohida hosting, server va domen kerak emas.
+
 ### 7.1 Umumiy sxema
 
 ```
 Ona (Telegram)
- ├─ Bot chati ───────────────► Bot webhook (serverless funksiya)
- │                               ├─ KV: chat_id, til, eslatma
- │                               └─ Cron: har kuni eslatma
- └─ Mini App (statik sayt, Vite + React)
+ ├─ Bot chati ───────────────► tgcloud/handlers (message, callback_query, my_chat_member)
+ │                               ├─ Baza (SQLite): obunachilar (tg_id, til, eslatma)
+ │                               └─ Jadval: har kuni 04:00 UTC (09:00 Toshkent) ► tasks/eslatma
+ └─ Mini App: https://app<id>.tgcloud.ai/ (statik, Vite + React)
       ├─ Kontent: JSON, ilova bilan birga yigʻiladi
       ├─ Telegram CloudStorage: bola, javoblar, sozlamalar
-      └─ /api (Telegram initData imzosi bilan): eslatma, xato xabari
+      └─ Telegram.WebApp.Serverless.call ► tgcloud/endpoints (eslatma, xato, ochirish)
 ```
 
-Bot Telegram CloudStorage ni oʻqiy olmaydi (rasmiy hujjatdan tekshiriladi). Shuning uchun eslatma umumiy boʻladi, kartani esa ilova oʻzi hisoblaydi.
+- Kod GitHub da (`NShakhobiddin/Bolalar`). Joylash: `npm run deploy` (yigʻish va `tgcloud push`) yoki GitHub Actions.
+- Server kodi oddiy JavaScript modullar: `ilova/tgcloud/`. Platforma talabi: npm paketlari ishlamaydi, faqat `sdk` (baza, Bot API, vazifalar, kv). Python va aiogram bu platformada ishlamaydi.
+- Endpoint chaqiruvida `initData` ni platformaning oʻzi tekshiradi (`ctx.initData.user`), imzoni oʻzimiz tekshirmaymiz.
+- Bot Telegram CloudStorage ni oʻqiy olmaydi: u faqat Mini App ichida ishlaydi. Shuning uchun eslatma umumiy boʻladi, kartani esa ilova oʻzi hisoblaydi.
 
 ### 7.2 Qayerda nima saqlanadi
 
 | Maʼlumot | Qayerda | Izoh |
 |---|---|---|
-| Bola ismi, tugʻilgan sana | Telegram CloudStorage | Bizning serverga bormaydi |
+| Bola ismi, tugʻilgan sana | Telegram CloudStorage | Bizning bazaga bormaydi |
 | «Oʻsish» javoblari, til, ogohlantirish koʻrilgani | Telegram CloudStorage | |
-| chat_id, til, eslatma holati, qoʻshilgan sana | Serverless KV | Faqat eslatma uchun |
+| tg_id, til, eslatma holati, qoʻshilgan sana | Serverless bazasi, `obunachilar` jadvali | Faqat eslatma uchun |
+| Admin chat id, kunlik hisoblagichlar | Serverless `kv` | |
 | Xato xabarlari | Egasining admin chatida | Bazada saqlanmaydi |
 | Kontent | Ilova ichida | |
 
-CloudStorage cheklovlari (kalitlar soni, qiymat uzunligi) va mavjudligi rasmiy hujjatdan tekshiriladi. CloudStorage ishlamasa, qurilmadagi xotira zaxira sifatida ishlatiladi va bu haqda ogohlantiriladi.
+CloudStorage (Bot API 6.9+): har foydalanuvchiga 1024 kalit, kalit 1–128 belgi (`A-Z a-z 0-9 _ -`), qiymat 4096 belgigacha. Bizga 20 tadan kam kalit kerak. CloudStorage yoʻq boʻlsa (eski Telegram yoki brauzer), qurilma xotirasi (`localStorage`) zaxira boʻladi.
 
-### 7.3 Serverless variantlari
+### 7.3 Server kodi (`ilova/tgcloud/`)
 
-| | A. Cloudflare, TypeScript (tavsiya) | B. Python, aiogram 3 |
-|---|---|---|
-| Mini App | Cloudflare Pages | Istalgan statik hosting |
-| Bot va API | Workers (webhook) | Yandex Cloud Functions yoki kichik VPS |
-| Maʼlumot | KV yoki D1 | Yandex YDB yoki SQLite |
-| Kunlik eslatma | Cron Triggers | Taymer trigger |
-| Afzallik | Frontend bilan bitta til, bitta provayder, kichik hajmda bepul | Egasi aiogram 3 ni biladi |
-| Kamchilik | Egasi uchun yangi muhit | aiogram doimiy jarayon uchun qurilgan, serverlessda noqulay; ikkinchi til |
+| Modul | Vazifa |
+|---|---|
+| `schema.js` | `obunachilar` jadvali |
+| `handlers/message.js` | `/start`, `/stop`, `/til`, `/stat`, `/admin` |
+| `handlers/callback_query.js` | Tugmalar: eslatma «Ha / Yoʻq», til tanlash |
+| `handlers/my_chat_member.js` | Botni bloklagan foydalanuvchini roʻyxatdan chiqarish (K4) |
+| `endpoints/holat.js`, `endpoints/eslatma.js` | Profil oynasi: eslatma holatini oʻqish va oʻzgartirish, tilni saqlash |
+| `endpoints/xato.js` | «Xato haqida xabar»ni admin chatiga yuborish (K5) |
+| `endpoints/ochirish.js` | «Maʼlumotlarimni oʻchirish» (F5) |
+| `tasks/eslatma.js` | Kunlik eslatma: 25 tadan yuboradi, davomini oʻzi navbatga qoʻyadi, `retry_after` ga amal qiladi |
+| `lib/` | Matnlar (uz, ru), umumiy funksiyalar |
 
-### 7.4 Telegram integratsiyasi
+Jadval `tgcloud.jsonc` da: `"kunlik-eslatma": { "task": "eslatma", "cron": "0 4 * * *" }`. Cron doim UTC, foydalanuvchiga alohida jadval yoʻq.
 
-Bu muhitdan Telegram rasmiy hujjatiga (core.telegram.org) kirib boʻlmadi. Quyidagilar ishga kirishishdan oldin rasmiy hujjatdan tekshiriladi, xotiradan yozilmaydi:
+Admin: `/admin` buyrugʻini birinchi yuborgan foydalanuvchi admin boʻladi (kv da saqlanadi). Egasi botni ochgach darhol shuni yuboradi.
 
-- SDK ulanishi;
-- mavzu ranglari va `colorScheme`;
-- xavfsiz hudud (safe area);
-- «Orqaga» tugmasi va titrash (haptic);
-- CloudStorage;
-- initData imzosini serverda tekshirish;
-- botdagi Mini App tugmasi va havola formati;
-- xabar yuborish chegaralari;
-- Mini App uchun maxfiylik siyosati talabi.
+### 7.4 Telegram integratsiyasi (rasmiy hujjatdan tekshirildi, Bot API 10.1)
+
+| Nima | Qanday |
+|---|---|
+| SDK | `<head>` da birinchi skript: `https://telegram.org/js/telegram-web-app.js` |
+| Tayyorlik | `Telegram.WebApp.ready()` interfeys chizilgach, `expand()` |
+| Mavzu | `colorScheme` (`light` / `dark`) va `themeChanged` hodisasi; tungi rejim shunga ergashadi |
+| Sarlavha va fon rangi | `setHeaderColor`, `setBackgroundColor`, `setBottomBarColor` ekran foniga mos |
+| Xavfsiz hudud | CSS: `--tg-safe-area-inset-*`, `--tg-content-safe-area-inset-*` (Bot API 8.0+) |
+| «Orqaga» | `BackButton.show()`, `onClick`: «Batafsil» va oynalarni yopadi (6.1+) |
+| Titrash | `HapticFeedback.selectionChanged()`, `impactOccurred('light')` (6.1+) |
+| Saqlash | `CloudStorage` (6.9+), zaxira `localStorage` |
+| Server chaqiruvi | `Telegram.WebApp.Serverless.call(nom, maʼlumot, callback)` |
+| Til | `initDataUnsafe.user.language_code` |
+| Xabar ruxsati | `initDataUnsafe.user.allows_write_to_pm`, kerak boʻlsa `requestWriteAccess()` (6.9+) |
+| Ochish | Asosiy Mini App: `https://t.me/<bot>?startapp`; chatdagi menyu tugmasi BotFather da |
+
+Hali tekshirilmagan: Mini App uchun maxfiylik siyosati talabi (BotFather sozlamasi) va Telegram Serverless narxi hamda chegaralari (hujjatda aniq raqam yoʻq).
 
 ### 7.5 Xavfsizlik
 
-- Bot tokeni faqat serverless muhit sirlarida turadi, frontendda boʻlmaydi.
-- Har API chaqiruvida initData imzosi va muddati tekshiriladi.
-- Admin buyruqlari faqat egasining ID si uchun ishlaydi.
+- Bot tokeni kodda ham, repozitoriyda ham yoʻq: platforma uni oʻzi ishlatadi. CLI tokeni (`app<id>:<maxfiy>`) faqat egasining kompyuterida (`.tgcloud/`, git ga kirmaydi) va GitHub sirlarida (`TGCLOUD_TOKEN`).
+- Endpointlar faqat Mini App dan, haqiqiy Telegram foydalanuvchisi nomidan chaqiriladi; ochiq API yoʻq.
+- Admin buyruqlari faqat admin ID si uchun ishlaydi.
 - Kontent matn sifatida chiqariladi, HTML sifatida emas.
-- «Maʼlumotlarimni oʻchirish» CloudStorage ni ham, KV ni ham tozalaydi.
+- «Maʼlumotlarimni oʻchirish» CloudStorage ni ham, bazadagi qatorni ham oʻchiradi.
 
 ### 7.6 Papkalar
 
 | Papka | Nima |
 |---|---|
-| `ilova/` | Mini App (bor) |
-| `bot/` | Serverless bot va API |
-| `skriptlar/` | Kontent yigʻish, tekshirish, eksport va import |
+| `ilova/` | Mini App (frontend) va Telegram Serverless loyihasi ildizi (`tgcloud.jsonc`) |
+| `ilova/tgcloud/` | Bot va endpointlar (faqat shu papkadagi `.js` fayllar serverga joylanadi) |
+| `skriptlar/` | Kontent yigʻish va tekshirish |
 | `kontent/uz/`, `kontent/ru/` | Qisqa matnlar |
+
+### 7.7 Egasi bajaradigan qadamlar (bir marta)
+
+1. @BotFather da bot yaratish (nom va username).
+2. Bot sozlamalarida **Serverless** ni yoqish, **CLI Access** dan token olish.
+3. Kompyuterda: `cd ilova && npm install && npx tgcloud login` (token soʻraladi), keyin `npm run deploy` va `npx tgcloud migrate`.
+4. `push` chiqargan manzilni (`https://app<id>.tgcloud.ai/`) BotFather da Mini App manzili qilib qoʻyish (Main Mini App va menyu tugmasi).
+5. Botga `/admin` yuborish.
+6. Ixtiyoriy: GitHub repozitoriy sirlariga `TGCLOUD_TOKEN` qoʻshish, shunda har oʻzgarish avtomatik joylanadi.
 
 ## 8. Nofunksional talablar
 
@@ -300,14 +329,14 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 
 | № | Bosqich | Natija | Qabul mezoni |
 |---|---|---|---|
-| 0 | Tayyorgarlik (egasi) | Bot nomi va username, logo, mutaxassislar, hosting akkaunti, Telegram hujjatiga kirish | Roʻyxat yopilgan yoki muddati belgilangan |
+| 0 | Tayyorgarlik (egasi) | Bot nomi va username, BotFather da Serverless va CLI tokeni (7.7), logo, mutaxassislar | Roʻyxat yopilgan yoki muddati belgilangan |
 | 1 | «Bugun» prototipi | Tayyor | Bajarildi |
 | 2 | Profil va yosh | F1–F5, Y1–Y5, interfeys tillari | Sana kiritilganda toʻgʻri nuqta va chip; maʼlumot qayta ochganda saqlanib qoladi |
 | 3 | Kontent tartibi va «Bugun» toʻliq | Skriptlar, tekshiruv, 319 + 160 + 33 oʻzbekcha matn, B1–B4 | 16 nuqtaning hammasida karta ochiladi; tekshiruv xatosiz |
 | 4 | «Savol» | 48 tashvish kontenti, S1–S6 | Har yosh uchun 6 ta tashvish; qidiruv ishlaydi |
 | 5 | «Oʻsish» | O1–O8, natija ekrani | Qoida testlari oʻtadi; qisman javobda natija chiqmaydi |
-| 6 | Telegram ichida | SDK, mavzu, «Orqaga», joylash | iOS va Androidda Telegram ichida ishlaydi |
-| 7 | Bot | K1–K6, serverless | Eslatma kelib, tugma ilovani ochadi; `/stop` ishlaydi |
+| 6 | Telegram ichida | SDK, mavzu va tungi rejim, «Orqaga», Telegram Serverless ga joylash | iOS va Androidda Telegram ichida ishlaydi |
+| 7 | Bot | K1–K6, Telegram Serverless | Eslatma kelib, tugma ilovani ochadi; `/stop` ishlaydi |
 | 8 | Rus tili | Tarjima, kirill shrift, T1–T5 | Rus qamrovi 100%; mutaxassis koʻrgan |
 | 9 | Chiqarish | Yopiq sinov, keyin hammaga | Sinovchilardan kelgan xatolar tuzatilgan |
 
@@ -315,10 +344,11 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 
 | № | Xavf | Kamaytirish |
 |---|---|---|
-| 1 | Mutaxassis tekshiruvisiz ochiq chiqarish: notoʻgʻri tibbiy yoʻnaltirish | «Qoralama» belgisi, ogohlantirish, xato tugmasi. Tavsiya: uch joyni pediatr koʻrmaguncha hammaga ochmaslik: «Savol» holat ranglari, «Shifokorga qachon?» va «Oʻsish» qizil qoidasi |
-| 2 | Shaxsiy maʼlumotlar qonuni: maʼlumot Telegram va xorijdagi serverless provayderda turadi | Minimal maʼlumot (7.2); yurist bilan tekshirish |
+| 1 | Mutaxassis tekshiruvisiz ochiq chiqarish: notoʻgʻri tibbiy yoʻnaltirish | Egasining qarori (2026-12-10): kutilmaydi, ochiladi. «Qoralama» belgisi, ogohlantirish, xato tugmasi. «Savol» holati ehtiyotkor tanlanadi (shubha boʻlsa sariq). Pediatr birinchi navbatda uch joyni koʻradi: «Savol» holat ranglari, «Shifokorga qachon?» va «Oʻsish» qizil qoidasi |
+| 2 | Shaxsiy maʼlumotlar qonuni: maʼlumot Telegram serverlarida turadi (CloudStorage va Serverless bazasi) | Minimal maʼlumot (7.2); yurist bilan tekshirish |
 | 3 | 3–8 yoshda kunlik karta tez-tez takrorlanadi | Chastota qarori (12-boʻlim, 5-savol), keyin kontentni koʻpaytirish |
-| 4 | Telegram imkoniyatlari bu yerda tekshirilmagan | 7.4 dagi roʻyxat rasmiy hujjatdan tekshiriladi |
+| 4 | Telegram Serverless yangi platforma: narxi va chegaralari hujjatda aniq emas, shartlari oʻzgarishi mumkin | Server kodi kichik va oddiy (7.3); kerak boʻlsa boshqa hostingga koʻchirish oson: frontend oddiy statik sayt, maʼlumot kam |
+| 7 | Joylash haqiqiy botda hali sinalmagan (CLI tokeni egasida) | 7.7 qadamlari; birinchi joylashdan keyin Telegram ichida tekshiruv (9-boʻlim) |
 | 5 | Rus tibbiy matnining aniqligi | Rusiyzabon mutaxassis tekshiruvi (T4) |
 | 6 | Rasmiy logo va maskot yoʻq | Vaqtinchalik oʻrinbosar; chiqarishdan oldin kerak |
 
@@ -326,10 +356,10 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 
 | № | Savol | Tavsiya |
 |---|---|---|
-| 1 | Bot texnologiyasi: A yoki B (7.3)? | A: Cloudflare va TypeScript |
+| 1 | ~~Bot texnologiyasi~~ | Hal: Telegram Serverless, kod GitHub da (2026-12-10) |
 | 2 | Eslatma vaqti hamma uchun bir xilmi yoki ona tanlaydimi? | 1-versiyada 09:00; tanlash keyin |
 | 3 | Bir nechta bola kerakmi? | 1-versiyada bitta, maʼlumot tuzilmasi koʻpga tayyor |
-| 4 | Tungi rejim 1-versiyadami? | Ha: ona koʻpincha kechasi foydalanadi, Telegram mavzusiga ergashadi |
+| 4 | ~~Tungi rejim 1-versiyadami?~~ | Hal: ha (2026-12-10) |
 | 5 | 3–8 yoshda karta har kuni chiqadimi? | Har kuni, takrorlanishni kuzatib, keyin qaror |
 | 6 | Koʻp soʻraladigan 6 tashvish tartibini kim belgilaydi? | Claude taklif qiladi, egasi tasdiqlaydi, pediatr koʻradi |
 | 7 | Narsa belgilarini (taxminan 100 ta SVG) kim chizadi? | Claude shu uslubda chizadi, egasi tasdiqlaydi |
@@ -340,7 +370,8 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 | 12 | Mutaxassislar kim, tekshiruv qachon? | Pediatr birinchi: Savol va Oʻsish qizil qoidasi |
 | 13 | Maxfiylik siyosati va foydalanish shartlarini kim yozadi? | Claude qoralama yozadi, yurist koʻradi |
 | 14 | 2-versiyada qaysi qism pullik boʻladi? | Keyin hal qilinadi |
-| 15 | Ochiq chiqarishdan oldin pediatr minimal tekshiruvi (11-boʻlim, 1-xavf) | Ha |
+| 15 | ~~Ochiq chiqarishdan oldin pediatr minimal tekshiruvi~~ | Hal: kutilmaydi, ochiladi (2026-12-10). Xavf: 11-boʻlim, 1 |
+| 16 | BotFather qadamlari (7.7): bot, Serverless, CLI tokeni | Egasi bajaradi; token chatga yozilmaydi va repozitoriyga kirmaydi |
 
 ## 13. Keyingi versiyalar
 

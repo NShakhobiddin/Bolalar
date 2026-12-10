@@ -52,10 +52,13 @@ Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 ## Texnik yoʻnalish
 
 - Stek tasdiqlangan (2026-12-09): Vite + React + TypeScript, `ilova/` papkasida. Kontent JSON fayllardan.
-- Oʻz serverimiz yoʻq: bola maʼlumoti Telegram CloudStorage da, bot va eslatma serverless funksiyada. Provayder hali tanlanmagan: texnik topshiriq 7.3.
+- Oʻz serverimiz yoʻq. Platforma: Telegram Serverless (tasdiqlangan 2026-12-10). Ilova fayllari va bot kodi Telegramda joylanadi, kod GitHub da. Server kodi `ilova/tgcloud/` da, oddiy JavaScript; qoidalari: `ilova/AGENTS.md` va `ilova/docs/tgcloud-sdk.md`.
+- Bola maʼlumoti Telegram CloudStorage da turadi, bizning bazaga bormaydi. Bazada faqat eslatma uchun: tg_id, til, eslatma holati.
+- CLI tokeni (`TGCLOUD_TOKEN`, `.tgcloud/`) hech qachon repozitoriyga yoki chatga yozilmaydi.
 - Ilova `kontent/`, `dizayn/belgilar/` va `dizayn/tokens.css` ni nusxalamasdan toʻgʻridan-toʻgʻri oʻqiydi. Rang yoki matnni kodga qattiq yozma.
 - Telegram Mini Apps SDK va saqlash usulini joriy rasmiy hujjatdan tekshir, xotiradan yozma.
-- Kunlik eslatma boti 1-versiyaga kiradi (egasi aiogram 3 ni biladi).
+- Kunlik eslatma boti 1-versiyaga kiradi (Telegram Serverless: handler, vazifa va cron jadvali).
+- Tungi rejim 1-versiyada bor, Telegram mavzusiga ergashadi (tokenlar: `dizayn/tokens.css`).
 - Yengil boʻlsin: ogʻir kutubxonalar va 3D kerak emas.
 
 

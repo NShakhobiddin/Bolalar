@@ -27,6 +27,9 @@ Egasining javoblari. Tafsilot: `docs/texnik-topshiriq.md`.
 | 12 | Chiqarish | Hammaga ochiq, «Qoralama» belgisi bilan; mutaxassis tekshiruvi parallel |
 | 13 | Server | Oʻz serverimiz yoʻq: Telegram imkoniyatlari va serverless funksiya |
 | 14 | Rus matnlari | Claude tarjima qiladi, rusiyzabon mutaxassis tekshiradi |
+| 15 | Platforma (2026-12-10) | Kod GitHub da, ilova va bot Telegram Serverless da. Cloudflare va Python (aiogram) variantlari olinmadi |
+| 16 | Tungi rejim (2026-12-10) | 1-versiyada bor |
+| 17 | Ochiq chiqarish (2026-12-10) | Pediatr tekshiruvi kutilmaydi; «Qoralama» belgisi bilan ochiladi |
 
 ## Saqlanib qolgan qarorlar
 
