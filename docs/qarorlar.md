@@ -32,6 +32,7 @@ Egasining javoblari. Tafsilot: `docs/texnik-topshiriq.md`.
 | 17 | Ochiq chiqarish (2026-12-10) | Pediatr tekshiruvi kutilmaydi; «Qoralama» belgisi bilan ochiladi |
 | 18 | Nom (2026-12-10) | **Polaponim**. Ikki turda nom variantlari koʻrildi (`dizayn/ekranlar/nom-prototiplar.png`, `logo-nom-prototiplar-2.png`); «Polapon Olami» ish nomi edi |
 | 19 | Logo (2026-12-10) | Belgi «Yuz»: tuxum poʻchogʻidagi polapon yuzi. Yozuv: «polaponim» kichik harfda, i ning nuqtasi sariq (uch variantdan 2-si: `dizayn/ekranlar/polaponim-logo.png`). Fayllar: `dizayn/logo/` |
+| 20 | Sayt (2026-12-10) | GitHub Pages da: https://nshakhobiddin.github.io/Bolalar/. Brauzerda ochiladi, maʼlumot qurilmada qoladi. Telegram ichidagi Mini App esa `https://app<id>.tgcloud.ai/` dan: eslatma tugmasi va «Xato haqida xabar» endpointlari faqat shu hostda ishlaydi |
 
 ## Saqlanib qolgan qarorlar
 

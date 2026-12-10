@@ -86,6 +86,12 @@ Telegram Serverless da ishlaydi. Faqat `tgcloud/` ichidagi `.js` fayllar serverg
 
 Bot matnlari `tgcloud/lib/matnlar.js` da, chunki server `kontent/` papkasini oʻqiy olmaydi. Unda tibbiy gap yoʻq. Rus tili `YOQILGAN_TILLAR` ga `'ru'` qoʻshilganda yoqiladi.
 
+### Sayt (GitHub Pages)
+
+Manzil: https://nshakhobiddin.github.io/Bolalar/. `.github/workflows/sayt.yml` asosiy shoxga har push da yigʻib joylaydi. Bir marta kerak: GitHub → Settings → Pages → Build and deployment → Source: **GitHub Actions**, keyin Actions → «Sayt (GitHub Pages)» → Run workflow.
+
+Saytda ilova Telegramsiz ishlaydi: maʼlumot brauzerda saqlanadi, eslatma tugmasi va «Xato haqida xabar» oʻchiq. Telegram ichida Mini App `tgcloud` manzilidan ochilsin (pastda), aks holda bu ikkisi ishlamaydi.
+
 ### Joylash (egasi, bir marta)
 
 1. @BotFather: bot yaratish, keyin **Bot Settings → Serverless** ni yoqish va **CLI Access** tokenini olish. Token hech kimga va chatga yuborilmaydi.

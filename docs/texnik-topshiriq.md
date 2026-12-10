@@ -226,6 +226,7 @@ Ona (Telegram)
 ```
 
 - Kod GitHub da (`NShakhobiddin/Bolalar`). Joylash: `npm run deploy` (yigʻish va `tgcloud push`) yoki GitHub Actions.
+- Sayt GitHub Pages da ham: https://nshakhobiddin.github.io/Bolalar/ (`.github/workflows/sayt.yml`, asosiy shoxga har push da). Brauzerda Telegramsiz ishlaydi; eslatma va xato xabari u yerda oʻchiq turadi, chunki endpointlar tgcloud hostida.
 - Server kodi oddiy JavaScript modullar: `ilova/tgcloud/`. Platforma talabi: npm paketlari ishlamaydi, faqat `sdk` (baza, Bot API, vazifalar, kv). Python va aiogram bu platformada ishlamaydi.
 - Endpoint chaqiruvida `initData` ni platformaning oʻzi tekshiradi (`ctx.initData.user`), imzoni oʻzimiz tekshirmaymiz.
 - Bot Telegram CloudStorage ni oʻqiy olmaydi: u faqat Mini App ichida ishlaydi. Shuning uchun eslatma umumiy boʻladi, kartani esa ilova oʻzi hisoblaydi.

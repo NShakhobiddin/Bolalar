@@ -1,0 +1,50 @@
+# Saytni GitHub Pages ga joylash: https://<egasi>.github.io/<repozitoriy>/
+# Asosiy (default) shoxga har push da va qoʻlda («Run workflow»).
+# Bir marta kerak: Settings → Pages → Build and deployment → Source: «GitHub Actions».
+
+name: Sayt (GitHub Pages)
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  yigish:
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ilova
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ilova/package-lock.json
+      - run: npm ci
+      - name: Yigʻish (kontent tekshiruvi bilan)
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ilova/dist
+
+  joylash:
+    needs: yigish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.joylash.outputs.page_url }}
+    steps:
+      - id: joylash
+        uses: actions/deploy-pages@v4

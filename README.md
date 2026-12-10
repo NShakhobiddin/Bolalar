@@ -2,7 +2,9 @@
 
 Onalar uchun bola rivojlanishi boʻyicha Telegram Mini App loyihasi (0–8 yosh).
 
-Ichida: bilim bazasi v0.3, tanlangan konsepsiya, dizayn tokenlari va belgilari, ekran rasmlari, qarorlar tarixi va ilova kodi (1-bosqich: «Bugun» ekrani).
+Sayt: https://nshakhobiddin.github.io/Bolalar/ (qoralama, matnlarni mutaxassis hali tekshirmagan).
+
+Ichida: bilim bazasi v0.3, tanlangan konsepsiya, dizayn tokenlari va belgilari, ekran rasmlari, qarorlar tarixi, ilova («Bugun», «Savol», «Oʻsish») va bot kodi.
 
 Claude Code bilan boshlash: `BOSHLASH.md`.
 
