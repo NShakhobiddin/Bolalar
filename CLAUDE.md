@@ -53,7 +53,7 @@ Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 ## Texnik yoʻnalish
 
 - Stek tasdiqlangan (2026-12-09): Vite + React + TypeScript, `ilova/` papkasida. Kontent JSON fayllardan.
-- Oʻz serverimiz yoʻq. Platforma: Telegram Serverless (tasdiqlangan 2026-12-10). Bot kodi va endpointlar Telegramda, kod GitHub da. Sayt GitHub Pages da: https://nshakhobiddin.github.io/Bolalar/ (egasi, 2026-12-10); Telegram ichidagi Mini App tgcloud manzilidan ochiladi, chunki endpointlar faqat shu hostda. Server kodi `ilova/tgcloud/` da, oddiy JavaScript; qoidalari: `ilova/AGENTS.md` va `ilova/docs/tgcloud-sdk.md`.
+- Oʻz serverimiz yoʻq. Platforma: Telegram Serverless (tasdiqlangan 2026-12-10). Bot kodi va endpointlar Telegramda, kod GitHub da. Sayt GitHub Pages da: https://nshakhobiddin.github.io/Bolalar/ (egasi, 2026-12-10); Telegram ichidagi Mini App tgcloud manzilidan ochiladi, chunki endpointlar faqat shu hostda: https://app9185021642.tgcloud.ai/ (birinchi joylash 2026-12-10, GitHub Actions orqali). Server kodi `ilova/tgcloud/` da, oddiy JavaScript; qoidalari: `ilova/AGENTS.md` va `ilova/docs/tgcloud-sdk.md`.
 - Bola maʼlumoti Telegram CloudStorage da turadi, bizning bazaga bormaydi. Bazada faqat eslatma uchun: tg_id, til, eslatma holati.
 - CLI tokeni (`TGCLOUD_TOKEN`, `.tgcloud/`) hech qachon repozitoriyga yoki chatga yozilmaydi.
 - Ilova `kontent/`, `dizayn/belgilar/` va `dizayn/tokens.css` ni nusxalamasdan toʻgʻridan-toʻgʻri oʻqiydi. Rang yoki matnni kodga qattiq yozma.

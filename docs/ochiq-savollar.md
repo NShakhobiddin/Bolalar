@@ -29,7 +29,7 @@ Asosiy roʻyxat endi texnik topshiriqda: `docs/texnik-topshiriq.md`, 12-boʻlim 
 | 3 | Nom: Polaponim, bot: @polaponim_bot. Qolgani: tovar belgisi boʻshligini tekshirish | Egasi, TZ 12.9 |
 | 4 | Logo tayyor (`dizayn/logo/`). Qolgani: rasmiy maskot; belgi hozir vaqtinchalik polapon rasmidan chizilgan | Egasi, TZ 12.8 |
 | 8 | Mutaxassislar: pediatr, bolalar psixologi, logoped, rusiyzabon muharrir | TZ 12.12 |
-| 12 | Haqiqiy telefonda va Telegram ichida sinash | TZ 10, 6-bosqich |
+| 12 | Haqiqiy telefonda va Telegram ichida sinash. Bot joylandi (2026-12-10): https://app9185021642.tgcloud.ai/; qolgani egasida: `/admin`, `/url`, BotFather da Main Mini App, keyin sinov | TZ 10, 6-bosqich |
 | 18 | BotFather qadamlari: bot yaratish, Serverless ni yoqish, CLI tokeni, Mini App manzili | TZ 7.7, egasi |
 | 19 | «Oʻsish» savollari: 319 koʻnikmadan 200 tasi «Ha / Hali yoʻq» savoliga aylantirildi, kuzatib boʻlmaydiganlari (masalan refleks, «oʻzini tanishi», «koʻproq tushunadi») savolsiz qoldirildi. Tanlovni mutaxassis koʻrishi kerak | Pediatr |
 | 22 | Rus matnini rusiyzabon mutaxassis tekshiradi: atamalar, moslashtirilgan misollar va qisqartirilgan joylar roʻyxati `docs/rus-tarjima-izohlari.md` da | Rusiyzabon muharrir, logoped |

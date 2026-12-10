@@ -109,7 +109,9 @@ Saytda ilova Telegramsiz ishlaydi: maʼlumot brauzerda saqlanadi, eslatma tugmas
 5. Tekshirish: `/start`, «Ha», profilda eslatma tugmasi, «Xato haqida xabar», `/stat`. Eslatmani darhol sinash: `npx tgcloud run tasks/eslatma '{ majburiy: true }'`.
 6. Kompyutersiz yoʻl (2-qadam oʻrniga): GitHub → Settings → Secrets and variables → Actions → New repository secret, nomi `TGCLOUD_TOKEN`, qiymati CLI tokeni. Keyin Actions → «Tekshirish va joylash» → Run workflow; ilova manzili ish natijasi sahifasida (Summary) chiqadi. Shundan keyin asosiy tarmoqqa har push avtomatik joylanadi: `.github/workflows/joylash.yml`. Bot tokeni GitHub ga ham qoʻyilmaydi.
 
+Birinchi joylash: 2026-12-10, GitHub Actions orqali. Ilova manzili: https://app9185021642.tgcloud.ai/ (baza jadvali `obunachilar` va `kunlik-eslatma` jadvali yaratildi).
+
 ## Hali yoʻq
 
-- Botni Telegramga joylash (egasining qadamlari, yuqorida). Joylanmaguncha profildagi eslatma tugmasi va «Xato haqida xabar» oʻchiq turadi.
+- Joylashdan keyingi egasi qadamlari (yuqorida, 3–5): `/admin`, `/url`, Main Mini App, Telegram ichida sinov.
 - Avtomatik testlar (yosh hisobi, karta tanlovi, natija qoidasi, qidiruv).
