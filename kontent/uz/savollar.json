@@ -1,0 +1,677 @@
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "p_sariq": {
+   "manba_maydon": "kutubxona/muammolar.json: p_sariq",
+   "tartib": 7,
+   "yorliq": "Sariqlik",
+   "belgi": "chaqaloq",
+   "sinonimlar": ["sargʻaygan", "terisi sariq", "koʻzi sariq", "sargʻayib qoldi", "sariq kasal", "желтуха", "желтушка"],
+   "holat_rangi": "yashil",
+   "holat_matni": "Koʻpincha zararsiz",
+   "javob": "Koʻp chaqaloqlarda yengil sargʻayish boʻladi va zararsiz oʻtadi.",
+   "nima_qilay": [
+    { "matn": "Kunduzgi yorugʻlikda teri va koʻz oqini tekshirib turing.", "manba_maydon": "kutubxona/mashgulotlar.json: m_isitma" }
+   ]
+  },
+  "p_vazn": {
+   "manba_maydon": "kutubxona/muammolar.json: p_vazn",
+   "tartib": 13,
+   "yorliq": "Vazn yoʻqotdi",
+   "belgi": "vazn",
+   "sinonimlar": ["vazn tashladi", "ozib ketdi", "vazni kamaydi", "vazn olmayapti", "ogʻirligi tushdi", "потеря веса", "вес"],
+   "holat_rangi": "yashil",
+   "holat_matni": "Dastlabki kunlarda odatiy",
+   "javob": "Dastlabki kunlarda hamma chaqaloq vazn yoʻqotadi, taxminan 2 haftada tiklanadi.",
+   "nima_qilay": [
+    { "matn": "Ochlik belgilarini koʻrganda kutmasdan ovqatlantiring.", "manba_maydon": "kutubxona/mashgulotlar.json: t_ovqat0" },
+    { "matn": "4–5-kundan hoʻl tagliqlarni sanang: sutkasiga 6 va undan koʻp kerak.", "manba_maydon": "kutubxona/mashgulotlar.json: t_ovqat0" }
+   ]
+  },
+  "p_isitma3": {
+   "manba_maydon": "kutubxona/muammolar.json: p_isitma3",
+   "tartib": 6,
+   "yorliq": "3 oygacha isitma",
+   "belgi": "isitma",
+   "sinonimlar": ["isitma", "harorat", "issigʻi chiqdi", "temperatura", "chaqaloq isitmasi", "температура", "жар"],
+   "holat_rangi": "qizil",
+   "holat_matni": "Kutmasdan shifokorga",
+   "javob": "Bu yoshda isitma jiddiy infeksiya belgisi boʻlishi mumkin.",
+   "nima_qilay": [
+    { "matn": "Raqamli termometrni tayyor tuting.", "manba_maydon": "kutubxona/mashgulotlar.json: m_isitma" }
+   ]
+  },
+  "p_kozqiy": {
+   "manba_maydon": "kutubxona/muammolar.json: p_kozqiy",
+   "tartib": 34,
+   "yorliq": "Koʻzi qiyshayadi",
+   "belgi": "koz",
+   "sinonimlar": ["gʻilay", "koʻzi qiyshiq", "koʻzi chetga qaraydi", "koʻzi gʻilaylashadi", "koʻzlari bir tomonga qaramaydi", "косоглазие", "косит"],
+   "holat_rangi": "yashil",
+   "holat_matni": "Dastlabki 2 oyda meʼyor",
+   "javob": "Dastlabki 2 oyda koʻzlar baʼzan qiyshayishi yoki chetga surilishi meʼyor.",
+   "nima_qilay": []
+  },
+  "p_ona": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ona",
+   "tartib": 12,
+   "yorliq": "Kayfiyatim tushgan",
+   "belgi": "ona",
+   "sinonimlar": ["kayfiyat yoʻq", "yigʻlagim keladi", "charchadim", "tushkunlik", "tugʻruqdan keyingi depressiya", "depressiya", "послеродовая депрессия", "депрессия"],
+   "holat_rangi": "sariq",
+   "holat_matni": "2 haftadan oshsa shifokorga",
+   "javob": "Koʻpchilik onalarda dastlabki haftalarda kayfiyat yengil tushadi va 2 hafta ichida oʻtadi.",
+   "nima_qilay": [
+    { "matn": "Oila aʼzolari tunda navbat olsin, siz dam oling.", "manba_maydon": "kutubxona/mashgulotlar.json: m_ona" }
+   ]
+  },
+  "p_kolika": {
+   "manba_maydon": "kutubxona/muammolar.json: p_kolika",
+   "tartib": 5,
+   "yorliq": "Koʻp yigʻlaydi",
+   "belgi": "yigi",
+   "sinonimlar": ["kolika", "kechqurun yigʻlaydi", "toʻxtamay yigʻlaydi", "qorni ogʻriydi", "sanchiq", "injiq", "колики", "плачет"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, kerak boʻlsa shifokorga",
+   "javob": "Kunlik injiqlik 6 haftada kuniga ~3 soatgacha yetadi, 3–4 oyda 1–2 soatga tushadi.",
+   "nima_qilay": [
+    { "matn": "Bagʻringizga bosib, sekin tebrating.", "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch" },
+    { "matn": "Mayin ovozda gapiring yoki alla ayting.", "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch" },
+    { "matn": "Charchasangiz, chaqaloqni xavfsiz joyga chalqancha yotqizing. Hech qachon silkitmang.", "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch" }
+   ]
+  },
+  "p_hushyor": {
+   "manba_maydon": "kutubxona/muammolar.json: p_hushyor",
+   "tartib": 14,
+   "yorliq": "Koʻp uxlaydi",
+   "belgi": "uyqu",
+   "sinonimlar": ["faqat uxlaydi", "uygʻonmaydi", "kam uygʻoq", "sust", "menga qaramaydi", "много спит", "сонный"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, kerak boʻlsa shifokorga",
+   "javob": "Dastlab chaqaloq asosan ovqatlanadi, uxlaydi va yigʻlaydi; birinchi oy oxirida ancha hushyor boʻladi.",
+   "nima_qilay": [
+    { "matn": "Tagliq almashtirganda, ovqatlantirganda koʻziga qarab gapiring.", "manba_maydon": "kutubxona/mashgulotlar.json: j_parvarish" }
+   ]
+  },
+  "p_jilmay": {
+   "manba_maydon": "kutubxona/muammolar.json: p_jilmay",
+   "tartib": 30,
+   "yorliq": "Jilmaymaydi",
+   "belgi": "chaqaloq",
+   "sinonimlar": ["kulmaydi", "yuzimga qaramaydi", "koʻzimga qaramaydi", "eʼtibor bermaydi", "tabassum qilmaydi", "не улыбается"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, shifokorga ayting",
+   "javob": "Chaqaloq 2 oyda yuzingizga qaraydi va javoban jilmayadi, 4 oyda eʼtiboringizni oʻzi tortadi.",
+   "nima_qilay": [
+    { "matn": "Yuzma-yuz jilmaying va kuting.", "manba_maydon": "kutubxona/mashgulotlar.json: q_jilmay" },
+    { "matn": "Jilmaysa, ovoz va jilmayish bilan javob bering.", "manba_maydon": "kutubxona/mashgulotlar.json: q_jilmay" },
+    { "matn": "Koʻziga qarab gapiring.", "manba_maydon": "kutubxona/mashgulotlar.json: j_parvarish" }
+   ]
+  },
+  "p_eshitish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_eshitish",
+   "tartib": 31,
+   "yorliq": "Tovushga javob bermaydi",
+   "belgi": "quloq",
+   "sinonimlar": ["eshitmaydi", "ovozga qaramaydi", "tovushdan choʻchimaydi", "qulogʻi eshitmaydi", "kar", "не слышит", "слух"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, shifokorga ayting",
+   "javob": "Chaqaloq 2 oyda baland tovushga javob beradi, 4 oyda ovozingiz kelgan tomonga oʻgiriladi.",
+   "nima_qilay": [
+    { "matn": "Alla ayting, qanday javob berishini kuzating.", "manba_maydon": "kutubxona/mashgulotlar.json: a_alla" }
+   ]
+  },
+  "p_refleks": {
+   "manba_maydon": "kutubxona/muammolar.json: p_refleks",
+   "tartib": 47,
+   "yorliq": "Refleksi yoʻqolmadi",
+   "belgi": "chaqaloq",
+   "sinonimlar": ["refleks", "reflekslar", "choʻchib tushadi", "seskanadi", "qoʻllarini yoyadi", "рефлексы", "рефлекс моро"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, shifokorga koʻrsating",
+   "javob": "Har bir refleks maʼlum yoshda yoʻqoladi.",
+   "nima_qilay": [
+    { "matn": "Reflekslar qachon yoʻqolishini kuzatib boring.", "manba_maydon": "kutubxona/mashgulotlar.json: t_refleks" }
+   ]
+  },
+  "p_isitma": {
+   "manba_maydon": "kutubxona/muammolar.json: p_isitma",
+   "tartib": 4,
+   "yorliq": "Isitma",
+   "belgi": "isitma",
+   "sinonimlar": ["harorat", "issigʻi chiqdi", "temperatura", "isitmalayapti", "qizib ketdi", "температура", "жар"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, shifokorga xabar bering",
+   "javob": "Isitma — tana infeksiyaga qarshi kurashayotganining belgisi.",
+   "nima_qilay": []
+  },
+  "p_tish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tish",
+   "tartib": 10,
+   "yorliq": "Tishi chiqyapti",
+   "belgi": "tish",
+   "sinonimlar": ["tish chiqishi", "milki shishgan", "soʻlagi oqadi", "hamma narsani tishlaydi", "tish chiqaryapti", "зубы", "режутся зубки"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, kerak boʻlsa shifokorga",
+   "javob": "Tish chiqayotganda yengil injiqlik, koʻp soʻlak, qattiq narsani tishlash istagi va milk shishishi boʻladi.",
+   "nima_qilay": []
+  },
+  "p_emakla": {
+   "manba_maydon": "kutubxona/muammolar.json: p_emakla",
+   "tartib": 21,
+   "yorliq": "Emaklamaydi",
+   "belgi": "harakat",
+   "sinonimlar": ["emaklamayapti", "sudralmaydi", "oʻrmalamaydi", "polda yurmaydi", "hali emaklamadi", "не ползает"],
+   "holat_rangi": "yashil",
+   "holat_matni": "Bu ham meʼyor",
+   "javob": "Ayrim sogʻlom bolalar umuman emaklamaydi, bu meʼyor.",
+   "nima_qilay": [
+    { "matn": "Oʻyinchoqni sal uzoqroqqa qoʻying, unga yetishga undang.", "manba_maydon": "kutubxona/mashgulotlar.json: t_emakla" },
+    { "matn": "Har kuni bir necha marta polda oʻynashga joy bering.", "manba_maydon": "kutubxona/mashgulotlar.json: t_pol" }
+   ]
+  },
+  "p_ovqatrad": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ovqatrad",
+   "tartib": 2,
+   "yorliq": "Yangi ovqatni yemaydi",
+   "belgi": "ovqat",
+   "sinonimlar": ["ovqat yemaydi", "ishtahasi yoʻq", "tanlab yeydi", "injiq yeydi", "yangi taomni yemaydi", "не ест", "малоежка"],
+   "holat_rangi": "yashil",
+   "holat_matni": "Bu odatiy holat",
+   "javob": "Yangi ovqatni bir necha marta rad etish odatiy.",
+   "nima_qilay": [
+    { "matn": "Rad etsa ham, keyingi kunlari yana taklif qiling.", "manba_maydon": "kutubxona/mashgulotlar.json: t_barmoqovqat" }
+   ]
+  },
+  "p_bogilish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_bogilish",
+   "tartib": 35,
+   "yorliq": "Boʻgʻilish xavfi",
+   "belgi": "nafas",
+   "sinonimlar": ["tiqilib qoldi", "boʻgʻilib qoldi", "qalqib ketdi", "tomogʻiga tiqildi", "nafas ololmayapti", "подавился", "удушье"],
+   "holat_rangi": "qizil",
+   "holat_matni": "Xavfli, darhol tez yordam",
+   "javob": "Boʻgʻilish 5 yoshgacha, ayniqsa 1 yoshgacha bolalar uchun eng xavfli.",
+   "nima_qilay": [
+    { "matn": "Butun uzum, yongʻoq, xom sabzini bermang yoki juda mayda toʻgʻrang.", "manba_maydon": "kutubxona/mashgulotlar.json: m_bogilish" },
+    { "matn": "Tanga, shar, mayda qismli oʻyinchoqni qoʻl yetmas joyga olib qoʻying.", "manba_maydon": "kutubxona/mashgulotlar.json: m_bogilish" },
+    { "matn": "Ovqat paytida bola oʻtirsin, siz kuzatib turing.", "manba_maydon": "kutubxona/mashgulotlar.json: m_bogilish" }
+   ]
+  },
+  "p_ajralish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ajralish",
+   "tartib": 22,
+   "yorliq": "Mendan ajralmaydi",
+   "belgi": "qorquv",
+   "sinonimlar": ["begonalardan qoʻrqadi", "ketsam yigʻlaydi", "yopishib oladi", "qoʻldan tushmaydi", "bogʻchada yigʻlaydi", "ajralish", "боится чужих", "не отпускает"],
+   "holat_rangi": "yashil",
+   "holat_matni": "Bu meʼyoriy holat",
+   "javob": "9 oyda begonalardan uyalish, siz ketganda yigʻlash meʼyoriy; 3 yoshda 10 daqiqada tinchlanadi.",
+   "nima_qilay": [
+    { "matn": "Qisqa va quvnoq xayrlashing; aldab, bildirmay ketmang.", "manba_maydon": "kutubxona/mashgulotlar.json: q_xayr" },
+    { "matn": "Qaytib kelishingizni ayting.", "manba_maydon": "kutubxona/mashgulotlar.json: q_xayr" },
+    { "matn": "Qaytgach, quchoqlab tinchlantiring.", "manba_maydon": "kutubxona/mashgulotlar.json: q_xayr" }
+   ]
+  },
+  "p_ism": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ism",
+   "tartib": 32,
+   "yorliq": "Ismiga qaramaydi",
+   "belgi": "quloq",
+   "sinonimlar": ["chaqirsam qaramaydi", "ismini bilmaydi", "eʼtibor bermaydi", "javob bermaydi", "chaqirsam eshitmaydi", "не откликается"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, shifokorga ayting",
+   "javob": "Ismini aytganda qarash — 9 oylikda kutiladigan koʻnikma.",
+   "nima_qilay": [
+    { "matn": "Oʻyin paytida ismini aytib chaqiring.", "manba_maydon": "kutubxona/mashgulotlar.json: j_ism" },
+    { "matn": "Qarasa, jilmayib, quvonch bilan javob bering.", "manba_maydon": "kutubxona/mashgulotlar.json: j_ism" },
+    { "matn": "Turli tomondan, turli masofadan chaqiring.", "manba_maydon": "kutubxona/mashgulotlar.json: j_ism" }
+   ]
+  },
+  "p_ikkitil": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ikkitil",
+   "tartib": 28,
+   "yorliq": "Ikki tilda gaplashamiz",
+   "belgi": "nutq",
+   "sinonimlar": ["ikki til", "ikki tilli", "ruscha va oʻzbekcha", "tillarni aralashtiradi", "bilingv", "билингв", "два языка"],
+   "holat_rangi": "yashil",
+   "holat_matni": "Nutqni kechiktirmaydi",
+   "javob": "Ikki tillilik nutqni kechiktirmaydi.",
+   "nima_qilay": [
+    { "matn": "Har bir tilda bolaga koʻp va sifatli nutq eshittiring.", "manba_maydon": "kutubxona/muammolar.json: p_ikkitil.izoh" }
+   ]
+  },
+  "p_autizm": {
+   "manba_maydon": "kutubxona/muammolar.json: p_autizm",
+   "tartib": 33,
+   "yorliq": "Barmoq bilan koʻrsatmaydi",
+   "belgi": "diqqat",
+   "sinonimlar": ["autizm", "koʻzga qaramaydi", "barmogʻi bilan koʻrsatmaydi", "oʻz olamida", "muloqot qilmaydi", "аутизм", "рас"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, skrining soʻrang",
+   "javob": "Bola 9 oyda ismiga qaraydi, 15 oyda barmogʻi bilan soʻraydi, 18 oyda qiziq narsani koʻrsatadi.",
+   "nima_qilay": [
+    { "matn": "Oʻyin paytida ismini aytib chaqiring.", "manba_maydon": "kutubxona/mashgulotlar.json: j_ism" },
+    { "matn": "Bola koʻrsatgan narsaga siz ham qarang va nomlang.", "manba_maydon": "kutubxona/mashgulotlar.json: a_nomla" }
+   ]
+  },
+  "p_soz12": {
+   "manba_maydon": "kutubxona/muammolar.json: p_soz12",
+   "tartib": 9,
+   "yorliq": "Hali soʻz aytmaydi",
+   "belgi": "nutq",
+   "sinonimlar": ["gapirmaydi", "soʻz aytmaydi", "faqat mama deydi", "tili chiqmagan", "hali gapirmayapti", "не говорит", "первые слова"],
+   "holat_rangi": "yashil",
+   "holat_matni": "Bu yoshda odatiy",
+   "javob": "12 oyda «mama», «dada»dan boshqa soʻz boʻlmasligi odatiy; 1–2 soʻz 15 oyga kelib kutiladi.",
+   "nima_qilay": [
+    { "matn": "Bola qaragan narsani aniq va qisqa nomlang.", "manba_maydon": "kutubxona/mashgulotlar.json: a_nomla" },
+    { "matn": "Kitobdagi rasmni koʻrsatib nomlang.", "manba_maydon": "kutubxona/mashgulotlar.json: a_kitob12" },
+    { "matn": "«Xayr» deb qoʻl silkitishni koʻrsating.", "manba_maydon": "kutubxona/mashgulotlar.json: a_imo" }
+   ]
+  },
+  "p_yurish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_yurish",
+   "tartib": 8,
+   "yorliq": "Hali yurmaydi",
+   "belgi": "yurish",
+   "sinonimlar": ["yurmaydi", "yurmayapti", "qadam tashlamaydi", "kech yuryapti", "oyoqqa turmaydi", "не ходит"],
+   "holat_rangi": "yashil",
+   "holat_matni": "17,6 oygacha meʼyor",
+   "javob": "Bola 8,2–17,6 oy oraligʻida mustaqil yura boshlashi meʼyor.",
+   "nima_qilay": [
+    { "matn": "Bola turib olgach, itariladigan oʻyinchoq bering.", "manba_maydon": "kutubxona/mashgulotlar.json: t_itar" },
+    { "matn": "Yoʻlni boʻsh va xavfsiz qiling.", "manba_maydon": "kutubxona/mashgulotlar.json: t_itar" },
+    { "matn": "Yurgich (xodunok) ishlatmang.", "manba_maydon": "kutubxona/mashgulotlar.json: t_itar" }
+   ]
+  },
+  "p_nutq": {
+   "manba_maydon": "kutubxona/muammolar.json: p_nutq",
+   "tartib": 1,
+   "yorliq": "Gapirmaydi",
+   "belgi": "nutq",
+   "sinonimlar": ["kam gapiradi", "tili chiqmadi", "kech gapiryapti", "nutqi kechikkan", "soʻzlamaydi", "gapirmayapti", "не говорит", "зрр"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Shifokor bilan gaplashing",
+   "javob": "Har yoshning oʻz nutq koʻnikmalari bor, ularni kuzatuv varaqasidan tekshiring.",
+   "nima_qilay": [
+    { "matn": "Kundalik ishlarni sharhlab boring: «Endi qoʻlni yuvamiz».", "manba_maydon": "kutubxona/mashgulotlar.json: a_nomla" },
+    { "matn": "Bitta soʻz aytsa, kengaytiring: «Sut» — «Sut ichamiz».", "manba_maydon": "kutubxona/mashgulotlar.json: a_kengaytir" },
+    { "matn": "Notoʻgʻri aytsa, tuzatmasdan toʻgʻri shaklda qaytaring.", "manba_maydon": "kutubxona/mashgulotlar.json: a_togri" }
+   ]
+  },
+  "p_tantrum": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tantrum",
+   "tartib": 3,
+   "yorliq": "Jahl qiladi",
+   "belgi": "jahl",
+   "sinonimlar": ["tantrum", "injiqlik", "baqiradi", "yerga yotib oladi", "истерика"],
+   "holat_rangi": "yashil",
+   "holat_matni": "Bu yoshda odatiy",
+   "javob": "Jahl 2–15 daqiqa davom etadi, 3 yoshdan keyin kamayadi.",
+   "nima_qilay": [
+    { "matn": "Xotirjam turing, bolaning xavfsizligini taʼminlang.", "manba_maydon": "kutubxona/mashgulotlar.json: q_jahl" },
+    { "matn": "Jahl orqali xohlaganini bermang, tinchlangach quchoqlang.", "manba_maydon": "kutubxona/mashgulotlar.json: q_jahl" },
+    { "matn": "Yaxshi xulqini darhol maqtang.", "manba_maydon": "kutubxona/mashgulotlar.json: q_maqta" }
+   ]
+  },
+  "p_hojat": {
+   "manba_maydon": "kutubxona/muammolar.json: p_hojat",
+   "tartib": 11,
+   "yorliq": "Tuvakka oʻrganmadi",
+   "belgi": "hojat",
+   "sinonimlar": ["tuvak", "gorshok", "hojatxona", "tuvakka oʻtirmaydi", "taglikdan chiqmaydi", "pampers", "горшок", "туалет"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, kerak boʻlsa shifokorga",
+   "javob": "Hojatxonaga tayyorlik 18–30 oyda paydo boʻladi; AQShda koʻpchilik bolalar 4 yoshgacha oʻrganadi.",
+   "nima_qilay": [
+    { "matn": "Tayyorlik belgilarini kuzating: 2 soat quruq turadi, hojatini sezdiradi.", "manba_maydon": "kutubxona/mashgulotlar.json: j_hojat" },
+    { "matn": "Majburlamang, ijobiy soʻzlar ishlating.", "manba_maydon": "kutubxona/mashgulotlar.json: j_hojat" },
+    { "matn": "Oʻzingiz namuna boʻling.", "manba_maydon": "kutubxona/mashgulotlar.json: j_hojat" }
+   ]
+  },
+  "p_ekran": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ekran",
+   "tartib": 15,
+   "yorliq": "Telefon koʻp koʻradi",
+   "belgi": "ekran",
+   "sinonimlar": ["telefon", "multfilm", "multik", "planshet", "televizor", "ekran", "гаджеты", "мультики"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Cheklash tavsiya etiladi",
+   "javob": "18 oygacha ekran tavsiya etilmaydi; 2 yoshdan kuniga koʻpi bilan 1 soat.",
+   "nima_qilay": [
+    { "matn": "18 oygacha ekran bermang, yaqinlar bilan video qoʻngʻiroqdan tashqari.", "manba_maydon": "kutubxona/mashgulotlar.json: m_ekran0" },
+    { "matn": "Yigʻini ekran bilan toʻxtatmang.", "manba_maydon": "kutubxona/mashgulotlar.json: m_ekran0" },
+    { "matn": "Bola oldida oʻz telefon vaqtingizni ham kamaytiring.", "manba_maydon": "kutubxona/mashgulotlar.json: m_ekran0" }
+   ]
+  },
+  "p_enurez": {
+   "manba_maydon": "kutubxona/muammolar.json: p_enurez",
+   "tartib": 29,
+   "yorliq": "Kechasi siyib qoʻyadi",
+   "belgi": "hojat",
+   "sinonimlar": ["enurez", "oʻringa siyadi", "kechasi siyadi", "tagini hoʻllaydi", "uyqusida siyadi", "энурез", "писается"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Koʻp uchraydi, kuzatib boring",
+   "javob": "Juda koʻp uchraydi: 5 yoshda taxminan 6 boladan 1 tasida. Bola ataylab qilmaydi.",
+   "nima_qilay": [
+    { "matn": "Jazolamang, uyaltirmang.", "manba_maydon": "kutubxona/muammolar.json: p_enurez.izoh" },
+    { "matn": "Kechqurun koʻp suyuqlikni cheklang.", "manba_maydon": "kutubxona/muammolar.json: p_enurez.izoh" },
+    { "matn": "Yotishdan oldin hojatxonaga yuboring.", "manba_maydon": "kutubxona/muammolar.json: p_enurez.izoh" }
+   ]
+  },
+  "p_enkoprez": {
+   "manba_maydon": "kutubxona/muammolar.json: p_enkoprez",
+   "tartib": 38,
+   "yorliq": "Ishtonini bulgʻaydi",
+   "belgi": "hojat",
+   "sinonimlar": ["ich qotishi", "ichi qotadi", "qabziyat", "ishtoniga qilib qoʻyadi", "enkoprez", "запор", "энкопрез"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, shifokorga ayting",
+   "javob": "4 yoshdan keyin ichki kiyimga najas tushishi koʻpincha surunkali ich qotishidan; bola koʻpincha sezmaydi.",
+   "nima_qilay": [
+    { "matn": "Meva, sabzavot, butun don va suv bering.", "manba_maydon": "kutubxona/muammolar.json: p_enkoprez.izoh" },
+    { "matn": "Ovqatdan keyin hojatxonada qisqa oʻtirishga odatlantiring.", "manba_maydon": "kutubxona/muammolar.json: p_enkoprez.izoh" },
+    { "matn": "Jazolamang.", "manba_maydon": "kutubxona/muammolar.json: p_enkoprez.izoh" }
+   ]
+  },
+  "p_xurrak": {
+   "manba_maydon": "kutubxona/muammolar.json: p_xurrak",
+   "tartib": 41,
+   "yorliq": "Xurrak otadi",
+   "belgi": "nafas",
+   "sinonimlar": ["xurrak", "xurrak tortadi", "ogʻzi ochiq uxlaydi", "uyquda nafasi toʻxtaydi", "adenoid", "храп", "аденоиды"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Eʼtibor bering, shifokorga ayting",
+   "javob": "Muntazam xurrak — eʼtibor beriladigan belgi; sababi kattalashgan bodomcha, adenoid yoki semizlik boʻlishi mumkin.",
+   "nima_qilay": []
+  },
+  "p_barmoq": {
+   "manba_maydon": "kutubxona/muammolar.json: p_barmoq",
+   "tartib": 40,
+   "yorliq": "Barmogʻini soʻradi",
+   "belgi": "tish",
+   "sinonimlar": ["barmoq soʻradi", "barmoq soʻrish", "bosh barmogʻini soʻradi", "qoʻlini ogʻziga soladi", "сосет палец"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, kerak boʻlsa stomatologga",
+   "javob": "Koʻpchilik bolalar 2–4 yoshda oʻzi tashlaydi; 4 yoshlilarning qariyb yarmi hali soʻrishi mumkin.",
+   "nima_qilay": [
+    { "matn": "Jazolamang.", "manba_maydon": "kutubxona/muammolar.json: p_barmoq.izoh" },
+    { "matn": "Sababini toping (zerikish, xavotir) va maqtang.", "manba_maydon": "kutubxona/muammolar.json: p_barmoq.izoh" }
+   ]
+  },
+  "p_balogat": {
+   "manba_maydon": "kutubxona/muammolar.json: p_balogat",
+   "tartib": 48,
+   "yorliq": "Erta balogʻat belgilari",
+   "belgi": "osish",
+   "sinonimlar": ["balogʻat", "erta yetilish", "koʻkragi oʻsyapti", "tuk chiqdi", "tez oʻsyapti", "раннее созревание", "половое созревание"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, shifokorga ayting",
+   "javob": "Balogʻat odatda qizlarda 8–13, oʻgʻil bolalarda 9–14 yoshda boshlanadi.",
+   "nima_qilay": []
+  },
+  "p_vazn_bmi": {
+   "manba_maydon": "kutubxona/muammolar.json: p_vazn_bmi",
+   "tartib": 36,
+   "yorliq": "Ozgʻin yoki toʻla",
+   "belgi": "vazn",
+   "sinonimlar": ["semiz", "ortiqcha vazn", "ozgʻin", "oriq", "vazni kam", "semirib ketdi", "ожирение", "худой"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, shifokorga ayting",
+   "javob": "Vazn boʻy va yoshga nisbatan baholanadi.",
+   "nima_qilay": [
+    { "matn": "Butun oila uchun sogʻlom ovqat, faollik, uyquni yoʻlga qoʻying.", "manba_maydon": "kutubxona/muammolar.json: p_vazn_bmi.izoh" },
+    { "matn": "Ekranni cheklang.", "manba_maydon": "kutubxona/muammolar.json: p_vazn_bmi.izoh" },
+    { "matn": "Bolaga parhez qoʻymang, vazni haqida uyaltirmang.", "manba_maydon": "kutubxona/muammolar.json: p_vazn_bmi.izoh" }
+   ]
+  },
+  "p_korish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_korish",
+   "tartib": 39,
+   "yorliq": "Yaxshi koʻrmaydi",
+   "belgi": "koz",
+   "sinonimlar": ["koʻzi xira", "koʻzini qisib qaraydi", "kitobni yaqin tutadi", "koʻzoynak", "koʻrishi past", "зрение", "близорукость"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Koʻz shifokoriga koʻrsating",
+   "javob": "Koʻp bolalar yomon koʻrishini aytmaydi.",
+   "nima_qilay": [
+    { "matn": "3–5 yoshda har yili, keyin 6 va 8 yoshda tekshirtiring.", "manba_maydon": "kutubxona/muammolar.json: p_korish.izoh" },
+    { "matn": "Ochiq havoda koʻproq vaqt oʻtkazishiga imkon bering.", "manba_maydon": "kutubxona/muammolar.json: p_korish.izoh" }
+   ]
+  },
+  "p_eshitish2": {
+   "manba_maydon": "kutubxona/muammolar.json: p_eshitish2",
+   "tartib": 42,
+   "yorliq": "Yaxshi eshitmaydi",
+   "belgi": "quloq",
+   "sinonimlar": ["eshitmaydi", "qayta soʻraydi", "qulogʻi ogʻir", "televizorni baland qoʻyadi", "eshitishi past", "слух", "не слышит"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Eshitishini tekshirtiring",
+   "javob": "Nutq yoki oʻqishdagi orqada qolish baʼzan eshitish muammosidan boʻladi.",
+   "nima_qilay": [
+    { "matn": "4, 5, 6 va 8 yoshda eshitishini tekshirtiring.", "manba_maydon": "kutubxona/muammolar.json: p_eshitish2.izoh" }
+   ]
+  },
+  "p_duduq": {
+   "manba_maydon": "kutubxona/muammolar.json: p_duduq",
+   "tartib": 24,
+   "yorliq": "Duduqlanadi",
+   "belgi": "nutq",
+   "sinonimlar": ["duduq", "duduqlanish", "tutilib gapiradi", "soʻzni takrorlaydi", "tili tutiladi", "заикание", "заикается"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, kerak boʻlsa logopedga",
+   "javob": "Duduqlanish koʻpincha 2–6 yoshda boshlanadi; koʻpchilikda 1–2 yilda oʻz-oʻzidan oʻtadi. Ota-ona sababchi emas.",
+   "nima_qilay": [
+    { "matn": "Sekin, xotirjam gapiring.", "manba_maydon": "kutubxona/muammolar.json: p_duduq.izoh" },
+    { "matn": "Bolaning gapini boʻlmang va tugatib bermang.", "manba_maydon": "kutubxona/muammolar.json: p_duduq.izoh" },
+    { "matn": "«Sekin gapir» demang.", "manba_maydon": "kutubxona/muammolar.json: p_duduq.izoh" }
+   ]
+  },
+  "p_talaffuz": {
+   "manba_maydon": "kutubxona/muammolar.json: p_talaffuz",
+   "tartib": 25,
+   "yorliq": "Tovushlarni buzib aytadi",
+   "belgi": "nutq",
+   "sinonimlar": ["talaffuz", "r ni aytolmaydi", "sh ni aytolmaydi", "tili chuchuk", "notoʻgʻri talaffuz qiladi", "tovushni almashtiradi", "картавит", "шепелявит"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, kerak boʻlsa logopedga",
+   "javob": "Bolalar «r», «sh», «s», «z», «l» kabi tovushlarni eng kech oʻzlashtiradi.",
+   "nima_qilay": [
+    { "matn": "Qisqa tez aytishni avval sekin, aniq ayting.", "manba_maydon": "kutubxona/mashgulotlar.json: a_tez_aytish" },
+    { "matn": "Xatoga tanbeh bermang.", "manba_maydon": "kutubxona/mashgulotlar.json: a_tez_aytish" }
+   ]
+  },
+  "p_disleksiya": {
+   "manba_maydon": "kutubxona/muammolar.json: p_disleksiya",
+   "tartib": 17,
+   "yorliq": "Oʻqishga qiynaladi",
+   "belgi": "harf",
+   "sinonimlar": ["oʻqiy olmaydi", "harf tanimaydi", "harflarni adashtiradi", "yozishga qiynaladi", "disleksiya", "дислексия", "не читает"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Oʻqituvchi, logoped bilan gaplashing",
+   "javob": "Tovush va harfni bogʻlashdagi qiyinchilik (disleksiya) aqlga bogʻliq emas; erta yordamda natija ancha yaxshi.",
+   "nima_qilay": [
+    { "matn": "Har kuni 2–3 ta harfni koʻrsatib, tovushini ayting.", "manba_maydon": "kutubxona/mashgulotlar.json: a_harf_tovush" },
+    { "matn": "Qofiyali qisqa sheʼrlarni birga ayting.", "manba_maydon": "kutubxona/mashgulotlar.json: a_qofiya" },
+    { "matn": "Soʻzni tovushlab ayting: «o… sh», bola topsin: «osh».", "manba_maydon": "kutubxona/mashgulotlar.json: a_robot" }
+   ]
+  },
+  "p_sdvg": {
+   "manba_maydon": "kutubxona/muammolar.json: p_sdvg",
+   "tartib": 16,
+   "yorliq": "Diqqati tarqoq",
+   "belgi": "diqqat",
+   "sinonimlar": ["diqqatsiz", "tinim bilmaydi", "bir joyda oʻtirmaydi", "giperaktiv", "shoʻx", "sdvg", "сдвг", "гиперактивный"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, pediatrga ayting",
+   "javob": "Kichik bolalar tabiatan faol. Tashxis uchun belgilar kamida 6 oy, uyda va bogʻcha/maktabda boʻlishi kerak.",
+   "nima_qilay": [
+    { "matn": "4–6 yoshda birinchi qadam sifatida xulqni boshqarish treningidan oʻting.", "manba_maydon": "kutubxona/muammolar.json: p_sdvg.izoh" },
+    { "matn": "«Uchdi-uchdi» oʻynang: «Sigir uchdi!» desangiz, qoʻl koʻtarmasin.", "manba_maydon": "kutubxona/mashgulotlar.json: a_uchdi" }
+   ]
+  },
+  "p_tantrum2": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tantrum2",
+   "tartib": 27,
+   "yorliq": "Jahli juda kuchli",
+   "belgi": "jahl",
+   "sinonimlar": ["qattiq jahl", "oʻzini uradi", "narsalarni sindiradi", "tinchlanmaydi", "uradi", "agressiya", "агрессия", "истерики"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, kerak boʻlsa shifokorga",
+   "javob": "Maktabgacha yoshda jahl chiqishi odatiy, koʻpincha bir necha daqiqada tugaydi. Muhimi — bu doimiy takrorlanadimi.",
+   "nima_qilay": [
+    { "matn": "Uyning sokin burchagida tinchlanish joyi yarating.", "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch_burchak" },
+    { "matn": "Xotirjam paytda «chuqur nafas» oʻyinini oʻrgating.", "manba_maydon": "kutubxona/mashgulotlar.json: q_nafas" },
+    { "matn": "Tinchlangach, nima boʻlganini gaplashing.", "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch_burchak" }
+   ]
+  },
+  "p_xavotir": {
+   "manba_maydon": "kutubxona/muammolar.json: p_xavotir",
+   "tartib": 26,
+   "yorliq": "Koʻp qoʻrqadi",
+   "belgi": "qorquv",
+   "sinonimlar": ["qoʻrqoq", "xavotir", "vahima", "bezovta", "yolgʻiz qolmaydi", "xavotirlanadi", "тревожность", "страхи"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, shifokorga ayting",
+   "javob": "Qoʻrquv va xavotir bolalarda odatiy. Doimiy, juda kuchli boʻlib, kundalik hayotga xalaqit bersa — eʼtibor bering.",
+   "nima_qilay": [
+    { "matn": "Qoʻrquvni birga nomlang.", "manba_maydon": "kutubxona/mashgulotlar.json: q_qorquv_zina" },
+    { "matn": "Eng oson qadamdan boshlang, har kuni bitta qadam.", "manba_maydon": "kutubxona/mashgulotlar.json: q_qorquv_zina" },
+    { "matn": "Majburlamang; uddalaganda maqtang.", "manba_maydon": "kutubxona/mashgulotlar.json: q_qorquv_zina" }
+   ]
+  },
+  "p_tungi": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tungi",
+   "tartib": 20,
+   "yorliq": "Yomon tush koʻradi",
+   "belgi": "uyqu",
+   "sinonimlar": ["dahshatli tush", "kechasi qichqiradi", "uyqusida yigʻlaydi", "tungi qoʻrquv", "qoʻrqib uygʻonadi", "yomon uxlaydi", "кошмары", "ночные страхи"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Koʻp uchraydi, kuzatib boring",
+   "javob": "Dahshatli tushlar 3–12 yoshda koʻp uchraydi. Tungi qoʻrquvda bola qichqiradi, lekin uygʻoq emas.",
+   "nima_qilay": [
+    { "matn": "Dahshatli tush koʻrsa, yupating, xavfsiz ekanini ayting.", "manba_maydon": "kutubxona/muammolar.json: p_tungi.izoh" },
+    { "matn": "Tungi qoʻrquvda uygʻotmang, faqat xavfsizligini taʼminlang.", "manba_maydon": "kutubxona/muammolar.json: p_tungi.izoh" },
+    { "matn": "Yetarli uxlashiga eʼtibor bering: charchoq qoʻzgʻatadi.", "manba_maydon": "kutubxona/muammolar.json: p_tungi.izoh" }
+   ]
+  },
+  "p_tik": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tik",
+   "tartib": 44,
+   "yorliq": "Koʻzini, yelkasini qisadi",
+   "belgi": "harakat",
+   "sinonimlar": ["tik", "asabiy tik", "koʻzini pirpiratadi", "yelkasini qisadi", "beixtiyor tovush chiqaradi", "тик", "моргает"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Koʻp uchraydi, kuzatib boring",
+   "javob": "Vaqtinchalik tiklar maktab yoshining boshida juda koʻp uchraydi, koʻpincha haftalar–oylar ichida oʻtadi.",
+   "nima_qilay": [
+    { "matn": "Tikka eʼtibor qaratmang va tanbeh bermang.", "manba_maydon": "kutubxona/muammolar.json: p_tik.izoh" }
+   ]
+  },
+  "p_yolgon": {
+   "manba_maydon": "kutubxona/muammolar.json: p_yolgon",
+   "tartib": 37,
+   "yorliq": "Yolgʻon gapiradi",
+   "belgi": "nutq",
+   "sinonimlar": ["yolgʻon", "aldaydi", "yolgʻonchi", "rost gapirmaydi", "toʻqib chiqaradi", "врет", "обманывает"],
+   "holat_rangi": "yashil",
+   "holat_matni": "Rivojlanishning odatiy bosqichi",
+   "javob": "Yolgʻon — fikrlash rivojlanishining odatiy bosqichi: bola boshqalar boshqacha oʻylashini tushuna boshlaydi.",
+   "nima_qilay": [
+    { "matn": "Rostgoʻylikni maqtang.", "manba_maydon": "kutubxona/muammolar.json: p_yolgon.izoh" },
+    { "matn": "Oʻzingiz namuna boʻling.", "manba_maydon": "kutubxona/muammolar.json: p_yolgon.izoh" },
+    { "matn": "«Yolgʻonchi» deb tamgʻa bosmang.", "manba_maydon": "kutubxona/muammolar.json: p_yolgon.izoh" }
+   ]
+  },
+  "p_bulling": {
+   "manba_maydon": "kutubxona/muammolar.json: p_bulling",
+   "tartib": 43,
+   "yorliq": "Maktabda xafa qilishadi",
+   "belgi": "maktab",
+   "sinonimlar": ["bulling", "tazyiq", "kamsitishadi", "urishadi", "masxara qilishadi", "bezorilik", "буллинг", "травля"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, oʻqituvchiga ayting",
+   "javob": "Koʻp bolalar tazyiq (bulling) haqida uyat yoki qoʻrquv tufayli aytmaydi.",
+   "nima_qilay": [
+    { "matn": "Xotirjam gaplashing: «Sening aybing emas».", "manba_maydon": "kutubxona/muammolar.json: p_bulling.qachon_shifokorga" },
+    { "matn": "Oʻqituvchi va maktab rahbariyatiga ayting.", "manba_maydon": "kutubxona/muammolar.json: p_bulling.qachon_shifokorga" },
+    { "matn": "Tajovuzkorning ota-onasi bilan oʻzingiz toʻqnashmang.", "manba_maydon": "kutubxona/muammolar.json: p_bulling.qachon_shifokorga" }
+   ]
+  },
+  "p_maktab_istamaslik": {
+   "manba_maydon": "kutubxona/muammolar.json: p_maktab_istamaslik",
+   "tartib": 23,
+   "yorliq": "Maktabga borgisi kelmaydi",
+   "belgi": "maktab",
+   "sinonimlar": ["maktabga bormaydi", "bogʻchaga bormaydi", "maktabni yomon koʻradi", "ertalab yigʻlaydi", "borgisi yoʻq", "не хочет в школу", "не хочет в садик"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, kerak boʻlsa shifokorga",
+   "javob": "Yangi joyga moslashish odatiy qiyinchilik; uzoq davom etsa, boshqa sababi boʻlishi mumkin.",
+   "nima_qilay": [
+    { "matn": "«Maktab» oʻynang: navbat bilan oʻqituvchi va oʻquvchi boʻling.", "manba_maydon": "kutubxona/mashgulotlar.json: j_maktab_oyini" },
+    { "matn": "Maktab binosini oldindan birga borib koʻring.", "manba_maydon": "kutubxona/mashgulotlar.json: j_maktab_oyini" }
+   ]
+  },
+  "p_dostsizlik": {
+   "manba_maydon": "kutubxona/muammolar.json: p_dostsizlik",
+   "tartib": 19,
+   "yorliq": "Doʻst topishga qiynaladi",
+   "belgi": "dost",
+   "sinonimlar": ["doʻsti yoʻq", "uyatchan", "tortinchoq", "yolgʻiz oʻynaydi", "bolalarga qoʻshilmaydi", "нет друзей", "стеснительный"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Kuzating, kerak boʻlsa shifokorga",
+   "javob": "Baʼzi bolalar tabiatan uyatchan, bu kasallik emas.",
+   "nima_qilay": [
+    { "matn": "Kichik guruhda oʻynashiga sharoit yarating.", "manba_maydon": "kutubxona/muammolar.json: p_dostsizlik.izoh" },
+    { "matn": "Bitta doʻsti bilan uchrashuvlar uyushtiring.", "manba_maydon": "kutubxona/muammolar.json: p_dostsizlik.izoh" },
+    { "matn": "Birga mashq qiling: «Men ham oʻynasam boʻladimi?» deb soʻrash.", "manba_maydon": "kutubxona/mashgulotlar.json: j_qoshilish" }
+   ]
+  },
+  "p_ekran2": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ekran2",
+   "tartib": 18,
+   "yorliq": "Telefondan ajralmaydi",
+   "belgi": "ekran",
+   "sinonimlar": ["telefon", "planshet", "kompyuter", "oʻyin oʻynaydi", "telefonga qaram", "gadjet", "зависимость", "гаджеты"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Reja tuzing, kuzatib boring",
+   "javob": "Koʻp ekran vaqti uyqu, harakat va oila vaqtini siqib chiqaradi.",
+   "nima_qilay": [
+    { "matn": "Oilaviy media reja tuzing.", "manba_maydon": "kutubxona/muammolar.json: p_ekran2.izoh" },
+    { "matn": "Yotoqxonada, ovqat paytida va yotishdan 1 soat oldin ekran bermang.", "manba_maydon": "kutubxona/mashgulotlar.json: m_ekranreja" },
+    { "matn": "Ekran oʻrniga kitob, oʻyin, ochiq havoni taklif qiling.", "manba_maydon": "kutubxona/mashgulotlar.json: m_ekranreja" }
+   ]
+  },
+  "p_chokish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_chokish",
+   "tartib": 45,
+   "yorliq": "Choʻkish xavfi",
+   "belgi": "xavfsizlik",
+   "sinonimlar": ["choʻkish", "suvga tushdi", "choʻkib ketdi", "hovuz", "suzish", "suv xavfi", "утопление", "бассейн"],
+   "holat_rangi": "qizil",
+   "holat_matni": "Xavfli, darhol tez yordam",
+   "javob": "Choʻkish tez va ovozsiz boʻladi; hovuz, ariq, kanal, togʻora va chelakdagi suv xavfli.",
+   "nima_qilay": [
+    { "matn": "Suv yonida kichik boladan qoʻl yetadigan masofada turing.", "manba_maydon": "kutubxona/mashgulotlar.json: m_suv" },
+    { "matn": "Chelak va togʻoralardagi suvni darhol toʻking.", "manba_maydon": "kutubxona/mashgulotlar.json: m_suv" },
+    { "matn": "Hovuz, ariq, kanal yonida doim nazorat qiling.", "manba_maydon": "kutubxona/mashgulotlar.json: m_suv" }
+   ]
+  },
+  "p_yol": {
+   "manba_maydon": "kutubxona/muammolar.json: p_yol",
+   "tartib": 46,
+   "yorliq": "Yoʻlda xavfsizlik",
+   "belgi": "xavfsizlik",
+   "sinonimlar": ["avtokreslo", "mashina", "avariya", "yoʻl harakati", "kamar", "velosiped", "автокресло", "дтп"],
+   "holat_rangi": "qizil",
+   "holat_matni": "Xavfli, darhol tez yordam",
+   "javob": "Avtohalokatlar maktab yoshidagi bolalar uchun jiddiy xavf; toʻgʻri avtokreslo va kamar — eng kuchli himoya.",
+   "nima_qilay": [
+    { "matn": "Mashinada toʻgʻri avtokreslo va kamardan foydalaning.", "manba_maydon": "kutubxona/muammolar.json: p_yol.izoh" },
+    { "matn": "13 yoshgacha faqat orqa oʻrindiqda oʻtqazing.", "manba_maydon": "kutubxona/mashgulotlar.json: m_avtokreslo" },
+    { "matn": "Yoʻldan faqat qoʻlidan ushlab oʻting.", "manba_maydon": "kutubxona/mashgulotlar.json: m_yol" }
+   ]
+  }
+ }
+}

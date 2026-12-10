@@ -1,0 +1,130 @@
+{
+  "yosh_oy": 72,
+  "holat": "qoralama",
+  "kartalar": {
+    "72oy_tana": [
+      {
+        "manba_maydon": "72oy_tana.normal_holat[0]",
+        "matn": "6 yoshda koʻpchilik bolalar yugurish, sakrash, oyoqdan oyoqqa sakrab yurishni muvozanat bilan bajaradi.",
+        "savol": "Muvozanat saqlab yuguradi va sakraydi"
+      },
+      {
+        "manba_maydon": "72oy_tana.normal_holat[1]",
+        "matn": "Bu yoshda bola odatda toʻpni ushlab oladi; koʻz va qoʻl muvofiqligi yaxshilanib boradi.",
+        "savol": "Toʻpni ushlab oladi"
+      },
+      {
+        "manba_maydon": "72oy_tana.normal_holat[2]",
+        "matn": "Bola oʻzi kiyinadi, lekin qiyin tugma yoki bogʻichda yordam kerak boʻlishi mumkin.",
+        "savol": "Oʻzi kiyinadi"
+      },
+      {
+        "manba_maydon": "72oy_tana.normal_holat[3]",
+        "matn": "6 yoshda bola odatda ismini yozadi, shakllarni koʻchiradi, kamida 8 qismli odam chizadi.",
+        "savol": "Ismini yozadi"
+      },
+      {
+        "manba_maydon": "72oy_tana.normal_holat[4]",
+        "matn": "Bu yoshda sut tishlari tusha boshlaydi, birinchi doimiy oziq tishlar chiqadi."
+      }
+    ],
+    "72oy_aql": [
+      {
+        "manba_maydon": "72oy_aql.normal_holat[0]",
+        "matn": "6 yoshda bola odatda yoshini aytadi, 10 gacha sanaydi va «oʻnta» qanchaligini tushunadi.",
+        "savol": "10 ta narsani sanab beradi"
+      },
+      {
+        "manba_maydon": "72oy_aql.normal_holat[1]",
+        "matn": "Bola sevimli ertak, multfilm yoki oʻyinini tushunarli aytib beradi; gaplari koʻpincha toʻgʻri tuzilgan.",
+        "savol": "Sevimli ertagini tushunarli aytib beradi"
+      },
+      {
+        "manba_maydon": "72oy_aql.normal_holat[2]",
+        "matn": "Bu yoshda koʻpchilik bolalar ketma-ket 3 ta koʻrsatmani bajaradi.",
+        "savol": "Ketma-ket 3 ta koʻrsatmani bajaradi"
+      },
+      {
+        "manba_maydon": "72oy_aql.normal_holat[3]",
+        "matn": "Bola odatda bitta vazifaga kamida 15 daqiqa diqqat qaratadi.",
+        "savol": "Kamida 15 daqiqa diqqatini jamlaydi"
+      },
+      {
+        "manba_maydon": "72oy_aql.normal_holat[4]",
+        "matn": "Bola endi sabab va oqibatni tushunadi; «sehrli» fikrlash kamayib boradi.",
+        "savol": "Sabab va oqibatni tushunadi"
+      },
+      {
+        "manba_maydon": "72oy_aql.normal_holat[5]",
+        "matn": "Bu yoshda bola odatda soʻzning birinchi tovushini aytadi va oddiy soʻzlarni oʻqiy boshlaydi.",
+        "savol": "Soʻzning birinchi tovushini aytadi"
+      }
+    ],
+    "72oy_qalb": [
+      {
+        "manba_maydon": "72oy_qalb.normal_holat[0]",
+        "matn": "6 yoshda bola kattalar yordamida boshqalarning his-tuygʻusini tushuna boshlaydi, lekin hali koʻproq oʻzini oʻylaydi.",
+        "savol": "Boshqalarning his-tuygʻusini tushuna boshlaydi"
+      },
+      {
+        "manba_maydon": "72oy_qalb.normal_holat[1]",
+        "matn": "Bu yoshda bola oddiy hazil, kulgili kitob va qofiyalardan zavqlanadi.",
+        "savol": "Oddiy hazildan zavqlanadi"
+      },
+      {
+        "manba_maydon": "72oy_qalb.normal_holat[2]",
+        "matn": "Maxluq, qorongʻilik, katta hayvonlardan qoʻrquv hali boʻlishi mumkin — bu odatiy."
+      }
+    ],
+    "72oy_jamiyat": [
+      {
+        "manba_maydon": "72oy_jamiyat.normal_holat[0]",
+        "matn": "Bola ota-ona bilan oʻynashni xohlaydi, lekin doʻstlar va oʻqituvchi ham tobora muhim boʻladi."
+      },
+      {
+        "manba_maydon": "72oy_jamiyat.normal_holat[1]",
+        "matn": "6 yoshda bola «katta bola» boʻlishni va kichiklarga gʻamxoʻrlik qilishni yoqtiradi.",
+        "savol": "Kichiklarga gʻamxoʻrlik qilishni yoqtiradi"
+      },
+      {
+        "manba_maydon": "72oy_jamiyat.normal_holat[2]",
+        "matn": "Bu yoshda bola koʻpincha oʻz jinsidagi bolalar bilan oʻynashni afzal koʻradi."
+      },
+      {
+        "manba_maydon": "72oy_jamiyat.normal_holat[3]",
+        "matn": "Bola oiladan mustaqilroq boʻla boradi; doʻstlik va jamoaviy oʻyinga eʼtibori kuchayadi.",
+        "savol": "Jamoaviy oʻyinga koʻproq eʼtibor beradi"
+      }
+    ],
+    "72oy_muhit": [
+      {
+        "manba_maydon": "72oy_muhit.normal_holat[0]",
+        "matn": "6 yoshdan boshlab kuniga 9–12 soat uyqu tavsiya etiladi."
+      },
+      {
+        "manba_maydon": "72oy_muhit.normal_holat[1]",
+        "matn": "Kuniga oʻrtacha kamida 60 daqiqa harakat kerak; ochiq havoda oʻyin koʻzni ham himoya qiladi."
+      },
+      {
+        "manba_maydon": "72oy_muhit.normal_holat[2]",
+        "matn": "Ekran uchun aniq va izchil chegaralar qoʻying; yotoqxonada ekran boʻlmasin."
+      },
+      {
+        "manba_maydon": "72oy_muhit.normal_holat[3]",
+        "matn": "6–7 yoshda bir yillik tayyorlov guruhi majburiy; 1-sinfga bola 7 yoshga toʻladigan yili boradi."
+      },
+      {
+        "manba_maydon": "72oy_muhit.normal_holat[4]",
+        "matn": "6 yoshda bolaning koʻrishi va eshitishini tekshirtirish tavsiya etiladi."
+      },
+      {
+        "manba_maydon": "72oy_muhit.normal_holat[5]",
+        "matn": "Doimiy oziq tishlar chiqadi; tish choʻtkalashini taxminan 8 yoshgacha nazorat qiling."
+      },
+      {
+        "manba_maydon": "72oy_muhit.normal_holat[6]",
+        "matn": "Mashinada kamar toʻgʻri tushguncha bola busterda oʻtirsin."
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+ "yosh_oy": 48,
+ "holat": "qoralama",
+ "kartalar": {
+  "48oy_tana": [
+   {
+    "manba_maydon": "48oy_tana.normal_holat[0]",
+    "matn": "4 yoshda bola katta toʻpni koʻpincha ilib oladi.",
+    "savol": "Katta toʻpni koʻpincha ilib oladi"
+   },
+   {
+    "manba_maydon": "48oy_tana.normal_holat[1]",
+    "matn": "Kattalar nazoratida bola oʻziga ovqat soladi yoki suv quyib oladi.",
+    "savol": "Oʻziga ovqat yoki suv soladi"
+   },
+   {
+    "manba_maydon": "48oy_tana.normal_holat[2]",
+    "matn": "Bola endi baʼzi tugmalarni yecha oladi.",
+    "savol": "Tugmalarning baʼzisini yechadi"
+   },
+   {
+    "manba_maydon": "48oy_tana.normal_holat[3]",
+    "matn": "Bu yoshda bola qalamni barmoqlari va bosh barmogʻi orasiga oladi, mushtiga siqib ushlamaydi.",
+    "savol": "Qalamni mushtlamay, barmoqlarida ushlaydi"
+   }
+  ],
+  "48oy_aql": [
+   {
+    "manba_maydon": "48oy_aql.normal_holat[0]",
+    "matn": "Bola endi toʻrt va undan koʻp soʻzdan iborat gaplar tuzadi.",
+    "savol": "Kamida toʻrt soʻzli gap aytadi"
+   },
+   {
+    "manba_maydon": "48oy_aql.normal_holat[1]",
+    "matn": "Qoʻshiq, ertak yoki bolalar sheʼridagi baʼzi soʻzlarni bola aytib bera oladi.",
+    "savol": "Qoʻshiq yoki ertakdan soʻzlar aytadi"
+   },
+   {
+    "manba_maydon": "48oy_aql.normal_holat[2]",
+    "matn": "4 yoshda bola oʻz kunidan kamida bitta voqeani soʻzlab beradi: «Futbol oʻynadim».",
+    "savol": "Bugungi bir voqeani aytib beradi"
+   },
+   {
+    "manba_maydon": "48oy_aql.normal_holat[3]",
+    "matn": "«Kurtka nima uchun kerak?» kabi oddiy savollarga bola javob bera oladi.",
+    "savol": "Narsa nimaga kerakligini aytadi"
+   },
+   {
+    "manba_maydon": "48oy_aql.normal_holat[4]",
+    "matn": "Bola narsalarning bir nechta rangini nomi bilan aytadi.",
+    "savol": "Bir nechta rang nomini aytadi"
+   },
+   {
+    "manba_maydon": "48oy_aql.normal_holat[5]",
+    "matn": "Oʻzi yaxshi bilgan ertakda bola keyin nima boʻlishini aytib beradi.",
+    "savol": "Tanish ertakning davomini aytadi"
+   },
+   {
+    "manba_maydon": "48oy_aql.normal_holat[6]",
+    "matn": "Bola odam rasmini chizadi: unda kamida uchta tana aʼzosi boʻladi.",
+    "savol": "Kamida uch qismli odam chizadi"
+   }
+  ],
+  "48oy_qalb": [
+   {
+    "manba_maydon": "48oy_qalb.normal_holat[0]",
+    "matn": "Kimdir lat yesa yoki xafa boʻlsa, bola uni yupatadi, masalan, yigʻlayotgan doʻstini quchoqlaydi.",
+    "savol": "Xafa boʻlgan odamni yupatadi"
+   },
+   {
+    "manba_maydon": "48oy_qalb.normal_holat[1]",
+    "matn": "4 yoshda bola xavfli ishdan oʻzini tiyadi: masalan, oʻyin maydonchasida baland joydan sakramaydi.",
+    "savol": "Xavfli ishdan oʻzini tiyadi"
+   }
+  ],
+  "48oy_jamiyat": [
+   {
+    "manba_maydon": "48oy_jamiyat.normal_holat[0]",
+    "matn": "Bola oʻyinda boshqa birovning rolini oʻynaydi: oʻqituvchi, qahramon yoki it boʻladi.",
+    "savol": "Oʻyinda boshqa kimdir boʻlib oʻynaydi"
+   },
+   {
+    "manba_maydon": "48oy_jamiyat.normal_holat[1]",
+    "matn": "Atrofda bolalar boʻlmasa, bola ular bilan oʻynagani borishni soʻraydi.",
+    "savol": "Boshqa bolalar bilan oʻynashni soʻraydi"
+   },
+   {
+    "manba_maydon": "48oy_jamiyat.normal_holat[2]",
+    "matn": "Bu yoshda bolaga «yordamchi» boʻlish yoqadi.",
+    "savol": "Yordam berishni yaxshi koʻradi"
+   },
+   {
+    "manba_maydon": "48oy_jamiyat.normal_holat[3]",
+    "matn": "Bola qayerdaligiga qarab oʻzini boshqacha tutadi: ibodat joyi, kutubxona yoki oʻyin maydonchasida.",
+    "savol": "Joyga qarab oʻzini boshqacha tutadi"
+   }
+  ],
+  "48oy_muhit": [
+   {
+    "manba_maydon": "48oy_muhit.normal_holat[0]",
+    "matn": "Bola kunduzgisi bilan kuniga 10–13 soat uxlasin. Yotishdan 1–2 soat oldin va yotoqxonada ekran boʻlmasin."
+   },
+   {
+    "manba_maydon": "48oy_muhit.normal_holat[1]",
+    "matn": "Kuniga kamida 180 daqiqa harakatlansin, kamida 60 daqiqasi oʻrta-yuqori jadallikda. Uzluksiz 1 soatdan koʻp oʻtirmasin."
+   },
+   {
+    "manba_maydon": "48oy_muhit.normal_holat[2]",
+    "matn": "Ekran kuniga 1 soatdan oshmasin: sifatli bolalar dasturi, kattalar bilan birga."
+   },
+   {
+    "manba_maydon": "48oy_muhit.normal_holat[3]",
+    "matn": "Kamarli avtokresloni maksimal chegarasigacha ishlating, keyin busterga oʻting; 13 yoshgacha bola orqa oʻrindiqda oʻtirsin."
+   },
+   {
+    "manba_maydon": "48oy_muhit.normal_holat[4]",
+    "matn": "Bola tishini kuniga 2 marta, noʻxatdek ftorli pasta bilan, kattalar yordamida tozalasin."
+   },
+   {
+    "manba_maydon": "48oy_muhit.normal_holat[5]",
+    "matn": "Bu yoshda eshitish tekshiruvi va har yilgi koʻrish tekshiruvi tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "48oy_muhit.normal_holat[6]",
+    "matn": "Suv yonida kichik bolani qoʻl yetadigan masofada nazorat qiling; suzish darslari tavsiya etiladi."
+   }
+  ]
+ }
+}

@@ -12,23 +12,12 @@ export function Rasm({ sahna }: { sahna: Sahna }) {
       aria-hidden="true"
       focusable="false"
     >
-      <ellipse
-        cx={RASM_ENI / 2}
-        cy={262}
-        rx={sahna.soya.rx}
-        ry={sahna.soya.ry}
-        className="rasm-soya"
-      />
+      <ellipse cx={RASM_ENI / 2} cy={262} rx={sahna.soya.rx} ry={sahna.soya.ry} className="rasm-soya" />
       {sahna.belgilar.map((b, i) => (
         <image key={i} href={b.src} x={b.x} y={b.y} width={b.w} height={b.h} />
       ))}
       {sahna.uchqunlar.map((u, i) => (
-        <path
-          key={i}
-          d={UCHQUN}
-          transform={`translate(${u.x} ${u.y}) scale(${u.kattalik})`}
-          className="rasm-uchqun"
-        />
+        <path key={i} d={UCHQUN} transform={`translate(${u.x} ${u.y}) scale(${u.kattalik})`} className="rasm-uchqun" />
       ))}
     </svg>
   )

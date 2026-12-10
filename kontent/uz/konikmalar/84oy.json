@@ -1,0 +1,125 @@
+{
+  "yosh_oy": 84,
+  "holat": "qoralama",
+  "kartalar": {
+    "84oy_tana": [
+      {
+        "manba_maydon": "84oy_tana.normal_holat[0]",
+        "matn": "7 yoshda bola suzish, tirmashish kabi yirik harakatlarni uygʻunroq bajaradi."
+      },
+      {
+        "manba_maydon": "84oy_tana.normal_holat[1]",
+        "matn": "Bola endi xavfsiz qaychini bemalol ishlatadi va qalam bilan ismini yozadi.",
+        "savol": "Xavfsiz qaychini bemalol ishlatadi"
+      },
+      {
+        "manba_maydon": "84oy_tana.normal_holat[2]",
+        "matn": "Bu yoshda bola odatda 12 qismli odam rasmini chizadi.",
+        "savol": "12 qismli odam chizadi"
+      },
+      {
+        "manba_maydon": "84oy_tana.normal_holat[3]",
+        "matn": "Bola yiliga taxminan 6 sm oʻsadi, 3 kg qoʻshadi va 4 tacha sut tishi almashadi."
+      }
+    ],
+    "84oy_aql": [
+      {
+        "manba_maydon": "84oy_aql.normal_holat[0]",
+        "matn": "7 yoshda bola odatda soniyadan yilgacha boʻlgan vaqt tushunchalarini biladi.",
+        "savol": "Soniyadan yilgacha vaqtni tushunadi"
+      },
+      {
+        "manba_maydon": "84oy_aql.normal_holat[1]",
+        "matn": "Bola narsalar yordamida, masalan, munchoq sanab, oddiy misollarni yechadi.",
+        "savol": "Narsalarni sanab oddiy misol yechadi"
+      },
+      {
+        "manba_maydon": "84oy_aql.normal_holat[2]",
+        "matn": "Bu yoshda bola odatda soʻzlarni toʻgʻri talaffuz qiladi; nutqi hammaga tushunarli.",
+        "savol": "Soʻzlarni toʻgʻri talaffuz qiladi"
+      },
+      {
+        "manba_maydon": "84oy_aql.normal_holat[3]",
+        "matn": "Bola eshitganini eslab qoladi, 2–3 qadamli koʻrsatmani bajaradi, «kim», «nega» kabi savollarga javob beradi.",
+        "savol": "2–3 qadamli koʻrsatmani bajaradi"
+      },
+      {
+        "manba_maydon": "84oy_aql.normal_holat[4]",
+        "matn": "Bola mazmunli hikoya aytadi, qayta aytib beradi va suhbatni oʻzi boshlaydi.",
+        "savol": "Hikoyani qayta aytib beradi"
+      },
+      {
+        "manba_maydon": "84oy_aql.normal_holat[5]",
+        "matn": "Bola soʻzlarni tovushlab oʻqiydi, sinfiga mos oddiy matnni tushunadi, tez-tez ishlatadigan soʻzlarni yoza oladi.",
+        "savol": "Soʻzlarni tovushlab oʻqiydi"
+      },
+      {
+        "manba_maydon": "84oy_aql.normal_holat[6]",
+        "matn": "Bu yoshda bola muammoni koʻpincha bir vaqtda faqat bitta tomondan koʻradi."
+      }
+    ],
+    "84oy_qalb": [
+      {
+        "manba_maydon": "84oy_qalb.normal_holat[0]",
+        "matn": "7 yoshda bola boshqalarning his-tuygʻularini koʻproq tushunadi, hamdardligi oshadi.",
+        "savol": "Boshqalarning his-tuygʻularini koʻproq tushunadi"
+      },
+      {
+        "manba_maydon": "84oy_qalb.normal_holat[1]",
+        "matn": "Baʼzi erta qoʻrquvlar oʻtadi, ammo bola nomaʼlum narsalardan (masalan, yangi maktab) xavotirlanishi mumkin."
+      },
+      {
+        "manba_maydon": "84oy_qalb.normal_holat[2]",
+        "matn": "Bola endi boʻlgan voqea, fikr va his-tuygʻularini soʻz bilan yaxshiroq ifodalaydi.",
+        "savol": "His-tuygʻularini soʻz bilan ifodalaydi"
+      }
+    ],
+    "84oy_jamiyat": [
+      {
+        "manba_maydon": "84oy_jamiyat.normal_holat[0]",
+        "matn": "7 yoshda bola doʻst orttiradi, koʻpincha oʻz jinsidagi bolalar orasidan.",
+        "savol": "Doʻst orttiradi"
+      },
+      {
+        "manba_maydon": "84oy_jamiyat.normal_holat[1]",
+        "matn": "Bola baʼzan guruhda oʻynaydi, lekin yolgʻiz qolishga ham ehtiyoji bor.",
+        "savol": "Baʼzan guruhda oʻynaydi"
+      },
+      {
+        "manba_maydon": "84oy_jamiyat.normal_holat[2]",
+        "matn": "Bu yoshda bola uchun tengdoshlari uni qabul qilishi muhim."
+      },
+      {
+        "manba_maydon": "84oy_jamiyat.normal_holat[3]",
+        "matn": "Bola odatda suhbatda mavzudan chetga chiqmaydi va navbat bilan gapiradi.",
+        "savol": "Suhbatda navbat bilan gapiradi"
+      }
+    ],
+    "84oy_muhit": [
+      {
+        "manba_maydon": "84oy_muhit.normal_holat[0]",
+        "matn": "Kuniga 9–12 soat uyqu tavsiya etiladi, dam olish kunlari ham bir xil vaqtda."
+      },
+      {
+        "manba_maydon": "84oy_muhit.normal_holat[1]",
+        "matn": "Bolaga kuniga kamida 60 daqiqa harakat va haftada 3 kun kuchli faollik kerak."
+      },
+      {
+        "manba_maydon": "84oy_muhit.normal_holat[2]",
+        "matn": "Ekranga chegara qoʻying, media reja tuzing; uyqu, harakat va darsga joy qolsin."
+      },
+      {
+        "manba_maydon": "84oy_muhit.normal_holat[3]",
+        "matn": "Oʻqituvchi bilan muntazam aloqada boʻling; bolani haddan tashqari band qilmang, erkin oʻyinga vaqt qoldiring."
+      },
+      {
+        "manba_maydon": "84oy_muhit.normal_holat[4]",
+        "matn": "Velosipedda dubulgʻa, yoʻl qoidalari va suv yonida nazorat kerak."
+      },
+      {
+        "manba_maydon": "84oy_muhit.normal_holat[5]",
+        "matn": "Sharbat kuniga 240 ml dan koʻp boʻlmasin."
+      }
+    ]
+  }
+}

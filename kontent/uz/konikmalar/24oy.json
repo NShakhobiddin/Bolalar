@@ -1,0 +1,101 @@
+{
+ "yosh_oy": 24,
+ "holat": "qoralama",
+ "kartalar": {
+  "24oy_tana": [
+   {
+    "manba_maydon": "24oy_tana.normal_holat[0]",
+    "matn": "2 yoshda bola toʻpni oyogʻi bilan tepa oladi.",
+    "savol": "Toʻpni tepadi"
+   },
+   {
+    "manba_maydon": "24oy_tana.normal_holat[1]",
+    "matn": "Bola endi yugura oladi.",
+    "savol": "Yugura oladi"
+   },
+   {
+    "manba_maydon": "24oy_tana.normal_holat[2]",
+    "matn": "Bola bir necha zinaga emaklamay, yurib chiqadi, yordam bilan boʻlsa ham.",
+    "savol": "Bir necha zinaga yurib chiqadi"
+   }
+  ],
+  "24oy_aql": [
+   {
+    "manba_maydon": "24oy_aql.normal_holat[0]",
+    "matn": "«Ayiq qani?» deb soʻrasangiz, bola uni kitobdan topib koʻrsatadi.",
+    "savol": "Soʻrasangiz, kitobdagi rasmni koʻrsatadi"
+   },
+   {
+    "manba_maydon": "24oy_aql.normal_holat[1]",
+    "matn": "Bu yoshda bola kamida ikki soʻzni qoʻshib aytadi: «Yana sut».",
+    "savol": "Kamida ikki soʻzni qoʻshib aytadi"
+   },
+   {
+    "manba_maydon": "24oy_aql.normal_holat[2]",
+    "matn": "Soʻrasangiz, bola tanasining kamida ikki aʼzosini koʻrsatib beradi.",
+    "savol": "Tanasining kamida ikki aʼzosini koʻrsatadi"
+   },
+   {
+    "manba_maydon": "24oy_aql.normal_holat[3]",
+    "matn": "Bolaning imolari koʻpayadi: qoʻl silkitish va koʻrsatishga oʻpich yuborish, bosh irgʻash kabilar qoʻshiladi.",
+    "savol": "Bosh irgʻash kabi imolar qiladi"
+   },
+   {
+    "manba_maydon": "24oy_aql.normal_holat[4]",
+    "matn": "Bola ikki qoʻlini birga ishlatadi: masalan, biri idishni ushlaydi, ikkinchisi qopqogʻini ochadi.",
+    "savol": "Idishni ushlab, qopqogʻini ochadi"
+   },
+   {
+    "manba_maydon": "24oy_aql.normal_holat[5]",
+    "matn": "Oʻyinchoqda tugma, dasta yoki kalit boʻlsa, bola ularni ishlatib koʻrishga urinadi.",
+    "savol": "Oʻyinchoq tugmalarini bosishga urinadi"
+   },
+   {
+    "manba_maydon": "24oy_aql.normal_holat[6]",
+    "matn": "Bola endi oʻyinchoqlarni qoʻshib oʻynaydi: oʻyinchoq ovqatni oʻyinchoq likopchaga soladi.",
+    "savol": "Bir nechta oʻyinchoqni qoʻshib oʻynaydi"
+   }
+  ],
+  "24oy_qalb": [
+   {
+    "manba_maydon": "24oy_qalb.normal_holat[0]",
+    "matn": "2 yoshda bola boshqalar xafa boʻlganini seza boshlaydi.",
+    "savol": "Boshqalar xafa boʻlganini sezadi"
+   },
+   {
+    "manba_maydon": "24oy_qalb.normal_holat[1]",
+    "matn": "Yangi vaziyatda bola yuzingizga qaraydi: oʻzini qanday tutishni sizdan bilmoqchi boʻladi.",
+    "savol": "Yangi vaziyatda yuzingizga qaraydi"
+   }
+  ],
+  "24oy_jamiyat": [
+   {
+    "manba_maydon": "24oy_jamiyat.normal_holat[0]",
+    "matn": "Bola endi ovqatni qoshiq bilan yeydi.",
+    "savol": "Qoshiq bilan ovqat yeydi"
+   }
+  ],
+  "24oy_muhit": [
+   {
+    "manba_maydon": "24oy_muhit.normal_holat[0]",
+    "matn": "Bu yoshda bolaga sutkasiga 11–14 soat uyqu tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "24oy_muhit.normal_holat[1]",
+    "matn": "24 oyda bolani rejali autizm skriningidan oʻtkazish tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "24oy_muhit.normal_holat[2]",
+    "matn": "Ekran kuniga koʻpi bilan 1 soat boʻlsin: sifatli kontent, kattalar bilan birga."
+   },
+   {
+    "manba_maydon": "24oy_muhit.normal_holat[3]",
+    "matn": "Bola kuniga kamida 180 daqiqa har xil harakat qilishi tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "24oy_muhit.normal_holat[4]",
+    "matn": "Boʻgʻilish xavfi bor ovqatlarni 4 yoshgacha bermang yoki mayda toʻgʻrab bering."
+   }
+  ]
+ }
+}

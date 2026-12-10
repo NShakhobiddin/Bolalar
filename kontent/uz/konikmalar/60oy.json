@@ -1,0 +1,119 @@
+{
+ "yosh_oy": 60,
+ "holat": "qoralama",
+ "kartalar": {
+  "60oy_tana": [
+   {
+    "manba_maydon": "60oy_tana.normal_holat[0]",
+    "matn": "5 yoshda bola tugmalarning ayrimlarini qadaydi.",
+    "savol": "Ayrim tugmalarni qadaydi"
+   },
+   {
+    "manba_maydon": "60oy_tana.normal_holat[1]",
+    "matn": "Bu yoshda bola bitta oyoqda hakkalab sakraydi.",
+    "savol": "Bir oyoqda hakkalab sakraydi"
+   }
+  ],
+  "60oy_aql": [
+   {
+    "manba_maydon": "60oy_aql.normal_holat[0]",
+    "matn": "Bola endi eshitgan yoki oʻzi toʻqigan hikoyani aytadi, unda kamida ikkita voqea boʻladi.",
+    "savol": "Kamida ikki voqeali hikoya aytadi"
+   },
+   {
+    "manba_maydon": "60oy_aql.normal_holat[1]",
+    "matn": "Siz oʻqigan kitob yoki aytgan ertak haqida oddiy savollarga bola javob beradi.",
+    "savol": "Ertakdan oddiy savolga javob beradi"
+   },
+   {
+    "manba_maydon": "60oy_aql.normal_holat[2]",
+    "matn": "Bu yoshda bola suhbatni uzmay, uch martadan koʻp gap almashadi.",
+    "savol": "Uch martadan koʻp gap almashadi"
+   },
+   {
+    "manba_maydon": "60oy_aql.normal_holat[3]",
+    "matn": "Bola endi oddiy qofiyadosh soʻzlarni payqaydi yoki oʻzi aytadi: tosh – bosh.",
+    "savol": "Oddiy qofiyani payqaydi yoki aytadi"
+   },
+   {
+    "manba_maydon": "60oy_aql.normal_holat[4]",
+    "matn": "5 yoshda bola 10 gacha sanab bera oladi.",
+    "savol": "10 gacha sanab beradi"
+   },
+   {
+    "manba_maydon": "60oy_aql.normal_holat[5]",
+    "matn": "1 dan 5 gacha raqamlarni koʻrsatsangiz, bola ulardan baʼzilarining nomini aytadi.",
+    "savol": "1–5 raqamlaridan baʼzilarini aytadi"
+   },
+   {
+    "manba_maydon": "60oy_aql.normal_holat[6]",
+    "matn": "Bola endi gapida vaqtni bildiruvchi soʻzlarni ishlatadi: «kecha», «ertaga», «ertalab», «kechasi».",
+    "savol": "«Kecha», «ertaga» kabi soʻzlarni ishlatadi"
+   },
+   {
+    "manba_maydon": "60oy_aql.normal_holat[7]",
+    "matn": "Bu yoshda bola mashgʻulotga (ertak, qoʻl ishi) 5–10 daqiqa diqqatini jamlaydi. Ekran hisobga kirmaydi.",
+    "savol": "Ekransiz 5–10 daqiqa diqqatini jamlaydi"
+   },
+   {
+    "manba_maydon": "60oy_aql.normal_holat[8]",
+    "matn": "5 yoshda bola oʻz ismidagi harflarning baʼzilarini yozadi.",
+    "savol": "Ismining baʼzi harflarini yozadi"
+   },
+   {
+    "manba_maydon": "60oy_aql.normal_holat[9]",
+    "matn": "Bola endi baʼzi harflarni taniydi: koʻrsatsangiz, nomini aytadi.",
+    "savol": "Koʻrsatilgan baʼzi harflarni aytadi"
+   }
+  ],
+  "60oy_qalb": [
+   {
+    "manba_maydon": "60oy_qalb.normal_holat[0]",
+    "matn": "5 yoshda bola sizga qoʻshiq aytib, raqsga tushib yoki rol oʻynab koʻrsatadi.",
+    "savol": "Sizga kuylaydi yoki raqsga tushadi"
+   }
+  ],
+  "60oy_jamiyat": [
+   {
+    "manba_maydon": "60oy_jamiyat.normal_holat[0]",
+    "matn": "5 yoshda bola boshqa bolalar bilan oʻyinda qoidaga rioya qiladi yoki navbatini kutadi.",
+    "savol": "Bolalar bilan oʻyinda qoidaga boʻysunadi"
+   },
+   {
+    "manba_maydon": "60oy_jamiyat.normal_holat[1]",
+    "matn": "Paypoq juftlash yoki dasturxon yigʻishtirish kabi oddiy uy ishlarini bola endi bajaradi.",
+    "savol": "Oddiy uy ishlarini bajaradi"
+   }
+  ],
+  "60oy_muhit": [
+   {
+    "manba_maydon": "60oy_muhit.normal_holat[0]",
+    "matn": "Bu yoshda kuniga 10–13 soat uyqu va tinch, bir xil kechki tartib tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "60oy_muhit.normal_holat[1]",
+    "matn": "Kuniga oʻrtacha kamida 60 daqiqa oʻrta-yuqori faollik, haftada 3 kun kuchli oʻyin, mushak-suyak mashqi kerak."
+   },
+   {
+    "manba_maydon": "60oy_muhit.normal_holat[2]",
+    "matn": "Ekran kuniga 1 soatgacha boʻlsin; oilaviy media reja tuzing, ovqat paytida ekran boʻlmasin."
+   },
+   {
+    "manba_maydon": "60oy_muhit.normal_holat[3]",
+    "matn": "Bu yoshda bolaning koʻrishi va eshitishini tekshirtirish tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "60oy_muhit.normal_holat[4]",
+    "matn": "Bolaga tana xavfsizligi qoidalarini oʻrgating: shaxsiy joylar, «yoʻq» deyish, ishonchli kattalar."
+   },
+   {
+    "manba_maydon": "60oy_muhit.normal_holat[5]",
+    "matn": "Bola adashganda yordam topishni, toʻliq ismini, ota-ona telefonini hamda 103 va 112 ni bilsin."
+   },
+   {
+    "manba_maydon": "60oy_muhit.normal_holat[6]",
+    "matn": "Sharbat kuniga 120–180 ml dan koʻp boʻlmasin; asosiy ichimlik — suv va sut."
+   }
+  ]
+ }
+}

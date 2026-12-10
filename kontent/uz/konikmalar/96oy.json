@@ -1,0 +1,118 @@
+{
+  "yosh_oy": 96,
+  "holat": "qoralama",
+  "kartalar": {
+    "96oy_tana": [
+      {
+        "manba_maydon": "96oy_tana.normal_holat[0]",
+        "matn": "8 yoshda bola odatda oyoq kiyimi bogʻichini oʻzi bogʻlaydi.",
+        "savol": "Oyoq kiyimi bogʻichini oʻzi bogʻlaydi"
+      },
+      {
+        "manba_maydon": "96oy_tana.normal_holat[1]",
+        "matn": "Bola endi romb chizadi va 16 qismli odam rasmini chizadi.",
+        "savol": "Romb chizadi"
+      },
+      {
+        "manba_maydon": "96oy_tana.normal_holat[2]",
+        "matn": "Bu yoshda bolaning sport, harakatli oʻyin va sevimli mashgʻulotlardagi mahorati oshib boradi."
+      },
+      {
+        "manba_maydon": "96oy_tana.normal_holat[3]",
+        "matn": "Bola yiliga taxminan 6 sm oʻsadi, 3 kg qoʻshadi; qoʻl-oyogʻi tanasiga nisbatan uzunroq koʻrinishi mumkin."
+      }
+    ],
+    "96oy_aql": [
+      {
+        "manba_maydon": "96oy_aql.normal_holat[0]",
+        "matn": "8 yoshda bola odatda 2 tadan va 5 tadan sanaydi (2, 4, 6…).",
+        "savol": "2 va 5 tadan sanaydi"
+      },
+      {
+        "manba_maydon": "96oy_aql.normal_holat[1]",
+        "matn": "Bola endi bir xonali sonlarni qoʻshadi va ayiradi.",
+        "savol": "Bir xonali sonlarni qoʻshadi, ayiradi"
+      },
+      {
+        "manba_maydon": "96oy_aql.normal_holat[2]",
+        "matn": "Bola haftaning qaysi kuni ekanini biladi, oʻng-chapni ajratadi; toʻliq sana va yilni odatda hali bilmaydi.",
+        "savol": "Haftaning qaysi kuni ekanini biladi"
+      },
+      {
+        "manba_maydon": "96oy_aql.normal_holat[3]",
+        "matn": "Bola narsalarni koʻpincha «oq yoki qora» deb koʻradi, bir paytda bitta jihatga eʼtibor beradi."
+      },
+      {
+        "manba_maydon": "96oy_aql.normal_holat[4]",
+        "matn": "Bu yoshda bola odatda 3–4 qadamli koʻrsatmani bajaradi, soʻz va gʻoyalarni tushuntirib beradi.",
+        "savol": "3–4 qadamli koʻrsatmani bajaradi"
+      },
+      {
+        "manba_maydon": "96oy_aql.normal_holat[5]",
+        "matn": "Bola hikoya va sheʼrni mustaqil, ravon oʻqiydi; yozuvdagi imlo va grammatika ogʻzaki nutqidan biroz orqada.",
+        "savol": "Mustaqil va ravon oʻqiydi"
+      }
+    ],
+    "96oy_qalb": [
+      {
+        "manba_maydon": "96oy_qalb.normal_holat[0]",
+        "matn": "8 yoshda kayfiyat tez oʻzgaradi; jahl chiqishi va boshqalarni, ayniqsa ota-onani, tanqid qilish uchrab turadi."
+      },
+      {
+        "manba_maydon": "96oy_qalb.normal_holat[1]",
+        "matn": "Bu yoshda bola sabrsiz boʻladi; xohlagan narsasini kutish unga hali qiyin."
+      },
+      {
+        "manba_maydon": "96oy_qalb.normal_holat[2]",
+        "matn": "Bola muvaffaqiyatsizlik va hafsalasizlikni oʻziga boʻlgan hurmatini yoʻqotmay yengishni oʻrganmoqda."
+      }
+    ],
+    "96oy_jamiyat": [
+      {
+        "manba_maydon": "96oy_jamiyat.normal_holat[0]",
+        "matn": "Bola doʻstlari bilan boʻlishni yoqtiradi; ularning fikri muhim boʻlib boradi, tengdosh bosimi paydo boʻlishi mumkin.",
+        "savol": "Doʻstlari bilan boʻlishni yoqtiradi"
+      },
+      {
+        "manba_maydon": "96oy_jamiyat.normal_holat[1]",
+        "matn": "8 yoshda bola odatda guruh mashgʻulotlarida (toʻgarak, sport jamoasi) oʻzini xavfsiz his qiladi.",
+        "savol": "Guruhda oʻzini xavfsiz his qiladi"
+      },
+      {
+        "manba_maydon": "96oy_jamiyat.normal_holat[2]",
+        "matn": "Bu yoshda bola oʻzi tuzishda qatnashgan qoidalarga koʻproq amal qiladi.",
+        "savol": "Birga tuzilgan qoidalarga amal qiladi"
+      },
+      {
+        "manba_maydon": "96oy_jamiyat.normal_holat[3]",
+        "matn": "Bola pulga qiziqadi: uni yigʻish yoki topish rejalarini tuzadi."
+      }
+    ],
+    "96oy_muhit": [
+      {
+        "manba_maydon": "96oy_muhit.normal_holat[0]",
+        "matn": "8 yoshda kuniga 9–12 soat uyqu tavsiya etiladi."
+      },
+      {
+        "manba_maydon": "96oy_muhit.normal_holat[1]",
+        "matn": "Bolaga kuniga kamida 60 daqiqa oʻrta-yuqori faollik kerak."
+      },
+      {
+        "manba_maydon": "96oy_muhit.normal_holat[2]",
+        "matn": "8 yoshda bolaning koʻrishi va eshitishini tekshirtirish tavsiya etiladi."
+      },
+      {
+        "manba_maydon": "96oy_muhit.normal_holat[3]",
+        "matn": "Boʻyi taxminan 145 sm boʻlguncha bola busterda, 13 yoshgacha orqa oʻrindiqda oʻtirsin."
+      },
+      {
+        "manba_maydon": "96oy_muhit.normal_holat[4]",
+        "matn": "Onlayn xavfsizlikka eʼtibor bering va oilaviy media reja tuzing."
+      },
+      {
+        "manba_maydon": "96oy_muhit.normal_holat[5]",
+        "matn": "Balogʻat belgilarini kuzating: qizlarda 8 yoshdan oldin boshlansa, shifokorga murojaat qiling."
+      }
+    ]
+  }
+}

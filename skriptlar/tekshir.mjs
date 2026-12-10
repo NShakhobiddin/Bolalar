@@ -1,0 +1,307 @@
+// Kontent tekshiruvi (TZ 6.3, 3-qadam). Ishlatish: node skriptlar/tekshir.mjs
+// Xato boʻlsa 1 kod bilan chiqadi: ilova yigʻilmaydi va CI toʻxtaydi.
+//
+// Nimani tekshiradi:
+// - qamrov: bazadagi har koʻnikma, mashgʻulot, afsona, natija va tashvish uchun matn bor;
+// - manba_maydon bazadagi haqiqiy maydonni koʻrsatadi;
+// - soʻz soni chegaralari;
+// - raqamlar: qisqa matndagi har raqam manba matnida bor (yangi raqam qoʻshilmagan);
+// - yozuv: ʻ ʼ « », emoji va kirill yoʻq;
+// - sariq va qizil natijalar shifokorga yoʻnaltiradi;
+// - har til uchun paketlar yigʻiladi.
+
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+import { bazaniOqi, json, kartaId, KONTENT, natijaManbalari, RANGLAR, SOHALAR } from './baza.mjs'
+import { raqamlar, sozlarSoni, yozuvXatolari } from './yozuv.mjs'
+import { savollarPaketi, tilTayyormi, TILLAR, yoshPaketi } from './yigish.mjs'
+
+const HOLATLAR = ['qoralama', 'mutaxassis_tekshiruvida', 'tasdiqlangan']
+const CHEGARA = { matn: 15, savol: 5, yorliq: 3, holat_matni: 4, javob: 15, band: 10 }
+
+const YONALTIRISH = {
+  uz: /shifokor|psixolog|tez yordam|logoped/i,
+  ru: /врач|педиатр|психолог|скор(ую|ая|ой)|логопед/i,
+}
+
+export function kontentniTekshir() {
+  const xatolar = []
+  const ogohlar = []
+  const baza = bazaniOqi()
+  const belgilar = json(path.join(KONTENT, 'belgilar.json'))
+  const yoshlar = json(path.join(KONTENT, 'yoshlar.json'))
+  const yoshNomi = new Map(yoshlar.map((y) => [y.oy, y.nom]))
+
+  if (JSON.stringify(yoshlar.map((y) => y.oy)) !== JSON.stringify(baza.yoshlar)) {
+    xatolar.push('yoshlar.json: yosh nuqtalari baza bilan mos emas')
+  }
+
+  const hisobot = {}
+
+  for (const til of TILLAR) {
+    const papka = path.join(KONTENT, til)
+    if (!existsSync(papka)) {
+      if (til === 'uz') xatolar.push('kontent/uz papkasi yoʻq')
+      continue
+    }
+    const x = (joy, sabab) => xatolar.push(`[${til}] ${joy}: ${sabab}`)
+    const o = (joy, sabab) => ogohlar.push(`[${til}] ${joy}: ${sabab}`)
+    const sanoq = { konikma: 0, savol: 0, mashgulot: 0, afsona: 0, natija: 0, tashvish: 0, qoralama: 0, jami: 0 }
+
+    const fayl = (...qism) => {
+      const f = path.join(papka, ...qism)
+      if (!existsSync(f)) return null
+      try {
+        return json(f)
+      } catch (e) {
+        x(qism.join('/'), `JSON xato: ${e.message}`)
+        return null
+      }
+    }
+
+    /** Ekranga chiqadigan bitta matnni tekshiradi. */
+    const matnTekshir = (joy, matn, chegara, manbaMatni, qoshimchaRaqamlar = []) => {
+      if (typeof matn !== 'string' || matn.trim() === '') return x(joy, 'boʻsh matn')
+      for (const sabab of yozuvXatolari(matn, til)) x(joy, `${sabab} — «${matn}»`)
+      const soz = sozlarSoni(matn)
+      if (soz > chegara) x(joy, `${soz} soʻz, chegara ${chegara} — «${matn}»`)
+      if (manbaMatni != null) {
+        const bor = new Set([...raqamlar(manbaMatni), ...qoshimchaRaqamlar])
+        for (const r of raqamlar(matn)) {
+          if (!bor.has(r)) x(joy, `«${r}» raqami manbada yoʻq — «${matn}»`)
+        }
+      }
+    }
+    const holatTekshir = (joy, holat) => {
+      if (!HOLATLAR.includes(holat)) x(joy, `holat «${holat}» notoʻgʻri (${HOLATLAR.join(', ')})`)
+      return holat
+    }
+
+    // --- Koʻnikmalar ---
+    for (const oy of baza.yoshlar) {
+      const nom = `konikmalar/${oy}oy.json`
+      const f = fayl('konikmalar', `${oy}oy.json`)
+      if (!f) {
+        x(nom, 'fayl yoʻq')
+        continue
+      }
+      if (f.yosh_oy !== oy) x(nom, `yosh_oy ${f.yosh_oy}, kutilgan ${oy}`)
+      const holat = holatTekshir(nom, f.holat)
+      const kutilgan = SOHALAR.map((s) => kartaId(oy, s))
+      for (const k of Object.keys(f.kartalar ?? {})) if (!kutilgan.includes(k)) x(nom, `ortiqcha karta «${k}»`)
+      // Kartaning oʻz yoshi raqam sifatida ishlatilishi mumkin: «2 yoshda», «1,5 yoshda», «15 oyda».
+      const yoshRaqamlari = [...raqamlar(yoshNomi.get(oy) ?? ''), String(oy)]
+      for (const soha of SOHALAR) {
+        const id = kartaId(oy, soha)
+        const k = baza.karta.get(id)
+        const royxat = f.kartalar?.[id]
+        if (!Array.isArray(royxat)) {
+          x(nom, `«${id}» yoʻq`)
+          continue
+        }
+        if (royxat.length !== k.normal_holat.length) {
+          x(id, `bazada ${k.normal_holat.length} ta koʻnikma, kontentda ${royxat.length} ta`)
+          continue
+        }
+        royxat.forEach((q, i) => {
+          const joy = `${id}.normal_holat[${i}]`
+          const n = k.normal_holat[i]
+          if (q.manba_maydon !== joy) x(joy, `manba_maydon «${q.manba_maydon}»`)
+          const manbaMatni = `${n.matn} ${n.asl_matn ?? ''}`
+          matnTekshir(`${joy}.matn`, q.matn, CHEGARA.matn, manbaMatni, yoshRaqamlari)
+          sanoq.konikma++
+          if (holat === 'qoralama') sanoq.qoralama++
+          if (soha === 'muhit') {
+            if (q.savol != null) x(joy, 'muhit kartasida savol boʻlmaydi')
+          } else if (q.savol != null) {
+            // `savol` ixtiyoriy: ona kuzata olmaydigan yoki «Hali yoʻq» javobi maʼnosiz bandlarda yozilmaydi.
+            matnTekshir(`${joy}.savol`, q.savol, CHEGARA.savol, manbaMatni, yoshRaqamlari)
+            if (typeof q.savol === 'string' && /[.!?]$/.test(q.savol)) x(`${joy}.savol`, `oxirida tinish belgisi — «${q.savol}»`)
+            sanoq.savol++
+          }
+        })
+      }
+    }
+
+    // --- Mashgʻulotlar va afsonalar ---
+    const kutubxona = (nom, asos, sanoqKaliti) => {
+      const f = fayl(`${nom}.json`)
+      if (!f) return x(`${nom}.json`, 'fayl yoʻq')
+      const holat = holatTekshir(`${nom}.json`, f.holat)
+      for (const id of Object.keys(f.yozuvlar ?? {})) if (!asos.has(id)) x(`${nom}.json`, `bazada yoʻq id «${id}»`)
+      for (const [id, asl] of asos) {
+        const q = f.yozuvlar?.[id]
+        if (!q) {
+          x(`${nom}.json`, `«${id}» yoʻq`)
+          continue
+        }
+        const kutilganManba = `kutubxona/${nom}.json: ${id}`
+        if (q.manba_maydon !== kutilganManba && !String(q.manba_maydon).startsWith(`${kutilganManba}.`)) {
+          x(`${nom}: ${id}`, `manba_maydon «${q.manba_maydon}»`)
+        }
+        matnTekshir(`${nom}: ${id}.matn`, q.matn, CHEGARA.matn, JSON.stringify(asl))
+        if (q.rasm != null && !belgilar.narsalar.includes(q.rasm)) x(`${nom}: ${id}`, `rasm «${q.rasm}» belgilar.json da yoʻq`)
+        sanoq[sanoqKaliti]++
+        if (holat === 'qoralama') sanoq.qoralama++
+      }
+    }
+    kutubxona('mashgulotlar', baza.mashgulotlar, 'mashgulot')
+    kutubxona('afsonalar', baza.afsonalar, 'afsona')
+
+    // --- Natijalar ---
+    const natijalar = fayl('natijalar.json')
+    if (!natijalar) x('natijalar.json', 'fayl yoʻq')
+    else {
+      const holat = holatTekshir('natijalar.json', natijalar.holat)
+      const kerak = natijaManbalari()
+      for (const n of kerak) {
+        const q = natijalar.yozuvlar?.find((y) => y.rang === n.rang && y.manba_matn === n.harakat)
+        const joy = `natijalar: ${n.rang} «${n.harakat.slice(0, 40)}…»`
+        if (!q) {
+          x(joy, 'matn yoʻq')
+          continue
+        }
+        if (q.manba_maydon !== `svetofor.${n.rang}.harakat`) x(joy, `manba_maydon «${q.manba_maydon}»`)
+        matnTekshir(joy, q.matn, CHEGARA.matn, n.harakat)
+        // Sariq va qizilda yoʻnaltirish boʻlishi shart (CLAUDE.md). Muhit sariq matni ham shifokorni tilga oladi.
+        if (n.rang !== 'yashil' && typeof q.matn === 'string' && !YONALTIRISH[til].test(q.matn)) {
+          x(joy, `«${n.rang}» natijada shifokorga yoʻnaltirish yoʻq — «${q.matn}»`)
+        }
+        sanoq.natija++
+        if (holat === 'qoralama') sanoq.qoralama++
+      }
+      for (const y of natijalar.yozuvlar ?? []) {
+        if (!kerak.some((n) => n.rang === y.rang && n.harakat === y.manba_matn)) {
+          x('natijalar.json', `bazada yoʻq manba_matn «${String(y.manba_matn).slice(0, 50)}»`)
+        }
+      }
+    }
+
+    // --- Tashvishlar ---
+    const savollar = fayl('savollar.json')
+    if (!savollar) x('savollar.json', 'fayl yoʻq')
+    else {
+      const holat = holatTekshir('savollar.json', savollar.holat)
+      const tartiblar = new Map()
+      const yorliqlar = new Map()
+      for (const id of Object.keys(savollar.yozuvlar ?? {})) if (!baza.muammolar.has(id)) x('savollar.json', `bazada yoʻq id «${id}»`)
+      for (const [id, p] of baza.muammolar) {
+        const q = savollar.yozuvlar?.[id]
+        const joy = `savollar: ${id}`
+        if (!q) {
+          x(joy, 'yoʻq')
+          continue
+        }
+        const manbaMatni = `${p.nomi} ${p.izoh} ${p.qachon_shifokorga}`
+        if (q.manba_maydon !== `kutubxona/muammolar.json: ${id}`) x(joy, `manba_maydon «${q.manba_maydon}»`)
+        if (!Number.isInteger(q.tartib)) x(joy, 'tartib butun son emas')
+        else if (tartiblar.has(q.tartib)) x(joy, `tartib ${q.tartib} takrorlangan (${tartiblar.get(q.tartib)})`)
+        else tartiblar.set(q.tartib, id)
+        matnTekshir(`${joy}.yorliq`, q.yorliq, CHEGARA.yorliq, manbaMatni)
+        if (yorliqlar.has(q.yorliq)) x(joy, `yorliq «${q.yorliq}» takrorlangan (${yorliqlar.get(q.yorliq)})`)
+        // 360px ekranda «Savol» kartasiga sigʻadigan eng uzun soʻz (docs/dizayn.md).
+        const uzunSoz = String(q.yorliq ?? '').split(/\s+/).find((s) => s.length > 12)
+        if (uzunSoz) x(joy, `yorliqdagi «${uzunSoz}» soʻzi 12 harfdan uzun, kartaga sigʻmaydi`)
+        yorliqlar.set(q.yorliq, id)
+        if (!belgilar.savol.includes(q.belgi)) x(joy, `belgi «${q.belgi}» belgilar.json da yoʻq`)
+        if (!RANGLAR.includes(q.holat_rangi)) x(joy, `holat_rangi «${q.holat_rangi}»`)
+        matnTekshir(`${joy}.holat_matni`, q.holat_matni, CHEGARA.holat_matni, manbaMatni)
+        matnTekshir(`${joy}.javob`, q.javob, CHEGARA.javob, manbaMatni)
+        if (!Array.isArray(q.sinonimlar)) x(joy, 'sinonimlar roʻyxat emas')
+        if (!Array.isArray(q.nima_qilay) || q.nima_qilay.length > 3) x(joy, 'nima_qilay: 0–3 band kutilgan')
+        for (const [i, band] of (q.nima_qilay ?? []).entries()) {
+          const bjoy = `${joy}.nima_qilay[${i}]`
+          const mos = String(band.manba_maydon).match(/^kutubxona\/(muammolar|mashgulotlar)\.json: ([a-z0-9_]+)(\.[a-z_]+(\[\d+\])?)?$/)
+          let bandManbasi = null
+          if (!mos) x(bjoy, `manba_maydon «${band.manba_maydon}»`)
+          else if (mos[1] === 'muammolar') {
+            if (mos[2] !== id) x(bjoy, `boshqa tashvishga ishora: «${mos[2]}»`)
+            bandManbasi = manbaMatni
+          } else {
+            const m = baza.mashgulotlar.get(mos[2])
+            if (!m) x(bjoy, `mashgʻulot «${mos[2]}» bazada yoʻq`)
+            else bandManbasi = JSON.stringify(m)
+          }
+          matnTekshir(bjoy, band.matn, CHEGARA.band, bandManbasi)
+        }
+        // Holat rangi bazada yoʻq: ehtiyotkorlik qoidalari (kontent/README.md).
+        if (q.holat_rangi === 'yashil' && YONALTIRISH[til].test(q.holat_matni ?? '')) {
+          o(joy, 'yashil holat matnida shifokor tilga olingan')
+        }
+        if (q.holat_rangi !== 'yashil' && !YONALTIRISH[til].test(`${q.holat_matni} ${q.javob}`)) {
+          o(joy, `«${q.holat_rangi}» holatda holat_matni yoki javob shifokorni tilga olmaydi`)
+        }
+        if (til === 'uz' && q.holat_rangi !== 'qizil' && /^(kutmasdan|darhol)|— kutmasdan shifokorga$/i.test(p.qachon_shifokorga.trim()) ) {
+          o(joy, `bazada shoshilinch yoʻnaltirish bor, rang esa «${q.holat_rangi}»`)
+        }
+        sanoq.tashvish++
+        if (holat === 'qoralama') sanoq.qoralama++
+      }
+    }
+
+    // --- Interfeys ---
+    const interfeys = fayl('interfeys.json')
+    if (!interfeys) x('interfeys.json', 'fayl yoʻq')
+    else {
+      for (const [kalit, qiymat] of Object.entries(interfeys)) {
+        for (const matn of Array.isArray(qiymat) ? qiymat : [qiymat]) {
+          if (typeof matn !== 'string' || matn === '') {
+            x(`interfeys.${kalit}`, 'boʻsh yoki matn emas')
+            continue
+          }
+          // «Русский» til nomi har tilda oʻz yozuvida turadi.
+          if (kalit.startsWith('profil.til_')) continue
+          for (const sabab of yozuvXatolari(matn.replace(/\{[a-z_]+\}/g, 'x'), til)) x(`interfeys.${kalit}`, `${sabab} — «${matn}»`)
+        }
+      }
+      if (til !== 'uz') {
+        const asos = json(path.join(KONTENT, 'uz', 'interfeys.json'))
+        for (const k of Object.keys(asos)) if (!(k in interfeys)) x('interfeys.json', `«${k}» kaliti yoʻq`)
+        for (const k of Object.keys(interfeys)) if (!(k in asos)) x('interfeys.json', `ortiqcha kalit «${k}»`)
+      }
+    }
+
+    // --- Paketlar yigʻiladimi ---
+    const tayyor = tilTayyormi(til)
+    if (tayyor && !xatolar.some((e) => e.startsWith(`[${til}]`))) {
+      try {
+        let hajm = 0
+        for (const oy of baza.yoshlar) {
+          const p = yoshPaketi(til, oy)
+          hajm += JSON.stringify(p).length
+          if (!SOHALAR.some((s) => p.sohalar[s].konikmalar.length > 0)) x(`${oy} oy`, 'hech bir sohada koʻnikma yoʻq')
+        }
+        hajm += JSON.stringify(savollarPaketi(til)).length
+        sanoq.paketHajmiKB = Math.round(hajm / 1024)
+      } catch (e) {
+        x('paket', e.message)
+      }
+    }
+    sanoq.jami = sanoq.konikma + sanoq.savol + sanoq.mashgulot + sanoq.afsona + sanoq.natija + sanoq.tashvish
+    hisobot[til] = { tayyor, ...sanoq }
+  }
+
+  return { xatolar, ogohlar, hisobot }
+}
+
+// Toʻgʻridan-toʻgʻri ishga tushirilganda hisobot chiqaradi.
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+  const { xatolar, ogohlar, hisobot } = kontentniTekshir()
+  for (const [til, h] of Object.entries(hisobot)) {
+    console.log(
+      `${til}: ${h.tayyor ? 'toʻliq' : 'TOʻLIQ EMAS'} — koʻnikma ${h.konikma}, savol ${h.savol}, mashgʻulot ${h.mashgulot}, ` +
+        `afsona ${h.afsona}, natija ${h.natija}, tashvish ${h.tashvish}; qoralama ${h.qoralama}` +
+        (h.paketHajmiKB ? `; paketlar ${h.paketHajmiKB} KB` : ''),
+    )
+  }
+  if (ogohlar.length) {
+    console.log(`\nOgohlantirishlar (${ogohlar.length}):`)
+    for (const s of ogohlar) console.log('  ' + s)
+  }
+  if (xatolar.length) {
+    console.error(`\nXatolar (${xatolar.length}):`)
+    for (const s of xatolar) console.error('  ' + s)
+    process.exit(1)
+  }
+  console.log('\nKontent tekshiruvi: xato yoʻq.')
+}

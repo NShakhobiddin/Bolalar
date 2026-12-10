@@ -4,3 +4,6 @@ dist/
 .env.*
 .DS_Store
 __pycache__/
+
+# Telegram Serverless CLI holati va tokeni (hech qachon repozitoriyga tushmasin)
+.tgcloud/

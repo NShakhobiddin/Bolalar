@@ -1,0 +1,101 @@
+{
+ "yosh_oy": 9,
+ "holat": "qoralama",
+ "kartalar": {
+  "9oy_tana": [
+   {
+    "manba_maydon": "9oy_tana.normal_holat[0]",
+    "matn": "9 oyda chaqaloq birovning yordamisiz oʻtirib olishni uddalaydi.",
+    "savol": "Yordamsiz oʻtirib oladi"
+   },
+   {
+    "manba_maydon": "9oy_tana.normal_holat[1]",
+    "matn": "Qoʻlidagi narsani chaqaloq endi ikkinchi qoʻliga oʻtkazib oladi.",
+    "savol": "Narsani qoʻldan qoʻlga oʻtkazadi"
+   },
+   {
+    "manba_maydon": "9oy_tana.normal_holat[2]",
+    "matn": "Bu yoshda chaqaloq ovqatni barmoqlari bilan «tirmalab» oʻzi tomon suradi.",
+    "savol": "Ovqatni barmoqlari bilan tortib oladi"
+   },
+   {
+    "manba_maydon": "9oy_tana.normal_holat[3]",
+    "matn": "Chaqaloq endi hech narsaga suyanmasdan, tayanchsiz oʻtiradi.",
+    "savol": "Hech narsaga suyanmay oʻtiradi"
+   }
+  ],
+  "9oy_aql": [
+   {
+    "manba_maydon": "9oy_aql.normal_holat[0]",
+    "matn": "9 oyda chaqaloq «mamamama», «babababa» singari turli-tuman tovushlar chiqaradi.",
+    "savol": "«Mamamama», «babababa» kabi tovushlar chiqaradi"
+   },
+   {
+    "manba_maydon": "9oy_aql.normal_holat[1]",
+    "matn": "Bu yoshda chaqaloq koʻtarib olishingizni istab, qoʻllarini tepaga uzatadi.",
+    "savol": "Qoʻl uzatib koʻtarishingizni soʻraydi"
+   },
+   {
+    "manba_maydon": "9oy_aql.normal_holat[2]",
+    "matn": "Qoshiq yoki oʻyinchoq kabi narsa tushib, koʻrinmay qolsa, chaqaloq uni izlaydi.",
+    "savol": "Tushib, koʻrinmay qolgan narsani izlaydi"
+   },
+   {
+    "manba_maydon": "9oy_aql.normal_holat[3]",
+    "matn": "Chaqaloq endi ikkita narsani bir-biriga urib, taqillatadi.",
+    "savol": "Ikkita narsani bir-biriga urishtiradi"
+   }
+  ],
+  "9oy_qalb": [
+   {
+    "manba_maydon": "9oy_qalb.normal_holat[0]",
+    "matn": "9 oyda chaqaloq notanish odam yonida tortinadi, qoʻrqadi yoki sizga yopishib oladi.",
+    "savol": "Begonalardan tortinadi yoki qoʻrqadi"
+   },
+   {
+    "manba_maydon": "9oy_qalb.normal_holat[1]",
+    "matn": "Bu yoshda chaqaloqning yuzida quvonch, xafalik, jahl, hayrat kabi turli ifodalar paydo boʻladi.",
+    "savol": "Yuzida turli ifodalar koʻrinadi"
+   },
+   {
+    "manba_maydon": "9oy_qalb.normal_holat[2]",
+    "matn": "Siz ketayotganda chaqaloq befarq qolmaydi: qaraydi, sizga talpinadi yoki yigʻlaydi.",
+    "savol": "Siz ketsangiz, qaraydi yoki yigʻlaydi"
+   }
+  ],
+  "9oy_jamiyat": [
+   {
+    "manba_maydon": "9oy_jamiyat.normal_holat[0]",
+    "matn": "9 oyda chaqaloq ismi bilan chaqirganingizda sizga qaraydi.",
+    "savol": "Ismi bilan chaqirsangiz, qaraydi"
+   },
+   {
+    "manba_maydon": "9oy_jamiyat.normal_holat[1]",
+    "matn": "Chaqaloq bilan «ku-ku» oʻynasangiz, u jilmayib yoki kulib javob beradi.",
+    "savol": "«Ku-ku» oʻyinida kuladi yoki jilmayadi"
+   }
+  ],
+  "9oy_muhit": [
+   {
+    "manba_maydon": "9oy_muhit.normal_holat[0]",
+    "matn": "Bu yoshda chaqaloqqa sutkasiga 12–16 soat uyqu tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "9oy_muhit.normal_holat[1]",
+    "matn": "Dorilar va maishiy kimyo vositalarini qulflangan joyda saqlang."
+   },
+   {
+    "manba_maydon": "9oy_muhit.normal_holat[2]",
+    "matn": "Boʻgʻilish xavfi bor ovqat va narsalarni chaqaloqning qoʻli yetmaydigan joyda saqlang."
+   },
+   {
+    "manba_maydon": "9oy_muhit.normal_holat[3]",
+    "matn": "9 oyda chaqaloqni rejali rivojlanish tekshiruvidan (skriningdan) oʻtkazish tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "9oy_muhit.normal_holat[4]",
+    "matn": "Bu yoshda chaqaloqqa ekran koʻrsatilmaydi, faqat video qoʻngʻiroq mumkin."
+   }
+  ]
+ }
+}

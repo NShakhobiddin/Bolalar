@@ -1,29 +1,151 @@
 # Qisqa kontent
 
-Ekranlar bazadagi uzun matnni emas, undan olingan qisqa matnni koʻrsatadi. Bu papkada format va uchta namuna bor. Qolgani yaratilishi kerak.
+Ekranlar bazadagi uzun matnni emas, undan olingan qisqa matnni koʻrsatadi. Bu papkada shu qisqa matnlar turadi. Uzun matn («Batafsil») bazaning oʻzidan olinadi.
 
 ## Qoidalar
 
 - Asosiy jumla 15 soʻzgacha.
 - Yangi fakt qoʻshilmaydi. Raqamlar va yosh chegaralari bazadagidek qoladi.
-- Har yozuvda `manba_maydon`: qaysi karta va qaysi maydondan olingan.
-- `holat`: `qoralama` yoki `tekshirilgan`. Mutaxassis koʻrmaguncha `qoralama`.
-- Yozuv: ʻ (U+02BB), ʼ (U+02BC), « ».
+- Har yozuvda `manba_maydon`: bazaning qaysi maydonidan olingan.
+- `holat`: `qoralama`, `mutaxassis_tekshiruvida` yoki `tasdiqlangan` (bazadagi bilan bir xil). Mutaxassis koʻrmaguncha `qoralama`.
+- Yozuv: ʻ (U+02BB), ʼ (U+02BC), « ». Emoji yoʻq.
+- CDC koʻnikmalari (2 oy – 5 yosh) tarjima qilinmaydi: mazmuni oʻz soʻzimiz bilan yoziladi, maʼno va yosh chegarasi saqlanadi.
+- Tashxis qoʻyilmaydi. Sariq va qizil holatda shifokorga yoʻnaltiriladi.
+
+Tekshiruv: `node skriptlar/tekshir.mjs` (ilova yigʻilganda ham ishlaydi). U qamrovni, soʻz sonini, raqamlarni, yozuv belgilarini va `manba_maydon` larni tekshiradi.
 
 ## Fayllar
 
-| Fayl | Ekran | Nechta kerak |
+| Fayl | Nima | Soni |
 |---|---|---|
-| `yoshlar.json` | Hammasi | Tayyor: 16 yosh nuqtasi (oy va qisqa nom) |
-| `namuna_bugun_24oy_qalb.json` | Bugun | 80 ta (har karta uchun 3 varaq) |
-| `namuna_savol_jahl.json` | Savol | 48 ta (har muammo uchun) |
-| `namuna_osish_24oy.json` | Oʻsish | 16 ta (har yosh uchun, barcha koʻnikmalar bilan) |
+| `yoshlar.json` | 16 yosh nuqtasi: oy va qisqa nom | 16 |
+| `belgilar.json` | Ruxsat etilgan rasm va belgi nomlari | — |
+| `uz/interfeys.json` | Tugma, sarlavha va xabarlar | — |
+| `uz/konikmalar/<oy>oy.json` | Koʻnikma va tavsiyalar: «Nima boʻlyapti» jumlasi va «Oʻsish» savoli | 319 |
+| `uz/mashgulotlar.json` | «Bugun sinab koʻring» jumlasi | 160 |
+| `uz/afsonalar.json` | «Xavotir olmang» jumlasi | 33 |
+| `uz/natijalar.json` | «Oʻsish» natija matnlari | 31 |
+| `uz/savollar.json` | «Savol» tashvishlari | 48 |
+| `ru/` | Xuddi shu tuzilma, rus tilida | |
+| `namuna_*.json` | Birinchi namunalar (tarix uchun; ilova ishlatmaydi) | 3 |
 
-Bu jadval birinchi namunalar uchun. Toʻliq hajm (taxminan 1 200 ta oʻzbekcha qisqa matn va ularning ruschasi) va kunlik karta tanlash qoidasi: `docs/texnik-topshiriq.md`, 5.3 va 6.2.
+Ilova bu fayllarni nusxalamaydi: yigʻish paytida `skriptlar/yigish.mjs` ularni baza bilan birlashtirib, har yosh nuqtasi uchun bitta paket qiladi.
 
-## Yaratish tartibi (taklif)
+## Format
 
-1. Skript bazadan har yozuv uchun manba matnlarini yigʻadi.
+### Koʻnikmalar: `uz/konikmalar/24oy.json`
+
+Har kartadagi yozuvlar bazadagi `normal_holat` bilan bir xil tartibda va sonda.
+
+```json
+{
+ "yosh_oy": 24,
+ "holat": "qoralama",
+ "kartalar": {
+  "24oy_qalb": [
+   {
+    "manba_maydon": "24oy_qalb.normal_holat[0]",
+    "matn": "2 yoshda bola boshqalar xafa boʻlganini seza boshlaydi.",
+    "savol": "Boshqalar xafa boʻlganini sezadi"
+   }
+  ]
+ }
+}
+```
+
+- `matn`: «Bugun»dagi jumla, 15 soʻzgacha.
+- `savol`: «Oʻsish»dagi qisqa koʻnikma, 5 soʻzgacha, «Ha / Hali yoʻq» deb javob beriladigan shaklda. Muhit kartalarida `savol` yoʻq: ular koʻnikma emas, tavsiya. Ona uyda kuzatib «Ha» yoki «Hali yoʻq» deya olmaydigan bandlarda ham `savol` yozilmaydi (masalan refleks, oʻrtacha boʻy, «oʻzini tanishi»): bunday band «Bugun»da chiqadi, «Oʻsish» roʻyxatiga kirmaydi.
+
+### Mashgʻulotlar: `uz/mashgulotlar.json`
+
+```json
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "q_mehr": {
+   "manba_maydon": "kutubxona/mashgulotlar.json: q_mehr",
+   "matn": "Ayiqcha «yiqilsa», birga silab, achinib qoʻying.",
+   "rasm": "ayiqcha"
+  }
+ }
+}
+```
+
+- `rasm` ixtiyoriy: `belgilar.json` dagi `narsalar` roʻyxatidan. Boʻlmasa polapon yolgʻiz chiziladi. Fayli: `dizayn/belgilar/narsa-<nom>.svg`.
+- Daqiqa bazadan avtomatik olinadi, bu yerda yozilmaydi.
+
+### Afsonalar: `uz/afsonalar.json`
+
+```json
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "f_tantrum": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tantrum",
+   "matn": "Jahl qilishi yomon tarbiya emas. 1–3 yoshda bu odatiy.",
+   "rasm": "bulut-jahl"
+  }
+ }
+}
+```
+
+### Natijalar: `uz/natijalar.json`
+
+Bazadagi har xil `svetofor.<rang>.harakat` matni uchun bitta yozuv. `manba_matn` bazadagi matn bilan harfma-harf bir xil boʻladi.
+
+```json
+{
+ "holat": "qoralama",
+ "yozuvlar": [
+  {
+   "rang": "qizil",
+   "manba_maydon": "svetofor.qizil.harakat",
+   "manba_matn": "Kutmasdan shifokorga",
+   "matn": "Kutmasdan shifokorga boring."
+  }
+ ]
+}
+```
+
+### Tashvishlar: `uz/savollar.json`
+
+```json
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "p_tantrum": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tantrum",
+   "tartib": 3,
+   "yorliq": "Jahl qiladi",
+   "belgi": "jahl",
+   "sinonimlar": ["tantrum", "injiqlik", "baqiradi", "yerga yotib oladi", "истерика"],
+   "holat_rangi": "yashil",
+   "holat_matni": "Bu yoshda odatiy",
+   "javob": "Jahl 2–15 daqiqa davom etadi, 3 yoshdan keyin kamayadi.",
+   "nima_qilay": [
+    {
+     "matn": "Yaxshi xulqini darhol maqtang.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_maqta"
+    }
+   ]
+  }
+ }
+}
+```
+
+- `tartib`: kichik son oldin chiqadi (shu yoshda koʻp soʻraladigan 6 tasi).
+- `belgi`: `belgilar.json` dagi `savol` roʻyxatidan. Fayli: `dizayn/belgilar/savol-<nom>.svg`.
+- `yorliq`: kartadagi nom, 3 soʻzgacha. Bitta soʻz 12 harfdan uzun boʻlmasin: 360px ekranda kartaga sigʻmaydi.
+- `holat_rangi`: `yashil`, `sariq` yoki `qizil`. Bazada bu maydon yoʻq, shuning uchun ehtiyotkor qoida bilan tanlanadi:
+  - `yashil`: faqat bazadagi `izoh` buni odatiy, meʼyoriy yoki zararsiz desa;
+  - `qizil`: `qachon_shifokorga` shartsiz «kutmasdan» yoki «darhol» desa;
+  - `sariq`: qolgan hammasi (shubha boʻlsa ham sariq).
+- `nima_qilay`: 3 tagacha band, har biri bazadagi maydondan (`manba_maydon` bilan). Bazada maslahat boʻlmasa, boʻsh roʻyxat.
+- «Shifokorga qachon?» matni bu yerda yozilmaydi: bazadagi `qachon_shifokorga` toʻliq chiqadi.
+
+## Yaratish tartibi
+
+1. `node skriptlar/manba.mjs <papka>`: bazadan har birlik uchun manba matnlarini yigʻadi.
 2. Qisqa variant yoziladi, `manba_maydon` bilan.
-3. Avtomatik tekshiruv: soʻz soni, raqamlar manbadagi bilan bir xilmi, yozuv belgilari.
-4. Egasi va mutaxassis koʻradi, shundan keyin `tekshirilgan`.
+3. `node skriptlar/tekshir.mjs`: avtomatik tekshiruv.
+4. Egasi va mutaxassis koʻradi, shundan keyin holat oʻzgaradi.

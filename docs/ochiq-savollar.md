@@ -15,6 +15,10 @@ Asosiy roʻyxat endi texnik topshiriqda: `docs/texnik-topshiriq.md`, 12-boʻlim 
 | 13 | Tungi rejim | 1-versiyada bor, Telegram mavzusiga ergashadi |
 | 16 | Bot va hosting texnologiyasi | Telegram Serverless, kod GitHub da (TZ 7) |
 | 17 | Ochiq chiqarishdan oldin pediatr tekshiruvi | Kutilmaydi; «Qoralama» belgisi bilan ochiladi (TZ 11, 1-xavf) |
+| 15 | Nunito da ʻ belgisi keng edi («boʻlyapti» da oraliq) | Toraytirildi: ʻ va ʼ «Polapon Tutuq» shriftidan olinadi (`docs/dizayn.md`, Shrift) |
+| 5 | Rasmlar: narsa belgilarini kim chizadi | Vaqtincha Claude chizdi: 33 narsa va 24 «Savol» belgisi (`dizayn/belgilar/`). Rassom toʻplami kelsa almashtiriladi |
+| 7 | Qisqa matnlar | Oʻzbekcha toʻliq yozildi, hammasi `qoralama`: 319 koʻnikma, 160 mashgʻulot, 33 afsona, 31 natija, 48 tashvish |
+| 10 | Savol yorliqlari | 48 tashvishga yorliq yozildi (`kontent/uz/savollar.json`); mutaxassis koʻradi |
 
 ## Hali ochiq
 
@@ -22,10 +26,9 @@ Asosiy roʻyxat endi texnik topshiriqda: `docs/texnik-topshiriq.md`, 12-boʻlim 
 |---|---|---|
 | 3 | Nom: Telegram username va tovar belgisi | TZ 12.9 |
 | 4 | Polaponning rasmiy maskot va logo fayllari | TZ 12.8 |
-| 5 | Rasmlar: narsa belgilarini kim chizadi | TZ 12.7 |
-| 7 | Qisqa matnlar: faqat 3 namuna bor, taxminan 1 200 ta kerak | TZ 6.2 |
 | 8 | Mutaxassislar: pediatr, bolalar psixologi, logoped, rusiyzabon muharrir | TZ 12.12 |
-| 10 | Savol yorliqlari (48 muammoga ona tilidagi nom) | TZ 5.4 |
 | 12 | Haqiqiy telefonda va Telegram ichida sinash | TZ 10, 6-bosqich |
 | 18 | BotFather qadamlari: bot yaratish, Serverless ni yoqish, CLI tokeni, Mini App manzili | TZ 7.7, egasi |
-| 15 | Dizayn rasmlari Nunito bilan emas, zaxira shrift bilan chizilgan. Ilovada haqiqiy Nunito: harflar yumaloqroq, ʻ kengroq («boʻlyapti» da oraliq seziladi). Shu holicha qoldiramizmi yoki ʻ ni torroq qilamizmi? | Egasi |
+| 19 | «Oʻsish» savollari: 319 koʻnikmadan 203 tasi «Ha / Hali yoʻq» savoliga aylantirildi, kuzatib boʻlmaydiganlari (masalan refleks, «oʻzini tanishi») savolsiz qoldirildi. Tanlovni mutaxassis koʻrishi kerak | Pediatr |
+| 20 | Rus tili (`kontent/ru/`) va kirill Nunito | TZ 10, 8-bosqich |
+| 21 | Kontentni mustaqil qayta oʻqish (maʼno va raqamlar bazaga mosligi) va 10 ta sariq tashvishda «shifokor» soʻzi yoʻqligi haqidagi ogohlantirish | Claude, keyin mutaxassis |

@@ -1,0 +1,101 @@
+{
+ "yosh_oy": 15,
+ "holat": "qoralama",
+ "kartalar": {
+  "15oy_tana": [
+   {
+    "manba_maydon": "15oy_tana.normal_holat[0]",
+    "matn": "15 oyda bola hech kimning yordamisiz bir necha qadam yuradi.",
+    "savol": "Yordamsiz bir necha qadam tashlaydi"
+   }
+  ],
+  "15oy_aql": [
+   {
+    "manba_maydon": "15oy_aql.normal_holat[0]",
+    "matn": "15 oyda bola «mama», «dada»dan boshqa bir-ikki soʻzni aytib koʻradi, masalan toʻpni «to» deydi.",
+    "savol": "Mama-dadadan tashqari bir-ikki soʻz aytadi"
+   },
+   {
+    "manba_maydon": "15oy_aql.normal_holat[1]",
+    "matn": "Bola endi siz nomini aytgan tanish buyumga qaraydi.",
+    "savol": "Nomi aytilgan tanish narsaga qaraydi"
+   },
+   {
+    "manba_maydon": "15oy_aql.normal_holat[2]",
+    "matn": "Soʻzingizga imo qoʻshsangiz, bola aytganingizni bajaradi: qoʻl uzatib «oʻyinchoqni ber» desangiz, beradi.",
+    "savol": "Qoʻl uzatib soʻrasangiz, oʻyinchoqni beradi"
+   },
+   {
+    "manba_maydon": "15oy_aql.normal_holat[3]",
+    "matn": "Biror narsa soʻramoqchi yoki yordam olmoqchi boʻlsa, bola barmogʻi bilan ishora qiladi.",
+    "savol": "Soʻrash uchun barmogʻi bilan koʻrsatadi"
+   },
+   {
+    "manba_maydon": "15oy_aql.normal_holat[4]",
+    "matn": "Bola telefon, piyola, kitob kabi narsalarni oʻz oʻrnida, toʻgʻri ishlatishga harakat qiladi.",
+    "savol": "Buyumlarni toʻgʻri ishlatishga harakat qiladi"
+   },
+   {
+    "manba_maydon": "15oy_aql.normal_holat[5]",
+    "matn": "Bu yoshda bola kubik kabi kichik narsalardan kamida ikkitasini bir-birining ustiga taxlaydi.",
+    "savol": "Kamida ikkita kubikni ustma-ust qoʻyadi"
+   }
+  ],
+  "15oy_qalb": [
+   {
+    "manba_maydon": "15oy_qalb.normal_holat[0]",
+    "matn": "15 oyda bola hayajonlanib ketsa, qarsak chaladi.",
+    "savol": "Hayajonlansa, qarsak chaladi"
+   },
+   {
+    "manba_maydon": "15oy_qalb.normal_holat[1]",
+    "matn": "Bu yoshda bola yumshoq qoʻgʻirchogʻini yoki boshqa oʻyinchogʻini bagʻriga bosadi.",
+    "savol": "Qoʻgʻirchoq yoki oʻyinchoqni quchoqlaydi"
+   },
+   {
+    "manba_maydon": "15oy_qalb.normal_holat[2]",
+    "matn": "Bola endi sizni quchoqlab, erkalanib yoki oʻpib mehrini bildiradi.",
+    "savol": "Sizni quchoqlaydi yoki oʻpadi"
+   }
+  ],
+  "15oy_jamiyat": [
+   {
+    "manba_maydon": "15oy_jamiyat.normal_holat[0]",
+    "matn": "Oʻynayotganda bola boshqa bolalar qilganini takrorlaydi: ular idishdan oʻyinchoq olsa, u ham oladi.",
+    "savol": "Oʻyinda boshqa bolalarni takrorlaydi"
+   },
+   {
+    "manba_maydon": "15oy_jamiyat.normal_holat[1]",
+    "matn": "Bola endi oʻziga yoqib qolgan buyumni sizga koʻrsatadi.",
+    "savol": "Yoqtirgan buyumini sizga koʻrsatadi"
+   },
+   {
+    "manba_maydon": "15oy_jamiyat.normal_holat[2]",
+    "matn": "15 oyda bola ayrim ovqatlarni barmoqlari yordamida mustaqil yeydi.",
+    "savol": "Ayrim ovqatni barmoqlari bilan yeydi"
+   }
+  ],
+  "15oy_muhit": [
+   {
+    "manba_maydon": "15oy_muhit.normal_holat[0]",
+    "matn": "Bu yoshda bola sutkasiga 11–14 soat uxlashi tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "15oy_muhit.normal_holat[1]",
+    "matn": "Uyni xavfsiz qiling: dori, kimyo vositalari, oʻtkir va mayda narsalarni bola yetmaydigan joyga qoʻying."
+   },
+   {
+    "manba_maydon": "15oy_muhit.normal_holat[2]",
+    "matn": "Bolaga suv yoki oddiy sut ichiring, sharbatni esa iloji boricha kam bering."
+   },
+   {
+    "manba_maydon": "15oy_muhit.normal_holat[3]",
+    "matn": "Kuniga kamida 180 daqiqa har xil harakat qilishi uchun bolaga imkon bering."
+   },
+   {
+    "manba_maydon": "15oy_muhit.normal_holat[4]",
+    "matn": "Bu yoshda ekran yoʻq: faqat video qoʻngʻiroq mumkin."
+   }
+  ]
+ }
+}

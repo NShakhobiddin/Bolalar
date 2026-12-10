@@ -1,0 +1,255 @@
+// Ilova uchun paketlar: qisqa kontent (kontent/<til>/) va bazadagi «Batafsil» matnlari
+// bitta obyektga yigʻiladi. Fayl yozmaydi: Vite plagini (ilova/vite.config.ts) va
+// tekshiruv skripti shu funksiyalarni chaqiradi.
+//
+// Bazadan faqat ekranga kerakli maydonlar olinadi. CDC ning inglizcha asl matni
+// (`asl_matn`) va uning tarjimasi (`normal_holat.matn`) paketga KIRMAYDI:
+// koʻnikmalar faqat oʻz soʻzimiz bilan yozilgan qisqa matn orqali chiqadi (CLAUDE.md).
+
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+import { bazaniOqi, json, kartaId, KONTENT, RANGLAR, SOHALAR } from './baza.mjs'
+import { lotin } from './yozuv.mjs'
+
+export const TILLAR = ['uz', 'ru']
+
+/** «Oʻsish» savollari faqat shu sohalardan (muhit bandlari tavsiya, koʻnikma emas). */
+export const SAVOL_SOHALARI = ['tana', 'aql', 'qalb', 'jamiyat']
+
+/** 2–60 oy kartalaridagi standart qizil shart (bazadagi matn boshi). */
+const STANDART_QIZIL = /^Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh \((.+?)\) ko'nikmalari ham yo'q(?:;\s*)?/
+
+const kontentFayli = (til, ...qism) => path.join(KONTENT, til, ...qism)
+
+const kesh = new Map()
+function oqi(til, ...qism) {
+  const fayl = kontentFayli(til, ...qism)
+  if (!kesh.has(fayl)) kesh.set(fayl, existsSync(fayl) ? json(fayl) : null)
+  return kesh.get(fayl)
+}
+
+export function keshniTozala() {
+  kesh.clear()
+}
+
+/** Til uchun barcha kerakli fayllar bormi (T4: toʻliq boʻlmagan til yoqilmaydi). */
+export function tilTayyormi(til) {
+  const { yoshlar } = bazaniOqi()
+  const kerak = [
+    ['interfeys.json'],
+    ['mashgulotlar.json'],
+    ['afsonalar.json'],
+    ['natijalar.json'],
+    ['savollar.json'],
+    ...yoshlar.map((oy) => ['konikmalar', `${oy}oy.json`]),
+  ]
+  if (til !== 'uz') {
+    kerak.push(['baza', 'mashgulotlar.json'], ['baza', 'afsonalar.json'], ['baza', 'kartalar.json'], ['baza', 'muammolar.json'])
+  }
+  return kerak.every((q) => existsSync(kontentFayli(til, ...q)))
+}
+
+export function tayyorTillar() {
+  return TILLAR.filter(tilTayyormi)
+}
+
+/** Bazadagi uzun matn: oʻzbekchada yozuvi toʻgʻrilanadi, boshqa tilda tarjima faylidan olinadi. */
+function bazaMatni(til, fayl, id, maydonlar, asl) {
+  if (til === 'uz') {
+    const natija = {}
+    for (const m of maydonlar) if (asl[m] != null) natija[m] = lotinQiymat(asl[m])
+    return natija
+  }
+  const tarjima = oqi(til, 'baza', fayl)?.[id]
+  if (!tarjima) throw new Error(`kontent/${til}/baza/${fayl}: «${id}» tarjimasi yoʻq`)
+  const natija = {}
+  for (const m of maydonlar) {
+    if (asl[m] == null) continue
+    if (tarjima[m] == null) throw new Error(`kontent/${til}/baza/${fayl}: «${id}.${m}» tarjimasi yoʻq`)
+    natija[m] = tarjima[m]
+  }
+  return natija
+}
+
+/** «Manba: AAP» izohi uchun: birinchi manbaning qisqa muallifi (tashkilot nomi), boʻlsa. */
+function qisqaManba(idlar = []) {
+  const { manbalar } = bazaniOqi()
+  const muallif = manbalar.get(idlar[0])?.muallif
+  return muallif && muallif !== '—' && muallif.length <= 12 ? { manba_qisqa: muallif } : {}
+}
+
+function lotinQiymat(q) {
+  return Array.isArray(q) ? q.map(lotin) : lotin(q)
+}
+
+function bosh(matn) {
+  const s = matn.trim()
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
+/** Bazadagi qizil shartni ekran uchun boʻlaklarga ajratadi. Matnga tegmaydi, faqat boʻladi. */
+export function qizilShart(shart) {
+  const mos = shart.match(STANDART_QIZIL)
+  const qolgan = mos ? shart.slice(mos[0].length) : shart
+  return {
+    /** Standart shart bor: orqaga ketish savoli va oldingi nuqta savollari ishlatiladi. */
+    standart: Boolean(mos),
+    belgilar: qolgan
+      .split(';')
+      .map((b) => b.trim())
+      .filter(Boolean)
+      .map(bosh),
+  }
+}
+
+function natijaMatni(til, rang, harakat, joy) {
+  const yozuv = oqi(til, 'natijalar.json')?.yozuvlar.find((y) => y.rang === rang && y.manba_matn === harakat)
+  if (!yozuv) throw new Error(`kontent/${til}/natijalar.json: ${joy} uchun «${rang}» matni yoʻq`)
+  return yozuv.matn
+}
+
+/** Bitta yosh nuqtasi uchun toʻliq paket. */
+export function yoshPaketi(til, oy) {
+  const baza = bazaniOqi()
+  const konikmaFayli = oqi(til, 'konikmalar', `${oy}oy.json`)
+  if (!konikmaFayli) throw new Error(`kontent/${til}/konikmalar/${oy}oy.json topilmadi`)
+  const qisqaMashgulot = oqi(til, 'mashgulotlar.json')?.yozuvlar ?? {}
+  const qisqaAfsona = oqi(til, 'afsonalar.json')?.yozuvlar ?? {}
+  const tarjimaKarta = til === 'uz' ? null : oqi(til, 'baza', 'kartalar.json')
+
+  const sohalar = {}
+  const mashgulotlar = {}
+  const afsonalar = {}
+  const manbaIdlari = new Set()
+  const manba = (idlar = []) => {
+    idlar.forEach((id) => manbaIdlari.add(id))
+    return idlar
+  }
+
+  for (const soha of SOHALAR) {
+    const id = kartaId(oy, soha)
+    const k = baza.karta.get(id)
+    const qisqa = konikmaFayli.kartalar[id]
+    if (!qisqa) throw new Error(`kontent/${til}/konikmalar/${oy}oy.json: «${id}» yoʻq`)
+    if (qisqa.length !== k.normal_holat.length) {
+      throw new Error(`${id}: bazada ${k.normal_holat.length} ta koʻnikma, kontentda ${qisqa.length} ta`)
+    }
+
+    for (const m of k.mashgulotlar) {
+      if (mashgulotlar[m.id]) continue
+      const q = qisqaMashgulot[m.id]
+      if (!q) throw new Error(`kontent/${til}/mashgulotlar.json: «${m.id}» yoʻq`)
+      mashgulotlar[m.id] = {
+        matn: q.matn,
+        ...(q.rasm ? { rasm: q.rasm } : {}),
+        daqiqa: m.daqiqa,
+        milliy: Boolean(m.milliy),
+        ...bazaMatni(til, 'mashgulotlar.json', m.id, ['nomi', 'maqsad', 'materiallar', 'qadamlar', 'xavfsizlik', 'osonroq', 'qiyinroq'], m),
+        m: manba(m.manba),
+      }
+    }
+    for (const a of k.afsonalar) {
+      if (afsonalar[a.id]) continue
+      const q = qisqaAfsona[a.id]
+      if (!q) throw new Error(`kontent/${til}/afsonalar.json: «${a.id}» yoʻq`)
+      afsonalar[a.id] = {
+        matn: q.matn,
+        ...(q.rasm ? { rasm: q.rasm } : {}),
+        dalil: a.dalil ?? null,
+        ...qisqaManba(a.manba),
+        ...bazaMatni(til, 'afsonalar.json', a.id, ['afsona', 'haqiqat'], a),
+        m: manba(a.manba),
+      }
+    }
+
+    const izohlar =
+      til === 'uz'
+        ? { izoh: k.oraliq_izoh?.matn ? lotin(k.oraliq_izoh.matn) : null, nega: k.nega_muhim?.matn ? lotin(k.nega_muhim.matn) : null }
+        : { izoh: tarjimaKarta?.[id]?.oraliq_izoh ?? null, nega: tarjimaKarta?.[id]?.nega_muhim ?? null }
+    if (til !== 'uz') {
+      if (k.oraliq_izoh?.matn && !izohlar.izoh) throw new Error(`kontent/${til}/baza/kartalar.json: «${id}.oraliq_izoh» yoʻq`)
+      if (k.nega_muhim?.matn && !izohlar.nega) throw new Error(`kontent/${til}/baza/kartalar.json: «${id}.nega_muhim» yoʻq`)
+    }
+
+    const qizil = qizilShart(k.svetofor.qizil.shart)
+    const qizilBelgilar =
+      til === 'uz' ? qizil.belgilar.map(lotin) : (tarjimaKarta?.[id]?.qizil_belgilar ?? [])
+    if (til !== 'uz' && qizilBelgilar.length !== qizil.belgilar.length) {
+      throw new Error(`kontent/${til}/baza/kartalar.json: «${id}.qizil_belgilar» soni mos emas`)
+    }
+
+    sohalar[soha] = {
+      id,
+      holat: konikmaFayli.holat,
+      konikmalar: qisqa.map((q, i) => ({
+        matn: q.matn,
+        ...(q.savol ? { savol: q.savol } : {}),
+        ...(k.normal_holat[i].cdc ? { cdc: true } : {}),
+        m: manba(k.normal_holat[i].manba),
+      })),
+      mashgulotlar: k.mashgulotlar.map((m) => m.id),
+      afsonalar: k.afsonalar.map((a) => a.id),
+      ...izohlar,
+      izohManba: manba([...(k.oraliq_izoh?.manba ?? []), ...(k.nega_muhim?.manba ?? [])]),
+      natija: Object.fromEntries(RANGLAR.map((r) => [r, natijaMatni(til, r, k.svetofor[r].harakat, id)])),
+      qizil: { standart: qizil.standart, belgilar: qizilBelgilar },
+    }
+  }
+
+  // Oldingi nuqta savollari: qizil qoidasi uchun (TZ 5.5, O5).
+  const i = baza.yoshlar.indexOf(oy)
+  let oldingi = null
+  if (i > 0) {
+    const oldingiOy = baza.yoshlar[i - 1]
+    const fayl = oqi(til, 'konikmalar', `${oldingiOy}oy.json`)
+    if (!fayl) throw new Error(`kontent/${til}/konikmalar/${oldingiOy}oy.json topilmadi`)
+    oldingi = {
+      oy: oldingiOy,
+      savollar: Object.fromEntries(
+        SAVOL_SOHALARI.map((s) => [s, (fayl.kartalar[kartaId(oldingiOy, s)] ?? []).flatMap((q) => (q.savol ? [q.savol] : []))]),
+      ),
+    }
+  }
+
+  const manbalar = {}
+  for (const id of [...manbaIdlari].sort()) {
+    const mb = baza.manbalar.get(id)
+    if (!mb) throw new Error(`manbalar.json: «${id}» yoʻq`)
+    manbalar[id] = { nomi: lotin(mb.nomi), ...(mb.url ? { url: mb.url } : {}) }
+  }
+
+  return { til, oy, sohalar, mashgulotlar, afsonalar, manbalar, oldingi }
+}
+
+/** «Savol» ekrani: 48 tashvish. */
+export function savollarPaketi(til) {
+  const baza = bazaniOqi()
+  const qisqa = oqi(til, 'savollar.json')
+  if (!qisqa) throw new Error(`kontent/${til}/savollar.json topilmadi`)
+  const manbalar = {}
+  const yozuvlar = [...baza.muammolar.values()].map((p) => {
+    const q = qisqa.yozuvlar[p.id]
+    if (!q) throw new Error(`kontent/${til}/savollar.json: «${p.id}» yoʻq`)
+    for (const id of p.manba ?? []) {
+      const mb = baza.manbalar.get(id)
+      if (mb) manbalar[id] = { nomi: lotin(mb.nomi), ...(mb.url ? { url: mb.url } : {}) }
+    }
+    return {
+      id: p.id,
+      tartib: q.tartib,
+      yosh: p.yosh,
+      soha: p.qitalar[0],
+      yorliq: q.yorliq,
+      belgi: q.belgi,
+      sinonimlar: q.sinonimlar ?? [],
+      rang: q.holat_rangi,
+      holat_matni: q.holat_matni,
+      javob: q.javob,
+      nima_qilay: (q.nima_qilay ?? []).map((b) => b.matn),
+      ...bazaMatni(til, 'muammolar.json', p.id, ['nomi', 'izoh', 'qachon_shifokorga'], p),
+      m: p.manba ?? [],
+    }
+  })
+  yozuvlar.sort((a, b) => a.tartib - b.tartib)
+  return { til, holat: qisqa.holat, yozuvlar, manbalar }
+}

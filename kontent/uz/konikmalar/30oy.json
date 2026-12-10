@@ -1,0 +1,111 @@
+{
+ "yosh_oy": 30,
+ "holat": "qoralama",
+ "kartalar": {
+  "30oy_tana": [
+   {
+    "manba_maydon": "30oy_tana.normal_holat[0]",
+    "matn": "2,5 yoshda bola qoʻli bilan burashni uddalaydi: eshik dastasini buraydi, qopqoqni burab ochadi.",
+    "savol": "Eshik dastasi yoki qopqoqni buraydi"
+   },
+   {
+    "manba_maydon": "30oy_tana.normal_holat[1]",
+    "matn": "Bola endi ikki oyogʻini yerdan birga uzib sakray oladi.",
+    "savol": "Ikki oyoqlab yerdan sakraydi"
+   },
+   {
+    "manba_maydon": "30oy_tana.normal_holat[2]",
+    "matn": "Kitob oʻqib berayotganingizda bola sahifalarni bitta-bittadan varaqlaydi.",
+    "savol": "Kitob varaqlarini bitta-bittadan ochadi"
+   }
+  ],
+  "30oy_aql": [
+   {
+    "manba_maydon": "30oy_aql.normal_holat[0]",
+    "matn": "Bolaning nutqida endi 50 ga yaqin soʻz bor.",
+    "savol": "50 tacha soʻz aytadi"
+   },
+   {
+    "manba_maydon": "30oy_aql.normal_holat[1]",
+    "matn": "Bola endi ikki yoki undan koʻp soʻzni qoʻshadi, biri harakat soʻzi: «Kuchuk yuguryapti».",
+    "savol": "«Kuchuk yuguryapti» kabi gap aytadi"
+   },
+   {
+    "manba_maydon": "30oy_aql.normal_holat[2]",
+    "matn": "«Bu nima?» deb kitobdagi rasmni koʻrsatsangiz, bola nomini aytib beradi.",
+    "savol": "Kitobdagi rasm nomini aytadi"
+   },
+   {
+    "manba_maydon": "30oy_aql.normal_holat[3]",
+    "matn": "Bolaning gapida «men», «meni», «biz» kabi soʻzlar eshitiladi.",
+    "savol": "«Men» yoki «biz» deydi"
+   },
+   {
+    "manba_maydon": "30oy_aql.normal_holat[4]",
+    "matn": "Oʻyinda bola bir narsani boshqa narsa deb oladi: kubikni ovqat qilib qoʻgʻirchoqqa yediradi.",
+    "savol": "Narsani boshqa narsa deb oʻynaydi"
+   },
+   {
+    "manba_maydon": "30oy_aql.normal_holat[5]",
+    "matn": "2,5 yoshda bola oddiy masalaga yechim topadi: masalan, narsaga yetish uchun kichik kursiga chiqadi.",
+    "savol": "Yetish uchun kursiga chiqadi"
+   },
+   {
+    "manba_maydon": "30oy_aql.normal_holat[6]",
+    "matn": "Bu yoshda bola ikki qadamli topshiriqni bajaradi: «Oʻyinchoqni qoʻy va eshikni yop».",
+    "savol": "Ikki qadamli topshiriqni bajaradi"
+   },
+   {
+    "manba_maydon": "30oy_aql.normal_holat[7]",
+    "matn": "Bola kamida bitta rangni taniydi: «Qaysi biri qizil?» desangiz, qizil qalamni koʻrsatadi.",
+    "savol": "Kamida bitta rangni topib koʻrsatadi"
+   }
+  ],
+  "30oy_qalb": [
+   {
+    "manba_maydon": "30oy_qalb.normal_holat[0]",
+    "matn": "2,5 yoshda bola «Menga qara!» deydi va qoʻlidan kelgan ishini sizga koʻrsatadi.",
+    "savol": "«Menga qara!» deb koʻrsatadi"
+   }
+  ],
+  "30oy_jamiyat": [
+   {
+    "manba_maydon": "30oy_jamiyat.normal_holat[0]",
+    "matn": "Bu yoshda bola boshqa bolalar yonida, baʼzan esa ular bilan birgalikda oʻynaydi.",
+    "savol": "Boshqa bolalar yonida oʻynaydi"
+   },
+   {
+    "manba_maydon": "30oy_jamiyat.normal_holat[1]",
+    "matn": "«Yigʻishtirish vaqti» desangiz, bola oʻyinchoqlarni yigʻishga qarashadi: aytilgan oddiy tartibga amal qiladi.",
+    "savol": "Aytsangiz, oʻyinchoqlarni yigʻishga qarashadi"
+   },
+   {
+    "manba_maydon": "30oy_jamiyat.normal_holat[2]",
+    "matn": "Keng shim yoki ochiq kurtka kabi baʼzi kiyimlarini bola endi oʻzi yechadi.",
+    "savol": "Ayrim kiyimlarini oʻzi yechadi"
+   }
+  ],
+  "30oy_muhit": [
+   {
+    "manba_maydon": "30oy_muhit.normal_holat[0]",
+    "matn": "Bola sutkasiga 11–14 soat uxlashi tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "30oy_muhit.normal_holat[1]",
+    "matn": "30 oyda bolani rejali rivojlanish skriningidan oʻtkazish tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "30oy_muhit.normal_holat[2]",
+    "matn": "Ekran kuniga koʻpi bilan 1 soat, kattalar bilan birga boʻlsin; yotoqxonada ekran boʻlmasin."
+   },
+   {
+    "manba_maydon": "30oy_muhit.normal_holat[3]",
+    "matn": "Bolaga kuniga kamida 180 daqiqa har xil harakat tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "30oy_muhit.normal_holat[4]",
+    "matn": "Boʻgʻilish xavfi bor ovqatlarni 4 yoshgacha bermang yoki mayda toʻgʻrab bering."
+   }
+  ]
+ }
+}

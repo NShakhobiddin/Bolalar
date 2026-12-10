@@ -1,0 +1,85 @@
+{
+ "yosh_oy": 12,
+ "holat": "qoralama",
+ "kartalar": {
+  "12oy_tana": [
+   {
+    "manba_maydon": "12oy_tana.normal_holat[0]",
+    "matn": "1 yoshda bola biror narsani ushlab, oʻzini tortib oyoqqa turadi.",
+    "savol": "Narsaga tortilib, oyoqqa turadi"
+   },
+   {
+    "manba_maydon": "12oy_tana.normal_holat[1]",
+    "matn": "Bola endi mebelni ushlagancha qadam tashlab yuradi.",
+    "savol": "Mebelga tayanib yuradi"
+   },
+   {
+    "manba_maydon": "12oy_tana.normal_holat[2]",
+    "matn": "Bola ovqat boʻlagi kabi mayda narsalarni bosh va koʻrsatkich barmogʻi orasida ushlab oladi.",
+    "savol": "Mayda narsani ikki barmoqda oladi"
+   }
+  ],
+  "12oy_aql": [
+   {
+    "manba_maydon": "12oy_aql.normal_holat[0]",
+    "matn": "1 yoshda bola xayrlashayotganda qoʻlini silkitib «xayr» ishorasini qiladi.",
+    "savol": "Qoʻl silkitib xayrlashadi"
+   },
+   {
+    "manba_maydon": "12oy_aql.normal_holat[1]",
+    "matn": "«Mama», «dada» yoki boshqa maxsus nom — bola endi ota-onasini shunday chaqiradi.",
+    "savol": "Ota-onasini «mama», «dada» deb chaqiradi"
+   },
+   {
+    "manba_maydon": "12oy_aql.normal_holat[2]",
+    "matn": "Siz «yoʻq» desangiz, bola tushunadi: bir zum tinadi yoki ishini toʻxtatadi.",
+    "savol": "«Yoʻq» desangiz, bir zum toʻxtaydi"
+   },
+   {
+    "manba_maydon": "12oy_aql.normal_holat[3]",
+    "matn": "Bu yoshda bola narsalarni idish ichiga joylaydi: masalan, kubikni piyolaga soladi.",
+    "savol": "Narsani idish ichiga soladi"
+   },
+   {
+    "manba_maydon": "12oy_aql.normal_holat[4]",
+    "matn": "Bola koʻz oldida yashirgan narsangizni izlaydi, masalan adyol ostidagi oʻyinchoqni.",
+    "savol": "Koʻz oldida yashirilgan narsani izlaydi"
+   }
+  ],
+  "12oy_qalb": [],
+  "12oy_jamiyat": [
+   {
+    "manba_maydon": "12oy_jamiyat.normal_holat[0]",
+    "matn": "1 yoshda bola «chapak-chapak» singari oʻyinlarda sizga sherik boʻladi.",
+    "savol": "Siz bilan «chapak-chapak» oʻynaydi"
+   },
+   {
+    "manba_maydon": "12oy_jamiyat.normal_holat[1]",
+    "matn": "Qopqoqsiz piyolani siz tutib tursangiz, bola undan ichadi.",
+    "savol": "Tutib tursangiz, qopqoqsiz piyoladan ichadi"
+   }
+  ],
+  "12oy_muhit": [
+   {
+    "manba_maydon": "12oy_muhit.normal_holat[0]",
+    "matn": "1 yoshda bolaga sutkasiga 11–14 soat uyqu tavsiya etiladi, kunduzgi uyqu ham shunga kiradi."
+   },
+   {
+    "manba_maydon": "12oy_muhit.normal_holat[1]",
+    "matn": "Ichishga suv yoki oddiy sut bering; sharbat iloji boricha kam boʻlsin."
+   },
+   {
+    "manba_maydon": "12oy_muhit.normal_holat[2]",
+    "matn": "Bola uchun yurgich (xodunok) ishlatmang."
+   },
+   {
+    "manba_maydon": "12oy_muhit.normal_holat[3]",
+    "matn": "Bola kuniga kamida 180 daqiqa turli xil harakatda boʻlishi tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "12oy_muhit.normal_holat[4]",
+    "matn": "Bolaga ekran koʻrsatmang. Video qoʻngʻiroq bundan mustasno."
+   }
+  ]
+ }
+}

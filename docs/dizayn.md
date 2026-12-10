@@ -28,6 +28,28 @@ Beshta asosiy rang bir xil yorugʻlikda: ustida Tun matn kontrasti 8,3:1.
 
 Svetofor: yashil #86C99A (doira), sariq #F2CB6B (uchburchak), qizil #EC8A88 (kvadrat). Doim shakl va soʻz bilan.
 
+## Tungi rejim
+
+Telegram mavzusiga ergashadi (`colorScheme`), Telegramdan tashqarida qurilma sozlamasiga. Tokenlar `dizayn/tokens.css` da `[data-mavzu='tun']` ostida; nomlar oʻzgarmaydi, faqat qiymat almashadi.
+
+| Nom | Kunduzi | Tunda | Qayerda |
+|---|---|---|---|
+| Sut | #FFFAF4 | #10162B | Ekran foni |
+| Oq | #FFFFFF | #1C2442 | Karta |
+| Qaymoq | #F6EDE4 | #0A0E1D | Keng ekranda ilovadan tashqi maydon |
+| Tun | #141B34 | #F4EFE7 | Kontur, sarlavha |
+| Matn | #2B3050 | #D9DCEA | Uzun matn |
+| Kulrang | #4A5270 | #AEB5CF | Izoh |
+| Soha fonlari | pastel | #3A2A23, #212C4A, #3B2530, #2D2649, #193634 | «Bugun» foni, tashvish kartasi |
+
+Tunda ham oʻzgarmaydigan ranglar:
+
+- **Siyoh** #141B34: yorqin fon ustidagi matn va kontur (sariq tugma, svetofor yorligʻi, faol menyu bandi). Sariq ustida oq matn yozilmaydi.
+- **Qogʻoz** #FFFFFF: «Savol» belgisi turadigan doira.
+- **Rasm paneli.** Rasmlar konturi doim Siyoh, shuning uchun tunda rasm qorongʻi fonga emas, sohaning och pastel paneliga (`--<soha>-och`, burchagi yumaloq) qoʻyiladi. Rasm fayllarining tungi nusxasi chizilmaydi.
+
+Kontrast (tungi fonlarning hammasida, eng past qiymat): Tun 11,3:1, Matn 9,5:1, Kulrang 6,4:1. Siyoh matn sariq tugmada 10,5:1, svetofor yorliqlarida 6,9:1 dan yuqori.
+
 ## Shakl
 
 - Kontur: 2px Tun. Burchak 20–28px, tugma va chiplar toʻliq yumaloq.
@@ -38,11 +60,33 @@ Svetofor: yashil #86C99A (doira), sariq #F2CB6B (uchburchak), qizil #EC8A88 (kva
 
 Nunito: 900 sarlavha, 800 yorliq, 600 matn. Karta jumlasi 30px, matn 15px, izoh 13px dan kichik emas.
 
+Jumla uzun boʻlsa yoki ekran past boʻlsa, karta jumlasi 21px gacha kichrayadi va rasm qisqaradi; matn hech qachon kesilmaydi (eng uzun jumlalar 360x520 ekranda tekshirilgan).
+
+**ʻ va ʼ belgilari.** Nunito da ʻ (U+02BB) va ʼ (U+02BC) harf kengligida chizilgan, «boʻlyapti» kabi soʻzlarda oraliq ochilib qoladi. Shuning uchun bu ikki belgi «Polapon Tutuq» shriftidan olinadi: `dizayn/shrift/tutuq-*.woff2`, Nunito ning oʻz ‘ ’ shakllari, toʻrt qalinlikda, har biri 1 KB dan kichik. Qayta yasash: `python3 skriptlar/shrift.py`. Matnda belgilar oʻzgarmaydi (U+02BB, U+02BC), faqat koʻrinishi torayadi. Nunito litsenziyasi (OFL) `dizayn/shrift/OFL.txt` da.
+
 ## Qahramonlar
 
 - Polapon: sariq joʻja, boshida tuxum poʻchogʻi. Bu yerdagi SVG vaqtinchalik.
 - Besh soha qahramoni: `dizayn/belgilar/qahramon-*.svg`. Oddiy shakl, ikki koʻz, tabassum, 2px kontur.
 - Rasmlar shu qismlardan yigʻiladi: polapon, bitta narsa, bir-ikki uchqun, ostida soya.
+
+## Belgilar
+
+Hammasi `dizayn/belgilar/` da, SVG, faqat tokendagi ranglar bilan. Roʻyxat: `kontent/belgilar.json`.
+
+| Tur | Fayl | Oʻlcham | Uslub |
+|---|---|---|---|
+| Narsa (karta rasmi) | `narsa-<kalit>.svg` (33 ta), eski `ayiqcha.svg`, `bulut-jahl.svg` | 100x100 | Tekis rang, 2,5px Siyoh kontur, soya yoʻq |
+| «Savol» belgisi | `savol-<kalit>.svg` (24 ta) | 24x24 | Faqat 2px Siyoh chiziq, rang yoʻq |
+| Menyu va tugma belgilari | `ilova/src/qismlar/Belgilar.tsx` | 24x24 | 2px chiziq, rangi matn rangidan |
+
+Narsa va «Savol» belgilari vaqtinchalik: rassom chizgan toʻplam kelsa, shu nomlar bilan almashtiriladi (TZ 12.7).
+
+## Oynalar
+
+- «Batafsil», profil, xato haqida xabar: toʻliq ekranli oyna, pastdan koʻtariladi, oʻng yuqorida dumaloq «Yopish». Telegram «Orqaga» tugmasi va Esc faqat eng ustki oynani yopadi.
+- Qaytarib boʻlmaydigan amal (maʼlumotni oʻchirish, javoblarni tozalash): ekran pastida kichik karta, «Bekor qilish» va sariq tasdiq tugmasi. Brauzerning `confirm` oynasi ishlatilmaydi.
+- Qisqa xabar: menyu ustida 2,6 soniya turadigan qora yorliq.
 
 ## Ilhom manbai
 

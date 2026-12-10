@@ -1,0 +1,111 @@
+{
+ "yosh_oy": 18,
+ "holat": "qoralama",
+ "kartalar": {
+  "18oy_tana": [
+   {
+    "manba_maydon": "18oy_tana.normal_holat[0]",
+    "matn": "1,5 yoshda bola na odamni, na biror narsani ushlamay, mustaqil yuradi.",
+    "savol": "Hech narsani ushlamay yuradi"
+   },
+   {
+    "manba_maydon": "18oy_tana.normal_holat[1]",
+    "matn": "Bola endi qalamni olib, tartibsiz chiziqlar chizadi.",
+    "savol": "Qalamni olib chizgʻilaydi"
+   },
+   {
+    "manba_maydon": "18oy_tana.normal_holat[2]",
+    "matn": "Bu yoshda bola divan yoki stulga chiqishni ham, tushishni ham yordamsiz uddalaydi.",
+    "savol": "Divanga yordamsiz chiqib-tushadi"
+   }
+  ],
+  "18oy_aql": [
+   {
+    "manba_maydon": "18oy_aql.normal_holat[0]",
+    "matn": "Bola endi «mama» va «dada»dan boshqa kamida uchta soʻzni aytishga harakat qiladi.",
+    "savol": "Mama-dadadan tashqari uchta soʻz aytadi"
+   },
+   {
+    "manba_maydon": "18oy_aql.normal_holat[1]",
+    "matn": "Imo qilmasangiz ham, bola bir bosqichli iltimosni bajaradi: «menga ber» desangiz, oʻyinchoqni beradi.",
+    "savol": "Imo-ishorasiz aytilgan iltimosni bajaradi"
+   },
+   {
+    "manba_maydon": "18oy_aql.normal_holat[2]",
+    "matn": "1,5 yoshda bola uy yumushlarini sizdan koʻrib takrorlaydi, masalan supurgi bilan supuradi.",
+    "savol": "Uy yumushlarida sizni takrorlaydi"
+   },
+   {
+    "manba_maydon": "18oy_aql.normal_holat[3]",
+    "matn": "Bu yoshda bola oʻyinchoqlar bilan sodda usulda oʻynaydi: masalan, mashinachani itaradi.",
+    "savol": "Mashinachani itarib oʻynaydi"
+   }
+  ],
+  "18oy_qalb": [
+   {
+    "manba_maydon": "18oy_qalb.normal_holat[0]",
+    "matn": "1,5 yoshda bola sizdan nari ketsa ham, yaqin turganingizni bilish uchun qarab qoʻyadi.",
+    "savol": "Uzoqlashsa ham, sizga qarab qoʻyadi"
+   }
+  ],
+  "18oy_jamiyat": [
+   {
+    "manba_maydon": "18oy_jamiyat.normal_holat[0]",
+    "matn": "Bola qiziq narsani sizga ham koʻrsatmoqchi boʻlib, unga barmogʻi bilan ishora qiladi.",
+    "savol": "Qiziq narsani barmogʻi bilan koʻrsatadi"
+   },
+   {
+    "manba_maydon": "18oy_jamiyat.normal_holat[1]",
+    "matn": "Qoʻlini yuvmoqchi boʻlsangiz, bola qoʻllarini sizga tutib beradi.",
+    "savol": "Yuvishingiz uchun qoʻllarini uzatadi"
+   },
+   {
+    "manba_maydon": "18oy_jamiyat.normal_holat[2]",
+    "matn": "Bola siz bilan birgalikda kitobning bir necha betini tomosha qiladi.",
+    "savol": "Siz bilan kitob sahifalarini koʻradi"
+   },
+   {
+    "manba_maydon": "18oy_jamiyat.normal_holat[3]",
+    "matn": "Bola qoʻlini yengga oʻtkazib yoki oyogʻini koʻtarib, kiyintirishingizga koʻmaklashadi.",
+    "savol": "Kiyintirganingizda sizga yordam beradi"
+   },
+   {
+    "manba_maydon": "18oy_jamiyat.normal_holat[4]",
+    "matn": "Bola endi qopqogʻi yoʻq piyoladan ichadi, baʼzida toʻkib yuborishi mumkin.",
+    "savol": "Qopqogʻi yoʻq piyoladan ichadi"
+   },
+   {
+    "manba_maydon": "18oy_jamiyat.normal_holat[5]",
+    "matn": "Bola ovqatni barmoqlari bilan olib, mustaqil yeydi.",
+    "savol": "Ovqatni barmoqlari bilan oʻzi yeydi"
+   },
+   {
+    "manba_maydon": "18oy_jamiyat.normal_holat[6]",
+    "matn": "Bu yoshda bola qoshiqdan foydalanishga harakat qiladi.",
+    "savol": "Qoshiqni ishlatishga harakat qiladi"
+   }
+  ],
+  "18oy_muhit": [
+   {
+    "manba_maydon": "18oy_muhit.normal_holat[0]",
+    "matn": "1,5 yoshda bolaga sutkasiga 11–14 soat uyqu tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "18oy_muhit.normal_holat[1]",
+    "matn": "1,5 yoshda rejali rivojlanish va autizm tekshiruvidan (skriningdan) oʻtish tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "18oy_muhit.normal_holat[2]",
+    "matn": "Ekran koʻrsatmoqchi boʻlsangiz, faqat sifatli kontent tanlang; bola uni kattalar bilan birga koʻrsin."
+   },
+   {
+    "manba_maydon": "18oy_muhit.normal_holat[3]",
+    "matn": "Bolaga kuniga kamida 180 daqiqa har xil harakat tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "18oy_muhit.normal_holat[4]",
+    "matn": "Boʻgʻilish xavfi bor ovqatlarni 4 yoshgacha bermang yoki mayda qilib toʻgʻrab bering."
+   }
+  ]
+ }
+}

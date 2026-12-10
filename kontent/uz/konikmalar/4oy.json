@@ -1,0 +1,101 @@
+{
+ "yosh_oy": 4,
+ "holat": "qoralama",
+ "kartalar": {
+  "4oy_tana": [
+   {
+    "manba_maydon": "4oy_tana.normal_holat[0]",
+    "matn": "Koʻtarib tursangiz, chaqaloq boshini tayanchsiz, oʻzi tik tutadi.",
+    "savol": "Qoʻlingizda boshini tayanchsiz tik tutadi"
+   },
+   {
+    "manba_maydon": "4oy_tana.normal_holat[1]",
+    "matn": "Chaqaloq endi kaftiga qoʻyilgan oʻyinchoqni ushlab turadi.",
+    "savol": "Qoʻliga qoʻyilgan oʻyinchoqni ushlaydi"
+   },
+   {
+    "manba_maydon": "4oy_tana.normal_holat[2]",
+    "matn": "Bu yoshda chaqaloq oʻyinchoq tomon qoʻlini siltab, unga uradi.",
+    "savol": "Oʻyinchoqqa qoʻl siltab uradi"
+   },
+   {
+    "manba_maydon": "4oy_tana.normal_holat[3]",
+    "matn": "4 oyda chaqaloq qoʻllarini ogʻziga yetkazadi.",
+    "savol": "Qoʻllarini ogʻziga yetkazadi"
+   },
+   {
+    "manba_maydon": "4oy_tana.normal_holat[4]",
+    "matn": "Qorniga yotqizsangiz, chaqaloq tirsak va bilaklariga tayanib koʻtariladi.",
+    "savol": "Qornida yotib tirsagiga tayanib koʻtariladi"
+   }
+  ],
+  "4oy_aql": [
+   {
+    "manba_maydon": "4oy_aql.normal_holat[0]",
+    "matn": "Chaqaloq endi gʻu-gʻulaydi: «uuu», «aaa» degan tovushlar chiqaradi.",
+    "savol": "«Uuu», «aaa» deb gʻu-gʻulaydi"
+   },
+   {
+    "manba_maydon": "4oy_aql.normal_holat[1]",
+    "matn": "Bu yoshda chaqaloq gapingizga oʻz tovushlari bilan javob beradi.",
+    "savol": "Gapingizga tovush chiqarib javob beradi"
+   },
+   {
+    "manba_maydon": "4oy_aql.normal_holat[2]",
+    "matn": "Ovozingizni eshitganda chaqaloq boshini ovoz kelgan tomonga buradi.",
+    "savol": "Ovozingiz kelgan tomonga boshini buradi"
+   },
+   {
+    "manba_maydon": "4oy_aql.normal_holat[3]",
+    "matn": "Qorni och chaqaloq koʻkrak yoki shishachani koʻrganda ogʻzini ochadi.",
+    "savol": "Ochligida koʻkrak/shishachani koʻrib ogʻiz ochadi"
+   },
+   {
+    "manba_maydon": "4oy_aql.normal_holat[4]",
+    "matn": "4 oyda chaqaloq oʻz qoʻllarini qiziqish bilan tomosha qiladi.",
+    "savol": "Qoʻllarini qiziqib tomosha qiladi"
+   }
+  ],
+  "4oy_qalb": [
+   {
+    "manba_maydon": "4oy_qalb.normal_holat[0]",
+    "matn": "Kuldirishga urinsangiz, chaqaloq yengil kulib qoʻyadi; bu hali toʻliq kulgi emas.",
+    "savol": "Kuldirmoqchi boʻlsangiz, yengil kuladi"
+   }
+  ],
+  "4oy_jamiyat": [
+   {
+    "manba_maydon": "4oy_jamiyat.normal_holat[0]",
+    "matn": "Chaqaloq endi sizning eʼtiboringizni jalb qilish uchun oʻzi jilmayadi.",
+    "savol": "Eʼtibor tortish uchun oʻzi jilmayadi"
+   },
+   {
+    "manba_maydon": "4oy_jamiyat.normal_holat[1]",
+    "matn": "Bu yoshda chaqaloq eʼtiboringiz oʻzida boʻlishi uchun sizga qaraydi, qimirlaydi yoki tovush chiqaradi.",
+    "savol": "Eʼtiboringiz uchun qimirlaydi, tovush chiqaradi"
+   }
+  ],
+  "4oy_muhit": [
+   {
+    "manba_maydon": "4oy_muhit.normal_holat[0]",
+    "matn": "Bu yoshda sutkasiga 12–16 soat uyqu tavsiya etiladi, kunduzgi uyqu bilan birga."
+   },
+   {
+    "manba_maydon": "4oy_muhit.normal_holat[1]",
+    "matn": "Xavfsiz uyqu uchun chaqaloqni chalqancha, tekis joyga, yumshoq narsalarsiz yotqizing."
+   },
+   {
+    "manba_maydon": "4oy_muhit.normal_holat[2]",
+    "matn": "Taxminan 6 oygacha chaqaloqni faqat ona suti yoki aralashma bilan ovqatlantiring."
+   },
+   {
+    "manba_maydon": "4oy_muhit.normal_holat[3]",
+    "matn": "Chaqaloqni belanchak, aravacha yoki koʻtargichda bir martada 1 soatdan ortiq qoldirmang."
+   },
+   {
+    "manba_maydon": "4oy_muhit.normal_holat[4]",
+    "matn": "Chaqaloqqa ekran koʻrsatmang, video qoʻngʻiroqdan tashqari."
+   }
+  ]
+ }
+}

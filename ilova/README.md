@@ -1,17 +1,18 @@
 # Ilova
 
-Polapon Olami Telegram Mini App ning frontendi. Vite + React + TypeScript, backend yoʻq.
+Polapon Olami Telegram Mini App ning frontendi: Vite + React + TypeScript. Oʻz serverimiz yoʻq; bot va eslatma Telegram Serverless da ishlaydi (`tgcloud/`, hali yozilmagan).
 
-Hozir 1-bosqich: faqat «Bugun» ekrani, 2 yosh uchun namuna karta bilan.
+Hozirgi holat: uchala ekran («Bugun», «Savol», «Oʻsish»), kirish, profil, «Batafsil», tungi rejim tayyor. Oʻzbekcha kontent toʻliq, `qoralama` holatida. Bot, joylash va rus tili navbatda (`../docs/texnik-topshiriq.md`, 10-boʻlim).
 
 Ilova maʼlumotni nusxalamaydi, repozitoriydan toʻgʻridan-toʻgʻri oʻqiydi:
 
 | Nima | Qayerdan |
 |---|---|
-| Matnlar | `../kontent/*.json` |
+| Matnlar | `../kontent/<til>/*.json`, yigʻishda `../bilim-bazasi/` bilan birlashtiriladi |
 | Belgilar (SVG) | `../dizayn/belgilar/` |
-| Ranglar, kontur, shrift nomi | `../dizayn/tokens.css` |
+| Ranglar, kontur, shrift nomi | `../dizayn/tokens.css` (tungi rejim ham shu yerda) |
 | Nunito shrifti | `@fontsource/nunito` (ilova ichida, Google Fonts siz) |
+| ʻ va ʼ belgilari | `../dizayn/shrift/tutuq.css` («Polapon Tutuq») |
 
 ## Ishga tushirish
 
@@ -21,25 +22,48 @@ npm install
 npm run dev
 ```
 
-Telefonda koʻrish: kompyuter va telefon bitta Wi-Fi da boʻlsa, `npm run dev` chiqargan «Network» manzilini telefonda oching.
+Telefonda koʻrish: kompyuter va telefon bitta Wi-Fi da boʻlsa, `npm run dev` chiqargan «Network» manzilini telefonda oching. Telegramdan tashqarida ham ishlaydi: maʼlumot brauzerda saqlanadi, mavzu qurilma sozlamasidan olinadi.
 
 | Buyruq | Nima qiladi |
 |---|---|
 | `npm run dev` | Ishlab chiqish serveri |
-| `npm run build` | TypeScript tekshiruvi va `dist/` ga yigʻish |
+| `npm run build` | Kontent tekshiruvi, TypeScript tekshiruvi va `dist/` ga yigʻish |
 | `npm run preview` | Yigʻilgan `dist/` ni koʻrsatish |
 | `npm run tekshir` | Faqat TypeScript tekshiruvi |
+| `node ../skriptlar/tekshir.mjs` | Faqat kontent tekshiruvi (qamrov, soʻz soni, raqamlar, manba maydonlari) |
+
+## Kontent qanday yetib keladi
+
+`kontent-plagini.ts` yigʻish paytida `../skriptlar/yigish.mjs` orqali paketlar yasaydi:
+
+- `virtual:polapon/kontent`: tillar, yosh nuqtalari, interfeys matnlari;
+- `virtual:polapon/yosh/<til>/<oy>`: bitta yosh nuqtasining hamma matni (har biri alohida fayl, 20–36 KB, kerak boʻlganda yuklanadi);
+- `virtual:polapon/savol/<til>`: 48 tashvish.
+
+Kontentda xato boʻlsa (manba maydoni yoʻq, raqam bazadagidan farq qiladi, soʻz chegarasi oshgan), yigʻish toʻxtaydi.
 
 ## Tuzilma
 
 | Fayl | Nima |
 |---|---|
-| `src/kontent.ts` | Kontentni yuklaydi va tekshiradi: varaqlar soni va tartibi, boʻsh maydonlar. Ishlab chiqishda 15 soʻzdan uzun jumla va oddiy apostrof uchun ogohlantiradi. |
-| `src/rasmlar.ts` | Har varaq rasmi qaysi belgilardan yigʻilishi |
-| `src/qismlar/Bugun.tsx` | «Bugun» ekrani: uch varaq, surish, sariq tugma |
-| `src/qismlar/PastkiMenyu.tsx` | Uch bandli menyu |
-| `src/uslub.css` | Joylashuv (ranglar tokenlardan) |
+| `src/Ilova.tsx` | Qobiq: profil, til, mavzu, boʻlim almashishi, oynalar |
+| `src/telegram.ts` | Telegram Mini Apps SDK oʻrami; Telegramdan tashqarida xavfsiz zaxira |
+| `src/saqlash.ts` | Profil va «Oʻsish» javoblari: Telegram CloudStorage, qurilmada nusxa |
+| `src/yosh.ts`, `src/tanlash.ts` | Yosh hisobi; kunlik karta tanlovi |
+| `src/osish-qoida.ts` | «Oʻsish» natijasi qoidasi (yashil, sariq, qizil) |
+| `src/qidiruv.ts` | «Savol» qidiruvi |
+| `src/rasmlar.ts` | Rasm qaysi belgilardan yigʻilishi |
+| `src/qismlar/Kirish.tsx`, `BolaShakli.tsx` | Birinchi ochilish: salom, bola tugʻilgan sanasi |
+| `src/qismlar/Bugun.tsx` | Kunlik karta: uch varaq, surish, sariq tugma |
+| `src/qismlar/Savol.tsx` | Tashvishlar, qidiruv, svetofor javobi |
+| `src/qismlar/Osish.tsx` | Oʻsish yoʻli, «Ha / Hali yoʻq» savollari, natija |
+| `src/qismlar/Profil.tsx`, `XatoXabari.tsx` | Sozlamalar, ogohlantirish, xato haqida xabar |
+| `src/qismlar/Varaqa.tsx`, `Tasdiq.tsx`, `oyna.ts` | Toʻliq ekranli oyna, tasdiq soʻrovi, «Orqaga» navbati |
+| `src/qismlar/Batafsil.tsx` | «Batafsil» sahifalari: manba, dalil darajasi, «Qoralama» belgisi |
+| `src/uslub.css` | Joylashuv (ranglar faqat tokenlardan) |
 
 ## Hali yoʻq
 
-Yosh tanlash va saqlash, Telegram SDK, «Batafsil» sahifasi, «Savol» va «Oʻsish» ekranlari, tungi rejim. Bular bosilganda «hali tayyor emas» degan qisqa xabar chiqadi.
+- Bot va kunlik eslatma (`tgcloud/`): profil ichidagi eslatma tugmasi va «Xato haqida xabar» serversiz oʻchiq turadi.
+- Rus tili: til tanlovi ikkinchi til qoʻshilganda oʻzi paydo boʻladi.
+- Avtomatik testlar (yosh hisobi, karta tanlovi, natija qoidasi, qidiruv).

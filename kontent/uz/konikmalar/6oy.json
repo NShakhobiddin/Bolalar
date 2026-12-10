@@ -1,0 +1,96 @@
+{
+ "yosh_oy": 6,
+ "holat": "qoralama",
+ "kartalar": {
+  "6oy_tana": [
+   {
+    "manba_maydon": "6oy_tana.normal_holat[0]",
+    "matn": "6 oyda chaqaloq qorni bilan yotgan holatdan orqasiga agʻdariladi.",
+    "savol": "Qornidan orqasiga agʻdariladi"
+   },
+   {
+    "manba_maydon": "6oy_tana.normal_holat[1]",
+    "matn": "Qornida yotganda chaqaloq qoʻllarini toʻgʻrilab, ularga tayanib koʻtariladi.",
+    "savol": "Qornida qoʻllarini toʻgʻrilab koʻtariladi"
+   },
+   {
+    "manba_maydon": "6oy_tana.normal_holat[2]",
+    "matn": "Chaqaloq endi oʻtirganda oʻzini tutish uchun qoʻllariga suyanadi.",
+    "savol": "Oʻtirganda qoʻllariga suyanadi"
+   }
+  ],
+  "6oy_aql": [
+   {
+    "manba_maydon": "6oy_aql.normal_holat[0]",
+    "matn": "Chaqaloq endi siz bilan gal almashib tovush chiqaradi: bir siz, bir u.",
+    "savol": "Siz bilan galma-gal tovush chiqaradi"
+   },
+   {
+    "manba_maydon": "6oy_aql.normal_holat[1]",
+    "matn": "Bu yoshda chaqaloq tilini chiqarib puflaydi va «pirr» degan tovush chiqaradi.",
+    "savol": "Til chiqarib «pirr» deb puflaydi"
+   },
+   {
+    "manba_maydon": "6oy_aql.normal_holat[2]",
+    "matn": "6 oyda chaqaloq ingichka, chinqiroq tovushlar chiqaradi.",
+    "savol": "Ingichka ovozda chinqiradi"
+   },
+   {
+    "manba_maydon": "6oy_aql.normal_holat[3]",
+    "matn": "Bu yoshda chaqaloq narsalarni ogʻziga solib oʻrganadi.",
+    "savol": "Narsalarni ogʻziga solib oʻrganadi"
+   },
+   {
+    "manba_maydon": "6oy_aql.normal_holat[4]",
+    "matn": "Chaqaloq oʻzi istagan oʻyinchoqqa qoʻl uzatib, uni olishga intiladi.",
+    "savol": "Istagan oʻyinchogʻiga qoʻl uzatadi"
+   },
+   {
+    "manba_maydon": "6oy_aql.normal_holat[5]",
+    "matn": "Ovqatni boshqa istamasa, chaqaloq buni lablarini yumib bildiradi.",
+    "savol": "Boshqa yegisi kelmasa, lablarini yumadi"
+   }
+  ],
+  "6oy_qalb": [
+   {
+    "manba_maydon": "6oy_qalb.normal_holat[0]",
+    "matn": "Bu yoshda chaqaloqqa koʻzgudagi oʻz aksini tomosha qilish yoqadi.",
+    "savol": "Koʻzgudagi aksiga qarashni yoqtiradi"
+   },
+   {
+    "manba_maydon": "6oy_qalb.normal_holat[1]",
+    "matn": "6 oyda chaqaloq kuladi.",
+    "savol": "Chaqaloq kuladi"
+   }
+  ],
+  "6oy_jamiyat": [
+   {
+    "manba_maydon": "6oy_jamiyat.normal_holat[0]",
+    "matn": "Chaqaloq endi oʻziga tanish boʻlgan odamlarni tanib oladi.",
+    "savol": "Tanish odamlarni tanib oladi"
+   }
+  ],
+  "6oy_muhit": [
+   {
+    "manba_maydon": "6oy_muhit.normal_holat[0]",
+    "matn": "Bu yoshda chaqaloqqa sutkasiga 12–16 soat uyqu tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "6oy_muhit.normal_holat[1]",
+    "matn": "Qoʻshimcha ovqat odatda 6 oydan boshlanadi, ona suti esa davom etadi."
+   },
+   {
+    "manba_maydon": "6oy_muhit.normal_holat[2]",
+    "matn": "Boʻgʻilish xavfi bor ovqat va narsalarni chaqaloq yetmaydigan joyda saqlang."
+   },
+   {
+    "manba_maydon": "6oy_muhit.normal_holat[3]",
+    "matn": "Xavfsiz uyqu qoidalariga chaqaloq 1 yoshga toʻlguncha amal qiling."
+   },
+   {
+    "manba_maydon": "6oy_muhit.normal_holat[4]",
+    "matn": "Chaqaloqqa ekran koʻrsatmang, video qoʻngʻiroqdan tashqari."
+   }
+  ]
+ }
+}

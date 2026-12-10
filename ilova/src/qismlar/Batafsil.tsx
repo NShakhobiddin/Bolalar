@@ -1,0 +1,166 @@
+import type { ReactNode } from 'react'
+import type { Manba, Soha, YoshPaketi } from '../kontent'
+import { useIlova } from '../kontekst'
+import { telegram } from '../telegram'
+import { useTil } from '../til'
+import { XatBelgisi } from './Belgilar'
+import { Varaqa } from './Varaqa'
+
+/** «Batafsil» ortidagi toʻliq matn: bazadan olinadi, ekrandagi 15 soʻz chegarasi bu yerda amal qilmaydi. */
+
+export function Bolak({ nom, children }: { nom: string; children: ReactNode }) {
+  return (
+    <section className="bolak">
+      <h3 className="bolak-nom">{nom}</h3>
+      {children}
+    </section>
+  )
+}
+
+export function Manbalar({ manbalar, idlar }: { manbalar: Record<string, Manba>; idlar: string[] }) {
+  const { t } = useTil()
+  const royxat = [...new Set(idlar)].map((id) => manbalar[id]).filter(Boolean)
+  if (royxat.length === 0) return null
+  return (
+    <Bolak nom={t('bat.manbalar')}>
+      <ul className="manbalar">
+        {royxat.map((m) => (
+          <li key={m.nomi}>
+            {m.url ? (
+              <a
+                href={m.url}
+                onClick={(e) => {
+                  e.preventDefault()
+                  telegram.havolaniOch(m.url!)
+                }}
+              >
+                {m.nomi}
+              </a>
+            ) : (
+              m.nomi
+            )}
+          </li>
+        ))}
+      </ul>
+    </Bolak>
+  )
+}
+
+/** Har «Batafsil» oxirida: qoralama ekani va xato haqida xabar berish. */
+export function Oxiri({ joy, qoralama }: { joy: string; qoralama: boolean }) {
+  const { t } = useTil()
+  const { xatoHaqida } = useIlova()
+  return (
+    <footer className="bat-oxiri">
+      {qoralama && (
+        <p className="qoralama-yozuv">
+          <span className="qoralama-belgi">{t('qoralama.nom')}</span>
+          {t('qoralama.izoh')}
+        </p>
+      )}
+      <button type="button" className="amal-qator" onClick={() => xatoHaqida(joy)}>
+        <XatBelgisi /> {t('bat.xato')}
+      </button>
+    </footer>
+  )
+}
+
+interface Umumiy {
+  paket: YoshPaketi
+  yopish(): void
+}
+
+export function KonikmaBatafsil({ paket, soha, indeks, yopish }: Umumiy & { soha: Soha; indeks: number }) {
+  const { t } = useTil()
+  const karta = paket.sohalar[soha]
+  const k = karta.konikmalar[indeks]
+  return (
+    <Varaqa sarlavha={k.matn} ustYozuv={t(`soha.${soha}`)} yopish={yopish}>
+      {karta.nega && (
+        <Bolak nom={t('bat.nega')}>
+          <p>{karta.nega}</p>
+        </Bolak>
+      )}
+      {karta.izoh && (
+        <Bolak nom={t('bat.royxat')}>
+          <p>{karta.izoh}</p>
+        </Bolak>
+      )}
+      {k.cdc && <p className="eslatma-yozuv">{t('bat.cdc')}</p>}
+      <Manbalar manbalar={paket.manbalar} idlar={[...k.m, ...karta.izohManba]} />
+      <Oxiri joy={`${karta.id}.normal_holat[${indeks}]`} qoralama={karta.holat === 'qoralama'} />
+    </Varaqa>
+  )
+}
+
+export function MashgulotBatafsil({ paket, id, soha, yopish }: Umumiy & { id: string; soha: Soha }) {
+  const { t } = useTil()
+  const m = paket.mashgulotlar[id]
+  return (
+    <Varaqa sarlavha={m.nomi} ustYozuv={t('bugun.izoh_daqiqa', { n: m.daqiqa })} yopish={yopish}>
+      {m.milliy && <p className="nishon">{t('bat.milliy')}</p>}
+      <Bolak nom={t('bat.maqsad')}>
+        <p>{m.maqsad}</p>
+      </Bolak>
+      {m.materiallar.length > 0 && (
+        <Bolak nom={t('bat.kerak')}>
+          <ul className="nuqtali">
+            {m.materiallar.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </Bolak>
+      )}
+      <Bolak nom={t('bat.qadamlar')}>
+        <ol className="qadamlar">
+          {m.qadamlar.map((x, i) => (
+            <li key={i}>
+              <span className="qadam-raqam" aria-hidden="true">{i + 1}</span>
+              <span>{x}</span>
+            </li>
+          ))}
+        </ol>
+      </Bolak>
+      {m.xavfsizlik && (
+        <section className="bolak ogoh-quti">
+          <h3 className="bolak-nom">{t('bat.xavfsizlik')}</h3>
+          <p>{m.xavfsizlik}</p>
+        </section>
+      )}
+      {m.osonroq && (
+        <Bolak nom={t('bat.osonroq')}>
+          <p>{m.osonroq}</p>
+        </Bolak>
+      )}
+      {m.qiyinroq && (
+        <Bolak nom={t('bat.qiyinroq')}>
+          <p>{m.qiyinroq}</p>
+        </Bolak>
+      )}
+      <Manbalar manbalar={paket.manbalar} idlar={m.m} />
+      <Oxiri joy={`mashgulot: ${id}`} qoralama={paket.sohalar[soha].holat === 'qoralama'} />
+    </Varaqa>
+  )
+}
+
+export function AfsonaBatafsil({ paket, id, soha, yopish }: Umumiy & { id: string; soha: Soha }) {
+  const { t } = useTil()
+  const a = paket.afsonalar[id]
+  return (
+    <Varaqa sarlavha={a.matn} ustYozuv={t('bugun.xavotir_olmang')} yopish={yopish}>
+      <Bolak nom={t('bat.afsona')}>
+        <p className="afsona-matn">{a.afsona}</p>
+      </Bolak>
+      <Bolak nom={t('bat.haqiqat')}>
+        <p>{a.haqiqat}</p>
+      </Bolak>
+      {a.dalil && (
+        <Bolak nom={t('bat.dalil')}>
+          <p>{t(`bat.dalil_${a.dalil}`)}</p>
+        </Bolak>
+      )}
+      <Manbalar manbalar={paket.manbalar} idlar={a.m} />
+      <Oxiri joy={`afsona: ${id}`} qoralama={paket.sohalar[soha].holat === 'qoralama'} />
+    </Varaqa>
+  )
+}

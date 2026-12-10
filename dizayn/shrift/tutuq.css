@@ -1,0 +1,37 @@
+/* Oʻzbek ʻ (U+02BB) va ʼ (U+02BC) belgilari: Nunito dagi ‘ ’ shakllari, tor en bilan.
+   Fayllar skriptlar/shrift.py bilan yaratiladi. Litsenziya: OFL.txt. */
+@font-face {
+  font-family: 'Polapon Tutuq';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./tutuq-600.woff2') format('woff2');
+  unicode-range: U+02BB-02BC;
+}
+
+@font-face {
+  font-family: 'Polapon Tutuq';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./tutuq-700.woff2') format('woff2');
+  unicode-range: U+02BB-02BC;
+}
+
+@font-face {
+  font-family: 'Polapon Tutuq';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./tutuq-800.woff2') format('woff2');
+  unicode-range: U+02BB-02BC;
+}
+
+@font-face {
+  font-family: 'Polapon Tutuq';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('./tutuq-900.woff2') format('woff2');
+  unicode-range: U+02BB-02BC;
+}

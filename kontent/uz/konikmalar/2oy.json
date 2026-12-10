@@ -1,0 +1,91 @@
+{
+ "yosh_oy": 2,
+ "holat": "qoralama",
+ "kartalar": {
+  "2oy_tana": [
+   {
+    "manba_maydon": "2oy_tana.normal_holat[0]",
+    "matn": "2 oyda chaqaloq qorniga yotqizilganda boshini koʻtarib turadi.",
+    "savol": "Qorniga yotqizsangiz, boshini koʻtaradi"
+   },
+   {
+    "manba_maydon": "2oy_tana.normal_holat[1]",
+    "matn": "Bu yoshda chaqaloq ikki qoʻlini ham, ikki oyogʻini ham qimirlatadi.",
+    "savol": "Ikki qoʻl, ikki oyogʻini qimirlatadi"
+   },
+   {
+    "manba_maydon": "2oy_tana.normal_holat[2]",
+    "matn": "Chaqaloq endi qisqa muddatga kaftlarini ochadi.",
+    "savol": "Kaftlarini qisqa muddatga ochadi"
+   }
+  ],
+  "2oy_aql": [
+   {
+    "manba_maydon": "2oy_aql.normal_holat[0]",
+    "matn": "2 oyda chaqaloq faqat yigʻlamaydi, boshqa tovushlar ham chiqaradi.",
+    "savol": "Yigʻidan tashqari tovush chiqaradi"
+   },
+   {
+    "manba_maydon": "2oy_aql.normal_holat[1]",
+    "matn": "Baland tovush chiqqanda chaqaloq unga javob qaytaradi.",
+    "savol": "Baland tovushga javob qaytaradi"
+   },
+   {
+    "manba_maydon": "2oy_aql.normal_holat[2]",
+    "matn": "Siz harakatlansangiz, chaqaloq koʻzlari bilan sizni kuzatib boradi.",
+    "savol": "Harakatlansangiz, sizni koʻzi bilan kuzatadi"
+   },
+   {
+    "manba_maydon": "2oy_aql.normal_holat[3]",
+    "matn": "Chaqaloq oʻyinchoqqa bir necha soniya tikilib turadi.",
+    "savol": "Oʻyinchoqqa bir necha soniya tikiladi"
+   }
+  ],
+  "2oy_qalb": [
+   {
+    "manba_maydon": "2oy_qalb.normal_holat[0]",
+    "matn": "Unga gapirsangiz yoki qoʻlingizga olsangiz, chaqaloq tinchlanadi.",
+    "savol": "Gapirsangiz yoki koʻtarsangiz, tinchlanadi"
+   },
+   {
+    "manba_maydon": "2oy_qalb.normal_holat[1]",
+    "matn": "Oldiga borsangiz, chaqaloq sizni koʻrganidan quvongandek koʻrinadi.",
+    "savol": "Oldiga borsangiz, quvongandek boʻladi"
+   }
+  ],
+  "2oy_jamiyat": [
+   {
+    "manba_maydon": "2oy_jamiyat.normal_holat[0]",
+    "matn": "Bu yoshda chaqaloq nigohini sizning yuzingizga qaratadi.",
+    "savol": "Koʻzini yuzingizga qaratadi"
+   },
+   {
+    "manba_maydon": "2oy_jamiyat.normal_holat[1]",
+    "matn": "Chaqaloq endi gapingizga yoki tabassumingizga jilmayib javob beradi.",
+    "savol": "Gapingiz yoki tabassumingizga jilmayadi"
+   }
+  ],
+  "2oy_muhit": [
+   {
+    "manba_maydon": "2oy_muhit.normal_holat[0]",
+    "matn": "0–3 oylik chaqaloqqa sutkasiga 14–17 soat uyqu tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "2oy_muhit.normal_holat[1]",
+    "matn": "Xavfsiz uyqu uchun chaqaloqni chalqancha, tekis joyga, yumshoq narsalarsiz yotqizing."
+   },
+   {
+    "manba_maydon": "2oy_muhit.normal_holat[2]",
+    "matn": "Chaqaloqni faqat ona suti yoki moslashtirilgan aralashma bilan ovqatlantiring."
+   },
+   {
+    "manba_maydon": "2oy_muhit.normal_holat[3]",
+    "matn": "3 oygacha harorat 38°C va undan yuqori boʻlsa, darhol shifokorga murojaat qiling."
+   },
+   {
+    "manba_maydon": "2oy_muhit.normal_holat[4]",
+    "matn": "Chaqaloqqa ekran koʻrsatmang, video qoʻngʻiroqdan tashqari."
+   }
+  ]
+ }
+}

@@ -1,0 +1,119 @@
+{
+  "yosh_oy": 0,
+  "holat": "qoralama",
+  "kartalar": {
+    "0oy_tana": [
+      {
+        "manba_maydon": "0oy_tana.normal_holat[0]",
+        "matn": "Yangi tugʻilgan chaqaloq qoʻllarini keskin, titroq harakat bilan siltaydi."
+      },
+      {
+        "manba_maydon": "0oy_tana.normal_holat[1]",
+        "matn": "Chaqaloq qoʻllarini koʻzi va ogʻzi yaqiniga olib keladi.",
+        "savol": "Qoʻlini koʻzi va ogʻziga yaqinlashtiradi"
+      },
+      {
+        "manba_maydon": "0oy_tana.normal_holat[2]",
+        "matn": "Qorni bilan yotganda chaqaloq boshini u yoqdan bu yoqqa buradi.",
+        "savol": "Qorni bilan yotganda boshini buradi"
+      },
+      {
+        "manba_maydon": "0oy_tana.normal_holat[3]",
+        "matn": "Tayanch boʻlmasa, chaqaloqning boshi orqaga osilib tushadi."
+      },
+      {
+        "manba_maydon": "0oy_tana.normal_holat[4]",
+        "matn": "Bu yoshda chaqaloq qoʻllarini mahkam musht qilib turadi."
+      },
+      {
+        "manba_maydon": "0oy_tana.normal_holat[5]",
+        "matn": "Yangi tugʻilgan chaqaloqning refleks harakatlari kuchli boʻladi."
+      },
+      {
+        "manba_maydon": "0oy_tana.normal_holat[6]",
+        "matn": "Chaqaloqlar dastlabki kunlarda vazn yoʻqotadi. Tugʻilgandagi vazniga taxminan 2 haftada, deyarli hammasi 3 haftagacha qaytadi."
+      }
+    ],
+    "0oy_aql": [
+      {
+        "manba_maydon": "0oy_aql.normal_holat[0]",
+        "matn": "Yangi tugʻilgan chaqaloq 20–30 sm masofadagi narsaga koʻzini qarata oladi.",
+        "savol": "20–30 sm masofadagi narsaga qaraydi"
+      },
+      {
+        "manba_maydon": "0oy_aql.normal_holat[1]",
+        "matn": "Bu yoshda chaqaloqning koʻzlari baʼzan qiyshayadi yoki chetga suriladi."
+      },
+      {
+        "manba_maydon": "0oy_aql.normal_holat[2]",
+        "matn": "Chaqaloq oq-qora va keskin kontrastli naqshlarni afzal koʻradi."
+      },
+      {
+        "manba_maydon": "0oy_aql.normal_holat[3]",
+        "matn": "Yangi tugʻilgan chaqaloqning eshitishi toʻliq rivojlangan."
+      },
+      {
+        "manba_maydon": "0oy_aql.normal_holat[4]",
+        "matn": "Chaqaloq baland tovushni taniydi va unga javob qaytaradi.",
+        "savol": "Baland tovushga javob qaytaradi"
+      },
+      {
+        "manba_maydon": "0oy_aql.normal_holat[5]",
+        "matn": "Tanish tovush va ovozlar tomon chaqaloq qarashi yoki burilishi mumkin."
+      }
+    ],
+    "0oy_qalb": [
+      {
+        "manba_maydon": "0oy_qalb.normal_holat[0]",
+        "matn": "Mayin musiqa yangrasa, chaqaloq jimib tinglashi yoki unga moslab sekin harakatlanishi mumkin."
+      },
+      {
+        "manba_maydon": "0oy_qalb.normal_holat[1]",
+        "matn": "Yangi tugʻilgan chaqaloq onasining ovozini tez tanib oladi.",
+        "savol": "Onasining ovozini taniydi"
+      },
+      {
+        "manba_maydon": "0oy_qalb.normal_holat[2]",
+        "matn": "Keskin tovush yoki kuchli hiddan chaqaloq choʻchishi yoki yigʻlashi mumkin."
+      }
+    ],
+    "0oy_jamiyat": [
+      {
+        "manba_maydon": "0oy_jamiyat.normal_holat[0]",
+        "matn": "Yangi tugʻilgan chaqaloq inson yuzini boshqa naqshlardan afzal koʻradi."
+      },
+      {
+        "manba_maydon": "0oy_jamiyat.normal_holat[1]",
+        "matn": "Gapirganingizda chaqaloq tinglaydi, qoʻlingizda boʻlganda esa sizni kuzatadi.",
+        "savol": "Qoʻlingizda boʻlganda sizni kuzatadi"
+      },
+      {
+        "manba_maydon": "0oy_jamiyat.normal_holat[2]",
+        "matn": "Baʼzan chaqaloq sizga javob berish yoki eʼtiboringizni tortish uchun tanasini harakatlantiradi.",
+        "savol": "Baʼzan sizga javoban tanasini harakatlantiradi"
+      }
+    ],
+    "0oy_muhit": [
+      {
+        "manba_maydon": "0oy_muhit.normal_holat[0]",
+        "matn": "Yangi tugʻilgan chaqaloqqa sutkasiga 14–17 soat uyqu tavsiya etiladi."
+      },
+      {
+        "manba_maydon": "0oy_muhit.normal_holat[1]",
+        "matn": "Chaqaloqni har uyquda chalqancha, qattiq va tekis joyga, ota-ona xonasidagi alohida oʻringa yotqizing."
+      },
+      {
+        "manba_maydon": "0oy_muhit.normal_holat[2]",
+        "matn": "Chaqaloqni talabiga koʻra ovqatlantiring: sutkasiga taxminan 8–12 marta."
+      },
+      {
+        "manba_maydon": "0oy_muhit.normal_holat[3]",
+        "matn": "3 oygacha harorat 38°C va undan yuqori boʻlsa, darhol shifokorga murojaat qiling."
+      },
+      {
+        "manba_maydon": "0oy_muhit.normal_holat[4]",
+        "matn": "Chaqaloqqa ekran koʻrsatmang, yaqinlar bilan video qoʻngʻiroqdan tashqari."
+      }
+    ]
+  }
+}

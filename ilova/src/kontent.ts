@@ -1,159 +1,152 @@
-// Ilova matnlari faqat ../kontent dagi JSON fayllardan olinadi.
-// Bu fayl ularni yuklaydi va shaklini tekshiradi: xato kontent jim oʻtib ketmasin.
+// Kontent turlari va yuklagichlar. Matnlar ../kontent va ../bilim-bazasi dan
+// yigʻish paytida olinadi (kontent-plagini.ts), bu yerda faqat shakli tasvirlanadi.
 
-import yoshlarJson from '../../kontent/yoshlar.json'
-import namunaBugun from '../../kontent/namuna_bugun_24oy_qalb.json'
+import { savolYuklagichlari, TILLAR, yoshYuklagichlari, YOSHLAR } from 'virtual:polapon/kontent'
+
+export { TILLAR, YOSHLAR }
+
+export type Til = 'uz' | 'ru'
 
 export const SOHALAR = ['tana', 'aql', 'qalb', 'jamiyat', 'muhit'] as const
 export type Soha = (typeof SOHALAR)[number]
 
-/** «Bugun» kartasidagi varaqlar, ekranda shu tartibda chiqadi. */
-export const VARAQ_TARTIBI = ['nima_bolyapti', 'sinab_koring', 'xavotir_olmang'] as const
-export type VaraqTuri = (typeof VARAQ_TARTIBI)[number]
+/** «Oʻsish» savollari shu sohalardan: muhit bandlari koʻnikma emas, tavsiya. */
+export const SAVOL_SOHALARI = ['tana', 'aql', 'qalb', 'jamiyat'] as const
+export type SavolSohasi = (typeof SAVOL_SOHALARI)[number]
 
-export type Holat = 'qoralama' | 'tekshirilgan'
+export const RANGLAR = ['yashil', 'sariq', 'qizil'] as const
+export type Rang = (typeof RANGLAR)[number]
 
-export interface Varaq {
-  tur: VaraqTuri
-  yorliq: string
-  matn: string
-  izoh: string
-  /** Matn bilim bazasining qaysi maydonidan olingani. */
-  manba_maydon: string
-}
-
-export interface BugunKartasi {
-  id: string
-  yosh_oy: number
-  qita: Soha
-  holat: Holat
-  varaqlar: Varaq[]
-}
+export type Holat = 'qoralama' | 'mutaxassis_tekshiruvida' | 'tasdiqlangan'
 
 export interface Yosh {
   oy: number
   nom: string
 }
 
-/** Asosiy jumla uchun chegara (CLAUDE.md: ekranda 15 soʻzgacha). */
-const ENG_KOP_SOZ = 15
-
-class KontentXatosi extends Error {
-  constructor(joy: string, sabab: string) {
-    super(`Kontent xatosi (${joy}): ${sabab}`)
-    this.name = 'KontentXatosi'
-  }
+export interface Konikma {
+  /** «Bugun»dagi jumla. */
+  matn: string
+  /** «Oʻsish»dagi qisqa savol; muhit kartalarida yoʻq. */
+  savol?: string
+  /** CDC koʻnikmasi: mazmuni oʻz soʻzimiz bilan berilgan, manba sifatida CDC koʻrsatiladi. */
+  cdc?: boolean
+  /** Manba id lari (YoshPaketi.manbalar kalitlari). */
+  m: string[]
 }
 
-function obyekt(x: unknown, joy: string): Record<string, unknown> {
-  if (typeof x !== 'object' || x === null || Array.isArray(x)) {
-    throw new KontentXatosi(joy, 'obyekt kutilgan')
-  }
-  return x as Record<string, unknown>
+export interface SohaKartasi {
+  id: string
+  holat: Holat
+  konikmalar: Konikma[]
+  mashgulotlar: string[]
+  afsonalar: string[]
+  izoh: string | null
+  nega: string | null
+  izohManba: string[]
+  natija: Record<Rang, string>
+  qizil: { standart: boolean; belgilar: string[] }
 }
 
-function matn(x: unknown, joy: string): string {
-  if (typeof x !== 'string' || x.trim() === '') {
-    throw new KontentXatosi(joy, 'boʻsh boʻlmagan matn kutilgan')
-  }
-  return x
+export interface Mashgulot {
+  matn: string
+  rasm?: string
+  daqiqa: number
+  milliy: boolean
+  nomi: string
+  maqsad: string
+  materiallar: string[]
+  qadamlar: string[]
+  xavfsizlik?: string
+  osonroq?: string
+  qiyinroq?: string
+  m: string[]
 }
 
-function son(x: unknown, joy: string): number {
-  if (typeof x !== 'number' || !Number.isFinite(x)) {
-    throw new KontentXatosi(joy, 'son kutilgan')
-  }
-  return x
+export interface Afsona {
+  matn: string
+  rasm?: string
+  dalil: 'A' | 'B' | 'C' | null
+  manba_qisqa?: string
+  afsona: string
+  haqiqat: string
+  m: string[]
 }
 
-function tanlov<T extends string>(x: unknown, variantlar: readonly T[], joy: string): T {
-  if (typeof x !== 'string' || !variantlar.includes(x as T)) {
-    throw new KontentXatosi(joy, `${variantlar.join(', ')} dan biri kutilgan`)
-  }
-  return x as T
+export interface Manba {
+  nomi: string
+  url?: string
 }
 
-export function sozlarSoni(jumla: string): number {
-  return jumla.split(/\s+/).filter(Boolean).length
+export interface YoshPaketi {
+  til: Til
+  oy: number
+  sohalar: Record<Soha, SohaKartasi>
+  mashgulotlar: Record<string, Mashgulot>
+  afsonalar: Record<string, Afsona>
+  manbalar: Record<string, Manba>
+  /** Oldingi yosh nuqtasi savollari: qizil qoidasi uchun. Birinchi nuqtada null. */
+  oldingi: { oy: number; savollar: Record<SavolSohasi, string[]> } | null
 }
 
-/**
- * Oddiy apostrof (') ekranga chiqmasligi kerak: oʻ, gʻ uchun ʻ (U+02BB),
- * tutuq uchun ʼ (U+02BC) ishlatiladi.
- */
-export function oddiyApostrofBormi(jumla: string): boolean {
-  return /['`’‘]/.test(jumla)
+export interface Tashvish {
+  id: string
+  tartib: number
+  /** Tashvish dolzarb boʻlgan yosh oraligʻi, oyda [dan, gacha]. */
+  yosh: [number, number]
+  soha: Soha
+  yorliq: string
+  belgi: string
+  sinonimlar: string[]
+  rang: Rang
+  holat_matni: string
+  javob: string
+  nima_qilay: string[]
+  nomi: string
+  izoh: string
+  qachon_shifokorga: string
+  m: string[]
 }
 
-/** Ishlab chiqishda ogohlantiradi, ilovani toʻxtatmaydi. */
-function sifatniTekshir(v: Varaq, joy: string): void {
-  if (!import.meta.env.DEV) return
-  const soz = sozlarSoni(v.matn)
-  if (soz > ENG_KOP_SOZ) {
-    console.warn(`${joy}: asosiy jumla ${soz} soʻz, chegara ${ENG_KOP_SOZ}.`)
-  }
-  for (const [nom, qiymat] of [['yorliq', v.yorliq], ['matn', v.matn], ['izoh', v.izoh]] as const) {
-    if (oddiyApostrofBormi(qiymat)) {
-      console.warn(`${joy}.${nom}: oddiy apostrof bor, ʻ yoki ʼ boʻlishi kerak.`)
-    }
-  }
+export interface SavolPaketi {
+  til: Til
+  holat: Holat
+  yozuvlar: Tashvish[]
+  manbalar: Record<string, Manba>
 }
-
-export function bugunKartasiniTekshir(x: unknown): BugunKartasi {
-  const k = obyekt(x, 'karta')
-  const id = matn(k.id, 'karta.id')
-  const varaqlarXom = k.varaqlar
-  if (!Array.isArray(varaqlarXom) || varaqlarXom.length !== VARAQ_TARTIBI.length) {
-    throw new KontentXatosi(`${id}.varaqlar`, `${VARAQ_TARTIBI.length} ta varaq kutilgan`)
-  }
-  const varaqlar = varaqlarXom.map((xom, i): Varaq => {
-    const joy = `${id}.varaqlar[${i}]`
-    const v = obyekt(xom, joy)
-    const tur = tanlov(v.tur, VARAQ_TARTIBI, `${joy}.tur`)
-    if (tur !== VARAQ_TARTIBI[i]) {
-      throw new KontentXatosi(`${joy}.tur`, `bu oʻrinda «${VARAQ_TARTIBI[i]}» kutilgan`)
-    }
-    const varaq: Varaq = {
-      tur,
-      yorliq: matn(v.yorliq, `${joy}.yorliq`),
-      matn: matn(v.matn, `${joy}.matn`),
-      izoh: matn(v.izoh, `${joy}.izoh`),
-      manba_maydon: matn(v.manba_maydon, `${joy}.manba_maydon`),
-    }
-    sifatniTekshir(varaq, joy)
-    return varaq
-  })
-  return {
-    id,
-    yosh_oy: son(k.yosh_oy, `${id}.yosh_oy`),
-    qita: tanlov(k.qita, SOHALAR, `${id}.qita`),
-    holat: tanlov(k.holat, ['qoralama', 'tekshirilgan'] as const, `${id}.holat`),
-    varaqlar,
-  }
-}
-
-export function yoshlarniTekshir(x: unknown): Yosh[] {
-  if (!Array.isArray(x) || x.length === 0) {
-    throw new KontentXatosi('yoshlar', 'boʻsh boʻlmagan roʻyxat kutilgan')
-  }
-  return x.map((xom, i) => {
-    const y = obyekt(xom, `yoshlar[${i}]`)
-    return { oy: son(y.oy, `yoshlar[${i}].oy`), nom: matn(y.nom, `yoshlar[${i}].nom`) }
-  })
-}
-
-export const YOSHLAR: Yosh[] = yoshlarniTekshir(yoshlarJson)
 
 export function yoshNomi(oy: number): string {
-  const yosh = YOSHLAR.find((y) => y.oy === oy)
-  if (!yosh) throw new KontentXatosi('yoshlar', `${oy} oy uchun nom yoʻq`)
-  return yosh.nom
+  return YOSHLAR.find((y) => y.oy === oy)?.nom ?? `${oy}`
 }
 
-/**
- * Bugungi karta. 1-bosqichda faqat bitta namuna bor (2 yosh, qalb).
- * Keyin: bola yoshi va kunga qarab tanlanadi.
- */
-export function bugungiKarta(): BugunKartasi {
-  return bugunKartasiniTekshir(namunaBugun)
+export const YOSH_NUQTALARI: number[] = YOSHLAR.map((y) => y.oy)
+
+const yoshKeshi = new Map<string, Promise<YoshPaketi>>()
+
+export function yoshPaketiniYukla(til: Til, oy: number): Promise<YoshPaketi> {
+  const kalit = `${til}/${oy}`
+  let vada = yoshKeshi.get(kalit)
+  if (!vada) {
+    const yuklagich = yoshYuklagichlari[kalit]
+    if (!yuklagich) return Promise.reject(new Error(`Kontent topilmadi: ${kalit}`))
+    vada = yuklagich().then((m) => m.default)
+    // Yuklash uzilsa, keyingi urinish qaytadan soʻrasin.
+    vada.catch(() => yoshKeshi.delete(kalit))
+    yoshKeshi.set(kalit, vada)
+  }
+  return vada
+}
+
+const savolKeshi = new Map<Til, Promise<SavolPaketi>>()
+
+export function savolPaketiniYukla(til: Til): Promise<SavolPaketi> {
+  let vada = savolKeshi.get(til)
+  if (!vada) {
+    const yuklagich = savolYuklagichlari[til]
+    if (!yuklagich) return Promise.reject(new Error(`Kontent topilmadi: savol/${til}`))
+    vada = yuklagich().then((m) => m.default)
+    vada.catch(() => savolKeshi.delete(til))
+    savolKeshi.set(til, vada)
+  }
+  return vada
 }

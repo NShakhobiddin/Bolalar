@@ -1,0 +1,96 @@
+{
+ "yosh_oy": 36,
+ "holat": "qoralama",
+ "kartalar": {
+  "36oy_tana": [
+   {
+    "manba_maydon": "36oy_tana.normal_holat[0]",
+    "matn": "3 yoshda bola katta munchoq yoki makaron kabi narsalarni ipga tiza oladi.",
+    "savol": "Katta munchoqni ipga tizadi"
+   }
+  ],
+  "36oy_aql": [
+   {
+    "manba_maydon": "36oy_aql.normal_holat[0]",
+    "matn": "Bola endi suhbat quradi: siz bilan kamida ikki marta navbatma-navbat gap almashadi.",
+    "savol": "Kamida ikki marta gap almashadi"
+   },
+   {
+    "manba_maydon": "36oy_aql.normal_holat[1]",
+    "matn": "Bola «Oyim qayerda?» kabi savollar beradi: «kim», «nima», «qayerda», «nega» deb soʻraydi.",
+    "savol": "«Nega?», «Qayerda?» kabi savollar beradi"
+   },
+   {
+    "manba_maydon": "36oy_aql.normal_holat[2]",
+    "matn": "Rasm yoki kitobda nima boʻlayotganini soʻrasangiz, bola harakatni aytadi: «yuguryapti», «yeyapti», «oʻynayapti».",
+    "savol": "Soʻrasangiz, rasmdagi harakatni aytadi"
+   },
+   {
+    "manba_maydon": "36oy_aql.normal_holat[3]",
+    "matn": "Ismini soʻrasangiz, bola oʻz ismini aytib beradi.",
+    "savol": "Soʻralganda oʻz ismini aytadi"
+   },
+   {
+    "manba_maydon": "36oy_aql.normal_holat[4]",
+    "matn": "3 yoshda bolaning gapini boshqa odamlar koʻpincha tushunadi.",
+    "savol": "Gapini boshqalar koʻpincha tushunadi"
+   },
+   {
+    "manba_maydon": "36oy_aql.normal_holat[5]",
+    "matn": "Qanday chizishni koʻrsatsangiz, bola doira chiza oladi.",
+    "savol": "Koʻrsatsangiz, doira chizadi"
+   },
+   {
+    "manba_maydon": "36oy_aql.normal_holat[6]",
+    "matn": "Ogohlantirsangiz, bola plita kabi issiq narsalarga qoʻl tekkizmaydi.",
+    "savol": "Ogohlantirsangiz, issiq narsaga tegmaydi"
+   }
+  ],
+  "36oy_qalb": [
+   {
+    "manba_maydon": "36oy_qalb.normal_holat[0]",
+    "matn": "Bola siz ketganingizdan keyin 10 daqiqa ichida tinchlanadi, masalan, bogʻchada qolganda.",
+    "savol": "Siz ketgach 10 daqiqada tinchlanadi"
+   }
+  ],
+  "36oy_jamiyat": [
+   {
+    "manba_maydon": "36oy_jamiyat.normal_holat[0]",
+    "matn": "Bu yoshda bola boshqa bolalarga eʼtibor beradi va ularning oʻyiniga qoʻshiladi.",
+    "savol": "Boshqa bolalar oʻyiniga qoʻshiladi"
+   },
+   {
+    "manba_maydon": "36oy_jamiyat.normal_holat[1]",
+    "matn": "Bola baʼzi kiyimlarni yordamsiz kiyadi: masalan, keng shim yoki kurtkani.",
+    "savol": "Ayrim kiyimlarni yordamsiz kiyadi"
+   },
+   {
+    "manba_maydon": "36oy_jamiyat.normal_holat[2]",
+    "matn": "Bola endi sanchqidan foydalana oladi.",
+    "savol": "Sanchqidan foydalanadi"
+   }
+  ],
+  "36oy_muhit": [
+   {
+    "manba_maydon": "36oy_muhit.normal_holat[0]",
+    "matn": "3 yoshda bolaga sutkasiga 10–13 soat uyqu tavsiya etiladi."
+   },
+   {
+    "manba_maydon": "36oy_muhit.normal_holat[1]",
+    "matn": "Bola kuniga kamida 180 daqiqa harakat qilsin, shundan kamida 60 daqiqasi jadal boʻlsin."
+   },
+   {
+    "manba_maydon": "36oy_muhit.normal_holat[2]",
+    "matn": "Ekran kuniga koʻpi bilan 1 soat, kamroq boʻlsa yaxshiroq; yotoqxonada ekran boʻlmasin."
+   },
+   {
+    "manba_maydon": "36oy_muhit.normal_holat[3]",
+    "matn": "Bola aravacha yoki stulda bir martada 1 soatdan koʻp oʻtirmasin."
+   },
+   {
+    "manba_maydon": "36oy_muhit.normal_holat[4]",
+    "matn": "Boʻgʻilish xavfi bor ovqatlarni 4 yoshgacha bermang yoki mayda toʻgʻrab bering."
+   }
+  ]
+ }
+}

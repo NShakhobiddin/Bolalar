@@ -1,0 +1,152 @@
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "f_erkalash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_erkalash",
+   "matn": "Chaqaloq koʻp koʻtarishdan erkalanib qolmaydi. Tez-tez bagʻringizga bosing — bu unga xavfsizlik hissini beradi.",
+   "rasm": "yurak"
+  },
+  "f_qorinuyqu": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_qorinuyqu",
+   "matn": "Har uyquda faqat chalqancha yotqizing. Qorni bilan yotish — faqat uygʻoq paytda va kuzatuv ostida.",
+   "rasm": "oy"
+  },
+  "f_peshona": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_peshona",
+   "matn": "Isitmani qoʻl bilan ushlab bilish aniq emas. Termometr ishlating.",
+   "rasm": "termometr"
+  },
+  "f_sakrash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_sakrash",
+   "matn": "«Wonder Weeks» sakrashlari ilmiy tasdiqlanmagan. Har bola oʻz surʼatida rivojlanadi."
+  },
+  "f_ekrannutq": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_ekrannutq",
+   "matn": "Bola nutqni ekrandan emas, jonli muloqotdan oʻrganadi. 18 oygacha ekran tavsiya etilmaydi (video qoʻngʻiroqdan tashqari).",
+   "rasm": "ekran"
+  },
+  "f_ekrantinch": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_ekrantinch",
+   "matn": "Ekran tinchlantirishning yagona usuli boʻlmasin. Bolaga tinchlanishning boshqa usullarini oʻrgating.",
+   "rasm": "ekran"
+  },
+  "f_tishisitma": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tishisitma",
+   "matn": "Tish chiqishi 38,3°C dan yuqori isitma bermaydi. Yuqori isitma — boshqa sababdan.",
+   "rasm": "termometr"
+  },
+  "f_kahrabo": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kahrabo",
+   "matn": "Kahrabo marjonning tish ogʻrigʻiga foydasi isbotlanmagan, boʻgʻilish xavfi esa bor."
+  },
+  "f_emakla": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_emakla",
+   "matn": "Emaklamaslik ham meʼyor: WHO tadqiqotida sogʻlom bolalarning 4,3% i umuman emaklamagan."
+  },
+  "f_yurgich": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_yurgich",
+   "matn": "Yurgich (xodunok) ishlatmang: yurishni itariladigan oʻyinchoq bilan xavfsiz mashq qilish yaxshiroq."
+  },
+  "f_ikkitil": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_ikkitil",
+   "matn": "Ikki til nutqni kechiktirmaydi. Muhimi — bola har bir tilda yetarli va sifatli nutq eshitsin."
+  },
+  "f_kutish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kutish",
+   "matn": "«Oʻzi gapirib ketadi» deb kutmang. Koʻnikma yoʻq boʻlsa, shifokor bilan gaplashing."
+  },
+  "f_sharbat": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_sharbat",
+   "matn": "Bolaga suv yoki oddiy sut bering, sharbatni esa minimal qiling.",
+   "rasm": "suv"
+  },
+  "f_tantrum": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tantrum",
+   "matn": "Jahl qilishi yomon tarbiya emas. 1–3 yoshda bu odatiy.",
+   "rasm": "bulut-jahl"
+  },
+  "f_hojatyosh": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_hojatyosh",
+   "matn": "Hojatxonaga oʻrgatishda yosh emas, tayyorlik belgilari muhim. Boshlash yoshi madaniyatlarda har xil."
+  },
+  "f_doman": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_doman",
+   "matn": "Tadqiqotda chaqaloqlar kartochka va videodan oʻqishni oʻrganmagan. Eng yaxshisi — jonli suhbat va birga kitob koʻrish.",
+   "rasm": "kitob"
+  },
+  "f_babyvideo": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_babyvideo",
+   "matn": "Tadqiqotda chaqaloqlar videodan soʻz oʻrganmagan. 18 oygacha ekran tavsiya etilmaydi.",
+   "rasm": "ekran"
+  },
+  "f_mozart": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_mozart",
+   "matn": "Oʻnlab tadqiqotlar tahlili «Mozart effekti» yoʻqligini koʻrsatgan. Musiqa — oʻzi uchun quvonch, IQ uchun emas.",
+   "rasm": "musiqa"
+  },
+  "f_uslub": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_uslub",
+   "matn": "«Oʻrganish uslubi»ni tasdiqlovchi toʻgʻri tuzilgan tajriba topilmagan. Hamma bolalarga turli usullarni birga qoʻllash foydali."
+  },
+  "f_shakar": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_shakar",
+   "matn": "Tadqiqotlar shakarning xulq yoki diqqatga taʼsirini topmagan. Lekin tish va vaznga zararli — baribir cheklang.",
+   "rasm": "shirinlik"
+  },
+  "f_urish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_urish",
+   "matn": "Tadqiqotlarda urishning foydasi topilmagan, u zararli natijalar bilan bogʻliq boʻlgan. AAP urishni tavsiya etmaydi."
+  },
+  "f_erta_oqish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_erta_oqish",
+   "matn": "Oʻqishni 5 va 7 yoshda boshlaganlar ~10–11 yoshda tenglashgan. Muhimi — majburlash emas, kitob oʻqib berish.",
+   "rasm": "kitob"
+  },
+  "f_chapaqay": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_chapaqay",
+   "matn": "Chapaqaylik — meʼyor: odamlarning qariyb 10% i shunday. Majburan oʻzgartirishning foydasi yoʻq, tanlagan qoʻlini qoʻllab-quvvatlang."
+  },
+  "f_shaxmat": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_shaxmat",
+   "matn": "Tadqiqotlarda musiqa va shaxmatning IQga taʼsiri juda kichik yoki yoʻq. Ular oʻzi uchun qadrli mashgʻulot.",
+   "rasm": "musiqa"
+  },
+  "f_marshmallou": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_marshmallou",
+   "matn": "Katta tadqiqotda marshmallou testining kelajak bilan bogʻliqligi ancha kichik chiqqan. Oʻzini tiyish oʻrgatiladi, muhitga bogʻliq.",
+   "rasm": "shirinlik"
+  },
+  "f_aqlli": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_aqlli",
+   "matn": "Tadqiqotda aqlni maqtash qiyin vazifadan keyin motivatsiya va natijani pasaytirgan. Harakat va usulni aniq maqtang."
+  },
+  "f_osish_tafakkuri": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_osish_tafakkuri",
+   "matn": "«Oʻsish tafakkuri» darslarining taʼsiri zaif, sifatli tadqiqotlarda deyarli yoʻq. Harakatni maqtash baribir foydali."
+  },
+  "f_duduq": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_duduq",
+   "matn": "Duduqlanishni tarbiya, bitta qoʻrqinchli voqea yoki taqlid keltirib chiqarmaydi. Asabiylik esa gapirishni qiyinlashtirishi mumkin."
+  },
+  "f_yolgonchi": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_yolgonchi",
+   "matn": "Kichik bolada yolgʻon — fikrlash rivojlanishining odatiy belgisi. Qattiq jazolanadigan muhitda bolalar koʻproq yolgʻon gapirgan."
+  },
+  "f_enurez": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_enurez",
+   "matn": "Kechasi siyib qoʻyish ataylab emas: 5 yoshda har 6 boladan biri shunday. Jazo yordam bermaydi."
+  },
+  "f_tik": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tik",
+   "matn": "Tiklar ixtiyorsiz; eʼtibor qaratish va tanbeh ularni koʻpincha kuchaytiradi. Koʻpchilik vaqtinchalik tiklar oʻzi oʻtadi."
+  },
+  "f_ikkitil_aql": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_ikkitil_aql",
+   "matn": "Ikki tillilikning aqliy ustunligi haqidagi natijalar bahsli. Ikkinchi til — boylik, lekin IQ vaʼdasi emas."
+  },
+  "f_obro": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_obro",
+   "matn": "Mashhur shifokor maslahati ham xato chiqqan. Har qanday maslahatni dalil va rasmiy tavsiyalar bilan solishtiring."
+  }
+ }
+}

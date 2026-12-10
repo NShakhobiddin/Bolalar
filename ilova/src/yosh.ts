@@ -1,0 +1,91 @@
+// Yosh hisoblash (TZ 5.2). Sof funksiyalar: test qilish oson boʻlsin.
+
+import type { Tarjima } from './til'
+
+export interface Sana {
+  y: number
+  /** 1–12 */
+  m: number
+  d: number
+}
+
+const TOSHKENT_SILJISHI_MS = 5 * 60 * 60 * 1000
+const KUN_MS = 24 * 60 * 60 * 1000
+
+/** Ilova 8 yoshgacha: 107 oydan katta bola qabul qilinmaydi (F3). */
+export const ENG_KATTA_OY = 107
+
+/** Y1: bugungi sana Toshkent vaqti (UTC+5) bilan. */
+export function bugunToshkent(hozir: Date = new Date()): Sana {
+  const t = new Date(hozir.getTime() + TOSHKENT_SILJISHI_MS)
+  return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }
+}
+
+export function oydagiKunlar(y: number, m: number): number {
+  return new Date(Date.UTC(y, m, 0)).getUTCDate()
+}
+
+export function sanaBormi(s: Sana): boolean {
+  return (
+    Number.isInteger(s.y) && Number.isInteger(s.m) && Number.isInteger(s.d) &&
+    s.m >= 1 && s.m <= 12 && s.d >= 1 && s.d <= oydagiKunlar(s.y, s.m)
+  )
+}
+
+export function sanaMatni(s: Sana): string {
+  return `${s.y}-${String(s.m).padStart(2, '0')}-${String(s.d).padStart(2, '0')}`
+}
+
+export function sanaOqi(matn: string): Sana | null {
+  const mos = /^(\d{4})-(\d{2})-(\d{2})$/.exec(matn)
+  if (!mos) return null
+  const s = { y: Number(mos[1]), m: Number(mos[2]), d: Number(mos[3]) }
+  return sanaBormi(s) ? s : null
+}
+
+function kunRaqami(s: Sana): number {
+  return Math.round(Date.UTC(s.y, s.m - 1, s.d) / KUN_MS)
+}
+
+/** Tugʻilgandan beri oʻtgan kunlar (kunlik karta tanlash uchun, B1). */
+export function otganKunlar(tugilgan: Sana, bugun: Sana): number {
+  return kunRaqami(bugun) - kunRaqami(tugilgan)
+}
+
+/**
+ * Y2: toʻliq oylar soni. Tugʻilgan kun shu oyda boʻlmasa (masalan 31-sana),
+ * oyning oxirgi kuni olinadi.
+ */
+export function toliqOylar(tugilgan: Sana, bugun: Sana): number {
+  let oylar = (bugun.y - tugilgan.y) * 12 + (bugun.m - tugilgan.m)
+  const tugilganKun = Math.min(tugilgan.d, oydagiKunlar(bugun.y, bugun.m))
+  if (bugun.d < tugilganKun) oylar -= 1
+  return oylar
+}
+
+/** Y3: bola yoshidan kichik yoki teng eng katta yosh nuqtasi. */
+export function yoshNuqtasi(oylar: number, nuqtalar: readonly number[]): number {
+  let tanlangan = nuqtalar[0]
+  for (const n of nuqtalar) if (n <= oylar) tanlangan = n
+  return tanlangan
+}
+
+export type SanaXatosi = 'sana' | 'kelajak' | 'katta'
+
+/** F3: sana mavjud, kelajakda emas va bola 107 oydan katta emas. */
+export function tugilganSanaXatosi(s: Sana, bugun: Sana): SanaXatosi | null {
+  if (!sanaBormi(s)) return 'sana'
+  if (otganKunlar(s, bugun) < 0) return 'kelajak'
+  if (toliqOylar(s, bugun) > ENG_KATTA_OY) return 'katta'
+  return null
+}
+
+/** Y4: chipdagi yosh. 1 yoshgacha «N oy», 1–3 yosh «N yosh M oy», 3 yoshdan «N yosh». */
+export function yoshYozuvi(oylar: number, t: Tarjima): string {
+  if (oylar < 1) return t('yosh.yangi')
+  if (oylar < 12) return t('yosh.oy', { n: oylar })
+  const y = Math.floor(oylar / 12)
+  const o = oylar % 12
+  if (oylar < 36 && o > 0) return t('yosh.yosh_oy', { y, o })
+  return t('yosh.yosh', { n: y })
+}
