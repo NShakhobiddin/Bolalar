@@ -1326,29 +1326,85 @@ img {
   outline-offset: 2px;
 }
 
-/* Strelka oʻngdan 8–20px da; matn undan 4px oldin tugaydi. */
-.tanlov {
-  padding: 0 24px 0 14px;
-  background-image:
-    linear-gradient(45deg, transparent 50%, var(--tun) 50%), linear-gradient(135deg, var(--tun) 50%, transparent 50%);
-  background-position:
-    calc(100% - 14px) 23px,
-    calc(100% - 8px) 23px;
-  background-repeat: no-repeat;
-  background-size:
-    6px 6px,
-    6px 6px;
-  text-overflow: ellipsis;
+/*
+ * Sana gʻildiragi (Gildirak.tsx): uch ustun, beshta qator koʻrinadi, oʻrtadagisi tanlangan.
+ * Kun va yil ustuni toʻrt raqamga yetarli, oy qolgan joyni oladi («сентябрь» 360px da sigʻadi).
+ */
+.sana-gildirak {
+  --qator: 40px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr) 4.4em;
+  gap: 4px;
+  height: calc(var(--qator) * 5);
+  padding: 0 8px;
+  border: var(--kontur);
+  border-radius: 20px;
+  background: var(--oq);
+  overflow: hidden;
 }
 
-/*
- * Kun va yil oʻz matnicha keng («31», «2026», boʻsh boʻlsa «День»), oy qolgan joyni oladi:
- * 360px da profil kartasida ham «сентябрь» sigʻadi (kirill harflari kengroq).
- */
-.sana-qator {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 8px;
+/* Oʻrtadagi tanlov chizigʻi: ustunlar uning ustidan oʻtadi. */
+.sana-gildirak::before {
+  position: absolute;
+  top: calc(var(--qator) * 2);
+  right: 6px;
+  left: 6px;
+  height: var(--qator);
+  border-radius: 12px;
+  background: var(--qaymoq);
+  content: '';
+}
+
+.gildirak {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  /* Chetlari xiralashadi (niqob faqat shaffoflik beradi, rang emas). */
+  -webkit-mask-image: linear-gradient(transparent, black 32%, black 68%, transparent);
+  mask-image: linear-gradient(transparent, black 32%, black 68%, transparent);
+}
+
+.gildirak::-webkit-scrollbar {
+  display: none;
+}
+
+.gildirak:focus-visible {
+  outline: none;
+}
+
+.gildirak ul {
+  padding: calc(var(--qator) * 2) 0;
+}
+
+.gildirak li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--qator);
+  color: var(--kulrang);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  scroll-snap-align: center;
+  cursor: pointer;
+}
+
+.gildirak li.markazda {
+  color: var(--tun);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+/* Klaviatura bilan kelganda tanlangan qator ramkada (niqob ustun chetini yashiradi). */
+.gildirak:focus-visible li.markazda {
+  border-radius: 10px;
+  outline: 3px solid var(--tun);
+  outline-offset: -3px;
 }
 
 .matn-maydon {
@@ -1375,6 +1431,15 @@ img {
   margin-right: 8px;
   border-radius: 2px;
   background: var(--anor);
+}
+
+/* Xato yoʻq paytda shu joyda tanlangan sanadagi yosh turadi. */
+.shakl-holat {
+  min-height: 20px;
+  margin: -6px 0;
+  color: var(--kulrang);
+  font-size: 15px;
+  font-weight: 800;
 }
 
 /* ---------- Oyna (Batafsil, profil) ---------- */

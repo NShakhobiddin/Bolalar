@@ -62,7 +62,7 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 
 - **F1.** Til: birinchi ochilishda soʻraladi («Tilni tanlang / Выберите язык», ikki teng tugma; egasi, 2026-12-10). Sabab: oʻzbekzabon ona Telegramni ruscha yoki inglizcha ishlatishi mumkin. Tanlovgacha va eski profillarda: Telegram tili `ru` boʻlsa rus, aks holda oʻzbek. Profilda almashtiriladi. Bot ham Telegram tilidan boshlaydi, `/til` bilan almashtiriladi.
 - **F2.** Ogohlantirish ekrani, bir marta, «Tushundim» tugmasi bilan: ilova shifokor oʻrnini bosmaydi; matnlar mutaxassis tekshiruvida; tashvish boʻlsa shifokorga murojaat qiling. Matni yuridik koʻrikdan oʻtadi (12-boʻlim).
-- **F3.** Bola: ism (ixtiyoriy, 30 belgigacha) va tugʻilgan sana. Sana kelajakda boʻlmaydi; bola 107 oydan katta boʻlmaydi (ilova 8 yoshgacha).
+- **F3.** Bola: ism (ixtiyoriy, 30 belgigacha) va tugʻilgan sana. Sana kelajakda boʻlmaydi; bola 107 oydan katta boʻlmaydi (ilova 8 yoshgacha). Sana uch gʻildirakda (kun, oy, yil) barmoq bilan aylantirib tanlanadi; yangi bola uchun bugundan boshlanadi, ostida yosh yoki xato darhol chiqadi (egasi, 2026-12-10). Gʻildirak ochiq turganda Telegramning pastga surib yopishi oʻchiriladi (`disableVerticalSwipes`, Bot API 7.7+).
 - **F4.** Profil oynasi bola chipini bosganda ochiladi (menyu uch bandligicha qoladi). Ichida: ism, sana, til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
 - **F5.** «Maʼlumotlarimni oʻchirish»: profil va javoblar oʻchadi, chat bot roʻyxatidan chiqariladi.
 

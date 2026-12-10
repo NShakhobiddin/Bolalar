@@ -26,6 +26,8 @@ interface TgWebApp {
   onEvent(hodisa: string, ishlovchi: () => void): void
   offEvent(hodisa: string, ishlovchi: () => void): void
   openLink(url: string): void
+  enableVerticalSwipes?(): void
+  disableVerticalSwipes?(): void
   requestWriteAccess?(qayta?: (ruxsat: boolean) => void): void
   BackButton: { show(): void; hide(): void; onClick(f: () => void): void; offClick(f: () => void): void }
   HapticFeedback: {
@@ -117,6 +119,15 @@ export const telegram = {
       tg!.setBackgroundColor(rang)
       if (kamida('7.10')) tg!.setBottomBarColor?.(rang)
     })
+  },
+
+  /**
+   * Pastga surib Mini Appni yopish (Bot API 7.7+). Sana gʻildiragi ochiq turganda oʻchiriladi:
+   * aylantirish shu harakat bilan toʻqnashadi. Sarlavhadan surib yopish baribir ishlaydi.
+   */
+  vertikalSurish(yoq: boolean): void {
+    if (!kamida('7.7')) return
+    urin(() => (yoq ? tg!.enableVerticalSwipes?.() : tg!.disableVerticalSwipes?.()))
   },
 
   /** Telegram sarlavhasidagi «Orqaga» tugmasi. Qaytgan funksiya tugmani yashiradi. */

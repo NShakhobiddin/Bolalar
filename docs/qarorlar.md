@@ -35,6 +35,7 @@ Egasining javoblari. Tafsilot: `docs/texnik-topshiriq.md`.
 | 20 | Sayt (2026-12-10) | GitHub Pages da: https://nshakhobiddin.github.io/Bolalar/. Brauzerda ochiladi, maʼlumot qurilmada qoladi. Telegram ichidagi Mini App esa `https://app<id>.tgcloud.ai/` dan: eslatma tugmasi va «Xato haqida xabar» endpointlari faqat shu hostda ishlaydi |
 | 21 | Til tanlash (2026-12-10) | Birinchi ochilishda alohida ekran: «Tilni tanlang / Выберите язык», ikki teng oq tugma (sariq emas: ikki til teng). Telegram tili taxmin sifatida qoladi, chunki oʻzbekzabon ona Telegramni ruscha yoki inglizcha ishlatishi mumkin. Keyin profilda almashtiriladi |
 | 22 | Bot (2026-12-10) | @polaponim_bot. Joylash GitHub orqali ham boʻladi: sirlarda faqat CLI tokeni (`TGCLOUD_TOKEN`), bot tokeni hech qayerda yoʻq |
+| 23 | Sana tanlash (2026-12-10) | Ochiluvchi roʻyxat oʻrniga aylantiriladigan gʻildirak: kun, oy, yil, beshta qator koʻrinadi, oʻrtadagisi tanlangan. Ostida tanlangan sanadagi yosh («Yoshi: 2 yosh 3 oy») yoki xato. Rasm: `dizayn/ekranlar/0-bola-sanasi.png` |
 
 ## Saqlanib qolgan qarorlar
 

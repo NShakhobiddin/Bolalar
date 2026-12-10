@@ -1,6 +1,17 @@
-import { useId, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { telegram } from '../telegram'
 import { oyNomlari, useTil } from '../til'
-import { bugunToshkent, ENG_KATTA_OY, oydagiKunlar, sanaMatni, sanaOqi, tugilganSanaXatosi } from '../yosh'
+import {
+  bugunToshkent,
+  ENG_KATTA_OY,
+  oydagiKunlar,
+  sanaMatni,
+  sanaOqi,
+  toliqOylar,
+  tugilganSanaXatosi,
+  yoshYozuvi,
+} from '../yosh'
+import { Gildirak } from './Gildirak'
 
 export interface BolaMalumoti {
   ism: string
@@ -18,32 +29,46 @@ interface Props {
 
 const ISM_UZUNLIGI = 30
 
-/** Bola ismi (ixtiyoriy) va tugʻilgan sanasi: kun, oy, yil alohida tanlanadi (TZ F3). */
+/**
+ * Bola ismi (ixtiyoriy) va tugʻilgan sanasi (TZ F3). Sana uch gʻildirakda: kun, oy, yil
+ * barmoq bilan aylantiriladi. Yangi bola uchun bugungi sanadan boshlanadi; ostida yosh
+ * yoki xato darhol koʻrinadi, shunda ona nimani tanlaganini koʻradi.
+ */
 export function BolaShakli({ boshlangich, tugmaMatni, saqla, children }: Props) {
   const { til, t } = useTil()
   const id = useId()
   const bugun = useMemo(() => bugunToshkent(), [])
-  const eski = boshlangich ? sanaOqi(boshlangich.tugilgan) : null
+  const boshi = (boshlangich && sanaOqi(boshlangich.tugilgan)) || bugun
   const [ism, setIsm] = useState(boshlangich?.ism ?? '')
-  const [kun, setKun] = useState(eski ? String(eski.d) : '')
-  const [oy, setOy] = useState(eski ? String(eski.m) : '')
-  const [yil, setYil] = useState(eski ? String(eski.y) : '')
-  const [xato, setXato] = useState<string | null>(null)
+  const [kun, setKun] = useState(boshi.d)
+  const [oy, setOy] = useState(boshi.m)
+  const [yil, setYil] = useState(boshi.y)
+  const [urindi, setUrindi] = useState(false)
 
-  const oylar = oyNomlari(til)
+  // Gʻildirak aylantirilganda Telegram ilovani yopib yubormasin.
+  useEffect(() => {
+    telegram.vertikalSurish(false)
+    return () => telegram.vertikalSurish(true)
+  }, [])
+
+  const kunlar = useMemo(
+    () => Array.from({ length: oydagiKunlar(yil, oy) }, (_, i) => ({ qiymat: i + 1, matn: String(i + 1) })),
+    [yil, oy],
+  )
+  const oylar = useMemo(() => oyNomlari(til).map((matn, i) => ({ qiymat: i + 1, matn })), [til])
   const yillar = useMemo(() => {
     const soni = Math.ceil(ENG_KATTA_OY / 12) + 1
-    return Array.from({ length: soni }, (_, i) => bugun.y - i)
+    return Array.from({ length: soni }, (_, i) => bugun.y - soni + 1 + i).map((y) => ({ qiymat: y, matn: String(y) }))
   }, [bugun.y])
-  const kunlarSoni = oy && yil ? oydagiKunlar(Number(yil), Number(oy)) : 31
+
+  // 31-kun tanlangan boʻlsa va oy qisqaroq boʻlsa, oyning oxirgi kuni olinadi.
+  const sana = { y: yil, m: oy, d: Math.min(kun, kunlar.length) }
+  const sabab = tugilganSanaXatosi(sana, bugun)
 
   function yubor(e: FormEvent) {
     e.preventDefault()
-    if (!kun || !oy || !yil) return setXato(t('bola.xato_tola'))
-    const sana = { y: Number(yil), m: Number(oy), d: Number(kun) }
-    const sabab = tugilganSanaXatosi(sana, bugun)
-    if (sabab) return setXato(t(`bola.xato_${sabab}`))
-    setXato(null)
+    setUrindi(true)
+    if (sabab) return
     saqla({ ism: ism.trim().slice(0, ISM_UZUNLIGI), tugilgan: sanaMatni(sana) })
   }
 
@@ -68,37 +93,22 @@ export function BolaShakli({ boshlangich, tugmaMatni, saqla, children }: Props) 
 
       <fieldset className="maydon sana">
         <legend className="maydon-nom">{t('bola.sana')}</legend>
-        <div className="sana-qator">
-          <select className="kiritish tanlov" aria-label={t('bola.kun')} value={kun} onChange={(e) => setKun(e.target.value)}>
-            {!kun && <option value="">{t('bola.kun')}</option>}
-            {Array.from({ length: kunlarSoni }, (_, i) => (
-              <option key={i + 1} value={i + 1}>
-                {i + 1}
-              </option>
-            ))}
-          </select>
-          <select className="kiritish tanlov" aria-label={t('bola.oy')} value={oy} onChange={(e) => setOy(e.target.value)}>
-            {!oy && <option value="">{t('bola.oy')}</option>}
-            {oylar.map((nom, i) => (
-              <option key={nom} value={i + 1}>
-                {nom}
-              </option>
-            ))}
-          </select>
-          <select className="kiritish tanlov" aria-label={t('bola.yil')} value={yil} onChange={(e) => setYil(e.target.value)}>
-            {!yil && <option value="">{t('bola.yil')}</option>}
-            {yillar.map((y) => (
-              <option key={y} value={y}>
-                {y}
-              </option>
-            ))}
-          </select>
+        <div className="sana-gildirak">
+          <Gildirak nom={t('bola.kun')} bandlar={kunlar} qiymat={sana.d} ozgar={setKun} />
+          <Gildirak nom={t('bola.oy')} bandlar={oylar} qiymat={oy} ozgar={setOy} />
+          <Gildirak nom={t('bola.yil')} bandlar={yillar} qiymat={yil} ozgar={setYil} />
         </div>
       </fieldset>
 
-      <p className="shakl-xato" role="alert">
-        {xato ?? ''}
-      </p>
+      {sabab ? (
+        <p className="shakl-xato" role={urindi ? 'alert' : undefined} aria-live="polite">
+          {t(`bola.xato_${sabab}`)}
+        </p>
+      ) : (
+        <p className="shakl-holat" aria-live="polite">
+          {t('bola.yoshi', { yosh: yoshYozuvi(toliqOylar(sana, bugun), t) })}
+        </p>
+      )}
 
       <button type="submit" className="asosiy-tugma">
         {tugmaMatni}
