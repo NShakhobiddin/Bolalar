@@ -105,4 +105,6 @@ Hali tanlanmagan; egasi qaror qiladi. Hammasi qoralama, yakuniy logo emas.
 - Yozuvli logoda «polapon» soʻzi terilmaydi: belgi yoniga rasmiy Polapon logosi fayli qoʻyiladi. Fayl kelguncha ilovada logo joyi boʻsh.
 - Bot manzili (username) va tovar belgisi boʻshligi hech bir nom uchun tekshirilmagan.
 
+**2-tur (2026-12-10): polaponga bogʻlanmagan variantlar.** Egasi: nom va logo Polaponga aloqador boʻlishi shart emas. Rasm: `dizayn/ekranlar/logo-nom-prototiplar-2.png`. Har biri nom va belgi jufti: Aylanay (tavsiya), Dilband, Nihol, Tetapoya, Ilk, Birga; zaxira nomlar: Tetik, Tong, Navnihol, Oyijon. Belgilar: `dizayn/logo/prototip-{aylanay,dilband,nihol,tetapoya,ilk,birga}.svg`. Yozuv Nunito da terilgan; tanlangan variant uchun harflar alohida chiziladi. Polaponsiz nom tanlansa, ilova nomi va hujjatlar almashadi; ilova ichidagi qahramon haqida alohida qaror kerak.
+
 **Avvalgi qoralama.** `dizayn/ekranlar/logo-va-nom.png`: A · Bagʻir, B · Gul, C · Tuxum-olam (3D olam konsepsiyasi uchun chizilgan, u rad etilgan).
