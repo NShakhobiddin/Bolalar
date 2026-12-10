@@ -24,8 +24,8 @@ Asosiy roʻyxat endi texnik topshiriqda: `docs/texnik-topshiriq.md`, 12-boʻlim 
 
 | № | Savol | Qayerda |
 |---|---|---|
-| 3 | Nom: Telegram username va tovar belgisi | TZ 12.9 |
-| 4 | Polaponning rasmiy maskot va logo fayllari | TZ 12.8 |
+| 3 | Nom tanlandi: Polaponim. Qolgani: Telegram username va tovar belgisi boʻshligini tekshirish | Egasi, TZ 12.9 |
+| 4 | Logo: belgi tanlandi («Yuz»). Qolgani: yozuv shakli (3 variant, `dizayn/ekranlar/polaponim-logo.png`) va rasmiy maskot; belgi hozir vaqtinchalik polapon rasmidan chizilgan | Egasi, TZ 12.8 |
 | 8 | Mutaxassislar: pediatr, bolalar psixologi, logoped, rusiyzabon muharrir | TZ 12.12 |
 | 12 | Haqiqiy telefonda va Telegram ichida sinash | TZ 10, 6-bosqich |
 | 18 | BotFather qadamlari: bot yaratish, Serverless ni yoqish, CLI tokeni, Mini App manzili | TZ 7.7, egasi |

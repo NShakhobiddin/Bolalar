@@ -1,4 +1,4 @@
-# Polapon Olami
+# Polaponim
 
 Onalar uchun bola rivojlanishi boʻyicha Telegram Mini App (0–8 yosh). Dalilga asoslangan bilim bazasi tayyor, dizayn yoʻnalishi tanlangan. Kod `ilova/` papkasida, 1-bosqich: «Bugun» ekrani. Texnik topshiriq: `docs/texnik-topshiriq.md`. Bu papka claude.ai dagi ishdan koʻchirilgan.
 
@@ -32,7 +32,8 @@ Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 - Tillar: oʻzbek (lotin) va rus. Rus matnini Claude tarjima qiladi, rusiyzabon mutaxassis tekshiradi.
 - Oʻzbek lotin yozuvi. oʻ va gʻ uchun ʻ (U+02BB), tutuq belgisi uchun ʼ (U+02BC). Toʻgʻri qoʻshtirnoq: « ».
 - Interfeysda emoji yoʻq. Belgilar SVG.
-- Polapon logosi fayli qayta chizilmaydi va shrift bilan terilmaydi. Rasmiy fayl kelguncha joyi boʻsh qoladi.
+- Nom: **Polaponim** (egasi tanlagan, 2026-12-10; avvalgi ish nomi «Polapon Olami»). Bot manzili va tovar belgisi hali tekshirilmagan.
+- Logo: `dizayn/logo/polaponim-*.svg` (belgi «Yuz» va yozuv; `python3 skriptlar/logo.py` yasaydi). Logoni qoʻlda qayta chizma va shrift bilan terma: tayyor fayllarni ishlat.
 - `dizayn/belgilar/polapon-vaqtinchalik.svg` rasmiy maskot emas, vaqtinchalik oʻrinbosar.
 
 ## Dizayn

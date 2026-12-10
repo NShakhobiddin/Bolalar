@@ -1,4 +1,4 @@
-# Polapon Olami
+# Polaponim
 
 Onalar uchun bola rivojlanishi boʻyicha Telegram Mini App loyihasi (0–8 yosh).
 

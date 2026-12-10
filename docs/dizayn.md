@@ -96,13 +96,29 @@ Egasi koʻrsatgan shablonlardan tamoyillar olingan: maskotli bosh ekran, pastel 
 
 ## Logo va nom
 
-Hali tanlanmagan; egasi qaror qiladi. Hammasi qoralama, yakuniy logo emas.
+**Qaror (2026-12-10): nom Polaponim, belgi «Yuz».** Yozuv shakli hali tanlanmagan.
 
-**Yangi prototiplar (2026-12-10), hozirgi uslubda.** Rasmlar: `dizayn/ekranlar/logo-prototiplar.png`, `dizayn/ekranlar/nom-prototiplar.png`. Belgilar fayli: `dizayn/logo/prototip-*.svg` (200x200, 5px Siyoh kontur, faqat tokendagi ranglar).
+| Fayl (`dizayn/logo/`) | Nima |
+|---|---|
+| `polaponim-belgi.svg` | Belgi: tuxum poʻchogʻidagi polapon yuzi, 200x200 |
+| `polaponim-avatar.svg`, `.png` | Telegram avatari, 640x640, Quyosh-och fonda; doira qilib kesilganda belgi toʻliq sigʻadi |
+| `polaponim-logo-1.svg` | Belgi + «Polaponim» |
+| `polaponim-logo-2.svg` | Belgi + «polaponim», i harfining nuqtasi sariq |
+| `polaponim-logo-3.svg` | «Polaponim», birinchi «o» oʻrnida belgi |
+| `polaponim-yozuv-1.svg`, `-2.svg` | Faqat yozuv |
+
+- Harflar Nunito 900 dan konturga aylantirilgan (shrift kerak emas). Qayta yasash: `python3 skriptlar/logo.py`.
+- Tungi fonda harflar Tun rangida (#F4EFE7); belgi och doira ichida turadi yoki oʻz ranglari bilan qoladi.
+- Belgi atrofida kamida belgi enining 1/4 qismicha boʻsh joy.
+- Belgi vaqtinchalik polapon rasmidan chizilgan; rasmiy maskot kelsa, qayta chiziladi.
+- Bot manzili (username) va tovar belgisi boʻshligi tekshirilmagan.
+
+Koʻrib chiqilgan variantlar (hammasi qoralama):
+
+**1-tur (2026-12-10), hozirgi uslubda.** Rasmlar: `dizayn/ekranlar/logo-prototiplar.png`, `dizayn/ekranlar/nom-prototiplar.png`. Belgilar fayli: `dizayn/logo/prototip-*.svg` (200x200, 5px Siyoh kontur, faqat tokendagi ranglar).
 
 - Logo belgisi (Telegram avatari va ilova belgisi uchun): A · Yuz (tavsiya), B · Tong, C · Bagʻir, D · Suhbat, E · Qadamlar, F · Gul.
 - Nom: Polapon Olami (hozirgi, tavsiya), Polapon Bugun, Polapon Qadam, Polaponim, Tetapoya, Oyijon.
-- Yozuvli logoda «polapon» soʻzi terilmaydi: belgi yoniga rasmiy Polapon logosi fayli qoʻyiladi. Fayl kelguncha ilovada logo joyi boʻsh.
 - Bot manzili (username) va tovar belgisi boʻshligi hech bir nom uchun tekshirilmagan.
 
 **2-tur (2026-12-10): polaponga bogʻlanmagan variantlar.** Egasi: nom va logo Polaponga aloqador boʻlishi shart emas. Rasm: `dizayn/ekranlar/logo-nom-prototiplar-2.png`. Har biri nom va belgi jufti: Aylanay (tavsiya), Dilband, Nihol, Tetapoya, Ilk, Birga; zaxira nomlar: Tetik, Tong, Navnihol, Oyijon. Belgilar: `dizayn/logo/prototip-{aylanay,dilband,nihol,tetapoya,ilk,birga}.svg`. Yozuv Nunito da terilgan; tanlangan variant uchun harflar alohida chiziladi. Polaponsiz nom tanlansa, ilova nomi va hujjatlar almashadi; ilova ichidagi qahramon haqida alohida qaror kerak.

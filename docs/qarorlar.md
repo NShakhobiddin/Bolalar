@@ -30,6 +30,8 @@ Egasining javoblari. Tafsilot: `docs/texnik-topshiriq.md`.
 | 15 | Platforma (2026-12-10) | Kod GitHub da, ilova va bot Telegram Serverless da. Cloudflare va Python (aiogram) variantlari olinmadi |
 | 16 | Tungi rejim (2026-12-10) | 1-versiyada bor |
 | 17 | Ochiq chiqarish (2026-12-10) | Pediatr tekshiruvi kutilmaydi; «Qoralama» belgisi bilan ochiladi |
+| 18 | Nom (2026-12-10) | **Polaponim**. Ikki turda nom variantlari koʻrildi (`dizayn/ekranlar/nom-prototiplar.png`, `logo-nom-prototiplar-2.png`); «Polapon Olami» ish nomi edi |
+| 19 | Logo belgisi (2026-12-10) | «Yuz»: tuxum poʻchogʻidagi polapon yuzi (`dizayn/logo/polaponim-belgi.svg`). Yozuv shakli hali tanlanmagan: `dizayn/ekranlar/polaponim-logo.png` |
 
 ## Saqlanib qolgan qarorlar
 

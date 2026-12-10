@@ -1,4 +1,4 @@
-# Texnik topshiriq: Polapon Olami, 1-versiya
+# Texnik topshiriq: Polaponim, 1-versiya
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@ Talablar raqamlangan (F1, B2, S3 …): ish, test va qabul shu raqamlarga tayanad
 
 ## 1. Maqsad
 
-Polapon Olami: 0–8 yoshli bola onalari uchun Telegram Mini App va bot. Ona uch savolga tez javob oladi:
+Polaponim (avvalgi ish nomi: Polapon Olami): 0–8 yoshli bola onalari uchun Telegram Mini App va bot. Ona uch savolga tez javob oladi:
 
 | Savol | Ekran |
 |---|---|

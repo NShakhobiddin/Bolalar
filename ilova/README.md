@@ -1,6 +1,6 @@
 # Ilova
 
-Polapon Olami Telegram Mini App ning frontendi: Vite + React + TypeScript. Oʻz serverimiz yoʻq; bot va eslatma Telegram Serverless da ishlaydi (`tgcloud/`, hali yozilmagan).
+Polaponim Telegram Mini App ning frontendi: Vite + React + TypeScript. Oʻz serverimiz yoʻq; bot va eslatma Telegram Serverless da ishlaydi (`tgcloud/`, hali yozilmagan).
 
 Hozirgi holat: uchala ekran («Bugun», «Savol», «Oʻsish»), kirish, profil, «Batafsil», tungi rejim tayyor. Oʻzbekcha kontent toʻliq, `qoralama` holatida. Bot, joylash va rus tili navbatda (`../docs/texnik-topshiriq.md`, 10-boʻlim).
 
