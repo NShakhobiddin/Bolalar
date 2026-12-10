@@ -44,7 +44,13 @@ export function tilTayyormi(til) {
     ...yoshlar.map((oy) => ['konikmalar', `${oy}oy.json`]),
   ]
   if (til !== 'uz') {
-    kerak.push(['baza', 'mashgulotlar.json'], ['baza', 'afsonalar.json'], ['baza', 'kartalar.json'], ['baza', 'muammolar.json'])
+    kerak.push(
+      ['baza', 'mashgulotlar.json'],
+      ['baza', 'afsonalar.json'],
+      ['baza', 'kartalar.json'],
+      ['baza', 'muammolar.json'],
+      ['baza', 'manbalar.json'],
+    )
   }
   return kerak.every((q) => existsSync(kontentFayli(til, ...q)))
 }
@@ -69,6 +75,26 @@ function bazaMatni(til, fayl, id, maydonlar, asl) {
     natija[m] = tarjima[m]
   }
   return natija
+}
+
+/** Manba nomi: oʻzbekchada bazadagidek, boshqa tilda `kontent/<til>/baza/manbalar.json` dan. */
+function manbaNomi(til, id, mb) {
+  if (til === 'uz') return lotin(mb.nomi)
+  const nom = oqi(til, 'baza', 'manbalar.json')?.[id]
+  if (!nom) throw new Error(`kontent/${til}/baza/manbalar.json: «${id}» yoʻq`)
+  return nom
+}
+
+/**
+ * Raqamlar oraligʻi («1–2», «8,2–17,6») satr oxirida tire bilan boʻlinmasin: tiredan keyin
+ * koʻrinmas «soʻz bogʻlovchi» (U+2060) qoʻyiladi. Manba matnlarga tegilmaydi, faqat paketga.
+ */
+const BOGLOVCHI = '\u2060'
+function bolinmas(qiymat, kalit) {
+  if (typeof qiymat === 'string') return kalit === 'url' ? qiymat : qiymat.replace(/(\d)–(?=\d)/g, `$1–${BOGLOVCHI}`)
+  if (Array.isArray(qiymat)) return qiymat.map((q) => bolinmas(q))
+  if (qiymat && typeof qiymat === 'object') return Object.fromEntries(Object.entries(qiymat).map(([k, q]) => [k, bolinmas(q, k)]))
+  return qiymat
 }
 
 /** «Manba: AAP» izohi uchun: birinchi manbaning qisqa muallifi (tashkilot nomi), boʻlsa. */
@@ -215,10 +241,10 @@ export function yoshPaketi(til, oy) {
   for (const id of [...manbaIdlari].sort()) {
     const mb = baza.manbalar.get(id)
     if (!mb) throw new Error(`manbalar.json: «${id}» yoʻq`)
-    manbalar[id] = { nomi: lotin(mb.nomi), ...(mb.url ? { url: mb.url } : {}) }
+    manbalar[id] = { nomi: manbaNomi(til, id, mb), ...(mb.url ? { url: mb.url } : {}) }
   }
 
-  return { til, oy, sohalar, mashgulotlar, afsonalar, manbalar, oldingi }
+  return bolinmas({ til, oy, sohalar, mashgulotlar, afsonalar, manbalar, oldingi })
 }
 
 /** «Savol» ekrani: 48 tashvish. */
@@ -232,7 +258,7 @@ export function savollarPaketi(til) {
     if (!q) throw new Error(`kontent/${til}/savollar.json: «${p.id}» yoʻq`)
     for (const id of p.manba ?? []) {
       const mb = baza.manbalar.get(id)
-      if (mb) manbalar[id] = { nomi: lotin(mb.nomi), ...(mb.url ? { url: mb.url } : {}) }
+      if (mb) manbalar[id] = { nomi: manbaNomi(til, id, mb), ...(mb.url ? { url: mb.url } : {}) }
     }
     return {
       id: p.id,
@@ -261,5 +287,5 @@ export function savollarPaketi(til) {
     }
   })
   yozuvlar.sort((a, b) => a.tartib - b.tartib)
-  return { til, holat: qisqa.holat, yozuvlar, manbalar }
+  return bolinmas({ til, holat: qisqa.holat, yozuvlar, manbalar })
 }

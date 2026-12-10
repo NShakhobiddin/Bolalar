@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { savolPaketiniYukla, type SavolPaketi, type Tashvish } from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
 import { qidir, yoshdaKorinishi, yoshgaMos } from '../qidiruv'
@@ -101,7 +101,7 @@ export function Savol() {
               <span className="tashvish-belgi">
                 <TashvishBelgisi kalit={x.belgi} />
               </span>
-              <span className={`tashvish-nom${yorliqOlchami(x.yorliq)}`}>{x.yorliq}</span>
+              <TashvishNomi matn={x.yorliq} />
             </button>
           </li>
         ))}
@@ -112,10 +112,44 @@ export function Savol() {
   )
 }
 
-/** Uzun soʻzli yorliq (masalan «koʻrsatmaydi») kartaga sigʻishi uchun kichikroq yoziladi. */
-function yorliqOlchami(yorliq: string): string {
-  const eng = Math.max(...yorliq.split(/\s+/).map((s) => s.length))
-  return eng > 11 ? ' tashvish-tor' : eng > 9 ? ' tashvish-uzun' : ''
+/** Yorliq shrifti shundan kichraymaydi; undan keyin soʻz boʻlinadi (oxirgi chora). */
+const YORLIQ_ENG_KICHIK = 12
+
+/**
+ * Tashvish yorligʻi. Eng uzun soʻz kartaga sigʻmasa («Температура», «koʻrsatmaydi»), shrift
+ * yarim pikseldan kichrayadi: soʻz oʻrtasidan boʻlinmasin. Harflar soni emas, haqiqiy kenglik
+ * oʻlchanadi, chunki kirill harflari lotindan keng.
+ */
+function TashvishNomi({ matn }: { matn: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const moslash = () => {
+      el.style.fontSize = ''
+      el.classList.add('olchanmoqda')
+      let olcham = parseFloat(getComputedStyle(el).fontSize)
+      while (el.scrollWidth > el.clientWidth + 0.5 && olcham > YORLIQ_ENG_KICHIK) {
+        olcham -= 0.5
+        el.style.fontSize = `${olcham}px`
+      }
+      el.classList.remove('olchanmoqda')
+    }
+    moslash()
+    let tirik = true
+    // Shrift keyinroq yuklansa, kengliklar oʻzgaradi.
+    void document.fonts?.ready.then(() => tirik && moslash())
+    window.addEventListener('resize', moslash)
+    return () => {
+      tirik = false
+      window.removeEventListener('resize', moslash)
+    }
+  }, [matn])
+  return (
+    <span ref={ref} className="tashvish-nom">
+      {matn}
+    </span>
+  )
 }
 
 function TashvishBelgisi({ kalit }: { kalit: string }) {

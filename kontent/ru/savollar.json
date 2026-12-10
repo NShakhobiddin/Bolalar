@@ -1,0 +1,1382 @@
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "p_sariq": {
+   "manba_maydon": "kutubxona/muammolar.json: p_sariq",
+   "tartib": 7,
+   "yorliq": "Желтушка",
+   "belgi": "chaqaloq",
+   "sinonimlar": [
+    "желтуха",
+    "желтушка",
+    "пожелтел",
+    "желтая кожа",
+    "желтые глаза",
+    "желтые белки глаз",
+    "желтушка новорожденных"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — врач",
+   "javob": "У многих малышей бывает лёгкая желтушка, она проходит без вреда.",
+   "nima_qilay": [
+    {
+     "matn": "Регулярно проверяйте кожу и белки глаз при дневном свете.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_isitma"
+    }
+   ]
+  },
+  "p_vazn": {
+   "manba_maydon": "kutubxona/muammolar.json: p_vazn",
+   "tartib": 13,
+   "yorliq": "Потеря веса",
+   "belgi": "vazn",
+   "sinonimlar": [
+    "потеря веса",
+    "вес",
+    "похудел",
+    "сбросил вес",
+    "вес уменьшился",
+    "теряет вес",
+    "вес новорожденного"
+   ],
+   "holat_rangi": "yashil",
+   "holat_matni": "Обычно в первые дни",
+   "javob": "В первые дни все малыши теряют вес, он восстанавливается примерно за 2 недели.",
+   "nima_qilay": [
+    {
+     "matn": "Увидев признаки голода, кормите не откладывая.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: t_ovqat0"
+    },
+    {
+     "matn": "С 4–5-го дня считайте мокрые подгузники: от 6 в сутки.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: t_ovqat0"
+    }
+   ]
+  },
+  "p_isitma3": {
+   "manba_maydon": "kutubxona/muammolar.json: p_isitma3",
+   "tartib": 6,
+   "yorliq": "Температура ≤3 месяцев",
+   "belgi": "isitma",
+   "sinonimlar": [
+    "температура",
+    "жар",
+    "температура у новорожденного",
+    "температура у грудничка",
+    "жар у младенца",
+    "температура до 3 месяцев"
+   ],
+   "holat_rangi": "qizil",
+   "holat_matni": "Не откладывая — к врачу",
+   "javob": "В этом возрасте температура может быть признаком серьёзной инфекции.",
+   "nima_qilay": [
+    {
+     "matn": "Держите цифровой термометр под рукой; от 38°C — сразу к врачу.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_isitma"
+    }
+   ]
+  },
+  "p_kozqiy": {
+   "manba_maydon": "kutubxona/muammolar.json: p_kozqiy",
+   "tartib": 34,
+   "yorliq": "Косят глаза",
+   "belgi": "koz",
+   "sinonimlar": [
+    "косоглазие",
+    "косит",
+    "косят глаза",
+    "глаз косит",
+    "косит глазик",
+    "глаз уходит в сторону",
+    "глаза смотрят в разные стороны"
+   ],
+   "holat_rangi": "yashil",
+   "holat_matni": "До 2 месяцев — норма",
+   "javob": "В первые 2 месяца глаза иногда косят или уходят в сторону — это норма.",
+   "nima_qilay": []
+  },
+  "p_ona": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ona",
+   "tartib": 12,
+   "yorliq": "Упало настроение",
+   "belgi": "ona",
+   "sinonimlar": [
+    "послеродовая депрессия",
+    "депрессия",
+    "нет настроения",
+    "хочется плакать",
+    "я устала",
+    "подавленность",
+    "грусть после родов",
+    "бэби-блюз"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Дольше 2 недель — врач",
+   "javob": "У большинства мам в первые недели настроение слегка снижается и проходит за 2 недели.",
+   "nima_qilay": [
+    {
+     "matn": "Пусть родные дежурят ночью по очереди, а вы отдыхайте.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_ona"
+    }
+   ]
+  },
+  "p_kolika": {
+   "manba_maydon": "kutubxona/muammolar.json: p_kolika",
+   "tartib": 5,
+   "yorliq": "Много плачет",
+   "belgi": "yigi",
+   "sinonimlar": [
+    "колики",
+    "плачет",
+    "плачет по вечерам",
+    "плачет без остановки",
+    "болит животик",
+    "кишечные колики",
+    "капризный малыш"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — врач",
+   "javob": "Плач в 6 недель — примерно до 3 часов в день, в 3–4 месяца — 1–2 часа.",
+   "nima_qilay": [
+    {
+     "matn": "Прижмите к груди и медленно покачивайте.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch"
+    },
+    {
+     "matn": "Говорите мягким голосом или пойте колыбельную.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch"
+    },
+    {
+     "matn": "Устали — уложите на спину в безопасное место. Никогда не трясите.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch"
+    }
+   ]
+  },
+  "p_hushyor": {
+   "manba_maydon": "kutubxona/muammolar.json: p_hushyor",
+   "tartib": 14,
+   "yorliq": "Много спит",
+   "belgi": "uyqu",
+   "sinonimlar": [
+    "много спит",
+    "сонный",
+    "только спит",
+    "все время спит",
+    "мало бодрствует",
+    "сонливый малыш",
+    "не смотрит на меня"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — врач",
+   "javob": "Сначала малыш в основном ест, спит, плачет; к концу первого месяца — заметно бодрее и отзывчивее.",
+   "nima_qilay": [
+    {
+     "matn": "При смене подгузника и кормлении говорите, глядя малышу в глаза.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: j_parvarish"
+    }
+   ]
+  },
+  "p_jilmay": {
+   "manba_maydon": "kutubxona/muammolar.json: p_jilmay",
+   "tartib": 30,
+   "yorliq": "Не улыбается",
+   "belgi": "chaqaloq",
+   "sinonimlar": [
+    "не улыбается",
+    "не смеется",
+    "нет улыбки",
+    "не смотрит в лицо",
+    "не смотрит мне в глаза",
+    "не обращает на меня внимания"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, скажите врачу",
+   "javob": "В 2 месяца малыш смотрит вам в лицо, отвечает улыбкой, в 4 — сам привлекает внимание.",
+   "nima_qilay": [
+    {
+     "matn": "Улыбнитесь малышу лицом к лицу и подождите.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_jilmay"
+    },
+    {
+     "matn": "Если улыбается, отвечайте голосом и улыбкой.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_jilmay"
+    },
+    {
+     "matn": "Говорите, глядя малышу в глаза.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: j_parvarish"
+    }
+   ]
+  },
+  "p_eshitish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_eshitish",
+   "tartib": 31,
+   "yorliq": "Не замечает звуков",
+   "belgi": "quloq",
+   "sinonimlar": [
+    "не слышит",
+    "слух",
+    "не реагирует на звуки",
+    "не реагирует на голос",
+    "не поворачивается на голос",
+    "не вздрагивает от звуков",
+    "слух у младенца"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "К врачу, проверьте слух",
+   "javob": "В 2 месяца малыш реагирует на громкий звук, в 4 — поворачивается в сторону вашего голоса.",
+   "nima_qilay": [
+    {
+     "matn": "Спойте колыбельную и посмотрите, как малыш реагирует.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_alla"
+    }
+   ]
+  },
+  "p_refleks": {
+   "manba_maydon": "kutubxona/muammolar.json: p_refleks",
+   "tartib": 47,
+   "yorliq": "Рефлекс не исчез",
+   "belgi": "chaqaloq",
+   "sinonimlar": [
+    "рефлексы",
+    "рефлекс моро",
+    "рефлекс",
+    "разводит руки",
+    "раскидывает руки",
+    "рефлексы новорожденного",
+    "рефлекс не прошел"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, покажите врачу",
+   "javob": "Каждый рефлекс исчезает в определённом возрасте.",
+   "nima_qilay": [
+    {
+     "matn": "Следите, когда исчезают рефлексы.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: t_refleks"
+    }
+   ]
+  },
+  "p_isitma": {
+   "manba_maydon": "kutubxona/muammolar.json: p_isitma",
+   "tartib": 4,
+   "yorliq": "Температура",
+   "belgi": "isitma",
+   "sinonimlar": [
+    "температура",
+    "жар",
+    "высокая температура",
+    "поднялась температура",
+    "горячий лоб",
+    "температура у ребенка",
+    "сбить температуру"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, сообщите врачу",
+   "javob": "Температура — признак того, что организм борется с инфекцией.",
+   "nima_qilay": []
+  },
+  "p_tish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tish",
+   "tartib": 10,
+   "yorliq": "Режутся зубы",
+   "belgi": "tish",
+   "sinonimlar": [
+    "зубы",
+    "режутся зубки",
+    "прорезывание зубов",
+    "опухли десны",
+    "текут слюни",
+    "грызет все подряд",
+    "все тянет в рот"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Выше 38,3°C — к врачу",
+   "javob": "При прорезывании зубов бывают лёгкое беспокойство, обильные слюни, желание грызть твёрдое, припухлость дёсен.",
+   "nima_qilay": []
+  },
+  "p_emakla": {
+   "manba_maydon": "kutubxona/muammolar.json: p_emakla",
+   "tartib": 21,
+   "yorliq": "Не ползает",
+   "belgi": "harakat",
+   "sinonimlar": [
+    "не ползает",
+    "не ползет",
+    "еще не ползает",
+    "не ползает на четвереньках",
+    "не ползает по-пластунски",
+    "когда начинает ползать"
+   ],
+   "holat_rangi": "yashil",
+   "holat_matni": "Это тоже норма",
+   "javob": "Некоторые здоровые дети вообще не ползают, и это норма.",
+   "nima_qilay": [
+    {
+     "matn": "Положите игрушку чуть дальше и побуждайте до неё дотянуться.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: t_emakla"
+    },
+    {
+     "matn": "Несколько раз в день давайте ребёнку играть на полу.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: t_pol"
+    }
+   ]
+  },
+  "p_ovqatrad": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ovqatrad",
+   "tartib": 2,
+   "yorliq": "Не ест новое",
+   "belgi": "ovqat",
+   "sinonimlar": [
+    "малоежка",
+    "избирательный в еде",
+    "привередлив в еде",
+    "не ест новую еду",
+    "отказывается от новой еды",
+    "не хочет пробовать новое",
+    "отказ от прикорма"
+   ],
+   "holat_rangi": "yashil",
+   "holat_matni": "Это обычное дело",
+   "javob": "Несколько раз отказываться от новой еды — это обычно.",
+   "nima_qilay": [
+    {
+     "matn": "Даже если отказывается, предлагайте снова в следующие дни.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: t_barmoqovqat"
+    }
+   ]
+  },
+  "p_bogilish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_bogilish",
+   "tartib": 35,
+   "yorliq": "Риск удушья",
+   "belgi": "nafas",
+   "sinonimlar": [
+    "подавился",
+    "удушье",
+    "поперхнулся",
+    "застряло в горле",
+    "не может дышать",
+    "проглотил мелкую деталь",
+    "кусочек попал не туда"
+   ],
+   "holat_rangi": "qizil",
+   "holat_matni": "Опасно — сразу вызовите скорую",
+   "javob": "Большинство детей, погибших от удушья, младше 5 лет, две трети — младше 1 года.",
+   "nima_qilay": [
+    {
+     "matn": "Виноград, орехи, сырую морковь не давайте целыми — режьте очень мелко.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_bogilish"
+    },
+    {
+     "matn": "Монеты, шарики, игрушки с мелкими деталями уберите в недоступное место.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_bogilish"
+    },
+    {
+     "matn": "Пусть ребёнок ест сидя, под вашим присмотром.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_bogilish"
+    }
+   ]
+  },
+  "p_ajralish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ajralish",
+   "tartib": 22,
+   "yorliq": "Не отпускает меня",
+   "belgi": "qorquv",
+   "sinonimlar": [
+    "боится чужих",
+    "не отпускает",
+    "плачет, когда ухожу",
+    "не слезает с рук",
+    "цепляется за маму",
+    "плачет в садике",
+    "тревога разлуки",
+    "страх разлуки"
+   ],
+   "holat_rangi": "yashil",
+   "holat_matni": "Это норма",
+   "javob": "9 месяцев: стесняется чужих, плачет при вашем уходе — норма. 3 года: успокаивается за 10 минут.",
+   "nima_qilay": [
+    {
+     "matn": "Прощайтесь коротко и весело; не уходите тайком и обманом.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_xayr"
+    },
+    {
+     "matn": "Скажите, что вернётесь.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_xayr"
+    },
+    {
+     "matn": "Вернувшись, обнимите и успокойте.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_xayr"
+    }
+   ]
+  },
+  "p_ism": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ism",
+   "tartib": 32,
+   "yorliq": "Не откликается",
+   "belgi": "quloq",
+   "sinonimlar": [
+    "не откликается",
+    "не откликается на имя",
+    "не реагирует на имя",
+    "зову — не смотрит",
+    "не поворачивается на зов",
+    "не знает своего имени",
+    "игнорирует, когда зову"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, скажите врачу",
+   "javob": "Поворачиваться, когда зовут по имени, — навык, ожидаемый в 9 месяцев.",
+   "nima_qilay": [
+    {
+     "matn": "Во время игры зовите ребёнка по имени.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: j_ism"
+    },
+    {
+     "matn": "Если посмотрит — улыбнитесь и радостно ответьте.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: j_ism"
+    },
+    {
+     "matn": "Зовите с разных сторон и расстояний.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: j_ism"
+    }
+   ]
+  },
+  "p_ikkitil": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ikkitil",
+   "tartib": 28,
+   "yorliq": "Два языка дома",
+   "belgi": "nutq",
+   "sinonimlar": [
+    "билингв",
+    "два языка",
+    "двуязычие",
+    "двуязычный ребенок",
+    "русский и узбекский",
+    "смешивает языки",
+    "путает языки"
+   ],
+   "holat_rangi": "yashil",
+   "holat_matni": "Речь не задерживает",
+   "javob": "Двуязычие не задерживает речь.",
+   "nima_qilay": [
+    {
+     "matn": "Пусть ребёнок слышит на каждом языке много качественной речи.",
+     "manba_maydon": "kutubxona/muammolar.json: p_ikkitil.izoh"
+    }
+   ]
+  },
+  "p_autizm": {
+   "manba_maydon": "kutubxona/muammolar.json: p_autizm",
+   "tartib": 33,
+   "yorliq": "Не показывает пальцем",
+   "belgi": "diqqat",
+   "sinonimlar": [
+    "аутизм",
+    "рас",
+    "не показывает пальцем",
+    "не смотрит в глаза",
+    "в своем мире",
+    "не идет на контакт",
+    "не общается"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Попросите врача о скрининге",
+   "javob": "В 9 месяцев ребёнок откликается на имя; пальцем просит в 15, показывает интересное в 18.",
+   "nima_qilay": [
+    {
+     "matn": "Во время игры зовите ребёнка по имени.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: j_ism"
+    },
+    {
+     "matn": "Тоже посмотрите, на что показывает ребёнок, и назовите это.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_nomla"
+    }
+   ]
+  },
+  "p_soz12": {
+   "manba_maydon": "kutubxona/muammolar.json: p_soz12",
+   "tartib": 9,
+   "yorliq": "Пока нет слов",
+   "belgi": "nutq",
+   "sinonimlar": [
+    "не говорит",
+    "первые слова",
+    "нет слов",
+    "говорит только мама",
+    "еще не говорит",
+    "не произносит слов",
+    "когда заговорит"
+   ],
+   "holat_rangi": "yashil",
+   "holat_matni": "В 12 месяцев обычно",
+   "javob": "В 12 месяцев обычно нет слов, кроме «мама», «папа»; 1–2 слова ожидаются к 15 месяцам.",
+   "yosh_boyicha": [
+    {
+     "dan": 15,
+     "holat_rangi": "sariq",
+     "holat_matni": "К врачу, проверьте слух",
+     "javob": "К 15 месяцам ожидаются 1–2 слова; если их нет, покажите ребёнка врачу и проверьте слух."
+    }
+   ],
+   "nima_qilay": [
+    {
+     "matn": "Называйте чётко и коротко то, на что смотрит ребёнок.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_nomla"
+    },
+    {
+     "matn": "Показывайте картинки в книжке и называйте их.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_kitob12"
+    },
+    {
+     "matn": "Покажите, как махать рукой: «Пока».",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_imo"
+    }
+   ]
+  },
+  "p_yurish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_yurish",
+   "tartib": 8,
+   "yorliq": "Ещё не ходит",
+   "belgi": "yurish",
+   "sinonimlar": [
+    "не ходит",
+    "еще не ходит",
+    "не делает шагов",
+    "поздно пошел",
+    "когда пойдет",
+    "не ходит сам",
+    "ходит только за ручку"
+   ],
+   "holat_rangi": "yashil",
+   "holat_matni": "До 17,6 месяца — норма",
+   "javob": "Самостоятельно начать ходить в промежутке 8,2–17,6 месяца — норма.",
+   "yosh_boyicha": [
+    {
+     "dan": 18,
+     "holat_rangi": "sariq",
+     "holat_matni": "Поговорите с врачом",
+     "javob": "Пойти в 8,2–17,6 месяца — норма; если в 18 месяцев не ходит без опоры — к врачу."
+    }
+   ],
+   "nima_qilay": [
+    {
+     "matn": "Когда ребёнок научится стоять, дайте игрушку, которую можно толкать.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: t_itar"
+    },
+    {
+     "matn": "Сделайте путь свободным и безопасным.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: t_itar"
+    },
+    {
+     "matn": "Не используйте ходунки.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: t_itar"
+    }
+   ]
+  },
+  "p_nutq": {
+   "manba_maydon": "kutubxona/muammolar.json: p_nutq",
+   "tartib": 1,
+   "yorliq": "Не говорит",
+   "belgi": "nutq",
+   "sinonimlar": [
+    "не говорит",
+    "зрр",
+    "мало говорит",
+    "поздно заговорил",
+    "задержка речи",
+    "задержка речевого развития",
+    "молчит",
+    "не разговаривает"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Поговорите с врачом",
+   "javob": "У каждого возраста свои речевые навыки — проверьте их в разделе «Рост».",
+   "nima_qilay": [
+    {
+     "matn": "Комментируйте повседневные дела: «Сейчас моем руки».",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_nomla"
+    },
+    {
+     "matn": "Если говорит одно слово, расширяйте: «Молоко» — «Пьём молоко».",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_kengaytir"
+    },
+    {
+     "matn": "Если говорит неправильно, не поправляйте, а повторите правильно.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_togri"
+    }
+   ]
+  },
+  "p_tantrum": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tantrum",
+   "tartib": 3,
+   "yorliq": "Закатывает истерики",
+   "belgi": "jahl",
+   "sinonimlar": [
+    "истерика",
+    "закатывает истерики",
+    "капризы",
+    "падает на пол",
+    "валяется на полу",
+    "кричит в магазине",
+    "истерики в 2 года"
+   ],
+   "holat_rangi": "yashil",
+   "holat_matni": "Обычно в 1–3 года",
+   "javob": "Обычны в 1–3 года; с 18 месяцев до 3 лет длятся 2–15 минут, потом уменьшаются.",
+   "nima_qilay": [
+    {
+     "matn": "Сохраняйте спокойствие, обеспечьте безопасность ребёнка.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_jahl"
+    },
+    {
+     "matn": "Не давайте желаемое в ответ на истерику; успокоится — обнимите.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_jahl"
+    },
+    {
+     "matn": "Сразу хвалите за хорошее поведение.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_maqta"
+    }
+   ]
+  },
+  "p_hojat": {
+   "manba_maydon": "kutubxona/muammolar.json: p_hojat",
+   "tartib": 11,
+   "yorliq": "Сложности с горшком",
+   "belgi": "hojat",
+   "sinonimlar": [
+    "горшок",
+    "туалет",
+    "приучение к горшку",
+    "не садится на горшок",
+    "не просится в туалет",
+    "не хочет снимать подгузник",
+    "памперсы"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — врач",
+   "javob": "Готовность к горшку появляется в 18–30 месяцев; в США большинство детей приучаются к 4 годам.",
+   "nima_qilay": [
+    {
+     "matn": "Признаки готовности: подгузник сухой 2 часа, просится в туалет.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: j_hojat"
+    },
+    {
+     "matn": "Не заставляйте; используйте ободряющие слова.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: j_hojat"
+    },
+    {
+     "matn": "Сами подавайте пример.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: j_hojat"
+    }
+   ]
+  },
+  "p_ekran": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ekran",
+   "tartib": 15,
+   "yorliq": "Много смотрит телефон",
+   "belgi": "ekran",
+   "sinonimlar": [
+    "гаджеты",
+    "мультики",
+    "мультфильмы",
+    "телевизор",
+    "смотрит телефон",
+    "дает телефон малышу",
+    "планшет для малыша",
+    "экранное время"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Отстаёт речь — к врачу",
+   "javob": "До 18 месяцев экраны не рекомендуются; с 2 лет — не больше 1 часа в день.",
+   "nima_qilay": [
+    {
+     "matn": "До 18 месяцев не давайте экран, кроме видеозвонков с близкими.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_ekran0"
+    },
+    {
+     "matn": "Не успокаивайте плач экраном.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_ekran0"
+    },
+    {
+     "matn": "При ребёнке сокращайте и своё время в телефоне.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_ekran0"
+    }
+   ]
+  },
+  "p_enurez": {
+   "manba_maydon": "kutubxona/muammolar.json: p_enurez",
+   "tartib": 29,
+   "yorliq": "Писается ночью",
+   "belgi": "hojat",
+   "sinonimlar": [
+    "энурез",
+    "писается",
+    "писается ночью",
+    "писается во сне",
+    "мокрая постель",
+    "мочится в кровать",
+    "ночное недержание"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — врач",
+   "javob": "Очень часто: в 5 лет — примерно у 1 из 6. Ребёнок делает это не нарочно.",
+   "nima_qilay": [
+    {
+     "matn": "Не наказывайте и не стыдите.",
+     "manba_maydon": "kutubxona/muammolar.json: p_enurez.izoh"
+    },
+    {
+     "matn": "Вечером ограничьте обильное питьё.",
+     "manba_maydon": "kutubxona/muammolar.json: p_enurez.izoh"
+    },
+    {
+     "matn": "Перед сном отправляйте в туалет.",
+     "manba_maydon": "kutubxona/muammolar.json: p_enurez.izoh"
+    }
+   ]
+  },
+  "p_enkoprez": {
+   "manba_maydon": "kutubxona/muammolar.json: p_enkoprez",
+   "tartib": 38,
+   "yorliq": "Пачкает трусы",
+   "belgi": "hojat",
+   "sinonimlar": [
+    "запор",
+    "энкопрез",
+    "пачкает трусы",
+    "какает в трусы",
+    "не какает",
+    "твердый стул",
+    "недержание кала"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, скажите врачу",
+   "javob": "После 4 лет кал на белье — чаще всего от хронического запора; ребёнок часто не замечает.",
+   "nima_qilay": [
+    {
+     "matn": "Давайте фрукты, овощи, цельнозерновые продукты и воду.",
+     "manba_maydon": "kutubxona/muammolar.json: p_enkoprez.izoh"
+    },
+    {
+     "matn": "Приучайте после еды ненадолго посидеть в туалете.",
+     "manba_maydon": "kutubxona/muammolar.json: p_enkoprez.izoh"
+    },
+    {
+     "matn": "Не наказывайте.",
+     "manba_maydon": "kutubxona/muammolar.json: p_enkoprez.izoh"
+    }
+   ]
+  },
+  "p_xurrak": {
+   "manba_maydon": "kutubxona/muammolar.json: p_xurrak",
+   "tartib": 41,
+   "yorliq": "Храпит",
+   "belgi": "nafas",
+   "sinonimlar": [
+    "храп",
+    "аденоиды",
+    "храпит",
+    "сопит во сне",
+    "спит с открытым ртом",
+    "останавливается дыхание во сне",
+    "апноэ"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Обратите внимание, скажите врачу",
+   "javob": "Регулярный храп — признак, требующий внимания; причиной могут быть увеличенные миндалины, аденоиды или ожирение.",
+   "nima_qilay": []
+  },
+  "p_barmoq": {
+   "manba_maydon": "kutubxona/muammolar.json: p_barmoq",
+   "tartib": 40,
+   "yorliq": "Сосёт палец",
+   "belgi": "tish",
+   "sinonimlar": [
+    "сосет палец",
+    "сосание пальца",
+    "сосет большой палец",
+    "палец во рту",
+    "тянет руки в рот",
+    "как отучить сосать палец"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "При необходимости — зубной врач",
+   "javob": "Большинство бросают сами в 2–4 года; если продолжают при прорезывании постоянных зубов, зубы могут искривиться.",
+   "nima_qilay": [
+    {
+     "matn": "Не наказывайте.",
+     "manba_maydon": "kutubxona/muammolar.json: p_barmoq.izoh"
+    },
+    {
+     "matn": "Найдите причину (скука, тревога) и хвалите.",
+     "manba_maydon": "kutubxona/muammolar.json: p_barmoq.izoh"
+    }
+   ]
+  },
+  "p_balogat": {
+   "manba_maydon": "kutubxona/muammolar.json: p_balogat",
+   "tartib": 48,
+   "yorliq": "Признаки раннего созревания",
+   "belgi": "osish",
+   "sinonimlar": [
+    "раннее созревание",
+    "половое созревание",
+    "преждевременное половое созревание",
+    "растет грудь",
+    "волосы на лобке",
+    "скачок роста"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, скажите врачу",
+   "javob": "Половое созревание обычно начинается у девочек в 8–13, у мальчиков в 9–14 лет.",
+   "nima_qilay": []
+  },
+  "p_vazn_bmi": {
+   "manba_maydon": "kutubxona/muammolar.json: p_vazn_bmi",
+   "tartib": 36,
+   "yorliq": "Худой или полный",
+   "belgi": "vazn",
+   "sinonimlar": [
+    "ожирение",
+    "худой",
+    "лишний вес",
+    "полный",
+    "толстый",
+    "недобор веса",
+    "мало весит",
+    "поправился"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, скажите врачу",
+   "javob": "Вес оценивают с учётом роста и возраста.",
+   "nima_qilay": [
+    {
+     "matn": "Наладьте для всей семьи здоровое питание, активность и сон.",
+     "manba_maydon": "kutubxona/muammolar.json: p_vazn_bmi.izoh"
+    },
+    {
+     "matn": "Ограничьте экранное время.",
+     "manba_maydon": "kutubxona/muammolar.json: p_vazn_bmi.izoh"
+    },
+    {
+     "matn": "Не сажайте ребёнка на диету, не стыдите за вес.",
+     "manba_maydon": "kutubxona/muammolar.json: p_vazn_bmi.izoh"
+    }
+   ]
+  },
+  "p_korish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_korish",
+   "tartib": 39,
+   "yorliq": "Плохо видит",
+   "belgi": "koz",
+   "sinonimlar": [
+    "зрение",
+    "близорукость",
+    "плохо видит",
+    "щурится",
+    "держит книгу близко",
+    "очки",
+    "видит размыто"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Покажите врачу-офтальмологу",
+   "javob": "Многие дети не говорят, что плохо видят.",
+   "nima_qilay": [
+    {
+     "matn": "Проверяйте: в 3–5 лет ежегодно, затем в 6 и 8.",
+     "manba_maydon": "kutubxona/muammolar.json: p_korish.izoh"
+    },
+    {
+     "matn": "Пусть ребёнок больше времени проводит на улице.",
+     "manba_maydon": "kutubxona/muammolar.json: p_korish.izoh"
+    }
+   ]
+  },
+  "p_eshitish2": {
+   "manba_maydon": "kutubxona/muammolar.json: p_eshitish2",
+   "tartib": 42,
+   "yorliq": "Плохо слышит",
+   "belgi": "quloq",
+   "sinonimlar": [
+    "слух",
+    "не слышит",
+    "плохо слышит",
+    "переспрашивает",
+    "тугоухость",
+    "снижение слуха",
+    "громко включает телевизор"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "К врачу: проверка слуха",
+   "javob": "Отставание в речи или чтении иногда бывает из-за проблем со слухом.",
+   "nima_qilay": [
+    {
+     "matn": "Проверяйте слух в 4, 5, 6 и 8 лет.",
+     "manba_maydon": "kutubxona/muammolar.json: p_eshitish2.izoh"
+    }
+   ]
+  },
+  "p_duduq": {
+   "manba_maydon": "kutubxona/muammolar.json: p_duduq",
+   "tartib": 24,
+   "yorliq": "Заикается",
+   "belgi": "nutq",
+   "sinonimlar": [
+    "заикание",
+    "заикается",
+    "запинается",
+    "повторяет слова",
+    "запинки в речи",
+    "логоневроз"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — логопед",
+   "javob": "Чаще начинается в 2–6 лет; у большинства проходит само за 1–2 года. Родители не виноваты.",
+   "nima_qilay": [
+    {
+     "matn": "Говорите медленно и спокойно.",
+     "manba_maydon": "kutubxona/muammolar.json: p_duduq.izoh"
+    },
+    {
+     "matn": "Не перебивайте ребёнка и не договаривайте за него.",
+     "manba_maydon": "kutubxona/muammolar.json: p_duduq.izoh"
+    },
+    {
+     "matn": "Не говорите: «Говори медленнее».",
+     "manba_maydon": "kutubxona/muammolar.json: p_duduq.izoh"
+    }
+   ]
+  },
+  "p_talaffuz": {
+   "manba_maydon": "kutubxona/muammolar.json: p_talaffuz",
+   "tartib": 25,
+   "yorliq": "Искажает звуки",
+   "belgi": "nutq",
+   "sinonimlar": [
+    "картавит",
+    "шепелявит",
+    "произношение",
+    "не выговаривает р",
+    "не выговаривает ш",
+    "неправильно произносит звуки",
+    "заменяет звуки",
+    "сюсюкает"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — логопед",
+   "javob": "Звуки вроде «р», «ш», «с», «з», «л» дети осваивают позже всего.",
+   "nima_qilay": [
+    {
+     "matn": "Короткие скороговорки сначала говорите медленно и чётко.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_tez_aytish"
+    },
+    {
+     "matn": "Не ругайте за ошибки.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_tez_aytish"
+    }
+   ]
+  },
+  "p_disleksiya": {
+   "manba_maydon": "kutubxona/muammolar.json: p_disleksiya",
+   "tartib": 17,
+   "yorliq": "Трудности с чтением",
+   "belgi": "harf",
+   "sinonimlar": [
+    "дислексия",
+    "не читает",
+    "не может читать",
+    "не знает буквы",
+    "путает буквы",
+    "трудно писать",
+    "дисграфия"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Скажите учителю, логопеду, врачу",
+   "javob": "Трудность связывать звук и букву (дислексия) не зависит от интеллекта; ранняя помощь намного улучшает результат.",
+   "nima_qilay": [
+    {
+     "matn": "Каждый день показывайте 2–3 буквы и называйте их звуки.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_harf_tovush"
+    },
+    {
+     "matn": "Рассказывайте вместе короткие рифмованные стихи.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_qofiya"
+    },
+    {
+     "matn": "Скажите по звукам: «с… о… к», пусть ребёнок угадает: «сок».",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_robot"
+    }
+   ]
+  },
+  "p_sdvg": {
+   "manba_maydon": "kutubxona/muammolar.json: p_sdvg",
+   "tartib": 16,
+   "yorliq": "Рассеянное внимание",
+   "belgi": "diqqat",
+   "sinonimlar": [
+    "сдвг",
+    "гиперактивный",
+    "гиперактивность",
+    "невнимательный",
+    "не сидит на месте",
+    "непоседа",
+    "не может сосредоточиться"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Если мешает — скажите врачу",
+   "javob": "Малыши от природы активны. Для диагноза нужны признаки минимум 6 месяцев: дома и в садике/школе.",
+   "nima_qilay": [
+    {
+     "matn": "В 4–6 лет первый шаг — родительский тренинг по управлению поведением.",
+     "manba_maydon": "kutubxona/muammolar.json: p_sdvg.izoh"
+    },
+    {
+     "matn": "Играйте в «Летает — не летает»: «Корова летит!» — руку не поднимать.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: a_uchdi"
+    }
+   ]
+  },
+  "p_tantrum2": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tantrum2",
+   "tartib": 27,
+   "yorliq": "Очень сильные истерики",
+   "belgi": "jahl",
+   "sinonimlar": [
+    "агрессия",
+    "истерики",
+    "сильные истерики",
+    "вспышки гнева",
+    "ломает вещи",
+    "не может успокоиться",
+    "бьет взрослых",
+    "агрессивный ребенок"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — врач",
+   "javob": "У дошкольников истерики обычны, чаще всего проходят за несколько минут. Важно, повторяются ли они постоянно.",
+   "nima_qilay": [
+    {
+     "matn": "Устройте в тихом углу место для успокоения — не для наказания.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch_burchak"
+    },
+    {
+     "matn": "В спокойное время научите игре «Глубокий вдох».",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_nafas"
+    },
+    {
+     "matn": "Когда успокоится, поговорите о том, что случилось.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch_burchak"
+    }
+   ]
+  },
+  "p_xavotir": {
+   "manba_maydon": "kutubxona/muammolar.json: p_xavotir",
+   "tartib": 26,
+   "yorliq": "Много страхов",
+   "belgi": "qorquv",
+   "sinonimlar": [
+    "тревожность",
+    "страхи",
+    "боязливый",
+    "всего боится",
+    "паника",
+    "часто тревожится",
+    "боится оставаться один"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, скажите врачу",
+   "javob": "Страхи и тревога — обычное дело; но если постоянные, очень сильные и мешают жить — обратите внимание.",
+   "nima_qilay": [
+    {
+     "matn": "Вместе назовите страх.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_qorquv_zina"
+    },
+    {
+     "matn": "Начните с самого лёгкого шага, каждый день — по одному.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_qorquv_zina"
+    },
+    {
+     "matn": "Не заставляйте; хвалите, когда получается.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: q_qorquv_zina"
+    }
+   ]
+  },
+  "p_tungi": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tungi",
+   "tartib": 20,
+   "yorliq": "Снятся кошмары",
+   "belgi": "uyqu",
+   "sinonimlar": [
+    "кошмары",
+    "ночные страхи",
+    "страшные сны",
+    "кричит ночью",
+    "плачет во сне",
+    "просыпается в страхе",
+    "плохо спит",
+    "не спит ночью"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — врач",
+   "javob": "Кошмары часто бывают в 3–12 лет. При ночных страхах ребёнок кричит, но при этом спит.",
+   "nima_qilay": [
+    {
+     "matn": "После кошмара утешьте и скажите: «Ты в безопасности».",
+     "manba_maydon": "kutubxona/muammolar.json: p_tungi.izoh"
+    },
+    {
+     "matn": "При ночных страхах не будите, только обеспечьте безопасность.",
+     "manba_maydon": "kutubxona/muammolar.json: p_tungi.izoh"
+    },
+    {
+     "matn": "Следите, чтобы ребёнок высыпался: усталость их провоцирует.",
+     "manba_maydon": "kutubxona/muammolar.json: p_tungi.izoh"
+    }
+   ]
+  },
+  "p_tik": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tik",
+   "tartib": 44,
+   "yorliq": "Моргает, дёргает плечом",
+   "belgi": "harakat",
+   "sinonimlar": [
+    "тик",
+    "моргает",
+    "нервный тик",
+    "часто моргает",
+    "дергает плечом",
+    "пожимает плечами",
+    "издает звуки непроизвольно"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — врач",
+   "javob": "Временные тики очень часты в начале школьного возраста и чаще всего проходят за недели–месяцы.",
+   "nima_qilay": [
+    {
+     "matn": "Не заостряйте внимание на тике и не делайте замечаний.",
+     "manba_maydon": "kutubxona/muammolar.json: p_tik.izoh"
+    }
+   ]
+  },
+  "p_yolgon": {
+   "manba_maydon": "kutubxona/muammolar.json: p_yolgon",
+   "tartib": 37,
+   "yorliq": "Обманывает",
+   "belgi": "nutq",
+   "sinonimlar": [
+    "врет",
+    "обманывает",
+    "ложь",
+    "врунишка",
+    "говорит неправду",
+    "сочиняет",
+    "выдумывает"
+   ],
+   "holat_rangi": "yashil",
+   "holat_matni": "Обычный этап развития",
+   "javob": "Ложь — обычный этап развития мышления: ребёнок начинает понимать, что другие думают иначе.",
+   "nima_qilay": [
+    {
+     "matn": "Хвалите за честность.",
+     "manba_maydon": "kutubxona/muammolar.json: p_yolgon.izoh"
+    },
+    {
+     "matn": "Сами подавайте пример.",
+     "manba_maydon": "kutubxona/muammolar.json: p_yolgon.izoh"
+    },
+    {
+     "matn": "Не вешайте ярлык «врун».",
+     "manba_maydon": "kutubxona/muammolar.json: p_yolgon.izoh"
+    }
+   ]
+  },
+  "p_bulling": {
+   "manba_maydon": "kutubxona/muammolar.json: p_bulling",
+   "tartib": 43,
+   "yorliq": "Обижают в школе",
+   "belgi": "maktab",
+   "sinonimlar": [
+    "буллинг",
+    "травля",
+    "обижают",
+    "унижают",
+    "дразнят",
+    "издеваются",
+    "задирают",
+    "бьют в школе"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Школа, при необходимости — психолог",
+   "javob": "Многие дети не рассказывают о травле (буллинге) из-за стыда или страха.",
+   "nima_qilay": [
+    {
+     "matn": "Поговорите спокойно: «Это не твоя вина».",
+     "manba_maydon": "kutubxona/muammolar.json: p_bulling.qachon_shifokorga"
+    },
+    {
+     "matn": "Сообщите учителю и администрации школы.",
+     "manba_maydon": "kutubxona/muammolar.json: p_bulling.qachon_shifokorga"
+    },
+    {
+     "matn": "Сами не вступайте в конфликт с родителями обидчика.",
+     "manba_maydon": "kutubxona/muammolar.json: p_bulling.qachon_shifokorga"
+    }
+   ]
+  },
+  "p_maktab_istamaslik": {
+   "manba_maydon": "kutubxona/muammolar.json: p_maktab_istamaslik",
+   "tartib": 23,
+   "yorliq": "Избегает школы",
+   "belgi": "maktab",
+   "sinonimlar": [
+    "не хочет в школу",
+    "не хочет в садик",
+    "не ходит в школу",
+    "отказывается идти в сад",
+    "ненавидит школу",
+    "плачет по утрам",
+    "не хочет идти"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — врач",
+   "javob": "Привыкание к новому месту — обычная трудность; если длится долго, может быть другая причина.",
+   "nima_qilay": [
+    {
+     "matn": "Поиграйте в «школу»: по очереди будьте учителем и учеником.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: j_maktab_oyini"
+    }
+   ]
+  },
+  "p_dostsizlik": {
+   "manba_maydon": "kutubxona/muammolar.json: p_dostsizlik",
+   "tartib": 19,
+   "yorliq": "Трудно заводить друзей",
+   "belgi": "dost",
+   "sinonimlar": [
+    "нет друзей",
+    "стеснительный",
+    "застенчивый",
+    "робкий",
+    "играет один",
+    "не играет с детьми",
+    "не дружит"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — врач",
+   "javob": "Некоторые дети застенчивы от природы — это не болезнь.",
+   "nima_qilay": [
+    {
+     "matn": "Создайте условия для игр в маленькой группе.",
+     "manba_maydon": "kutubxona/muammolar.json: p_dostsizlik.izoh"
+    },
+    {
+     "matn": "Устраивайте встречи с одним другом.",
+     "manba_maydon": "kutubxona/muammolar.json: p_dostsizlik.izoh"
+    },
+    {
+     "matn": "Вместе потренируйтесь спрашивать: «Можно мне тоже поиграть?»",
+     "manba_maydon": "kutubxona/mashgulotlar.json: j_qoshilish"
+    }
+   ]
+  },
+  "p_ekran2": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ekran2",
+   "tartib": 18,
+   "yorliq": "Не выпускает телефон",
+   "belgi": "ekran",
+   "sinonimlar": [
+    "гаджеты",
+    "зависимость",
+    "зависимость от телефона",
+    "сидит в телефоне",
+    "не отрывается от планшета",
+    "компьютерные игры",
+    "компьютер",
+    "игромания"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Наблюдайте, при необходимости — врач",
+   "javob": "Много экранного времени вытесняет сон, движение и время с семьёй.",
+   "nima_qilay": [
+    {
+     "matn": "Составьте семейный медиаплан.",
+     "manba_maydon": "kutubxona/muammolar.json: p_ekran2.izoh"
+    },
+    {
+     "matn": "Спальня, еда и 1 час до сна — без экранов.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_ekranreja"
+    },
+    {
+     "matn": "Вместо экрана предлагайте книги, игры и время на улице.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_ekranreja"
+    }
+   ]
+  },
+  "p_chokish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_chokish",
+   "tartib": 45,
+   "yorliq": "Риск утопления",
+   "belgi": "xavfsizlik",
+   "sinonimlar": [
+    "утопление",
+    "бассейн",
+    "упал в воду",
+    "тонет",
+    "чуть не утонул",
+    "безопасность на воде",
+    "водоем",
+    "купание"
+   ],
+   "holat_rangi": "qizil",
+   "holat_matni": "Опасно — сразу вызовите скорую",
+   "javob": "Утопление происходит быстро и бесшумно; опасна вода в бассейне, арыке, канале, тазу и ведре.",
+   "nima_qilay": [
+    {
+     "matn": "В воде и рядом — умеющий плавать взрослый на расстоянии руки.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_suv"
+    },
+    {
+     "matn": "Сразу выливайте воду из вёдер и тазов.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_suv"
+    },
+    {
+     "matn": "Возле бассейна, арыка, канала всегда присматривайте за ребёнком.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_suv"
+    }
+   ]
+  },
+  "p_yol": {
+   "manba_maydon": "kutubxona/muammolar.json: p_yol",
+   "tartib": 46,
+   "yorliq": "Безопасность на дороге",
+   "belgi": "xavfsizlik",
+   "sinonimlar": [
+    "автокресло",
+    "дтп",
+    "авария",
+    "машина",
+    "ремень безопасности",
+    "дорожное движение",
+    "велосипед",
+    "переход дороги"
+   ],
+   "holat_rangi": "qizil",
+   "holat_matni": "Опасно — сразу вызовите скорую",
+   "javob": "ДТП — среди главных причин гибели школьников от несчастных случаев; правильное автокресло и ремень — лучшая защита.",
+   "nima_qilay": [
+    {
+     "matn": "В машине используйте подходящее автокресло и ремень.",
+     "manba_maydon": "kutubxona/muammolar.json: p_yol.izoh"
+    },
+    {
+     "matn": "До 13 лет сажайте только на заднее сиденье.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_avtokreslo"
+    },
+    {
+     "matn": "Переходите дорогу, только держа ребёнка за руку.",
+     "manba_maydon": "kutubxona/mashgulotlar.json: m_yol"
+    }
+   ]
+  }
+ }
+}

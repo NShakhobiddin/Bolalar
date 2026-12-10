@@ -51,9 +51,15 @@ test('/start: qator yaratadi, salom + ochish tugmasi + eslatma savoli', async ()
   assert.ok(!('parse_mode' in salom))
 })
 
-test('/start ruscha Telegramda ham hozircha oʻzbekcha (rus tili yoqilmagan)', async () => {
+test('/start ruscha Telegramda: til ruscha, salom ruscha', async () => {
   await xabar(shaxsiy(11, '/start', { language_code: 'ru' }))
-  assert.equal((await obunachiniOl(11)).til, 'uz')
+  assert.equal((await obunachiniOl(11)).til, 'ru')
+  assert.match(holat.yuborilgan()[0].text, /Здравствуйте/)
+})
+
+test('notanish Telegram tili oʻzbekchaga tushadi', async () => {
+  await xabar(shaxsiy(14, '/start', { language_code: 'en' }))
+  assert.equal((await obunachiniOl(14)).til, 'uz')
 })
 
 test('«Ha» tugmasi eslatmani yoqadi, savol xabari natija bilan almashadi', async () => {
@@ -95,9 +101,18 @@ test('/stop eslatmani oʻchiradi', async () => {
   assert.match(oxirgiMatn(), /oʻchirildi/)
 })
 
-test('/til: bitta til yoqilgan', async () => {
+test('/til: ikki til tugmasi, «Русский» tilni almashtiradi', async () => {
+  await xabar(shaxsiy(10, '/start'))
   await xabar(shaxsiy(10, '/til'))
-  assert.match(oxirgiMatn(), /faqat oʻzbek/)
+  const savol = holat.yuborilgan().at(-1)
+  assert.deepEqual(
+    savol.reply_markup.inline_keyboard[0].map((t) => t.callback_data),
+    ['til:uz', 'til:ru'],
+  )
+  await tugma({ id: 'cb', from: { id: 10 }, data: 'til:ru', message: { chat: { id: 10 }, message_id: 7 } })
+  assert.equal((await obunachiniOl(10)).til, 'ru')
+  const tahrir = holat.chaqiruvlar.filter((c) => c.usul === 'editMessageText').at(-1)
+  assert.match(tahrir.params.text, /русский/)
 })
 
 test('guruhdagi xabar va botlar eʼtiborsiz', async () => {

@@ -3,7 +3,7 @@
 // Ruscha matnni rusiyzabon mutaxassis tekshirishi kerak (CLAUDE.md).
 
 /** Ishlayotgan tillar. Rus kontenti tayyor boʻlganda 'ru' qoʻshiladi (TZ T4). */
-export const YOQILGAN_TILLAR = ['uz']
+export const YOQILGAN_TILLAR = ['uz', 'ru']
 
 const MATNLAR = {
   uz: {

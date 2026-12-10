@@ -1,0 +1,191 @@
+{
+ "holat": "qoralama",
+ "yozuvlar": [
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 2 oylik ro'yxatni oldindan ko'rib qo'ying",
+   "matn": "Продолжайте занятия и заранее посмотрите список «2 месяца»."
+  },
+  {
+   "rang": "sariq",
+   "manba_maydon": "svetofor.sariq.harakat",
+   "manba_matn": "Keyingi ko'rikda shifokorga ayting",
+   "matn": "Скажите врачу на следующем осмотре."
+  },
+  {
+   "rang": "qizil",
+   "manba_maydon": "svetofor.qizil.harakat",
+   "manba_matn": "Kutmasdan shifokorga",
+   "matn": "Не откладывая, обратитесь к врачу."
+  },
+  {
+   "rang": "qizil",
+   "manba_maydon": "svetofor.qizil.harakat",
+   "manba_matn": "Shifokorga — eshitish tekshiruvini so'rang",
+   "matn": "Обратитесь к врачу и попросите проверить слух."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Shunday davom eting",
+   "matn": "Продолжайте в том же духе."
+  },
+  {
+   "rang": "sariq",
+   "manba_maydon": "svetofor.sariq.harakat",
+   "manba_matn": "Bittadan boshlang; uyqu, ovqat yoki ekran bo'yicha savol bo'lsa — shifokor bilan maslahatlashing",
+   "matn": "Начните с чего-то одного. Если есть вопросы о сне, питании или экранах, посоветуйтесь с врачом."
+  },
+  {
+   "rang": "qizil",
+   "manba_maydon": "svetofor.qizil.harakat",
+   "manba_matn": "Darhol shifokorga yoki tez yordam (103)",
+   "matn": "Сразу обратитесь к врачу или вызовите скорую: 103."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 4 oy ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «4 месяца»."
+  },
+  {
+   "rang": "sariq",
+   "manba_maydon": "svetofor.sariq.harakat",
+   "manba_matn": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
+   "matn": "Это не диагноз. Не ждите: скажите врачу и спросите о скрининге развития."
+  },
+  {
+   "rang": "qizil",
+   "manba_maydon": "svetofor.qizil.harakat",
+   "manba_matn": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang",
+   "matn": "Не откладывая, обратитесь к врачу и попросите направление к специалисту."
+  },
+  {
+   "rang": "qizil",
+   "manba_maydon": "svetofor.qizil.harakat",
+   "manba_matn": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang; eshitish tekshiruvini ham so'rang",
+   "matn": "Не откладывая, обратитесь к врачу. Попросите направление к специалисту и проверку слуха."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 6 oy ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «6 месяцев»."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 9 oy ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «9 месяцев»."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 12 oy ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «12 месяцев»."
+  },
+  {
+   "rang": "qizil",
+   "manba_maydon": "svetofor.qizil.harakat",
+   "manba_matn": "Darhol shifokorga; tutqanoq, nafas qiynalishi yoki bo'g'ilishda — tez yordam (103 yoki 112)",
+   "matn": "Сразу к врачу. При судорогах, затруднённом дыхании или удушье вызывайте скорую: 103 или 112."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 15 oy ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «15 месяцев»."
+  },
+  {
+   "rang": "sariq",
+   "manba_maydon": "svetofor.sariq.harakat",
+   "manba_matn": "Shifokorga ayting — kutib turmang",
+   "matn": "Скажите врачу, не ждите."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 18 oy ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «18 месяцев»."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 2 yosh ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «2 года»."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 2,5 yosh ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «2,5 года»."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 3 yosh ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «3 года»."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 4 yosh ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «4 года»."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 5 yosh ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «5 лет»."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 6 yosh ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «6 лет»."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 7 yosh ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «7 лет»."
+  },
+  {
+   "rang": "sariq",
+   "manba_maydon": "svetofor.sariq.harakat",
+   "manba_matn": "Bu tashxis emas. Shifokor va o'qituvchi bilan gaplashing; nutq yoki o'qish bo'lsa — ko'rish va eshitishni tekshirtiring. Shu sohadagi mashg'ulotlarni ko'paytiring",
+   "matn": "Это не диагноз. Поговорите с врачом и учителем. Беспокоит речь или чтение — проверьте зрение, слух."
+  },
+  {
+   "rang": "qizil",
+   "manba_maydon": "svetofor.qizil.harakat",
+   "manba_matn": "Kutmasdan shifokorga; logoped, ko'rish va eshitish tekshiruvi; o'qish qiyinchiligi bo'lsa — maktab bilan birga reja",
+   "matn": "Не откладывая — к врачу: логопед, проверка зрения и слуха. Трудно читать — составьте план со школой."
+  },
+  {
+   "rang": "qizil",
+   "manba_maydon": "svetofor.qizil.harakat",
+   "manba_matn": "Kutmasdan shifokor yoki bolalar psixologiga; bola xavf ostida bo'lsa — darhol 103 yoki 112",
+   "matn": "Не откладывая, обратитесь к врачу или детскому психологу. Ребёнок в опасности — сразу 103 или 112."
+  },
+  {
+   "rang": "qizil",
+   "manba_maydon": "svetofor.qizil.harakat",
+   "manba_matn": "O'qituvchi va shifokor yoki bolalar psixologi bilan gaplashing — kutib turmang",
+   "matn": "Поговорите с учителем и врачом или детским психологом, не откладывайте."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring, 8 yosh ro'yxatini oching",
+   "matn": "Продолжайте занятия, откройте список «8 лет»."
+  },
+  {
+   "rang": "yashil",
+   "manba_maydon": "svetofor.yashil.harakat",
+   "manba_matn": "Mashg'ulotlarni davom ettiring; maktab va o'qituvchi bilan aloqani saqlang",
+   "matn": "Продолжайте занятия, поддерживайте связь со школой и учителем."
+  }
+ ]
+}

@@ -139,7 +139,7 @@ Prototip tayyor (`ilova/`): uch varaq, surish, sariq tugma, klaviatura, pastki m
 - **T2.** Kontent tilga qarab ajratiladi: `kontent/uz/`, `kontent/ru/`. Ikkala tilda id va `manba_maydon` bir xil.
 - **T3.** Oʻzbekcha: lotin, ʻ (U+02BB), ʼ (U+02BC), « ». Ruscha: « ».
 - **T4.** Rus kontenti 100% boʻlmaguncha rus tili yoqilmaydi; tekshiruv skripti buni nazorat qiladi. Bir ekranda ikki til aralashmaydi.
-- **T5.** Nunito shriftining kirill toʻplami ham ulanadi (hozir faqat lotin).
+- **T5.** Nunito shriftining kirill toʻplami ham ulanadi: toʻliq vazn fayllari `unicode-range` bilan, brauzer faqat kerakli toʻplamni yuklaydi.
 
 ### 5.8 Qoralama va xavfsizlik
 
@@ -314,7 +314,7 @@ Batafsil: `ilova/README.md`, «Joylash».
 
 ## 8. Nofunksional talablar
 
-- **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir 73 KB). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari.
+- **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir 97 KB). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari.
 - **N2. Qurilmalar.** Telegram iOS va Android asosiy, Telegram Desktop qoʻshimcha. Ekran kengligi 360–480px.
 - **N3. Qulaylik.** Bosish maydoni kamida 44px. Matn kontrasti kamida 4,5:1. Svetofor shakl va soʻz bilan. Ekran oʻquvchi uchun yorliqlar. «Harakatni kamaytirish» sozlamasi hurmat qilinadi.
 - **N4. Dizayn.** Faqat `dizayn/tokens.*` ishlatiladi, `docs/dizayn.md` qoidalari amal qiladi. Chizilmagan ekran avval maket qilinadi va egasi tasdiqlaydi: kirish, profil, «Batafsil», javob kartasi holatlari, «Oʻsish» natijasi, boʻsh va xato holatlari, tungi rejim.

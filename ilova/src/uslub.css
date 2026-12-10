@@ -771,12 +771,9 @@ img {
   overflow-wrap: break-word;
 }
 
-.tashvish-uzun {
-  font-size: 14.5px;
-}
-
-.tashvish-tor {
-  font-size: 13px;
+/* Oʻlchash paytida soʻz boʻlinmaydi: sigʻmasa, kenglik oshib ketadi va shrift kichrayadi (Savol.tsx). */
+.tashvish-nom.olchanmoqda {
+  overflow-wrap: normal;
 }
 
 .topilmadi {
@@ -1288,13 +1285,14 @@ img {
   outline-offset: 2px;
 }
 
+/* Strelka oʻngdan 8–20px da; matn undan 4px oldin tugaydi. */
 .tanlov {
-  padding: 0 30px 0 14px;
+  padding: 0 24px 0 14px;
   background-image:
     linear-gradient(45deg, transparent 50%, var(--tun) 50%), linear-gradient(135deg, var(--tun) 50%, transparent 50%);
   background-position:
-    calc(100% - 18px) 23px,
-    calc(100% - 12px) 23px;
+    calc(100% - 14px) 23px,
+    calc(100% - 8px) 23px;
   background-repeat: no-repeat;
   background-size:
     6px 6px,
@@ -1302,9 +1300,13 @@ img {
   text-overflow: ellipsis;
 }
 
+/*
+ * Kun va yil oʻz matnicha keng («31», «2026», boʻsh boʻlsa «День»), oy qolgan joyni oladi:
+ * 360px da profil kartasida ham «сентябрь» sigʻadi (kirill harflari kengroq).
+ */
 .sana-qator {
   display: grid;
-  grid-template-columns: 0.8fr 1.3fr 1fr;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 8px;
 }
 

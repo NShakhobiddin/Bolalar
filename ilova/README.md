@@ -2,7 +2,7 @@
 
 Polaponim Telegram Mini App: frontend (Vite + React + TypeScript) va bot (Telegram Serverless, `tgcloud/`). Oʻz serverimiz yoʻq.
 
-Hozirgi holat: uchala ekran («Bugun», «Savol», «Oʻsish»), kirish, profil, «Batafsil», tungi rejim va bot kodi tayyor. Oʻzbekcha kontent toʻliq, `qoralama` holatida. Botni Telegramga joylash egasining qadamlarini kutyapti (pastda), rus tili navbatda.
+Hozirgi holat: uchala ekran («Bugun», «Savol», «Oʻsish»), kirish, profil, «Batafsil», tungi rejim va bot kodi tayyor. Oʻzbekcha va ruscha kontent toʻliq, `qoralama` holatida (ruschani rusiyzabon mutaxassis hali koʻrmagan). Botni Telegramga joylash egasining qadamlarini kutyapti (pastda).
 
 Ilova maʼlumotni nusxalamaydi, repozitoriydan toʻgʻridan-toʻgʻri oʻqiydi:
 
@@ -84,7 +84,7 @@ Telegram Serverless da ishlaydi. Faqat `tgcloud/` ichidagi `.js` fayllar serverg
 | `tgcloud.jsonc` | Mini App papkasi (`dist`) va jadval: har kuni 04:00 UTC (09:00 Toshkent) |
 | `sinov/` | Mahalliy sinovlar; `sdk` oʻrniga xotiradagi soxta modul |
 
-Bot matnlari `tgcloud/lib/matnlar.js` da, chunki server `kontent/` papkasini oʻqiy olmaydi. Unda tibbiy gap yoʻq. Rus tili `YOQILGAN_TILLAR` ga `'ru'` qoʻshilganda yoqiladi.
+Bot matnlari `tgcloud/lib/matnlar.js` da, chunki server `kontent/` papkasini oʻqiy olmaydi. Unda tibbiy gap yoʻq. `YOQILGAN_TILLAR`: `uz` va `ru`; yangi foydalanuvchining tili Telegram tilidan olinadi, `/til` bilan almashtiriladi.
 
 ### Sayt (GitHub Pages)
 
@@ -112,5 +112,4 @@ Saytda ilova Telegramsiz ishlaydi: maʼlumot brauzerda saqlanadi, eslatma tugmas
 ## Hali yoʻq
 
 - Botni Telegramga joylash (egasining qadamlari, yuqorida). Joylanmaguncha profildagi eslatma tugmasi va «Xato haqida xabar» oʻchiq turadi.
-- Rus tili: til tanlovi ikkinchi til qoʻshilganda oʻzi paydo boʻladi.
 - Avtomatik testlar (yosh hisobi, karta tanlovi, natija qoidasi, qidiruv).

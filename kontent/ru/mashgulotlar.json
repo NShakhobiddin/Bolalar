@@ -1,0 +1,711 @@
+{
+  "holat": "qoralama",
+  "yozuvlar": {
+    "t_qorin0": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_qorin0",
+      "matn": "Положите бодрствующего малыша на живот, опуститесь до уровня его глаз, разговаривайте и присматривайте."
+    },
+    "t_ovqat0": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_ovqat0",
+      "matn": "Заметив признаки голода, кормите малыша не откладывая: обычно это примерно 8–12 раз в сутки."
+    },
+    "t_refleks": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_refleks",
+      "matn": "Коснитесь пальцем ладошки малыша: ручка крепко его обхватит."
+    },
+    "t_qorin2": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_qorin2",
+      "matn": "Положите бодрствующего малыша на живот, поставьте яркую игрушку на уровне глаз и присматривайте."
+    },
+    "t_ushla": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_ushla",
+      "matn": "Уложите малыша спиной на одеяло, держите игрушку в пределах досягаемости: пусть тянется и хватает.",
+      "rasm": "adyol"
+    },
+    "t_gimnastika": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_gimnastika",
+      "matn": "Напевая песенку, медленно сгибайте и разгибайте ручки и ножки малыша; если ему неудобно, остановитесь."
+    },
+    "t_agdar": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_agdar",
+      "matn": "Положите игрушку сбоку, вне досягаемости; пусть пробует перевернуться, немного подождите, не помогая."
+    },
+    "t_pol": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_pol",
+      "matn": "Освободите место для игр на полу, разложите вокруг игрушки: пусть пробует добраться до них сам."
+    },
+    "t_emakla": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_emakla",
+      "matn": "Положите игрушку чуть подальше и поощряйте ребёнка добраться до неё."
+    },
+    "t_barmoqovqat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_barmoqovqat",
+      "matn": "Усадите ребёнка, дайте мягкую, мелко нарезанную еду: пусть ест сам пальчиками, а вы присматривайте.",
+      "rasm": "ovqat"
+    },
+    "t_itar": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_itar",
+      "matn": "Когда ребёнок научится вставать, дайте игрушку-каталку; путь должен быть свободным и безопасным.",
+      "rasm": "mashina"
+    },
+    "t_dumalat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_dumalat",
+      "matn": "Катайте мяч друг другу; поощряйте ребёнка возить за собой игрушку на верёвочке.",
+      "rasm": "top"
+    },
+    "t_pufak": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_pufak",
+      "matn": "Пускайте мыльные пузыри, ребёнок пусть ловит и лопает; потом дуйте по очереди.",
+      "rasm": "pufak"
+    },
+    "t_chiz": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_chiz",
+      "matn": "Дайте большой лист бумаги и толстый карандаш: пусть ребёнок свободно рисует каракули.",
+      "rasm": "qalam"
+    },
+    "t_top": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_top",
+      "matn": "Покажите, как пинать, катать и бросать мягкий мяч; играйте по очереди.",
+      "rasm": "top"
+    },
+    "t_ortimdan": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_ortimdan",
+      "matn": "На улице играйте в «Иди за мной»: прыгайте, кружитесь, ползайте; пусть и ребёнок побудет ведущим."
+    },
+    "t_plastilin": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_plastilin",
+      "matn": "Лепите из пластилина шарики, «змейки», «лепёшки»; пусть ребёнок расскажет, что получилось."
+    },
+    "a_yuz": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_yuz",
+      "matn": "Держите лицо в 20–30 см от лица малыша, говорите медленно, мягким голосом, улыбайтесь."
+    },
+    "a_kontrast": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kontrast",
+      "matn": "Покажите малышу чёрно-белую карточку на расстоянии 20–30 см; если устанет, остановитесь."
+    },
+    "a_alla": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_alla",
+      "matn": "Спойте колыбельную или включите мягкую музыку и понаблюдайте, как малыш реагирует.",
+      "rasm": "musiqa"
+    },
+    "a_navbat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_navbat",
+      "matn": "Когда малыш издаёт звук, ответьте таким же звуком и подождите: пусть снова «заговорит»."
+    },
+    "a_kozgu": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kozgu",
+      "matn": "Когда малыш лежит на животе, поставьте перед ним безопасное зеркало; увидит себя — скажите: «Это ты!»",
+      "rasm": "kozgu"
+    },
+    "a_kitob2": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kitob2",
+      "matn": "Читайте книжку или пойте песенку; когда малыш гулит, остановитесь и ответьте.",
+      "rasm": "kitob"
+    },
+    "a_ogiz": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_ogiz",
+      "matn": "Давайте малышу крупные чистые игрушки, которые не помещаются в рот: мягкие, твёрдые, шершавые; называйте их."
+    },
+    "a_sayr": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_sayr",
+      "matn": "На прогулке показывайте и называйте то, что видите: машина, дерево, кошка."
+    },
+    "a_tushir": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_tushir",
+      "matn": "Если ребёнок роняет игрушку, верните её со словом «Вот!» и без устали повторяйте это."
+    },
+    "a_rasmkitob": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_rasmkitob",
+      "matn": "Рассматривайте вместе книжку с цветными картинками, называйте их; если ребёнок лепечет, отвечайте.",
+      "rasm": "kitob"
+    },
+    "a_imo": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_imo",
+      "matn": "Покажите жесты: машите рукой — «пока», качайте головой — «нет»; если повторит, радостно похвалите."
+    },
+    "a_yashir": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_yashir",
+      "matn": "На глазах у ребёнка накройте игрушку платком, спросите: «Где игрушка?» — и подождите.",
+      "rasm": "romol"
+    },
+    "a_chapak": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_chapak",
+      "matn": "Напевая песенку «Чапак-чапак» («хлоп-хлоп»), покажите, как хлопать в ладоши; если ребёнок повторит, радостно похвалите.",
+      "rasm": "musiqa"
+    },
+    "a_nomla": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_nomla",
+      "matn": "Называйте чётко и коротко то, на что ребёнок смотрит или показывает: «Это кошка»."
+    },
+    "a_sol": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_sol",
+      "matn": "Покажите, как класть крупный кубик в миску со словом «Внутрь!», затем пусть попробует ребёнок.",
+      "rasm": "kubik"
+    },
+    "a_kitob12": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kitob12",
+      "matn": "Усадите ребёнка на колени, называйте картинки в книжке и изображайте звуки: «Кошка — мяу».",
+      "rasm": "kitob"
+    },
+    "a_kengaytir": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kengaytir",
+      "matn": "Если ребёнок говорит одно слово, дополните его до двух-трёх: «Молоко» — «Пьём молоко»."
+    },
+    "a_minora": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_minora",
+      "matn": "Покажите, как поставить два кубика друг на друга: пусть ребёнок повторит, потом разрушит и порадуется.",
+      "rasm": "kubik"
+    },
+    "a_goyo": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_goyo",
+      "matn": "Покажите, как «кормить» мишку с ложки, потом предложите ребёнку: «Мишка голодный, покормишь его?»",
+      "rasm": "ayiqcha"
+    },
+    "a_togri": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_togri",
+      "matn": "Если ребёнок говорит слово неправильно, не поправляйте, а повторите верно: «мя» — «Да, мяч!»"
+    },
+    "a_boshqotirma": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_boshqotirma",
+      "matn": "Собирайте пазл вместе, называйте детали и спрашивайте: «Какая из них красная?»"
+    },
+    "a_keyin": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_keyin",
+      "matn": "Читая книжку, остановитесь, спросите: «Что будет дальше?» — и дополните ответ ребёнка.",
+      "rasm": "kitob"
+    },
+    "a_sana": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_sana",
+      "matn": "Считайте вместе ступеньки или яблоки, показывая пальцем, и спрашивайте: «Сколько?»"
+    },
+    "a_ikkiqadam": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_ikkiqadam",
+      "matn": "Давайте задания из двух шагов, например «Положи игрушку и закрой дверь»; если выполнит, похвалите."
+    },
+    "a_qarama": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_qarama",
+      "matn": "Играйте с ребёнком в слова-противоположности: большой–маленький, горячий–холодный; подбирайте пары одинаковых картинок."
+    },
+    "q_tinch": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch",
+      "matn": "Прижмите малыша к груди, медленно покачивайте, пойте колыбельную. Никогда не трясите малыша."
+    },
+    "q_belgi": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_belgi",
+      "matn": "Наблюдайте и записывайте, как малыш ведёт себя при голоде, сытости и усталости.",
+      "rasm": "daftar"
+    },
+    "q_teri": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_teri",
+      "matn": "Положите малыша в одном подгузнике на голую грудь, накройте одеялом; уснёт — на спину, в кроватку.",
+      "rasm": "adyol"
+    },
+    "q_jilmay": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_jilmay",
+      "matn": "Улыбнитесь малышу лицом к лицу и подождите; если улыбнётся, ответьте голосом и улыбкой."
+    },
+    "q_kayfiyat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_kayfiyat",
+      "matn": "Если ребёнок расстроен, обнимите и успокойте; если радуется, радуйтесь вместе."
+    },
+    "q_kozgu": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_kozgu",
+      "matn": "Сядьте вместе перед безопасным зеркалом и скажите: «Кто это? Это ты!»",
+      "rasm": "kozgu"
+    },
+    "q_nomla": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_nomla",
+      "matn": "Называйте словами состояние ребёнка: «Тебе грустно», «Тебе радостно»."
+    },
+    "q_xayr": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_xayr",
+      "matn": "Уходя, прощайтесь коротко и весело, говорите, что вернётесь; не уходите обманом или тайком."
+    },
+    "q_maqta": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_maqta",
+      "matn": "Сразу хвалите хорошее поведение ребёнка, например скажите: «Ты держишь ложку самостоятельно!»"
+    },
+    "q_jahl": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_jahl",
+      "matn": "Если ребёнок злится, сохраняйте спокойствие, дайте успокоиться в безопасном месте; когда успокоится, обнимите.",
+      "rasm": "bulut-jahl"
+    },
+    "q_mehr": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_mehr",
+      "matn": "Если мишка «упадёт», покажите: «Больно? Давай погладим».",
+      "rasm": "ayiqcha"
+    },
+    "q_qilaolaman": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_qilaolaman",
+      "matn": "Если ребёнок говорит «Посмотри на меня!», остановитесь, посмотрите и порадуйтесь."
+    },
+    "q_nafas": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_nafas",
+      "matn": "В спокойный момент научите ребёнка игре «глубокое дыхание» — будто задуваем свечу; когда злится, напомните."
+    },
+    "q_yangijoy": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_yangijoy",
+      "matn": "Заранее расскажите о новом месте (детский сад, врач) и разыграйте эту ситуацию «понарошку»."
+    },
+    "j_parvarish": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_parvarish",
+      "matn": "Меняя подгузник и кормя малыша, смотрите ему в глаза и рассказывайте, что делаете."
+    },
+    "j_ota": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_ota",
+      "matn": "Пусть и папа берёт малыша на руки, разговаривает, поёт колыбельную; меняйте подгузники по очереди."
+    },
+    "j_kuku": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_kuku",
+      "matn": "Закройте лицо руками или платком и откройте со словами «Ку-ку!»; если малыш смеётся, повторите.",
+      "rasm": "romol"
+    },
+    "j_navbat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_navbat",
+      "matn": "Подайте ребёнку игрушку со словом «Возьми!», затем протяните руку: «Дай мне»."
+    },
+    "j_ism": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_ism",
+      "matn": "Во время игры зовите ребёнка по имени; если посмотрит, ответьте улыбкой."
+    },
+    "j_piyola": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_piyola",
+      "matn": "Разрешайте ребёнку пить из открытой пиалы и есть ложкой самостоятельно — даже если проливает.",
+      "rasm": "piyola"
+    },
+    "j_yordamchi": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_yordamchi",
+      "matn": "Привлекайте ребёнка к повседневным делам: покажите, как класть одежду в корзину, пусть повторит."
+    },
+    "j_yigishtir": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_yigishtir",
+      "matn": "После игры собирайте вместе игрушки в корзину, всегда напевая одну и ту же песенку.",
+      "rasm": "musiqa"
+    },
+    "j_tanlov": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_tanlov",
+      "matn": "Предлагайте ребёнку два варианта, например: «Красная футболка или синяя?» — и уважайте его выбор."
+    },
+    "j_hojat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_hojat",
+      "matn": "Следите за признаками готовности к горшку: 2 часа остаётся сухим, может раздеться, просится; не заставляйте."
+    },
+    "j_bolishish": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_bolishish",
+      "matn": "Сами показывайте в игре, как делиться и соблюдать очередь; помогайте решать споры словами."
+    },
+    "j_dasturxon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_dasturxon",
+      "matn": "Привлекайте ребёнка накрывать дастархан: пусть носит хлеб, пиалы, салфетки.",
+      "rasm": "piyola"
+    },
+    "j_qoida": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_qoida",
+      "matn": "Установите чёткое правило и каждый раз повторяйте его одинаково: «Перед едой моем руки»."
+    },
+    "j_dost": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_dost",
+      "matn": "Помогите начать игру с детьми соседей или родственников, затем отойдите в сторону."
+    },
+    "j_oshxona": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_oshxona",
+      "matn": "Поручите ребёнку класть вымытые овощи в миску; держите его вдали от горячих и острых предметов."
+    },
+    "j_ism3": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_ism3",
+      "matn": "Играйте в знакомство «Привет, меня зовут…» и побуждайте ребёнка называть своё имя и возраст."
+    },
+    "m_uyqu": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_uyqu",
+      "matn": "Всегда укладывайте малыша спать на спину, на жёсткое ровное место: без подушки, одеяла, мягких игрушек.",
+      "rasm": "oy"
+    },
+    "m_isitma": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_isitma",
+      "matn": "Держите под рукой цифровой термометр: до 3 месяцев при 38°C и выше — немедленно к врачу.",
+      "rasm": "termometr"
+    },
+    "m_ona": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_ona",
+      "matn": "Если подавленное настроение длится больше 2 недель или мешает повседневным делам, скажите врачу."
+    },
+    "m_silkitma": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_silkitma",
+      "matn": "Нервничаете? Уложите малыша на спину в безопасное место, выйдите на несколько минут. Никогда не трясите."
+    },
+    "m_ekran0": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_ekran0",
+      "matn": "До 18 месяцев никаких экранов, кроме видеозвонков с близкими; не успокаивайте плачущего малыша экраном.",
+      "rasm": "ekran"
+    },
+    "m_tartib": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_tartib",
+      "matn": "Укладывайте спать и кормите ребёнка каждый день примерно в одно и то же время.",
+      "rasm": "soat"
+    },
+    "m_belanchak": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_belanchak",
+      "matn": "Не оставляйте ребёнка в качелях, коляске, автокресле или переноске дольше 1 часа за один раз."
+    },
+    "m_xavfsizuy": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_xavfsizuy",
+      "matn": "Уберите лекарства и бытовую химию в высокое место под замок."
+    },
+    "m_bogilish": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_bogilish",
+      "matn": "Не давайте ребёнку целый виноград, орехи, сырую морковь или нарезайте их очень мелко.",
+      "rasm": "ovqat"
+    },
+    "m_qoshimcha": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_qoshimcha",
+      "matn": "Прикорм обычно начинают в 6 месяцев; когда и с чего начать, обсудите с врачом.",
+      "rasm": "ovqat"
+    },
+    "m_skrining": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_skrining",
+      "matn": "Перед осмотром заполните лист наблюдений для этого возраста и запишите, что вас беспокоит."
+    },
+    "m_sharbat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_sharbat",
+      "matn": "Когда ребёнок хочет пить, давайте воду или обычное молоко вместо сока.",
+      "rasm": "suv"
+    },
+    "m_faol": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_faol",
+      "matn": "Пусть ребёнок двигается в сумме не менее 180 минут в день — чем больше, тем лучше."
+    },
+    "m_ekranreja": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_ekranreja",
+      "matn": "Пусть ребёнок смотрит не больше 1 часа качественного контента в день, вместе со взрослыми.",
+      "rasm": "ekran"
+    },
+    "a_3t": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_3t",
+      "matn": "Называйте то, на что смотрит ребёнок; когда малыш издаёт звуки, отвечайте."
+    },
+    "a_owl": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_owl",
+      "matn": "Покажите игрушку и молча подождите 5–10 секунд; когда ребёнок «попросит», сразу ответьте."
+    },
+    "a_dialog": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_dialog",
+      "matn": "Покажите картинку в книге и спросите: «Кто это? Что делает?»",
+      "rasm": "kitob"
+    },
+    "q_maxsus_vaqt": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_maxsus_vaqt",
+      "matn": "Каждый день 5 минут ребёнок ведёт выбранную им игру: хвалите, но без команд, вопросов, критики."
+    },
+    "t_tosiq": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_tosiq",
+      "matn": "Сделайте дома полосу препятствий: прыжки через подушку, ползание под стулом, ходьба по ленте.",
+      "rasm": "yostiq"
+    },
+    "t_toplar": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_toplar",
+      "matn": "Бросайте друг другу большой мягкий мяч с расстояния 1–2 метра и ловите.",
+      "rasm": "top"
+    },
+    "t_qaychi": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_qaychi",
+      "matn": "Дайте ребёнку детские ножницы: пусть рядом с вами надрезает край бумаги короткими движениями.",
+      "rasm": "qaychi"
+    },
+    "t_velosiped": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_velosiped",
+      "matn": "Наденьте ребёнку шлем и учите кататься на велосипеде на ровном месте вдали от дороги.",
+      "rasm": "velosiped"
+    },
+    "t_arqon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_arqon",
+      "matn": "Положите скакалку на землю: пусть ребёнок прыгает через неё вперёд и назад.",
+      "rasm": "arqon"
+    },
+    "t_bogich": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_bogich",
+      "matn": "Тренируйтесь завязывать шнурки на картонном макете за столом, проговаривая шаги по порядку.",
+      "rasm": "poyabzal"
+    },
+    "t_suzish": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_suzish",
+      "matn": "Пусть ребёнок учится плавать в бассейне с тренером; у воды всегда следите за ним.",
+      "rasm": "suv"
+    },
+    "t_tish2": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_tish2",
+      "matn": "Пасту выдавите сами, с горошину; пусть ребёнок чистит, пока играет песня, затем проверьте.",
+      "rasm": "tish-chotka"
+    },
+    "t_tirmashish": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_tirmashish",
+      "matn": "Где внизу мягко, ребёнок сам выбирает высоту и залезает; стойте рядом, не подсаживайте."
+    },
+    "t_raqs": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_raqs",
+      "matn": "Когда играет музыка — танцуйте; музыка остановилась — все замирают.",
+      "rasm": "musiqa"
+    },
+    "t_besh_tosh": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_besh_tosh",
+      "matn": "Подбросьте камешек, успейте поднять другой и поймать первый; при детях до 3 лет не играйте."
+    },
+    "t_lanka": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_lanka",
+      "matn": "Подбивайте лянгу внутренней стороной стопы, не роняя на землю, и считайте удары."
+    },
+    "t_quvlash": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_quvlash",
+      "matn": "Договоритесь о безопасных границах и играйте в салки: кого осалили, тот и водит."
+    },
+    "t_oq_terak": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_oq_terak",
+      "matn": "Дети делятся на две команды и держатся за ладони; вызванный ребёнок пытается разорвать цепь."
+    },
+    "t_arqon_tortish": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_arqon_tortish",
+      "matn": "Перетягивайте канат двумя командами на мягкой поверхности; не наматывайте канат на руку.",
+      "rasm": "arqon"
+    },
+    "t_bogbon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_bogbon",
+      "matn": "Посейте с ребёнком семена в горшок, поливайте и каждый день наблюдайте, как растут.",
+      "rasm": "gul"
+    },
+    "a_qofiya": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_qofiya",
+      "matn": "Скажите ребёнку «дом» — пусть подберёт похожее слово: ком, сом, гном."
+    },
+    "a_bogin": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_bogin",
+      "matn": "Произносите слово по слогам, хлопая на каждый слог: «ма-ши-на» — 3 хлопка."
+    },
+    "a_birinchi_tovush": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_birinchi_tovush",
+      "matn": "Назовите первый звук предмета, который видите: «ммм» — пусть ребёнок найдёт его."
+    },
+    "a_robot": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_robot",
+      "matn": "Произнесите слово по звукам, как робот: «к… о… т» — пусть ребёнок угадает «кот»."
+    },
+    "a_harf_tovush": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_harf_tovush",
+      "matn": "Сегодня покажите 2–3 карточки с буквами и назовите звук каждой."
+    },
+    "a_son_yoli": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_son_yoli",
+      "matn": "По очереди бросайте кубик и двигайте фишку, на каждом шаге называя вслух число в клетке."
+    },
+    "a_dokon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_dokon",
+      "matn": "Напишите цены на предметах: ребёнок — продавец, вы — покупатель, потом поменяйтесь."
+    },
+    "a_juftini_top": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_juftini_top",
+      "matn": "Разложите карточки рубашкой вверх, по очереди открывайте по две: одинаковые — забираете."
+    },
+    "a_uchdi": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_uchdi",
+      "matn": "На «Птица летит!» ребёнок поднимает руки, на «Корова летит!» — не поднимает."
+    },
+    "a_saralash": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_saralash",
+      "matn": "Сначала сортируйте карточки по цвету, потом смените правило: «Теперь по форме!»"
+    },
+    "a_topishmoq": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_topishmoq",
+      "matn": "Загадайте простую загадку про животных; пусть ребёнок объяснит свой ответ."
+    },
+    "a_tez_aytish": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_tez_aytish",
+      "matn": "Короткую скороговорку сначала скажите медленно, потом постепенно ускоряйтесь; за ошибки не ругайте."
+    },
+    "a_hikoya": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_hikoya",
+      "matn": "Начните: «Однажды маленький зайчик…» — а следующую фразу пусть добавит ребёнок."
+    },
+    "a_tajriba": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_tajriba",
+      "matn": "Пусть ребёнок угадает: «Утонет или поплывёт?» — и проверит в воде рядом с вами.",
+      "rasm": "suv"
+    },
+    "a_tangram": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_tangram",
+      "matn": "Сложите из танграма фигуру по образцу: дом, кошку или лодку."
+    },
+    "a_xarita": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_xarita",
+      "matn": "Нарисуйте вместе карту комнаты, спрячьте сокровище и отметьте его на карте крестиком — пусть ребёнок найдёт."
+    },
+    "a_stol_oyini": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_stol_oyini",
+      "matn": "Играйте в шашки или домино; если ребёнок проигрывает, назовите чувство: «Тебе досадно, понимаю»."
+    },
+    "a_kundalik": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kundalik",
+      "matn": "Вечером пусть ребёнок нарисует одно событие дня и подпишет под ним одно предложение.",
+      "rasm": "daftar"
+    },
+    "a_navbat_oqish": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_navbat_oqish",
+      "matn": "Одну страницу книги читаете вы, следующую — ребёнок; на трудном слове подождите 3–5 секунд.",
+      "rasm": "kitob"
+    },
+    "a_vaqt": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_vaqt",
+      "matn": "Составьте распорядок дня в картинках и употребляйте в речи слова «вчера», «сегодня», «завтра».",
+      "rasm": "soat"
+    },
+    "a_zar_hisob": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_zar_hisob",
+      "matn": "Бросьте два кубика и сложите числа; у кого больше — получает одно очко."
+    },
+    "a_sakrab_sanash": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_sakrab_sanash",
+      "matn": "Считайте по 2 на каждый прыжок (2, 4, 6…), потом по 5 с хлопками."
+    },
+    "q_termometr": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_termometr",
+      "matn": "Дайте чувствам цвета: зелёный — спокойствие, жёлтый — нервозность, красный — сильная злость; спрашивайте: «Где сейчас твой термометр?»",
+      "rasm": "yurak"
+    },
+    "q_tinch_burchak": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch_burchak",
+      "matn": "Устройте в тихом углу место для успокоения с подушкой и игрушкой; это не место наказания.",
+      "rasm": "yostiq"
+    },
+    "q_qizil_yashil": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_qizil_yashil",
+      "matn": "На «Зелёный!» ребёнок идёт или бежит, на «Красный!» — останавливается."
+    },
+    "q_dim_dim": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_dim_dim",
+      "matn": "Все молчат и не смеются; скорчите смешную рожицу — кто засмеётся первым, выбывает."
+    },
+    "q_qayta_hikoya": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_qayta_hikoya",
+      "matn": "В спокойную минуту пусть ребёнок сам расскажет о случившемся; назовите чувства, завершите хорошим финалом."
+    },
+    "q_qorquv_zina": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_qorquv_zina",
+      "matn": "Назовите страх вместе и нарисуйте «лесенку», начиная с самого лёгкого шага; не заставляйте."
+    },
+    "q_yutuq_daftar": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_yutuq_daftar",
+      "matn": "Запишите сегодня в тетрадь старания ребёнка: не результат, а усилия и способ.",
+      "rasm": "daftar"
+    },
+    "q_xato_dost": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_xato_dost",
+      "matn": "За ужином каждый называет одну сегодняшнюю ошибку и урок из неё; начните с себя."
+    },
+    "q_kutish": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_kutish",
+      "matn": "Скажите ребёнку: «Ждём, пока песок пересыплется, потом возьмёшь» — и похвалите, если получится.",
+      "rasm": "qum-soat"
+    },
+    "j_uy_yumush": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_uy_yumush",
+      "matn": "В 4–5 лет поручайте собирать игрушки, в 6–8 — поливать цветы; важно старание, не идеальность."
+    },
+    "j_rolli_reja": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_rolli_reja",
+      "matn": "Перед ролевой игрой пусть ребёнок нарисует или расскажет план: кто кем будет, что будете делать."
+    },
+    "j_muammo_yech": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_muammo_yech",
+      "matn": "В спокойное время назовите проблему, спросите мнение ребёнка и найдите решение, подходящее вам обоим."
+    },
+    "j_bekinmachoq": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_bekinmachoq",
+      "matn": "Один считает до 10, остальные прячутся; в холодильник, сундук, багажник машины прятаться нельзя."
+    },
+    "j_kozbog": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_kozbog",
+      "matn": "В комнате без препятствий завяжите одному ребёнку глаза платком; пусть найдёт кого-нибудь по хлопкам.",
+      "rasm": "romol"
+    },
+    "j_qoshilish": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_qoshilish",
+      "matn": "Потренируйтесь с куклами: сначала понаблюдать, потом спросить: «Можно мне тоже поиграть?»",
+      "rasm": "qogirchoq"
+    },
+    "j_mehmon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_mehmon",
+      "matn": "Ребёнок — хозяин, куклы — гости: пусть поздоровается и подаст чай со словом «пожалуйста».",
+      "rasm": "piyola"
+    },
+    "j_tejash": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_tejash",
+      "matn": "Дайте ребёнку немного денег — пусть разделит их на три банки: «потратить», «накопить», «помочь»."
+    },
+    "j_maktab_oyini": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_maktab_oyini",
+      "matn": "Будьте по очереди учителем и учеником; в игре потренируйтесь поднимать руку, чтобы спросить.",
+      "rasm": "daftar"
+    },
+    "j_oila_kengash": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_oila_kengash",
+      "matn": "Соберитесь всей семьёй: пусть каждый выскажется по одному вопросу, а правило запишите вместе."
+    },
+    "j_yordam_qilish": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_yordam_qilish",
+      "matn": "Запланируйте с ребёнком маленькое доброе дело: позвонить бабушке с дедушкой, помочь соседу или подарить рисунок.",
+      "rasm": "yurak"
+    },
+    "m_avtokreslo": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_avtokreslo",
+      "matn": "Возите ребёнка в автокресле по росту и весу; до 13 лет — только на заднем сиденье.",
+      "rasm": "mashina"
+    },
+    "m_suv": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_suv",
+      "matn": "У пруда, арыка, канала всегда следите за ребёнком; воду из вёдер и тазов сразу выливайте.",
+      "rasm": "suv"
+    },
+    "m_yol": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_yol",
+      "matn": "Переходите дорогу с ребёнком только за руку; вместе изучайте светофор и пешеходный переход."
+    },
+    "m_tana_xavfsiz": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_tana_xavfsiz",
+      "matn": "Расскажите ребёнку правило интимных мест: без разрешения никто не смотрит и не трогает."
+    },
+    "m_ism_raqam": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_ism_raqam",
+      "matn": "Выучите с ребёнком в виде песенки его полное имя, имена родителей и номер телефона."
+    },
+    "m_maktab_uyqu": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_maktab_uyqu",
+      "matn": "С 6 лет — сон 9–12 часов в сутки, и в выходные — отбой в обычное время.",
+      "rasm": "oy"
+    },
+    "m_faol60": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_faol60",
+      "matn": "Ежедневно в среднем не менее 60 минут бега, игр или велосипеда; прерывайте долгое сидение."
+    },
+    "m_ochiq_havo": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_ochiq_havo",
+      "matn": "Пусть ребёнок каждый день играет на свежем воздухе не менее 1–2 часов."
+    },
+    "m_skrining2": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_skrining2",
+      "matn": "В 3–5 лет ежегодно проверяйте зрение; в 4, 5, 6 и 8 лет — и слух."
+    },
+    "m_media_reja": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_media_reja",
+      "matn": "Определите места без экранов: спальня и обеденный стол; пусть и взрослые соблюдают.",
+      "rasm": "ekran"
+    },
+    "m_onlayn": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_onlayn",
+      "matn": "Планшетом и телефоном пользуются в общей комнате; ребёнок не отправляет незнакомцам имя, адрес, школу, фото.",
+      "rasm": "ekran"
+    },
+    "m_ichimlik": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: m_ichimlik",
+      "matn": "При жажде давайте воду, к еде — молоко; газированные и сладкие напитки дома не держите.",
+      "rasm": "suv"
+    }
+  }
+}

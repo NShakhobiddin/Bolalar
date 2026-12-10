@@ -154,9 +154,11 @@ Bazadagi har xil `svetofor.<rang>.harakat` matni uchun bitta yozuv. `manba_matn`
 | `ru/baza/mashgulotlar.json` | `nomi, maqsad, materiallar, qadamlar, xavfsizlik, osonroq, qiyinroq` |
 | `ru/baza/afsonalar.json` | `afsona, haqiqat` |
 | `ru/baza/muammolar.json` | `nomi, izoh, qachon_shifokorga` |
+| `ru/baza/manbalar.json` | `{ "S01": "…" }`: manba nomi (inglizcha sarlavha oʻzgarmaydi) |
 
 - `natijalar.json` da `manba_matn` oʻzbekcha asl matn boʻlib qoladi (ilova natijani shu bilan topadi), faqat `matn` ruscha.
 - `savollar.json` da `sinonimlar` ruscha qidiruv soʻzlari. Qidiruv ruscha soʻz oxirini kesib solishtiradi («температуры» → «температур»).
+- Yigʻishda raqamlar oraligʻidagi tiredan keyin koʻrinmas U+2060 qoʻyiladi: «1–2» satr oxirida boʻlinmaydi. Manba fayllarga yozilmaydi.
 - Tekshiruv ruschada ham shu chegaralar, raqamlar va yoʻnaltirish («врач», «педиатр», «психолог», «логопед», «скорая») bilan ishlaydi. Til toʻliq boʻlmasa (bitta fayl yetishmasa), ilovada yoqilmaydi.
 
 ### Interfeys: oʻrin belgilari va koʻplik

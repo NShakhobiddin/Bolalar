@@ -70,7 +70,7 @@ export function BolaShakli({ boshlangich, tugmaMatni, saqla, children }: Props) 
         <legend className="maydon-nom">{t('bola.sana')}</legend>
         <div className="sana-qator">
           <select className="kiritish tanlov" aria-label={t('bola.kun')} value={kun} onChange={(e) => setKun(e.target.value)}>
-            <option value="">{t('bola.kun')}</option>
+            {!kun && <option value="">{t('bola.kun')}</option>}
             {Array.from({ length: kunlarSoni }, (_, i) => (
               <option key={i + 1} value={i + 1}>
                 {i + 1}
@@ -78,7 +78,7 @@ export function BolaShakli({ boshlangich, tugmaMatni, saqla, children }: Props) 
             ))}
           </select>
           <select className="kiritish tanlov" aria-label={t('bola.oy')} value={oy} onChange={(e) => setOy(e.target.value)}>
-            <option value="">{t('bola.oy')}</option>
+            {!oy && <option value="">{t('bola.oy')}</option>}
             {oylar.map((nom, i) => (
               <option key={nom} value={i + 1}>
                 {nom}
@@ -86,7 +86,7 @@ export function BolaShakli({ boshlangich, tugmaMatni, saqla, children }: Props) 
             ))}
           </select>
           <select className="kiritish tanlov" aria-label={t('bola.yil')} value={yil} onChange={(e) => setYil(e.target.value)}>
-            <option value="">{t('bola.yil')}</option>
+            {!yil && <option value="">{t('bola.yil')}</option>}
             {yillar.map((y) => (
               <option key={y} value={y}>
                 {y}

@@ -1,0 +1,152 @@
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "f_erkalash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_erkalash",
+   "matn": "Малыш не избалуется, если много носить его на руках. Обнимайте чаще — это даёт чувство безопасности.",
+   "rasm": "yurak"
+  },
+  "f_qorinuyqu": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_qorinuyqu",
+   "matn": "Каждый сон — только на спине. На животе — только когда малыш не спит и под присмотром.",
+   "rasm": "oy"
+  },
+  "f_peshona": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_peshona",
+   "matn": "Определять температуру на ощупь рукой неточно. Пользуйтесь термометром.",
+   "rasm": "termometr"
+  },
+  "f_sakrash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_sakrash",
+   "matn": "Скачки «Wonder Weeks» научно не подтверждены. Каждый ребёнок развивается в своём темпе."
+  },
+  "f_ekrannutq": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_ekrannutq",
+   "matn": "Ребёнок учится речи вживую, не с экрана. До 18 месяцев экран не рекомендуется (кроме видеозвонков).",
+   "rasm": "ekran"
+  },
+  "f_ekrantinch": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_ekrantinch",
+   "matn": "Пусть экран не будет единственным способом успокоить ребёнка. Научите его другим способам успокаиваться.",
+   "rasm": "ekran"
+  },
+  "f_tishisitma": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tishisitma",
+   "matn": "Прорезывание зубов не вызывает температуры выше 38,3°C. Высокая температура — по другой причине.",
+   "rasm": "termometr"
+  },
+  "f_kahrabo": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kahrabo",
+   "matn": "Польза янтарных бус от боли при прорезывании зубов не доказана, а риск удушья есть."
+  },
+  "f_emakla": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_emakla",
+   "matn": "Не ползать — тоже норма: в исследовании ВОЗ 4,3% здоровых детей не ползали вовсе."
+  },
+  "f_yurgich": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_yurgich",
+   "matn": "Не используйте ходунки: лучше безопасно тренировать ходьбу с игрушкой-каталкой, которую толкают перед собой."
+  },
+  "f_ikkitil": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_ikkitil",
+   "matn": "Двуязычие не задерживает речь. Главное — чтобы ребёнок слышал на каждом языке достаточный объём качественной речи."
+  },
+  "f_kutish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kutish",
+   "matn": "Не ждите, что «сам заговорит». Если навыка нет — поговорите с врачом."
+  },
+  "f_sharbat": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_sharbat",
+   "matn": "Давайте ребёнку воду или обычное молоко, а сок — как можно меньше.",
+   "rasm": "suv"
+  },
+  "f_tantrum": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tantrum",
+   "matn": "Вспышки гнева у ребёнка — не признак плохого воспитания. В 1–3 года это обычное явление.",
+   "rasm": "bulut-jahl"
+  },
+  "f_hojatyosh": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_hojatyosh",
+   "matn": "Важен не возраст, а признаки готовности к горшку. Возраст начала в разных культурах разный."
+  },
+  "f_doman": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_doman",
+   "matn": "В исследовании карточки и видео не научили малышей читать. Лучшее — живой разговор и совместные книжки.",
+   "rasm": "kitob"
+  },
+  "f_babyvideo": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_babyvideo",
+   "matn": "В исследовании малыши не выучили слова по видео. До 18 месяцев экран не рекомендуется.",
+   "rasm": "ekran"
+  },
+  "f_mozart": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_mozart",
+   "matn": "Анализ десятков исследований показал: «эффекта Моцарта» нет. Музыка — радость сама по себе, не ради IQ.",
+   "rasm": "musiqa"
+  },
+  "f_uslub": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_uslub",
+   "matn": "Правильно построенных экспериментов, подтверждающих «стили обучения», не найдено. Всем детям полезно сочетать разные способы."
+  },
+  "f_shakar": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_shakar",
+   "matn": "Исследования не нашли влияния сахара на поведение или внимание. Но вредит зубам и весу — ограничивайте.",
+   "rasm": "shirinlik"
+  },
+  "f_urish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_urish",
+   "matn": "Исследования не нашли пользы шлепков, но нашли связь с вредными последствиями. AAP шлепки не рекомендует."
+  },
+  "f_erta_oqish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_erta_oqish",
+   "matn": "Начавшие читать в 5 и 7 лет сравнялись около 10–11 лет. Не заставляйте, читайте вслух.",
+   "rasm": "kitob"
+  },
+  "f_chapaqay": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_chapaqay",
+   "matn": "Леворукость — норма: таких людей около 10%. Переучивать насильно бесполезно, поддержите руку, которую выбирает ребёнок."
+  },
+  "f_shaxmat": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_shaxmat",
+   "matn": "В качественных исследованиях эффект музыки и шахмат на IQ очень мал или нулевой. Они самоценны.",
+   "rasm": "musiqa"
+  },
+  "f_marshmallou": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_marshmallou",
+   "matn": "В большом исследовании связь зефирного теста с будущим оказалась гораздо слабее прежней. Самоконтролю можно научить.",
+   "rasm": "shirinlik"
+  },
+  "f_aqlli": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_aqlli",
+   "matn": "Исследование: похвала за ум после трудной задачи снижала мотивацию и результат. Хвалите конкретно: старание, способ."
+  },
+  "f_osish_tafakkuri": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_osish_tafakkuri",
+   "matn": "Эффект уроков «мышления роста» слабый, в качественных исследованиях — почти нулевой. Хвалить старание всё равно полезно."
+  },
+  "f_duduq": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_duduq",
+   "matn": "Заикание не вызывают воспитание, одно пугающее событие или подражание. А волнение может затруднять речь."
+  },
+  "f_yolgonchi": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_yolgonchi",
+   "matn": "Ложь у маленьких детей — обычный признак развития мышления. В среде суровых наказаний дети лгали чаще."
+  },
+  "f_enurez": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_enurez",
+   "matn": "Ночное недержание — не нарочно: в 5 лет оно у каждого 6-го ребёнка. Наказание не помогает."
+  },
+  "f_tik": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tik",
+   "matn": "Тики непроизвольны; внимание и замечания часто их усиливают. Большинство временных тиков проходят сами."
+  },
+  "f_ikkitil_aql": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_ikkitil_aql",
+   "matn": "Данные об умственном преимуществе двуязычия спорны. Второй язык — богатство, но не обещание высокого IQ."
+  },
+  "f_obro": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_obro",
+   "matn": "Даже совет известного врача оказался ошибочным. Сверяйте любой совет с доказательствами и официальными рекомендациями."
+  }
+ }
+}
