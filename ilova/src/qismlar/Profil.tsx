@@ -6,6 +6,7 @@ import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { BolaShakli } from './BolaShakli'
 import { QalqonBelgisi, QongiroqBelgisi, SavatBelgisi, TilBelgisi, XatBelgisi } from './Belgilar'
+import { Logo } from './Logo'
 import { Varaqa } from './Varaqa'
 
 interface Props {
@@ -140,7 +141,10 @@ export function Profil({ yopish, yangila, ochirildi }: Props) {
         </button>
       </div>
 
-      <p className="versiya">{t('profil.versiya', { v: VERSIYA })}</p>
+      <div className="haqida">
+        <Logo />
+        <p className="versiya">{t('profil.versiya', { v: VERSIYA })}</p>
+      </div>
     </Varaqa>
   )
 }

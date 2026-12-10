@@ -96,31 +96,34 @@ Egasi koʻrsatgan shablonlardan tamoyillar olingan: maskotli bosh ekran, pastel 
 
 ## Logo va nom
 
-**Qaror (2026-12-10): nom Polaponim, belgi «Yuz».** Yozuv shakli hali tanlanmagan.
+**Qaror (2026-12-10): nom Polaponim, belgi «Yuz», yozuv kichik harfda, i ning nuqtasi sariq.** Koʻrinishi: `dizayn/ekranlar/polaponim-logo.png` (2-variant).
 
 | Fayl (`dizayn/logo/`) | Nima |
 |---|---|
-| `polaponim-belgi.svg` | Belgi: tuxum poʻchogʻidagi polapon yuzi, 200x200 |
+| `polaponim-belgi.svg` | Belgi: tuxum poʻchogʻidagi polapon yuzi, 200x200. Manba fayl |
+| `polaponim-logo.svg` | Yotiq logo: belgi + «polaponim» |
+| `polaponim-logo-tun.svg` | Shuning oʻzi, qorongʻi fon uchun (harflar #F4EFE7) |
+| `polaponim-logo-tik.svg` | Tik logo: belgi yozuv ustida |
+| `polaponim-yozuv.svg` | Faqat yozuv |
 | `polaponim-avatar.svg`, `.png` | Telegram avatari, 640x640, Quyosh-och fonda; doira qilib kesilganda belgi toʻliq sigʻadi |
-| `polaponim-logo-1.svg` | Belgi + «Polaponim» |
-| `polaponim-logo-2.svg` | Belgi + «polaponim», i harfining nuqtasi sariq |
-| `polaponim-logo-3.svg` | «Polaponim», birinchi «o» oʻrnida belgi |
-| `polaponim-yozuv-1.svg`, `-2.svg` | Faqat yozuv |
+| `prototiplar/` | Tanlanmagan belgilar (qoralama, ishlatilmaydi) |
 
 - Harflar Nunito 900 dan konturga aylantirilgan (shrift kerak emas). Qayta yasash: `python3 skriptlar/logo.py`.
-- Tungi fonda harflar Tun rangida (#F4EFE7); belgi och doira ichida turadi yoki oʻz ranglari bilan qoladi.
+- Logo qoʻlda qayta chizilmaydi va shrift bilan terilmaydi: faqat shu fayllar ishlatiladi.
+- Matn ichida nom bosh harf bilan yoziladi: «Polaponim». Kichik harf faqat logoda.
+- Ilovada: kirish ekranida yozuv (34px), profil pastida yotiq logo (40px). Harflar rangi mavzuga ergashadi, belgi va sariq nuqta oʻzgarmaydi (`ilova/src/qismlar/Logo.tsx`).
 - Belgi atrofida kamida belgi enining 1/4 qismicha boʻsh joy.
 - Belgi vaqtinchalik polapon rasmidan chizilgan; rasmiy maskot kelsa, qayta chiziladi.
 - Bot manzili (username) va tovar belgisi boʻshligi tekshirilmagan.
 
 Koʻrib chiqilgan variantlar (hammasi qoralama):
 
-**1-tur (2026-12-10), hozirgi uslubda.** Rasmlar: `dizayn/ekranlar/logo-prototiplar.png`, `dizayn/ekranlar/nom-prototiplar.png`. Belgilar fayli: `dizayn/logo/prototip-*.svg` (200x200, 5px Siyoh kontur, faqat tokendagi ranglar).
+**1-tur (2026-12-10), hozirgi uslubda.** Rasmlar: `dizayn/ekranlar/logo-prototiplar.png`, `dizayn/ekranlar/nom-prototiplar.png`. Belgilar fayli: `dizayn/logo/prototiplar/` (200x200, 5px Siyoh kontur, faqat tokendagi ranglar).
 
 - Logo belgisi (Telegram avatari va ilova belgisi uchun): A · Yuz (tavsiya), B · Tong, C · Bagʻir, D · Suhbat, E · Qadamlar, F · Gul.
 - Nom: Polapon Olami (hozirgi, tavsiya), Polapon Bugun, Polapon Qadam, Polaponim, Tetapoya, Oyijon.
 - Bot manzili (username) va tovar belgisi boʻshligi hech bir nom uchun tekshirilmagan.
 
-**2-tur (2026-12-10): polaponga bogʻlanmagan variantlar.** Egasi: nom va logo Polaponga aloqador boʻlishi shart emas. Rasm: `dizayn/ekranlar/logo-nom-prototiplar-2.png`. Har biri nom va belgi jufti: Aylanay (tavsiya), Dilband, Nihol, Tetapoya, Ilk, Birga; zaxira nomlar: Tetik, Tong, Navnihol, Oyijon. Belgilar: `dizayn/logo/prototip-{aylanay,dilband,nihol,tetapoya,ilk,birga}.svg`. Yozuv Nunito da terilgan; tanlangan variant uchun harflar alohida chiziladi. Polaponsiz nom tanlansa, ilova nomi va hujjatlar almashadi; ilova ichidagi qahramon haqida alohida qaror kerak.
+**2-tur (2026-12-10): polaponga bogʻlanmagan variantlar.** Egasi: nom va logo Polaponga aloqador boʻlishi shart emas. Rasm: `dizayn/ekranlar/logo-nom-prototiplar-2.png`. Har biri nom va belgi jufti: Aylanay (tavsiya), Dilband, Nihol, Tetapoya, Ilk, Birga; zaxira nomlar: Tetik, Tong, Navnihol, Oyijon. Belgilar: `dizayn/logo/prototiplar/`. Yozuv Nunito da terilgan; tanlangan variant uchun harflar alohida chiziladi. Polaponsiz nom tanlansa, ilova nomi va hujjatlar almashadi; ilova ichidagi qahramon haqida alohida qaror kerak.
 
 **Avvalgi qoralama.** `dizayn/ekranlar/logo-va-nom.png`: A · Bagʻir, B · Gul, C · Tuxum-olam (3D olam konsepsiyasi uchun chizilgan, u rad etilgan).

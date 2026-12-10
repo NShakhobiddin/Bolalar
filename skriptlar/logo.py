@@ -1,5 +1,6 @@
-"""Polaponim logosi: belgi (dizayn/logo/prototip-yuz.svg) va Nunito 900 harflaridan
+"""Polaponim logosi: belgi (dizayn/logo/polaponim-belgi.svg) va Nunito 900 harflaridan
 yozuvli logo fayllarini yasaydi. Harflar konturga aylantiriladi, shrift kerak boʻlmaydi.
+Belgi fayli manba hisoblanadi: skript uni oʻzgartirmaydi.
 
     pip install fonttools brotli
     python3 skriptlar/logo.py
@@ -30,7 +31,7 @@ M = OLCHAM / font["head"].unitsPerEm
 X_BALANDLIK = font["OS/2"].sxHeight * M
 BOSH_BALANDLIK = font["OS/2"].sCapHeight * M
 
-belgi_ichi = re.search(r"<svg[^>]*>(.*)</svg>", (LOGO / "prototip-yuz.svg").read_text(encoding="utf-8"), re.S).group(1)
+belgi_ichi = re.search(r"<svg[^>]*>(.*)</svg>", (LOGO / "polaponim-belgi.svg").read_text(encoding="utf-8"), re.S).group(1)
 # Belgining chegarasi (200 lik maydonda): tana doirasi va poʻchoq.
 BELGI = {"chap": 31.5, "ong": 168.5, "tepa": 17.0, "past": 182.5}
 
@@ -99,27 +100,28 @@ def svg(nomi, eni, boyi, ichi):
 CHET = 6.0
 TAGLIK = CHET + 84.0  # l harfining tepasi va poʻchoq sigʻadi
 BOYI = TAGLIK + 26.0 + CHET  # p harfining dumi
+MATN = "polaponim"  # kichik harf, i ning nuqtasi sariq (egasi tanlagan, 2026-12-10)
+TUN_HARF = "#F4EFE7"
 
-# 1 · Oddiy: belgi + «Polaponim»
-# 2 · Kichik harf, sariq nuqta: belgi + «polaponim»
-for raqam, matn, sariq in ((1, "Polaponim", False), (2, "polaponim", True)):
-    m = 104.0 / (BELGI["past"] - BELGI["tepa"])
-    belgi_eni = (BELGI["ong"] - BELGI["chap"]) * m
-    b = belgi(CHET - BELGI["chap"] * m, TAGLIK + 14.0 - BELGI["past"] * m, m)
-    y, oxiri = yozuv(matn, CHET + belgi_eni + 16.0, TAGLIK, sariq)
-    svg(f"polaponim-logo-{raqam}.svg", oxiri + CHET, BOYI, b + y)
-    y, oxiri = yozuv(matn, CHET, TAGLIK, sariq)
-    svg(f"polaponim-yozuv-{raqam}.svg", oxiri + CHET, BOYI, y)
+# Yotiq logo: belgi + yozuv
+m = 104.0 / (BELGI["past"] - BELGI["tepa"])
+belgi_eni = (BELGI["ong"] - BELGI["chap"]) * m
+b = belgi(CHET - BELGI["chap"] * m, TAGLIK + 14.0 - BELGI["past"] * m, m)
+y, oxiri = yozuv(MATN, CHET + belgi_eni + 16.0, TAGLIK, True)
+svg("polaponim-logo.svg", oxiri + CHET, BOYI, b + y)
+svg("polaponim-logo-tun.svg", oxiri + CHET, BOYI, b + y.replace(f'fill="{SIYOH}" d=', f'fill="{TUN_HARF}" d='))
 
-# 3 · Polapon harf oʻrnida: «P», belgi, «laponim»
-m = X_BALANDLIK * 1.16 / (BELGI["ong"] - BELGI["chap"])
-y1, x = yozuv("P", CHET, TAGLIK)
-x += 2.0
-b = belgi(x - BELGI["chap"] * m, TAGLIK + 1.2 - BELGI["past"] * m, m)
-x += (BELGI["ong"] - BELGI["chap"]) * m + 3.0
-y2, oxiri = yozuv("laponim", x, TAGLIK)
-svg("polaponim-logo-3.svg", oxiri + CHET, BOYI, y1 + b + y2)
+# Faqat yozuv
+y, oxiri = yozuv(MATN, CHET, TAGLIK, True)
+svg("polaponim-yozuv.svg", oxiri + CHET, BOYI, y)
+yozuv_eni = oxiri + CHET
 
-# Belgi va Telegram avatari (640x640; Telegram doira qilib kesadi)
-(LOGO / "polaponim-belgi.svg").write_text((LOGO / "prototip-yuz.svg").read_text(encoding="utf-8"), encoding="utf-8")
+# Tik logo: belgi yozuv ustida
+m = 150.0 / (BELGI["past"] - BELGI["tepa"])
+belgi_eni = (BELGI["ong"] - BELGI["chap"]) * m
+b = belgi(yozuv_eni / 2 - (BELGI["chap"] + BELGI["ong"]) / 2 * m, CHET - BELGI["tepa"] * m, m)
+y, _ = yozuv(MATN, CHET, CHET + 150.0 + 6.0 + 84.0, True)
+svg("polaponim-logo-tik.svg", yozuv_eni, CHET + 150.0 + 6.0 + 84.0 + 26.0 + CHET, b + y)
+
+# Telegram avatari (640x640; Telegram doira qilib kesadi)
 svg("polaponim-avatar.svg", 640, 640, f'<rect width="640" height="640" fill="{QUYOSH_OCH}"/>' + belgi(320 - 100 * 2.7, 320 - 100 * 2.7, 2.7))

@@ -1682,11 +1682,62 @@ img {
   opacity: 0.45;
 }
 
+.haqida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 6px;
+}
+
 .versiya {
   color: var(--kulrang);
   font-size: 13px;
   font-weight: 700;
   text-align: center;
+}
+
+/* ---------- Logo (dizayn/logo fayllari, oʻzgarishsiz) ---------- */
+
+.logo {
+  display: block;
+  flex: none;
+}
+
+.logo svg {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+/* Harflar rangi mavzuga ergashadi; belgi va sariq nuqta oʻz rangida qoladi. */
+.logo .yozuv {
+  fill: var(--tun);
+}
+
+.logo-yozuv {
+  height: 34px;
+}
+
+.logo-toliq {
+  height: 40px;
+}
+
+/* Past ekranda kirish tugmasi surmasdan koʻrinsin: rasm va logo kichrayadi. */
+@media (max-height: 700px) {
+  .kirish {
+    gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 18px;
+  }
+
+  .kirish-rasm {
+    min-height: 110px;
+  }
+
+  .kirish .logo-yozuv {
+    height: 28px;
+  }
 }
 
 /* ---------- Yuklanish va xato ---------- */

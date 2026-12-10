@@ -13,6 +13,7 @@ Ilova maʼlumotni nusxalamaydi, repozitoriydan toʻgʻridan-toʻgʻri oʻqiydi:
 | Ranglar, kontur, shrift nomi | `../dizayn/tokens.css` (tungi rejim ham shu yerda) |
 | Nunito shrifti | `@fontsource/nunito` (ilova ichida, Google Fonts siz) |
 | ʻ va ʼ belgilari | `../dizayn/shrift/tutuq.css` («Polapon Tutuq») |
+| Logo | `../dizayn/logo/polaponim-*.svg` (`src/qismlar/Logo.tsx`) |
 
 ## Ishga tushirish
 

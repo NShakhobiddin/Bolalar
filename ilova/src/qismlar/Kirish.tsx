@@ -5,6 +5,7 @@ import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { BolaShakli, type BolaMalumoti } from './BolaShakli'
 import { KitobBelgisi, QalqonBelgisi, ShifokorBelgisi } from './Belgilar'
+import { Logo } from './Logo'
 import { Rasm } from './Rasm'
 
 /** Birinchi ochilish: ogohlantirish (F2), keyin bola maʼlumoti (F3). */
@@ -20,6 +21,7 @@ export function Kirish({ tayyor }: { tayyor(m: BolaMalumoti): void }) {
   if (qadam === 1) {
     return (
       <main className="kirish">
+        <Logo tur="yozuv" />
         <div className="kirish-rasm">
           <div className="sahna">
             <Rasm sahna={yolgizPolapon()} />
