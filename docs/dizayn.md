@@ -96,7 +96,13 @@ Egasi koʻrsatgan shablonlardan tamoyillar olingan: maskotli bosh ekran, pastel 
 
 ## Logo va nom
 
-Rasm: `dizayn/ekranlar/logo-va-nom.png`.
+Hali tanlanmagan; egasi qaror qiladi. Hammasi qoralama, yakuniy logo emas.
 
-- Nom: Polapon Olami (tavsiya). Zaxira: Tetapoya, Oyijon.
-- Logo belgisi: A · Bagʻir (tavsiya), B · Gul, C · Tuxum-olam. Bular qoralama gʻoyalar, yakuniy logo emas.
+**Yangi prototiplar (2026-12-10), hozirgi uslubda.** Rasmlar: `dizayn/ekranlar/logo-prototiplar.png`, `dizayn/ekranlar/nom-prototiplar.png`. Belgilar fayli: `dizayn/logo/prototip-*.svg` (200x200, 5px Siyoh kontur, faqat tokendagi ranglar).
+
+- Logo belgisi (Telegram avatari va ilova belgisi uchun): A · Yuz (tavsiya), B · Tong, C · Bagʻir, D · Suhbat, E · Qadamlar, F · Gul.
+- Nom: Polapon Olami (hozirgi, tavsiya), Polapon Bugun, Polapon Qadam, Polaponim, Tetapoya, Oyijon.
+- Yozuvli logoda «polapon» soʻzi terilmaydi: belgi yoniga rasmiy Polapon logosi fayli qoʻyiladi. Fayl kelguncha ilovada logo joyi boʻsh.
+- Bot manzili (username) va tovar belgisi boʻshligi hech bir nom uchun tekshirilmagan.
+
+**Avvalgi qoralama.** `dizayn/ekranlar/logo-va-nom.png`: A · Bagʻir, B · Gul, C · Tuxum-olam (3D olam konsepsiyasi uchun chizilgan, u rad etilgan).
