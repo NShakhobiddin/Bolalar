@@ -27,12 +27,32 @@ export function yoshgaMos(tashvishlar: Tashvish[], oy: number): Tashvish[] {
   return tashvishlar.filter((t) => t.yosh[0] <= oy && oy <= t.yosh[1])
 }
 
+/** Ruscha soʻz oxirlari, uzunidan qisqasiga. */
+const RUS_OXIRLARI = [
+  'иями', 'ями', 'ами', 'ого', 'его', 'ому', 'ему', 'ыми', 'ими', 'ешь', 'ишь', 'ет', 'ит', 'ут', 'ют', 'ат', 'ят',
+  'ая', 'яя', 'ое', 'ее', 'ые', 'ие', 'ый', 'ий', 'ой', 'ей', 'ом', 'ем', 'ах', 'ях', 'ов', 'ев',
+  'ь', 'а', 'я', 'о', 'е', 'ы', 'и', 'у', 'ю', 'й',
+]
+
+/**
+ * Ruscha soʻrov soʻzining oʻzagi: «температуры» → «температур», «просыпается» → «просыпа».
+ * Sinonimlarda soʻz boshqa qoʻshimcha bilan yozilgan boʻlsa ham topilsin. Faqat kirill soʻzga,
+ * oʻzak kamida 4 harf qoladi. Oʻzbekcha soʻz oʻzgarmaydi.
+ */
+export function ruschaOzak(soz: string): string {
+  if (!/^[а-я]+$/.test(soz) || soz.length < 5) return soz
+  let ozak = soz.replace(/(ся|сь)$/, '')
+  const oxir = RUS_OXIRLARI.find((o) => ozak.endsWith(o) && ozak.length - o.length >= 4)
+  if (oxir) ozak = ozak.slice(0, -oxir.length)
+  return ozak
+}
+
 /**
  * Soʻrov soʻzlarining har biri yorliq, sinonim yoki bazadagi nomda uchrasa, tashvish topiladi.
  * Yorliqdagi moslik oldinda turadi.
  */
 export function qidir(tashvishlar: Tashvish[], sorov: string): Tashvish[] {
-  const sozlar = tenglashtir(sorov).split(' ').filter(Boolean)
+  const sozlar = tenglashtir(sorov).split(' ').filter(Boolean).map(ruschaOzak)
   if (sozlar.length === 0) return []
   const natija: { t: Tashvish; ball: number }[] = []
   for (const t of tashvishlar) {

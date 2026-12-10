@@ -1,66 +1,114 @@
 [
  {
   "oy": 0,
-  "nom": "Yangi tugʻilgan"
+  "nom": {
+   "uz": "Yangi tugʻilgan",
+   "ru": "Новорождённый"
+  }
  },
  {
   "oy": 2,
-  "nom": "2 oy"
+  "nom": {
+   "uz": "2 oy",
+   "ru": "2 месяца"
+  }
  },
  {
   "oy": 4,
-  "nom": "4 oy"
+  "nom": {
+   "uz": "4 oy",
+   "ru": "4 месяца"
+  }
  },
  {
   "oy": 6,
-  "nom": "6 oy"
+  "nom": {
+   "uz": "6 oy",
+   "ru": "6 месяцев"
+  }
  },
  {
   "oy": 9,
-  "nom": "9 oy"
+  "nom": {
+   "uz": "9 oy",
+   "ru": "9 месяцев"
+  }
  },
  {
   "oy": 12,
-  "nom": "1 yosh"
+  "nom": {
+   "uz": "1 yosh",
+   "ru": "1 год"
+  }
  },
  {
   "oy": 15,
-  "nom": "15 oy"
+  "nom": {
+   "uz": "15 oy",
+   "ru": "15 месяцев"
+  }
  },
  {
   "oy": 18,
-  "nom": "1,5 yosh"
+  "nom": {
+   "uz": "1,5 yosh",
+   "ru": "1,5 года"
+  }
  },
  {
   "oy": 24,
-  "nom": "2 yosh"
+  "nom": {
+   "uz": "2 yosh",
+   "ru": "2 года"
+  }
  },
  {
   "oy": 30,
-  "nom": "2,5 yosh"
+  "nom": {
+   "uz": "2,5 yosh",
+   "ru": "2,5 года"
+  }
  },
  {
   "oy": 36,
-  "nom": "3 yosh"
+  "nom": {
+   "uz": "3 yosh",
+   "ru": "3 года"
+  }
  },
  {
   "oy": 48,
-  "nom": "4 yosh"
+  "nom": {
+   "uz": "4 yosh",
+   "ru": "4 года"
+  }
  },
  {
   "oy": 60,
-  "nom": "5 yosh"
+  "nom": {
+   "uz": "5 yosh",
+   "ru": "5 лет"
+  }
  },
  {
   "oy": 72,
-  "nom": "6 yosh"
+  "nom": {
+   "uz": "6 yosh",
+   "ru": "6 лет"
+  }
  },
  {
   "oy": 84,
-  "nom": "7 yosh"
+  "nom": {
+   "uz": "7 yosh",
+   "ru": "7 лет"
+  }
  },
  {
   "oy": 96,
-  "nom": "8 yosh"
+  "nom": {
+   "uz": "8 yosh",
+   "ru": "8 лет"
+  }
  }
 ]

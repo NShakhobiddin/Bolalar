@@ -1,0 +1,171 @@
+# Maxfiylik siyosati (qoralama)
+
+> **Qoralama.** Yurist hali koʻrmagan. Matn ilovaning hozirgi kodiga qarab yozilgan (2026-12-10):
+> `ilova/src/saqlash.ts`, `ilova/tgcloud/`. Kod oʻzgarsa, bu matn ham yangilanadi.
+> Pastda: yurist uchun savollar. Ilovaga va BotFather ga faqat yurist koʻrgandan keyin qoʻyiladi.
+
+Ikki til: [Oʻzbekcha](#ozbekcha) · [Русский](#русский)
+
+---
+
+## Oʻzbekcha
+
+**Polaponim: maxfiylik siyosati**
+Kuchga kirgan sana: ____ (yurist tasdiqlagach)
+
+Polaponim — 0–8 yoshli bola rivojlanishi boʻyicha kunlik maslahat beradigan Telegram ilovasi va bot.
+Biz imkon qadar kam maʼlumot olamiz va bola haqidagi maʼlumotni oʻz serverimizga yubormaymiz.
+
+### 1. Siz kiritadigan maʼlumot va u qayerda turadi
+
+| Maʼlumot | Qayerda | Kim koʻradi |
+|---|---|---|
+| Bola ismi (ixtiyoriy), tugʻilgan sanasi | Telegram CloudStorage — Telegram serverlarida, sizning Telegram hisobingizga bogʻlangan; nusxasi telefoningiz xotirasida | Faqat ilova, sizning telefoningizda. Bizning serverimizga yuborilmaydi |
+| «Oʻsish» javoblari («Ha / Hali yoʻq»), tekshirilgan sana | Xuddi shunday | Xuddi shunday |
+| Ilova tili, ogohlantirish koʻrilganmi | Xuddi shunday | Xuddi shunday |
+
+Ilova Telegramdan tashqarida (brauzerda, sayt orqali) ochilsa, bu maʼlumot faqat shu qurilma brauzerida saqlanadi.
+
+### 2. Bot va eslatma uchun serverda nima saqlanadi
+
+Kunlik eslatma ishlashi uchun Telegram Serverless bazasida bitta qator turadi:
+
+- Telegram ID raqamingiz;
+- tanlangan til;
+- eslatma yoqilganmi;
+- botga qoʻshilgan vaqt.
+
+Bu qatorda bola haqida hech narsa yoʻq. Bundan tashqari:
+
+- kuniga nechta eslatma yuborilgani — faqat umumiy son, kimga ekani yozilmaydi, 30 kundan keyin oʻchadi;
+- spamdan himoya uchun Telegram ID bir soatgacha vaqtinchalik xotirada turadi (eslatma tasdigʻi, xato xabarlari soni).
+
+### 3. «Xato haqida xabar»
+
+Siz yozgan matn, ilovadagi joy (masalan, qaysi karta) va til egasining Telegram chatiga yuboriladi.
+Ismingiz va Telegram ID ingiz qoʻshilmaydi. Xabar bizning bazamizda saqlanmaydi, lekin egasining
+Telegram chatida xabar sifatida qoladi. Xabarga bola haqida shaxsiy maʼlumot yozmang.
+
+### 4. Nima qilmaymiz
+
+- Analitika, reklama va kuzatuv vositalari yoʻq.
+- Telefon raqami, joylashuv, rasm, kontaktlar soʻralmaydi.
+- Maʼlumot sotilmaydi va boshqalarga berilmaydi.
+- Ilova tashxis qoʻymaydi va shifokor oʻrnini bosmaydi.
+
+### 5. Boshqa xizmatlar
+
+- **Telegram** ilova va bot ishlaydigan platforma; Telegram oʻz maxfiylik siyosati asosida ishlaydi.
+  Ilova ochilganda Telegram skripti (telegram.org) yuklanadi.
+- **GitHub Pages** saytni joylaydi; GitHub server jurnallarida IP manzil boʻlishi mumkin.
+- «Manbalar» havolasini bossangiz, tashqi sayt ochiladi va oʻsha saytning qoidalari amal qiladi.
+- Shriftlar va matnlar ilovaning oʻzida, boshqa saytdan yuklanmaydi.
+
+### 6. Maʼlumotni oʻchirish
+
+- **Profil → «Maʼlumotlarimni oʻchirish»**: bola maʼlumoti va barcha javoblar Telegram CloudStorage dan
+  va telefondan oʻchadi, serverdagi qator ham oʻchadi.
+- **/stop** buyrugʻi: eslatma toʻxtaydi (qator qoladi: til va «eslatma oʻchiq»).
+- **Botni bloklash**: serverdagi qator avtomatik oʻchadi.
+
+### 7. Bolalar haqida
+
+Ilova ota-onalar uchun. Bola maʼlumotini ota-ona kiritadi va uni istalgan vaqtda oʻchira oladi.
+Ism majburiy emas: istasangiz, laqab yozing yoki boʻsh qoldiring.
+
+### 8. Oʻzgarishlar va aloqa
+
+Siyosat oʻzgarsa, yangi sana bilan shu yerda chiqadi; muhim oʻzgarish boʻlsa, bot orqali xabar beramiz.
+Savol uchun: ilovadagi «Xato haqida xabar» yoki ____ (aloqa manzili — egasi kiritadi).
+
+---
+
+## Русский
+
+**Polaponim: политика конфиденциальности**
+Дата вступления в силу: ____ (после проверки юристом)
+
+Polaponim — приложение и бот в Telegram с ежедневными советами о развитии ребёнка от 0 до 8 лет.
+Мы собираем как можно меньше данных и не отправляем данные о ребёнке на свой сервер.
+
+### 1. Что вы вводите и где это хранится
+
+| Данные | Где | Кто видит |
+|---|---|---|
+| Имя ребёнка (необязательно), дата рождения | Telegram CloudStorage — на серверах Telegram, привязано к вашему аккаунту; копия в памяти телефона | Только приложение на вашем телефоне. На наш сервер не отправляется |
+| Ответы в разделе «Рост» («Да / Пока нет»), дата проверки | Там же | Так же |
+| Язык приложения, просмотрено ли предупреждение | Там же | Так же |
+
+Если приложение открыто вне Telegram (в браузере, через сайт), эти данные хранятся только в браузере этого устройства.
+
+### 2. Что хранится на сервере для бота и напоминаний
+
+Чтобы работали ежедневные напоминания, в базе Telegram Serverless хранится одна строка:
+
+- ваш Telegram ID;
+- выбранный язык;
+- включено ли напоминание;
+- время подключения к боту.
+
+В этой строке нет данных о ребёнке. Кроме того:
+
+- сколько напоминаний отправлено за день — только общее число, без получателей, удаляется через 30 дней;
+- для защиты от спама Telegram ID до одного часа хранится во временной памяти (подтверждение напоминания, число сообщений об ошибке).
+
+### 3. «Сообщить об ошибке»
+
+Ваш текст, место в приложении (например, какая карточка) и язык отправляются в Telegram-чат владельца.
+Ваше имя и Telegram ID не добавляются. Сообщение не хранится в нашей базе, но остаётся в Telegram-чате
+владельца. Не пишите в сообщении личные данные ребёнка.
+
+### 4. Чего мы не делаем
+
+- Нет аналитики, рекламы и средств отслеживания.
+- Не запрашиваем номер телефона, геолокацию, фото, контакты.
+- Не продаём и не передаём данные другим.
+- Приложение не ставит диагнозы и не заменяет врача.
+
+### 5. Другие сервисы
+
+- **Telegram** — платформа, на которой работают приложение и бот; Telegram действует по своей политике
+  конфиденциальности. При открытии приложения загружается скрипт Telegram (telegram.org).
+- **GitHub Pages** размещает сайт; в журналах серверов GitHub может быть IP-адрес.
+- Ссылки в разделе «Источники» открывают внешние сайты, там действуют их правила.
+- Шрифты и тексты находятся в самом приложении и не загружаются с других сайтов.
+
+### 6. Удаление данных
+
+- **Профиль → «Удалить мои данные»**: данные ребёнка и все ответы удаляются из Telegram CloudStorage
+  и с телефона, строка на сервере тоже удаляется.
+- **Команда /stop**: напоминания прекращаются (строка остаётся: язык и «напоминание выключено»).
+- **Блокировка бота**: строка на сервере удаляется автоматически.
+
+### 7. О детях
+
+Приложение предназначено для родителей. Данные о ребёнке вводит родитель и может удалить их в любой момент.
+Имя не обязательно: можно написать прозвище или оставить поле пустым.
+
+### 8. Изменения и контакты
+
+Если политика изменится, новая версия с датой появится здесь; о важных изменениях сообщим через бота.
+Вопросы: «Сообщить об ошибке» в приложении или ____ (контакт — указывает владелец).
+
+---
+
+## Yurist uchun savollar
+
+1. **Maʼlumotni Oʻzbekistonda saqlash.** «Shaxsga doir maʼlumotlar toʻgʻrisida»gi qonun (2019) va keyingi
+   oʻzgartishlardagi mahalliy saqlash talabi bizga taalluqlimi: Telegram ID va til Telegram serverlarida
+   turadi, bola maʼlumoti foydalanuvchining Telegram CloudStorage ida. Roʻyxatdan oʻtish (operator reyestri) kerakmi?
+2. **Rossiya foydalanuvchilari.** Ruscha versiya Rossiyadagi onalarga ham chiqsa, 152-FZ talablari
+   (lokalizatsiya, rozilik shakli) qoʻllanadimi?
+3. **Bola maʼlumoti.** Ota-ona kiritgan bola ismi va tugʻilgan sanasi uchun alohida rozilik kerakmi
+   yoki ilovadagi ogohlantirish va shu siyosat yetarlimi?
+4. **Telegram qoidalari.** Telegram ning botlar va Mini App lar uchun standart maxfiylik siyosati va
+   bot dasturchilari shartlari bilan bu matn mos keladimi? Siyosat havolasi qayerda turishi kerak
+   (BotFather sozlamasi, ilova ichida «Profil → Ilova haqida»)? Bu muhitdan telegram.org ochilmadi,
+   shuning uchun joriy matnni egasi yoki yurist oʻqib chiqsin.
+5. **Aloqa va operator.** Siyosatda kim operator sifatida koʻrsatiladi (jismoniy shaxs yoki tashkilot),
+   qaysi aloqa manzili yoziladi.
+6. **Tibbiy masʼuliyat.** «Shifokor oʻrnini bosmaydi» va «mutaxassis hali tekshirmagan» ogohlantirishlari
+   yetarlimi, alohida foydalanish shartlari (ommaviy oferta) kerakmi?

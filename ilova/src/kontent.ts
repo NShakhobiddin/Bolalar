@@ -21,7 +21,8 @@ export type Holat = 'qoralama' | 'mutaxassis_tekshiruvida' | 'tasdiqlangan'
 
 export interface Yosh {
   oy: number
-  nom: string
+  /** Har tilda bosqich nomi: «1,5 yosh», «1,5 года». */
+  nom: Record<string, string>
 }
 
 export interface Konikma {
@@ -117,8 +118,9 @@ export interface SavolPaketi {
   manbalar: Record<string, Manba>
 }
 
-export function yoshNomi(oy: number): string {
-  return YOSHLAR.find((y) => y.oy === oy)?.nom ?? `${oy}`
+export function yoshNomi(oy: number, til: Til): string {
+  const nom = YOSHLAR.find((y) => y.oy === oy)?.nom
+  return nom?.[til] ?? nom?.uz ?? `${oy}`
 }
 
 export const YOSH_NUQTALARI: number[] = YOSHLAR.map((y) => y.oy)

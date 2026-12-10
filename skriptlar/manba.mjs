@@ -14,7 +14,7 @@ if (!chiqish) {
 mkdirSync(chiqish, { recursive: true })
 
 const baza = bazaniOqi()
-const yoshNomlari = new Map(json(path.join(KONTENT, 'yoshlar.json')).map((y) => [y.oy, y.nom]))
+const yoshNomlari = new Map(json(path.join(KONTENT, 'yoshlar.json')).map((y) => [y.oy, y.nom.uz]))
 const manbaNomi = (id) => `${id}: ${baza.manbalar.get(id)?.nomi ?? '?'}`
 const yoz = (nom, qiymat) =>
   writeFileSync(path.join(chiqish, nom), JSON.stringify(qiymat, null, 1) + '\n')

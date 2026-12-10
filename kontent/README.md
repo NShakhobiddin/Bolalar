@@ -18,7 +18,7 @@ Tekshiruv: `node skriptlar/tekshir.mjs` (ilova yigʻilganda ham ishlaydi). U qam
 
 | Fayl | Nima | Soni |
 |---|---|---|
-| `yoshlar.json` | 16 yosh nuqtasi: oy va qisqa nom | 16 |
+| `yoshlar.json` | 16 yosh nuqtasi: oy va har tilda qisqa nom (`{"uz": "1,5 yosh", "ru": "1,5 года"}`) | 16 |
 | `belgilar.json` | Ruxsat etilgan rasm va belgi nomlari | — |
 | `uz/interfeys.json` | Tugma, sarlavha va xabarlar | — |
 | `uz/konikmalar/<oy>oy.json` | Koʻnikma va tavsiyalar: «Nima boʻlyapti» jumlasi va «Oʻsish» savoli | 319 |
@@ -26,7 +26,7 @@ Tekshiruv: `node skriptlar/tekshir.mjs` (ilova yigʻilganda ham ishlaydi). U qam
 | `uz/afsonalar.json` | «Xavotir olmang» jumlasi | 33 |
 | `uz/natijalar.json` | «Oʻsish» natija matnlari | 31 |
 | `uz/savollar.json` | «Savol» tashvishlari | 48 |
-| `ru/` | Xuddi shu tuzilma, rus tilida | |
+| `ru/` | Xuddi shu tuzilma, rus tilida, va `ru/baza/`: «Batafsil» matnlari tarjimasi (pastda) | |
 | `namuna_*.json` | Birinchi namunalar (tarix uchun; ilova ishlatmaydi) | 3 |
 
 Ilova bu fayllarni nusxalamaydi: yigʻish paytida `skriptlar/yigish.mjs` ularni baza bilan birlashtirib, har yosh nuqtasi uchun bitta paket qiladi.
@@ -143,6 +143,25 @@ Bazadagi har xil `svetofor.<rang>.harakat` matni uchun bitta yozuv. `manba_matn`
 - `yosh_boyicha` (ixtiyoriy): bazada bir yosh uchun odatiy, keyingisi uchun shifokorga deyilgan boʻlsa. Masalan `p_soz12`: 12 oyda yashil, `{"dan": 15, "holat_rangi": "sariq", "holat_matni": "…", "javob": "…"}`. Bola `dan` oyga yetganda rang, holat va javob (berilsa) almashadi. `dan` tashvishning yosh oraligʻi ichida boʻladi; matnlar ham bazadan.
 - `nima_qilay`: 3 tagacha band, har biri bazadagi maydondan (`manba_maydon` bilan). Bazada maslahat boʻlmasa, boʻsh roʻyxat.
 - «Shifokorga qachon?» matni bu yerda yozilmaydi: bazadagi `qachon_shifokorga` toʻliq chiqadi.
+
+## Rus tili
+
+`kontent/ru/` da oʻzbekchadagi barcha fayllar bor, ular oʻzbekcha qisqa matndan tarjima qilinadi (CDC ning inglizcha yoki ruscha rasmiy matnidan emas). Qoʻshimcha `ru/baza/`: bazadagi uzun matnlar faqat oʻzbekchada, shuning uchun «Batafsil» uchun tarjima alohida turadi.
+
+| Fayl | Nima |
+|---|---|
+| `ru/baza/kartalar.json` | `{ "<karta>": { "oraliq_izoh", "nega_muhim", "qizil_belgilar": [...] } }`; `qizil_belgilar` soni bazadagi qizil shart boʻlaklari bilan teng |
+| `ru/baza/mashgulotlar.json` | `nomi, maqsad, materiallar, qadamlar, xavfsizlik, osonroq, qiyinroq` |
+| `ru/baza/afsonalar.json` | `afsona, haqiqat` |
+| `ru/baza/muammolar.json` | `nomi, izoh, qachon_shifokorga` |
+
+- `natijalar.json` da `manba_matn` oʻzbekcha asl matn boʻlib qoladi (ilova natijani shu bilan topadi), faqat `matn` ruscha.
+- `savollar.json` da `sinonimlar` ruscha qidiruv soʻzlari. Qidiruv ruscha soʻz oxirini kesib solishtiradi («температуры» → «температур»).
+- Tekshiruv ruschada ham shu chegaralar, raqamlar va yoʻnaltirish («врач», «педиатр», «психолог», «логопед», «скорая») bilan ishlaydi. Til toʻliq boʻlmasa (bitta fayl yetishmasa), ilovada yoqilmaydi.
+
+### Interfeys: oʻrin belgilari va koʻplik
+
+`{n}`, `{ism}` kabi oʻrin belgilari har tilda bir xil boʻladi (tekshiruv solishtiradi). Ruschada son bilan oʻzgaradigan soʻz uchun `{n:год|года|лет}`: bitta, bir nechta (2–4), koʻp (5+) shakli; kasr son («1,5») ikkinchi shaklni oladi. Masalan `"yosh.yosh": "{n} {n:год|года|лет}"`.
 
 ## Yaratish tartibi
 

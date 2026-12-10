@@ -30,7 +30,6 @@ export function kontentniTekshir() {
   const baza = bazaniOqi()
   const belgilar = json(path.join(KONTENT, 'belgilar.json'))
   const yoshlar = json(path.join(KONTENT, 'yoshlar.json'))
-  const yoshNomi = new Map(yoshlar.map((y) => [y.oy, y.nom]))
 
   if (JSON.stringify(yoshlar.map((y) => y.oy)) !== JSON.stringify(baza.yoshlar)) {
     xatolar.push('yoshlar.json: yosh nuqtalari baza bilan mos emas')
@@ -46,6 +45,16 @@ export function kontentniTekshir() {
     }
     const x = (joy, sabab) => xatolar.push(`[${til}] ${joy}: ${sabab}`)
     const o = (joy, sabab) => ogohlar.push(`[${til}] ${joy}: ${sabab}`)
+    // Bosqich nomi har tilda: «1,5 yosh», «1,5 года». Raqamlari oʻzbekcha nom bilan bir xil boʻlsin.
+    const yoshNomi = new Map(yoshlar.map((y) => [y.oy, y.nom?.[til]]))
+    for (const y of yoshlar) {
+      const nom = y.nom?.[til]
+      if (typeof nom !== 'string' || nom === '') x(`yoshlar.json: ${y.oy}`, 'bosqich nomi yoʻq')
+      else {
+        for (const sabab of yozuvXatolari(nom, til)) x(`yoshlar.json: ${y.oy}`, `${sabab} — «${nom}»`)
+        if (raqamlar(nom).join() !== raqamlar(y.nom.uz ?? '').join()) x(`yoshlar.json: ${y.oy}`, `raqam oʻzbekcha nomdan farq qiladi — «${nom}»`)
+      }
+    }
     const sanoq = { konikma: 0, savol: 0, mashgulot: 0, afsona: 0, natija: 0, tashvish: 0, qoralama: 0, jami: 0 }
 
     const fayl = (...qism) => {
@@ -269,13 +278,23 @@ export function kontentniTekshir() {
           }
           // «Русский» til nomi har tilda oʻz yozuvida turadi.
           if (kalit.startsWith('profil.til_')) continue
-          for (const sabab of yozuvXatolari(matn.replace(/\{[a-z_]+\}/g, 'x'), til)) x(`interfeys.${kalit}`, `${sabab} — «${matn}»`)
+          for (const sabab of yozuvXatolari(matn.replace(/\{[a-z_]+(:[^}]+)?\}/g, 'x'), til)) x(`interfeys.${kalit}`, `${sabab} — «${matn}»`)
         }
       }
       if (til !== 'uz') {
         const asos = json(path.join(KONTENT, 'uz', 'interfeys.json'))
         for (const k of Object.keys(asos)) if (!(k in interfeys)) x('interfeys.json', `«${k}» kaliti yoʻq`)
         for (const k of Object.keys(interfeys)) if (!(k in asos)) x('interfeys.json', `ortiqcha kalit «${k}»`)
+        // Oʻrin belgilari ({n}, {ism}) ikki tilda bir xil: biri tushib qolsa, ekranda raqam yoki ism yoʻqoladi.
+        const belgilari = (q) => [...new Set([...String(q).matchAll(/\{([a-z_]+)(?::[^}]+)?\}/g)].map((m) => m[1]))].sort().join()
+        for (const [k, q] of Object.entries(asos)) {
+          if (k in interfeys && !Array.isArray(q) && belgilari(q) !== belgilari(interfeys[k])) {
+            x(`interfeys.${k}`, `oʻrin belgilari mos emas: «${q}» → «${interfeys[k]}»`)
+          }
+          if (Array.isArray(q) && (!Array.isArray(interfeys[k]) || interfeys[k].length !== q.length)) {
+            x(`interfeys.${k}`, `roʻyxat uzunligi ${q.length} boʻlishi kerak`)
+          }
+        }
       }
     }
 

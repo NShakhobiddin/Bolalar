@@ -66,7 +66,7 @@ function nuqtaJoyi(i: number): { x: number; y: number } {
 }
 
 function Yol({ hozirgi, tanlangan, tanla }: { hozirgi: number; tanlangan: number; tanla(oy: number): void }) {
-  const { t } = useTil()
+  const { t, til } = useTil()
   const lenta = useRef<HTMLDivElement>(null)
   const eni = CHET * 2 + (YOSHLAR.length - 1) * QADAM
 
@@ -108,7 +108,7 @@ function Yol({ hozirgi, tanlangan, tanla }: { hozirgi: number; tanlangan: number
               className={`yol-nuqta yol-${tur}`}
               style={{ left: x, top: tepa }}
               aria-pressed={y.oy === tanlangan}
-              aria-label={`${y.nom}. ${t(`osish.${tur === 'hozir' ? 'hozir' : tur}`)}`}
+              aria-label={`${yoshNomi(y.oy, til)}. ${t(`osish.${tur === 'hozir' ? 'hozir' : tur}`)}`}
               onClick={() => {
                 telegram.titra('tanlov')
                 tanla(y.oy)
@@ -117,7 +117,7 @@ function Yol({ hozirgi, tanlangan, tanla }: { hozirgi: number; tanlangan: number
               <span className="yol-doira">
                 <img src={y.oy === 0 && !hozir ? TUXUM : POLAPON} alt="" />
               </span>
-              <span className="yol-nom">{y.oy === 0 && !hozir ? t('osish.tuxum') : y.nom}</span>
+              <span className="yol-nom">{y.oy === 0 && !hozir ? t('osish.tuxum') : yoshNomi(y.oy, til)}</span>
             </button>
           )
         })}
@@ -129,7 +129,7 @@ function Yol({ hozirgi, tanlangan, tanla }: { hozirgi: number; tanlangan: number
 /* ---------- Hozirgi bosqich: savollar va natija ---------- */
 
 function Tekshiruv({ paket }: { paket: YoshPaketi }) {
-  const { t } = useTil()
+  const { t, til } = useTil()
   const { xabarBer, tasdiq } = useIlova()
   const oy = paket.oy
   const [yozuv, setYozuv] = useState(() => saqlash.osishTez(oy))
@@ -214,7 +214,7 @@ function Tekshiruv({ paket }: { paket: YoshPaketi }) {
 
       {oldingi.length > 0 && paket.oldingi && (
         <section className="karta">
-          <h2 className="kichik-nom">{t('osish.oldingi', { yosh: yoshNomi(paket.oldingi.oy) })}</h2>
+          <h2 className="kichik-nom">{t('osish.oldingi', { yosh: yoshNomi(paket.oldingi.oy, til) })}</h2>
           <p className="eslatma-yozuv">{t('osish.oldingi_izoh')}</p>
           <ul className="savollar">{oldingi.map((s) => qator(s, 'oldingi'))}</ul>
         </section>
@@ -342,11 +342,11 @@ function SavolQatori({
 /* ---------- Boshqa bosqichni koʻrish (savolsiz, O1) ---------- */
 
 function Korish({ paket, otgan, qaytish }: { paket: YoshPaketi; otgan: boolean; qaytish(): void }) {
-  const { t } = useTil()
+  const { t, til } = useTil()
   return (
     <section className="karta">
       <div className="karta-tepa">
-        <h2 className="kichik-nom">{yoshNomi(paket.oy)}</h2>
+        <h2 className="kichik-nom">{yoshNomi(paket.oy, til)}</h2>
         <span className="hisob-yozuv">{t(otgan ? 'osish.otgan' : 'osish.oldinda')}</span>
       </div>
       <ul className="savollar korish">

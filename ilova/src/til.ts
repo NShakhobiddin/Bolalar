@@ -6,6 +6,19 @@ import type { Til } from './kontent'
 
 export type Tarjima = (kalit: string, qiymatlar?: Record<string, string | number>) => string
 
+/**
+ * Koʻplik shakli: `{n:год|года|лет}` — son qiymatiga qarab shakl tanlanadi
+ * (Intl.PluralRules: one, few, many; kasr son «other» → ikkinchi shakl: «1,5 года»).
+ * Oʻzbekchada kerak emas, lekin sintaksis har tilda ishlaydi.
+ */
+function koplikShakli(til: Til, qiymat: string | number, shakllar: string[]): string {
+  const son = Number(String(qiymat).replace(',', '.'))
+  if (!Number.isFinite(son) || shakllar.length === 0) return shakllar[0] ?? ''
+  const tur = new Intl.PluralRules(til).select(son)
+  const tartib = { one: 0, few: 1, many: 2, other: 1, two: 1, zero: 2 }[tur] ?? 0
+  return shakllar[Math.min(tartib, shakllar.length - 1)]
+}
+
 export function tarjimaYarat(til: Til): Tarjima {
   const lugat = interfeys[til] ?? interfeys.uz
   return (kalit, qiymatlar) => {
@@ -15,9 +28,10 @@ export function tarjimaYarat(til: Til): Tarjima {
       return kalit
     }
     if (!qiymatlar) return xom
-    return xom.replace(/\{([a-z_]+)\}/g, (butun, nom: string) =>
-      nom in qiymatlar ? String(qiymatlar[nom]) : butun,
-    )
+    return xom.replace(/\{([a-z_]+)(?::([^}]+))?\}/g, (butun, nom: string, shakllar?: string) => {
+      if (!(nom in qiymatlar)) return butun
+      return shakllar ? koplikShakli(til, qiymatlar[nom], shakllar.split('|')) : String(qiymatlar[nom])
+    })
   }
 }
 
