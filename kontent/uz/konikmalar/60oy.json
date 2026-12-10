@@ -17,13 +17,13 @@
   "60oy_aql": [
    {
     "manba_maydon": "60oy_aql.normal_holat[0]",
-    "matn": "Bola endi eshitgan yoki oʻzi toʻqigan hikoyani aytadi, unda kamida ikkita voqea boʻladi.",
+    "matn": "Bola kamida ikki voqeali hikoya soʻzlab beradi: eshitganini yoki oʻzi oʻylab topganini.",
     "savol": "Kamida ikki voqeali hikoya aytadi"
    },
    {
     "manba_maydon": "60oy_aql.normal_holat[1]",
     "matn": "Siz oʻqigan kitob yoki aytgan ertak haqida oddiy savollarga bola javob beradi.",
-    "savol": "Ertakdan oddiy savolga javob beradi"
+    "savol": "Ertak haqidagi savolga javob beradi"
    },
    {
     "manba_maydon": "60oy_aql.normal_holat[2]",
@@ -47,7 +47,7 @@
    },
    {
     "manba_maydon": "60oy_aql.normal_holat[6]",
-    "matn": "Bola endi gapida vaqtni bildiruvchi soʻzlarni ishlatadi: «kecha», «ertaga», «ertalab», «kechasi».",
+    "matn": "Bola «kecha», «ertaga», «ertalab», «kechasi» deb vaqtni soʻz bilan ifodalaydi.",
     "savol": "«Kecha», «ertaga» kabi soʻzlarni ishlatadi"
    },
    {
@@ -76,7 +76,7 @@
   "60oy_jamiyat": [
    {
     "manba_maydon": "60oy_jamiyat.normal_holat[0]",
-    "matn": "5 yoshda bola boshqa bolalar bilan oʻyinda qoidaga rioya qiladi yoki navbatini kutadi.",
+    "matn": "Tengdoshlari bilan oʻyinda 5 yoshli bola navbatini kutadi yoki qoidani buzmaydi.",
     "savol": "Bolalar bilan oʻyinda qoidaga boʻysunadi"
    },
    {

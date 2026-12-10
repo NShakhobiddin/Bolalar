@@ -27,7 +27,7 @@
    },
    {
     "manba_maydon": "30oy_aql.normal_holat[1]",
-    "matn": "Bola endi ikki yoki undan koʻp soʻzni qoʻshadi, biri harakat soʻzi: «Kuchuk yuguryapti».",
+    "matn": "Bola harakat soʻzi qatnashgan, ikki va undan koʻp soʻzli gap aytadi: «Kuchuk yuguryapti».",
     "savol": "«Kuchuk yuguryapti» kabi gap aytadi"
    },
    {
@@ -42,22 +42,22 @@
    },
    {
     "manba_maydon": "30oy_aql.normal_holat[4]",
-    "matn": "Oʻyinda bola bir narsani boshqa narsa deb oladi: kubikni ovqat qilib qoʻgʻirchoqqa yediradi.",
+    "matn": "Oʻyinda bola bir narsani boshqasi oʻrnida ishlatadi: kubikni ovqat qilib qoʻgʻirchoqqa yediradi.",
     "savol": "Narsani boshqa narsa deb oʻynaydi"
    },
    {
     "manba_maydon": "30oy_aql.normal_holat[5]",
     "matn": "2,5 yoshda bola oddiy masalaga yechim topadi: masalan, narsaga yetish uchun kichik kursiga chiqadi.",
-    "savol": "Yetish uchun kursiga chiqadi"
+    "savol": "Qoʻli yetmasa, yoʻlini topadi"
    },
    {
     "manba_maydon": "30oy_aql.normal_holat[6]",
-    "matn": "Bu yoshda bola ikki qadamli topshiriqni bajaradi: «Oʻyinchoqni qoʻy va eshikni yop».",
+    "matn": "«Oʻyinchoqni qoʻy va eshikni yop» desangiz, bola ikkala ishni ham bajaradi.",
     "savol": "Ikki qadamli topshiriqni bajaradi"
    },
    {
     "manba_maydon": "30oy_aql.normal_holat[7]",
-    "matn": "Bola kamida bitta rangni taniydi: «Qaysi biri qizil?» desangiz, qizil qalamni koʻrsatadi.",
+    "matn": "«Qaysi biri qizil?» deb soʻrasangiz, bola qizil qalamni topadi: kamida bitta rangni biladi.",
     "savol": "Kamida bitta rangni topib koʻrsatadi"
    }
   ],
@@ -71,7 +71,7 @@
   "30oy_jamiyat": [
    {
     "manba_maydon": "30oy_jamiyat.normal_holat[0]",
-    "matn": "Bu yoshda bola boshqa bolalar yonida, baʼzan esa ular bilan birgalikda oʻynaydi.",
+    "matn": "Bu yoshda bola boshqa bolalar bilan yonma-yon oʻynaydi, goho ularning oʻyiniga qoʻshiladi.",
     "savol": "Boshqa bolalar yonida oʻynaydi"
    },
    {

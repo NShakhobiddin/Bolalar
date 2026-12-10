@@ -13,7 +13,7 @@
    {
     "manba_maydon": "15oy_aql.normal_holat[0]",
     "matn": "15 oyda bola «mama», «dada»dan boshqa bir-ikki soʻzni aytib koʻradi, masalan toʻpni «to» deydi.",
-    "savol": "Mama-dadadan tashqari bir-ikki soʻz aytadi"
+    "savol": "Mama-dadadan tashqari soʻz aytib koʻradi"
    },
    {
     "manba_maydon": "15oy_aql.normal_holat[1]",
@@ -27,7 +27,7 @@
    },
    {
     "manba_maydon": "15oy_aql.normal_holat[3]",
-    "matn": "Biror narsa soʻramoqchi yoki yordam olmoqchi boʻlsa, bola barmogʻi bilan ishora qiladi.",
+    "matn": "Bola endi barmogʻi bilan ishora qilib, nimadir yoki yordam soʻraydi.",
     "savol": "Soʻrash uchun barmogʻi bilan koʻrsatadi"
    },
    {
@@ -38,7 +38,7 @@
    {
     "manba_maydon": "15oy_aql.normal_holat[5]",
     "matn": "Bu yoshda bola kubik kabi kichik narsalardan kamida ikkitasini bir-birining ustiga taxlaydi.",
-    "savol": "Kamida ikkita kubikni ustma-ust qoʻyadi"
+    "savol": "Kamida ikkita narsani ustma-ust qoʻyadi"
    }
   ],
   "15oy_qalb": [
@@ -82,7 +82,7 @@
    },
    {
     "manba_maydon": "15oy_muhit.normal_holat[1]",
-    "matn": "Uyni xavfsiz qiling: dori, kimyo vositalari, oʻtkir va mayda narsalarni bola yetmaydigan joyga qoʻying."
+    "matn": "Uyni xavfsiz qiling: dori, kimyo vositalari, oʻtkir va mayda narsalarni bolaning qoʻli yetmaydigan joyga qoʻying."
    },
    {
     "manba_maydon": "15oy_muhit.normal_holat[2]",

@@ -234,6 +234,24 @@ export function kontentniTekshir() {
         if (til === 'uz' && q.holat_rangi !== 'qizil' && /^(kutmasdan|darhol)|— kutmasdan shifokorga$/i.test(p.qachon_shifokorga.trim()) ) {
           o(joy, `bazada shoshilinch yoʻnaltirish bor, rang esa «${q.holat_rangi}»`)
         }
+        // Yoshga qarab boshqa holat: masalan, 12 oyda odatiy, 15 oyda shifokorga (kontent/README.md).
+        if (q.yosh_boyicha !== undefined && !Array.isArray(q.yosh_boyicha)) x(joy, 'yosh_boyicha roʻyxat emas')
+        let oldingiDan = p.yosh[0]
+        for (const [i, b] of (q.yosh_boyicha ?? []).entries()) {
+          const yjoy = `${joy}.yosh_boyicha[${i}]`
+          if (!Number.isInteger(b.dan) || b.dan <= oldingiDan || b.dan > p.yosh[1]) {
+            x(yjoy, `dan ${b.dan}: ${oldingiDan} dan katta va ${p.yosh[1]} dan oshmasligi kerak`)
+          } else oldingiDan = b.dan
+          if (!RANGLAR.includes(b.holat_rangi)) x(yjoy, `holat_rangi «${b.holat_rangi}»`)
+          matnTekshir(`${yjoy}.holat_matni`, b.holat_matni, CHEGARA.holat_matni, manbaMatni)
+          if (b.javob !== undefined) matnTekshir(`${yjoy}.javob`, b.javob, CHEGARA.javob, manbaMatni)
+          if (b.holat_rangi === 'yashil' && YONALTIRISH[til].test(b.holat_matni ?? '')) {
+            o(yjoy, 'yashil holat matnida shifokor tilga olingan')
+          }
+          if (b.holat_rangi !== 'yashil' && !YONALTIRISH[til].test(`${b.holat_matni} ${b.javob ?? q.javob}`)) {
+            x(yjoy, `«${b.holat_rangi}» holatda shifokorga yoʻnaltirish yoʻq`)
+          }
+        }
         sanoq.tashvish++
         if (holat === 'qoralama') sanoq.qoralama++
       }

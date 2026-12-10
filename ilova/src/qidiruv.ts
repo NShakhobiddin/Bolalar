@@ -12,6 +12,16 @@ export function tenglashtir(matn: string): string {
     .trim()
 }
 
+/**
+ * Tashvish shu yoshdagi bola uchun qanday koʻrinadi: `yosh_boyicha` dagi oxirgi mos
+ * yozuv rang, holat va javobni almashtiradi (masalan, 12 oyda odatiy, 15 oyda shifokorga).
+ */
+export function yoshdaKorinishi(t: Tashvish, oy: number): Tashvish {
+  const mos = (t.yosh_boyicha ?? []).filter((b) => b.dan <= oy).at(-1)
+  if (!mos) return t
+  return { ...t, rang: mos.rang, holat_matni: mos.holat_matni, javob: mos.javob ?? t.javob }
+}
+
 /** Yoshga mos tashvishlar: yosh oraligʻi bola yosh nuqtasini qamraydi (S2). */
 export function yoshgaMos(tashvishlar: Tashvish[], oy: number): Tashvish[] {
   return tashvishlar.filter((t) => t.yosh[0] <= oy && oy <= t.yosh[1])

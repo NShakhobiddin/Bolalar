@@ -57,12 +57,12 @@
   },
   "f_sharbat": {
    "manba_maydon": "kutubxona/afsonalar.json: f_sharbat",
-   "matn": "Bolaga suv yoki oddiy sut bering, sharbatni esa minimal qiling.",
+   "matn": "Bolaga suv yoki oddiy sut bering, sharbatni esa imkon qadar kam bering.",
    "rasm": "suv"
   },
   "f_tantrum": {
    "manba_maydon": "kutubxona/afsonalar.json: f_tantrum",
-   "matn": "Jahl qilishi yomon tarbiya emas. 1–3 yoshda bu odatiy.",
+   "matn": "Bolaning jahl qilishi yomon tarbiya belgisi emas. 1–3 yoshda bu odatiy.",
    "rasm": "bulut-jahl"
   },
   "f_hojatyosh": {
@@ -99,7 +99,7 @@
   },
   "f_erta_oqish": {
    "manba_maydon": "kutubxona/afsonalar.json: f_erta_oqish",
-   "matn": "Oʻqishni 5 va 7 yoshda boshlaganlar ~10–11 yoshda tenglashgan. Muhimi — majburlash emas, kitob oʻqib berish.",
+   "matn": "Oʻqishni 5 va 7 yoshda boshlaganlar taxminan 10–11 yoshda tenglashgan. Majburlamang, kitob oʻqib bering.",
    "rasm": "kitob"
   },
   "f_chapaqay": {
@@ -108,12 +108,12 @@
   },
   "f_shaxmat": {
    "manba_maydon": "kutubxona/afsonalar.json: f_shaxmat",
-   "matn": "Tadqiqotlarda musiqa va shaxmatning IQga taʼsiri juda kichik yoki yoʻq. Ular oʻzi uchun qadrli mashgʻulot.",
+   "matn": "Sifatli tadqiqotlarda musiqa va shaxmatning IQga taʼsiri juda kichik yoki yoʻq. Ular oʻzi uchun qadrli.",
    "rasm": "musiqa"
   },
   "f_marshmallou": {
    "manba_maydon": "kutubxona/afsonalar.json: f_marshmallou",
-   "matn": "Katta tadqiqotda marshmallou testining kelajak bilan bogʻliqligi ancha kichik chiqqan. Oʻzini tiyish oʻrgatiladi, muhitga bogʻliq.",
+   "matn": "Katta tadqiqotda marshmallou testining kelajak bilan bogʻliqligi avvalgidan ancha kichik chiqqan. Oʻzini tiyish oʻrgatiladi.",
    "rasm": "shirinlik"
   },
   "f_aqlli": {

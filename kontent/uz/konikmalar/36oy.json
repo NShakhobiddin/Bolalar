@@ -6,13 +6,13 @@
    {
     "manba_maydon": "36oy_tana.normal_holat[0]",
     "matn": "3 yoshda bola katta munchoq yoki makaron kabi narsalarni ipga tiza oladi.",
-    "savol": "Katta munchoqni ipga tizadi"
+    "savol": "Munchoq yoki makaronni ipga tizadi"
    }
   ],
   "36oy_aql": [
    {
     "manba_maydon": "36oy_aql.normal_holat[0]",
-    "matn": "Bola endi suhbat quradi: siz bilan kamida ikki marta navbatma-navbat gap almashadi.",
+    "matn": "Siz bilan gaplashganda bola kamida ikki marta javob qaytarib, suhbatni davom ettiradi.",
     "savol": "Kamida ikki marta gap almashadi"
    },
    {
@@ -49,19 +49,19 @@
   "36oy_qalb": [
    {
     "manba_maydon": "36oy_qalb.normal_holat[0]",
-    "matn": "Bola siz ketganingizdan keyin 10 daqiqa ichida tinchlanadi, masalan, bogʻchada qolganda.",
+    "matn": "Masalan, bogʻchaga qoldirib ketsangiz, bola 10 daqiqa ichida oʻzini bosib oladi.",
     "savol": "Siz ketgach 10 daqiqada tinchlanadi"
    }
   ],
   "36oy_jamiyat": [
    {
     "manba_maydon": "36oy_jamiyat.normal_holat[0]",
-    "matn": "Bu yoshda bola boshqa bolalarga eʼtibor beradi va ularning oʻyiniga qoʻshiladi.",
+    "matn": "Boshqa bolalarni koʻrib qolsa, bola ularning oʻyiniga qoʻshiladi.",
     "savol": "Boshqa bolalar oʻyiniga qoʻshiladi"
    },
    {
     "manba_maydon": "36oy_jamiyat.normal_holat[1]",
-    "matn": "Bola baʼzi kiyimlarni yordamsiz kiyadi: masalan, keng shim yoki kurtkani.",
+    "matn": "Keng shim yoki kurtka kabi ayrim kiyimlarni bola oʻzi kiya oladi.",
     "savol": "Ayrim kiyimlarni yordamsiz kiyadi"
    },
    {

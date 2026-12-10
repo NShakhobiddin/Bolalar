@@ -139,7 +139,8 @@ Bazadagi har xil `svetofor.<rang>.harakat` matni uchun bitta yozuv. `manba_matn`
 - `holat_rangi`: `yashil`, `sariq` yoki `qizil`. Bazada bu maydon yoʻq, shuning uchun ehtiyotkor qoida bilan tanlanadi:
   - `yashil`: faqat bazadagi `izoh` buni odatiy, meʼyoriy yoki zararsiz desa;
   - `qizil`: `qachon_shifokorga` shartsiz «kutmasdan» yoki «darhol» desa;
-  - `sariq`: qolgan hammasi (shubha boʻlsa ham sariq).
+  - `sariq`: qolgan hammasi (shubha boʻlsa ham sariq). Sariq holat matni yoki javobi shifokorga (yoki psixolog, logopedga) yoʻnaltiradi.
+- `yosh_boyicha` (ixtiyoriy): bazada bir yosh uchun odatiy, keyingisi uchun shifokorga deyilgan boʻlsa. Masalan `p_soz12`: 12 oyda yashil, `{"dan": 15, "holat_rangi": "sariq", "holat_matni": "…", "javob": "…"}`. Bola `dan` oyga yetganda rang, holat va javob (berilsa) almashadi. `dan` tashvishning yosh oraligʻi ichida boʻladi; matnlar ham bazadan.
 - `nima_qilay`: 3 tagacha band, har biri bazadagi maydondan (`manba_maydon` bilan). Bazada maslahat boʻlmasa, boʻsh roʻyxat.
 - «Shifokorga qachon?» matni bu yerda yozilmaydi: bazadagi `qachon_shifokorga` toʻliq chiqadi.
 

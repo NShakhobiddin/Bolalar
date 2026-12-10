@@ -52,7 +52,7 @@
       {
         "manba_maydon": "72oy_aql.normal_holat[4]",
         "matn": "Bola endi sabab va oqibatni tushunadi; «sehrli» fikrlash kamayib boradi.",
-        "savol": "Sabab va oqibatni tushunadi"
+        "savol": null
       },
       {
         "manba_maydon": "72oy_aql.normal_holat[5]",
@@ -64,7 +64,7 @@
       {
         "manba_maydon": "72oy_qalb.normal_holat[0]",
         "matn": "6 yoshda bola kattalar yordamida boshqalarning his-tuygʻusini tushuna boshlaydi, lekin hali koʻproq oʻzini oʻylaydi.",
-        "savol": "Boshqalarning his-tuygʻusini tushuna boshlaydi"
+        "savol": "Kattalar yordamida boshqalar hissini tushunadi"
       },
       {
         "manba_maydon": "72oy_qalb.normal_holat[1]",
@@ -93,7 +93,7 @@
       {
         "manba_maydon": "72oy_jamiyat.normal_holat[3]",
         "matn": "Bola oiladan mustaqilroq boʻla boradi; doʻstlik va jamoaviy oʻyinga eʼtibori kuchayadi.",
-        "savol": "Jamoaviy oʻyinga koʻproq eʼtibor beradi"
+        "savol": null
       }
     ],
     "72oy_muhit": [

@@ -11,7 +11,7 @@
    {
     "manba_maydon": "2oy_tana.normal_holat[1]",
     "matn": "Bu yoshda chaqaloq ikki qoʻlini ham, ikki oyogʻini ham qimirlatadi.",
-    "savol": "Ikki qoʻl, ikki oyogʻini qimirlatadi"
+    "savol": "Ikkala qoʻl-oyogʻini qimirlatadi"
    },
    {
     "manba_maydon": "2oy_tana.normal_holat[2]",
@@ -37,7 +37,7 @@
    },
    {
     "manba_maydon": "2oy_aql.normal_holat[3]",
-    "matn": "Chaqaloq oʻyinchoqqa bir necha soniya tikilib turadi.",
+    "matn": "Oʻyinchoqni koʻrsa, chaqaloq unga bir necha soniya tikilib qoladi.",
     "savol": "Oʻyinchoqqa bir necha soniya tikiladi"
    }
   ],

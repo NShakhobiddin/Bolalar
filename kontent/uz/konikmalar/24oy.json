@@ -48,7 +48,7 @@
    {
     "manba_maydon": "24oy_aql.normal_holat[5]",
     "matn": "Oʻyinchoqda tugma, dasta yoki kalit boʻlsa, bola ularni ishlatib koʻrishga urinadi.",
-    "savol": "Oʻyinchoq tugmalarini bosishga urinadi"
+    "savol": "Oʻyinchoq tugmalarini ishlatishga urinadi"
    },
    {
     "manba_maydon": "24oy_aql.normal_holat[6]",
@@ -59,7 +59,7 @@
   "24oy_qalb": [
    {
     "manba_maydon": "24oy_qalb.normal_holat[0]",
-    "matn": "2 yoshda bola boshqalar xafa boʻlganini seza boshlaydi.",
+    "matn": "Kimdir lat yesa yoki xafa boʻlsa, 2 yoshli bola buni sezadi.",
     "savol": "Boshqalar xafa boʻlganini sezadi"
    },
    {

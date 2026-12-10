@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { savolPaketiniYukla, type SavolPaketi, type Tashvish } from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
-import { qidir, yoshgaMos } from '../qidiruv'
+import { qidir, yoshdaKorinishi, yoshgaMos } from '../qidiruv'
 import { POLAPON, savolBelgisi } from '../rasmlar'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
@@ -37,7 +37,8 @@ export function Savol() {
   const qidirilmoqda = topilgan !== null
   const topilmadi = qidirilmoqda && topilgan.length === 0
   const royxat = qidirilmoqda && !topilmadi ? topilgan : hammasi ? paket.yozuvlar : mos.slice(0, KOP_SORALADI)
-  const javob = tanlangan ? (paket.yozuvlar.find((x) => x.id === tanlangan) ?? null) : null
+  const tanlanganTashvish = tanlangan ? paket.yozuvlar.find((x) => x.id === tanlangan) : undefined
+  const javob = tanlanganTashvish ? yoshdaKorinishi(tanlanganTashvish, nuqta) : null
 
   return (
     <main className="sahifa savol">

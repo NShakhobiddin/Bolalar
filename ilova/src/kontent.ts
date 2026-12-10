@@ -101,6 +101,8 @@ export interface Tashvish {
   rang: Rang
   holat_matni: string
   javob: string
+  /** Yoshga qarab boshqa holat: bola `dan` oyga yetganda rang, holat va javob almashadi. */
+  yosh_boyicha?: { dan: number; rang: Rang; holat_matni: string; javob?: string }[]
   nima_qilay: string[]
   nomi: string
   izoh: string

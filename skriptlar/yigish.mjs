@@ -245,6 +245,16 @@ export function savollarPaketi(til) {
       rang: q.holat_rangi,
       holat_matni: q.holat_matni,
       javob: q.javob,
+      ...(q.yosh_boyicha?.length
+        ? {
+            yosh_boyicha: q.yosh_boyicha.map((b) => ({
+              dan: b.dan,
+              rang: b.holat_rangi,
+              holat_matni: b.holat_matni,
+              ...(b.javob ? { javob: b.javob } : {}),
+            })),
+          }
+        : {}),
       nima_qilay: (q.nima_qilay ?? []).map((b) => b.matn),
       ...bazaMatni(til, 'muammolar.json', p.id, ['nomi', 'izoh', 'qachon_shifokorga'], p),
       m: p.manba ?? [],

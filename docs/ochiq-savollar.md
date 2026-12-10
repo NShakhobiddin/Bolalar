@@ -19,6 +19,7 @@ Asosiy roʻyxat endi texnik topshiriqda: `docs/texnik-topshiriq.md`, 12-boʻlim 
 | 5 | Rasmlar: narsa belgilarini kim chizadi | Vaqtincha Claude chizdi: 33 narsa va 24 «Savol» belgisi (`dizayn/belgilar/`). Rassom toʻplami kelsa almashtiriladi |
 | 7 | Qisqa matnlar | Oʻzbekcha toʻliq yozildi, hammasi `qoralama`: 319 koʻnikma, 160 mashgʻulot, 33 afsona, 31 natija, 48 tashvish |
 | 10 | Savol yorliqlari | 48 tashvishga yorliq yozildi (`kontent/uz/savollar.json`); mutaxassis koʻradi |
+| 21 | Kontentni mustaqil qayta oʻqish | 2026-12-10: toʻrt tekshiruvchi 543 band va 48 tashvishni bazaga solishtirdi, 135 izoh. Raqam yoki yosh chegarasi buzilgani topilmadi. Saralab 105 tuzatish kiritildi: 15 va 18 oyda «Hali soʻz aytmaydi», «Hali yurmaydi» endi sariq va shifokorga (`yosh_boyicha`); «Sariqlik» sariq; 10 sariq tashvish shifokor yoki psixologga yoʻnaltiradi; CDC ga juda yaqin 18 jumla oʻz soʻzimiz bilan; misolga toraygan savollar kengaytirildi; 3 ta solishtirma savol olib tashlandi |
 
 ## Hali ochiq
 
@@ -29,6 +30,6 @@ Asosiy roʻyxat endi texnik topshiriqda: `docs/texnik-topshiriq.md`, 12-boʻlim 
 | 8 | Mutaxassislar: pediatr, bolalar psixologi, logoped, rusiyzabon muharrir | TZ 12.12 |
 | 12 | Haqiqiy telefonda va Telegram ichida sinash | TZ 10, 6-bosqich |
 | 18 | BotFather qadamlari: bot yaratish, Serverless ni yoqish, CLI tokeni, Mini App manzili | TZ 7.7, egasi |
-| 19 | «Oʻsish» savollari: 319 koʻnikmadan 203 tasi «Ha / Hali yoʻq» savoliga aylantirildi, kuzatib boʻlmaydiganlari (masalan refleks, «oʻzini tanishi») savolsiz qoldirildi. Tanlovni mutaxassis koʻrishi kerak | Pediatr |
+| 19 | «Oʻsish» savollari: 319 koʻnikmadan 200 tasi «Ha / Hali yoʻq» savoliga aylantirildi, kuzatib boʻlmaydiganlari (masalan refleks, «oʻzini tanishi», «koʻproq tushunadi») savolsiz qoldirildi. Tanlovni mutaxassis koʻrishi kerak | Pediatr |
 | 20 | Rus tili (`kontent/ru/`) va kirill Nunito | TZ 10, 8-bosqich |
-| 21 | Kontentni mustaqil qayta oʻqish (maʼno va raqamlar bazaga mosligi) va 10 ta sariq tashvishda «shifokor» soʻzi yoʻqligi haqidagi ogohlantirish | Claude, keyin mutaxassis |
+| 21 | Qayta oʻqishdan qolgan, mutaxassis hal qiladigan savollar: «Boʻgʻilish», «Choʻkish», «Yoʻl» qizil holati («darhol tez yordam») oldini olish haqida qidirgan onaga ham chiqadi; «Tik» yashilmi yoki sariq; «depressiya» qidiruvi «Ona kayfiyati» kartasiga olib boradi (sariq, 2 haftadan oshsa shifokorga); 18 oy savoli «uchta soʻz aytadi» (manbada «uch va undan koʻp aytishga urinadi»); CDC ga yaqinlik chegarasi (2–4 soʻzli koʻnikmalar oʻzgarmagan) | Pediatr, psixolog |

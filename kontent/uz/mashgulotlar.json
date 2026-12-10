@@ -233,7 +233,7 @@
     },
     "q_mehr": {
       "manba_maydon": "kutubxona/mashgulotlar.json: q_mehr",
-      "matn": "Ayiqcha «yiqilsa», birga silab, achinib qoʻying.",
+      "matn": "Ayiqcha «yiqilsa», «Ogʻridimi? Silab qoʻyamiz» deb koʻrsating.",
       "rasm": "ayiqcha"
     },
     "q_qilaolaman": {
@@ -242,7 +242,7 @@
     },
     "q_nafas": {
       "manba_maydon": "kutubxona/mashgulotlar.json: q_nafas",
-      "matn": "Bola xotirjam paytda sham puflagandek «chuqur nafas» oʻyinini oʻrgating; jahli chiqqanda eslating."
+      "matn": "Xotirjam paytda bolaga sham puflagandek «chuqur nafas» oʻyinini oʻrgating; jahli chiqqanda eslating."
     },
     "q_yangijoy": {
       "manba_maydon": "kutubxona/mashgulotlar.json: q_yangijoy",
@@ -328,11 +328,11 @@
     },
     "m_ona": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_ona",
-      "matn": "Kayfiyat tushishi 2 haftadan oshsa yoki kundalik ishga xalaqit bersa, shifokorga ayting."
+      "matn": "Kayfiyatingiz tushishi 2 haftadan oshsa yoki kundalik ishga xalaqit bersa, shifokorga ayting."
     },
     "m_silkitma": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_silkitma",
-      "matn": "Yigʻi toʻxtamay asabiylashsangiz, chaqaloqni xavfsiz joyga chalqancha yotqizib, boshqa xonada nafas oling. Hech qachon silkitmang."
+      "matn": "Asabiylashsangiz, chaqaloqni xavfsiz joyga chalqancha yotqizib, bir necha daqiqa boshqa xonaga chiqing. Hech qachon silkitmang."
     },
     "m_ekran0": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_ekran0",
@@ -395,7 +395,7 @@
     },
     "q_maxsus_vaqt": {
       "manba_maydon": "kutubxona/mashgulotlar.json: q_maxsus_vaqt",
-      "matn": "Bola tanlagan oʻyinni oʻzi boshqarsin; siz maqtang, buyruq, savol va tanqid bermang."
+      "matn": "Har kuni 5 daqiqa bola oʻzi tanlagan oʻyinni boshqarsin: maqtang, lekin buyruq, savol, tanqid bermang."
     },
     "t_tosiq": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_tosiq",
@@ -566,8 +566,8 @@
     },
     "q_termometr": {
       "manba_maydon": "kutubxona/mashgulotlar.json: q_termometr",
-      "matn": "Yashil — tinch, sariq — asabiy, qizil — juda jahldor: «Hozir termometring qayerda?» deb soʻrang.",
-      "rasm": "termometr"
+      "matn": "Hislarga rang bering: yashil — tinch, sariq — asabiy, qizil — juda jahldor; «Hozir termometring qayerda?» deb soʻrang.",
+      "rasm": "yurak"
     },
     "q_tinch_burchak": {
       "manba_maydon": "kutubxona/mashgulotlar.json: q_tinch_burchak",
@@ -655,7 +655,7 @@
     },
     "m_avtokreslo": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_avtokreslo",
-      "matn": "Bolani boʻyi va vazniga mos avtokresloda, 13 yoshgacha faqat orqa oʻrindiqda olib yuring.",
+      "matn": "Bolani boʻyi va vazniga mos avtokresloda olib yuring; 13 yoshgacha faqat orqa oʻrindiqda.",
       "rasm": "mashina"
     },
     "m_suv": {
@@ -682,7 +682,7 @@
     },
     "m_faol60": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_faol60",
-      "matn": "Bola bugun yugursin, oʻyin oʻynasin yoki velosiped haydasin; uzoq oʻtirishni boʻlib turing."
+      "matn": "Bola kuniga oʻrtacha kamida 60 daqiqa yugursin, oʻynasin yoki velosiped haydasin; uzoq oʻtirishni boʻlib turing."
     },
     "m_ochiq_havo": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_ochiq_havo",

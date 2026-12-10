@@ -10,8 +10,8 @@
    },
    {
     "manba_maydon": "48oy_tana.normal_holat[1]",
-    "matn": "Kattalar nazoratida bola oʻziga ovqat soladi yoki suv quyib oladi.",
-    "savol": "Oʻziga ovqat yoki suv soladi"
+    "matn": "Kattalar kuzatib tursa, bola oʻziga ovqat suzadi yoki suv quyadi.",
+    "savol": "Nazoratda ovqat suzadi, suv quyadi"
    },
    {
     "manba_maydon": "48oy_tana.normal_holat[2]",
@@ -21,7 +21,7 @@
    {
     "manba_maydon": "48oy_tana.normal_holat[3]",
     "matn": "Bu yoshda bola qalamni barmoqlari va bosh barmogʻi orasiga oladi, mushtiga siqib ushlamaydi.",
-    "savol": "Qalamni mushtlamay, barmoqlarida ushlaydi"
+    "savol": "Qalamni mushtda emas, barmoqda ushlaydi"
    }
   ],
   "48oy_aql": [
@@ -32,12 +32,12 @@
    },
    {
     "manba_maydon": "48oy_aql.normal_holat[1]",
-    "matn": "Qoʻshiq, ertak yoki bolalar sheʼridagi baʼzi soʻzlarni bola aytib bera oladi.",
+    "matn": "Bola eshitgan qoʻshiq, ertak yoki sheʼrlaridan ayrim soʻzlarni oʻzi ham aytadi.",
     "savol": "Qoʻshiq yoki ertakdan soʻzlar aytadi"
    },
    {
     "manba_maydon": "48oy_aql.normal_holat[2]",
-    "matn": "4 yoshda bola oʻz kunidan kamida bitta voqeani soʻzlab beradi: «Futbol oʻynadim».",
+    "matn": "4 yoshda bola bugun boʻlgan kamida bitta voqeani aytib beradi: «Futbol oʻynadim».",
     "savol": "Bugungi bir voqeani aytib beradi"
    },
    {
@@ -52,7 +52,7 @@
    },
    {
     "manba_maydon": "48oy_aql.normal_holat[5]",
-    "matn": "Oʻzi yaxshi bilgan ertakda bola keyin nima boʻlishini aytib beradi.",
+    "matn": "Yaxshi biladigan ertagida bola voqea qanday davom etishini oldindan ayta oladi.",
     "savol": "Tanish ertakning davomini aytadi"
    },
    {
@@ -81,7 +81,7 @@
    },
    {
     "manba_maydon": "48oy_jamiyat.normal_holat[1]",
-    "matn": "Atrofda bolalar boʻlmasa, bola ular bilan oʻynagani borishni soʻraydi.",
+    "matn": "Yonida tengdoshlari boʻlmasa, bola ular bilan oʻynashga olib borishni soʻraydi.",
     "savol": "Boshqa bolalar bilan oʻynashni soʻraydi"
    },
    {
@@ -91,7 +91,7 @@
    },
    {
     "manba_maydon": "48oy_jamiyat.normal_holat[3]",
-    "matn": "Bola qayerdaligiga qarab oʻzini boshqacha tutadi: ibodat joyi, kutubxona yoki oʻyin maydonchasida.",
+    "matn": "Ibodat joyida, kutubxonada va oʻyin maydonchasida bola oʻzini har xil tutadi.",
     "savol": "Joyga qarab oʻzini boshqacha tutadi"
    }
   ],
