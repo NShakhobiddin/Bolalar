@@ -2,6 +2,8 @@
 
 Manba: `dizayn/tokens.json`. Koʻrinishi: `dizayn/ekranlar/uslub-doskasi.png`.
 
+Ilovaning oʻzidan olingan rasmlar (390x844, 2026-12-10): `dizayn/ekranlar/ilova-kunduzgi.png` va `dizayn/ekranlar/ilova-tungi.png`. Maketlar bilan farq boʻlsa, maket emas, shu qoidalar va tokenlar asos.
+
 ## Ranglar
 
 | Nom | Kod | Qayerda |
