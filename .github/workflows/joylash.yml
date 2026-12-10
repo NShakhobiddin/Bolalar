@@ -1,7 +1,8 @@
 # Tekshirish va Telegram Serverless ga joylash.
 # Har push da: kontent tekshiruvi, tiplar, bot sinovlari, yigʻish.
-# Joylash faqat `main` ga push da yoki qoʻlda («Run workflow»), va faqat
+# Joylash asosiy tarmoqqa push da yoki qoʻlda («Run workflow»), va faqat
 # repozitoriy sirlarida TGCLOUD_TOKEN boʻlsa (Settings → Secrets → Actions).
+# Bot tokeni hech qayerga kerak emas: platforma uni oʻzi ishlatadi.
 
 name: Tekshirish va joylash
 
@@ -39,7 +40,7 @@ jobs:
         run: npm run build
 
       - name: Joylash
-        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch)
         env:
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
         run: |
@@ -47,7 +48,13 @@ jobs:
             echo "TGCLOUD_TOKEN yoʻq: joylash oʻtkazib yuborildi."
             exit 0
           fi
+          set -o pipefail
           # GitHub dagi kod asosiy manba: bulutdagisini ustidan yozadi.
-          npx tgcloud push --force
+          npx tgcloud push --force 2>&1 | tee joylash.log
+          # Ilova manzili (botga /url va BotFather dagi Main Mini App uchun) natija sahifasiga.
+          manzil=$(sed 's/\x1b\[[0-9;]*m//g' joylash.log | grep -oE 'https://[^[:space:]]*tgcloud[^[:space:]]*' | head -1 || true)
+          if [ -n "$manzil" ]; then
+            echo "Ilova manzili: $manzil" >> "$GITHUB_STEP_SUMMARY"
+          fi
           # Faqat xavfsiz baza oʻzgarishlari; oʻchiradiganlari qoʻlda (npx tgcloud migrate).
           npx tgcloud migrate --safe

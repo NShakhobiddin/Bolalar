@@ -114,7 +114,7 @@ Egasi koʻrsatgan shablonlardan tamoyillar olingan: maskotli bosh ekran, pastel 
 - Ilovada: kirish ekranida yozuv (34px), profil pastida yotiq logo (40px). Harflar rangi mavzuga ergashadi, belgi va sariq nuqta oʻzgarmaydi (`ilova/src/qismlar/Logo.tsx`).
 - Belgi atrofida kamida belgi enining 1/4 qismicha boʻsh joy.
 - Belgi vaqtinchalik polapon rasmidan chizilgan; rasmiy maskot kelsa, qayta chiziladi.
-- Bot manzili (username) va tovar belgisi boʻshligi tekshirilmagan.
+- Bot manzili: @polaponim_bot (2026-12-10). Tovar belgisi boʻshligi tekshirilmagan.
 
 Koʻrib chiqilgan variantlar (hammasi qoralama):
 

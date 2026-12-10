@@ -1226,6 +1226,47 @@ img {
   padding-top: 28px;
 }
 
+/* Til tanlash: sarlavha ikki tilda, har biri alohida qatorda. */
+.til-sarlavha {
+  display: grid;
+  gap: 4px;
+  font-size: 28px;
+}
+
+.til-sarlavha span + span {
+  color: var(--kulrang);
+}
+
+/* Ekrandagi yagona sariq tugma qoidasi: ikki til teng, shuning uchun ikkalasi oq. */
+.til-tugmalar {
+  display: grid;
+  gap: 12px;
+  margin: 6px 0 4px;
+}
+
+.til-tugma {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 0 20px 0 24px;
+  border: var(--kontur);
+  border-radius: 999px;
+  background: var(--oq);
+  box-shadow: var(--qattiq-soya);
+  color: var(--tun);
+  font-size: 20px;
+  font-weight: 900;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+
+.til-tugma:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--tun);
+}
+
 .maxfiy {
   color: var(--kulrang);
   font-size: 14px;

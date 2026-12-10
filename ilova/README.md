@@ -94,7 +94,7 @@ Saytda ilova Telegramsiz ishlaydi: maʼlumot brauzerda saqlanadi, eslatma tugmas
 
 ### Joylash (egasi, bir marta)
 
-1. @BotFather: bot yaratish, keyin **Bot Settings → Serverless** ni yoqish va **CLI Access** tokenini olish. Token hech kimga va chatga yuborilmaydi.
+1. @BotFather: bot yaratish (bajarildi: @polaponim_bot), keyin **bot → Serverless** ni yoqish va **CLI Access → Access token** ni olish (`app<raqam>:<maxfiy>`). Token hech kimga va chatga yuborilmaydi.
 2. Kompyuterda:
    ```bash
    cd ilova
@@ -107,7 +107,7 @@ Saytda ilova Telegramsiz ishlaydi: maʼlumot brauzerda saqlanadi, eslatma tugmas
 3. Telegramda botga darhol `/admin` yuboring: birinchi yuborgan admin boʻladi, xato xabarlari shu chatga keladi.
 4. Botga `/url https://app<id>.tgcloud.ai/` yuboring: eslatma tugmasi va menyu tugmasi ilovani ochadi. BotFather da shu manzilni **Main Mini App** qilib ham qoʻying.
 5. Tekshirish: `/start`, «Ha», profilda eslatma tugmasi, «Xato haqida xabar», `/stat`. Eslatmani darhol sinash: `npx tgcloud run tasks/eslatma '{ majburiy: true }'`.
-6. Ixtiyoriy: GitHub → Settings → Secrets → Actions ga `TGCLOUD_TOKEN` qoʻshilsa, `main` ga har push da (yoki Actions dan qoʻlda) avtomatik joylanadi: `.github/workflows/joylash.yml`.
+6. Kompyutersiz yoʻl (2-qadam oʻrniga): GitHub → Settings → Secrets and variables → Actions → New repository secret, nomi `TGCLOUD_TOKEN`, qiymati CLI tokeni. Keyin Actions → «Tekshirish va joylash» → Run workflow; ilova manzili ish natijasi sahifasida (Summary) chiqadi. Shundan keyin asosiy tarmoqqa har push avtomatik joylanadi: `.github/workflows/joylash.yml`. Bot tokeni GitHub ga ham qoʻyilmaydi.
 
 ## Hali yoʻq
 

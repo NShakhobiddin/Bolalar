@@ -33,6 +33,8 @@ Egasining javoblari. Tafsilot: `docs/texnik-topshiriq.md`.
 | 18 | Nom (2026-12-10) | **Polaponim**. Ikki turda nom variantlari koʻrildi (`dizayn/ekranlar/nom-prototiplar.png`, `logo-nom-prototiplar-2.png`); «Polapon Olami» ish nomi edi |
 | 19 | Logo (2026-12-10) | Belgi «Yuz»: tuxum poʻchogʻidagi polapon yuzi. Yozuv: «polaponim» kichik harfda, i ning nuqtasi sariq (uch variantdan 2-si: `dizayn/ekranlar/polaponim-logo.png`). Fayllar: `dizayn/logo/` |
 | 20 | Sayt (2026-12-10) | GitHub Pages da: https://nshakhobiddin.github.io/Bolalar/. Brauzerda ochiladi, maʼlumot qurilmada qoladi. Telegram ichidagi Mini App esa `https://app<id>.tgcloud.ai/` dan: eslatma tugmasi va «Xato haqida xabar» endpointlari faqat shu hostda ishlaydi |
+| 21 | Til tanlash (2026-12-10) | Birinchi ochilishda alohida ekran: «Tilni tanlang / Выберите язык», ikki teng oq tugma (sariq emas: ikki til teng). Telegram tili taxmin sifatida qoladi, chunki oʻzbekzabon ona Telegramni ruscha yoki inglizcha ishlatishi mumkin. Keyin profilda almashtiriladi |
+| 22 | Bot (2026-12-10) | @polaponim_bot. Joylash GitHub orqali ham boʻladi: sirlarda faqat CLI tokeni (`TGCLOUD_TOKEN`), bot tokeni hech qayerda yoʻq |
 
 ## Saqlanib qolgan qarorlar
 

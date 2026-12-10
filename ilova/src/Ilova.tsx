@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
-import { YOSH_NUQTALARI, type Soha } from './kontent'
+import { YOSH_NUQTALARI, type Soha, type Til } from './kontent'
 import { IlovaKonteksti, type IlovaHolati } from './kontekst'
 import { saqlash, type Profil as ProfilTuri } from './saqlash'
 import { telegram } from './telegram'
@@ -47,7 +47,9 @@ export function Ilova() {
   const [xabar, setXabar] = useState<{ matn: string; kalit: number } | null>(null)
   const [sorov, setSorov] = useState<{ matn: string; ha: string; hal(javob: boolean): void } | null>(null)
 
-  const til = tilniTanla(profil?.til ?? telegram.tilKodi())
+  // Kirishda tanlangan til profil yozilguncha shu yerda turadi.
+  const [kirishTili, setKirishTili] = useState<Til | null>(null)
+  const til = tilniTanla(profil?.til ?? kirishTili ?? telegram.tilKodi())
   const tilHolati = useMemo(() => ({ til, t: tarjimaYarat(til) }), [til])
   const { t } = tilHolati
 
@@ -118,7 +120,7 @@ export function Ilova() {
   let ichi
   if (!holat) {
     ichi = tekshirildi ? (
-      <Kirish tayyor={(m) => yangila({ ...m, til, ogoh: true })} />
+      <Kirish tayyor={(m) => yangila({ ...m, til, ogoh: true })} tilTanla={setKirishTili} />
     ) : (
       <main className="sahifa">
         <Yuklanmoqda />

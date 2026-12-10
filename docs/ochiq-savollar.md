@@ -26,7 +26,7 @@ Asosiy roʻyxat endi texnik topshiriqda: `docs/texnik-topshiriq.md`, 12-boʻlim 
 
 | № | Savol | Qayerda |
 |---|---|---|
-| 3 | Nom tanlandi: Polaponim. Qolgani: Telegram username va tovar belgisi boʻshligini tekshirish | Egasi, TZ 12.9 |
+| 3 | Nom: Polaponim, bot: @polaponim_bot. Qolgani: tovar belgisi boʻshligini tekshirish | Egasi, TZ 12.9 |
 | 4 | Logo tayyor (`dizayn/logo/`). Qolgani: rasmiy maskot; belgi hozir vaqtinchalik polapon rasmidan chizilgan | Egasi, TZ 12.8 |
 | 8 | Mutaxassislar: pediatr, bolalar psixologi, logoped, rusiyzabon muharrir | TZ 12.12 |
 | 12 | Haqiqiy telefonda va Telegram ichida sinash | TZ 10, 6-bosqich |

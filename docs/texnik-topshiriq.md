@@ -60,7 +60,7 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 
 ### 5.1 Birinchi kirish va profil
 
-- **F1.** Til: Telegram foydalanuvchi tili `ru` boʻlsa rus, aks holda oʻzbek. Profilda almashtiriladi.
+- **F1.** Til: birinchi ochilishda soʻraladi («Tilni tanlang / Выберите язык», ikki teng tugma; egasi, 2026-12-10). Sabab: oʻzbekzabon ona Telegramni ruscha yoki inglizcha ishlatishi mumkin. Tanlovgacha va eski profillarda: Telegram tili `ru` boʻlsa rus, aks holda oʻzbek. Profilda almashtiriladi. Bot ham Telegram tilidan boshlaydi, `/til` bilan almashtiriladi.
 - **F2.** Ogohlantirish ekrani, bir marta, «Tushundim» tugmasi bilan: ilova shifokor oʻrnini bosmaydi; matnlar mutaxassis tekshiruvida; tashvish boʻlsa shifokorga murojaat qiling. Matni yuridik koʻrikdan oʻtadi (12-boʻlim).
 - **F3.** Bola: ism (ixtiyoriy, 30 belgigacha) va tugʻilgan sana. Sana kelajakda boʻlmaydi; bola 107 oydan katta boʻlmaydi (ilova 8 yoshgacha).
 - **F4.** Profil oynasi bola chipini bosganda ochiladi (menyu uch bandligicha qoladi). Ichida: ism, sana, til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
@@ -262,7 +262,7 @@ Jadval `tgcloud.jsonc` da: `"kunlik-eslatma": { "task": "eslatma", "cron": "0 4 
 
 Admin: `/admin` buyrugʻini birinchi yuborgan foydalanuvchi admin boʻladi (kv da saqlanadi). Egasi botni ochgach darhol shuni yuboradi. `/url <manzil>` Mini App manzilini saqlaydi (eslatma tugmasi va menyu tugmasi uchun): kod bu manzilni platformadan ololmaydi.
 
-Sinov: `ilova/sinov/` (soxta `sdk` bilan, `npm run sinov:server`); GitHub Actions: `.github/workflows/joylash.yml` (har push da tekshiruv; `TGCLOUD_TOKEN` boʻlsa `main` dan joylash).
+Sinov: `ilova/sinov/` (soxta `sdk` bilan, `npm run sinov:server`); GitHub Actions: `.github/workflows/joylash.yml` (har push da tekshiruv; `TGCLOUD_TOKEN` boʻlsa asosiy tarmoqdan joylash).
 
 ### 7.4 Telegram integratsiyasi (rasmiy hujjatdan tekshirildi, Bot API 10.1)
 
@@ -302,13 +302,13 @@ Hali tekshirilmagan: Mini App uchun maxfiylik siyosati talabi (BotFather sozlama
 
 ### 7.7 Egasi bajaradigan qadamlar (bir marta)
 
-1. @BotFather da bot yaratish (nom va username).
+1. @BotFather da bot yaratish (nom va username). Bajarildi: @polaponim_bot (2026-12-10).
 2. Bot sozlamalarida **Serverless** ni yoqish, **CLI Access** dan token olish.
-3. Kompyuterda: `cd ilova && npm install && npx tgcloud login` (token soʻraladi), keyin `npm run deploy` va `npx tgcloud migrate`.
+3. Joylash, ikki yoʻldan biri. Kompyutersiz: GitHub sirlariga `TGCLOUD_TOKEN` qoʻshish, keyin Actions → «Tekshirish va joylash» → Run workflow; ilova manzili ish natijasi sahifasida chiqadi. Kompyuterda: `cd ilova && npm install && npx tgcloud login` (token soʻraladi), keyin `npm run deploy` va `npx tgcloud migrate`.
 4. Botga darhol `/admin` yuborish.
 5. Botga `/url https://app<id>.tgcloud.ai/` yuborish (`deploy` chiqargan manzil) va shu manzilni BotFather da **Main Mini App** qilib qoʻyish.
 6. Tekshirish: `/start`, «Ha», profildagi eslatma, «Xato haqida xabar», `/stat`; eslatmani darhol: `npx tgcloud run tasks/eslatma '{ majburiy: true }'`.
-7. Ixtiyoriy: GitHub repozitoriy sirlariga `TGCLOUD_TOKEN` qoʻshish, shunda `main` ga har push da avtomatik joylanadi.
+7. `TGCLOUD_TOKEN` GitHub sirlarida boʻlsa, asosiy tarmoqqa har push da avtomatik joylanadi. Bot tokeni hech qayerga qoʻyilmaydi.
 
 Batafsil: `ilova/README.md`, «Joylash».
 
@@ -370,7 +370,7 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 | 6 | Koʻp soʻraladigan 6 tashvish tartibini kim belgilaydi? | Claude taklif qiladi, egasi tasdiqlaydi, pediatr koʻradi |
 | 7 | Narsa belgilarini (taxminan 100 ta SVG) kim chizadi? | Claude shu uslubda chizadi, egasi tasdiqlaydi |
 | 8 | Rasmiy logo va maskot fayllari qachon keladi? | Chiqarishdan oldin |
-| 9 | Bot nomi va username | Egasi tanlaydi |
+| 9 | ~~Bot nomi va username~~ | Hal: @polaponim_bot (2026-12-10) |
 | 10 | Qizil holatda shoshilinch yordam raqami koʻrsatilsinmi? | Ha, raqam rasmiy manbadan tasdiqlangach |
 | 11 | Analitika 1-versiyada qanday? | Faqat bot statistikasi (K6), ilova ichida kuzatuv yoʻq |
 | 12 | Mutaxassislar kim, tekshiruv qachon? | Pediatr birinchi: Savol va Oʻsish qizil qoidasi |
