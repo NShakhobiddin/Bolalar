@@ -35,6 +35,11 @@ export function keshniTozala() {
   kesh.clear()
 }
 
+/** Ilovada koʻrsatilmaydigan mashgʻulotlar (kontent/yashirilgan.json): bazada qoladi. */
+export function yashirinMashgulotlar() {
+  return new Set(Object.keys(umumiyFayl('yashirilgan.json')?.mashgulotlar ?? {}))
+}
+
 /** Tilga bogʻliq boʻlmagan kontent fayli (kontent/<nom>). */
 export function umumiyFayl(nom) {
   const fayl = path.join(KONTENT, nom)
@@ -152,6 +157,7 @@ export function yoshPaketi(til, oy) {
   const qisqaMashgulot = oqi(til, 'mashgulotlar.json')?.yozuvlar ?? {}
   const qisqaAfsona = oqi(til, 'afsonalar.json')?.yozuvlar ?? {}
   const tarjimaKarta = til === 'uz' ? null : oqi(til, 'baza', 'kartalar.json')
+  const yashirin = yashirinMashgulotlar()
 
   const sohalar = {}
   const mashgulotlar = {}
@@ -171,7 +177,9 @@ export function yoshPaketi(til, oy) {
       throw new Error(`${id}: bazada ${k.normal_holat.length} ta koʻnikma, kontentda ${qisqa.length} ta`)
     }
 
-    for (const m of k.mashgulotlar) {
+    const korinadi = k.mashgulotlar.filter((m) => !yashirin.has(m.id))
+    if (korinadi.length === 0) throw new Error(`${id}: yashirilgandan keyin mashgʻulot qolmadi`)
+    for (const m of korinadi) {
       if (mashgulotlar[m.id]) continue
       const q = qisqaMashgulot[m.id]
       if (!q) throw new Error(`kontent/${til}/mashgulotlar.json: «${m.id}» yoʻq`)
@@ -223,7 +231,7 @@ export function yoshPaketi(til, oy) {
         ...(k.normal_holat[i].cdc ? { cdc: true } : {}),
         m: manba(k.normal_holat[i].manba),
       })),
-      mashgulotlar: k.mashgulotlar.map((m) => m.id),
+      mashgulotlar: korinadi.map((m) => m.id),
       afsonalar: k.afsonalar.map((a) => a.id),
       ...izohlar,
       izohManba: manba([...(k.oraliq_izoh?.manba ?? []), ...(k.nega_muhim?.manba ?? [])]),
@@ -309,10 +317,12 @@ export function oyinPaketi(til) {
   const royxat = umumiyFayl('oyinlar.json')
   if (!royxat) throw new Error('kontent/oyinlar.json topilmadi')
   const qisqa = oqi(til, 'mashgulotlar.json')?.yozuvlar ?? {}
+  const yashirin = yashirinMashgulotlar()
   const manbalar = {}
   const oyinlar = royxat.oyinlar.map((id) => {
     const m = baza.mashgulotlar.get(id)
     if (!m) throw new Error(`kontent/oyinlar.json: «${id}» bazada yoʻq`)
+    if (yashirin.has(id)) throw new Error(`kontent/oyinlar.json: «${id}» yashirilgan (kontent/yashirilgan.json)`)
     const q = qisqa[id]
     if (!q) throw new Error(`kontent/${til}/mashgulotlar.json: «${id}» yoʻq`)
     for (const mid of m.manba ?? []) {

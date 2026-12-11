@@ -15,7 +15,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { bazaniOqi, json, kartaId, KONTENT, natijaManbalari, RANGLAR, SOHALAR } from './baza.mjs'
 import { raqamlar, sozlarSoni, yozuvXatolari } from './yozuv.mjs'
-import { oyinPaketi, savollarPaketi, tilTayyormi, TILLAR, yoshPaketi } from './yigish.mjs'
+import { oyinPaketi, savollarPaketi, tilTayyormi, TILLAR, yashirinMashgulotlar, yoshPaketi } from './yigish.mjs'
 
 const HOLATLAR = ['qoralama', 'mutaxassis_tekshiruvida', 'tasdiqlangan']
 const CHEGARA = { matn: 15, savol: 5, yorliq: 3, holat_matni: 4, javob: 15, band: 10 }
@@ -38,6 +38,10 @@ export function kontentniTekshir() {
     xatolar.push('yoshlar.json: yosh nuqtalari baza bilan mos emas')
   }
 
+  // --- Yashirilgan mashgʻulotlar: bazada bor, ilovada koʻrsatilmaydi ---
+  const yashirin = yashirinMashgulotlar()
+  for (const id of yashirin) if (!baza.mashgulotlar.has(id)) xatolar.push(`yashirilgan.json: «${id}» bazada yoʻq`)
+
   // --- «Oʻyin» roʻyxati (tilga bogʻliq emas) ---
   const oyinFayli = path.join(KONTENT, 'oyinlar.json')
   const oyinlar = existsSync(oyinFayli) ? json(oyinFayli) : null
@@ -48,6 +52,7 @@ export function kontentniTekshir() {
     for (const id of oyinlar.oyinlar ?? []) {
       if (!baza.mashgulotlar.has(id)) xatolar.push(`oyinlar.json: «${id}» bazada yoʻq`)
       if (royxat.has(id)) xatolar.push(`oyinlar.json: «${id}» takrorlangan`)
+      if (yashirin.has(id)) xatolar.push(`oyinlar.json: «${id}» yashirilgan, roʻyxatda boʻlmasin`)
       royxat.add(id)
     }
     for (const id of Object.keys(oyinlar.chiqarilgan ?? {})) {

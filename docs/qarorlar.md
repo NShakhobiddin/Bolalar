@@ -37,6 +37,7 @@ Egasining javoblari. Tafsilot: `docs/texnik-topshiriq.md`.
 | 22 | Bot (2026-12-10) | @polaponim_bot. Joylash GitHub orqali ham boʻladi: sirlarda faqat CLI tokeni (`TGCLOUD_TOKEN`), bot tokeni hech qayerda yoʻq |
 | 23 | Sana tanlash (2026-12-10) | Ochiluvchi roʻyxat oʻrniga aylantiriladigan gʻildirak: kun, oy, yil, beshta qator koʻrinadi, oʻrtadagisi tanlangan. Ostida tanlangan sanadagi yosh («Yoshi: 2 yosh 3 oy») yoki xato. Rasm: `dizayn/ekranlar/0-bola-sanasi.png` |
 | 24 | «Oʻyin» boʻlimi (2026-12-11) | Menyuda toʻrtinchi band: Bugun, Oʻyin, Savol, Oʻsish. Egasi uch variantdan (2-varaqni almashtirish, 4-varaq, 4-band) 4-bandni tanladi. Kuniga bitta oʻyin bazadagi 160 mashgʻulotdan tanlangan 110 tasidan (`kontent/oyinlar.json`; parvarish, xavfsizlik va tarbiya maslahatlari kirmaydi). «Oʻynaymiz»: qadamma-qadam rejim (tayyorlanish, qadamlar, «osonroq / qiyinroq»). «Boshqasi»: shu kunning keyingi oʻyini. 3-qarordagi oʻyin mexanikasi (gul, «Oʻynadik!», maqtov) qaytmaydi: hech narsa hisoblanmaydi va saqlanmaydi. Tadqiqot: `docs/tadqiqot/reports/` |
+| 25 | Lanka (2026-12-11) | Egasi: kerak emas. Ilovaning hech bir ekranida koʻrsatilmaydi (`kontent/yashirilgan.json`): anʼanaviy lanka ichida qoʻrgʻoshin plastinka boʻladi, bazada ogohlantirish yoʻq. Bazaning oʻzida qoladi, olib tashlash mutaxassis tekshiruvi bilan birga |
 
 ## Saqlanib qolgan qarorlar
 
