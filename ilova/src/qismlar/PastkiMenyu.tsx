@@ -1,16 +1,17 @@
 import type { ComponentType } from 'react'
 import { useTil } from '../til'
-import { BugunBelgisi, OsishBelgisi, SavolBelgisi } from './Belgilar'
+import { BugunBelgisi, OsishBelgisi, OyinBelgisi, SavolBelgisi } from './Belgilar'
 
-export type Bolim = 'bugun' | 'savol' | 'osish'
+export type Bolim = 'bugun' | 'oyin' | 'savol' | 'osish'
 
 const BANDLAR: { id: Bolim; Belgi: ComponentType<{ size?: number }> }[] = [
   { id: 'bugun', Belgi: BugunBelgisi },
+  { id: 'oyin', Belgi: OyinBelgisi },
   { id: 'savol', Belgi: SavolBelgisi },
   { id: 'osish', Belgi: OsishBelgisi },
 ]
 
-/** Pastki menyu: faqat uch band (CLAUDE.md). */
+/** Pastki menyu: toʻrt band (CLAUDE.md; «Oʻyin» egasi qarori bilan qoʻshilgan, docs/qarorlar.md). */
 export function PastkiMenyu({ faol, tanla }: { faol: Bolim; tanla(b: Bolim): void }) {
   const { t } = useTil()
   return (

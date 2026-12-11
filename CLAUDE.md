@@ -6,16 +6,18 @@ Egasi: Shakhobiddin. U bilan oʻzbekcha, qisqa va aniq gaplash. Tez iteratsiya q
 
 ## Mahsulot qarori (oʻzgartirishdan oldin soʻra)
 
-Bitta ekran, bitta fikr. Menyuda faqat uch band:
+Bitta ekran, bitta fikr. Menyuda toʻrt band (4-band «Oʻyin» egasi qarori bilan 2026-12-11 da qoʻshildi):
 
 1. **Bugun**: kuniga bitta karta, uch varaq (nima boʻlyapti, bugun sinab koʻring, xavotir olmang). Har varaqda katta rasm va bitta jumla.
-2. **Savol**: ona tashvishini tanlaydi, javob bitta jumla va svetofor rangi bilan chiqadi.
-3. **Oʻsish**: polapon bola bilan birga oʻsadi; bosqichda «Ha / Hali yoʻq» savollari.
+2. **Oʻyin**: kuniga bitta oʻyin (bazadagi mashgʻulotlardan, `kontent/oyinlar.json`), «Oʻynaymiz» bilan qadamma-qadam rejim. Ball, seriya, «bajardim» yoʻq.
+3. **Savol**: ona tashvishini tanlaydi, javob bitta jumla va svetofor rangi bilan chiqadi.
+4. **Oʻsish**: polapon bola bilan birga oʻsadi; bosqichda «Ha / Hali yoʻq» savollari.
 
 Qoidalar:
 - Ekranda 15 soʻzgacha asosiy matn. Qolgani «Batafsil» ortida.
 - Besh soha (tana, aql, qalb, jamiyat, muhit) navigatsiyada koʻrsatilmaydi, faqat ichki tartib va rang.
-- 3D yoʻq, oʻyin mexanikasi (ball, seriya, «bajardim») yoʻq, uzun maʼlumot sahifalari yoʻq. Uchalasi sinab koʻrilgan va rad etilgan: `docs/qarorlar.md`.
+- 3D yoʻq, oʻyin mexanikasi (ball, seriya, «bajardim») yoʻq, uzun maʼlumot sahifalari yoʻq. Uchalasi sinab koʻrilgan va rad etilgan: `docs/qarorlar.md`. «Oʻyin» boʻlimi bola bilan birga oʻynaladigan oʻyinlar haqida, onaga oʻyin mexanikasi emas.
+- Kunlik oʻyinlar tadqiqoti: `docs/tadqiqot/reports/`. Undagi yangi oʻyinlar bazaga egasi tasdiqlagandan keyin qoʻshiladi.
 
 Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 

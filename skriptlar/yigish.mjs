@@ -16,6 +16,9 @@ export const TILLAR = ['uz', 'ru']
 /** «Oʻsish» savollari faqat shu sohalardan (muhit bandlari tavsiya, koʻnikma emas). */
 export const SAVOL_SOHALARI = ['tana', 'aql', 'qalb', 'jamiyat']
 
+/** «Oʻyin» ekranida oʻyin sohasi: bazadagi `qitalar` ichida shulardan birinchisi. */
+export const OYIN_SOHALARI = ['tana', 'aql', 'qalb', 'jamiyat']
+
 /** 2–60 oy kartalaridagi standart qizil shart (bazadagi matn boshi). */
 const STANDART_QIZIL = /^Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh \((.+?)\) ko'nikmalari ham yo'q(?:;\s*)?/
 
@@ -30,6 +33,13 @@ function oqi(til, ...qism) {
 
 export function keshniTozala() {
   kesh.clear()
+}
+
+/** Tilga bogʻliq boʻlmagan kontent fayli (kontent/<nom>). */
+export function umumiyFayl(nom) {
+  const fayl = path.join(KONTENT, nom)
+  if (!kesh.has(fayl)) kesh.set(fayl, existsSync(fayl) ? json(fayl) : null)
+  return kesh.get(fayl)
 }
 
 /** Til uchun barcha kerakli fayllar bormi (T4: toʻliq boʻlmagan til yoqilmaydi). */
@@ -288,4 +298,39 @@ export function savollarPaketi(til) {
   })
   yozuvlar.sort((a, b) => a.tartib - b.tartib)
   return bolinmas({ til, holat: qisqa.holat, yozuvlar, manbalar })
+}
+
+/**
+ * «Oʻyin» ekrani: kontent/oyinlar.json dagi tanlangan oʻyinlar. Hammasi bazadagi
+ * mashgʻulotlar: qisqa jumla kontent/<til>/mashgulotlar.json dan, qolgani bazadan.
+ */
+export function oyinPaketi(til) {
+  const baza = bazaniOqi()
+  const royxat = umumiyFayl('oyinlar.json')
+  if (!royxat) throw new Error('kontent/oyinlar.json topilmadi')
+  const qisqa = oqi(til, 'mashgulotlar.json')?.yozuvlar ?? {}
+  const manbalar = {}
+  const oyinlar = royxat.oyinlar.map((id) => {
+    const m = baza.mashgulotlar.get(id)
+    if (!m) throw new Error(`kontent/oyinlar.json: «${id}» bazada yoʻq`)
+    const q = qisqa[id]
+    if (!q) throw new Error(`kontent/${til}/mashgulotlar.json: «${id}» yoʻq`)
+    for (const mid of m.manba ?? []) {
+      const mb = baza.manbalar.get(mid)
+      if (!mb) throw new Error(`manbalar.json: «${mid}» yoʻq`)
+      manbalar[mid] = { nomi: manbaNomi(til, mid, mb), ...(mb.url ? { url: mb.url } : {}) }
+    }
+    return {
+      id,
+      yosh: m.yosh,
+      soha: m.qitalar.find((s) => OYIN_SOHALARI.includes(s)) ?? m.qitalar[0],
+      matn: q.matn,
+      ...(q.rasm ? { rasm: q.rasm } : {}),
+      daqiqa: m.daqiqa,
+      milliy: Boolean(m.milliy),
+      ...bazaMatni(til, 'mashgulotlar.json', id, ['nomi', 'maqsad', 'materiallar', 'qadamlar', 'xavfsizlik', 'osonroq', 'qiyinroq'], m),
+      m: m.manba ?? [],
+    }
+  })
+  return bolinmas({ til, holat: royxat.holat, oyinlar, manbalar })
 }

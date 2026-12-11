@@ -5,11 +5,12 @@
 // virtual:polapon/kontent        — tayyor tillar, interfeys matnlari, yosh nuqtalari, yuklagichlar
 // virtual:polapon/yosh/<til>/<oy> — bitta yosh nuqtasi paketi
 // virtual:polapon/savol/<til>     — «Savol» ekrani paketi
+// virtual:polapon/oyin/<til>      — «Oʻyin» ekrani paketi
 
 import path from 'node:path'
 import type { Plugin } from 'vite'
 import { bazaniOqi, ILDIZ, json, KONTENT } from '../skriptlar/baza.mjs'
-import { keshniTozala, savollarPaketi, tayyorTillar, yoshPaketi } from '../skriptlar/yigish.mjs'
+import { keshniTozala, oyinPaketi, savollarPaketi, tayyorTillar, yoshPaketi } from '../skriptlar/yigish.mjs'
 import { kontentniTekshir } from '../skriptlar/tekshir.mjs'
 
 const OLD = 'virtual:polapon/'
@@ -55,16 +56,19 @@ export function kontentPlagini(): Plugin {
         const yoshNuqtalari = json(path.join(KONTENT, 'yoshlar.json'))
         const yosh = tillar.flatMap((t) => yoshlar.map((o: number) => `  '${t}/${o}': () => import('${OLD}yosh/${t}/${o}'),`))
         const savol = tillar.map((t) => `  '${t}': () => import('${OLD}savol/${t}'),`)
+        const oyin = tillar.map((t) => `  '${t}': () => import('${OLD}oyin/${t}'),`)
         return [
           `export const TILLAR = ${JSON.stringify(tillar)}`,
           `export const YOSHLAR = ${JSON.stringify(yoshNuqtalari)}`,
           `export const interfeys = ${JSON.stringify(interfeys)}`,
           `export const yoshYuklagichlari = {\n${yosh.join('\n')}\n}`,
           `export const savolYuklagichlari = {\n${savol.join('\n')}\n}`,
+          `export const oyinYuklagichlari = {\n${oyin.join('\n')}\n}`,
         ].join('\n')
       }
       if (tur === 'yosh') return `export default ${JSON.stringify(yoshPaketi(til, Number(oy)))}`
       if (tur === 'savol') return `export default ${JSON.stringify(savollarPaketi(til))}`
+      if (tur === 'oyin') return `export default ${JSON.stringify(oyinPaketi(til))}`
       return null
     },
     // Kontent yoki baza oʻzgarsa: kesh tozalanadi va sahifa qayta yuklanadi.

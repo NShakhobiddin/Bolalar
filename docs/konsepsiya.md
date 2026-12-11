@@ -9,10 +9,11 @@ Asosiy auditoriya: 20–35 yoshli onalar. Oʻqishga vaqti kam, telefon bir qoʻl
 | Savol | Ekran |
 |---|---|
 | Bugun nima qilay? | Bugun |
+| Bola bilan nima oʻynaymiz? | Oʻyin |
 | Bu normalmi? | Savol |
 | Biz qayerdamiz? | Oʻsish |
 
-Shuning uchun menyuda faqat shu uch band bor.
+Shuning uchun menyuda shu toʻrt band bor («Oʻyin» 2026-12-11 da qoʻshildi, `docs/qarorlar.md`, 24).
 
 ## 1. Bugun
 
@@ -26,6 +27,16 @@ Rasm: `dizayn/ekranlar/1-bugun-1.png`, `-2.png`, `-3.png`. Namuna: `dizayn/namun
   3. «Xavotir olmang»: bitta afsonaning rad etilishi. Manba: `afsonalar`.
 - Karta foni sohaning och rangi. Kun sohasi kunlar boʻyicha almashadi.
 - «Batafsil»: shu kartaning bazadagi toʻliq matni (hali chizilmagan).
+
+## Oʻyin
+
+Rasm: `dizayn/ekranlar/4-oyin.png`, `4-oyin-rejim.png`.
+
+- Kuniga bitta oʻyin: katta rasm, «Bugungi oʻyin» yorligʻi, oʻyin nomi, bitta jumla, daqiqa. Fon oʻyin sohasining och rangi.
+- «Oʻynaymiz» (sariq): qadamma-qadam rejim. Avval kerakli narsalar va xavfsizlik, keyin har qadam alohida katta harf bilan, oxirida «osonroq / qiyinroq» (bazada boʻlsa).
+- «Batafsil»: maqsad, materiallar, qadamlar, xavfsizlik, manbalar. «Boshqasi»: shu kunning keyingi oʻyini (masalan, kerakli narsa uyda boʻlmasa).
+- Oʻyinlar bazadagi mashgʻulotlardan (`kontent/oyinlar.json`), bolaning aniq oyiga qarab. Sohalar navbatma-navbat almashadi; roʻyxat tugagach takrorlanadi.
+- Hech narsa hisoblanmaydi: ball, seriya, «bajardim» yoʻq.
 
 ## 2. Savol
 

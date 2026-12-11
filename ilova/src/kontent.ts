@@ -1,7 +1,7 @@
 // Kontent turlari va yuklagichlar. Matnlar ../kontent va ../bilim-bazasi dan
 // yigʻish paytida olinadi (kontent-plagini.ts), bu yerda faqat shakli tasvirlanadi.
 
-import { savolYuklagichlari, TILLAR, yoshYuklagichlari, YOSHLAR } from 'virtual:polapon/kontent'
+import { oyinYuklagichlari, savolYuklagichlari, TILLAR, yoshYuklagichlari, YOSHLAR } from 'virtual:polapon/kontent'
 
 export { TILLAR, YOSHLAR }
 
@@ -118,6 +118,21 @@ export interface SavolPaketi {
   manbalar: Record<string, Manba>
 }
 
+/** «Oʻyin» ekranidagi oʻyin: bazadagi mashgʻulot va uning yosh oraligʻi. */
+export interface Oyin extends Mashgulot {
+  id: string
+  /** Oyda [dan, gacha], ikkalasi ham kiradi. */
+  yosh: [number, number]
+  soha: Soha
+}
+
+export interface OyinPaketi {
+  til: Til
+  holat: Holat
+  oyinlar: Oyin[]
+  manbalar: Record<string, Manba>
+}
+
 export function yoshNomi(oy: number, til: Til): string {
   const nom = YOSHLAR.find((y) => y.oy === oy)?.nom
   return nom?.[til] ?? nom?.uz ?? `${oy}`
@@ -151,6 +166,20 @@ export function savolPaketiniYukla(til: Til): Promise<SavolPaketi> {
     vada = yuklagich().then((m) => m.default)
     vada.catch(() => savolKeshi.delete(til))
     savolKeshi.set(til, vada)
+  }
+  return vada
+}
+
+const oyinKeshi = new Map<Til, Promise<OyinPaketi>>()
+
+export function oyinPaketiniYukla(til: Til): Promise<OyinPaketi> {
+  let vada = oyinKeshi.get(til)
+  if (!vada) {
+    const yuklagich = oyinYuklagichlari[til]
+    if (!yuklagich) return Promise.reject(new Error(`Kontent topilmadi: oyin/${til}`))
+    vada = yuklagich().then((m) => m.default)
+    vada.catch(() => oyinKeshi.delete(til))
+    oyinKeshi.set(til, vada)
   }
   return vada
 }

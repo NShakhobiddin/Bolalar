@@ -8,16 +8,19 @@
 // - raqamlar: qisqa matndagi har raqam manba matnida bor (yangi raqam qoʻshilmagan);
 // - yozuv: ʻ ʼ « », emoji va kirill yoʻq;
 // - sariq va qizil natijalar shifokorga yoʻnaltiradi;
+// - «Oʻyin» roʻyxati bazadagi mashgʻulotlardan va har oyga yetarli;
 // - har til uchun paketlar yigʻiladi.
 
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { bazaniOqi, json, kartaId, KONTENT, natijaManbalari, RANGLAR, SOHALAR } from './baza.mjs'
 import { raqamlar, sozlarSoni, yozuvXatolari } from './yozuv.mjs'
-import { savollarPaketi, tilTayyormi, TILLAR, yoshPaketi } from './yigish.mjs'
+import { oyinPaketi, savollarPaketi, tilTayyormi, TILLAR, yoshPaketi } from './yigish.mjs'
 
 const HOLATLAR = ['qoralama', 'mutaxassis_tekshiruvida', 'tasdiqlangan']
 const CHEGARA = { matn: 15, savol: 5, yorliq: 3, holat_matni: 4, javob: 15, band: 10 }
+/** «Oʻyin» ekranida har oylik bolaga kamida shuncha oʻyin boʻlsin. */
+const OYIN_KAMIDA = 5
 
 const YONALTIRISH = {
   uz: /shifokor|psixolog|tez yordam|logoped/i,
@@ -33,6 +36,31 @@ export function kontentniTekshir() {
 
   if (JSON.stringify(yoshlar.map((y) => y.oy)) !== JSON.stringify(baza.yoshlar)) {
     xatolar.push('yoshlar.json: yosh nuqtalari baza bilan mos emas')
+  }
+
+  // --- «Oʻyin» roʻyxati (tilga bogʻliq emas) ---
+  const oyinFayli = path.join(KONTENT, 'oyinlar.json')
+  const oyinlar = existsSync(oyinFayli) ? json(oyinFayli) : null
+  if (!oyinlar) xatolar.push('oyinlar.json: fayl yoʻq')
+  else {
+    if (!HOLATLAR.includes(oyinlar.holat)) xatolar.push(`oyinlar.json: holat «${oyinlar.holat}» notoʻgʻri`)
+    const royxat = new Set()
+    for (const id of oyinlar.oyinlar ?? []) {
+      if (!baza.mashgulotlar.has(id)) xatolar.push(`oyinlar.json: «${id}» bazada yoʻq`)
+      if (royxat.has(id)) xatolar.push(`oyinlar.json: «${id}» takrorlangan`)
+      royxat.add(id)
+    }
+    for (const id of Object.keys(oyinlar.chiqarilgan ?? {})) {
+      if (!baza.mashgulotlar.has(id)) xatolar.push(`oyinlar.json: chiqarilgan «${id}» bazada yoʻq`)
+      if (royxat.has(id)) xatolar.push(`oyinlar.json: «${id}» ham roʻyxatda, ham chiqarilgan`)
+    }
+    for (let oy = 0; oy <= baza.yoshlar.at(-1); oy++) {
+      const n = [...royxat].filter((id) => {
+        const m = baza.mashgulotlar.get(id)
+        return m && m.yosh[0] <= oy && oy <= m.yosh[1]
+      }).length
+      if (n < OYIN_KAMIDA) xatolar.push(`oyinlar.json: ${oy} oylik bolaga ${n} ta oʻyin (kamida ${OYIN_KAMIDA})`)
+    }
   }
 
   const hisobot = {}
@@ -309,6 +337,7 @@ export function kontentniTekshir() {
           if (!SOHALAR.some((s) => p.sohalar[s].konikmalar.length > 0)) x(`${oy} oy`, 'hech bir sohada koʻnikma yoʻq')
         }
         hajm += JSON.stringify(savollarPaketi(til)).length
+        hajm += JSON.stringify(oyinPaketi(til)).length
         sanoq.paketHajmiKB = Math.round(hajm / 1024)
       } catch (e) {
         x('paket', e.message)

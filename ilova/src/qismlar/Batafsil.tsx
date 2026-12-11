@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Manba, Soha, YoshPaketi } from '../kontent'
+import type { Manba, Mashgulot, Soha, YoshPaketi } from '../kontent'
 import { useIlova } from '../kontekst'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
@@ -93,9 +93,21 @@ export function KonikmaBatafsil({ paket, soha, indeks, yopish }: Umumiy & { soha
   )
 }
 
-export function MashgulotBatafsil({ paket, id, soha, yopish }: Umumiy & { id: string; soha: Soha }) {
+/** Mashgʻulot yoki oʻyinning toʻliq matni: «Bugun» va «Oʻyin» ekranlari uchun umumiy. */
+export function MashgulotVaraqasi({
+  m,
+  manbalar,
+  joy,
+  qoralama,
+  yopish,
+}: {
+  m: Mashgulot
+  manbalar: Record<string, Manba>
+  joy: string
+  qoralama: boolean
+  yopish(): void
+}) {
   const { t } = useTil()
-  const m = paket.mashgulotlar[id]
   return (
     <Varaqa sarlavha={m.nomi} ustYozuv={t('bugun.izoh_daqiqa', { n: m.daqiqa })} yopish={yopish}>
       {m.milliy && <p className="nishon">{t('bat.milliy')}</p>}
@@ -137,9 +149,21 @@ export function MashgulotBatafsil({ paket, id, soha, yopish }: Umumiy & { id: st
           <p>{m.qiyinroq}</p>
         </Bolak>
       )}
-      <Manbalar manbalar={paket.manbalar} idlar={m.m} />
-      <Oxiri joy={`mashgulot: ${id}`} qoralama={paket.sohalar[soha].holat === 'qoralama'} />
+      <Manbalar manbalar={manbalar} idlar={m.m} />
+      <Oxiri joy={joy} qoralama={qoralama} />
     </Varaqa>
+  )
+}
+
+export function MashgulotBatafsil({ paket, id, soha, yopish }: Umumiy & { id: string; soha: Soha }) {
+  return (
+    <MashgulotVaraqasi
+      m={paket.mashgulotlar[id]}
+      manbalar={paket.manbalar}
+      joy={`mashgulot: ${id}`}
+      qoralama={paket.sohalar[soha].holat === 'qoralama'}
+      yopish={yopish}
+    />
   )
 }
 

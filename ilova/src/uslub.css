@@ -525,29 +525,41 @@ img {
 .menyu {
   display: grid;
   flex: none;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  height: 64px;
-  margin: 0 16px 14px;
-  padding: 0 8px;
+  gap: 2px;
+  height: 68px;
+  margin: 0 12px 14px;
+  padding: 0 6px;
   border: var(--kontur);
-  border-radius: 999px;
+  border-radius: 34px;
   background: var(--oq);
 }
 
+/* Toʻrt band: belgi ustda, yozuv ostida, shunda 360px ekranga ham sigʻadi. */
 .menyu-band {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-self: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 16px;
+  justify-content: center;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  padding: 0 4px;
   border: 2px solid transparent;
-  border-radius: 999px;
+  border-radius: 26px;
   background: transparent;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 900;
+  line-height: 1.15;
   white-space: nowrap;
+}
+
+.menyu-band span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .menyu-band[aria-current='page'] {
@@ -556,10 +568,128 @@ img {
   color: var(--siyoh);
 }
 
-@media (max-width: 380px) {
-  .menyu-band {
-    gap: 6px;
-    padding: 0 10px;
+/* ---------- Oʻyin ---------- */
+
+.oyin-tepa {
+  margin-top: 0;
+}
+
+.oyin-nomi {
+  color: var(--tun);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* «Bugun» varagʻi lentada ekran eniga teng; bu yerda bitta varaq, boʻyiga choʻziladi. */
+.oyin-varaq {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.oyin-varaq .matn-blok {
+  gap: 8px;
+}
+
+.oyin-varaq .jumla {
+  font-size: 26px;
+}
+
+@media (max-height: 760px) {
+  .oyin-varaq .jumla {
+    font-size: 23px;
+  }
+}
+
+@media (max-height: 640px) {
+  .oyin-varaq .jumla {
+    font-size: 20px;
+  }
+}
+
+.oyin-amallar {
+  gap: 12px;
+  padding-left: 20px;
+  padding-right: 16px;
+}
+
+.oyin-havolalar {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+}
+
+.oyin-boshla {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 0 24px;
+}
+
+/* Qadamma-qadam rejim */
+
+.rejim-chiziqlar {
+  flex: none;
+  padding: 0 20px 6px;
+}
+
+.rejim-ich {
+  padding-bottom: 20px;
+  animation: kotaril 0.18s ease-out;
+}
+
+.rejim-vaqt {
+  align-self: flex-start;
+  padding: 0 12px;
+  border: var(--kontur);
+  border-radius: 999px;
+  background: var(--oq);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 28px;
+}
+
+.rejim-royxat li {
+  font-size: 19px;
+}
+
+.rejim-qadam {
+  padding-top: 10px;
+  color: var(--tun);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+/* Qadam ostida oʻyin rasmi: boʻsh joyni toʻldiradi, kichik ekranda qisqaradi. */
+.varaqa-ich > .rejim-rasm {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+}
+
+.rejim-rasm .sahna {
+  max-height: 240px;
+}
+
+.rejim-amallar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px calc(18px + max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px)));
+  border-top: 2px solid var(--xira);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rejim-ich {
+    animation: none;
   }
 }
 

@@ -22,7 +22,8 @@ Tekshiruv: `node skriptlar/tekshir.mjs` (ilova yigʻilganda ham ishlaydi). U qam
 | `belgilar.json` | Ruxsat etilgan rasm va belgi nomlari | — |
 | `uz/interfeys.json` | Tugma, sarlavha va xabarlar | — |
 | `uz/konikmalar/<oy>oy.json` | Koʻnikma va tavsiyalar: «Nima boʻlyapti» jumlasi va «Oʻsish» savoli | 319 |
-| `uz/mashgulotlar.json` | «Bugun sinab koʻring» jumlasi | 160 |
+| `uz/mashgulotlar.json` | «Bugun sinab koʻring» va «Oʻyin» jumlasi | 160 |
+| `oyinlar.json` | «Oʻyin» boʻlimiga kiradigan mashgʻulotlar roʻyxati (id) va chiqarilganlar sababi | 110 |
 | `uz/afsonalar.json` | «Xavotir olmang» jumlasi | 33 |
 | `uz/natijalar.json` | «Oʻsish» natija matnlari | 31 |
 | `uz/savollar.json` | «Savol» tashvishlari | 48 |

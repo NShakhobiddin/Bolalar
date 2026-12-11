@@ -34,6 +34,17 @@ export function BugunBelgisi(p: Props) {
   )
 }
 
+/** Oʻyinchoq kubiklar: «Oʻyin» boʻlimi. */
+export function OyinBelgisi(p: Props) {
+  return (
+    <Chiziq {...p}>
+      <rect x="3.5" y="13" width="8" height="7.5" rx="1.5" />
+      <rect x="12.5" y="13" width="8" height="7.5" rx="1.5" />
+      <path d="M8 10 L12 3.5 L16 10 Z" />
+    </Chiziq>
+  )
+}
+
 export function SavolBelgisi(p: Props) {
   return (
     <Chiziq {...p}>

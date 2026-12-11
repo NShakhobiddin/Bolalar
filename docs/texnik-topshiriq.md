@@ -29,7 +29,7 @@ Biznes: hozir bepul, keyin pullik obuna. Toʻlov 1-versiyaga kirmaydi, lekin arx
 | № | Mavzu | Qaror |
 |---|---|---|
 | 1 | Maqsad | Hozir bepul, keyin pullik obuna |
-| 2 | 1-versiya doirasi | Bugun, Savol, Oʻsish va kunlik bot |
+| 2 | 1-versiya doirasi | Bugun, Oʻyin, Savol, Oʻsish va kunlik bot (Oʻyin 2026-12-11 da qoʻshildi) |
 | 3 | Bola yoshi | Tugʻilgan sana soʻraladi, yosh har kuni avtomatik hisoblanadi |
 | 4 | Tillar | Oʻzbek (lotin) va rus |
 | 5 | CDC koʻnikmalari | Tarjima koʻrsatilmaydi: mazmuni oʻz soʻzimiz bilan, CDC manba sifatida |
@@ -37,7 +37,7 @@ Biznes: hozir bepul, keyin pullik obuna. Toʻlov 1-versiyaga kirmaydi, lekin arx
 | 7 | Server | Oʻz serverimiz yoʻq. Kod GitHub da, ilova va bot Telegram Serverless da ishlaydi (7-boʻlim) |
 | 8 | Rus matnlari | Claude tarjima qiladi, rusiyzabon mutaxassis tekshiradi |
 | 9 | Stek | Vite + React + TypeScript |
-| 10 | Mahsulot | Bitta ekran, bitta fikr; menyuda uch band; ball, seriya, 3D yoʻq (`docs/qarorlar.md`) |
+| 10 | Mahsulot | Bitta ekran, bitta fikr; menyuda toʻrt band (Bugun, Oʻyin, Savol, Oʻsish); ball, seriya, 3D yoʻq (`docs/qarorlar.md`) |
 | 11 | Tungi rejim | 1-versiyada bor, Telegram mavzusiga ergashadi |
 | 12 | Ochiq chiqarish | Pediatr tekshiruvi kutilmaydi: ilova «Qoralama» belgisi bilan ochiladi, tekshiruv parallel boradi |
 
@@ -63,7 +63,7 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 - **F1.** Til: birinchi ochilishda soʻraladi («Tilni tanlang / Выберите язык», ikki teng tugma; egasi, 2026-12-10). Sabab: oʻzbekzabon ona Telegramni ruscha yoki inglizcha ishlatishi mumkin. Tanlovgacha va eski profillarda: Telegram tili `ru` boʻlsa rus, aks holda oʻzbek. Profilda almashtiriladi. Bot ham Telegram tilidan boshlaydi, `/til` bilan almashtiriladi.
 - **F2.** Ogohlantirish ekrani, bir marta, «Tushundim» tugmasi bilan: ilova shifokor oʻrnini bosmaydi; matnlar mutaxassis tekshiruvida; tashvish boʻlsa shifokorga murojaat qiling. Matni yuridik koʻrikdan oʻtadi (12-boʻlim).
 - **F3.** Bola: ism (ixtiyoriy, 30 belgigacha) va tugʻilgan sana. Sana kelajakda boʻlmaydi; bola 107 oydan katta boʻlmaydi (ilova 8 yoshgacha). Sana uch gʻildirakda (kun, oy, yil) barmoq bilan aylantirib tanlanadi; yangi bola uchun bugundan boshlanadi, ostida yosh yoki xato darhol chiqadi (egasi, 2026-12-10). Gʻildirak ochiq turganda Telegramning pastga surib yopishi oʻchiriladi (`disableVerticalSwipes`, Bot API 7.7+).
-- **F4.** Profil oynasi bola chipini bosganda ochiladi (menyu uch bandligicha qoladi). Ichida: ism, sana, til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
+- **F4.** Profil oynasi bola chipini bosganda ochiladi (menyu bandlari oʻzgarmaydi). Ichida: ism, sana, til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
 - **F5.** «Maʼlumotlarimni oʻchirish»: profil va javoblar oʻchadi, chat bot roʻyxatidan chiqariladi.
 
 ### 5.2 Yosh hisoblash
@@ -148,6 +148,18 @@ Prototip tayyor (`ilova/`): uch varaq, surish, sariq tugma, klaviatura, pastki m
 - **X3.** Svetofor holati doim shakl, soʻz va rang bilan beriladi: doira, uchburchak, kvadrat. Tashxis qoʻyilmaydi.
 - **X4.** CDC asosidagi matnlar tarjima emas, mazmuni oʻz soʻzimiz bilan beriladi. «Batafsil»da «CDC maʼlumotlari asosida» deb yoziladi. CDC va HHS logotiplari ishlatilmaydi.
 - **X5.** «Xato haqida xabar» har «Batafsil» sahifasida va javob kartasida bor.
+
+### 5.9 Oʻyin
+
+Egasi qarori 2026-12-11 (`docs/qarorlar.md`, 24). Rasm: `dizayn/ekranlar/4-oyin.png`, `4-oyin-rejim.png`.
+
+- **OY1. Roʻyxat.** `kontent/oyinlar.json`: bazadagi `kutubxona/mashgulotlar.json` dan tanlangan oʻyinlar (110 ta). Parvarish, xavfsizlik va tarbiya maslahatlari kirmaydi. Chiqarilganlar sababi bilan: `t_lanka` (qoʻrgʻoshin ogohlantirishi yoʻq), `q_termometr` (svetofor ranglari), `t_oq_terak` (ikki guruh kerak). Tekshiruv: har id bazada, takror yoʻq, 0–96 oyning har oyida kamida 5 oʻyin.
+- **OY2. Matn.** Qisqa jumla `kontent/<til>/mashgulotlar.json` dan, nomi, maqsad, materiallar, qadamlar, xavfsizlik, «osonroq / qiyinroq» bazadan (rus tilida `kontent/ru/baza/mashgulotlar.json`). Yangi matn yozilmaydi.
+- **OY3. Kunlik tanlov.** Server kerak emas. Bolaning toʻliq oyiga mos oʻyinlar (`yosh[0] ≤ oy ≤ yosh[1]`; 96 oydan katta bolaga 96 oy) sohalar boʻyicha navbatma-navbat teriladi: tana, aql, qalb, jamiyat, yana tana… Bugungi oʻyin `navbat[d mod n]`, `d` tugʻilgandan beri oʻtgan kunlar. Shu kuni «Bugun» 2-varagʻida chiqqan mashgʻulot navbat oxiriga suriladi. Kod: `ilova/src/tanlash.ts`, `kunlikOyinlar`.
+- **OY4. Ekran.** Rasm, «Bugungi oʻyin» yorligʻi, nom, jumla, daqiqa (va «Milliy oʻyin»). «Batafsil», «Boshqasi» va sariq «Oʻynaymiz». Fon oʻyin sohasining och rangi.
+- **OY5. Qadamma-qadam rejim.** Tayyorlanish (daqiqa, kerakli narsalar, xavfsizlik), har qadam alohida, oxirida «osonroq / qiyinroq» (boʻlsa). «Orqaga», sariq «Keyingi», oxirida «Yopish». Telegram «Orqaga» va Esc bilan yopiladi.
+- **OY6. Oʻyin mexanikasi yoʻq.** Hech narsa saqlanmaydi va hisoblanmaydi: ball, seriya, «bajardim», «Oʻynadik!» yoʻq.
+- **OY7. Keyin.** Tadqiqotdagi yangi oʻyinlar (`docs/tadqiqot/reports/`) bazaga egasi va mutaxassis tasdiqlagandan keyin qoʻshiladi; 28 kunlik reja va qiyinlik darajalari shundan keyin.
 
 ## 6. Kontent
 
@@ -341,6 +353,7 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 | 3 | Kontent tartibi va «Bugun» toʻliq | Skriptlar, tekshiruv, 319 + 160 + 33 oʻzbekcha matn, B1–B4 | 16 nuqtaning hammasida karta ochiladi; tekshiruv xatosiz |
 | 4 | «Savol» | 48 tashvish kontenti, S1–S6 | Har yosh uchun 6 ta tashvish; qidiruv ishlaydi |
 | 5 | «Oʻsish» | O1–O8, natija ekrani | Qoida testlari oʻtadi; qisman javobda natija chiqmaydi |
+| 5a | «Oʻyin» (2026-12-11) | OY1–OY6, 110 oʻyin, qadamma-qadam rejim | Har oyda kamida 5 oʻyin; tekshiruv xatosiz; 360 va 390 px da sigʻadi |
 | 6 | Telegram ichida | SDK, mavzu va tungi rejim, «Orqaga», Telegram Serverless ga joylash | iOS va Androidda Telegram ichida ishlaydi |
 | 7 | Bot | K1–K6, Telegram Serverless | Eslatma kelib, tugma ilovani ochadi; `/stop` ishlaydi |
 | 8 | Rus tili | Tarjima, kirill shrift, T1–T5 | Rus qamrovi 100%; mutaxassis koʻrgan |

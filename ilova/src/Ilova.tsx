@@ -9,6 +9,7 @@ import { Bugun } from './qismlar/Bugun'
 import { Yuklanmoqda } from './qismlar/Holatlar'
 import { Kirish } from './qismlar/Kirish'
 import { Osish } from './qismlar/Osish'
+import { Oyin } from './qismlar/Oyin'
 import { PastkiMenyu, type Bolim } from './qismlar/PastkiMenyu'
 import { Profil } from './qismlar/Profil'
 import { Savol } from './qismlar/Savol'
@@ -109,8 +110,8 @@ export function Ilova() {
     }
   }, [profil, t, xabarBer, tasdiq, profilniOch, xatoHaqida])
 
-  // «Bugun» ekrani foni kun sohasining och rangi (docs/konsepsiya.md).
-  const fonTokeni = holat && bolim === 'bugun' && soha ? `--${soha}-fon` : '--sut'
+  // «Bugun» va «Oʻyin» ekrani foni kun sohasining och rangi (docs/konsepsiya.md).
+  const fonTokeni = holat && (bolim === 'bugun' || bolim === 'oyin') && soha ? `--${soha}-fon` : '--sut'
   useFonRangi(fonTokeni, mavzu)
   const uslub = {
     '--fon': `var(${fonTokeni})`,
@@ -130,6 +131,7 @@ export function Ilova() {
     ichi = (
       <IlovaKonteksti.Provider value={holat}>
         {bolim === 'bugun' && <Bugun sohaniBildir={setSoha} />}
+        {bolim === 'oyin' && <Oyin sohaniBildir={setSoha} />}
         {bolim === 'savol' && <Savol />}
         {bolim === 'osish' && <Osish />}
         <PastkiMenyu
