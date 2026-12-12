@@ -20,6 +20,11 @@
   "a_imo-2",
   "a_imo-3"
  ],
+ "a_kengaytir": [
+  "a_kengaytir-1",
+  "a_kengaytir-2",
+  "a_kengaytir-3"
+ ],
  "a_kitob12": [
   "a_kitob12-1",
   "a_kitob12-2",
@@ -40,6 +45,11 @@
   "a_kozgu-1",
   "a_kozgu-2",
   "a_kozgu-3"
+ ],
+ "a_minora": [
+  "a_minora-1",
+  "a_minora-2",
+  "a_minora-3"
  ],
  "a_navbat": [
   "a_navbat-1",
@@ -114,6 +124,16 @@
   "j_parvarish-2",
   "j_parvarish-3"
  ],
+ "j_yigishtir": [
+  "j_yigishtir-1",
+  "j_yigishtir-2",
+  "j_yigishtir-3"
+ ],
+ "j_yordamchi": [
+  "j_yordamchi-1",
+  "j_yordamchi-2",
+  "j_yordamchi-3"
+ ],
  "q_jilmay": [
   "q_jilmay-1",
   "q_jilmay-2",
@@ -168,6 +188,11 @@
   "t_pol-1",
   "t_pol-2",
   "t_pol-3"
+ ],
+ "t_pufak": [
+  "t_pufak-1",
+  "t_pufak-2",
+  "t_pufak-3"
  ],
  "t_qorin0": [
   "t_qorin0-1",

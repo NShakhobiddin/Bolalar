@@ -534,3 +534,11 @@ def ordakcha(x, y=YER, k=1.0, gildirak='', style=''):
     g = ''.join(f'<g transform="translate({cx} -6)"><g {gildirak}><circle r="6" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
                 f'<path d="M-3.5 0 H3.5" stroke="{KULRANG}" stroke-width="1.6" stroke-linecap="round"/></g></g>' for cx in (-10, 12))
     return f'<g transform="translate({n(float(x))} {n(float(y))}) scale({k:g})"><g {style}>{asos}{g}{tana}</g></g>'
+
+
+def futbolka(x, y, k=1.0, rang=QALB, style='', burchak=0):
+    """Kichkina futbolka (yigʻishtiriladigan kiyim). (x, y) — markazi."""
+    sw = KONTUR / k
+    return (f'<g transform="translate({n(float(x))} {n(float(y))}) rotate({burchak}) scale({k:g})"><g {style}>'
+            f'<path d="M-6 -14 Q0 -10 6 -14 L18 -8 L14 0 L9 -3 L9 14 L-9 14 L-9 -3 L-14 0 L-18 -8 Z" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M-6 -14 Q0 -6 6 -14" fill="none" stroke="{SIYOH}" stroke-width="{1.8 / k:.2f}"/></g></g>')
