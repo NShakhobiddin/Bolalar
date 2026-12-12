@@ -667,8 +667,13 @@ class Chaqaloq(Bola):
         oyoq = ''.join(
             f'<ellipse cx="{z * 17}" cy="-8.5" rx="15.5" ry="9" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate({z * 14} {z * 17} -8.5)"/>'
             f'<ellipse cx="{z * 31}" cy="-8" rx="7.2" ry="8.6" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate({z * 14} {z * 31} -8)"/>' for z in (-1, 1))
-        govda = (f'<path d="M-25 -9 Q-29.5 -38 -15 -50 Q0 -55 15 -50 Q29.5 -38 25 -9 Q0 0 -25 -9 Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-                 f'<path d="M-12.5 -51 Q-14 -35.5 0 -34.5 Q14 -35.5 12.5 -51 Q0 -45 -12.5 -51 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+        govda = f'<path d="M-25 -9 Q-29.5 -38 -15 -50 Q0 -55 15 -50 Q29.5 -38 25 -9 Q0 0 -25 -9 Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+        if self.orqadan:
+            # orqadan: oyoqlar tana ortida (koʻrinmaydi), koʻkrakcha oʻrniga orqa chok
+            oyoq = ''
+            govda += f'<path d="M0 -47 V-12" stroke="{SIYOH}" stroke-width="{1.9 / self.sk:.2f}" stroke-linecap="round" opacity="0.45"/>'
+        else:
+            govda += f'<path d="M-12.5 -51 Q-14 -35.5 0 -34.5 Q14 -35.5 12.5 -51 Q0 -45 -12.5 -51 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
         return f'<g {g("butun")}>{oyoq}<g {g("tana")}>{govda}{self._bosh_shakl(old=self._soch())}{qollar}</g></g>'
 
 

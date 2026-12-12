@@ -331,3 +331,16 @@ def romol_osilgan(x, y, eni=44, boyi=46, rang=QALB, style=''):
     nuqta = ''.join(f'<circle cx="{px * w:.1f}" cy="{py * h:.1f}" r="2.3" fill="{OQ}"/>' for px, py in ((-0.5, 0.72), (0.1, 0.45), (0.55, 0.8), (-0.1, 0.85)))
     return (f'<g transform="translate({n(float(x))} {n(float(y))})"><g {style}><path d="{d}" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
             f'<path d="{burma}" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round" opacity="0.35"/>{nuqta}</g></g>')
+
+
+def romol_parda(x, y, eni=66, boyi=58, rang=QALB, style=''):
+    """Yuz oldiga parda kabi tutilgan roʻmol: ustki chetining oʻrtasidan ushlangan. (x, y) — ushlangan joy."""
+    w, h = eni / 2, boyi
+    past = ''.join(f'Q{w * (0.75 - i * 0.5):.1f} {h - 5} {w * (0.5 - i * 0.5):.1f} {h} ' for i in range(4))
+    d = (f'M0 0 C{-w * 0.5:.1f} -2 {-w * 0.9:.1f} 2 {-w} 7 L{-w * 0.96:.1f} {h} '
+         + ''.join(f'Q{-w * (0.75 - i * 0.5):.1f} {h - 5} {-w * (0.5 - i * 0.5):.1f} {h} ' for i in range(4))
+         + f'L{w} 7 C{w * 0.9:.1f} 2 {w * 0.5:.1f} -2 0 0 Z')
+    burma = f'M{-w * 0.45:.1f} 6 Q{-w * 0.5:.1f} {h * 0.5:.1f} {-w * 0.42:.1f} {h - 4} M{w * 0.4:.1f} 6 Q{w * 0.48:.1f} {h * 0.5:.1f} {w * 0.42:.1f} {h - 4}'
+    nuqta = ''.join(f'<circle cx="{px * w:.1f}" cy="{py * h:.1f}" r="2.4" fill="{OQ}"/>' for px, py in ((-0.6, 0.35), (0.05, 0.55), (0.62, 0.3), (-0.2, 0.85), (0.5, 0.8)))
+    return (f'<g transform="translate({n(float(x))} {n(float(y))})"><g {style}><path d="{d}" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
+            f'<path d="{burma}" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round" opacity="0.3"/>{nuqta}</g></g>')
