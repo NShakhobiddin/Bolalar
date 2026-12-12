@@ -20,6 +20,12 @@
   "a_imo-2",
   "a_imo-3"
  ],
+ "a_kitob12": [
+  "a_kitob12-1",
+  "a_kitob12-2",
+  "a_kitob12-3",
+  "a_kitob12-4"
+ ],
  "a_kitob2": [
   "a_kitob2-1",
   "a_kitob2-2",
@@ -39,6 +45,12 @@
   "a_navbat-1",
   "a_navbat-2",
   "a_navbat-3"
+ ],
+ "a_nomla": [
+  "a_nomla-1",
+  "a_nomla-2",
+  "a_nomla-3",
+  "a_nomla-4"
  ],
  "a_ogiz": [
   "a_ogiz-1",
@@ -131,6 +143,11 @@
   "t_agdar-1",
   "t_agdar-2",
   "t_agdar-3"
+ ],
+ "t_dumalat": [
+  "t_dumalat-1",
+  "t_dumalat-2",
+  "t_dumalat-3"
  ],
  "t_emakla": [
   "t_emakla-1",

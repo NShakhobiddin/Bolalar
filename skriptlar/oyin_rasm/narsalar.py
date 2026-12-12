@@ -495,3 +495,42 @@ def stakan(x, y, olcham=26, rang=AQL, ich=OQ, style=''):
             f'<path d="M{w - 1:.1f} {-h * 0.75:.1f} Q{w + 9:.1f} {-h * 0.72:.1f} {w + 8:.1f} {-h * 0.45:.1f} Q{w + 7:.1f} {-h * 0.25:.1f} {w - 1:.1f} {-h * 0.28:.1f}" fill="none" stroke="{rang}" stroke-width="2"/>'
             f'<path d="M{-w:.1f} {-h} L{-w * 0.88:.1f} -2 Q{-w * 0.86:.1f} 0 {-w * 0.7:.1f} 0 H{w * 0.7:.1f} Q{w * 0.86:.1f} 0 {w * 0.88:.1f} -2 L{w:.1f} {-h} Z" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
             f'<ellipse cx="0" cy="{-h}" rx="{w:.1f}" ry="3.6" fill="{ich}" stroke="{SIYOH}" stroke-width="2"/></g></g>')
+
+
+def kuza(x, y, burchak=0, olcham=1.0, rang=AQL, style=''):
+    """Oftoba (suv quyiladigan koʻza): qorni, uzun jumragi oʻngda, dastasi chapda.
+    (x, y) — dastasidagi ushlash nuqtasi; jumrak uchi (52, -30) * olcham da (burilishgacha)."""
+    tana = (f'<path d="M-2 -40 Q-8 -40 -6 -34 Q4 -30 4 -22 Q-8 -16 -6 2 Q-2 14 14 14 H30 Q46 14 50 2 Q52 -16 40 -22 Q40 -30 50 -34 Q52 -40 46 -40 Z" '
+            f'fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR / olcham:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M6 -2 Q22 6 40 -2" fill="none" stroke="{OQ}" stroke-width="3" stroke-linecap="round" opacity="0.7"/>')
+    jumrak = (f'<path d="M44 -6 Q60 -14 66 -40" fill="none" stroke="{SIYOH}" stroke-width="{7 + 2 * KONTUR / olcham:.2f}" stroke-linecap="round"/>'
+              f'<path d="M44 -6 Q60 -14 66 -40" fill="none" stroke="{rang}" stroke-width="7" stroke-linecap="round"/>')
+    dasta = (f'<path d="M-2 -30 Q-14 -28 -12 -12 Q-10 2 -2 4" fill="none" stroke="{SIYOH}" stroke-width="{6 + 2 * KONTUR / olcham:.2f}" stroke-linecap="round"/>'
+             f'<path d="M-2 -30 Q-14 -28 -12 -12 Q-10 2 -2 4" fill="none" stroke="{rang}" stroke-width="6" stroke-linecap="round"/>')
+    return (f'<g transform="translate({n(float(x))} {n(float(y))}) rotate({burchak}) scale({olcham:g}) translate(12 10)"><g {style}>'
+            f'{dasta}{jumrak}{tana}</g></g>')
+
+
+def deraza(x, y, eni=92, boyi=96):
+    """Devordagi deraza va pastida tokchasi. (x, y) — tokcha ustining oʻrtasi (narsa shu chiziqqa qoʻyiladi)."""
+    w = eni / 2
+    t = y - boyi
+    return (f'<rect x="{x - w}" y="{t}" width="{eni}" height="{boyi}" rx="4" fill="{AQL_FON}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<path d="M{x} {t} V{y} M{x - w} {t + boyi * 0.45:.1f} H{x + w}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<path d="M{x - w + 8} {t + 22} L{x - w + 22} {t + 8} M{x + 8} {t + 26} L{x + 26} {t + 8}" stroke="{OQ}" stroke-width="3.5" stroke-linecap="round"/>'
+            f'<rect x="{x - w - 8}" y="{y}" width="{eni + 16}" height="9" rx="3" fill="{OQ}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>')
+
+
+def ordakcha(x, y=YER, k=1.0, gildirak='', style=''):
+    """Ipli oʻyinchoq: gʻildirakli oʻrdakcha (chapga qaragan). (x, y) — yerdagi oʻrta nuqta.
+    Ip ilgagi (-22, -12) * k da."""
+    sw = KONTUR / k
+    tana = (f'<path d="M-16 -24 Q-18 -10 0 -10 Q20 -10 22 -30 Q14 -26 10 -28 Q2 -32 -6 -28 Z" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M-2 -22 Q6 -16 14 -22" fill="none" stroke="{SIYOH}" stroke-width="{1.8 / k:.2f}" stroke-linecap="round" opacity="0.6"/>'
+            f'<circle cx="-12" cy="-36" r="9" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+            f'<path d="M-20 -37 L-29 -34 L-20 -31 Z" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="{1.8 / k:.2f}" stroke-linejoin="round"/>'
+            f'<circle cx="-14" cy="-38" r="1.8" fill="{SIYOH}"/>')
+    asos = f'<rect x="-18" y="-13" width="38" height="6" rx="3" fill="{MUHIT}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+    g = ''.join(f'<g transform="translate({cx} -6)"><g {gildirak}><circle r="6" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+                f'<path d="M-3.5 0 H3.5" stroke="{KULRANG}" stroke-width="1.6" stroke-linecap="round"/></g></g>' for cx in (-10, 12))
+    return f'<g transform="translate({n(float(x))} {n(float(y))}) scale({k:g})"><g {style}>{asos}{g}{tana}</g></g>'
