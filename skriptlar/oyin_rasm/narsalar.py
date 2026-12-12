@@ -5,7 +5,7 @@ qalinligi sahnadagi 2,5px chiziqqa moslab qayta hisoblanadi.
 """
 import re
 
-from .asos import (O, ANOR, AQL, ILDIZ, JAMIYAT, KONTUR, KUBIK, KULRANG, MUHIT, OQ, PUSHTI, QALB, QUYOSH, QUYOSH_OCH,
+from .asos import (O, ANOR, AQL, ILDIZ, JAMIYAT, TANA, KONTUR, KUBIK, KULRANG, MUHIT, OQ, PUSHTI, QALB, QUYOSH, QUYOSH_OCH,
                    SIYOH, TERI, YER, YURAKCHA, EGIZAK, UYCHA, TOPCHA, kapsula, n)
 
 _KESH = {}
@@ -158,13 +158,16 @@ def taxlam(x, y=YER, ranglar=(AQL, QUYOSH, QALB)):
 
 
 def yuz_rasm(x, y, olcham=50, fon=QUYOSH, ifoda='kulgi', style='', burchak=0):
-    """Yuz tushirilgan yorqin rasm (karta). ifoda: 'kulgi', 'hayron', 'til'."""
+    """Yuz tushirilgan yorqin rasm (karta). ifoda: 'kulgi', 'hayron', 'til', 'xafa'."""
     h = olcham / 2
     r = h * 0.62
     ich = (f'<rect x="{-h}" y="{-h}" width="{olcham}" height="{olcham}" rx="7" fill="{fon}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
            f'<circle r="{r:.1f}" fill="{TERI}" stroke="{SIYOH}" stroke-width="2"/>'
            f'<circle cx="{-r * 0.36:.1f}" cy="{-r * 0.18:.1f}" r="{r * 0.12:.1f}" fill="{SIYOH}"/><circle cx="{r * 0.36:.1f}" cy="{-r * 0.18:.1f}" r="{r * 0.12:.1f}" fill="{SIYOH}"/>')
-    if ifoda == 'hayron':
+    if ifoda == 'xafa':
+        ich += (f'<path d="M{-r * 0.38:.1f} {r * 0.5:.1f} Q0 {r * 0.2:.1f} {r * 0.38:.1f} {r * 0.5:.1f}" fill="none" stroke="{SIYOH}" stroke-width="2" stroke-linecap="round"/>'
+                f'<path d="M{-r * 0.52:.1f} {-r * 0.46:.1f} L{-r * 0.2:.1f} {-r * 0.56:.1f} M{r * 0.52:.1f} {-r * 0.46:.1f} L{r * 0.2:.1f} {-r * 0.56:.1f}" stroke="{SIYOH}" stroke-width="1.8" stroke-linecap="round"/>')
+    elif ifoda == 'hayron':
         ich += f'<ellipse cx="0" cy="{r * 0.36:.1f}" rx="{r * 0.16:.1f}" ry="{r * 0.2:.1f}" fill="{ANOR}" stroke="{SIYOH}" stroke-width="1.6"/>'
     elif ifoda == 'til':
         ich += (f'<path d="M{-r * 0.38:.1f} {r * 0.26:.1f} Q0 {r * 0.5:.1f} {r * 0.38:.1f} {r * 0.26:.1f}" fill="none" stroke="{SIYOH}" stroke-width="2" stroke-linecap="round"/>'
@@ -220,3 +223,111 @@ def soat_bolak(sahna, x, y, r=34, bolaklar=(), oraliq=()):
     nat += ''.join(f'<path d="M{x + (r - 3) * math.cos(math.radians(a)):.1f} {y + (r - 3) * math.sin(math.radians(a)):.1f} L{x + (r - 8) * math.cos(math.radians(a)):.1f} {y + (r - 8) * math.sin(math.radians(a)):.1f}" stroke="{SIYOH}" stroke-width="2.2" stroke-linecap="round"/>' for a in range(0, 360, 90))
     nat += f'<circle cx="{x}" cy="{y}" r="3" fill="{SIYOH}"/>'
     return nat
+
+
+def aravacha(x, y=YER, k=1.0, rang=AQL):
+    """Bolalar aravachasi (yondan, chapga qaragan). (x, y) — gʻildiraklar orasidagi yer nuqtasi.
+    Qaytaradi: (orqa, old) — orasiga oʻtirgan bola chiziladi."""
+    sw = KONTUR / k
+    t = f'transform="translate({n(float(x))} {n(float(y))}) scale({k})"'
+    orqa = (f'<g {t}><path d="M4 -72 Q30 -86 44 -58 L40 -44 L4 -44 Z" fill="{KUBIK}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M16 -77 Q27 -64 26 -46 M30 -76 Q37 -64 37 -50" fill="none" stroke="{SIYOH}" stroke-width="{1.8 / k:.2f}" stroke-linecap="round" opacity="0.5"/>'
+            f'<path d="M-36 -58 H38" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linecap="round"/></g>')
+    gildirak = ''.join(f'<circle cx="{cx}" cy="-11" r="11" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+                       f'<circle cx="{cx}" cy="-11" r="3.4" fill="{KULRANG}"/>' for cx in (-24, 24))
+    old = (f'<g {t}><path d="M-24 -11 L-8 -30 L24 -11 M-8 -30 L36 -46 L60 -96" fill="none" stroke="{SIYOH}" stroke-width="{3.2 / k:.2f}" stroke-linecap="round" stroke-linejoin="round"/>'
+           f'<path d="M54 -100 L66 -94" stroke="{SIYOH}" stroke-width="{7 / k:.2f}" stroke-linecap="round"/>'
+           f'{gildirak}'
+           f'<path d="M-40 -58 Q-42 -36 -26 -30 L30 -30 Q42 -32 42 -46 L40 -58 Z" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+           f'<path d="M-34 -50 H34" stroke="{OQ}" stroke-width="3" stroke-linecap="round" opacity="0.8"/></g>')
+    return orqa, old
+
+
+def baland_stul(x, y=YER, k=1.0, rang=TANA):
+    """Bolalar baland stuli (oldidan). (x, y) — oyoqlar orasidagi yer nuqtasi; oʻtirgich y-92 da.
+    Qaytaradi: (orqa, old) — orqa suyanchiq va oyoqlar, old — stolcha. Bola orasida chiziladi."""
+    sw = KONTUR / k
+    t = f'transform="translate({n(float(x))} {n(float(y))}) scale({k})"'
+    oyoq = ''.join(kapsula(z * 20, -88, z * 34, -3, 7, rang, sw) for z in (-1, 1))
+    tirgak = f'<path d="M-29 -34 H29" stroke="{SIYOH}" stroke-width="{7 + 2 * sw:.2f}" stroke-linecap="round"/><path d="M-29 -34 H29" stroke="{rang}" stroke-width="7" stroke-linecap="round"/>'
+    orqa = (f'<g {t}>{oyoq}{tirgak}<rect x="-30" y="-166" width="60" height="80" rx="16" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+            f'<rect x="-31" y="-98" width="62" height="12" rx="5" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/></g>')
+    old = (f'<g {t}><rect x="-44" y="-118" width="88" height="11" rx="5.5" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+           + ''.join(kapsula(z * 34, -108, z * 30, -95, 5, rang, sw) for z in (-1, 1)) + '</g>')
+    return orqa, old
+
+
+def daraxt(x, y=YER, k=1.0, style=''):
+    """Daraxt. (x, y) — tanasining yerdagi oʻrtasi."""
+    sw = KONTUR / k
+    toj = ('M-38 -88 Q-52 -92 -48 -110 Q-56 -132 -34 -138 Q-30 -160 -8 -158 Q6 -174 24 -160 Q46 -162 46 -140 '
+           'Q62 -128 52 -110 Q58 -90 40 -86 Q30 -72 12 -80 Q-4 -70 -18 -80 Q-34 -74 -38 -88 Z')
+    return (f'<g transform="translate({n(float(x))} {n(float(y))}) scale({k})"><g {style}>'
+            f'<path d="M-9 0 Q-6 -40 -8 -86 H8 Q6 -40 9 0 Z" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M0 -60 L-18 -84 M2 -50 L20 -78" stroke="{SIYOH}" stroke-width="{4.5 / k:.2f}" stroke-linecap="round"/>'
+            f'<path d="{toj}" fill="{UYCHA}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M-30 -118 Q-26 -132 -12 -136 M18 -142 Q32 -140 36 -128" fill="none" stroke="{OQ}" stroke-width="3" stroke-linecap="round" opacity="0.6"/></g></g>')
+
+
+def mushuk(sahna, x, y=YER, k=1.0, style='', miyov=None, dum=True):
+    """Oʻtirgan mushuk (oldidan). (x, y) — yerdagi oʻrta nuqta. miyov: (a, b) — shu oraliqda
+    ogʻzini ochadi (ovoz chiqaradi)."""
+    sw = KONTUR / k
+    r = TOPCHA
+    dum_st = sahna.harakat('transform:none', {0: 'transform:none', 30: 'transform:rotate(-14deg)', 60: 'transform:rotate(6deg)', 100: 'transform:none'},
+                           nuqta=(16, -8)) if dum else ''
+    ogiz_yop = sahna.yashirin(miyov, kalit=False) if miyov else ''
+    ogiz_och = sahna.korin(miyov, kalit=False) if miyov else 'style="opacity:0"'
+    bosh = (f'<path d="M-20 -58 L-22 -82 L-6 -70 Q0 -72 6 -70 L22 -82 L20 -58 Q22 -40 0 -38 Q-22 -40 -20 -58 Z" fill="{r}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M-17 -76 L-10 -70 M17 -76 L10 -70" stroke="{PUSHTI}" stroke-width="3" stroke-linecap="round"/>'
+            f'<ellipse cx="-8" cy="-57" rx="2.6" ry="3.4" fill="{SIYOH}"/><ellipse cx="8" cy="-57" rx="2.6" ry="3.4" fill="{SIYOH}"/>'
+            f'<path d="M-2.6 -50.5 H2.6 L0 -48 Z" fill="{SIYOH}" stroke="{SIYOH}" stroke-width="1.4" stroke-linejoin="round"/>'
+            f'<g {ogiz_yop}><path d="M-5 -45 Q-2.5 -43 0 -46 Q2.5 -43 5 -45" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/></g>'
+            f'<g {ogiz_och}><ellipse cx="0" cy="-44" rx="3.6" ry="3.8" fill="{ANOR}" stroke="{SIYOH}" stroke-width="1.6"/></g>'
+            f'<path d="M-10 -49 L-26 -52 M-10 -46 L-25 -44 M10 -49 L26 -52 M10 -46 L25 -44" stroke="{SIYOH}" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>')
+    tana = (f'<g {dum_st}><path d="M16 -8 Q40 -10 38 -34 Q37 -44 30 -46" fill="none" stroke="{SIYOH}" stroke-width="{9 + 2 * sw:.2f}" stroke-linecap="round"/>'
+            f'<path d="M16 -8 Q40 -10 38 -34 Q37 -44 30 -46" fill="none" stroke="{r}" stroke-width="9" stroke-linecap="round"/></g>'
+            f'<path d="M-18 0 Q-24 -30 -10 -42 Q0 -46 10 -42 Q24 -30 18 0 Z" fill="{r}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M-6 -30 Q0 -24 6 -30 M-8 -20 Q0 -14 8 -20" fill="none" stroke="{SIYOH}" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>'
+            + ''.join(f'<ellipse cx="{z * 8}" cy="-3" rx="6.5" ry="4.5" fill="{r}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>' for z in (-1, 1)))
+    return f'<g transform="translate({n(float(x))} {n(float(y))}) scale({k})"><g {style}>{tana}{bosh}</g></g>'
+
+
+def romol_yopiq(x, y=YER, eni=54, boyi=34, rang=MUHIT, style=''):
+    """Narsa ustiga yopilgan roʻmol (doʻmpayib turadi). (x, y) — pastki oʻrta nuqta."""
+    w, h = eni / 2, boyi
+    d = (f'M{-w} 0 Q{-w * 0.9:.1f} {-h * 0.7:.1f} {-w * 0.45:.1f} {-h * 0.92:.1f} Q0 {-h * 1.08:.1f} {w * 0.45:.1f} {-h * 0.92:.1f} '
+         f'Q{w * 0.9:.1f} {-h * 0.7:.1f} {w} 0 Q{w * 0.75:.1f} -5 {w * 0.5:.1f} 0 Q{w * 0.25:.1f} -5 0 0 Q{-w * 0.25:.1f} -5 {-w * 0.5:.1f} 0 Q{-w * 0.75:.1f} -5 {-w} 0 Z')
+    nuqta = ''.join(f'<circle cx="{px * w:.1f}" cy="{py * h:.1f}" r="2.4" fill="{OQ}"/>' for px, py in ((-0.45, -0.45), (0.1, -0.7), (0.5, -0.35), (-0.05, -0.25)))
+    return (f'<g transform="translate({n(float(x))} {n(float(y))})"><g {style}><path d="{d}" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
+            f'{nuqta}</g></g>')
+
+
+def pufak(x, y, eni=64, boyi=48, dum=(-20, 34), ich='', style='', rang=OQ):
+    """Gap pufagi (matnsiz): markazi (x, y), ichida rasm. dum — pufak markazidan dum uchigacha;
+    dum pastga qaraydi (gapirayotgan odam tomonga). ich: (0, 0) atrofida chizilgan SVG."""
+    w, h = eni / 2, boyi / 2
+    bx = max(-w + 13, min(w - 13, dum[0] * 0.45))
+    tepa = f'M{bx - 7:.1f} {h - 2} L{dum[0]:.1f} {dum[1]:.1f} L{bx + 7:.1f} {h - 2}'
+    return (f'<g transform="translate({n(float(x))} {n(float(y))})"><g {style}>'
+            f'<path d="{tepa} Z" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
+            f'<rect x="{-w}" y="{-h}" width="{eni}" height="{boyi}" rx="15" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<path d="M{bx - 5.6:.1f} {h - 3.5} L{dum[0] * 0.92 + bx * 0.08:.1f} {dum[1] * 0.92 + (h - 2) * 0.08:.1f} L{bx + 5.6:.1f} {h - 3.5} Z" fill="{rang}"/>'
+            f'{ich}</g></g>')
+
+
+def ayiq(x, y, olcham=44, style='', burchak=0):
+    """Ayiqcha (tayyor belgi). (x, y) — pastki oʻrta nuqta."""
+    return narsa('ayiqcha', x, y, olcham, style=style, burchak=burchak, markaz=(40, 98))
+
+
+def romol_osilgan(x, y, eni=44, boyi=46, rang=QALB, style=''):
+    """Qoʻlda ushlangan (osilib turgan) roʻmol. (x, y) — ushlangan uchi (tepada)."""
+    w, h = eni / 2, boyi
+    past = (f'Q{-w * 0.75:.1f} {h - 5} {-w * 0.5:.1f} {h} Q{-w * 0.25:.1f} {h - 5} 0 {h} '
+            f'Q{w * 0.25:.1f} {h - 5} {w * 0.5:.1f} {h} Q{w * 0.75:.1f} {h - 5} {w} {h}')
+    d = f'M0 0 C{-w * 0.3:.1f} {h * 0.15:.1f} {-w * 0.95:.1f} {h * 0.55:.1f} {-w} {h} {past} C{w * 0.95:.1f} {h * 0.55:.1f} {w * 0.3:.1f} {h * 0.15:.1f} 0 0 Z'
+    burma = f'M0 5 Q{-w * 0.25:.1f} {h * 0.5:.1f} {-w * 0.35:.1f} {h - 4} M0 5 Q{w * 0.15:.1f} {h * 0.5:.1f} {w * 0.3:.1f} {h - 4}'
+    nuqta = ''.join(f'<circle cx="{px * w:.1f}" cy="{py * h:.1f}" r="2.3" fill="{OQ}"/>' for px, py in ((-0.5, 0.72), (0.1, 0.45), (0.55, 0.8), (-0.1, 0.85)))
+    return (f'<g transform="translate({n(float(x))} {n(float(y))})"><g {style}><path d="{d}" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
+            f'<path d="{burma}" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round" opacity="0.35"/>{nuqta}</g></g>')

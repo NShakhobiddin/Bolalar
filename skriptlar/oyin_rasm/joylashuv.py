@@ -133,3 +133,87 @@ def gap(odam, yon=1, ota=None, k=0.8, style='', burchak=0, past=0.35):
         x, y = ota.sahnaga(x, y)
     r = (odam.YUZ_ENI + 8) * odam.BOSH_K * odam.sk
     return ovoz(x + yon * r, y + past * r, yon, style, k=k, burchak=burchak)
+
+
+def emakla_vaqt(a, b, sikl=2):
+    """Emaklashdagi yarim qadamlar chegarasi: tana shu vaqtlar orasida oldinga siljiydi."""
+    h = (b - a) / (2 * sikl)
+    return [a + i * h for i in range(2 * sikl + 1)]
+
+
+def emakla(s, bola, a, b, sikl=2, qadam=16, kalit_sur=None, qoshimcha=None):
+    """Emaklayotgan bola (holat='emaklash') a..b foiz oraligʻida `sikl` marta qadam tashlaydi:
+    diagonal juftlar (yaqin qoʻl + uzoq oyoq, uzoq qoʻl + yaqin oyoq) navbat bilan oldinga.
+    Qaytaradi: bolani oʻrab turadigan guruh uchun siljish uslubi (sahnada chapga yuradi).
+    Yerdagi qoʻl va tizza sahnada joyida qoladi: tana bilan bir xil vaqtda va bir xil egri chiziqda.
+    qoshimcha: {('qol' yoki 'oyoq', yon): {foiz: nuqta}} — emaklashdan keyingi harakat (masalan,
+    oʻyinchoqqa qoʻl choʻzish); b dan keyingi kadrlar shu bilan almashtiriladi."""
+    vaqt = emakla_vaqt(a, b, sikl)
+    juft = {'A': (('qol', 'ong'), ('oyoq', 'ch')), 'B': (('qol', 'ch'), ('oyoq', 'ong'))}
+    yollar = {}
+    for nom, a_lar in juft.items():
+        for tur, yon in a_lar:
+            d = bola.kaft_dam(yon) if tur == 'qol' else bola.tovon_dam(yon)
+            kot = 5 if tur == 'qol' else 3
+            # A juft boshida orqada (+), B oldinda (-)
+            x = qadam / 4 if nom == 'A' else -qadam / 4
+            yol = {0: d, max(a - 4, 0): d, a: (d[0] + x, d[1])}
+            for i in range(2 * sikl):
+                t0, t1 = vaqt[i], vaqt[i + 1]
+                if x > 0:      # havoda oldinga
+                    yol[(t0 + t1) / 2] = (d[0], d[1] - kot)
+                    x = -qadam / 4
+                else:          # yerda: tana oldinga ketadi, qoʻl orqaga suriladi
+                    x = qadam / 4
+                yol[t1] = (d[0] + x, d[1])
+            qosh = (qoshimcha or {}).get((tur, yon))
+            if qosh:
+                yol.update({p: (d if v == 'dam' else v) for p, v in qosh.items()})
+            else:
+                yol[min(b + 4, 100)] = d
+            yol.setdefault(100, d)
+            getattr(bola, tur)(yon, 'dam', dict(sorted(yol.items())), tomon='ong' if tur == 'qol' else 'past')
+    yur = {0: (0, 0), a: (0, 0)}
+    for i, t in enumerate(vaqt[1:], 1):
+        yur[t] = (-i * qadam / 2 * bola.k, 0)
+    yur[100] = yur[vaqt[-1]]
+    return s.yur(kalit_sur or (0, 0), yur)
+
+
+def chapak(odam, a, b, marta=3, y=-76, keng=24, kalit_birga=False):
+    """Qarsak: a..b oraligʻida qoʻllar `marta` marta uchrashadi (koʻkrak oldida, y balandlikda).
+    Oraliqdan tashqarida qoʻllar dam holatida."""
+    d = (b - a) / marta
+    for yon, z in (('ch', -1), ('ong', 1)):
+        och, birga = (z * keng, y - 4), (z * 5, y)
+        yol = {0: 'dam', max(a - 6, 0): 'dam', a: och}
+        for i in range(marta):
+            yol[a + d * i + d * 0.5] = birga
+            yol[a + d * (i + 1)] = och
+        yol[min(b + 6, 100)] = 'dam'
+        yol[100] = 'dam'
+        odam.qol(yon, birga if kalit_birga else och, yol)
+    return odam
+
+
+def qolda_tik(s, x, k=0.95, bk=0.68, y=YER):
+    """Ona tik turib, bolani chap biqinida koʻtarib turibdi: chap qoʻl bola ortidan oʻtib,
+    bilagi bolaning ostidan oldinga chiqadi. Oʻng qoʻl boʻsh (koʻrsatish, silkitish uchun)."""
+    ona = Ona(s, x, y, k=k, holat='tik').qara(1, 2)
+    bola = Chaqaloq(s, -22, -44, k=bk, tashqi_k=k).qara(1, 1)
+    ona.qol('ch', (-37, -38), tomon='tashqi')
+    return ona, bola
+
+
+def qolda_tik_chiz(ona, bola, qolsiz=(), ustida=''):
+    from .asos import MUHIT, OQ, TERI
+    sw = KONTUR / ona.sk
+    bilak_old = (kapsula_(-38, -45, -9, -40, 12.5, ona.libos, sw)
+                 + f'<rect x="-15" y="-47" width="6.5" height="15" rx="2.6" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate(10 -11.75 -39.5)"/>'
+                 + f'<circle cx="-3" cy="-39" r="8" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>')
+    return soya(ona.x, 40 * ona.k) + ona.chiz(quchoq=bola.chiz() + bilak_old, orqa_qol=('ch',), qolsiz=qolsiz) + ustida
+
+
+def kapsula_(*a, **kw):
+    from .asos import kapsula
+    return kapsula(*a, **kw)

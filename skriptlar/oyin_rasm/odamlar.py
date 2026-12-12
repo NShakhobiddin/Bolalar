@@ -551,9 +551,12 @@ class Chaqaloq(Bola):
     KAFT = 6.2
     yeng_uzun = True
 
-    def __init__(self, sahna, x, y=YER, k=1.0, holat='otirgan', kiyim='kombinezon', soch='kokil', orqadan=False, libos=QUYOSH, **kw):
+    def __init__(self, sahna, x, y=YER, k=1.0, holat='otirgan', kiyim='kombinezon', soch='kokil', orqadan=False, libos=QUYOSH,
+                 orqa_tana=False, **kw):
         super().__init__(sahna, x, y, k, **kw)
         self.holat, self.kiyim, self.soch, self.orqadan, self.libos = holat, kiyim, soch, orqadan, libos
+        # orqa_tana: tepadan koʻrinadigan qorni bilan yotgan bola — tananing orqasi, yuz koʻtarilgan
+        self.orqa_tana = orqa_tana
         if holat == 'tik':
             self.YELKA, self.L1, self.L2 = (17, -62), 16, 14
             self.BOYIN, self.YUZ, self.BOSH = (0, -68), (0, -92), (0, -95, 27.5, 25.5)
@@ -563,6 +566,40 @@ class Chaqaloq(Bola):
             self.YELKA, self.L1, self.L2 = (21, -20), 13, 17
             self.BOYIN, self.YUZ, self.BOSH = (0, -12), (0, -36), (0, -39, 27.5, 25.5)
             self._dam_nuqta = ((12, -5.5), 'tashqi')
+        elif holat == 'emaklash':
+            # yondan: chapga qarab emaklaydi; 'ch' — uzoq tomondagi qoʻl/oyoq, 'ong' — yaqin tomondagi
+            self.L1, self.L2 = 17.5, 16.5
+            self.O1, self.O2 = 25, 21
+            self.BOYIN, self.YUZ, self.BOSH = (-15, -50), (-20, -70), (-20, -73, 27.5, 25.5)
+            self.SON = (24, -35)
+
+    # --- emaklash: ikkala qoʻl/oyoq bir tomonda (yondan koʻrinish) ---
+    EM_YELKA = {'ch': (-9, -42), 'ong': (-13, -39)}
+    EM_SON = {'ch': (21, -37), 'ong': (25, -34)}
+    EM_KAFT = {'ch': (-11, -8), 'ong': (-15, -5.5)}
+    EM_TOVON = {'ch': (44, -9), 'ong': (48, -7)}
+
+    def yelka(self, yon):
+        return self.EM_YELKA[yon] if self.holat == 'emaklash' else super().yelka(yon)
+
+    def son(self, yon):
+        return self.EM_SON[yon] if self.holat == 'emaklash' else super().son(yon)
+
+    def kaft_dam(self, yon):
+        return self.EM_KAFT[yon] if self.holat == 'emaklash' else super().kaft_dam(yon)
+
+    def tovon_dam(self, yon):
+        return self.EM_TOVON[yon] if self.holat == 'emaklash' else super().tovon_dam(yon)
+
+    def _qol_st(self, yon):
+        if self.holat == 'emaklash' and f'qol_{yon}' not in self.p:
+            self.qol(yon, 'dam', tomon='ong')
+        return super()._qol_st(yon)
+
+    def _oyoq_st(self, yon):
+        if self.holat == 'emaklash' and f'oyoq_{yon}' not in self.p:
+            self.oyoq(yon, 'dam', tomon='past')
+        return super()._oyoq_st(yon)
 
     def yeng_rang(self):
         return TERI if self.kiyim == 'tagliq' else self.libos
@@ -607,12 +644,22 @@ class Chaqaloq(Bola):
                     f'<ellipse cx="52" cy="-30" rx="7" ry="8" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate(8 52 -30)"/>'
                     f'<path d="M-24 0 Q-30 -26 -8 -30 Q26 -44 46 -32 Q56 -20 48 -6 Q40 0 30 0 Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
             return f'<g {g("butun")}>{tana}<g {g("tana")}>{self._bosh_shakl(old=self._soch())}{qollar}</g></g>'
+        if self.holat == 'emaklash':
+            # uzoq qoʻl-oyoq tana ortida, yaqinlari oldida; bosh eng ustida
+            govda = (f'<path d="M-25 -36 Q-27 -55 -8 -54 Q20 -57 35 -45 Q43 -34 33 -25 Q8 -21 -15 -25 Q-25 -28 -25 -36 Z" '
+                     f'fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+            if self.kiyim == 'tagliq':
+                govda += f'<path d="M20 -51 Q34 -48 38 -38 Q40 -29 33 -25 Q24 -23 18 -25 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            return (f'<g {g("butun")}>{self._oyoq("ch")}{self._qol("ch")}<g {g("tana")}>{govda}</g>'
+                    f'{self._oyoq("ong")}{self._qol("ong")}<g {g("tana")}>{self._bosh_shakl(old=self._soch())}</g></g>')
         if self.holat == 'tik':
             teri = self.kiyim == 'tagliq'
             rang = TERI if teri else L
             govda = f'<path d="M-15 -68 Q-22 -66 -22 -58 L-21 -36 Q-20 -24 0 -23 Q20 -24 21 -36 L22 -58 Q22 -66 15 -68 Q0 -72 -15 -68 Z" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
             if teri:
                 govda += f'<path d="M-21.6 -47 Q0 -42 21.6 -47 L21 -36 Q20 -24 0 -23 Q-20 -24 -21 -36 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            elif self.orqa_tana:
+                govda += f'<path d="M0 -62 V-30" stroke="{SIYOH}" stroke-width="{1.9 / self.sk:.2f}" stroke-linecap="round" opacity="0.45"/>'
             elif not self.orqadan:
                 govda += f'<path d="M-12 -69 Q-13.5 -54 0 -53 Q13.5 -54 12 -69 Q0 -64 -12 -69 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
             oyoqlar = self._oyoq('ch') + self._oyoq('ong')

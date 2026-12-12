@@ -9,6 +9,17 @@
   "a_alla-2",
   "a_alla-3"
  ],
+ "a_chapak": [
+  "a_chapak-1",
+  "a_chapak-2",
+  "a_chapak-3",
+  "a_chapak-4"
+ ],
+ "a_imo": [
+  "a_imo-1",
+  "a_imo-2",
+  "a_imo-3"
+ ],
  "a_kitob2": [
   "a_kitob2-1",
   "a_kitob2-2",
@@ -34,15 +45,51 @@
   "a_ogiz-2",
   "a_ogiz-3"
  ],
+ "a_owl": [
+  "a_owl-1",
+  "a_owl-2",
+  "a_owl-3"
+ ],
+ "a_rasmkitob": [
+  "a_rasmkitob-1",
+  "a_rasmkitob-2",
+  "a_rasmkitob-3"
+ ],
+ "a_sayr": [
+  "a_sayr-1",
+  "a_sayr-2",
+  "a_sayr-3"
+ ],
+ "a_tushir": [
+  "a_tushir-1",
+  "a_tushir-2",
+  "a_tushir-3"
+ ],
+ "a_yashir": [
+  "a_yashir-1",
+  "a_yashir-2",
+  "a_yashir-3",
+  "a_yashir-4"
+ ],
  "a_yuz": [
   "a_yuz-1",
   "a_yuz-2",
   "a_yuz-3"
  ],
+ "j_ism": [
+  "j_ism-1",
+  "j_ism-2",
+  "j_ism-3"
+ ],
  "j_kuku": [
   "j_kuku-1",
   "j_kuku-2",
   "j_kuku-3"
+ ],
+ "j_navbat": [
+  "j_navbat-1",
+  "j_navbat-2",
+  "j_navbat-3"
  ],
  "j_parvarish": [
   "j_parvarish-1",
@@ -54,15 +101,45 @@
   "q_jilmay-2",
   "q_jilmay-3"
  ],
+ "q_kayfiyat": [
+  "q_kayfiyat-1",
+  "q_kayfiyat-2",
+  "q_kayfiyat-3"
+ ],
+ "q_kozgu": [
+  "q_kozgu-1",
+  "q_kozgu-2",
+  "q_kozgu-3"
+ ],
+ "q_nomla": [
+  "q_nomla-1",
+  "q_nomla-2",
+  "q_nomla-3"
+ ],
  "q_teri": [
   "q_teri-1",
   "q_teri-2",
   "q_teri-3"
  ],
+ "t_agdar": [
+  "t_agdar-1",
+  "t_agdar-2",
+  "t_agdar-3"
+ ],
+ "t_emakla": [
+  "t_emakla-1",
+  "t_emakla-2",
+  "t_emakla-3"
+ ],
  "t_gimnastika": [
   "t_gimnastika-1",
   "t_gimnastika-2",
   "t_gimnastika-3"
+ ],
+ "t_pol": [
+  "t_pol-1",
+  "t_pol-2",
+  "t_pol-3"
  ],
  "t_qorin0": [
   "t_qorin0-1",
