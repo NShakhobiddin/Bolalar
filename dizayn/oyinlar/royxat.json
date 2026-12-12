@@ -60,6 +60,12 @@
   "a_sayr-2",
   "a_sayr-3"
  ],
+ "a_sol": [
+  "a_sol-1",
+  "a_sol-2",
+  "a_sol-3",
+  "a_sol-4"
+ ],
  "a_tushir": [
   "a_tushir-1",
   "a_tushir-2",
@@ -135,6 +141,11 @@
   "t_gimnastika-1",
   "t_gimnastika-2",
   "t_gimnastika-3"
+ ],
+ "t_itar": [
+  "t_itar-1",
+  "t_itar-2",
+  "t_itar-3"
  ],
  "t_pol": [
   "t_pol-1",

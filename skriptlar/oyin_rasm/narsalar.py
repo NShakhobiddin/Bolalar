@@ -6,7 +6,7 @@ qalinligi sahnadagi 2,5px chiziqqa moslab qayta hisoblanadi.
 import re
 
 from .asos import (O, ANOR, AQL, ILDIZ, JAMIYAT, TANA, KONTUR, KUBIK, KULRANG, MUHIT, OQ, PUSHTI, QALB, QUYOSH, QUYOSH_OCH,
-                   SIYOH, TERI, YER, YURAKCHA, EGIZAK, UYCHA, TOPCHA, kapsula, n)
+                   SIYOH, TERI, YER, YURAKCHA, EGIZAK, UYCHA, TOPCHA, AQL_FON, kapsula, n)
 
 _KESH = {}
 
@@ -344,3 +344,154 @@ def romol_parda(x, y, eni=66, boyi=58, rang=QALB, style=''):
     nuqta = ''.join(f'<circle cx="{px * w:.1f}" cy="{py * h:.1f}" r="2.4" fill="{OQ}"/>' for px, py in ((-0.6, 0.35), (0.05, 0.55), (0.62, 0.3), (-0.2, 0.85), (0.5, 0.8)))
     return (f'<g transform="translate({n(float(x))} {n(float(y))})"><g {style}><path d="{d}" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
             f'<path d="{burma}" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round" opacity="0.3"/>{nuqta}</g></g>')
+
+
+# ---------------- 12–24 oy: uy buyumlari va oʻyinchoqlar ----------------
+
+def _chiziq(d, rang, eni, sw=KONTUR):
+    """Konturli qalin chiziq (dasta, sim): avval Siyoh, ustidan rang."""
+    return (f'<path d="{d}" fill="none" stroke="{SIYOH}" stroke-width="{eni + 2 * sw:.2f}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="{rang}" stroke-width="{eni:.2f}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def itarma(x, y=YER, k=1.0, dasta=(40, -52), rang=QALB, style='', gildirak=''):
+    """Itarib yuriladigan oʻyinchoq aravacha (yondan). (x, y) — gʻildiraklar orasidagi yer nuqtasi.
+    dasta: dasta uchining (x, y) ga nisbatan joyi (sahna px) — bola uni ikki qoʻllab ushlaydi.
+    gildirak: gʻildiraklar aylanishi uchun uslub."""
+    sw = KONTUR / k
+    dx, dy = dasta[0] / k, dasta[1] / k
+    yuk = (f'<rect x="-22" y="-52" width="16" height="16" rx="3.5" fill="{AQL}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+           f'<rect x="-6" y="-48" width="14" height="14" rx="3.5" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>')
+    quti = (f'<rect x="-32" y="-40" width="56" height="27" rx="7" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+            f'<path d="M-24 -27 H16" stroke="{OQ}" stroke-width="3" stroke-linecap="round" opacity="0.8"/>')
+    g = ''.join(f'<g transform="translate({cx} -10)"><g {gildirak}><circle r="10" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+                f'<path d="M-6 0 H6 M0 -6 V6" stroke="{KULRANG}" stroke-width="2" stroke-linecap="round"/></g></g>' for cx in (-20, 12))
+    d = f'M18 -36 L{dx:.1f} {dy:.1f}'
+    tutqich = (f'<path d="M{dx - 11:.1f} {dy:.1f} H{dx + 11:.1f}" stroke="{SIYOH}" stroke-width="{10 / k:.2f}" stroke-linecap="round"/>'
+               f'<path d="M{dx - 11:.1f} {dy:.1f} H{dx + 11:.1f}" stroke="{ANOR}" stroke-width="{5 / k:.2f}" stroke-linecap="round"/>')
+    return (f'<g transform="translate({n(float(x))} {n(float(y))}) scale({k:g})"><g {style}>{yuk}{quti}{_chiziq(d, TOPCHA, 5 / k, sw)}{tutqich}{g}</g></g>')
+
+
+def xodunok(x, y=YER, k=1.0, style=''):
+    """Yurgich (xodunok): halqa-stolcha, oʻtirgich, gʻildirakli asos (oldidan)."""
+    sw = KONTUR / k
+    oyoq = ''.join(_chiziq(f'M{z * 30} -54 L{z * 42} -12', KULRANG, 5 / k, sw) for z in (-1, 1))
+    asos = f'<rect x="-50" y="-17" width="100" height="10" rx="5" fill="{AQL}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+    gil = ''.join(f'<circle cx="{cx}" cy="-5" r="5" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>' for cx in (-40, -14, 14, 40))
+    orindiq = f'<path d="M-18 -58 Q-16 -32 0 -30 Q16 -32 18 -58 Z" fill="{QALB}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+    stol = (f'<rect x="-40" y="-68" width="80" height="14" rx="7" fill="{AQL}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+            f'<circle cx="-24" cy="-61" r="3.2" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.6"/><circle cx="24" cy="-61" r="3.2" fill="{ANOR}" stroke="{SIYOH}" stroke-width="1.6"/>')
+    return f'<g transform="translate({n(float(x))} {n(float(y))}) scale({k:g})"><g {style}>{oyoq}{asos}{gil}{orindiq}{stol}</g></g>'
+
+
+def taqiq(x, y, r=40, style=''):
+    """Taqiq belgisi: qizil doira va qiya chiziq (shakl bilan: «mumkin emas»)."""
+    import math
+    a = math.radians(45)
+    d = f'M{-r * math.cos(a):.1f} {-r * math.sin(a):.1f} L{r * math.cos(a):.1f} {r * math.sin(a):.1f}'
+    return (f'<g transform="translate({n(float(x))} {n(float(y))})"><g {style}>'
+            f'<circle r="{r}" fill="none" stroke="{SIYOH}" stroke-width="11"/><path d="{d}" stroke="{SIYOH}" stroke-width="11" stroke-linecap="round"/>'
+            f'<circle r="{r}" fill="none" stroke="{ANOR}" stroke-width="6"/><path d="{d}" stroke="{ANOR}" stroke-width="6" stroke-linecap="round"/></g></g>')
+
+
+def idish(x, y=YER, eni=64, boyi=36, rang=JAMIYAT):
+    """Katta plastik idish (oldidan, sal tepadan). Qaytaradi: (orqa, old) — ichidagi narsa orasida chiziladi.
+    Ogʻzi: y - boyi chizigʻida, eni `eni`."""
+    w, h = eni / 2, boyi
+    t = f'transform="translate({n(float(x))} {n(float(y))})"'
+    orqa = (f'<g {t}><ellipse cx="0" cy="{-h}" rx="{w}" ry="8" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<ellipse cx="0" cy="{-h + 1.5}" rx="{w - 5}" ry="5.5" fill="{SIYOH}" opacity="0.22"/></g>')
+    q = eni / 64            # quloqchalar idish kattaligiga mos
+    old = (f'<g {t}>' + ''.join(f'<path d="M{z * (w - 2 * q):.1f} {-h + 7 * q:.1f} Q{z * (w + 9 * q):.1f} {-h + 6 * q:.1f} {z * (w + 8 * q):.1f} {-h + 15 * q:.1f} '
+                                f'Q{z * (w + 4 * q):.1f} {-h + 16 * q:.1f} {z * (w - 2 * q):.1f} {-h + 15 * q:.1f}" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>' for z in (-1, 1))
+           + f'<path d="M{-w} {-h} Q0 {-h + 16} {w} {-h} L{w * 0.84:.1f} -4 Q{w * 0.82:.1f} 0 {w * 0.7:.1f} 0 L{-w * 0.7:.1f} 0 Q{-w * 0.82:.1f} 0 {-w * 0.84:.1f} -4 Z" '
+             f'fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
+           + f'<path d="M{-w * 0.7:.1f} {-h * 0.42:.1f} Q0 {-h * 0.42 + 8:.1f} {w * 0.7:.1f} {-h * 0.42:.1f}" fill="none" stroke="{OQ}" stroke-width="3" stroke-linecap="round" opacity="0.7"/></g>')
+    return orqa, old
+
+
+def savat(x, y=YER, eni=70, boyi=42, rang=TANA):
+    """Toʻqilgan savat (oldidan). Qaytaradi: (orqa, old). Ogʻzi y - boyi da."""
+    w, h = eni / 2, boyi
+    t = f'transform="translate({n(float(x))} {n(float(y))})"'
+    orqa = (f'<g {t}><ellipse cx="0" cy="{-h}" rx="{w}" ry="8" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<ellipse cx="0" cy="{-h + 1.5}" rx="{w - 5}" ry="5.5" fill="{SIYOH}" opacity="0.25"/></g>')
+    toqim = ''.join(f'<path d="M{-w * (0.95 - i * 0.04):.1f} {-h + 8 + i * (h - 10) / 3:.1f} Q0 {-h + 15 + i * (h - 10) / 3:.1f} {w * (0.95 - i * 0.04):.1f} {-h + 8 + i * (h - 10) / 3:.1f}" '
+                    f'fill="none" stroke="{SIYOH}" stroke-width="1.6" opacity="0.35"/>' for i in range(1, 3))
+    toqim += ''.join(f'<path d="M{px * w:.1f} {-h + 9} L{px * w * 0.88:.1f} -3" stroke="{SIYOH}" stroke-width="1.6" opacity="0.35"/>' for px in (-0.6, -0.2, 0.2, 0.6))
+    old = (f'<g {t}><path d="M{-w} {-h} Q0 {-h + 16} {w} {-h} L{w * 0.86:.1f} -4 Q{w * 0.84:.1f} 0 {w * 0.72:.1f} 0 L{-w * 0.72:.1f} 0 Q{-w * 0.84:.1f} 0 {-w * 0.86:.1f} -4 Z" '
+           f'fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>{toqim}'
+           f'<path d="M{-w} {-h} Q0 {-h + 16} {w} {-h}" fill="none" stroke="{TOPCHA}" stroke-width="5" stroke-linecap="round"/>'
+           f'<path d="M{-w} {-h} Q0 {-h + 16} {w} {-h}" fill="none" stroke="{SIYOH}" stroke-width="1.4" opacity="0.6"/></g>')
+    return orqa, old
+
+
+def supurgi(x, y, uzun=86, burchak=0, k=1.0, style=''):
+    """Supurgi. (x, y) — ushlangan joy (dastaning yuqori uchidan 16 px pastda); pastga osilib turadi."""
+    sw = KONTUR / k
+    past = uzun - 16
+    poya = _chiziq(f'M0 -16 L0 {past}', TOPCHA, 4.5 / k, sw)
+    soch = (f'<path d="M-6 {past - 4} L6 {past - 4} L18 {past + 26} Q0 {past + 31} -18 {past + 26} Z" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M-6 {past + 4} L-10 {past + 26} M0 {past + 4} V{past + 28} M6 {past + 4} L10 {past + 26}" stroke="{SIYOH}" stroke-width="1.5" opacity="0.4"/>'
+            f'<rect x="-8" y="{past - 6}" width="16" height="7" rx="3" fill="{ANOR}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>')
+    return f'<g transform="translate({n(float(x))} {n(float(y))}) rotate({burchak}) scale({k:g})"><g {style}>{poya}{soch}</g></g>'
+
+
+def pufakcha(x, y, r=12, style=''):
+    """Sovun pufagi: yarim shaffof doira, yaltiroq yoy."""
+    return (f'<g transform="translate({n(float(x))} {n(float(y))})"><g {style}>'
+            f'<circle r="{r}" fill="{AQL_FON}" fill-opacity="0.75" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<path d="M{-r * 0.55:.1f} {-r * 0.15:.1f} Q{-r * 0.5:.1f} {-r * 0.55:.1f} {-r * 0.12:.1f} {-r * 0.62:.1f}" fill="none" stroke="{OQ}" stroke-width="{max(2, r * 0.18):.1f}" stroke-linecap="round"/></g></g>')
+
+
+def puflagich(x, y, burchak=0, style=''):
+    """Pufak puflash tayoqchasi: halqa va dasta. (x, y) — ushlanadigan joy, halqa tepada."""
+    return (f'<g transform="translate({n(float(x))} {n(float(y))}) rotate({burchak})"><g {style}>' + _chiziq('M0 4 L0 -22', QALB, 3.6)
+            + f'<circle cx="0" cy="-30" r="8" fill="none" stroke="{SIYOH}" stroke-width="7.5"/><circle cx="0" cy="-30" r="8" fill="none" stroke="{QALB}" stroke-width="3"/></g></g>')
+
+
+def sim(x, y=YER, eni=90, style=''):
+    """Yerda yotgan elektr simi (vilkasi bilan). (x, y) — simning oʻrtasi."""
+    w = eni / 2
+    d = f'M{-w} -3 Q{-w * 0.6:.1f} -12 {-w * 0.25:.1f} -4 Q{w * 0.1:.1f} 4 {w * 0.4:.1f} -4 Q{w * 0.7:.1f} -10 {w - 8} -5'
+    vilka = (f'<rect x="{w - 10}" y="-11" width="14" height="11" rx="3" fill="{OQ}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+             f'<path d="M{w + 4} -8 H{w + 10} M{w + 4} -3 H{w + 10}" stroke="{SIYOH}" stroke-width="2.2" stroke-linecap="round"/>')
+    return f'<g transform="translate({n(float(x))} {n(float(y))})"><g {style}>{_chiziq(d, KULRANG, 4.5)}{vilka}</g></g>'
+
+
+def lavabo(x, y=YER, suv=''):
+    """Qoʻl yuvgich (oyoqli). (x, y) — oyogʻining yerdagi oʻrtasi. Chanogʻi y-92..y-78, jumragi tepada.
+    suv: oqayotgan suv uslubi."""
+    t = f'transform="translate({n(float(x))} {n(float(y))})"'
+    oyoq = f'<path d="M-12 0 L-8 -78 H8 L12 0 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
+    chanoq = (f'<path d="M-46 -92 H46 Q44 -70 0 -68 Q-44 -70 -46 -92 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
+              f'<path d="M-38 -88 H38" stroke="{AQL_FON}" stroke-width="4" stroke-linecap="round"/>')
+    jumrak = (_chiziq('M18 -92 V-112 Q18 -120 8 -120 H2', KULRANG, 6)
+              + f'<rect x="12" y="-104" width="14" height="6" rx="3" fill="{AQL}" stroke="{SIYOH}" stroke-width="2"/>')
+    oqim = f'<g {suv}><path d="M0 -116 Q-2 -100 0 -84 Q2 -100 0 -116 Z" fill="{AQL}" stroke="{SIYOH}" stroke-width="1.6"/>' \
+           f'<circle cx="-7" cy="-86" r="2.2" fill="{AQL}"/><circle cx="8" cy="-88" r="2" fill="{AQL}"/></g>'
+    return f'<g {t}>{oyoq}{chanoq}{jumrak}{oqim}</g>'
+
+
+def kursi(x, y=YER, eni=50, boyi=22, rang=MUHIT):
+    """Past kursicha (oyoq ostiga qoʻyiladigan)."""
+    w = eni / 2
+    return (f'<g transform="translate({n(float(x))} {n(float(y))})"><rect x="{-w}" y="{-boyi}" width="{eni}" height="8" rx="3" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            + ''.join(f'<rect x="{z * (w - 8) - 3.5:.1f}" y="{-boyi + 7}" width="7" height="{boyi - 7}" rx="2.5" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>' for z in (-1, 1)) + '</g>')
+
+
+def qogoz(x, y, eni=110, boyi=86, ich=''):
+    """Devorga yopishtirilgan katta qogʻoz. (x, y) — chap yuqori burchagi. ich: ustidagi chizgʻilar."""
+    tasma = ''.join(f'<rect x="{cx - 9}" y="{y - 5}" width="18" height="9" rx="2" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="1.6" transform="rotate({r} {cx} {y})"/>'
+                    for cx, r in ((x + 6, -20), (x + eni - 6, 20)))
+    return (f'<rect x="{x}" y="{y}" width="{eni}" height="{boyi}" rx="3" fill="{OQ}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>{ich}{tasma}')
+
+
+def stakan(x, y, olcham=26, rang=AQL, ich=OQ, style=''):
+    """Krujka (ichida sut). (x, y) — pastki oʻrta nuqta."""
+    h, w = olcham, olcham * 0.4
+    return (f'<g transform="translate({n(float(x))} {n(float(y))})"><g {style}>'
+            f'<path d="M{w - 1:.1f} {-h * 0.75:.1f} Q{w + 9:.1f} {-h * 0.72:.1f} {w + 8:.1f} {-h * 0.45:.1f} Q{w + 7:.1f} {-h * 0.25:.1f} {w - 1:.1f} {-h * 0.28:.1f}" fill="none" stroke="{SIYOH}" stroke-width="5.5"/>'
+            f'<path d="M{w - 1:.1f} {-h * 0.75:.1f} Q{w + 9:.1f} {-h * 0.72:.1f} {w + 8:.1f} {-h * 0.45:.1f} Q{w + 7:.1f} {-h * 0.25:.1f} {w - 1:.1f} {-h * 0.28:.1f}" fill="none" stroke="{rang}" stroke-width="2"/>'
+            f'<path d="M{-w:.1f} {-h} L{-w * 0.88:.1f} -2 Q{-w * 0.86:.1f} 0 {-w * 0.7:.1f} 0 H{w * 0.7:.1f} Q{w * 0.86:.1f} 0 {w * 0.88:.1f} -2 L{w:.1f} {-h} Z" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
+            f'<ellipse cx="0" cy="{-h}" rx="{w:.1f}" ry="3.6" fill="{ich}" stroke="{SIYOH}" stroke-width="2"/></g></g>')
