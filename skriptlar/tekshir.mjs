@@ -13,7 +13,7 @@
 
 import { existsSync } from 'node:fs'
 import path from 'node:path'
-import { bazaniOqi, json, kartaId, KONTENT, natijaManbalari, RANGLAR, SOHALAR } from './baza.mjs'
+import { bazaniOqi, ILDIZ, json, kartaId, KONTENT, natijaManbalari, RANGLAR, SOHALAR } from './baza.mjs'
 import { raqamlar, sozlarSoni, yozuvXatolari } from './yozuv.mjs'
 import { oyinPaketi, savollarPaketi, tilTayyormi, TILLAR, yashirinMashgulotlar, yoshPaketi } from './yigish.mjs'
 
@@ -66,6 +66,24 @@ export function kontentniTekshir() {
       }).length
       if (n < OYIN_KAMIDA) xatolar.push(`oyinlar.json: ${oy} oylik bolaga ${n} ta oʻyin (kamida ${OYIN_KAMIDA})`)
     }
+
+    // --- Oʻyin qadamlari rasmlari (dizayn/oyinlar, skriptlar/oyin_rasm yasaydi) ---
+    const rasmPapka = path.join(ILDIZ, 'dizayn', 'oyinlar')
+    const rasmFayli = path.join(rasmPapka, 'royxat.json')
+    const rasmlar = existsSync(rasmFayli) ? json(rasmFayli) : {}
+    for (const [id, qadamlar] of Object.entries(rasmlar)) {
+      const m = baza.mashgulotlar.get(id)
+      if (!royxat.has(id)) xatolar.push(`oyinlar/royxat.json: «${id}» oʻyinlar roʻyxatida yoʻq`)
+      if (!m) continue
+      if (!Array.isArray(qadamlar) || qadamlar.length !== m.qadamlar.length) {
+        xatolar.push(`oyinlar/royxat.json: «${id}» ${qadamlar?.length} rasm, bazada ${m.qadamlar.length} qadam`)
+      }
+      for (const nom of qadamlar ?? []) {
+        if (nom && !existsSync(path.join(rasmPapka, `${nom}.svg`))) xatolar.push(`oyinlar/royxat.json: ${nom}.svg yoʻq`)
+      }
+    }
+    const rasmsiz = [...royxat].filter((id) => !rasmlar[id]).length
+    if (rasmsiz) ogohlar.push(`oyinlar: ${rasmsiz} ta oʻyinning qadam rasmi hali yoʻq`)
   }
 
   const hisobot = {}

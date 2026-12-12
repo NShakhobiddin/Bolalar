@@ -1,10 +1,11 @@
 import { useRef, useState, type ReactNode } from 'react'
 import type { Oyin } from '../kontent'
-import { narsaliSahna } from '../rasmlar'
+import { narsaliSahna, oyinQadamRasmi } from '../rasmlar'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { Bolak } from './Batafsil'
 import { YopishBelgisi } from './Belgilar'
+import { HarakatliRasm } from './HarakatliRasm'
 import { useOyna } from './oyna'
 import { Rasm } from './Rasm'
 
@@ -56,21 +57,22 @@ export function OyinRejimi({ oyin, yopish }: { oyin: Oyin; yopish(): void }) {
         </>
       ),
     },
-    ...oyin.qadamlar.map((qadam, n) => ({
-      kalit: `qadam-${n}`,
-      sarlavha: t('oyin.qadam', { n: n + 1 }),
-      nom: t('oyin.qadam_jami', { n: n + 1, jami }),
-      ichi: (
-        <>
-          <p className="rejim-qadam">{qadam}</p>
-          <div className="rejim-rasm">
-            <div className="sahna">
-              <Rasm sahna={narsaliSahna(oyin.rasm)} />
+    ...oyin.qadamlar.map((qadam, n) => {
+      const rasm = oyinQadamRasmi(oyin.id, n)
+      return {
+        kalit: `qadam-${n}`,
+        sarlavha: t('oyin.qadam', { n: n + 1 }),
+        nom: t('oyin.qadam_jami', { n: n + 1, jami }),
+        ichi: (
+          <>
+            <p className="rejim-qadam">{qadam}</p>
+            <div className={rasm ? 'rejim-rasm odamli' : 'rejim-rasm'}>
+              <div className="sahna">{rasm ? <HarakatliRasm src={rasm} /> : <Rasm sahna={narsaliSahna(oyin.rasm)} />}</div>
             </div>
-          </div>
-        </>
-      ),
-    })),
+          </>
+        ),
+      }
+    }),
   ]
   if (oyin.osonroq || oyin.qiyinroq) {
     sahifalar.push({

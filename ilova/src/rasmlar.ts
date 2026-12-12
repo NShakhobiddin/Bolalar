@@ -36,6 +36,26 @@ export function narsaRasmi(kalit: string | undefined): string | undefined {
   return kalit ? (fayl(`narsa-${kalit}`) ?? fayl(kalit)) : undefined
 }
 
+// Oʻyin qadamlarining harakatli rasmlari: dizayn/oyinlar/<oʻyin>-<qadam>.svg.
+// `python3 -m skriptlar.oyin_rasm` yasaydi; royxat.json qaysi qadamga qaysi fayl tushishini aytadi.
+const oyinFayllari = import.meta.glob('../../dizayn/oyinlar/*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>
+
+const oyinRoyxati = import.meta.glob('../../dizayn/oyinlar/royxat.json', { eager: true, import: 'default' }) as Record<
+  string,
+  Record<string, (string | null)[]>
+>
+const ROYXAT = Object.values(oyinRoyxati)[0] ?? {}
+
+/** Oʻyin qadamining rasmi (n — 0 dan). Hali chizilmagan boʻlsa undefined: oddiy sahna chiziladi. */
+export function oyinQadamRasmi(oyin: string, n: number): string | undefined {
+  const nom = ROYXAT[oyin]?.[n]
+  return nom ? oyinFayllari[`../../dizayn/oyinlar/${nom}.svg`] : undefined
+}
+
 /** «Savol» ekrani belgisi (24 x 24 chiziqli). Topilmasa umumiy belgi chiziladi. */
 export function savolBelgisi(kalit: string): string | undefined {
   return fayl(`savol-${kalit}`)

@@ -158,6 +158,7 @@ Egasi qarori 2026-12-11 (`docs/qarorlar.md`, 24). Rasm: `dizayn/ekranlar/4-oyin.
 - **OY3. Kunlik tanlov.** Server kerak emas. Bolaning toʻliq oyiga mos oʻyinlar (`yosh[0] ≤ oy ≤ yosh[1]`; 96 oydan katta bolaga 96 oy) sohalar boʻyicha navbatma-navbat teriladi: tana, aql, qalb, jamiyat, yana tana… Bugungi oʻyin `navbat[d mod n]`, `d` tugʻilgandan beri oʻtgan kunlar. Shu kuni «Bugun» 2-varagʻida chiqqan mashgʻulot navbat oxiriga suriladi. Kod: `ilova/src/tanlash.ts`, `kunlikOyinlar`.
 - **OY4. Ekran.** Rasm, «Bugungi oʻyin» yorligʻi, nom, jumla, daqiqa (va «Milliy oʻyin»). «Batafsil», «Boshqasi» va sariq «Oʻynaymiz». Fon oʻyin sohasining och rangi.
 - **OY5. Qadamma-qadam rejim.** Tayyorlanish (daqiqa, kerakli narsalar, xavfsizlik), har qadam alohida, oxirida «osonroq / qiyinroq» (boʻlsa). «Orqaga», sariq «Keyingi», oxirida «Yopish». Telegram «Orqaga» va Esc bilan yopiladi.
+- **OY5a. Qadam rasmlari.** Har qadamda harakatli rasm: `dizayn/oyinlar/<id>-<qadam>.svg`, roʻyxati `royxat.json` (`docs/qarorlar.md`, 26). Ilova ularni nusxalamasdan oʻqiydi (`ilova/src/rasmlar.ts`, `oyinQadamRasmi`). Kam harakat sozlamasida harakatsiz kadr chiqadi. Rasmi hali yoʻq oʻyinda karta rasmi qoladi.
 - **OY6. Oʻyin mexanikasi yoʻq.** Hech narsa saqlanmaydi va hisoblanmaydi: ball, seriya, «bajardim», «Oʻynadik!» yoʻq.
 - **OY7. Keyin.** Tadqiqotdagi yangi oʻyinlar (`docs/tadqiqot/reports/`) bazaga egasi va mutaxassis tasdiqlagandan keyin qoʻshiladi; 28 kunlik reja va qiyinlik darajalari shundan keyin.
 
