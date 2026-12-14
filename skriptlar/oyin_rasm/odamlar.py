@@ -15,7 +15,7 @@ SOCH = SIYOH
 # Muqobil yuz qatlami -> u yashiradigan asosiy qatlam
 MUQOBIL = {
     'koz_kulgi': 'koz_ochiq', 'koz_yumuq': 'koz_ochiq',
-    'ogiz_ochiq': 'ogiz', 'ogiz_o': 'ogiz', 'ogiz_xafa': 'ogiz', 'ogiz_til': 'ogiz',
+    'ogiz_ochiq': 'ogiz', 'ogiz_o': 'ogiz', 'ogiz_xafa': 'ogiz', 'ogiz_til': 'ogiz', 'ogiz_mmm': 'ogiz',
     'qosh_baland': 'qosh', 'qosh_xafa': 'qosh',
 }
 
@@ -259,6 +259,12 @@ class Odam:
         else:
             ogiz = f'<path d="M-5.5 {11.5 + my} Q0 {17.5 + my} 5.5 {11.5 + my}" {chiziq} stroke-width="{2.4 / kk:.2f}"/>'
         qis = self._qis or ''
+        mmm = ''
+        if 'ogiz_mmm' in self._q:
+            # yumuq lablar («mmm» deb gʻoʻngʻillash): faqat ishlatilgan rasmda chiziladi
+            lab = (f'<path d="M-5.5 {13 + my} Q-2.7 {10.6 + my} 0 {12.2 + my} Q2.7 {10.6 + my} 5.5 {13 + my} Q0 {17 + my} -5.5 {13 + my} Z" '
+                   f'fill="{YURAKCHA}" stroke="{SIYOH}" stroke-width="{ing:.2f}" stroke-linejoin="round"/>') if ona else ''
+            mmm = (f'<g {st("ogiz_mmm")}>{lab}<path d="M-5.5 {13 + my} Q0 {14.4 + my} 5.5 {13 + my}" {chiziq} stroke-width="{2.2 / kk:.2f}"/></g>')
         return f'''<g transform="translate({n(float(fx + self._qara[0]))} {n(float(fy + self._qara[1]))})"><g {self._qara_st}>
 <ellipse cx="{-ycx}" cy="9.5" rx="{yrx}" ry="{yry}" fill="{PUSHTI}"/><ellipse cx="{ycx}" cy="9.5" rx="{yrx}" ry="{yry}" fill="{PUSHTI}"/>
 <g {st('qosh')}><path d="{qosh}" {chiziq} stroke-width="{ing:.2f}"/></g>
@@ -272,7 +278,7 @@ class Odam:
 <g {st('ogiz_ochiq')}><path d="M-7 {10.5 + my} Q0 {9.8 + my} 7 {10.5 + my} Q6.5 {20.5 + my} 0 {20.5 + my} Q-6.5 {20.5 + my} -7 {10.5 + my} Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="{ing:.2f}" stroke-linejoin="round"/></g>
 <g {st('ogiz_o')}><ellipse cx="0" cy="{15 + my}" rx="3.6" ry="4.2" fill="{ANOR}" stroke="{SIYOH}" stroke-width="{ing:.2f}"/></g>
 <g {st('ogiz_xafa')}><path d="M-5.5 {17 + my} Q0 {12 + my} 5.5 {17 + my}" {chiziq} stroke-width="{2.4 / kk:.2f}"/></g>
-<g {st('ogiz_til')}><path d="M-6.5 {11.5 + my} Q0 {16 + my} 6.5 {11.5 + my}" {chiziq} stroke-width="{2.4 / kk:.2f}"/><path d="M-3.4 {14 + my} Q-3.8 {21.5 + my} 0 {21.5 + my} Q3.8 {21.5 + my} 3.4 {14 + my} Z" fill="{YURAKCHA}" stroke="{SIYOH}" stroke-width="{ing:.2f}" stroke-linejoin="round"/></g>
+<g {st('ogiz_til')}><path d="M-6.5 {11.5 + my} Q0 {16 + my} 6.5 {11.5 + my}" {chiziq} stroke-width="{2.4 / kk:.2f}"/><path d="M-3.4 {14 + my} Q-3.8 {21.5 + my} 0 {21.5 + my} Q3.8 {21.5 + my} 3.4 {14 + my} Z" fill="{YURAKCHA}" stroke="{SIYOH}" stroke-width="{ing:.2f}" stroke-linejoin="round"/></g>{mmm}
 </g></g>'''
 
     def _bosh_guruh(self, orqa, kontur_d, old):
