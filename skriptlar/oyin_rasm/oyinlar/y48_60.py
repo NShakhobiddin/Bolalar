@@ -1939,3 +1939,211 @@ def j_qoshilish_3():
     return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch',)) + _qc_stol() + ona.qol_svg('ong') + dA + dB + minora + dD
                  + bola.qol_svg('ch') + dC + toplar + puflar
                  + chaqna(s, [(QQ_MIN - 18, 200, 0.6), (QQ_D + 10, 182, 0.6)], 84, 100))
+
+
+# ---------------- m_ism_raqam: Ism, telefon va favqulodda raqamlar ----------------
+# Telefon raqami haqiqiy raqam bilan emas, nuqtalar bilan koʻrsatiladi. 103 va 112 — chiziq bilan chizilgan raqamlar.
+
+def _ona_yuz(k=1.0):
+    """Pufak uchun: onaning yuzi (tugilgan soch, sirgʻa)."""
+    return (f'<g transform="scale({k})"><circle cx="1" cy="-17" r="5.5" fill="{SIYOH}"/>'
+            f'<circle r="13" fill="{TERI}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<path d="M-13 0 Q-15 -16 0 -16 Q15 -16 13 0 Q12 -9 4 -11 Q-6 -10 -13 0 Z" fill="{SIYOH}"/>'
+            + ''.join(f'<circle cx="{z * 13}" cy="5" r="2" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.2"/>' for z in (-1, 1))
+            + f'<circle cx="-4.5" cy="1" r="1.6" fill="{SIYOH}"/><circle cx="4.5" cy="1" r="1.6" fill="{SIYOH}"/>'
+            f'<path d="M-4 6 Q0 9.5 4 6" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/></g>')
+
+
+def _telefon_belgi(k=1.0):
+    """Mobil telefon (shakl): (0, 0) — markazi."""
+    return (f'<g transform="scale({k})"><rect x="-8" y="-13" width="16" height="26" rx="3.5" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<rect x="-5.5" y="-9.5" width="11" height="16" rx="1.5" fill="{AQL_FON}"/>'
+            f'<circle cx="0" cy="9.5" r="1.6" fill="{OQ}"/></g>')
+
+
+def _kartochka(k=1.0):
+    """Telefon raqami yozilgan kartochka: telefon belgisi va raqam oʻrnida nuqtalar (haqiqiy raqam emas)."""
+    nuq = ''.join(f'<circle cx="{-2 + i * 4.6:.1f}" cy="0" r="1.6" fill="{SIYOH}"/>' for i in range(5))
+    return (f'<g transform="scale({k})"><rect x="-18" y="-11" width="36" height="22" rx="3" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<g transform="translate(-11 0) scale(0.5)">{_telefon_belgi()}</g>{nuq}</g>')
+
+
+def _nota_bilan(ich, t=None):
+    return f'<g transform="translate(-6 0)">{ich}</g>' + nota(26, -6, 0.9)
+
+
+@sahna('m_ism_raqam', 1)
+def m_ism_raqam_1():
+    """Qoʻshiq qilib yodlash: ona kartochkani koʻrsatib kuylaydi, bola qoʻshiladi va chayqaladi. Pufakda navbat bilan:
+    bolaning oʻz yuzi (toʻliq ismi), ona va ota yuzi (ularning ismlari), telefon va kartochka (raqam). Har birida nota."""
+    s = Sahna(14)
+    OX, BX = 84, 238
+    ona = Ona(s, OX, k=1.0).qara(6, 0).kul(0, 99).gapir(4, 96, qadam=6, kalit=False)
+    bola = _bola(s, BX).qara(-6, 0).kul(0, 99).gapir(8, 96, qadam=6, kalit=False)
+    sw = {0: 0, **{4 + i * 8: (5 if i % 2 == 0 else -5) for i in range(12)}, 100: 0}
+    ona.bosh(0, sw)
+    bola.bosh(0, {t: -v for t, v in sw.items()})
+    ushla = _koz_ostida(ona, 'ong', (134, 172))
+    ona.qol('ong', ushla, tomon='past')
+    karta = ona.kaftda('ong', f'<g transform="translate(6 -10)">{_kartochka(1.3)}</g>')
+    ich1 = _nota_bilan(_bola_yuz(1.2))
+    ich2 = _nota_bilan(_gap(_ona_yuz(1.1), _ota_yuz(1.1), oraliq=30))
+    ich3 = _nota_bilan(_gap(_telefon_belgi(1.1), _kartochka(1.0), oraliq=34))
+    hammasi = _gap(_bola_yuz(0.95), _gap(_ona_yuz(0.85), _ota_yuz(0.85), oraliq=24), _telefon_belgi(0.95), oraliq=42)
+    yashir = s.harakat(O(1), {0: O(0), 100: O(0)})
+    p = lambda ich, w, st: pufak(166, 46, w, 58, dum=(-50, 50), ich=ich, style=st)
+    puflar = (p(ich1, 72, s.mayin((3, 34), kalit=False)) + p(ich2, 104, s.mayin((34, 66), kalit=False))
+              + p(ich3, 112, s.mayin((66, 98), kalit=False)) + p(hammasi, 136, yashir))
+    notalar = ''.join(nota(x, y, 0.9, s.suz(t, t + 16, dy=-22, kalit=False), juft=j)
+                      for x, y, t, j in ((132, 118, 10, False), (200, 104, 24, True), (128, 112, 42, True), (204, 110, 56, False),
+                                         (134, 116, 74, False), (198, 106, 86, True)))
+    return s.svg(soya(OX, 52) + ona.chiz(qolsiz=('ong',)) + ona.qol_svg('ong') + karta + soya(BX, 26) + bola.chiz() + puflar + notalar)
+
+
+IR_PT = (184, 304, 200)          # peshtaxta: chap, oʻng, ust
+
+
+def _peshtaxta():
+    x0, x1, y = IR_PT
+    return (f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="{YER - y}" rx="3" fill="{MUHIT_FON}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<rect x="{x0 - 6}" y="{y - 8}" width="{x1 - x0 + 12}" height="10" rx="3" fill="{MUHIT}" stroke="{SIYOH}" stroke-width="2"/>'
+            + ''.join(f'<rect x="{x0 + 12 + i * 36}" y="{y + 16}" width="24" height="16" rx="2" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.6"/>' for i in range(3)))
+
+
+def _kassa(x, y):
+    """Oʻyinchoq kassa apparati: (x, y) — taglik oʻrtasi."""
+    return (f'<g transform="translate({x} {y})"><path d="M-20 0 L-16 -20 H16 L20 0 Z" fill="{AQL}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<rect x="-11" y="-34" width="22" height="13" rx="2" fill="{AQL_FON}" stroke="{SIYOH}" stroke-width="2"/>'
+            + ''.join(f'<circle cx="{-9 + i * 6}" cy="-8" r="1.8" fill="{OQ}"/>' for i in range(4)) + '</g>')
+
+
+def _kassa_belgi(k=1.0):
+    return f'<g transform="scale({k})"><g transform="translate(0 12)">{_kassa(0, 0)}</g></g>'
+
+
+def _ona_bola_belgi(k=1.0):
+    """Pufak uchun: bolasi bor ona (katta va kichik yuz yonma-yon)."""
+    return f'<g transform="scale({k})"><g transform="translate(-7 0)">{_ona_yuz(1.0)}</g><g transform="translate(12 6)">{_bola_yuz(0.7, soch="qiz")}</g></g>'
+
+
+@sahna('m_ism_raqam', 2)
+def m_ism_raqam_2():
+    """Rolli oʻyin «adashsa»: bola atrofga qarab ona yoʻqligini sezadi (soʻroq belgisi); oʻylaydi — kimdan soʻrash
+    mumkin: kassir yoki bolali ona. Kassir boʻlib turgan ona tomon yuradi, «onam yoʻq» deydi va kartochkani koʻrsatadi.
+    «Kassir» telefon qiladi (ovoz yoylari), ikkalasi kuladi."""
+    s = Sahna(16)
+    X0, DX = 52, 84
+    OX = 250
+    ona = Ona(s, OX, k=1.0).qara(-6, 1).kul(0, 99).gapir(66, 82, qadam=4, kalit=False)
+    bola = _bola(s, X0)
+    yur = _yurish_bolak(s, bola, [(26, 44, DX, 5)], kalit_dx=DX)
+    bola.bosh(0, {0: 0, 3: -10, 9: -10, 12: 10, 18: 10, 21: 0, 100: 0})
+    bola.kul(0, 99).qatlam('ogiz_o', (2, 22), kalit=False).gapir(46, 58, qadam=4, kalit=False)
+    bola.qara(4, 0)
+    karta_qol = (28, -66)
+    bola.qol('ong', karta_qol, {0: 'dam', 56: 'dam', 60: karta_qol, 92: karta_qol, 96: 'dam', 100: 'dam'}, tomon='past')
+    karta = bola.kaftda('ong', f'<g transform="translate(4 -8)">{_kartochka(1.2)}</g>', ichki=True)
+    hy = ona.YUZ[1] + 6
+    quloq = _koz_ostida(ona, 'ong', ona.sahnaga(24, hy))
+    ona.qol('ong', 'dam', {0: 'dam', 60: 'dam', 66: quloq, 88: quloq, 94: 'dam', 100: 'dam'})
+    tel = ona.kaftda('ong', f'<g {s.korin((64, 90), kalit=False)}>{_telefon_belgi(0.95)}</g>')
+    ox, oy = ona.sahnaga(30, hy)
+    oylash = pufak(X0 + 34, 64, 100, 54, dum=(-26, 44), ich=_gap(_kassa_belgi(0.9), _ona_bola_belgi(0.9), oraliq=44),
+                   style=s.mayin((13, 26), kalit=False))
+    bx = X0 + DX
+    gap = pufak(bx + 22, 70, 76, 50, dum=(-18, 40), ich=_gap(_ona_yuz(0.95), _sorov_belgi(0, 0, 1.2), oraliq=30),
+                style=s.mayin((46, 62), kalit=False))
+    sorov = f'<g {s.pop(2, 13, kalit=False)}>{_sorov_belgi(X0 + 2, 96, 1.6)}</g>'
+    yurak_ = f'<g {s.pop(88, 99, kalit=True)}>{yurak(196, 104, 1.3)}</g>'
+    return s.svg(soya(OX, 50) + ona.chiz() + _peshtaxta() + _kassa(278, IR_PT[2] - 8) + tel + _ovoz(s, ox + 10, oy, 1, [68, 77])
+                 + f'<g {yur}>{soya(X0, 26)}{bola.chiz(quchoq=karta)}</g>' + sorov + oylash + gap + yurak_)
+
+
+def _tez_yordam(k=1.0):
+    """Tez yordam mashinasi (yon tomondan, soddalashtirilgan; xoch belgisisiz): (0, 0) — markazi."""
+    return (f'<g transform="scale({k})"><rect x="-4" y="-17" width="8" height="5" rx="2" fill="{AQL}" stroke="{SIYOH}" stroke-width="1.6"/>'
+            f'<path d="M-18 8 V-12 H8 L14 -3 H18 V8 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="M9 -10 L13 -4 H9 Z" fill="{AQL_FON}" stroke="{SIYOH}" stroke-width="1.4" stroke-linejoin="round"/>'
+            f'<rect x="-18" y="-2" width="26" height="4" fill="{ANOR}"/>'
+            + ''.join(f'<circle cx="{x}" cy="9" r="4" fill="{SIYOH}"/><circle cx="{x}" cy="9" r="1.5" fill="{KULRANG}"/>' for x in (-10, 10)) + '</g>')
+
+
+def _mayoq(k=1.0):
+    """Favqulodda yordam chirogʻi (mayoq) va nur chiziqlari: (0, 0) — markazi."""
+    nur = ''.join(f'<path d="M{x1} {y1} L{x2} {y2}" stroke="{SIYOH}" stroke-width="2" stroke-linecap="round"/>'
+                  for x1, y1, x2, y2 in ((-12, -6, -17, -9), (12, -6, 17, -9), (-8, -12, -11, -17), (8, -12, 11, -17), (0, -15, 0, -20)))
+    return (f'<g transform="scale({k})">{nur}<path d="M-9 6 V-2 A9 9 0 0 1 9 -2 V6 Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="M-4 -2 A4 4 0 0 1 0 -6" fill="none" stroke="{OQ}" stroke-width="1.8" stroke-linecap="round"/>'
+            f'<rect x="-13" y="6" width="26" height="6" rx="2" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2"/></g>')
+
+
+IR_K = (86, 72)                  # raqamlar kartasi: eni, boʻyi
+
+
+def _raqam_karta(style1='', style2=''):
+    """Ikki qatorli karta: tez yordam — 103, mayoq — 112. style1/2: qator ortidagi yorituvchi (navbat bilan)."""
+    w, h = IR_K
+    qator = lambda y, belgi, son, st: (f'<rect x="{-w / 2 + 4}" y="{y - 14}" width="{w - 8}" height="28" rx="5" fill="{QUYOSH_OCH}" {st}/>'
+                                      f'<g transform="translate({-w / 2 + 22} {y})">{belgi}</g>{_raqam(son, w / 2 - 24, y, 15, eni=2.6)}')
+    return (f'<rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" rx="6" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            + qator(-h / 4 + 1, _tez_yordam(0.8), 103, style1) + qator(h / 4 - 1, _mayoq(0.8), 112, style2))
+
+
+IR_TX = 218                     # oʻyinchoq telefon oʻrtasi
+IR_TUG = {'1': (-15, -50), '2': (0, -50), '3': (15, -50), '0': (0, -14)}    # tugmalar (telefon tagidan)
+
+
+def _toy_telefon(s, x, y, terish):
+    """Stolda tik turgan oʻyinchoq telefon: ekran va 3x4 tugma. terish: [(raqam, t)] — t da tugma bosiladi
+    (tugma yonadi) va ekranda raqam paydo boʻladi."""
+    tug = ''
+    for r in range(4):
+        for c in range(3):
+            tx, ty = -15 + c * 15, -50 + r * 12
+            tug += f'<rect x="{tx - 5.5}" y="{ty - 4.5}" width="11" height="9" rx="3" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.5"/>'
+    yon = ''
+    for raq, t in terish:
+        tx, ty = IR_TUG[raq]
+        yon += (f'<rect x="{tx - 5.5}" y="{ty - 4.5}" width="11" height="9" rx="3" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.5" '
+                f'{s.mayin((t, t + 6), kalit=False, otish=1)}/>')
+    ekran = ''
+    for i, (raq, t) in enumerate(terish):
+        ekran += f'<g {s.korin((t + 1, 99), kalit=True)}>{_raqam(raq, -11 + i * 11, -71, 11, eni=2.4)}</g>'
+    return (f'<g transform="translate({x} {y})"><rect x="-26" y="-86" width="52" height="86" rx="10" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<rect x="-20" y="-80" width="40" height="18" rx="4" fill="{AQL_FON}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'{tug}{yon}{ekran}</g>')
+
+
+@sahna('m_ism_raqam', 3)
+def m_ism_raqam_3():
+    """103 va 112 (yaqin kadr): ona kartani koʻtarib koʻrsatadi — tez yordam va 103, mayoq va 112; har qatorni
+    aytganda shu qator yonadi, bola takrorlaydi. Soʻng bola oʻyinchoq telefonda 1, 0, 3 ni bosadi: tugma yonadi,
+    ekranda raqam paydo boʻladi. Oxirida telefon «jiringlaydi», ona maqtaydi."""
+    s = Sahna(15)
+    OX, BX = 50, 264
+    ona, bola = _qc_odamlar(s, BX=BX, OX=OX)
+    terish = [('1', 54), ('0', 64), ('3', 74)]
+    ty = QC_STOL
+    KX, KY = 146, 146                                    # karta oʻrtasi (ona koʻtarib turadi)
+    ona.qol('ong', _koz_ostida(ona, 'ong', (KX - 12, KY + IR_K[1] / 2 + 4)), tomon='past')
+    karta = ona.kaftda('ong', f'<g transform="translate(12 {-IR_K[1] / 2 - 4})">'
+                       f'{_raqam_karta(s.mayin((3, 26), kalit=True), s.mayin((26, 48), kalit=False))}</g>')
+    eb = lambda v: _koz_ostida(bola, 'ch', v)
+    tug = lambda r: (IR_TX + IR_TUG[r][0] + 2, ty + IR_TUG[r][1] + 6)
+    dam = (BX - 30, 250)
+    yb = {0: eb(dam), 48: eb(dam)}
+    for raq, t in terish:
+        yb[t - 4] = eb((tug(raq)[0] + 4, tug(raq)[1] - 8))
+        yb[t] = eb(tug(raq))
+        yb[t + 3] = eb((tug(raq)[0] + 4, tug(raq)[1] - 8))
+    yb.update({82: eb(dam), 100: eb(dam)})
+    bola.qol('ch', eb(tug('0')), yb, tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (BX + 40, 250)))
+    ona.qara(8, 2, yol={0: (8, 4), 48: (8, 4), 52: (10, 4), 100: (10, 4)}).kul(0, 99)
+    ona.gapir(4, 22, qadam=4, kalit=False).gapir(28, 44, qadam=4, kalit=False).gapir(88, 96, qadam=3, kalit=False)
+    bola.qara(-8, 4, yol={0: (-10, 5), 48: (-10, 5), 52: (-6, 6), 100: (-6, 6)}).kul(0, 99)
+    bola.gapir(14, 24, qadam=4, kalit=False).gapir(36, 46, qadam=4, kalit=False)
+    jiring = _ovoz(s, IR_TX - 28, ty - 46, -1, [82, 89], kalit=True)
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch',)) + _qc_stol() + _toy_telefon(s, IR_TX, ty, terish)
+                 + karta + ona.qol_svg('ong') + bola.qol_svg('ch') + jiring
+                 + chaqna(s, [(IR_TX - 38, ty - 98, 0.6), (KX - 50, KY - 42, 0.6)], 88, 99))
