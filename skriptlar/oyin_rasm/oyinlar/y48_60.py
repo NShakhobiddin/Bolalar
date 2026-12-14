@@ -1196,3 +1196,241 @@ def a_hikoya_3():
     return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + bola.qol_svg('ong') + orqa
                  + _hk_taxta() + nom + rasm + oqalam + ona.qol_svg('ong') + old + p1 + p2
                  + chaqna(s, [(x + 18, y + 26, 0.6), (x + 88, y + 34, 0.6)], 88, 98))
+
+
+# ---------------- a_tajriba: Uydagi tajribalar (choʻkadimi yoki suzadimi?) ----------------
+# Shaffof togʻora stolda (yon tomondan): suv ostidagi narsa suv rangiga kiradi. Ona doim yonida (xavfsizlik).
+# Faqat koʻrinadigan natija: olma suzadi, tosh choʻkadi. Sababi chizilmaydi (oʻylash bolaga qoldiriladi).
+
+TJ_OX, TJ_BX = 50, 250
+TJ_X, TJ_R, TJ_W, TJ_B = 128, 202, 214, QC_STOL - 2      # togʻora: markaz x, ogʻzi, suv yuzasi, tubi
+TJ_WT, TJ_WB = 50, 42                                    # togʻora yarim eni: ogʻzida, tubida
+
+
+def _tj_yarim(y):
+    return TJ_WT - (TJ_WT - TJ_WB) * (y - TJ_R) / (TJ_B - TJ_R)
+
+
+def _togora():
+    """Qaytaradi: (orqa, yuza, old). Tartib: orqa, yuza, suvdagi narsalar, old."""
+    x, R, W, B = TJ_X, TJ_R, TJ_W, TJ_B
+    wt, wb, ww = TJ_WT, TJ_WB, _tj_yarim(TJ_W)
+    orqa = (f'<path d="M{x - wt} {R} L{x - wb} {B} H{x + wb} L{x + wt} {R} Z" fill="{AQL_FON}" opacity="0.55"/>'
+            f'<path d="M{x - wt} {R} A{wt} 7 0 0 1 {x + wt} {R}" fill="none" stroke="{SIYOH}" stroke-width="2"/>')
+    yuza = f'<ellipse cx="{x}" cy="{W}" rx="{ww:.1f}" ry="5.5" fill="{AQL_FON}" stroke="{KUBIK}" stroke-width="1.6"/>'
+    old = (f'<path d="M{x - ww:.1f} {W} L{x - wb} {B} H{x + wb} L{x + ww:.1f} {W} A{ww:.1f} 5.5 0 0 1 {x - ww:.1f} {W} Z" fill="{AQL}" fill-opacity="0.5"/>'
+           f'<path d="M{x + ww:.1f} {W} A{ww:.1f} 5.5 0 0 1 {x - ww:.1f} {W}" fill="none" stroke="{KUBIK}" stroke-width="1.6"/>'
+           f'<path d="M{x - wt} {R} L{x - wb} {B} H{x + wb} L{x + wt} {R}" fill="none" stroke="{SIYOH}" stroke-width="2.6" stroke-linejoin="round"/>'
+           f'<path d="M{x + wt} {R} A{wt} 7 0 0 1 {x - wt} {R}" fill="none" stroke="{SIYOH}" stroke-width="2.6"/>'
+           f'<path d="M{x - wt + 7} {R + 12} L{x - wb + 5} {B - 8}" stroke="{OQ}" stroke-width="3" stroke-linecap="round" opacity="0.7"/>')
+    return orqa, yuza, old
+
+
+def _tosh(k=1.0):
+    """Tosh: (0, 0) — markazi, tubi y≈+6·k."""
+    return (f'<g transform="scale({k})"><path d="M-10 2 Q-11 -5 -3.5 -6.5 Q5 -8.5 9.5 -2.5 Q12 4 4.5 5.8 Q-6 7.5 -10 2 Z" fill="{KULRANG}" '
+            f'stroke="{SIYOH}" stroke-width="{2 / k:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M-5 -3 Q-1 -5 3 -4" fill="none" stroke="{OQ}" stroke-width="{1.6 / k:.2f}" stroke-linecap="round" opacity="0.6"/></g>')
+
+
+def _tj_olma(r=10):
+    """Olma (0, 0) — markazi atrofida."""
+    return _olma(0, r, r=r)
+
+
+def _suv_quti(ich='', uzra='', k=1.0):
+    """Pufak/jadval uchun: suvli kichik idish. ich — suvdagi narsa (suv rangiga kiradi), uzra — ustidan."""
+    tolqin = 'M-15 -1 Q-11.25 -3.6 -7.5 -1 T0 -1 T7.5 -1 T15 -1'
+    return (f'<g transform="scale({k})"><rect x="-16" y="-15" width="32" height="29" rx="4" fill="{OQ}"/>{ich}'
+            f'<path d="{tolqin} V10 Q15 13 12 13 H-12 Q-15 13 -15 10 Z" fill="{AQL}" fill-opacity="0.55"/>'
+            f'<path d="{tolqin}" fill="none" stroke="{KUBIK}" stroke-width="1.6"/>{uzra}'
+            f'<rect x="-16" y="-15" width="32" height="29" rx="4" fill="none" stroke="{SIYOH}" stroke-width="1.8"/></g>')
+
+
+def _narsa_kichik(tur):
+    if tur == 'olma':
+        return f'<g transform="scale(0.55)">{_tj_olma()}</g>'
+    if tur == 'tosh':
+        return _tosh(0.62)
+    return f'<circle r="5" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="1.6"/>'
+
+
+def _suzadi(tur='olma', k=1.0):
+    """«Suzadi»: narsa suv yuzasida (yarmi suvda)."""
+    return _suv_quti(f'<g transform="translate(0 -1)">{_narsa_kichik(tur)}</g>', k=k)
+
+
+def _chokadi(tur='olma', k=1.0):
+    """«Choʻkadi»: narsa tubida, ustida pastga strelka."""
+    strelka = (f'<path d="M9 -12 V-1" stroke="{SIYOH}" stroke-width="2" stroke-linecap="round"/>'
+               f'<path d="M5.5 -4.5 L9 -1 L12.5 -4.5" fill="none" stroke="{SIYOH}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+    return _suv_quti(f'<g transform="translate(-3 8)">{_narsa_kichik(tur)}</g>', uzra=strelka, k=k)
+
+
+def _kaft_nuqta(odam, yon, t):
+    """Qoʻl yoʻlidagi kadr (t) da kaft qayerda (sahnada)."""
+    kalit, yol = odam._kaft[yon]
+    return odam.sahnaga(*yol[t])
+
+
+def _tolqin_halqa(s, x, t, keng=22):
+    """Suvga tushganda suv yuzasida tarqaladigan halqa."""
+    k = {0: 'transform:scale(0.2);opacity:0', t: 'transform:scale(0.2);opacity:0', t + 1: 'transform:scale(0.3);opacity:1',
+         t + 9: 'transform:scale(1);opacity:0', 100: 'transform:scale(1);opacity:0'}
+    return (f'<ellipse cx="{x}" cy="{TJ_W}" rx="{keng}" ry="{keng * 0.24:.1f}" fill="none" stroke="{KUBIK}" stroke-width="2" '
+            f'{s.harakat("transform:scale(1);opacity:0", k, ease="ease-out")}/>')
+
+
+@sahna('a_tajriba', 1)
+def a_tajriba_1():
+    """Avval taxmin (yaqin kadr): stolda suvli shaffof togʻora. Ona olmani togʻora ustida koʻtarib soʻraydi —
+    pufakda: suzadimi (olma suv yuzasida), soʻroq, choʻkadimi (olma tubida). Bola qoʻlini iyagiga qoʻyib oʻylaydi
+    va taxminini aytadi — pufagida «choʻkadi». Ona tinglab bosh irgʻaydi; hali sinamagan."""
+    s = Sahna(12)
+    ona, bola = _qc_odamlar(s, BX=TJ_BX, OX=TJ_OX)
+    orqa, yuza, old = _togora()
+    tepa = (TJ_X - 8, 164)
+    _qol_yoli(ona, 'ong', tepa, {0: (TJ_X - 14, 182), 6: tepa, 100: tepa}, tomon='past')
+    olma = ona.kaftda('ong', f'<g transform="translate(0 -12)">{_tj_olma()}</g>')
+    ona.qara(8, -2, yol={0: (6, -4), 22: (6, -4), 26: (10, -1), 100: (10, -1)}).kul(0, 99).gapir(4, 20, qadam=4, kalit=False)
+    ona.bosh(0, {0: 0, 72: 0, 74.5: 5, 77: 0, 79.5: 5, 82: 0, 100: 0})
+    bola.qara(-8, -3, yol={0: (-8, -3), 26: (-8, -3), 29: (-4, -9), 50: (-4, -9), 53: (-8, -3), 100: (-8, -3)})
+    bola.kul(0, 4, 72, 99, kalit=True).qis(12, 62).gapir(56, 68, qadam=4, kalit=False)
+    bola.qatlam('qosh_baland', (6, 22), kalit=False)
+    bstol = _koz_ostida(bola, 'ch', (TJ_BX - 34, 250))
+    bola.qol('ch', bstol, {0: bstol, 23: bstol, 27: (-5, -101), 49: (-5, -101), 53: bstol, 100: bstol})
+    bola.qol('ong', _koz_ostida(bola, 'ong', (TJ_BX + 40, 250)))
+    soru = _gap(_suzadi(k=1.12), _sorov_belgi(0, 0, 0.9, KUBIK), _chokadi(k=1.12), oraliq=44)
+    p1 = pufak(138, 40, 136, 56, dum=(-46, 48), ich=soru, style=s.mayin((2, 99)))
+    p2 = pufak(266, 40, 72, 56, dum=(-12, 48), ich=_chokadi(k=1.12), style=s.mayin((54, 99)))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz() + _qc_stol() + orqa + yuza + old + ona.qol_svg('ong') + olma
+                 + p1 + p2 + kutish(s, 300, 100, 28, 50))
+
+
+TJ_J = (116, 56, 72, 74)                                  # devordagi jadval: x, y, eni, boʻyi
+TJ_JX = (TJ_J[0] + TJ_J[2] * 0.25, TJ_J[0] + TJ_J[2] * 0.75)  # ustunlar oʻrtasi: suzadi, choʻkadi
+TJ_LIK = (210, QC_STOL)                                   # likopcha (olma va tosh shu yerda turadi)
+
+
+def _jadval(ich=''):
+    """Devorga yopishtirilgan ikki ustunli jadval: ustunlar boshida «suzadi» va «choʻkadi» belgilari."""
+    x, y, w, h = TJ_J
+    lenta = ''.join(f'<rect x="{lx - 9}" y="{y - 5}" width="18" height="9" rx="1.5" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="1.4" '
+                    f'transform="rotate({r} {lx} {y})"/>' for lx, r in ((x + 6, -20), (x + w - 6, 20)))
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<path d="M{x + w / 2} {y + 4} V{y + h - 4} M{x + 4} {y + 26} H{x + w - 4}" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/>'
+            f'<g transform="translate({TJ_JX[0]} {y + 13})">{_suzadi("narsa", k=0.62)}</g>'
+            f'<g transform="translate({TJ_JX[1]} {y + 13})">{_chokadi("narsa", k=0.62)}</g>' + ich + lenta)
+
+
+def _jadval_chizgi(tur):
+    """Jadvalga chiziladigan natija: olma (chap ustun) yoki tosh (oʻng ustun)."""
+    x, y, w, h = TJ_J
+    if tur == 'olma':
+        cx, cy = TJ_JX[0], y + 50
+        return [(_doira_nuqtalar(cx, cy, 8, n=10), True), (_tor([(cx, cy - 8), (cx + 2, cy - 13)]), False)]
+    cx, cy = TJ_JX[1], y + 51
+    return [([(cx - 10, cy + 2), (cx - 9, cy - 4), (cx - 3, cy - 7), (cx + 5, cy - 6), (cx + 10, cy - 1), (cx + 8, cy + 4), (cx, cy + 6)], True)]
+
+
+def _likopcha(x, y):
+    return (f'<path d="M{x - 15} {y - 3} Q{x} {y + 4} {x + 15} {y - 3} L{x + 11} {y + 1} H{x - 11} Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<ellipse cx="{x}" cy="{y - 4}" rx="19" ry="4.5" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>')
+
+
+@sahna('a_tajriba', 2)
+def a_tajriba_2():
+    """Sinab koʻrish (yaqin kadr): bola likopchadan olmani olib, suvga qoʻyib yuboradi — olma tebranib suv yuzasida
+    qoladi; ona devordagi jadvalning «suzadi» ustuniga olma chizadi. Keyin bola toshni tashlaydi — tosh tubiga
+    choʻkadi; ona «choʻkadi» ustuniga tosh chizadi. Ona butun vaqt yonida."""
+    s = Sahna(15)
+    ona, bola = _qc_odamlar(s, BX=TJ_BX, OX=TJ_OX)
+    orqa, yuza, old = _togora()
+    lx, ly = TJ_LIK
+    OLMA0, TOSH0 = (lx - 7, ly - 13), (lx + 9, ly - 10)       # likopchadagi joyi (markazi)
+    TA, TT = 18, 62                                            # olma / tosh qoʻyib yuboriladi
+    UO, UT = (158, 186), (141, 186)                            # suv ustidagi kaft
+    ofs = (-1, 7)                                              # kaftdan narsa markazigacha
+    k_ = lambda p: (p[0] - ofs[0], p[1] - ofs[1])              # narsa markazi -> kaft
+    dam = (TJ_BX - 22, 250)
+    yol = {0: dam, 3: dam, 8: k_(OLMA0), 10: k_(OLMA0), 15: UO, TA: UO, TA + 5: dam, 46: dam, 51: k_(TOSH0), 53: k_(TOSH0), 59: UT, TT: UT,
+           TT + 5: dam, 100: dam}
+    _qol_yoli(bola, 'ch', dam, yol, tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (TJ_BX + 40, 250)))
+    W = TJ_W
+    olma_yol = {0: OLMA0, 10: OLMA0, 15: (UO[0] + ofs[0], UO[1] + ofs[1]), TA: (UO[0] + ofs[0], UO[1] + ofs[1]),
+                TA + 4: (UO[0], W + 7), TA + 7: (UO[0], W - 3), TA + 10: (UO[0], W + 3), TA + 13: (UO[0], W), 100: (UO[0], W)}
+    tosh_yol = {0: TOSH0, 53: TOSH0, 59: (UT[0] + ofs[0], UT[1] + ofs[1]), TT: (UT[0] + ofs[0], UT[1] + ofs[1]),
+                TT + 3: (UT[0], W + 2), TT + 12: (UT[0] - 2, TJ_B - 6), 100: (UT[0] - 2, TJ_B - 6)}
+    olma = f'<g {s.yur((UO[0], W), olma_yol)}>{_tj_olma()}</g>'
+    tosh = f'<g {s.yur((UT[0] - 2, TJ_B - 6), tosh_yol)}>{_tosh(1.0)}</g>'
+    # ona: jadvalga belgilaydi
+    A1, B1, A2, B2 = 30, 42, 74, 86
+    r1, v1 = _chizgi_seriya(s, _jadval_chizgi('olma'), A1, B1, rang=ANOR, eni=2.4)
+    r2, v2 = _chizgi_seriya(s, _jadval_chizgi('tosh'), A2, B2, rang=KULRANG, eni=2.4)
+    PK = 1.3
+    ouch = (12 * PK, -7 * PK)
+    odam_ = (TJ_X - 76, 250)
+    oy = {0: odam_, A1 - 7: odam_, **_qalam_kaft(v1, ouch), B1 + 6: odam_, A2 - 7: odam_, **_qalam_kaft(v2, ouch), B2 + 6: odam_, 100: odam_}
+    _qol_yoli(ona, 'ong', odam_, {round(t_, 2): p for t_, p in sorted(oy.items())}, tomon='past')
+    qalam = ona.kaftda('ong', f'<g transform="scale({PK})">{_mum(KUBIK, uch=(12, -7))}</g>')
+    # nigohlar
+    jad = (-6, -8)
+    ona.qara(8, 2, yol={0: (9, 3), 20: (9, 6), A1 - 6: (4, -9), B1 + 2: (4, -9), B1 + 6: (9, 4), A2 - 6: (4, -9), B2 + 2: (4, -9), B2 + 5: (9, 3), 100: (9, 3)})
+    ona.kul(0, 99).gapir(TA + 6, TA + 14, qadam=4, kalit=False).gapir(TT + 6, TT + 14, qadam=4, kalit=False)
+    bola.qara(-8, 4, yol={0: (-4, 8), 12: (-8, 2), TA + 14: (-8, 5), A1: jad, B1 + 2: jad, B1 + 5: (-4, 8), 54: (-8, 2), TT + 14: (-8, 6),
+                          A2: jad, B2 + 2: jad, B2 + 5: (-8, 4), 100: (-8, 4)})
+    bola.qatlam('ogiz_o', (TA + 3, TA + 12), (TT + 4, TT + 14), kalit=False).qatlam('qosh_baland', (TA + 2, TA + 14), (TT + 3, TT + 15), kalit=False)
+    bola.kul(0, 4, 90, 99, kalit=True).qis(30, 70)
+    nat = _jadval(r1 + r2)
+    return s.svg(nat + ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch',)) + _qc_stol() + orqa + yuza + olma + tosh + old
+                 + _tolqin_halqa(s, UO[0], TA + 3) + _tolqin_halqa(s, UT[0], TT + 2)
+                 + _likopcha(lx, ly - 1) + ona.qol_svg('ong') + qalam + bola.qol_svg('ch')
+                 + chaqna(s, [(TJ_J[0] - 6, TJ_J[1] + 20, 0.6), (TJ_J[0] + TJ_J[2] + 6, TJ_J[1] + 40, 0.6)], 88, 99))
+
+
+def _chiroq(k=1.0):
+    """Gʻoya belgisi: yonayotgan chiroq (shakl). (0, 0) — markazi."""
+    nur = ''.join(f'<path d="M{13 * math.cos(math.radians(a)):.1f} {-3 + 13 * math.sin(math.radians(a)):.1f} '
+                  f'L{18 * math.cos(math.radians(a)):.1f} {-3 + 18 * math.sin(math.radians(a)):.1f}" stroke="{SIYOH}" stroke-width="2" stroke-linecap="round"/>'
+                  for a in (-160, -125, -90, -55, -20))
+    return (f'<g transform="scale({k})">{nur}<path d="M-4.5 6 Q-9 1 -9 -4 A9 9 0 1 1 9 -4 Q9 1 4.5 6 Z" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<rect x="-4.5" y="6" width="9" height="6" rx="1.5" fill="{KULRANG_OCH}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<path d="M-2.5 -2 L0 1 L2.5 -2" fill="none" stroke="{SIYOH}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>')
+
+
+@sahna('a_tajriba', 3)
+def a_tajriba_3():
+    """Nega shunday boʻldi — birga oʻylash (yaqin kadr): togʻorada olma suv yuzasida, tosh tubida; devordagi jadval
+    toʻldirilgan. Ona soʻraydi — pufakda suzgan olma, choʻkkan tosh va soʻroq. Ikkalasi oʻylaydi (qoʻl iyakda,
+    uch nuqta). Bolada gʻoya chiqadi (pufakda chiroq), aytib beradi; ona tinglab bosh irgʻaydi, keyin oʻzi
+    ham qoʻshadi. Sabab chizilmaydi — oʻylash ularniki."""
+    s = Sahna(14)
+    ona, bola = _qc_odamlar(s, BX=TJ_BX, OX=TJ_OX)
+    orqa, yuza, old = _togora()
+    olma = f'<g transform="translate(158 {TJ_W})">{_tj_olma()}</g>'
+    tosh = f'<g transform="translate(139 {TJ_B - 6})">{_tosh(1.0)}</g>'
+    jad = _jadval(''.join(_chizish(s, p, 0, 0.5, rang=r_, eni=2.4, yopiq=y)[0]
+                          for tur, r_ in (('olma', ANOR), ('tosh', KULRANG)) for p, y in _jadval_chizgi(tur)))
+    # ona: qoʻli iyagida oʻylaydi (22..50), keyin stolda
+    mx, my = ona.yuz_sahnada('ogiz')
+    ostol = (TJ_X - 76, 250)
+    iyak = (mx + 14, my + 26)
+    _qol_yoli(ona, 'ong', ostol, {0: ostol, 20: ostol, 25: iyak, 50: iyak, 55: ostol, 100: ostol}, tomon='past')
+    ona.qara(8, 3, yol={0: (9, 3), 20: (9, 3), 24: (5, -8), 50: (5, -8), 54: (10, -2), 100: (10, -2)})
+    ona.kul(0, 20, 56, 99).gapir(3, 16, qadam=4, kalit=False).gapir(84, 94, qadam=4, kalit=False)
+    ona.bosh(0, {0: 0, 24: 0, 28: -6, 48: -6, 52: 0, 72: 0, 74.5: 5, 77: 0, 79.5: 5, 82: 0, 100: 0})
+    # bola: oʻylaydi, gʻoya, aytadi
+    bstol = _koz_ostida(bola, 'ch', (TJ_BX - 22, 250))
+    bola.qol('ch', bstol, {0: bstol, 21: bstol, 25: (-5, -101), 49: (-5, -101), 53: bstol, 100: bstol})
+    bola.qol('ong', _koz_ostida(bola, 'ong', (TJ_BX + 40, 250)))
+    bola.qara(-8, 2, yol={0: (-8, 4), 20: (-8, 4), 24: (-3, -9), 50: (-3, -9), 54: (-8, 2), 100: (-8, 2)})
+    bola.kul(0, 4, 54, 99, kalit=True).qis(12, 36).gapir(58, 72, qadam=4, kalit=False)
+    bola.qatlam('qosh_baland', (50, 62), kalit=False)
+    soru = _gap(_suzadi('olma'), _chokadi('tosh'), _sorov_belgi(0, 0, 0.85, KUBIK), oraliq=34)
+    p1 = pufak(60, 36, 108, 50, dum=(4, 46), ich=soru, style=s.mayin((2, 99)))
+    p2 = pufak(262, 40, 62, 54, dum=(-10, 48), ich=_chiroq(1.0), style=s.mayin((52, 99)))
+    return s.svg(jad + ona.chiz(qolsiz=('ong',)) + bola.chiz() + _qc_stol() + orqa + yuza + olma + tosh + old
+                 + ona.qol_svg('ong') + p1 + p2 + kutish(s, 300, 100, 26, 48) + kutish(s, 100, 84, 28, 50)
+                 + f'<g transform="translate(262 40)"><g {s.pop(52, 70, kalit=False)}><circle r="20" fill="{QUYOSH_OCH}" opacity="0.8"/></g></g>'
+                 + yurak(200, 150, 0.9, s.suz(88, 99, dy=-14, kalit=False)))
