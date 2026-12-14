@@ -11,8 +11,8 @@ from ..odamlar import *
 from ..royxat import sahna
 from .y12_24 import _sorov_belgi
 from .y24_36 import _quyosh, _mushuk_belgi
-from .y36_48 import _qol_yoli, _koz_ostida, _sy_odamlar, _sy_stol, _zar, _yulduz, _qc_odamlar, _qc_stol, _buvi_yuz
-from .y48_60 import _bola, _ortoq, _chapaklar, _ovoz, _yurish_bolak
+from .y36_48 import _qol_yoli, _koz_ostida, _sy_odamlar, _sy_stol, _zar, _yulduz, _qc_odamlar, _qc_stol, _buvi_yuz, _bola_yuz
+from .y48_60 import _bola, _ortoq, _chapaklar, _ovoz, _yurish_bolak, _ona_yuz
 from .y60_72 import _lupa, _ruchka, _daftar, _yozuv, _oy_yarim, _yd_bet_tik
 
 BK = 1.0
@@ -487,3 +487,194 @@ def a_kundalik_3():
                  + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong')
                  + yurak(210, 108, 1.2, s.suz(80, 96, dy=-14, kalit=True))
                  + chaqna(s, [(X - 44, Y - H / 2 - 12, 0.5), (X + 46, Y - H / 2 - 10, 0.5)], 80, 96))
+
+
+# ---------------- a_navbat_oqish: Navbatma-navbat oʻqish ----------------
+# Stolda tik turgan ochiq kitob (oldidan): har betda tepada kichik rasm, ostida toʻrt qator «soʻz» (yozuvsiz
+# toʻrtburchakchalar). Oʻqilayotgan qator sariq yoʻl bilan belgilanadi, barmoq shu qator ostidan yuradi.
+
+NQ_X, NQ_Y, NQ_W, NQ_H = 138, 208, 62, 74
+NQ_BX = 252
+NQ_QATOR = (0, 9, 18, 27)
+NQ_SOZ = ((9, 14, 7, 15, 8), (15, 10, 12, 9, 6), (7, 17, 12, 10), (13, 8, 15, 9))     # har qatordagi soʻzlar uzunligi
+
+
+def _soz_x(chap, qator):
+    """Qatordagi soʻzlarning (x0, x1) oraliqlari (bet mahalliy koordinatasida)."""
+    x = (-NQ_W if chap else 0) + 6
+    nat = []
+    for L in NQ_SOZ[qator]:
+        if x + L > (0 if chap else NQ_W) - 5:
+            break
+        nat.append((x, x + L))
+        x += L + 3.5
+    return nat
+
+
+def _matn_bet(chap, rasm):
+    """Kitob beti (umurtqa (0, 0) da): tepada rasm, ostida soʻz-toʻrtburchakchalar."""
+    x0 = -NQ_W if chap else 0
+    h = NQ_H
+    nat = f'<rect x="{x0}" y="{-h / 2}" width="{NQ_W}" height="{h}" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.8"/>'
+    nat += f'<g transform="translate({x0 + NQ_W / 2} {-h / 2 + 18})">{rasm}</g>'
+    for q, y in enumerate(NQ_QATOR):
+        nat += ''.join(f'<rect x="{a}" y="{y - 2}" width="{b - a}" height="4" rx="1.8" fill="{KULRANG}"/>' for a, b in _soz_x(chap, q))
+    return nat
+
+
+def _ayiq_rasm(k=1.0):
+    """Kitob rasmi: ayiqcha va asal koʻzacha."""
+    return (f'<g transform="scale({k})">' + ayiq(-6, 10, 26)
+            + f'<path d="M5 2 Q4 10 9 10 H15 Q20 10 19 2 Z" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.4" stroke-linejoin="round"/>'
+            f'<rect x="4" y="-1" width="16" height="4" rx="1.5" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="1.3"/></g>')
+
+
+def _qator_yoli(chap, q, a, b, bolak=4):
+    """Barmoq qator ostidan chapdan oʻngga: {t: (x, y)} (bet mahalliy)."""
+    soz = _soz_x(chap, q)
+    x0, x1 = soz[0][0], soz[-1][1]
+    y = NQ_QATOR[q] + 5
+    return {round(a + (b - a) * i / bolak, 2): (x0 + (x1 - x0) * i / bolak, y) for i in range(bolak + 1)}
+
+
+def _nq_kitob(ich_ustidan=''):
+    """Muqova, ikki bet va umurtqa: chapda ayiqcha rasmi, oʻngda daraxt (oʻrmon)."""
+    muqova = f'<rect x="{-NQ_W - 4}" y="{-NQ_H / 2 - 4}" width="{2 * NQ_W + 8}" height="{NQ_H + 8}" rx="4" fill="{AQL}" stroke="{SIYOH}" stroke-width="2.2"/>'
+    daraxt_ = (f'<rect x="-2" y="-2" width="4" height="10" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="1"/>'
+               f'<circle cx="0" cy="-6" r="7" fill="{UYCHA}" stroke="{SIYOH}" stroke-width="1.3"/>'
+               f'<circle cx="13" cy="-8" r="3.4" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.1"/>')
+    return muqova + _matn_bet(True, _ayiq_rasm(1.0)) + _matn_bet(False, f'<g transform="scale(1.15)">{daraxt_}</g>') + ich_ustidan + f'<path d="M0 {-NQ_H / 2} V{NQ_H / 2}" stroke="{SIYOH}" stroke-width="2"/>'
+
+
+def _yoritish(s, chap, oraliqlar, kalit_q=None):
+    """Oʻqilayotgan qator ostida sariq yoʻl: oraliqlar [(q, a, b)]; kalit_q — kalit pozada yoritilgan qator."""
+    nat = ''
+    for q, a, b in oraliqlar:
+        soz = _soz_x(chap, q)
+        x0, x1 = soz[0][0] - 2, soz[-1][1] + 2
+        nat += f'<rect x="{x0}" y="{NQ_QATOR[q] - 4.5}" width="{x1 - x0}" height="9" rx="3" fill="{QUYOSH}" opacity="0.6" {s.korin((a, b), kalit=q == kalit_q)}/>'
+    return nat
+
+
+@sahna('a_navbat_oqish', 1)
+def a_navbat_oqish_1():
+    """Navbat bilan oʻqish: stolda ochiq kitob. Avval ona chap betni oʻqiydi — barmogʻi qator ostidan yuradi,
+    qator sariq boʻladi, ogʻzi gapiradi; bola tinglaydi. Keyin bola oʻng betni xuddi shunday oʻqiydi, ona tinglaydi."""
+    s = Sahna(16)
+    ona, bola = _qc_odamlar(s, BX=NQ_BX, OX=50)
+    sahna_ = lambda p: (NQ_X + p[0], NQ_Y + p[1])
+    ona_q = [(q, 6 + q * 10, 14 + q * 10) for q in range(4)]
+    bola_q = [(q, 54 + q * 10, 62 + q * 10) for q in range(4)]
+    dam_o, dam_b = (NQ_X - NQ_W + 8, NQ_Y + 32), (NQ_X + NQ_W - 8, NQ_Y + 32)
+
+    def yol(chap, qatorlar, dam):
+        y = {0: dam}
+        for q, a, b in qatorlar:
+            for t, p in _qator_yoli(chap, q, a, b).items():
+                y[t] = sahna_(p)
+            y[b + 1.2] = sahna_((_soz_x(chap, q)[-1][1], NQ_QATOR[q] + 8))
+        y[max(y) + 4] = dam
+        y[100] = dam
+        return y
+    _qol_yoli(ona, 'ong', dam_o, yol(True, ona_q, dam_o))
+    kalit_b = sahna_(((_soz_x(False, 1)[0][0] + _soz_x(False, 1)[-1][1]) / 2, NQ_QATOR[1] + 5))
+    _qol_yoli(bola, 'ch', kalit_b, yol(False, bola_q, dam_b), tomon='tashqi')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (288, 262)), tomon='past')
+    ona.qara(8, 8, yol={0: (8, 8), 46: (8, 8), 50: (10, 6), 100: (10, 6)}).kul(0, 99).gapir(6, 46, qadam=4, kalit=False)
+    bola.qara(-6, 8).kul(0, 99).gapir(54, 94, qadam=4)
+    kitob = f'<g transform="translate({NQ_X} {NQ_Y})">{_nq_kitob(_yoritish(s, True, ona_q) + _yoritish(s, False, bola_q, kalit_q=1))}</g>'
+    belgi = (f'<g {s.korin((4, 48), kalit=False)}><g transform="translate({NQ_X - NQ_W / 2} {NQ_Y - NQ_H / 2 - 18})">{_ona_yuz(0.85)}</g></g>'
+             f'<g {s.korin((52, 99.98))}><g transform="translate({NQ_X + NQ_W / 2} {NQ_Y - NQ_H / 2 - 18})">{_bola_yuz(0.85)}</g></g>')
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + kitob + belgi
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong'))
+
+
+@sahna('a_navbat_oqish', 2)
+def a_navbat_oqish_2():
+    """Qiyin soʻz: bola oʻng betning uchinchi qatorini oʻqiydi, uzun soʻzga kelib toʻxtaydi (soʻz sariq ramkada),
+    qoshini chimirib oʻylaydi. Ona shoshmaydi: qum soat va besh nuqta birma-bir toʻladi (3–5 soniya kutish).
+    Keyin lupada soʻz uch boʻgʻinga ajraladi — ona har birini aytadi, bola takrorlaydi; soʻz qayta qoʻshiladi,
+    bola jilmayib qatorni davom ettiradi."""
+    s = Sahna(16)
+    ona, bola = _qc_odamlar(s, BX=NQ_BX, OX=50)
+    sahna_ = lambda p: (NQ_X + p[0], NQ_Y + p[1])
+    Q = 2
+    sozlar = _soz_x(False, Q)
+    qx0, qx1 = sozlar[1]
+    y = NQ_QATOR[Q]
+    dam_b = (NQ_X + NQ_W - 8, NQ_Y + 32)
+    bq = {0: dam_b, 4: sahna_((sozlar[0][0], y + 5)), 10: sahna_((sozlar[0][1] + 2, y + 5)), 14: sahna_((qx0 + 1, y + 5)),
+          86: sahna_((qx0 + 1, y + 5)), 90: sahna_((qx1, y + 5)), 95: sahna_((sozlar[-1][1], y + 5)), 99: dam_b, 100: dam_b}
+    _qol_yoli(bola, 'ch', bq[14], bq, tomon='tashqi')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (288, 262)), tomon='past')
+    bola.qara(-6, 8, yol={0: (-6, 8), 72: (-6, 8), 74: (-6, 2), 86: (-6, 2), 88: (-6, 8), 100: (-6, 8)})
+    bola.qatlam('qosh_xafa', (14, 48)).qatlam('ogiz_mmm', (16, 46)).kul(50, 99).gapir(4, 12, qadam=3, kalit=False)
+    bola.gapir(73, 86, qadam=4, kalit=False).gapir(88, 96, qadam=3, kalit=False)
+    dam_o = (NQ_X - NQ_W + 8, NQ_Y + 32)
+    ona.qol('ong', _koz_ostida(ona, 'ong', dam_o), tomon='past')
+    ona.qara(10, 6, yol={0: (10, 6), 46: (10, 6), 49: (8, 2), 70: (8, 2), 73: (10, 4), 100: (10, 4)}).kul(0, 99).gapir(50, 70, qadam=6.7, kalit=False)
+    ramka = f'<rect x="{qx0 - 2}" y="{y - 4.5}" width="{qx1 - qx0 + 4}" height="9" rx="3" fill="none" stroke="{QUYOSH}" stroke-width="2.4" {s.korin((14, 88))}/>'
+    yoritish = _yoritish(s, False, [(Q, 2, 96)], kalit_q=Q)
+    kitob = f'<g transform="translate({NQ_X} {NQ_Y})">{_nq_kitob(yoritish + ramka)}</g>'
+    # kutish: qum soat aylanadi, besh nuqta toʻladi
+    QS = (106, 148)
+    qum = (f'<g {s.mayin((16, 48), kalit=True, otish=2)}><g {s.bur(0, {0: 180, 16: 180, 20: 0, 100: 0}, nuqta=QS)}>'
+           + narsa('qum-soat', QS[0], QS[1], 32) + '</g>'
+           + ''.join(f'<circle cx="{QS[0] + 22 + i * 11}" cy="{QS[1]}" r="4.2" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.6"/>'
+                     f'<circle cx="{QS[0] + 22 + i * 11}" cy="{QS[1]}" r="4.2" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.6" {s.korin((22 + i * 5, 99.98))}/>'
+                     for i in range(5)) + '</g>')
+    # lupada soʻz: uch boʻgʻinga ajraladi va qayta qoʻshiladi
+    K = 3.0
+    w = (qx1 - qx0) * K
+    b = w / 3
+    bogin = ''
+    for i in range(3):
+        dx = (i - 1) * 7
+        sur = s.harakat(T('none'), {0: T('none'), 48: T('none'), 51: T(f'translate({dx}px,0px)'), 84: T(f'translate({dx}px,0px)'), 88: T('none'), 100: T('none')})
+        puls = s.harakat(T('scale(1)'), {0: T('scale(1)'), **{t: T('scale(1)') for t in (52 + 6 * i, 74 + 4 * i)},
+                                         **{t + 2: T('scale(1.25)') for t in (52 + 6 * i, 74 + 4 * i)},
+                                         **{t + 4: T('scale(1)') for t in (52 + 6 * i, 74 + 4 * i)}, 100: T('scale(1)')}, nuqta=(-w / 2 + b * (i + 0.5), 0))
+        bogin += (f'<g {sur}><g {puls}><rect x="{-w / 2 + b * i + 0.6:.1f}" y="-6" width="{b - 1.2:.1f}" height="12" rx="4" '
+                  f'fill="{[ANOR, KUBIK, UYCHA][i]}" stroke="{SIYOH}" stroke-width="1.6"/></g></g>')
+    LM = (150, 60)
+    lupa = (f'<g {s.mayin((47, 92), kalit=True, otish=3)}>'
+            + _lupa(s, LM, 38, f'<rect x="{-w / 2 - 22}" y="-9" width="{w + 44}" height="18" rx="4" fill="{QUYOSH}" opacity="0.35"/>'
+                    f'<rect x="{-w / 2 - 30}" y="-3" width="12" height="6" rx="2.6" fill="{KULRANG}"/>'
+                    f'<rect x="{w / 2 + 18}" y="-3" width="14" height="6" rx="2.6" fill="{KULRANG}"/>' + bogin,
+                    sahna_(((qx0 + qx1) / 2, y - 5))) + '</g>')
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + kitob + qum + lupa
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong')
+                 + chaqna(s, [(LM[0] + 34, LM[1] - 32, 0.55), (sahna_((qx1, y))[0] + 6, sahna_((qx1, y))[1] - 12, 0.5)], 86, 98))
+
+
+@sahna('a_navbat_oqish', 3)
+def a_navbat_oqish_3():
+    """Oʻqib boʻlgach: kitob yopiq turibdi (muqovada ayiqcha va asal koʻzachasi). Ona soʻraydi — pufakda ayiqcha
+    va soʻroq. Bola qoʻli bilan koʻrsatib, voqeani aytib beradi — pufagida ayiqcha daraxt tagida asal topgani,
+    yurakcha chiqadi. Ona bosh irgʻab tinglaydi."""
+    s = Sahna(14)
+    ona, bola = _qc_odamlar(s, BX=250, OX=50)
+    KX, KY = 146, 214
+    muqova = (f'<g transform="translate({KX} {KY})"><rect x="-32" y="-40" width="64" height="78" rx="4" fill="{AQL}" stroke="{SIYOH}" stroke-width="2.4"/>'
+              f'<rect x="-32" y="-40" width="8" height="78" rx="3" fill="{KUBIK}" stroke="{SIYOH}" stroke-width="2"/>'
+              f'<rect x="-18" y="-30" width="44" height="44" rx="4" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.8"/>'
+              f'<g transform="translate(4 -10)">{_ayiq_rasm(1.15)}</g>'
+              f'<rect x="-14" y="22" width="36" height="4" rx="2" fill="{OQ}" opacity="0.8"/></g>')
+    ona.qol('ong', _koz_ostida(ona, 'ong', (KX - 30, KY + 26)), tomon='past')
+    ona.qara(9, 4, yol={0: (9, 4), 100: (9, 4)}).kul(0, 99).gapir(6, 18, qadam=4, kalit=False)
+    ona.bosh(0, {0: 0, 62: 0, 65: 5, 68: -1, 71: 5, 74: 0, 100: 0})
+    bola.qara(-8, 2, yol={0: (-8, 2), 22: (-8, 2), 25: (-3, -7), 33: (-3, -7), 36: (-8, 2), 100: (-8, 2)}).kul(0, 99)
+    bola.qatlam('ogiz_mmm', (24, 33), kalit=False).gapir(36, 60, qadam=4)
+    imo = (206, 214)
+    _qol_yoli(bola, 'ch', imo, {0: (222, 262), 34: (222, 262), 38: imo, 46: (212, 206), 54: imo, 58: (222, 262), 100: (222, 262)}, tomon='tashqi')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (288, 258)), tomon='past')
+    savol = f'<g transform="translate(-12 6)">{ayiq(0, 12, 26)}</g>' + _sorov_belgi(16, 1, 1.05, KUBIK)
+    ona_puf = pufak(112, 52, 66, 48, dum=(-16, 40), ich=savol, style=s.mayin((4, 30), kalit=False, otish=3))
+    voqea = (f'<path d="M-30 18 H30" stroke="{MUHIT}" stroke-width="4" stroke-linecap="round"/>'
+             f'<rect x="12" y="-6" width="6" height="24" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="1.4"/>'
+             f'<circle cx="15" cy="-14" r="13" fill="{UYCHA}" stroke="{SIYOH}" stroke-width="1.6"/>'
+             f'<g transform="translate(-10 -2)">{_ayiq_rasm(1.2)}</g>')
+    yurak_ = ''.join(f'<g {s.pop(a, 99.98)}>' + yurak(x, y, 0.6) + '</g>' for a, x, y in ((46, -30, -16), (54, 32, 4)))
+    bola_puf = pufak(214, 48, 84, 58, dum=(18, 46), ich=voqea + yurak_, style=s.mayin((34, 99.98), otish=3))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + muqova
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong') + ona_puf + bola_puf)
