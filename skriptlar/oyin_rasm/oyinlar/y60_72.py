@@ -10,7 +10,7 @@ from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
 from .y12_24 import _strelka, _sorov_belgi, tokcha
-from .y24_36 import _gap, _quyosh, _stol
+from .y24_36 import _gap, _quyosh, _stol, _bolak_yoli
 from .y36_48 import (QC_STOL, _qc_odamlar, _qc_stol, _bola_yuz, _ota_yuz, _buvi_yuz, _lavha, _belgi_tasdiq,
                      _qol_yoli, _koz_ostida, _raqam, _yulduz, SY_ORQA, SY_OLD, _sy_odamlar, _sy_stol)
 from .y48_60 import _bola, _ortoq, _chapak_vaqt, _chapaklar, _qarsak, _ikki_qatlam, _ovoz, _ona_yuz, _yurish_bolak, _chiroq, _mashinacha
@@ -944,3 +944,277 @@ def a_harf_tovush_3():
     return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + nat_st + ramka
                  + ona.qol_svg('ong') + nat_qol[ona] + bola.qol_svg('ch') + nat_qol[bola] + bola.qol_svg('ong')
                  + f'<g {s.pop(72, 99.98)}>{yurak(152, 96, 1.6)}</g>' + chaqna(s, [(118, 186, 0.6), (246, 182, 0.6)], 64, 80))
+
+
+# ---------------- a_tangram: Tangram va boshqotirma ----------------
+# Stol ustidagi ish yuqoridan koʻrinadi: stolda perspektivada (eni TG_K, boʻyi TG_K * TG_YASSI), lupada kattaroq.
+# Tangram boʻlaklari (yetti dona) tokenli ranglarda; uy uchta boʻlakdan: ikki katta uchburchak (devor) va
+# oʻrta uchburchak (tom). Qolgan toʻrttasi chetda yotadi.
+
+TG_U = 7.0                       # tangram birligi (mahalliy px): katta uchburchak kateti 2√2 · TG_U
+TG_K, TG_YASSI = 1.15, 0.5
+TG_M = (192, 238)                # stol ustidagi ish markazi
+TG_LUPA, TG_LR, TG_LK = (164, 80), 56, 1.3
+R2 = math.sqrt(2)
+
+
+def _tg_poly(nuqtalar):
+    """Koʻpburchak: (nuqtalar birlikda) -> markazi va markazga nisbatan yoʻl (px)."""
+    cx = sum(x for x, _ in nuqtalar) / len(nuqtalar)
+    cy = sum(y for _, y in nuqtalar) / len(nuqtalar)
+    d = 'M' + ' L'.join(f'{(x - cx) * TG_U:.2f} {(y - cy) * TG_U:.2f}' for x, y in nuqtalar) + ' Z'
+    return (cx * TG_U, cy * TG_U), d
+
+
+def _tg_shakl(d, rang, eni=1.6):
+    return (f'<path d="{d}" fill="{rang}" stroke="{SIYOH}" stroke-width="{eni}" stroke-linejoin="round" '
+            f'vector-effect="non-scaling-stroke"/>')
+
+
+# uy (pastki oʻrtasi 0, 0): devor — 2√2 kvadrat, diagonal boʻyicha ikki katta uchburchak; tom — oʻrta uchburchak
+UY = [([(-R2, 0), (R2, 0), (-R2, -2 * R2)], ANOR),
+      ([(R2, 0), (R2, -2 * R2), (-R2, -2 * R2)], KUBIK),
+      ([(-R2, -2 * R2), (R2, -2 * R2), (0, -3 * R2)], QUYOSH)]
+# ishlatilmaydigan boʻlaklar: kichik uchburchak ×2, kvadrat, parallelogramm (oʻz shakli, joyi, burchagi)
+TG_QOLGAN = [([(0, 0), (R2, 0), (0, -R2)], UYCHA, (-34, 20), 20),
+             ([(0, 0), (R2, 0), (0, -R2)], YURAKCHA, (-20, 27), -70),
+             ([(0, 0), (R2, 0), (R2, -R2), (0, -R2)], EGIZAK, (-6, 22), 30),
+             ([(0, 0), (2, 0), (2 + R2 / 2, -R2 / 2), (R2 / 2, -R2 / 2)], TOPCHA, (-30, 32), -12)]
+
+
+def _tg_harakat(s, kalit, kadrlar):
+    """Boʻlak: (x, y, burchak) — markazining joyi (mahalliy px) va burilishi."""
+    f = lambda v: T(f'translate({v[0]:.1f}px,{v[1]:.1f}px) rotate({v[2]:g}deg)')
+    return s.harakat(f(kalit), {p: f(v) for p, v in kadrlar.items()}, nuqta=(0, 0))
+
+
+def _tg_qolgan():
+    nat = ''
+    for nuq, rang, (x, y), r in TG_QOLGAN:
+        _, d = _tg_poly(nuq)
+        nat += f'<g transform="translate({x} {y}) rotate({r})">{_tg_shakl(d, rang)}</g>'
+    return nat
+
+
+def _tg_namuna(shakl, x, y, k=1.0, w=30, h=40, rang=KULRANG):
+    """Namuna karta: oq qogʻoz, ustida kulrang siluet (boʻlak chegaralari ingichka chiziq). shakl — [(nuqtalar, rang)];
+    (x, y) — karta markazi; siluet pastki oʻrtasi karta pastidan 5 yuqorida."""
+    sil = ''.join(f'<path d="M{" L".join(f"{a * TG_U * k:.2f} {b * TG_U * k:.2f}" for a, b in nuq)} Z" fill="{rang}" '
+                  f'stroke="{OQ}" stroke-width="0.9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' for nuq, _ in shakl)
+    return (f'<g transform="translate({x} {y})"><rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" rx="3" fill="{OQ}" '
+            f'stroke="{SIYOH}" stroke-width="1.4" vector-effect="non-scaling-stroke"/>'
+            f'<g transform="translate(0 {h / 2 - 5})">{sil}</g></g>')
+
+
+# mushuk (oʻtirgan, chapga qaragan) va qayiq siluetlari — pufakdagi keyingi namunalar uchun
+_MUSHUK = [[(0, 0), (4, 0), (2, -2)], [(0, 0), (2, -2), (0, -4)], [(0, -4), (R2, -4), (R2, -4 - R2), (0, -4 - R2)],
+           [(0, -4 - R2), (0.7, -4 - R2), (0, -5.1 - R2)], [(R2 - 0.7, -4 - R2), (R2, -4 - R2), (R2, -5.1 - R2)],
+           [(3.4, 0), (4.6, 0), (5.4, -1.6), (4.2, -1.6)]]
+MUSHUK_SIL = [([(x - 2.4, y) for x, y in nuq], None) for nuq in _MUSHUK]
+QAYIQ_SIL = [([(-3, -1.2), (3, -1.2), (2, 0), (-2, 0)], TOPCHA), ([(0.2, -1.5), (0.2, -5.5), (2.8, -1.5)], ANOR),
+             ([(-0.2, -1.5), (-0.2, -4.2), (-2.2, -1.5)], QUYOSH)]
+
+
+def _tg_sahna(s, BX=266):
+    ona, bola = _sy_odamlar(s, BX=BX, OX=56)
+    return ona, bola
+
+
+def _tg_stolga(v):
+    """Mahalliy (yuqoridan) nuqta -> sahnadagi stol nuqtasi."""
+    return (TG_M[0] + v[0] * TG_K, TG_M[1] + v[1] * TG_K * TG_YASSI)
+
+
+def _tg_ikkala(s, ich, nishon=None, lk=TG_LK):
+    """ich: mahalliy chizma (yoki uni yasaydigan funksiya: har nusxada clipPath id lari yangi boʻlsin);
+    stolda perspektivada va lupada kattalashtirib chiziladi."""
+    if callable(ich):
+        return (f'<g transform="translate({TG_M[0]} {TG_M[1]}) scale({TG_K} {TG_K * TG_YASSI})">{ich()}</g>'
+                + _lupa(s, TG_LUPA, TG_LR, f'<g transform="scale({lk})">{ich()}</g>', nishon or (TG_M[0] - 4, TG_M[1] - 6)))
+    stol = f'<g transform="translate({TG_M[0]} {TG_M[1]}) scale({TG_K} {TG_K * TG_YASSI})">{ich}</g>'
+    return stol + _lupa(s, TG_LUPA, TG_LR, f'<g transform="scale({TG_LK})">{ich}</g>', nishon or (TG_M[0] - 4, TG_M[1] - 6))
+
+
+def _tg_qurish(s, shakl, uy_joy, boshlar, vaqtlar, kalit_t=99):
+    """Boʻlaklar boshlangʻich joyidan (x, y, burchak) uy_joy (pastki oʻrtasi) dagi oʻz oʻrniga koʻchadi.
+    vaqtlar: [(olish, qoʻyish)]. Qaytaradi: (chizma, qoʻl yoʻli {foiz: mahalliy nuqta})."""
+    nat, yol = '', {}
+    for (nuq, rang), b0, (a, b) in zip(shakl, boshlar, vaqtlar):
+        (cx, cy), d = _tg_poly(nuq)
+        oxir = (uy_joy[0] + cx, uy_joy[1] + cy, 0)
+        kadr = {0: b0, a: b0, b: oxir, 100: oxir}
+        kal = oxir if kalit_t >= b else b0
+        nat += f'<g {_tg_harakat(s, kal, kadr)}>{_tg_shakl(d, rang)}</g>'
+        yol.update({a - 4: (b0[0], b0[1] - 4), a: b0[:2], (a + b) / 2: ((b0[0] + oxir[0]) / 2, (b0[1] + oxir[1]) / 2 - 6),
+                    b: oxir[:2], b + 3: (oxir[0], oxir[1] - 4)})
+    return nat, yol
+
+
+@sahna('a_tangram', 1)
+def a_tangram_1():
+    """Stolda namuna karta (uy siluet) va tangram boʻlaklari. Bola kartaga qarab, uchta boʻlakni birma-bir olib,
+    yonida uy yasaydi: ikki katta uchburchak — devor, oʻrta uchburchak — tom (lupada kattaroq). Uy tayyor —
+    uchqun; ona keyingi namunalarni taklif qiladi: pufakda mushuk va qayiq siluetlari."""
+    s = Sahna(13)
+    ona, bola = _tg_sahna(s)
+    karta = _tg_namuna(UY, -20, -6)
+    uy_joy = (16, 12)
+    boshlar = [(30, 28, 60), (6, 32, -110), (30, -26, 150)]
+    vaqtlar = [(8, 20), (26, 38), (44, 56)]
+    boʻlaklar, yol = _tg_qurish(s, UY, uy_joy, boshlar, vaqtlar)
+    ich = karta + _tg_qolgan() + boʻlaklar
+    dam = (238, 250)
+    sy = {t: _tg_stolga(v) for t, v in yol.items()}
+    sy.update({0: dam, 3: dam, 62: dam, 100: dam})
+    _qol_yoli(bola, 'ch', dam, sy)
+    bola.qol('ong', _koz_ostida(bola, 'ong', (292, 252)), tomon='past')
+    qarash = {0: (-6, 8), 4: (-9, 8), 8: (-4, 8)}
+    for a, b in vaqtlar:
+        qarash.update({a - 2: (-9, 8), a + 2: (-4, 8), b + 2: (-9, 8)})
+    qarash.update({60: (-6, 4), 100: (-6, 4)})
+    bola.qara(-6, 4, yol=qarash).kul(0, 99)
+    ona.qol('ong', _koz_ostida(ona, 'ong', (128, 234)), tomon='past')
+    ona.qara(8, 5, yol={0: (8, 5), 62: (8, 5), 66: (6, -2), 100: (6, -2)}).kul(0, 99).gapir(68, 80, qadam=4, kalit=False)
+    keyingi = (f'<g transform="translate(-16 0)">{_tg_namuna(MUSHUK_SIL, 0, 0, k=0.5, w=26, h=34)}</g>'
+               f'<g transform="translate(16 0)">{_tg_namuna(QAYIQ_SIL, 0, 0, k=0.5, w=26, h=34)}</g>')
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol() + _tg_ikkala(s, ich, _tg_stolga((14, -4)))
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong')
+                 + chaqna(s, [(222, 40, 0.7), (212, 132, 0.6), (98, 60, 0.6)], 58, 74)
+                 + pufak(84, 30, 76, 48, dum=(-22, 42), ich=keyingi, style=s.mayin((68, 99.98))))
+
+
+def _tg_belgi(s, son, x, y, oraliq, kalit=True):
+    """Bosqich raqami: lupa chetidagi oq doirachada."""
+    return (f'<g {s.pop(*oraliq, kalit=kalit)}><g transform="translate({x} {y})"><circle r="11" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="2.2"/>'
+            f'{_raqam(son, 0, 0, h=12, eni=2.6)}</g></g>')
+
+
+@sahna('a_tangram', 2)
+def a_tangram_2():
+    """Ikki bosqich. 1: bola uch boʻlakni toʻgʻridan-toʻgʻri namuna karta ustiga — siluetga qoʻyadi. Keyin
+    boʻlaklarni olib, 2: kartaning yonida, unga qarab-qarab uyni qaytadan yasaydi (koʻzi karta va ish orasida)."""
+    s = Sahna(16)
+    ona, bola = _tg_sahna(s)
+    karta = _tg_namuna(UY, -20, -8, h=44)
+    ust = (-20, 9)
+    yon = (18, 10)
+    boshlar = [(24, 28, 60), (4, 32, -110), (30, -24, 150)]
+    A = [(6, 14), (18, 26), (30, 38)]
+    B = [(58, 66), (70, 78), (82, 90)]
+    yol = {}
+    nat = ''
+    for (nuq, rang), b0, (a1, b1), (a2, b2) in zip(UY, boshlar, A, B):
+        (cx, cy), d = _tg_poly(nuq)
+        p1 = (ust[0] + cx, ust[1] + cy, 0)
+        p2 = (yon[0] + cx, yon[1] + cy, 0)
+        kadr = {0: b0, a1: b0, b1: p1, 44: p1, 52: b0, a2: b0, b2: p2, 100: p2}
+        nat += f'<g {_tg_harakat(s, p2, kadr)}>{_tg_shakl(d, rang)}</g>'
+        for a, b, x0, x1 in ((a1, b1, b0, p1), (a2, b2, b0, p2)):
+            yol.update({a - 3: (x0[0], x0[1] - 4), a: x0[:2], (a + b) / 2: ((x0[0] + x1[0]) / 2, (x0[1] + x1[1]) / 2 - 6),
+                        b: x1[:2], b + 3: (x1[0], x1[1] - 4)})
+    yol.update({44: (-20, -4), 52: (16, 26)})
+    dam = (238, 250)
+    sy = {t: _tg_stolga(v) for t, v in yol.items()}
+    sy.update({0: dam, 2: dam, 55: dam, 94: dam, 100: dam})
+    _qol_yoli(bola, 'ch', dam, sy)
+    bola.qol('ong', _koz_ostida(bola, 'ong', (292, 252)), tomon='past')
+    karta_q, ish_q = (-10, 8), (-4, 8)
+    qarash = {0: karta_q, 40: ish_q, 56: ish_q}
+    for a, b in B:
+        qarash.update({a - 4: karta_q, a - 1: karta_q, a + 1: ish_q, (a + b) / 2: karta_q, b - 2: ish_q})
+    qarash.update({92: (-6, 4), 100: (-6, 4)})
+    bola.qara(-6, 4, yol=qarash).kul(0, 99)
+    ona.qol('ong', _koz_ostida(ona, 'ong', (128, 234)), tomon='past')
+    ona.qara(8, 5).kul(0, 99).gapir(2, 8, qadam=3, kalit=False).gapir(54, 60, qadam=3, kalit=False)
+    LX, LY = TG_LUPA
+    belgilar = _tg_belgi(s, 1, LX - 44, LY - 40, (2, 48), kalit=False) + _tg_belgi(s, 2, LX + 44, LY - 40, (52, 99.98))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol() + _tg_ikkala(s, karta + _tg_qolgan() + nat, _tg_stolga((0, -2)))
+                 + belgilar + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong')
+                 + chaqna(s, [(LX - 50, LY + 30, 0.6), (LX + 52, LY + 26, 0.6)], 38, 46)
+                 + chaqna(s, [(LX + 58, LY - 6, 0.7), (LX - 54, LY + 20, 0.6), (220, 140, 0.6)], 90, 99))
+
+
+# boshqotirma: 4 × 3 boʻlak; chekka: (tepa, oʻng, past, chap) — 1 doʻmboq, -1 chuqurcha, 0 tekis (ramka chekkasi)
+JB_U, JB_Q, JB_P = 4, 3, 14
+_JB_V = {(0, 0): 1, (1, 0): -1, (2, 0): 1, (0, 1): -1, (1, 1): 1, (2, 1): -1, (0, 2): 1, (1, 2): 1, (2, 2): -1}   # (u, q) | (u+1, q)
+_JB_H = {(0, 0): -1, (1, 0): 1, (2, 0): -1, (3, 0): 1, (0, 1): 1, (1, 1): -1, (2, 1): 1, (3, 1): -1}                # (u, q) / (u, q+1)
+
+
+def _jb_chekka(u, q):
+    tepa = -_JB_H[(u, q - 1)] if q > 0 else 0
+    past = _JB_H[(u, q)] if q < JB_Q - 1 else 0
+    chap = -_JB_V[(u - 1, q)] if u > 0 else 0
+    ong = _JB_V[(u, q)] if u < JB_U - 1 else 0
+    return (tepa, ong, past, chap)
+
+
+def _jb_rasm():
+    """Boshqotirma rasmi (0..56 × 0..42, chetidan 6 px ortiq): osmon, quyosh, yashil tepalik, daraxt."""
+    W, H = JB_U * JB_P, JB_Q * JB_P
+    return (f'<rect x="-6" y="-6" width="{W + 12}" height="{H + 12}" fill="{AQL_FON}"/>'
+            f'<circle cx="{W - 13}" cy="11" r="7" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="0.8"/>'
+            f'<path d="M-6 {H - 10} Q{W * 0.4} {H - 22} {W + 6} {H - 12} V{H + 6} H-6 Z" fill="{MUHIT}" stroke="{SIYOH}" stroke-width="0.8"/>'
+            f'<rect x="13" y="{H - 24}" width="3.4" height="10" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="0.8"/>'
+            f'<circle cx="14.7" cy="{H - 27}" r="7" fill="{UYCHA}" stroke="{SIYOH}" stroke-width="0.8"/>')
+
+
+def _jb_bolak(s, u, q, kalit, kadrlar):
+    P = JB_P
+    cid = s.yangi_id('jb')
+    d = _bolak_yoli(P, _jb_chekka(u, q), r=2.6)
+    ich = (f'<clipPath id="{cid}"><path d="{d}"/></clipPath>'
+           f'<g clip-path="url(#{cid})"><g transform="translate({-u * P} {-q * P})">{_jb_rasm()}</g></g>'
+           f'<path d="{d}" fill="none" stroke="{SIYOH}" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>')
+    return f'<g {_tg_harakat(s, kalit, kadrlar)}><g transform="translate({-P / 2} {-P / 2})">{ich}</g></g>'
+
+
+@sahna('a_tangram', 3)
+def a_tangram_3():
+    """Boshqotirma (12 boʻlak). Ona maslahat beradi: pufakda bir chetki boʻlak, tekis tomoni sariq bilan
+    belgilangan. Bola avval tekis tomonli oʻnta chetki boʻlakni olib ramkani yigʻadi (ramka sariq yonadi),
+    soʻng oʻrtadagi ikkitasini qoʻyadi — rasm (quyosh, tepalik, daraxt) toʻladi."""
+    s = Sahna(16)
+    ona, bola = _tg_sahna(s)
+    P = JB_P
+    X0, Y0 = -JB_U * P / 2, -JB_Q * P / 2
+    joy = lambda u, q: (X0 + u * P + P / 2, Y0 + q * P + P / 2)
+    chet = [(0, 0), (1, 0), (2, 0), (3, 0), (3, 1), (3, 2), (2, 2), (1, 2), (0, 2), (0, 1)]
+    orta = [(1, 1), (2, 1)]
+    uyum = [(40, 22, 30), (52, 8, -40), (34, 34, 80), (58, 30, 10), (46, 40, -70), (62, 16, 55), (38, 10, -15),
+            (54, 44, 120), (30, 26, -100), (64, 40, 35), (44, 30, 170), (56, 22, -140)]
+    vaqt = [(6 + i * 5.4, 6 + i * 5.4 + 4) for i in range(len(chet))] + [(70, 76), (80, 86)]
+    tartib = chet + orta
+    rejalar = []
+    yol = {}
+    for (u, q), b0, (a, b) in zip(tartib, uyum, vaqt):
+        p1 = (*joy(u, q), 0)
+        rejalar.append((u, q, p1, {0: b0, a: b0, b: p1, 100: p1}))
+        yol.update({a - 1.2: (b0[0], b0[1] - 3), a: b0[:2], b: p1[:2], b + 0.8: (p1[0], p1[1] - 3)})
+
+    def ich():
+        nat = ''.join(_jb_bolak(s, u, q, p1, k) for u, q, p1, k in rejalar)
+        ramka = (f'<rect x="{X0 - 1.5}" y="{Y0 - 1.5}" width="{JB_U * P + 3}" height="{JB_Q * P + 3}" rx="2" fill="none" stroke="{QUYOSH}" '
+                 f'stroke-width="3" vector-effect="non-scaling-stroke" {s.mayin((60, 72), kalit=False, otish=3)}/>')
+        bosh = (f'<rect x="{X0}" y="{Y0}" width="{JB_U * P}" height="{JB_Q * P}" fill="{OQ}" stroke="{SIYOH}" stroke-width="1" '
+                f'stroke-dasharray="2 2" vector-effect="non-scaling-stroke" opacity="0.7"/>')
+        return bosh + nat + ramka
+    dam = (238, 250)
+    sy = {t: _tg_stolga(v) for t, v in yol.items()}
+    sy.update({0: dam, 3: dam, 90: dam, 100: dam})
+    _qol_yoli(bola, 'ch', dam, sy)
+    bola.qol('ong', _koz_ostida(bola, 'ong', (292, 252)), tomon='past')
+    bola.qara(-6, 8, yol={0: (-6, 4), 4: (-6, 8), 88: (-6, 8), 92: (-8, 2), 100: (-8, 2)}).kul(0, 99)
+    ona.qol('ong', _koz_ostida(ona, 'ong', (128, 234)), tomon='past')
+    ona.qara(8, 5).kul(0, 99).gapir(2, 14, qadam=4, kalit=False).gapir(88, 96, qadam=4, kalit=False)
+    # pufak: chetki boʻlak, tekis tomoni sariq
+    Pb = 30
+    d = _bolak_yoli(Pb, (0, 1, -1, 1), r=5.5)
+    maslahat = (f'<g transform="translate({-Pb / 2} {-Pb / 2 + 3})"><path d="{d}" fill="{AQL_FON}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+                f'<path d="M0 0 H{Pb}" stroke="{QUYOSH}" stroke-width="5" stroke-linecap="round"/>'
+                f'<path d="M0 0 H{Pb}" stroke="{SIYOH}" stroke-width="1.4" stroke-linecap="round"/></g>')
+    LX, LY = TG_LUPA
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol() + _tg_ikkala(s, ich, _tg_stolga((0, 0)), lk=1.55)
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong')
+                 + pufak(78, 30, 56, 48, dum=(-16, 40), ich=maslahat, style=s.mayin((2, 40), kalit=False))
+                 + chaqna(s, [(LX - 52, LY - 30, 0.6), (LX + 54, LY - 28, 0.6)], 60, 72)
+                 + chaqna(s, [(LX + 58, LY - 6, 0.7), (LX - 54, LY + 20, 0.6), (220, 140, 0.6)], 86, 99))
