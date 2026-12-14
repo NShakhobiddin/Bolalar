@@ -851,8 +851,8 @@ def _pedallar(s, aylan):
             + '</g></g>')
 
 
-class _PedalOgil(_DubulgaliOgil):
-    """Pedal aylantiradigan bola: oyoqlar tizzadan bukiladi (son va boldir, `oyoq` bilan nuqtaga)."""
+class _TizzaliOgil(Ogil):
+    """Oyoqlari tizzadan bukiladigan bola (son va boldir, `oyoq` bilan nuqtaga): pedal, argʻimchoq."""
 
     O1, O2 = 24, 22
 
@@ -867,6 +867,10 @@ class _PedalOgil(_DubulgaliOgil):
                     f'Q{hx + 6:g} {ey - 4:g} {hx + 2:g} {ey - 4:g} Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
         return (f'<g {st[0]}>' + kapsula(hx, hy, hx, hy + self.O1, 8.6, TERI, sw)
                 + f'<g {st[1]}>' + kapsula(hx, hy + self.O1, hx, ey - 2, 8.6, TERI, sw) + poyabzal + '</g></g>')
+
+
+class _PedalOgil(_TizzaliOgil, _DubulgaliOgil):
+    """Velosipedda pedal aylantiradigan, dubulgʻali bola."""
 
 
 def _pedal_oyoq(s, bola, a, b, aylana, kalit_burchak=60):
@@ -955,3 +959,156 @@ def t_velosiped_3():
     belgi = f'<g transform="translate(272 100)"><g {s.sakra(20, 64, dy=-4)}>{_vel_belgi()}<g transform="scale(0.62)">{taqiq(0, 0, 40)}</g></g></g>'
     return s.svg(_yol_fon(s) + _quyosh(176, 42, 14, s.bur(0, {0: 0, 100: 45}, ease='linear'))
                  + belgi + soya(OX, 34) + ona.chiz() + bola_g)
+
+
+# ---------------- t_tirmashish ----------------
+
+TR_X, TR_YARIM, TR_PAG = 214, 38, 30          # narvon markazi, yarim eni, pogʻona oraligʻi
+TR_YUMSHOQ = YER - 6                          # yumshoq toʻshama usti
+
+
+def _yumshoq_toshama(x0=150, x1=300):
+    """Yumshoq yer: qalin rezina toʻshama (nuqtali)."""
+    nuqta = ''.join(f'<circle cx="{x}" cy="{TR_YUMSHOQ + 5 + (i % 2) * 4}" r="1.6" fill="{SIYOH}" opacity="0.3"/>' for i, x in enumerate(range(x0 + 8, x1 - 4, 11)))
+    return f'<rect x="{x0}" y="{TR_YUMSHOQ}" width="{x1 - x0}" height="{YER + 10 - TR_YUMSHOQ}" rx="6" fill="{QALB_FON}" stroke="{SIYOH}" stroke-width="2.4"/>' + nuqta
+
+
+def _narvon(soni=5, belgi=None):
+    """Oʻyin maydonchasi narvoni (oldindan): ikki ustun, pogʻonalar, tepada bayroqcha.
+    belgi: {pogʻona: style} — shu pogʻona ustida halqa (oyoq qoʻyiladigan joy)."""
+    x0, x1 = TR_X - TR_YARIM, TR_X + TR_YARIM
+    tepa = TR_YUMSHOQ - TR_PAG * soni - 14
+    ustun = ''.join(f'<rect x="{x - 4}" y="{tepa}" width="8" height="{TR_YUMSHOQ - tepa + 2}" rx="3" fill="{AQL}" stroke="{SIYOH}" stroke-width="2.2"/>' for x in (x0, x1))
+    pog = ''.join(f'<rect x="{x0}" y="{TR_YUMSHOQ - TR_PAG * i - 3}" width="{2 * TR_YARIM}" height="6" rx="3" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="2"/>' for i in range(1, soni + 1))
+    bayroq = (f'<path d="M{x1} {tepa} V{tepa - 26}" stroke="{SIYOH}" stroke-width="2.6"/>'
+              f'<path d="M{x1 + 1} {tepa - 26} L{x1 + 20} {tepa - 20} L{x1 + 1} {tepa - 14} Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>')
+    halqa = ''.join(f'<ellipse cx="{TR_X + 10}" cy="{TR_YUMSHOQ - TR_PAG * i}" rx="14" ry="6" fill="none" stroke="{ANOR}" stroke-width="3" stroke-dasharray="5 3" {st}/>'
+                    for i, st in (belgi or {}).items())
+    return ustun + pog + bayroq + halqa
+
+
+def _tirmash(s, bola, bosqichlar, kalit_pog):
+    """Bola narvonda pogʻonama-pogʻona chiqadi/tushadi: bosqichlar [(a, b, i0, i1)] — a..b foizda i0 dan i1 pogʻonaga.
+    Qoʻllar ustunda (sirpanib), oyoqlar navbat bilan koʻtariladi. Tashqi siljish uslubini qaytaradi."""
+    yol = {0: (0, -TR_PAG * bosqichlar[0][2])}
+    ch, ong = {0: 0}, {0: 0}
+    for a, b, i0, i1 in bosqichlar:
+        yol[a] = (0, -TR_PAG * i0)
+        ch[a] = ong[a] = 0
+        q = abs(i1 - i0)
+        d = (b - a) / q
+        for j in range(q):
+            t_ = a + d * j
+            oyoq, boshqa = (ong, ch) if j % 2 == 0 else (ch, ong)
+            oyoq[t_ + d * 0.35], boshqa[t_ + d * 0.35] = -18 if oyoq is ong else 18, 0
+            yol[t_ + d * 0.35] = (0, -TR_PAG * (i0 + (i1 - i0) * j / q))
+            yol[t_ + d] = (0, -TR_PAG * (i0 + (i1 - i0) * (j + 1) / q))
+            oyoq[t_ + d] = boshqa[t_ + d] = 0
+    yol[100] = (0, -TR_PAG * bosqichlar[-1][3])
+    ch[100] = ong[100] = 0
+    bola.qism('oyoq_ch', s.bur(0, ch, nuqta=bola.son('ch')))
+    bola.qism('oyoq_ong', s.bur(0, ong, nuqta=bola.son('ong')))
+    for yon, z in (('ch', -1), ('ong', 1)):
+        bola.qol(yon, bola.mahalliy(TR_X + z * TR_YARIM, YER - 100))
+    return s.sur((0, -TR_PAG * kalit_pog), yol)
+
+
+@sahna('t_tirmashish', 1)
+def t_tirmashish_1():
+    """Bola oʻzi tanlagan balandlikka chiqadi: narvonda pogʻonama-pogʻona ikkinchi pogʻonagacha, pastda yumshoq
+    toʻshama. Ona yonida, qoʻllari tayyor turadi, lekin koʻtarib qoʻymaydi. Soʻng bola oʻzi pastga tushadi."""
+    s = Sahna(12)
+    OX = 122
+    ona = Ona(s, OX, k=0.86, holat='tik').qara(7, -3).kul(0, 99).qis(50).gapir(46, 56, qadam=4, kalit=False)
+    ona.qol('ong', ona.mahalliy(TR_X - TR_YARIM - 10, 178))       # qoʻli tayyor, lekin bolaga tegmaydi
+    bola = _bola(s, TR_X, y=TR_YUMSHOQ).kul(0, 99).qis(40)
+    bola.qara(0, -5, yol={0: (0, -5), 40: (0, -5), 46: (-5, 0), 58: (-5, 0), 62: (0, 4), 100: (0, -5)})
+    tashqi = _tirmash(s, bola, [(6, 38, 0, 2), (64, 92, 2, 0)], 2)
+    return s.svg(daraxt(30, YER, 0.8) + _quyosh(292, 40, 14, s.bur(0, {0: 0, 100: 45}, ease='linear'))
+                 + _yumshoq_toshama() + _narvon() + soya(OX, 34) + ona.chiz()
+                 + f'<g {tashqi}>{bola.chiz()}</g>'
+                 + chaqna(s, [(TR_X + 46, TR_YUMSHOQ - TR_PAG * 2 - 120, 0.9)], 40, 56))
+
+
+def _undov(k=1.0, rang=SIYOH):
+    """Undov belgisi (shakl): (0, 0) — markaz."""
+    return (f'<g transform="scale({k})"><path d="M0 -11 V3" stroke="{rang}" stroke-width="4.4" stroke-linecap="round"/>'
+            f'<circle cx="0" cy="10" r="2.6" fill="{rang}"/></g>')
+
+
+def _oyoq_kiyim(k=1.0):
+    """Bola oyogʻi (tufli) belgisi, oʻngga qaragan: (0, 0) — markaz."""
+    return (f'<g transform="scale({k})"><path d="M-12 -4 Q-14 7 -6 7 L10 7 Q15 6 13 0 Q10 -5 3 -5 L1 -11 L-10 -11 Z" fill="{ANOR}" '
+            f'stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/></g>')
+
+
+@sahna('t_tirmashish', 2)
+def t_tirmashish_2():
+    """«Ehtiyot boʻl!» oʻrniga: «Oyogʻingni qayerga qoʻyasan?». Ona gapiradi: pufakda avval undov belgisi
+    chiziladi va ustiga taqiq tushadi, oʻrniga oyoq va soʻroq chiqadi. Bola oyogʻiga qarab, keyingi pogʻonani
+    (halqa) tanlaydi va oʻzi chiqadi; keyin qaytib tushadi."""
+    s = Sahna(12)
+    OX = 122
+    ona = Ona(s, OX, k=0.86, holat='tik').qara(7, -4).kul(0, 99).qis(60).gapir(4, 34, qadam=4, kalit=False)
+    ona.qol('ong', ona.mahalliy(TR_X - TR_YARIM - 10, 178))
+    bola = _bola(s, TR_X, y=TR_YUMSHOQ).kul(0, 4, 62, 100).qis(30)
+    bola.qara(0, -5, yol={0: (-6, -3), 20: (-6, -3), 26: (3, 6), 44: (3, 6), 50: (0, -5), 100: (0, -5)})
+    tashqi = _tirmash(s, bola, [(46, 64, 2, 3), (82, 96, 3, 2)], 2)
+    undov = (f'<g {s.korin((0, 17), kalit=False)}>{_undov(1.1)}<g transform="scale(0.36)"><g {s.pop(8, 17, kalit=False)}>{taqiq(0, 0, 40)}</g></g></g>')
+    savol = f'<g {s.korin((17, 60))}>{_gap(_oyoq_kiyim(1.15), _sorov_belgi(0, 0, 1.2), oraliq=34)}</g>'
+    bubble = pufak(86, 42, 100, 50, dum=(32, 40), ich=undov + savol, style=s.mayin((2, 62), otish=3))
+    halqa = _narvon(belgi={3: s.mayin((24, 60))}).split('<ellipse', 1)[1]
+    return s.svg(daraxt(30, YER, 0.8) + _quyosh(292, 40, 14, s.bur(0, {0: 0, 100: 45}, ease='linear'))
+                 + _yumshoq_toshama() + _narvon() + soya(OX, 34) + ona.chiz()
+                 + f'<g {tashqi}>{bola.chiz()}</g>' + '<ellipse' + halqa + bubble
+                 + chaqna(s, [(TR_X + 48, TR_YUMSHOQ - TR_PAG * 3 - 118, 0.9)], 64, 80))
+
+
+TT_X, TT_BAR = 76, 122                 # turnik: bola markazi, tayoq balandligi
+AR_P, AR_O = (264, 66), 202            # argʻimchoq: osilish nuqtasi, oʻtirgich balandligi
+
+
+def _turnik(x0=TT_X - 46, x1=TT_X + 46, y=TT_BAR):
+    ustun = ''.join(f'<rect x="{x - 4}" y="{y - 6}" width="8" height="{TR_YUMSHOQ - y + 8}" rx="3" fill="{AQL}" stroke="{SIYOH}" stroke-width="2.2"/>' for x in (x0, x1))
+    return ustun + f'<rect x="{x0 - 2}" y="{y - 3}" width="{x1 - x0 + 4}" height="6" rx="3" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2"/>'
+
+
+def _argimchoq_ramka():
+    px, py = AR_P
+    oyoq = ''.join(f'<path d="M{px + z * 30} {py - 4} L{px + z * 58} {TR_YUMSHOQ + 2}" stroke="{SIYOH}" stroke-width="8" stroke-linecap="round"/>'
+                   f'<path d="M{px + z * 30} {py - 4} L{px + z * 58} {TR_YUMSHOQ + 2}" stroke="{AQL}" stroke-width="4.4" stroke-linecap="round"/>' for z in (-1, 1))
+    return oyoq + f'<rect x="{px - 40}" y="{py - 8}" width="80" height="8" rx="3" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="2.2"/>'
+
+
+@sahna('t_tirmashish', 3)
+def t_tirmashish_3():
+    """Turnikda osilib turish, argʻimchoqni oʻzi uchirish: avval bola turnikda ikki qoʻllab osilib, oyoqlarini
+    tebratadi; keyin argʻimchoqda oyoqlarini oldinga choʻzib-bukib oʻzi uchadi. Ona oʻrtada kuzatadi."""
+    s = Sahna(12)
+    OX = 166
+    ona = Ona(s, OX, k=0.84, holat='tik').kul(0, 99).qis(40)
+    ona.qara(-7, -3, yol={0: (-7, -3), 46: (-7, -3), 52: (7, 0), 94: (7, 0), 99: (-7, -3), 100: (-7, -3)})
+    # turnik: qoʻllar tayoqda, tana tebranadi, oyoqlar navbat bilan
+    bt = _bola(s, TT_X, y=TT_BAR + 124 * BK).kul(0, 99).qis(30)
+    for yon, z in (('ch', -1), ('ong', 1)):
+        bt.qol(yon, (z * 36, -124))
+    bt.qism('oyoq_ch', s.bur(0, {0: 0, 10: 14, 20: -6, 30: 14, 40: -6, 46: 0, 100: 0}, nuqta=bt.son('ch')))
+    bt.qism('oyoq_ong', s.bur(0, {0: 0, 10: 8, 20: -14, 30: 8, 40: -14, 46: 0, 100: 0}, nuqta=bt.son('ong')))
+    tebr = s.bur(0, {0: 0, 10: -5, 20: 5, 30: -5, 40: 5, 46: 0, 100: 0}, nuqta=(TT_X, TT_BAR))
+    turnik_bola = f'<g {s.korin((0, 47), (97, 99.98))}><g {tebr}>{bt.chiz()}</g></g>'
+    # argʻimchoq: tebranma; oldinga borganda oyoqlar choʻziladi, orqaga borganda bukiladi
+    px, py = AR_P
+    ba = _TizzaliOgil(s, px, y=AR_O + 46 * BK, k=BK).kul(0, 99).qis(20).qara(4, 0)
+    for yon, z in (('ch', -1), ('ong', 1)):
+        ba.qol(yon, (z * 22, -96))
+    choz, buk = {'ch': (30, -34), 'ong': (46, -30)}, {'ch': (-6, -8), 'ong': (8, -6)}
+    burchak = {0: 0, 52: 0, 57: -13, 67.5: 12, 78: -13, 88.5: 12, 96: 0, 100: 0}
+    for yon, tomon in (('ch', 'ichki'), ('ong', 'tashqi')):
+        yol = {0: buk[yon], 52: buk[yon], 57: choz[yon], 67.5: buk[yon], 78: choz[yon], 88.5: buk[yon], 96: buk[yon], 100: buk[yon]}
+        ba.oyoq(yon, choz[yon], yol, tomon=tomon)
+    zanjir = ''.join(f'<path d="M{px + z * 12} {py} L{px + z * 22} {AR_O}" stroke="{KULRANG}" stroke-width="2.4" stroke-dasharray="4 2"/>' for z in (-1, 1))
+    orindiq = f'<rect x="{px - 26}" y="{AR_O - 2}" width="52" height="8" rx="3" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2.2"/>'
+    ar_bola = f'<g {s.korin((48, 97), kalit=False)}>{ba.chiz()}</g>'
+    argimchoq = f'<g {s.bur(0, burchak, nuqta=AR_P)}>{zanjir}{ar_bola}{orindiq}</g>'
+    return s.svg(_quyosh(170, 36, 13, s.bur(0, {0: 0, 100: 45}, ease='linear')) + _yumshoq_toshama(14, 318)
+                 + _turnik() + _argimchoq_ramka() + soya(OX, 32) + ona.chiz() + turnik_bola + argimchoq)
