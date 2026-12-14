@@ -10,8 +10,8 @@ from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
 from .y12_24 import _sorov_belgi
-from .y24_36 import _quyosh, _mushuk_belgi, _gap, _plyus
-from .y36_48 import _qol_yoli, _koz_ostida, _sy_odamlar, _sy_stol, _zar, _raqam, _yulduz, _qc_odamlar, _qc_stol, _buvi_yuz, _bola_yuz
+from .y24_36 import _quyosh, _mushuk_belgi, _gap, _plyus, _non, _piyola
+from .y36_48 import _qol_yoli, _koz_ostida, _sy_odamlar, _sy_stol, _zar, _raqam, _yulduz, _qc_odamlar, _qc_stol, QC_STOL, _buvi_yuz, _bola_yuz
 from .y48_60 import _bola, _ortoq, _chapaklar, _ovoz, _yurish_bolak, _ona_yuz, _teng, _ikki_qatlam
 from .y60_72 import _lupa, _ruchka, _daftar, _yozuv, _oy_yarim, _yd_bet_tik, _maysa
 
@@ -995,3 +995,155 @@ def a_sakrab_sanash_3():
     ikkalasi sonni aytadi — 8, 6, 4, 2. Oxirida ona chapak chaladi."""
     s = Sahna(10)
     return s.svg(_sakrash_sahna(s, 288, -40, (8, 6, 4, 2), boshi=10))
+
+
+# ---------------- q_xato_dost: bugungi xatom — bugungi sabogʻim ----------------
+# Pufakda: xato (rasm) → saboq (chiroq). Saboqning oʻzi chizilmaydi: chiroq — «bir narsa oʻrgandim».
+
+def _chiroq(k=1.0, style=''):
+    """Yonib turgan chiroq (lampochka): (0, 0) — shishasining markazi."""
+    nur = ''.join(f'<path d="M{9.5 * math.cos(math.radians(u)):.1f} {9.5 * math.sin(math.radians(u)) - 2:.1f} '
+                  f'L{13.5 * math.cos(math.radians(u)):.1f} {13.5 * math.sin(math.radians(u)) - 2:.1f}" stroke="{SIYOH}" stroke-width="1.8" stroke-linecap="round"/>'
+                  for u in (-160, -125, -90, -55, -20))
+    return (f'<g transform="scale({k})"><g {style}>{nur}</g>'
+            f'<path d="M-3.4 5 Q-3.6 2.6 -5 1 A7 7 0 1 1 5 1 Q3.6 2.6 3.4 5 Z" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<path d="M-2.6 -2 Q-3 -5 -0.6 -6" fill="none" stroke="{OQ}" stroke-width="1.4" stroke-linecap="round"/>'
+            f'<rect x="-3.6" y="5" width="7.2" height="5" rx="1.4" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="1.6"/>'
+            f'<path d="M-3.6 7.5 H3.6" stroke="{SIYOH}" stroke-width="1"/></g>')
+
+
+def _strelka_kichik(k=1.0):
+    return (f'<path d="M-7 0 H6 M1.5 -4.5 L6.5 0 L1.5 4.5" fill="none" stroke="{SIYOH}" stroke-width="{2.4 * k:.1f}" '
+            f'stroke-linecap="round" stroke-linejoin="round" transform="scale({k})"/>')
+
+
+def _kuygan_qozon(k=1.0):
+    """Xato: kuyib ketgan qozon — tepasida qora tutun."""
+    tutun = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{SIYOH}" opacity="0.8"/>' for x, y, r in ((-4, -11, 4.2), (2, -15, 4.6), (6, -9, 3.6), (-1, -19, 3.2)))
+    return (f'<g transform="scale({k})">{tutun}'
+            f'<path d="M-12 -4 H12 Q12 8 0 8 Q-12 8 -12 -4 Z" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="M-12 -4 H-15 M12 -4 H15" stroke="{SIYOH}" stroke-width="2.4" stroke-linecap="round"/>'
+            f'<path d="M-13 -5 H13" stroke="{SIYOH}" stroke-width="2.6" stroke-linecap="round"/></g>')
+
+
+def _tokilgan_stakan(k=1.0):
+    """Xato: agʻdarilib ketgan krujka va toʻkilgan suv (koʻlmak, tomchilar)."""
+    tomchi = ''.join(f'<path d="M{x} {y - 3} Q{x + 2.2} {y} {x} {y + 1.6} Q{x - 2.2} {y} {x} {y - 3} Z" fill="{AQL}" stroke="{SIYOH}" stroke-width="1"/>'
+                     for x, y in ((14, -5), (19, -1)))
+    return (f'<g transform="scale({k}) translate(-4 0)"><path d="M0 8 Q-3 4 5 3 Q16 1 22 5 Q26 9 15 10 Q6 11 0 8 Z" fill="{AQL}" opacity="0.85" stroke="{SIYOH}" stroke-width="1.3"/>'
+            f'<g transform="translate(-14 6) rotate(90)">{stakan(0, 0, 18, rang=QALB, ich=AQL)}</g>{tomchi}</g>')
+
+
+def _xato_saboq(s, xato, a, k=1.0, kalit=True, oraliq=24):
+    """Pufak ichi: xato → chiroq; a dan boshlab birma-bir chiqadi."""
+    yiltir = s.harakat(T('scale(1)'), {0: T('scale(1)'), a + 14: T('scale(1)'), a + 17: T('scale(1.25)'), a + 20: T('scale(1)'), 100: T('scale(1)')}, nuqta=(0, -2))
+    return _gap(f'<g {s.pop(a, 99.98, kalit=kalit)}>{xato}</g>', f'<g {s.pop(a + 7, 99.98, kalit=kalit)}>{_strelka_kichik(k)}</g>',
+                f'<g {s.pop(a + 10, 99.98, kalit=kalit)}>{_chiroq(k * 1.15, style=yiltir)}</g>', oraliq=oraliq)
+
+
+def _kechki_stol(x0=122, x1=206):
+    """Kechki ovqat: stol ustida ikki tarelka (ovqat bilan), non, piyolalar."""
+    tarelka = lambda x, y: (f'<ellipse cx="{x}" cy="{y + 3}" rx="22" ry="7.5" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.2"/>'
+                            f'<ellipse cx="{x}" cy="{y + 1}" rx="12" ry="4" fill="{TANA}" stroke="{SIYOH}" stroke-width="1.4"/>'
+                            f'<path d="M{x - 6} {y} q3 -3 6 0 q3 -3 6 0" fill="none" stroke="{MUHIT}" stroke-width="2" stroke-linecap="round"/>')
+    return (tarelka(x0, 226) + tarelka(x1, 226) + _non((x0 + x1) / 2, 218, 15)
+            + _piyola(x0 - 30, 250, 22) + _piyola(x1 + 30, 250, 22))
+
+
+@sahna('q_xato_dost', 1)
+def q_xato_dost_1():
+    """Kechki ovqat (derazada oy): navbat bilan har kim bugungi bitta xatosini va sabogʻini aytadi. Avval ona —
+    pufagida kuyib ketgan qozon → chiroq. Bola tinglaydi. Soʻng bola — toʻkilgan stakan → chiroq. Ona bosh
+    irgʻab tinglaydi; ikkalasi jilmayadi."""
+    s = Sahna(14)
+    ona, bola = _sy_odamlar(s, BX=264, OX=56)
+    ona.qol('ong', _koz_ostida(ona, 'ong', (90, 226)), tomon='past')
+    ona.qara(8, 2, yol={0: (8, 2), 100: (8, 2)}).kul(0, 4, 82, 99).gapir(6, 32, qadam=4, kalit=False).qis(40)
+    ona.bosh(0, {0: 0, 66: 0, 69: 5, 72: -1, 75: 5, 78: 0, 100: 0})
+    bola.qol('ch', _koz_ostida(bola, 'ch', (240, 226)), tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (298, 218)))
+    bola.qara(-9, 2).kul(0, 4, 82, 99).gapir(46, 72, qadam=4, kalit=False).qis(20)
+    bola.bosh(0, {0: 0, 28: 0, 31: -5, 34: 0, 100: 0})
+    o_puf = pufak(120, 30, 100, 42, dum=(-46, 40), ich=_xato_saboq(s, _kuygan_qozon(1.0), 6), style=s.mayin((4, 99.98), otish=3))
+    b_puf = pufak(240, 30, 100, 42, dum=(22, 42), ich=_xato_saboq(s, _tokilgan_stakan(1.0), 46), style=s.mayin((44, 99.98), otish=3))
+    return s.svg(_kechki_deraza(144, 108, 40, 36) + ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol() + _kechki_stol()
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong') + o_puf + b_puf
+                 + yurak(166, 86, 0.7, s.suz(84, 98, dy=-12, kalit=False)))
+
+
+def _nuqtalar(s, a, oraliq=9, r=3.2, kalit=True):
+    """Pufak ichida uchta nuqta (oʻylayapti): a, a+4, a+8 da birma-bir."""
+    return ''.join(f'<circle cx="{(i - 1) * oraliq}" cy="0" r="{r}" fill="{SIYOH}" {s.mayin((a + i * 4, 99.98), kalit=kalit, otish=2)}/>' for i in range(3))
+
+
+@sahna('q_xato_dost', 2)
+def q_xato_dost_2():
+    """Avval ona aytadi — namuna: qoʻlini koʻksiga qoʻyib, oʻz xatosini va sabogʻini aytadi (pufakda kuygan
+    qozon → chiroq). Bola diqqat bilan tinglaydi. Soʻng ona kaftini bolaga ochib navbat beradi; bola qoʻlini
+    iyagiga qoʻyib oʻylaydi (pufagida uch nuqta)."""
+    s = Sahna(13)
+    ona, bola = _qc_odamlar(s, BX=252, OX=58)
+    kok = ona.sahnaga(-3, -80)
+    dam_o, navbat = (128, 266), (178, 226)
+    _qol_yoli(ona, 'ong', kok, {0: dam_o, 2: dam_o, 7: kok, 36: kok, 41: dam_o, 46: dam_o, 52: navbat, 64: navbat, 70: dam_o, 100: dam_o}, tomon='past')
+    ona.qara(8, 3, yol={0: (8, 3), 100: (8, 3)}).kul(0, 4, 70, 99).gapir(8, 34, qadam=4).qis(44)
+    ona.bosh(0, {0: 0, 6: 0, 10: 5, 34: 5, 38: 0, 50: 0, 54: 4, 64: 4, 68: 0, 100: 0})
+    dam_b = (214, 266)
+    b_yol = {p: _koz_ostida(bola, 'ch', v) for p, v in {0: dam_b, 56: dam_b, 100: dam_b}.items()}
+    b_yol.update({60: (-5, -101), 84: (-5, -101), 88: b_yol[0]})
+    bola.qol('ch', b_yol[0], b_yol, tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (300, 266)), tomon='past')
+    bola.qara(-9, 1, yol={0: (-9, 1), 58: (-9, 1), 61: (-4, -8), 84: (-4, -8), 88: (-9, 1), 100: (-9, 1)}).qis(26)
+    bola.qatlam('ogiz_mmm', (60, 84), kalit=False).qatlam('qosh_baland', (8, 34), kalit=True).kul(88, 99, kalit=False)
+    o_puf = pufak(132, 44, 104, 46, dum=(-30, 40), ich=_xato_saboq(s, _kuygan_qozon(1.05), 8), style=s.mayin((6, 99.98), otish=3))
+    b_puf = (pufak(250, 50, 62, 36, dum=(14, 34), ich=_nuqtalar(s, 60, kalit=False), style=s.mayin((58, 92), kalit=False, otish=3)))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol()
+                 + f'<g transform="translate(166 {QC_STOL}) scale(1.3)"><g transform="translate(-166 -226)">{_non(166, 222, 15)}</g></g>'
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong') + o_puf + b_puf)
+
+
+def _har_xil_paypoq(k=1.0):
+    """Kulgili xato: ikki oyoqqa ikki xil paypoq (biri qizil, biri yoʻl-yoʻl koʻk)."""
+    yol = ''.join(f'<path d="M-5.6 {y} H5.6" stroke="{OQ}" stroke-width="1.8"/>' for y in (-7, -2, 3))
+    return (f'<g transform="scale({k})"><g transform="translate(-10 0) scale(0.6)">{paypoq(0, 0, 1.0, rang=ANOR)}</g>'
+            f'<g transform="translate(9 0) scale(0.6)">{paypoq(0, 0, 1.0, rang=AQL)}{yol}</g></g>')
+
+
+def _masxara_taqiq(s, x, y, style=''):
+    """«Masxara emas»: tilini chiqarib, barmogʻi bilan koʻrsatib kulayotgan yuz — ustidan taqiq belgisi."""
+    yuz = (f'<circle r="15" fill="{TERI}" stroke="{SIYOH}" stroke-width="2"/>'
+           f'<path d="M-15 -2 Q-16 -17 0 -17 Q16 -17 15 -2 Q11 -9 0 -11 Q-11 -9 -15 -2 Z" fill="{SIYOH}"/>'
+           f'<path d="M-8 -1 L-4 1 L-8 3 M8 -1 L4 1 L8 3" fill="none" stroke="{SIYOH}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+           f'<path d="M-7 6 Q0 9 7 6" fill="none" stroke="{SIYOH}" stroke-width="1.8" stroke-linecap="round"/>'
+           f'<path d="M-3.4 7.4 Q-3.6 14 0 14 Q3.6 14 3.4 7.4 Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="1.5" stroke-linejoin="round"/>')
+    barmoq = (f'<g transform="translate(17 12)"><rect x="0" y="-2.6" width="13" height="5.2" rx="2.6" fill="{TERI}" stroke="{SIYOH}" stroke-width="1.6"/>'
+              f'<rect x="-6" y="-5" width="10" height="10" rx="4" fill="{TERI}" stroke="{SIYOH}" stroke-width="1.6"/></g>')
+    return (f'<g transform="translate({x} {y})"><g {style}><circle r="33" fill="{OQ}"/>'
+            f'<g transform="translate(-6 -2)">{yuz}{barmoq}</g>{taqiq(0, 0, 32)}</g></g>')
+
+
+@sahna('q_xato_dost', 3)
+def q_xato_dost_3():
+    """Kulgi bilan, masxara emas: bola kulgili xatosini aytadi — pufagida ikki xil paypoq → chiroq. Ona bilan
+    birga maza qilib kulishadi (boshlari chayqaladi, kulgi yoylari, yurakchalar). Tepada belgi: birovni
+    barmoq bilan koʻrsatib kulish — mumkin emas."""
+    s = Sahna(13)
+    ona, bola = _qc_odamlar(s, BX=252, OX=58)
+    ona.qol('ong', _koz_ostida(ona, 'ong', (128, 266)), tomon='past')
+    bola.qol('ch', _koz_ostida(bola, 'ch', (214, 266)), tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (300, 266)), tomon='past')
+    ona.qara(8, 2).kul(0, 4, 32, 99).qatlam('ogiz_ochiq', (32, 60), kalit=True).qis(16)
+    bola.qara(-8, 1).gapir(6, 28, qadam=4, kalit=False).kul(32, 99).qatlam('ogiz_ochiq', (32, 60), kalit=True)
+    chay = {0: 0, 32: 0, 36: -6, 40: 3, 44: -6, 48: 3, 52: -5, 56: 2, 60: 0, 100: 0}
+    ona.bosh(0, {k_: v for k_, v in chay.items()})
+    bola.bosh(0, {k_: -v for k_, v in chay.items()})
+    o_sakra = s.sakra(34, 42, 50, dy=-3, eni=4)
+    b_sakra = s.sakra(36, 44, 52, dy=-3, eni=4)
+    kulgi = lambda x, y, yon, a: ''.join(f'<path d="M{x + yon * j * 6} {y - 9 - j * 2} Q{x + yon * (j * 6 + 5)} {y} {x + yon * j * 6} {y + 9 + j * 2}" fill="none" '
+                                         f'stroke="{SIYOH}" stroke-width="2.2" stroke-linecap="round" {s.mayin((a + j * 1.5, 62), kalit=False, otish=3)}/>' for j in range(3))
+    b_puf = pufak(244, 42, 100, 44, dum=(18, 42), ich=_xato_saboq(s, _har_xil_paypoq(1.0), 6), style=s.mayin((4, 99.98), otish=3))
+    belgi = _masxara_taqiq(s, 142, 50, style=s.pop(64, 99.98))
+    yuraklar = (yurak(150, 150, 0.8, s.suz(60, 84, dy=-16, kalit=False)) + yurak(182, 136, 0.6, s.suz(66, 90, dy=-14, kalit=False)))
+    return s.svg(f'<g {o_sakra}>{ona.chiz(qolsiz=("ong",))}</g>' + f'<g {b_sakra}>{bola.chiz(qolsiz=("ch", "ong"))}</g>' + _qc_stol()
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong')
+                 + kulgi(14, 118, -1, 34) + kulgi(318, 140, 1, 36) + b_puf + belgi + yuraklar)
