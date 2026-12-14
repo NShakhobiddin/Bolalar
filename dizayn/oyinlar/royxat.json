@@ -20,6 +20,12 @@
   "a_chapak-3",
   "a_chapak-4"
  ],
+ "a_dialog": [
+  "a_dialog-1",
+  "a_dialog-2",
+  "a_dialog-3",
+  "a_dialog-4"
+ ],
  "a_goyo": [
   "a_goyo-1",
   "a_goyo-2",
@@ -168,6 +174,12 @@
   "q_kozgu-1",
   "q_kozgu-2",
   "q_kozgu-3"
+ ],
+ "q_maxsus_vaqt": [
+  "q_maxsus_vaqt-1",
+  "q_maxsus_vaqt-2",
+  "q_maxsus_vaqt-3",
+  "q_maxsus_vaqt-4"
  ],
  "q_mehr": [
   "q_mehr-1",
