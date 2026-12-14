@@ -206,6 +206,11 @@
   "q_mehr-2",
   "q_mehr-3"
  ],
+ "q_nafas": [
+  "q_nafas-1",
+  "q_nafas-2",
+  "q_nafas-3"
+ ],
  "q_nomla": [
   "q_nomla-1",
   "q_nomla-2",
@@ -250,6 +255,11 @@
   "t_ortimdan-1",
   "t_ortimdan-2",
   "t_ortimdan-3"
+ ],
+ "t_plastilin": [
+  "t_plastilin-1",
+  "t_plastilin-2",
+  "t_plastilin-3"
  ],
  "t_pol": [
   "t_pol-1",
