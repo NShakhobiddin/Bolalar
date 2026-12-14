@@ -9,7 +9,7 @@ from ..joylashuv import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
-from .y12_24 import _strelka, _sorov_belgi, _nigoh, _chizish, _mum, _doira_nuqtalar
+from .y12_24 import _strelka, _sorov_belgi, _nigoh, _chizish, _mum, _doira_nuqtalar, _egik, _toy_yol
 from .y24_36 import _yetkaz, _gap, _olma, _quyosh, _plyus, _sabzi, _mushuk_belgi
 from .y36_48 import (QC_STOL, _qc_odamlar, _qc_stol, _bola_yuz, _ota_yuz, _buvi_yuz, _surat, _barmoqlar, _lavha, _belgi_tasdiq, _almash_belgi,
                      _qol_yoli, _koz_ostida, _yulduz, _RAQAM_YOL, _raqam, _tanga, _siyrak, _mini_odamcha, _choynak, _tezlik, _tor)
@@ -1600,3 +1600,175 @@ def q_kutish_3():
     return s.svg(ona.chiz() + bola.chiz() + _qc_stol() + kichik + katta + p1 + p2 + yulduz + notalar
                  + kutish(s, 298, 100, 64, 80)
                  + chaqna(s, [(QK_BX - 46, 118, 0.7), (QK_BX + 46, 110, 0.7)], 86, 100))
+
+
+# ---------------- j_kozbog: Koʻz bogʻlash ----------------
+# Koʻzi bogʻlangan bola (roʻmol — qizil tasma, bosh bilan birga). Qolganlar chapak chalib chaqiradi.
+
+def _koz_boglam(odam, rang=ANOR):
+    """Koʻz bogʻlami (bosh koordinatasida): koʻzlar ustidan tasma, chap yonida tugun va ikki uchi."""
+    cx, cy, rx, ry = odam.BOSH
+    y = odam.YUZ[1]
+    w = rx + 1.6
+    sw = KONTUR / odam.sk * 0.85
+    return (f'<path d="M{-w} {y - 6.5} Q0 {y - 10.5} {w} {y - 6.5} L{w} {y + 5.5} Q0 {y + 1.5} {-w} {y + 5.5} Z" fill="{rang}" stroke="{SIYOH}" '
+            f'stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M{-w - 1} {y + 1} Q{-w - 9} {y + 6} {-w - 8} {y + 15} L{-w - 4} {y + 13} Q{-w - 4} {y + 6} {-w + 1} {y + 3} Z" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<path d="M{-w - 1} {y} Q{-w - 12} {y - 1} {-w - 14} {y + 8} L{-w - 10} {y + 9} Q{-w - 9} {y + 3} {-w + 1} {y + 2} Z" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<circle cx="{-w}" cy="{y}" r="3.6" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>')
+
+
+def _ovoz(s, x, y, yon, vaqtlar, kalit=False):
+    """Chapak ovozi: har chapakda uchta yoy yon tomonga (yon: -1 chapga, 1 oʻngga) taraladi."""
+    nat = ''
+    for i, t in enumerate(vaqtlar):
+        for j in range(3):
+            r = 7 + j * 6
+            d = f'M{x + yon * r * 0.5:.1f} {y - r:.1f} Q{x + yon * r * 1.2:.1f} {y} {x + yon * r * 0.5:.1f} {y + r:.1f}'
+            k_ = kalit and i == len(vaqtlar) - 1
+            nat += (f'<path d="{d}" fill="none" stroke="{SIYOH}" stroke-width="2.2" stroke-linecap="round" '
+                    f'{s.mayin((t + j * 1.2, t + j * 1.2 + 9), kalit=k_, otish=3)}/>')
+    return nat
+
+
+KB_OX, KB_BX, KB_QX = 58, 160, 276
+
+
+def _kb_qiz(s, x=KB_QX):
+    return _ortoq(s, x)
+
+
+@sahna('j_kozbog', 1)
+def j_kozbog_1():
+    """Ona bolaning koʻzini roʻmol bilan bogʻlaydi (tasma koʻz ustida, tugun yonida). Soʻng qiz va ona navbat bilan
+    chapak chalib chaqiradi — chapakdan ovoz yoylari taraladi; koʻzi bogʻlangan bola boshini ovoz tomonga buradi."""
+    s = Sahna(13)
+    ona = Ona(s, KB_OX, k=1.0)
+    bola = _bola(s, KB_BX)
+    qiz = _kb_qiz(s)
+    hx, hy = bola.sahnaga(bola.BOSH[0] - bola.BOSH[2] - 2, bola.YUZ[1])        # tugun joyi (bola boshi chap yonida)
+    e = lambda v: _koz_ostida(ona, 'ong', v)
+    tug = {4: 'dam', 9: e((hx - 4, hy + 2)), 12: e((hx - 2, hy - 2)), 15: e((hx - 4, hy + 3)), 18: e((hx - 2, hy - 1)), 23: 'dam'}
+    vq1, vo, vq2 = _chapak_vaqt(30, 42, 3), _chapak_vaqt(50, 62, 3), _chapak_vaqt(72, 84, 3)
+    _chapaklar(ona, ((50, 62, 3),), y=-78, keng=20, kalit='dam', ust={'ong': tug})
+    _chapaklar(qiz, ((30, 42, 3), (72, 84, 3)), y=-84, keng=15, kalit='birga')
+    rom = ona.kaftda('ong', f'<g {s.korin((0, 12), kalit=False)}><rect x="-12" y="-4" width="24" height="8" rx="3" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2"/></g>')
+    bola.bosh_ust(_koz_boglam(bola), s.harakat(O(1), {0: O(0), 12: O(0), 13: O(1), 100: O(1)}, ease='linear'))
+    bola.bosh(0, {0: 0, 28: 0, 32: 9, 44: 9, 48: 0, 50: -9, 64: -9, 68: 0, 72: 9, 86: 9, 90: 0, 100: 0}).qatlam('ogiz_o', (30, 44), (50, 64), (72, 86), kalit=False)
+    bola.kul(0, 99)
+    bola.qol('ch', 'dam', {0: 'dam', 24: 'dam', 30: (-34, -62), 92: (-34, -62), 96: 'dam', 100: 'dam'})
+    bola.qol('ong', 'dam', {0: 'dam', 24: 'dam', 30: (34, -62), 92: (34, -62), 96: 'dam', 100: 'dam'})
+    ona.qara(6, -2).kul(0, 99).gapir(50, 62, qadam=4, kalit=False)
+    qiz.qara(-6, 0).kul(0, 99).gapir(30, 42, qadam=4, kalit=False).gapir(72, 84, qadam=4, kalit=False)
+    qx, qy = qiz.sahnaga(0, -84)
+    ox, oy = ona.sahnaga(0, -78)
+    return s.svg(soya(KB_OX, 52) + ona.chiz(qolsiz=('ong',)) + soya(KB_BX, 26) + bola.chiz() + ona.qol_svg('ong') + rom
+                 + soya(KB_QX, 26) + qiz.chiz()
+                 + _ovoz(s, qx - 26, qy - 4, -1, vq1 + vq2, kalit=True) + _ovoz(s, ox + 28, oy - 4, 1, vo)
+                 + _qarsak(s, qiz, vq1 + vq2, y=-84, kalit=True) + _qarsak(s, ona, vo))
+
+
+def _yurish_bolak(s, bola, bolaklar, kalit_dx=0.0):
+    """Bir necha yurish boʻlagi: bolaklar [(a, b, dx, qadam)] — har boʻlakda dx ga yuradi, orada turadi.
+    Tashqi guruh uslubini qaytaradi (bola shu guruh ichida chiziladi)."""
+    yol, ch, ong, chay = {0: (0, 0)}, {0: T('none')}, {0: T('none')}, {0: 0}
+    x0 = 0
+    for a, b, dx, qadam in bolaklar:
+        d = (b - a) / qadam
+        yol[a], ch[a], ong[a], chay[a] = (x0, 0), T('none'), T('none'), 0
+        for i in range(qadam):
+            t = a + d * i
+            oyoq, boshqa = (ch, ong) if i % 2 == 0 else (ong, ch)
+            oyoq[t + d * 0.5] = T(f'translate({n(dx / qadam * 0.25)}px,-6px)')
+            oyoq[t + d] = boshqa[t + d * 0.5] = boshqa[t + d] = T('none')
+            yol[t + d * 0.5] = (x0 + dx * (i + 0.5) / qadam, -2)
+            yol[t + d] = (x0 + dx * (i + 1) / qadam, 0)
+            chay[t + d * 0.5] = 3 if i % 2 == 0 else -3
+            chay[t + d] = 0
+        x0 += dx
+    ch[100] = ong[100] = T('none')
+    yol[100], chay[100] = (x0, 0), 0
+    bola.qism('oyoq_ch', s.harakat(T('none'), ch, ease='ease-in-out'))
+    bola.qism('oyoq_ong', s.harakat(T('none'), ong, ease='ease-in-out'))
+    bola.qism('tana', s.bur(0, chay, nuqta=(0, -30)))
+    return s.sur((kalit_dx, 0), yol, ease='linear')
+
+
+@sahna('j_kozbog', 2)
+def j_kozbog_2():
+    """Ovozga qarab topish: qiz chapak chalib chaqiradi, koʻzi bogʻlangan bola qoʻllarini oldinga choʻzib, ovoz
+    tomonga ehtiyotkor qadamlar bilan yuradi. Har chapakdan keyin yana bir oz yuradi. Oxirida qoʻli qizning
+    yelkasiga tegadi — topdi! Ikkalasi kuladi, ona chetda tabassum bilan kuzatadi."""
+    s = Sahna(14)
+    X0 = 118
+    ona = Ona(s, 40, k=0.92).qara(6, 0).kul(0, 99).gapir(84, 94, qadam=4, kalit=False)
+    bola = _bola(s, X0)
+    qiz = _kb_qiz(s)
+    bolak = [(14, 32, 52, 4), (46, 64, 52, 4)]
+    yur = _yurish_bolak(s, bola, bolak, kalit_dx=52)
+    vq = _chapak_vaqt(2, 12, 3) + _chapak_vaqt(34, 44, 3)
+    _chapaklar(qiz, ((2, 12, 3), (34, 44, 3)), y=-84, keng=15, kalit='birga',
+               ust={'ch': {72: 'dam', 100: 'dam'}})
+    bola.bosh_ust(_koz_boglam(bola))
+    bola.bosh(5, {0: 0, 3: 8, 14: 8, 30: 3, 35: 8, 46: 8, 64: 3, 100: 3})
+    yelka = qiz.sahnaga(-17, -88)
+    BX1 = X0 + 104
+    tegi = (yelka[0] - BX1 - 4, yelka[1] - YER + 2)                     # bola koordinatasida (yurgandan keyin)
+    bola.qol('ch', (-34, -62), {0: 'dam', 10: 'dam', 14: (-34, -62), 92: (-34, -62), 96: 'dam', 100: 'dam'})
+    bola.qol('ong', (34, -62), {0: 'dam', 10: 'dam', 14: (34, -62), 66: (34, -62), 72: tegi, 92: tegi, 96: 'dam', 100: 'dam'}, tomon='past')
+    bola.kul(0, 99).qatlam('ogiz_o', (4, 30), (36, 66), kalit=True).ogiz((74, 92), kalit=False)
+    qiz.qara(-6, 1).kul(0, 99).gapir(2, 12, qadam=3.4, kalit=False).gapir(34, 44, qadam=3.4, kalit=False).ogiz((74, 92), kalit=False)
+    qiz.bosh(0, {0: 0, 74: 0, 78: -6, 84: 4, 90: 0, 100: 0})
+    qx, qy = qiz.sahnaga(0, -84)
+    return s.svg(soya(40, 48) + ona.chiz() + f'<g {yur}>{soya(X0, 26)}{bola.chiz()}</g>' + soya(KB_QX, 26) + qiz.chiz()
+                 + _ovoz(s, qx - 26, qy - 4, -1, vq, kalit=True) + _qarsak(s, qiz, vq, y=-84)
+                 + chaqna(s, [(yelka[0] - 6, yelka[1] - 36, 0.8), (yelka[0] + 40, yelka[1] - 60, 0.7)], 72, 92))
+
+
+def _zina_belgi(k=1.0):
+    """Pufak uchun: zina (yon tomondan)."""
+    return (f'<g transform="scale({k})"><path d="M-16 13 V5 H-8 V-3 H0 V-11 H8 V-19 H16 V13 Z" fill="{TANA}" stroke="{SIYOH}" '
+            f'stroke-width="2" stroke-linejoin="round"/></g>')
+
+
+def _burchak_belgi(k=1.0):
+    """Pufak uchun: stol — oʻtkir burchagi qizil uchqun bilan belgilangan."""
+    return (f'<g transform="scale({k})"><rect x="-17" y="-6" width="30" height="6" rx="1" fill="{TANA}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<rect x="-14" y="0" width="5" height="15" fill="{TANA}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<rect x="6" y="0" width="5" height="15" fill="{TANA}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<path d="M15 -9 L19 -13 M16 -4 L21 -4 M15 1 L19 5" stroke="{ANOR}" stroke-width="2" stroke-linecap="round"/></g>')
+
+
+@sahna('j_kozbog', 3)
+def j_kozbog_3():
+    """Oʻyindan oldin joy tayyorlanadi: ona aytadi — pufakda zina va oʻtkir burchakli stol, yonida qizil xoch («bunday
+    joyda emas»). Soʻng egilib, poldagi toʻp va kubikni savatga soladi. Pol boʻshaydi: oʻyin maydoni (punktir)
+    va yashil belgi chiqadi. Bolalar tayyor: bolaning qoʻlida roʻmol."""
+    s = Sahna(14)
+    OX, SX = 54, 172
+    ona = Ona(s, OX, k=1.0).kul(0, 99).gapir(4, 22, qadam=4, kalit=False)
+    EG = 20
+    TOP_, KUB = (126, YER - 12), (148, YER)
+    ust = (SX - 4, 206)
+    ona.egil(0, {0: 0, 34: 0, 40: EG, 72: EG, 78: 0, 100: 0})
+    g = lambda X, Y: _egik(ona, X, Y - 12, EG)
+    ona.qol('ong', 'dam', {0: 'dam', 36: 'dam', 42: g(*TOP_), 46: g(*TOP_), 52: g(*ust), 55: g(*ust), 60: g(KUB[0], KUB[1] - 14),
+                           64: g(KUB[0], KUB[1] - 14), 70: g(*ust), 73: g(*ust), 78: 'dam', 100: 'dam'})
+    ona.qara(6, 1, yol={0: (6, 0), 34: (6, 0), 40: (5, 6), 74: (5, 6), 80: (7, 0), 100: (7, 0)})
+    bola = _bola(s, 230).qara(-6, 0).kul(0, 99)
+    qiz = _kb_qiz(s, 294).qara(-6, 0).kul(0, 99)
+    bola.qol('ch', (-14, -70))
+    rom = bola.kaftda('ch', f'<g transform="rotate(-70)"><rect x="-14" y="-4" width="28" height="8" rx="3" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2"/></g>')
+    so, sold = savat(SX, YER, 52, 32)
+    ichi = (SX - 6, YER - 28)
+    top_ = _toy_yol(s, {0: TOP_, 46: TOP_, 52: ust, 55: ust, 58: ichi, 100: ichi}, top(0, 0, 12), ichi)
+    kh = (KUB[0], KUB[1] - 14)
+    kub = _toy_yol(s, {0: KUB, 64: KUB, 70: (ust[0], ust[1] + 12), 73: (ust[0], ust[1] + 12), 76: (SX + 8, YER - 16), 100: (SX + 8, YER - 16)},
+                   kubik(0, 0, 22, AQL, 'romb'), (SX + 8, YER - 16))
+    maydon = (f'<ellipse cx="258" cy="{YER + 1}" rx="64" ry="11" fill="{MUHIT_FON}" stroke="{MUHIT}" stroke-width="2.4" stroke-dasharray="7 5" '
+              f'{s.mayin((80, 99))}/>')
+    tasdiq = f'<g transform="translate(262 92)"><g {s.pop(82, 99)}>{_belgi_tasdiq(1.3)}</g></g>'
+    ich = _gap(_zina_belgi(), _burchak_belgi(), _belgi_rad(1.15), oraliq=36)
+    p1 = pufak(150, 50, 124, 56, dum=(-62, 46), ich=ich, style=s.mayin((2, 99)))
+    return s.svg(maydon + soya(OX, 52) + ona.chiz(qolsiz=('ong',)) + so + top_ + kub + sold + ona.qol_svg('ong')
+                 + soya(230, 26) + bola.chiz(qolsiz=('ch',)) + bola.qol_svg('ch') + rom + soya(294, 26) + qiz.chiz() + p1 + tasdiq)

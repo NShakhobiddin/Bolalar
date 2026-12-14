@@ -162,6 +162,11 @@ class Odam:
         self.p[nom] = style
         return self
 
+    def bosh_ust(self, svg, style=''):
+        """Bosh ustidagi qoʻshimcha (bosh koordinatasida, bosh bilan birga ogʻadi): masalan, koʻz bogʻlami."""
+        self._ust = getattr(self, '_ust', '') + (f'<g {style}>{svg}</g>' if style else svg)
+        return self
+
     def bosh(self, kalit, kadrlar=None):
         """Boshni boʻyin atrofida ogʻdirish (daraja)."""
         self.p['bosh'] = self.s.bur(kalit, kadrlar or {}, nuqta=self.BOYIN) if kadrlar else self.s.harakat(T(f'rotate({kalit}deg)'), nuqta=self.BOYIN)
@@ -293,7 +298,7 @@ class Odam:
         return (f'<g {self.p.get("bosh", "")}>{ochish}{orqa}'
                 f'<path d="{kontur_d}" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
                 f'<clipPath id="{kid}"><path d="{kontur_d}"/></clipPath>'
-                f'<g clip-path="url(#{kid})">{self._yuz()}</g>{old}{yopish}</g>')
+                f'<g clip-path="url(#{kid})">{self._yuz()}</g>{old}{getattr(self, "_ust", "")}{yopish}</g>')
 
     def _boglam(self, S, L1, L2, w, st, rang1, rang2, uchi, w2=None):
         """Ikki boʻlakli qoʻl/oyoq, osilgan holatda chiziladi. uchi: kaft/tovon SVG (oxirgi nuqtada)."""
