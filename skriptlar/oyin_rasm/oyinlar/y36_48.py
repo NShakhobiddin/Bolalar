@@ -1656,3 +1656,146 @@ def t_bogbon_3():
                  + f'<g {ochir}>{belgi}</g>' + strelka + mum + bola.qol_svg('ch')
                  + _nigoh(ona, RX, Y[3] + 4, s.mayin((4, 96)), qisqa=12)
                  + chaqna(s, [(RX + 26, Y[3] - 8, 0.8)], 84, 96))
+
+
+# ---------------- a_qofiya ----------------
+# Soʻzlar matnsiz: har soʻz — rasm; qofiya — rasm tagidagi bir xil sariq chiziqcha (oxiri bir xil eshitiladi).
+
+def _tosh_b():
+    """Tosh: yotgan notekis oval, mayda dogʻlari bilan."""
+    return (f'<path d="M-14 3 Q-15 -6 -6 -8 Q3 -11 10 -6 Q16 -1 13 5 Q8 9 -2 9 Q-12 9 -14 3 Z" fill="{KULRANG_OCH}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="M-8 -3 Q-4 -6 1 -5.5" fill="none" stroke="{OQ}" stroke-width="2" stroke-linecap="round" opacity="0.85"/>'
+            f'<circle cx="5" cy="2" r="1.3" fill="{SIYOH}" opacity="0.45"/><circle cx="-5" cy="4" r="1" fill="{SIYOH}" opacity="0.45"/>'
+            f'<circle cx="9" cy="-3" r="0.9" fill="{SIYOH}" opacity="0.45"/>')
+
+
+def _qosh_b():
+    """Koʻz va uning ustida qalin qosh."""
+    return (f'<path d="M-11 4 Q0 -5 11 4 Q0 12 -11 4 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<circle cx="0" cy="4" r="3.4" fill="{SIYOH}"/>'
+            f'<path d="M-12 -6 Q0 -15 12 -6" fill="none" stroke="{SIYOH}" stroke-width="4.4" stroke-linecap="round"/>')
+
+
+def _osh_b():
+    """Lagandagi osh: guruch, sabzi, goʻsht."""
+    return (f'<ellipse cx="0" cy="6" rx="16" ry="5" fill="{AQL}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<path d="M-12 5 Q-11 -9 0 -10 Q11 -9 12 5 Z" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="M-7 -1 l3.4 -1.2 M2 -5 l3.4 1 M-2 1.5 l3.6 0 M5 0.5 l3 -1.2" stroke="{ANOR}" stroke-width="2.2" stroke-linecap="round"/>'
+            f'<circle cx="-3" cy="-6" r="2.4" fill="{TANA}" stroke="{SIYOH}" stroke-width="1.2"/>')
+
+
+def _bemani_b(style=''):
+    """Bemaʼni soʻz: toʻqib chiqarilgan kulgili maxluqcha (pushti, uch koʻzli, moʻylovli antennali)."""
+    koz = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.4"/><circle cx="{x + 1}" cy="{y + 0.8}" r="{r * 0.45:.1f}" fill="{SIYOH}"/>'
+                  for x, y, r in ((-5, -3, 3.6), (4.5, -4, 3), (0, -9.5, 2.4)))
+    return (f'<g {style}><path d="M-5 -12 Q-9 -19 -12 -18 M5 -12 Q8 -20 12 -18" fill="none" stroke="{SIYOH}" stroke-width="1.8" stroke-linecap="round"/>'
+            f'<circle cx="-12" cy="-18" r="2.4" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.3"/><circle cx="12" cy="-18" r="2.4" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.3"/>'
+            f'<path d="M-13 8 Q-16 -6 -6 -13 Q0 -16 6 -13 Q16 -6 13 8 Q8 6 6 9 Q3 6 0 9 Q-3 6 -6 9 Q-8 6 -13 8 Z" fill="{PUSHTI}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'{koz}<path d="M-4 3 Q0 6.5 4 3" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/></g>')
+
+
+def _qofiya_iz(style=''):
+    """Qofiya belgisi: soʻz rasmi tagidagi sariq chiziqcha (hamma qofiyadosh soʻzda bir xil)."""
+    return f'<g transform="translate(0 17)"><g {style}><rect x="-9" y="-2.5" width="18" height="5" rx="2.5" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.6"/></g></g>'
+
+
+def _soz(rasm, iz_style=''):
+    return rasm + _qofiya_iz(iz_style)
+
+
+QF_OX, QF_BX = 80, 238
+QF_ONA_P, QF_BOLA_P = (124, 52), (252, 58)
+
+
+@sahna('a_qofiya', 1)
+def a_qofiya_1():
+    """Ona «tosh» deydi (pufakda tosh). Bola oʻxshash soʻzlarni birin-ketin aytadi: bosh (boshiga tegadi),
+    qosh (qoshini koʻtarib, unga ishora qiladi), osh (qornini silab, labini yalaydi). Har soʻz pufakka qoʻshiladi,
+    hammasining tagida bir xil sariq qofiya belgisi. Ona har javobga bosh irgʻaydi, oxirida qarsak chaladi."""
+    s = Sahna(13)
+    ona = Ona(s, QF_OX, k=1.0).qara(5, 1).kul(0, 99).gapir(4, 14, qadam=4, kalit=False)
+    ona.bosh(0, {0: 0, 34: 0, 37: 5, 40: 0, 56: 0, 59: 5, 62: 0, 78: 0, 81: 5, 84: 0, 100: 0})
+    chapak(ona, 86, 96, marta=2, y=-84)
+    bola = _bola(s, QF_BX).qara(-5, 1).kul(0, 99).qis(16)
+    bola.gapir(22, 30, qadam=4, kalit=False).gapir(44, 52, qadam=4, kalit=False).gapir(66, 74, qadam=4, kalit=False)
+    bola.qatlam('qosh_baland', (44, 60), kalit=False).qatlam('ogiz_til', (76, 88), kalit=False)
+    bosh = _yetkaz(bola, 'ch', (-27, -124))
+    qosh = _yetkaz(bola, 'ch', (-21, -133))
+    qorin_ch, qorin_ong = (-7, -60), (8, -64)
+    bola.qol('ch', 'dam', {0: 'dam', 20: 'dam', 25: bosh, 28: (bosh[0] + 1, bosh[1] - 3), 31: bosh, 36: bosh, 40: 'dam', 42: 'dam',
+                           47: qosh, 58: qosh, 62: 'dam', 64: 'dam', 69: qorin_ch, 73: (qorin_ch[0] + 4, qorin_ch[1] - 2),
+                           77: qorin_ch, 81: (qorin_ch[0] + 4, qorin_ch[1] - 2), 86: qorin_ch, 90: 'dam', 100: 'dam'})
+    bola.qol('ong', 'dam', {0: 'dam', 64: 'dam', 69: qorin_ong, 73: (qorin_ong[0] - 4, qorin_ong[1] + 2), 77: qorin_ong,
+                            81: (qorin_ong[0] - 4, qorin_ong[1] + 2), 86: qorin_ong, 90: 'dam', 100: 'dam'})
+    javob = _gap(*(f'<g {s.pop(a, 97)}>{_soz(r)}</g>' for r, a in ((_bola_yuz(0.95), 22), (_qosh_b(), 44), (_osh_b(), 66))), oraliq=36)
+    return s.svg(soya(QF_OX, 52) + ona.chiz() + soya(QF_BX, 24) + bola.chiz()
+                 + pufak(*QF_ONA_P, 64, 58, dum=(-30, 50), ich=f'<g transform="translate(0 -6)">{_soz(_tosh_b())}</g>', style=s.mayin((2, 97)))
+                 + pufak(*QF_BOLA_P, 120, 58, dum=(-14, 50), ich=f'<g transform="translate(0 -6)">{javob}</g>', style=s.mayin((18, 97)))
+                 + chaqna(s, [(296, 26, 0.7)], 86, 97))
+
+
+@sahna('a_qofiya', 2)
+def a_qofiya_2():
+    """Bola toʻqib chiqarilgan «gosh» deydi (pufakda kulgili maxluqcha). Ikkovi kulishadi. Keyin toshning va
+    maxluqchaning sariq qofiya belgilari birga yalt etadi: kulgili, lekin qofiya. Ona qarsak chaladi."""
+    s = Sahna(11)
+    ona = Ona(s, QF_OX, k=1.0).qara(5, 1).kul(0, 99).gapir(2, 10, qadam=4, kalit=False).qatlam('ogiz_ochiq', (28, 52))
+    chapak(ona, 70, 86, marta=3, y=-84)
+    bola = _bola(s, QF_BX).qara(-5, 1).kul(0, 99).gapir(14, 22, qadam=4, kalit=False).qatlam('ogiz_ochiq', (28, 52))
+    qah = s.sakra(30, 36, 42, 48, dy=-3, eni=4)
+    qah2 = s.sakra(31, 37, 43, 49, dy=-4, eni=4)
+    bola.qol('ch', 'dam', {0: 'dam', 28: 'dam', 32: (-10, -66), 48: (-10, -66), 52: 'dam', 100: 'dam'})
+    yalt = s.harakat(T('scale(1)'), {0: T('scale(1)'), 56: T('scale(1)'), 59: T('scale(1.5)'), 62: T('scale(1)'),
+                                     65: T('scale(1.5)'), 68: T('scale(1)'), 100: T('scale(1)')})
+    lip = s.bur(0, {0: 0, 18: 0, 22: -10, 26: 8, 30: -8, 34: 6, 38: 0, 100: 0}, nuqta=(0, 8))
+    p_ona = pufak(*QF_ONA_P, 64, 58, dum=(-30, 50), ich=f'<g transform="translate(0 -6)">{_tosh_b()}{_qofiya_iz(yalt)}</g>', style=s.mayin((0.5, 97)))
+    p_bola = pufak(*QF_BOLA_P, 64, 58, dum=(-14, 50), ich=f'<g transform="translate(0 -6)">{_bemani_b(lip)}{_qofiya_iz(yalt)}</g>',
+                   style=s.mayin((12, 97)))
+    return s.svg(soya(QF_OX, 52) + f'<g {qah}>{ona.chiz()}</g>' + soya(QF_BX, 24) + f'<g {qah2}>{bola.chiz()}</g>'
+                 + p_ona + p_bola
+                 + chaqna(s, [(QF_ONA_P[0] + 22, QF_ONA_P[1] + 18, 0.6), (QF_BOLA_P[0] + 22, QF_BOLA_P[1] + 18, 0.6)], 56, 72)
+                 + chaqna(s, [(296, 30, 0.7)], 74, 92))
+
+
+def _satr(soni=3, x0=-44):
+    """Sheʼr satri oʻrnida: qisqa yumaloq chiziqchalar (soʻzlar), matnsiz."""
+    return ''.join(f'<rect x="{x0 + i * 15}" y="-2.5" width="11" height="5" rx="2.5" fill="{KULRANG_OCH}" stroke="{SIYOH}" stroke-width="1.2"/>' for i in range(soni))
+
+
+@sahna('a_qofiya', 3)
+def a_qofiya_3():
+    """Qofiyali qisqa sheʼr: ona ritmda qarsak chalib aytadi (pufakda ikki satr: birinchisi «tosh» bilan tugaydi,
+    ikkinchisining oxiri — boʻsh katak va soʻroq). Ona toʻxtab, qoʻli bilan bolaga navbat beradi; bola oʻylab,
+    «osh» deydi — osh boʻsh katakka tushadi, qofiya belgisi yalt etadi. Ona quvonib qarsak chaladi."""
+    s = Sahna(13)
+    ona = Ona(s, QF_OX, k=1.0).qara(5, 1).kul(0, 99).gapir(4, 34, qadam=5, kalit=False)
+    bola = _bola(s, QF_BX).qara(-5, 1).kul(0, 30, 56, 99).gapir(48, 56, qadam=4, kalit=False).qis(20)
+    bola.qara(-5, 1, yol={0: (-5, 1), 36: (-5, 1), 40: (-2, -6), 46: (-2, -6), 50: (-5, 1), 100: (-5, 1)})
+    # ona: ritmda qarsak (sheʼr), soʻng qoʻli bilan navbat beradi, oxirida quvonib qarsak
+    d = 4
+    och_ch, och_ong, birga_ch, birga_ong = (-22, -88), (22, -88), (-5, -84), (5, -84)
+    ych, yong = {0: 'dam', 2: och_ch}, {0: 'dam', 2: och_ong}
+    for i in range(8):
+        t_ = 4 + i * d
+        ych[t_ + d / 2], ych[t_ + d] = birga_ch, och_ch
+        yong[t_ + d / 2], yong[t_ + d] = birga_ong, och_ong
+    nav = _yetkaz(ona, 'ong', (66, -100))
+    ych.update({40: 'dam', 72: 'dam', 74: och_ch, 76: birga_ch, 78: och_ch, 80: birga_ch, 82: och_ch, 84: birga_ch, 88: 'dam', 100: 'dam'})
+    yong.update({40: nav, 58: nav, 64: 'dam', 72: 'dam', 74: och_ong, 76: birga_ong, 78: och_ong, 80: birga_ong, 82: och_ong, 84: birga_ong,
+                 88: 'dam', 100: 'dam'})
+    ona.qol('ch', 'dam', ych).qol('ong', 'dam', yong)
+    bola.qol('ong', 'dam', {0: 'dam', 38: 'dam', 42: (7, -101), 47: (7, -101), 51: 'dam', 100: 'dam'})
+    notalar = ''.join(nota(x, y, 0.8, s.suz(a, a + 14, dx=dx, dy=-22, kalit=False)) for x, y, a, dx in
+                      ((40, 112, 6, -6), (130, 120, 14, 6), (52, 104, 22, -4), (138, 112, 30, 5)))
+    # pufak: ikki satr; birinchisi tosh bilan, ikkinchisi boʻsh katak (soʻroq) bilan tugaydi
+    yalt = s.harakat(T('scale(1)'), {0: T('scale(1)'), 64: T('scale(1)'), 68: T('scale(1.5)'), 72: T('scale(1)'), 100: T('scale(1)')})
+    katak = (f'<g {s.harakat(O(0), {0: O(1), 62: O(1), 64: O(0), 100: O(0)}, ease="linear")}>'
+             f'<rect x="-13" y="-12" width="26" height="24" rx="5" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.8" stroke-dasharray="4 3"/>'
+             f'{_sorov_belgi(0, 0, 0.8, KUBIK)}</g>'
+             f'<g transform="translate(0 -1) scale(0.85)"><g {s.pop(62, 97)}>{_osh_b()}</g></g>')
+    satr1 = f'<g transform="translate(0 -18)">{_satr()}</g><g transform="translate(30 -22) scale(0.85)">{_tosh_b()}{_qofiya_iz()}</g>'
+    satr2 = f'<g transform="translate(0 18)">{_satr()}</g><g transform="translate(30 16)">{katak}<g transform="scale(0.85)">{_qofiya_iz(yalt)}</g></g>'
+    p_ona = pufak(128, 50, 104, 84, dum=(-40, 66), ich=satr1 + satr2, style=s.mayin((2, 97)))
+    p_bola = pufak(260, 70, 56, 52, dum=(-18, 46), ich=f'<g transform="translate(0 -5)">{_osh_b()}{_qofiya_iz()}</g>', style=s.mayin((46, 97)))
+    return s.svg(soya(QF_OX, 52) + ona.chiz() + soya(QF_BX, 24) + bola.chiz() + notalar + p_ona + p_bola
+                 + chaqna(s, [(158, 76, 0.7), (186, 40, 0.6)], 64, 82))
