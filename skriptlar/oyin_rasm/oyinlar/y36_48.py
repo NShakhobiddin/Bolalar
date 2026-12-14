@@ -2423,3 +2423,148 @@ def a_saralash_3():
                  + nat + bola.qol_svg('ch') + bola.qol_svg('ong')
                  + _qoida_pufak(s, pufak_ich, s.mayin((1, 97)))
                  + chaqna(s, [(SR_L, SR_LY - 22, 0.6), (SR_R, SR_LY - 22, 0.6)], 54, 68))
+
+
+# ---------------- q_qizil_yashil ----------------
+# Holat doim rang + shakl bilan: yashil doira (yur), sariq uchburchak (sekin), qizil kvadrat (toʻxta).
+
+from ..asos import _T as _TOKEN
+from .y24_36 import _ot
+
+SV = {k: v['rang'] for k, v in _TOKEN['svetofor'].items()}
+
+
+def _sv_belgi(tur, k=1.0):
+    """Svetofor belgisi: 'yashil' — doira, 'sariq' — uchburchak, 'qizil' — kvadrat (rangi va shakli bilan)."""
+    r = SV[tur]
+    if tur == 'yashil':
+        ich = f'<circle r="11" fill="{r}" stroke="{SIYOH}" stroke-width="2.2"/>'
+    elif tur == 'sariq':
+        ich = f'<path d="M0 -12 L12 9 H-12 Z" fill="{r}" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/>'
+    else:
+        ich = f'<rect x="-10" y="-10" width="20" height="20" rx="2.5" fill="{r}" stroke="{SIYOH}" stroke-width="2.2"/>'
+    return f'<g transform="scale({k})">{ich}</g>'
+
+
+SV_YUGUR_Q = ((-24, -84), (24, -66), (-22, -66), (26, -84))
+SV_QOT_Q = ((-52, -100), (52, -100))
+SV_SEKIN_Q = ((-34, -62), (34, -62))
+
+
+def _sv_bola(s, bola, bolaklar, kalit_x):
+    """bolaklar: [(tur, a, b, x0, x1)] — tur: 'yugur', 'sekin' (yurish) yoki 'qot' (x0 da qotadi).
+    Oyoqlar _yur_yol bilan, qoʻllar holatga qarab. Tashqi siljish uslubini qaytaradi."""
+    yurish = [(a, b, x0, x1) for tur, a, b, x0, x1 in bolaklar if tur != 'qot']
+    tashqi = _yur_yol(s, bola, yurish, kalit=(kalit_x, 0), qadam_px=20)
+    ch, ong = {}, {}
+    for tur, a, b, x0, x1 in bolaklar:
+        if tur == 'yugur':
+            q = max(2, round(abs(x1 - x0) / 20))
+            d = (b - a) / q
+            for i in range(q + 1):
+                c, o = (SV_YUGUR_Q[0], SV_YUGUR_Q[1]) if i % 2 == 0 else (SV_YUGUR_Q[2], SV_YUGUR_Q[3])
+                ch[round(a + d * i, 2)], ong[round(a + d * i, 2)] = c, o
+        else:
+            c, o = SV_QOT_Q if tur == 'qot' else SV_SEKIN_Q
+            ch[a + 1.5], ong[a + 1.5], ch[b - 1.5], ong[b - 1.5] = c, o, c, o
+    ch[0], ong[0] = ch[min(ch)], ong[min(ong)]
+    ch[100], ong[100] = ch[0], ong[0]
+    return tashqi, ch, ong
+
+
+def _sv_maydon():
+    maysa = ''.join(_ot(x, YER + 2, k) for x, k in ((14, 0.9), (104, 0.8), (176, 1.0), (226, 0.8), (318, 0.9)))
+    return _quyosh(36, 40, 13) + maysa
+
+
+SV_OX = 276
+
+
+def _sv_ona(s, signallar, kalit_tur):
+    """Ona (tik) bola tomonga qaraydi; signallar: [(a, b, tur)] — pufakda shu belgi, qoʻli bilan ishora:
+    yashil — qoʻl oldinga silkinadi, sariq — kaft pastga sekin bosiladi, qizil — kaft oldinga «toʻxta»."""
+    ona = Ona(s, SV_OX, k=0.9, holat='tik').qara(-7, 2).kul(0, 99)
+    ora = []
+    yol = {0: 'dam', 100: 'dam'}
+    for a, b, tur in signallar:
+        ora.append((a, a + 6))
+        if tur == 'yashil':
+            yol.update({a + 1: (-62, -96), a + 4: (-50, -78), a + 7: (-62, -96), a + 10: (-50, -78), a + 13: (-62, -96), b - 3: (-60, -92)})
+        elif tur == 'sariq':
+            yol.update({a + 1: (-58, -84), a + 6: (-58, -72), a + 11: (-58, -84), a + 16: (-58, -72), b - 3: (-58, -80)})
+        else:
+            yol.update({a + 1: (-80, -104), b - 3: (-80, -104)})
+        yol[b] = yol[b - 3]
+    kalit = {'yashil': (-60, -92), 'sariq': (-58, -80), 'qizil': (-80, -104)}[kalit_tur]
+    ona.qol('ch', kalit, dict(sorted(yol.items())))
+    ona.qatlam('ogiz_ochiq', *ora, kalit=False)
+    qizil = [(a + 1, b - 1) for a, b, tur in signallar if tur == 'qizil']
+    kaft = ona.kaftda('ch', f'<g {s.korin(*qizil, kalit=(kalit_tur == "qizil"))}>{_barmoqlar(5, 1.05)}</g>', siljish=(0, -6)) if qizil else ''
+    puf = kaft + ''.join(pufak(SV_OX - 50, 50, 50, 46, dum=(26, 42), ich=_sv_belgi(tur), style=s.korin((a, b), kalit=(tur == kalit_tur)))
+                  for a, b, tur in signallar)
+    return ona, puf
+
+
+@sahna('q_qizil_yashil', 1)
+def q_qizil_yashil_1():
+    """«Yashil!» — ona pufagida yashil doira, qoʻli bilan «kel» deydi: bola yuguradi. «Qizil!» — qizil kvadrat,
+    ona kafti bilan «toʻxta» koʻrsatadi: bola qoʻllarini yoyib qotib qoladi. Yana yashil — yuguradi, yana qizil —
+    qotadi."""
+    s = Sahna(12)
+    ona, puf = _sv_ona(s, [(0.5, 34, 'yashil'), (34, 58, 'qizil'), (58, 82, 'yashil'), (82, 97, 'qizil')], 'qizil')
+    BX = 44
+    bolak = [('yugur', 4, 34, 0, 76), ('qot', 35, 60, 76, 76), ('yugur', 60, 82, 76, 128), ('qot', 83, 99, 128, 128)]
+    bola = _bola(s, BX).qara(6, 0).kul(0, 34, 58, 82, kalit=False).qatlam('ogiz_ochiq', (4, 34), (60, 82), kalit=False).qis(46, 90)
+    tashqi, ch, ong = _sv_bola(s, bola, bolak, 76)
+    bola.qol('ch', SV_QOT_Q[0], ch).qol('ong', SV_QOT_Q[1], ong)
+    qaytish = s.harakat(O(1), {0: O(0), 2: O(1), 96: O(1), 99: O(0), 100: O(0)}, ease='linear')
+    tezlik = _tezlik(BX - 26, YER - 70, s.korin((4, 34), (60, 82), kalit=False))
+    return s.svg(_sv_maydon() + soya(SV_OX, 40) + ona.chiz() + f'<g {qaytish}><g {tashqi}>{tezlik}{soya(BX, 24)}{bola.chiz()}</g></g>' + puf)
+
+
+@sahna('q_qizil_yashil', 2)
+def q_qizil_yashil_2():
+    """«Sariq!» — sekin yuring: yashil doirada bola yuguradi, sariq uchburchakda qoʻllarini yoyib, kichik
+    qadamlar bilan sekin yuradi (ona kafti bilan pastga «sekin» ishorasini qiladi), qizil kvadratda qotadi."""
+    s = Sahna(13)
+    ona, puf = _sv_ona(s, [(0.5, 28, 'yashil'), (28, 64, 'sariq'), (64, 97, 'qizil')], 'sariq')
+    BX = 40
+    bolak = [('yugur', 4, 28, 0, 62), ('sekin', 30, 62, 62, 98), ('qot', 65, 99, 98, 98)]
+    bola = _bola(s, BX).qara(6, 2).kul(0, 28, kalit=False).qatlam('ogiz_ochiq', (4, 28), kalit=False).qis(50, 80)
+    tashqi, ch, ong = _sv_bola(s, bola, bolak, 80)
+    bola.qol('ch', SV_SEKIN_Q[0], ch).qol('ong', SV_SEKIN_Q[1], ong)
+    qaytish = s.harakat(O(1), {0: O(0), 2: O(1), 96: O(1), 99: O(0), 100: O(0)}, ease='linear')
+    tezlik = _tezlik(BX - 26, YER - 70, s.korin((4, 28), kalit=False))
+    return s.svg(_sv_maydon() + soya(SV_OX, 40) + ona.chiz() + f'<g {qaytish}><g {tashqi}>{tezlik}{soya(BX, 24)}{bola.chiz()}</g></g>' + puf)
+
+
+@sahna('q_qizil_yashil', 3)
+def q_qizil_yashil_3():
+    """Ranglar oʻrniga qoʻl belgilari: ona avval barmogʻini labiga qoʻyadi (soʻzsiz). Keyin faqat qoʻl bilan:
+    «kel» silkishi — bola yuguradi; kaft oldinga — qotadi; kaft pastga sekin — sekin yuradi; yana kaft — qotadi.
+    Pufak yoʻq: rang aytilmaydi."""
+    s = Sahna(13)
+    ona = Ona(s, SV_OX, k=0.9, holat='tik').qara(-7, 2).kul(0, 99)
+    lab = ona.yuz_nuqta('ogiz')
+    lab = (lab[0] - 4, lab[1] + 10)
+    toxta = (-80, -104)
+    yol = {0: lab, 9: lab, 12: (-62, -96), 15: (-50, -78), 18: (-62, -96), 21: (-50, -78), 24: (-62, -96), 27: (-50, -78), 30: (-62, -96),
+           36: toxta, 58: toxta, 62: (-58, -84), 67: (-58, -72), 72: (-58, -84), 77: (-58, -72), 82: (-58, -80), 88: toxta, 97: toxta, 100: lab}
+    ona.qol('ch', toxta, yol)
+    kaft = ona.kaftda('ch', f'<g {s.korin((37, 59), (89, 99.5))}>{_barmoqlar(5, 1.05)}</g>', siljish=(0, -6))
+    shh = ona.kaftda('ch', f'<g {s.korin((0.5, 10), kalit=False)}>{_barmoqlar(1, 1.05)}</g>', siljish=(0, -6))
+    BX = 40
+    bolak = [('yugur', 12, 34, 0, 62), ('qot', 36, 60, 62, 62), ('sekin', 62, 86, 62, 94), ('qot', 88, 99, 94, 94)]
+    bola = _bola(s, BX).qara(6, 0).kul(0, 34, kalit=False).qatlam('ogiz_ochiq', (12, 34), kalit=False).qis(48, 70)
+    tashqi, ch, ong = _sv_bola(s, bola, bolak, 62)
+    ch[0], ong[0], ch[100], ong[100] = SV_QOT_Q[0], SV_QOT_Q[1], SV_QOT_Q[0], SV_QOT_Q[1]
+    ch[11], ong[11] = SV_YUGUR_Q[0], SV_YUGUR_Q[1]
+    bola.qol('ch', SV_QOT_Q[0], ch).qol('ong', SV_QOT_Q[1], ong)
+    qaytish = s.harakat(O(1), {0: O(0), 2: O(1), 96: O(1), 99: O(0), 100: O(0)}, ease='linear')
+    tezlik = _tezlik(BX - 26, YER - 70, s.korin((12, 34), kalit=False))
+    px, py = ona.sahnaga(*toxta)
+    harakat_iz = (f'<g {s.korin((37, 59), (89, 99.5))}>'
+                  + ''.join(f'<path d="M{px - 16 + d:.1f} {py - 20:.1f} q-6 10 0 20" fill="none" stroke="{SIYOH}" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>'
+                            for d in (0, -7)) + '</g>')
+    return s.svg(_sv_maydon() + soya(SV_OX, 40) + ona.chiz() + kaft + shh + harakat_iz
+                 + f'<g {qaytish}><g {tashqi}>{tezlik}{soya(BX, 24)}{bola.chiz()}</g></g>')
