@@ -1,0 +1,92 @@
+# Bot profili: @polaponim_bot
+
+BotFather ga qoʻyiladigan matn va rasmlar. Uzunliklar Telegram chegarasidan tekshirilgan (Bot API: `setMyDescription` 0–512, `setMyShortDescription` 0–120 belgi; core.telegram.org/bots/api, 2026-12-14).
+
+Matnlar ilovadagi ogohlantirishlar bilan bir xil maʼnoda: shifokor oʻrnini bosmaydi, mutaxassislar hali tekshirmoqda (`kontent/uz/interfeys.json`: `kirish.ogoh1`, `kirish.ogoh2`, `profil.haqida_matn`). Ruscha matnni rusiyzabon mutaxassis tekshiradi.
+
+## Nom
+
+`Polaponim`
+
+## Qisqa tavsif (About, /setabouttext, 120 belgigacha)
+
+Profil sahifasida va bot havolasi ulashilganda chiqadi.
+
+**uz** (96):
+
+```
+0–8 yoshli bola rivoji: har kuni bitta karta va bitta oʻyin. Onalar uchun, oʻzbek va rus tilida.
+```
+
+**ru** (97):
+
+```
+Развитие ребёнка 0–8 лет: каждый день одна карточка и одна игра. Для мам, на узбекском и русском.
+```
+
+## Tavsif (Description, /setdescription, 512 belgigacha)
+
+Bot bilan boʻsh chatda, «Bu bot nima qila oladi?» ostida chiqadi.
+
+**uz** (491):
+
+```
+Polaponim — 0–8 yoshli bola rivoji boʻyicha onalar uchun kunlik yordamchi.
+
+Har kuni bolangiz yoshiga mos:
+— bitta karta: bugun nima boʻlyapti, nima sinab koʻrish mumkin;
+— bitta oʻyin: bola bilan birga, qadamma-qadam;
+— savol: tashvishingizni tanlang, qisqa javob oling;
+— oʻsish: rivojlanish bosqichlarini kuzating.
+
+Xohlasangiz, har kuni soat 9:00 da eslatma yuboramiz.
+
+Matnlar dalilga asoslangan bilim bazasidan olingan, mutaxassislar hali tekshirmoqda. Ilova shifokor oʻrnini bosmaydi.
+```
+
+**ru** (488):
+
+```
+Polaponim — ежедневный помощник для мам о развитии ребёнка от 0 до 8 лет.
+
+Каждый день по возрасту вашего ребёнка:
+— одна карточка: что сейчас происходит и что можно попробовать;
+— одна игра: вместе с ребёнком, шаг за шагом;
+— вопрос: выберите, что беспокоит, и получите короткий ответ;
+— рост: следите за этапами развития.
+
+По желанию напомним каждый день в 9:00.
+
+Тексты взяты из базы знаний, основанной на доказательствах, и ещё проверяются специалистами. Приложение не заменяет врача.
+```
+
+## Buyruqlar (/setcommands)
+
+Faqat hamma uchun ochiq buyruqlar; `/admin`, `/url`, `/stat` roʻyxatga kirmaydi.
+
+```
+start - Boshlash
+stop - Eslatmani oʻchirish
+til - Tilni tanlash
+```
+
+## Rasmlar
+
+| Fayl | Qayerga | Qanday yasaladi |
+|---|---|---|
+| `dizayn/logo/polaponim-avatar.png` | /setuserpic (profil rasmi), 640x640, Telegram doira qilib kesadi | `skriptlar/logo.py` |
+| `dizayn/bot/polaponim-tavsif.png` | Edit Description Picture (boʻsh chatdagi rasm), 640x360 | `node skriptlar/bot_rasm.cjs` |
+
+Tavsif rasmi: chapda logo, oʻngda ilovadagi «kitob» oʻyinining sahnasi (`dizayn/oyinlar/a_kitob2-1.svg`, harakatsiz kadr). Ikkalasi ham tayyor fayldan olinadi, qoʻlda chizilmaydi.
+
+## BotFather qadamlari (egasi)
+
+Har buyruqdan keyin BotFather botni tanlashni soʻraydi: @polaponim_bot.
+
+1. `/setabouttext` → uz qisqa tavsif.
+2. `/setdescription` → uz tavsif.
+3. `/setuserpic` → `polaponim-avatar.png`.
+4. `/setcommands` → buyruqlar roʻyxati.
+5. `/mybots` → @polaponim_bot → Edit Bot → Edit Description Picture → `polaponim-tavsif.png`.
+
+BotFather bitta (asosiy) matnni qoʻyadi. Ruscha matn Telegram tili rus boʻlgan foydalanuvchiga alohida chiqishi uchun `setMyDescription` / `setMyShortDescription` ni `language_code: "ru"` bilan chaqirish kerak; buni bot oʻzi qila oladi (`api.<method>`, `ilova/docs/tgcloud-sdk.md`).
