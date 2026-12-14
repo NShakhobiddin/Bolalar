@@ -2568,3 +2568,133 @@ def q_qizil_yashil_3():
                             for d in (0, -7)) + '</g>')
     return s.svg(_sv_maydon() + soya(SV_OX, 40) + ona.chiz() + kaft + shh + harakat_iz
                  + f'<g {qaytish}><g {tashqi}>{tezlik}{soya(BX, 24)}{bola.chiz()}</g></g>')
+
+
+# ---------------- q_qayta_hikoya ----------------
+# Tinch kechki uy (chiroq yoniq). Voqea pufaklarda kichik lavhalarda: yugurdi, yiqildi, ogʻridi, tuzaldi.
+
+QH_OX, QH_BX = 92, 204
+
+
+def _lavha(ich, w=36, h=36, bosh=False, style=''):
+    """Pufak ichidagi kichik lavha (ramka). bosh=True: boʻsh joy — punktir ramka."""
+    chiziq = 'stroke-dasharray="4 3"' if bosh else ''
+    return (f'<g {style}><rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" rx="5" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.8" {chiziq}/>'
+            f'{ich}</g>')
+
+
+def _mini_odamcha(kul=True, xafa=False):
+    """Lavha uchun soddalashtirilgan kichkina bola (oʻngga yuguryapti): (0, 0) — tanasi oʻrtasi."""
+    q = lambda d, rang, w: (f'<path d="{d}" fill="none" stroke="{SIYOH}" stroke-width="{w + 2.4}" stroke-linecap="round" stroke-linejoin="round"/>'
+                            f'<path d="{d}" fill="none" stroke="{rang}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
+    ogiz = 'M-0.6 -10.4 Q2 -12.6 4.6 -10.4' if xafa else ('M-0.4 -11.6 Q2 -8.8 4.4 -11.6' if kul else 'M0 -10.6 H4')
+    return (q('M-1 5 L-6 10 L-9 13', TERI, 3) + q('M1 5 L6 9 L6 14', TERI, 3)
+            + q('M-3 -4 L-8 0', TERI, 2.8) + q('M3 -4 L8 -8', TERI, 2.8)
+            + f'<rect x="-4.6" y="1.4" width="9.2" height="5" rx="2" fill="{AQL}" stroke="{SIYOH}" stroke-width="1.3"/>'
+            + f'<rect x="-5" y="-7" width="10" height="10" rx="3.4" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.4"/>'
+            + f'<circle cx="2" cy="-14" r="6.4" fill="{TERI}" stroke="{SIYOH}" stroke-width="1.4"/>'
+            + f'<path d="M-4.4 -14.6 Q-4.6 -21 2 -21 Q8.6 -21 8.4 -14.6 Q6 -17.6 2 -17.2 Q-2 -17.6 -4.4 -14.6 Z" fill="{SIYOH}"/>'
+            + f'<circle cx="0.4" cy="-13.6" r="0.9" fill="{SIYOH}"/><circle cx="4.4" cy="-13.6" r="0.9" fill="{SIYOH}"/>'
+            + f'<path d="{ogiz}" fill="none" stroke="{SIYOH}" stroke-width="1.1" stroke-linecap="round"/>')
+
+
+def _mini_bola(s, poza='yugur', kul=False):
+    """Lavha uchun: 'yugur' — yugurayotgan bola, 'yiqil' — yerga yiqilgan (tizzasida uchqun)."""
+    yer = f'<path d="M-16 15 H16" stroke="{SIYOH}" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/>'
+    if poza == 'yugur':
+        return (f'<g transform="translate(1 1)">{_mini_odamcha(kul=kul)}</g>' + yer
+                + f'<path d="M-14 -6 h-3 M-13 -1 h-4" stroke="{SIYOH}" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>')
+    return (f'<g transform="translate(0 7) rotate(-84)">{_mini_odamcha(xafa=True)}</g>' + yer + uchqun(9, 2, 0.4))
+
+
+def _ogridi_yuz(k=1.0):
+    """His-tuygʻu: ogʻrigan, xafa yuz va koʻz yoshi."""
+    return _xafa_yuz(k) + _tomchilar([(-6 * k, 5 * k)], 1.1 * k)
+
+
+def _plastir_tizza(k=1.0):
+    """Bukilgan oyoq (yon koʻrinish), tizzasida plastir — tuzalgan."""
+    d = 'M-14 -3 H1 L5 12 H11'
+    return (f'<g transform="scale({k})"><path d="{d}" fill="none" stroke="{SIYOH}" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="{TERI}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M-14 -3 H-6" stroke="{AQL}" stroke-width="7" stroke-linecap="butt"/>'
+            f'<g transform="translate(1.5 -1) rotate(-38)"><rect x="-6.5" y="-3.4" width="13" height="6.8" rx="2" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="1.3"/>'
+            f'<circle cx="-1.8" cy="0" r="0.8" fill="{SIYOH}"/><circle cx="1.8" cy="0" r="0.8" fill="{SIYOH}"/></g></g>')
+
+
+def _chiroq(x=304):
+    """Kechki chiroq (yerda turadi), atrofida mayin yorugʻlik."""
+    return (f'<circle cx="{x}" cy="{YER - 112}" r="40" fill="{QUYOSH_OCH}" opacity="0.7"/>'
+            f'<path d="M{x} {YER} V{YER - 100}" stroke="{SIYOH}" stroke-width="5" stroke-linecap="round"/>'
+            f'<path d="M{x} {YER} V{YER - 100}" stroke="{TANA}" stroke-width="2" stroke-linecap="round"/>'
+            f'<ellipse cx="{x}" cy="{YER - 1}" rx="13" ry="3.4" fill="{TANA}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<path d="M{x - 16} {YER - 100} L{x - 9} {YER - 126} H{x + 9} L{x + 16} {YER - 100} Z" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/>')
+
+
+def _qh_xona(oy=False):
+    nat = _chiroq() + f'<ellipse cx="150" cy="{YER + 4}" rx="150" ry="11" fill="{QALB_FON}" stroke="{SIYOH}" stroke-width="2"/>'
+    if oy:
+        nat = (f'<rect x="262" y="22" width="50" height="50" rx="5" fill="{AQL}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+               f'<path d="M296 34 A10 10 0 1 0 300 54 A8 8 0 1 1 296 34 Z" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="1.6"/>'
+               + uchqun(276, 36, 0.4) + uchqun(282, 60, 0.32)) + nat
+    return nat
+
+
+def _qh_odamlar(s):
+    ona = Ona(s, QH_OX, k=1.0).qara(5, 3).kul(0, 99)
+    bola = _bola(s, QH_BX).qara(-5, 1)
+    # ona oʻng qoʻli bilan bolaning yelkasini quchadi
+    yelka = bola.sahnaga(*bola.yelka('ch'))
+    ona.qol('ong', _koz_ostida(ona, 'ong', (yelka[0] - 2, yelka[1] + 4)), tomon='past')
+    return ona, bola
+
+
+@sahna('q_qayta_hikoya', 1)
+def q_qayta_hikoya_1():
+    """Tinch kechki vaqt (derazada oy, chiroq yoniq): ona bolani yoniga olib, «Bugun yiqilganingni eslaymizmi?»
+    deb soʻraydi — pufakda yiqilgan bola va soʻroq. Bola oʻylab, bosh irgʻaydi."""
+    s = Sahna(10)
+    ona, bola = _qh_odamlar(s)
+    ona.gapir(8, 24, qadam=5, kalit=False)
+    bola.qara(-5, 1, yol={0: (-5, 1), 26: (-5, 1), 30: (-2, -6), 44: (-2, -6), 48: (-5, 1), 100: (-5, 1)}).kul(50, 99, kalit=False).qis(14)
+    bola.bosh(0, {0: 0, 48: 0, 52: 6, 56: 0, 60: 6, 64: 0, 100: 0})
+    ich = _gap(_lavha(_mini_bola(s, 'yiqil')), _sorov_belgi(0, 0, 1.0, KUBIK), oraliq=34)
+    return s.svg(_qh_xona(oy=True) + ona.chiz() + bola.chiz()
+                 + pufak(110, 54, 84, 56, dum=(-22, 50), ich=ich, style=s.mayin((6, 97))))
+
+
+@sahna('q_qayta_hikoya', 2)
+def q_qayta_hikoya_2():
+    """Bola oʻzi aytadi: pufagida lavhalar birin-ketin — yugurdi, yiqildi, keyin boʻsh joy (soʻroq). Ona boʻsh
+    joyni toʻldiradi va his-tuygʻuni nomlaydi: pufagida ogʻrigan, xafa yuz; xuddi shu yuz bolaning boʻsh
+    lavhasiga tushadi. Bola «ha» deb bosh irgʻaydi."""
+    s = Sahna(13)
+    ona, bola = _qh_odamlar(s)
+    ona.gapir(38, 52, qadam=5, kalit=False)
+    bola.gapir(6, 30, qadam=5, kalit=False).qis(34)
+    bola.bosh(0, {0: 0, 58: 0, 62: 6, 66: 0, 70: 6, 74: 0, 100: 0})
+    bosh = _lavha(_sorov_belgi(0, 0, 0.9, KUBIK), bosh=True, style=s.harakat(O(0), {0: O(1), 44: O(1), 45: O(0), 100: O(0)}, ease='step-end'))
+    toldi = f'<g {s.pop(44, 97)}>{_lavha(_ogridi_yuz(1.05))}</g>'
+    ich = _gap(f'<g {s.pop(6, 97)}>{_lavha(_mini_bola(s, "yugur"))}</g>', f'<g {s.pop(16, 97)}>{_lavha(_mini_bola(s, "yiqil"))}</g>',
+               f'<g {s.pop(26, 97)}>{bosh}{toldi}</g>', oraliq=40)
+    return s.svg(_qh_xona() + ona.chiz() + bola.chiz()
+                 + pufak(232, 48, 136, 52, dum=(-26, 52), ich=ich, style=s.mayin((4, 97)))
+                 + pufak(70, 56, 52, 50, dum=(4, 46), ich=_ogridi_yuz(1.2), style=s.mayin((38, 97)))
+                 + nuqtali(96, 52, 152, 50, strelka='bir', style=s.mayin((42, 97))))
+
+
+@sahna('q_qayta_hikoya', 3)
+def q_qayta_hikoya_3():
+    """Yaxshi yakun: ona «Keyin tizzang tuzaldi va yana oʻynading» deydi — pufagida tizzadagi plastir, soʻng
+    yana quvonib yugurayotgan bola. Bola jilmayib onasiga suyanadi, yurakchalar."""
+    s = Sahna(11)
+    ona, bola = _qh_odamlar(s)
+    ona.gapir(6, 34, qadam=5, kalit=False)
+    bola.kul(30, 99).qis(16).qatlam('ogiz_ochiq', (32, 44), kalit=False)
+    suyan = s.bur(-6, {0: 0, 40: 0, 48: -6, 92: -6, 98: 0, 100: 0}, nuqta=(QH_BX, YER))
+    ich = _gap(f'<g {s.pop(6, 97)}>{_lavha(_plastir_tizza(1.05))}</g>',
+               f'<g {s.mayin((14, 97))}>{_strelka("M-7 0 H6", (7, 0), 0)}</g>',
+               f'<g {s.pop(20, 97)}>{_lavha(_mini_bola(s, "yugur", kul=True))}</g>', oraliq=30)
+    return s.svg(_qh_xona() + ona.chiz() + f'<g {suyan}>{bola.chiz()}</g>'
+                 + pufak(110, 50, 112, 56, dum=(-22, 54), ich=ich, style=s.mayin((4, 97)))
+                 + yurak(150, 120, 1.0, s.suz(52, 76, dy=-18, kalit=False)) + yurak(176, 104, 0.8, s.suz(62, 86, dy=-18, kalit=True)))
