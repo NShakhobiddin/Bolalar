@@ -30,12 +30,14 @@ def t_qorin2_1():
 @sahna('t_qorin2', 2)
 def t_qorin2_2():
     s = Sahna(6)
-    bola = Chaqaloq(s, 120, YER - 9, k=1.35, holat='qorinda').qis(30, 80)
+    # xavfsizlik maydoni «Doim kuzatuv ostida»: ona yonida, bolaga qarab turadi
+    ona = Ona(s, 66, k=1.0).qara(3.5, 2.5).qis(46).kul(8, 22, kalit=False).kul(40, 54, kalit=False).kul(72, 86, kalit=False)
+    bola = Chaqaloq(s, 212, YER - 9, k=1.3, holat='qorinda').qis(30, 80)
     # boshini koʻtarib-tushirib turadi: boʻlib-boʻlib mashq
     bola.bosh(-3, {0: 6, 8: -3, 20: -3, 26: 6, 32: 6, 40: -3, 52: -3, 58: 6, 64: 6, 72: -3, 84: -3, 90: 6, 100: 6})
     # soat yuzi: yarim doira = yarim soat; boʻlaklar har xil (har safar qancha boʻlishi muhim emas)
-    soat_ = soat_bolak(s, 262, 92, 44, (8, 6, 9, 7), (8, 40, 72, 84))
-    return s.svg(toshak(120, 200) + bola.chiz() + soat_)
+    soat_ = soat_bolak(s, 270, 72, 40, (8, 6, 9, 7), (8, 40, 72, 84))
+    return s.svg(soya(66, 56) + toshak(212, 176) + ona.chiz() + bola.chiz() + soat_)
 
 
 @sahna('t_qorin2', 3)

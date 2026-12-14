@@ -245,10 +245,10 @@ def _quyosh(x, y, r=16, style=''):
     return f'<g {style}>{nur}<circle cx="{x}" cy="{y}" r="{r}" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="{KONTUR}"/></g>'
 
 
-def _hovli(s):
-    """Ochiq havo: quyosh, daraxt, maysa."""
+def _hovli(s, quyosh_x=300):
+    """Ochiq havo: quyosh, daraxt, maysa. quyosh_x: odam boshi quyosh ostida qolmasin."""
     maysa = ''.join(_ot(x, YER + 2, k) for x, k in ((22, 1.0), (118, 0.8), (182, 1.0), (236, 0.8), (306, 1.0)))
-    return (_quyosh(300, 38, 14, s.bur(0, {0: 0, 100: 45}, ease='linear')) + daraxt(40, YER, 0.86) + maysa)
+    return (_quyosh(quyosh_x, 38, 14, s.bur(0, {0: 0, 100: 45}, ease='linear')) + daraxt(40, YER, 0.86) + maysa)
 
 
 @sahna('t_top', 3)

@@ -399,8 +399,8 @@ def t_tosiq_2():
     """Bola avval yoʻlni qoʻli bilan koʻrsatib aytadi (pufakda: yostiq → lenta → stul), soʻng oʻtadi: yostiq
     ustidan sakraydi, lentada qoʻllarini yoyib yuradi. Ona chetda turib qarsak chaladi."""
     s = Sahna(12)
-    BX, OX = 52, 300
-    ona = Ona(s, OX, k=0.9, holat='tik').qara(-6, 4).kul(0, 99).qis(20)
+    BX, OX = 52, 286                                 # ona toʻliq kadrda (oʻng chetdan kesilmaydi)
+    ona = Ona(s, OX, k=0.88, holat='tik').qara(-6, 4).kul(0, 99).qis(20)
     chapak(ona, 82, 96, marta=2, y=-72, keng=20, kalit_birga=True)
     bola = _bola(s, BX).kul(0, 99).gapir(6, 26, qadam=5, kalit=False)
     bola.qara(5, 2, yol={0: (4, 2), 6: (6, 4), 14: (7, 5), 22: (6, 2), 30: (4, 2), 100: (4, 2)})
@@ -836,7 +836,7 @@ def t_velosiped_1():
     vel = f'<g transform="translate({BX} {YER}) scale({VL_K})">'
     bola_g = (f'<g {korinish}><g {tashqi}>{soya(BX + 4, 40)}{vel}{orqa}</g>'
               f'{bola.chiz(orqa_qol=("ch",))}{vel}{old}</g>{bola.qol_svg("ong")}</g></g>')
-    return s.svg(_hovli(s) + soya(OX, 40) + ona.chiz() + bola_g
+    return s.svg(_hovli(s, quyosh_x=226) + soya(OX, 40) + ona.chiz() + bola_g
                  + chaqna(s, [(BX + X1 + 10, 150, 0.8)], 82, 94))
 
 
@@ -892,11 +892,11 @@ def t_velosiped_2():
     """Yon gʻildiraklarsiz pedalli velosiped: bola pedal aylantiradi, ona orqasidan egarni ushlab birga yuguradi."""
     s = Sahna(12)
     BX, X1 = 112, 140
-    OX = BX - 88
+    OX = BX - 96                        # ona boshi bolaning dubulgʻasidan ajralib turadi
     ona = Ona(s, OX, k=0.82, holat='tik').qara(5, 4).kul(0, 99).qis(50).gapir(30, 44, qadam=4, kalit=False)
     ona.SON = (10, -30)
     _yur_yol(s, ona, [(4, 86, 0, X1)], qadam_px=24)
-    ona.egil(55)
+    ona.egil(34)
     ona.qol('ong', ona.mahalliy(BX - 22 * VL_K, YER - 47 * VL_K))
     chx, chy = ona.sahnaga(*ona.yelka('ch'))
     ona.qol('ch', ona.mahalliy(chx - 4, chy + 52))
@@ -1056,7 +1056,7 @@ def t_tirmashish_2():
     tashqi = _tirmash(s, bola, [(46, 64, 2, 3), (82, 96, 3, 2)], 2)
     undov = (f'<g {s.korin((0, 17), kalit=False)}>{_undov(1.1)}<g transform="scale(0.36)"><g {s.pop(8, 17, kalit=False)}>{taqiq(0, 0, 40)}</g></g></g>')
     savol = f'<g {s.korin((17, 60))}>{_gap(_oyoq_kiyim(1.15), _sorov_belgi(0, 0, 1.2), oraliq=34)}</g>'
-    bubble = pufak(86, 42, 100, 50, dum=(32, 40), ich=undov + savol, style=s.mayin((2, 62), otish=3))
+    bubble = pufak(84, 27, 100, 44, dum=(48, 38), ich=undov + savol, style=s.mayin((2, 62), otish=3))
     halqa = _narvon(belgi={3: s.mayin((24, 60))}).split('<ellipse', 1)[1]
     return s.svg(daraxt(30, YER, 0.8) + _quyosh(292, 40, 14, s.bur(0, {0: 0, 100: 45}, ease='linear'))
                  + _yumshoq_toshama() + _narvon() + soya(OX, 34) + ona.chiz()
@@ -3132,7 +3132,7 @@ def j_bekinmachoq_2():
                  + _parda(x0, x1, y0, y1, style=parda_st)
                  + ona_tiz + f'<g {s.korin((0, 68), kalit=True)}><g {s.sur((0, 0), {k_: (v[0], 0) for k_, v in yur.items()}, ease="linear")}>{soya(OX, 34)}</g></g>'
                  + ona_tik + _kreslo(KX) + ona_tiz_qol
-                 + almash + _sanoq_pufak(s, 122, 78, sonlar, kalit_son=0, dum=(-30, 44), kalit=False)
+                 + almash + _sanoq_pufak(s, 80, 52, sonlar, kalit_son=0, dum=(-2, 40), kalit=False)
                  + chaqna(s, [(106, 128, 0.9), (34, 118, 0.7)], 18, 34, kalit=True))
 
 

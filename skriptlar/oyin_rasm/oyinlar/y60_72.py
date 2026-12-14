@@ -1647,13 +1647,14 @@ def a_vaqt_2():
     bugun_ramka = f'<rect x="{166 - 22}" y="{L - 54}" width="44" height="56" rx="6" fill="none" stroke="{QUYOSH}" stroke-width="3.2"/>'
     strelkalar = (f'<g {s.mayin((6, 99.98), otish=3)}>{_egri_strelka(140, 116, L - 50, egik=-5)}</g>'
                   f'<g {s.mayin((66, 99.98), otish=3)}>{_egri_strelka(192, 216, L - 50, egik=-5)}</g>')
-    ush = lambda x, h: (x + 2, L - h - 6)
     dam_o = (92, 266)
-    oq = {0: dam_o, 4: dam_o, 8: ush(128, 42), 28: ush(128, 42), 38: ush(166, 50), 58: ush(166, 50), 64: dam_o, 100: dam_o}
-    _qol_yoli(ona, 'ong', dam_o, oq, tomon='chap')
+    kch, bgn = (118, L - 10), (152, L - 10)                    # varaqlarning pastki chap burchagi: rasm ochiq qoladi
+    oq = {0: dam_o, 4: dam_o, 8: kch, 28: kch, 38: bgn, 58: bgn, 64: dam_o, 100: dam_o}
+    _qol_yoli(ona, 'ong', dam_o, oq, tomon='past')          # tirsak pastda: qoʻl yuz oldidan oʻtmaydi
     dam_b = (268, 264)
-    bq = {0: dam_b, 64: dam_b, 68: ush(204, 42), 90: ush(204, 42), 94: dam_b, 100: dam_b}
-    _qol_yoli(bola, 'ch', dam_b, bq, tomon='ong')
+    ert = (216, L - 14)                                      # varaqning pastki oʻng burchagi: qoʻl iyakdan pastda oʻtadi
+    bq = {0: dam_b, 64: dam_b, 68: ert, 90: ert, 94: dam_b, 100: dam_b}
+    _qol_yoli(bola, 'ch', dam_b, bq, tomon='past')
     bola.qol('ong', _koz_ostida(bola, 'ong', (308, 258)), tomon='past')
     ona.qara(8, 6, yol={0: (8, 6), 6: (6, 8), 34: (8, 8), 62: (11, 3), 100: (11, 3)}).kul(0, 99)
     ona.gapir(10, 26, qadam=4, kalit=False).gapir(40, 56, qadam=4, kalit=False)

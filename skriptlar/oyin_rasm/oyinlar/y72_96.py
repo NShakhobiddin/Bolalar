@@ -175,8 +175,8 @@ def a_xarita_2():
     koʻzini ochib, qoʻlidagi xaritaga qaraydi — lupada xarita, gul turgan joyda «X». Bola gul tomon yuradi,
     tuvak ortidan sandiqchani topib, baland koʻtaradi; ona chapak chaladi."""
     s = Sahna(14)
-    GX, UST = 232, 198
-    OX, CX, DX = 290, 66, 114
+    GX, UST = 224, 198
+    OX, CX, DX = 282, 66, 106                 # ona toʻliq kadrda (oʻng chetdan kesilmaydi)
     tumba, gul = _tumba_gul(GX, UST)
     yashir = (GX - 6, UST)                    # sandiqcha tagi (tuvak ortida)
     ona = Ona(s, OX, k=0.86, holat='tik')
@@ -206,7 +206,7 @@ def a_xarita_2():
             + _lupa(s, lupa_m, 38, f'<g transform="scale(0.76)">{_xarita(s, {}, x_belgi=(-30, 21, 17))}</g>', lupa_m)
             + '</g>')
     sandiq_yashirin = f'<g {s.korin((11, 63), kalit=False)}><g transform="translate({yashir[0]} {yashir[1]})">{_sandiq(0.95)}</g></g>'
-    return s.svg(_xona_fon() + deraza(96, 150, 76, 80) + _divan(262, 340) + tumba + sandiq_yashirin + gul
+    return s.svg(_xona_fon() + deraza(96, 150, 76, 80) + tumba + sandiq_yashirin + gul
                  + soya(OX, 40) + ona.chiz() + ona_sandiq
                  + f'<g {yur}>{soya(CX, 30)}{bola.chiz()}{xarita_qolda}{bola_sandiq}{lupa}</g>'
                  + chaqna(s, [(yashir[0] - 6, 120, 0.7), (yashir[0] + 22, 100, 0.6)], 70, 92))
@@ -400,7 +400,7 @@ def a_kundalik_2():
     ona.qara(9, 7, yol={0: (9, 7), 46: (9, 7), 50: (10, 1), 100: (10, 1)}).kul(0, 99).gapir(52, 66, qadam=4, kalit=False)
     ona.qol('ong', _koz_ostida(ona, 'ong', (112, 254)), tomon='past')
     ich = f'<g transform="translate(-13 0)">{_qizil_ruchka_taqiq(0.9)}</g>' + yurak(16, 0, 1.0)
-    pufak_ = pufak(58, 40, 76, 50, dum=(6, 40), ich=ich, style=s.mayin((48, 99.98), otish=3))
+    pufak_ = pufak(40, 22, 72, 38, dum=(34, 36), ich=ich, style=s.mayin((48, 99.98), otish=3))
     return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol()
                  + _kd_ikkala(s, lambda: _kd_bet(s, {}, yozuv=yozuv)) + ona.qol_svg('ong') + bola.qol_svg('ch') + qalam + bola.qol_svg('ong')
                  + pufak_ + chaqna(s, [(KD_LUPA[0] + 46, KD_LUPA[1] - 40, 0.6)], 50, 66))
@@ -1359,9 +1359,10 @@ def _hafta_tasma(s, x, y, yur=None, kalit_kun=6, belgili=6):
             + katak + belgi + f'<g {st}>{ramka}</g>')
 
 
-def _kelish(s, a, dx, kalit=True):
-    """a da yon tomondan kirib keladi (asta paydo boʻlib); sikl oxirida asta ketadi."""
-    sur = s.sur((0, 0), {0: (dx, 0), a: (dx, 0), a + 6: (0, 0), 94: (0, 0), 98: (dx, 0), 100: (dx, 0)})
+def _kelish(s, a, dy=36, kalit=True):
+    """a da stol ortidan koʻtarilib oʻz oʻrniga oʻtiradi (asta paydo boʻlib); sikl oxirida asta ketadi.
+    Yon tomondan emas: shunda kelayotgan odam yonidagining ustidan oʻtmaydi."""
+    sur = s.sur((0, 0), {0: (0, dy), a: (0, dy), a + 6: (0, 0), 94: (0, 0), 98: (0, dy), 100: (0, dy)})
     kor = s.harakat('opacity:1', {0: 'opacity:0', a: 'opacity:0', a + 5: 'opacity:1', 94: 'opacity:1', 98: 'opacity:0', 100: 'opacity:0'}, ease='linear')
     return sur, kor
 
@@ -1378,12 +1379,12 @@ def j_oila_kengash_1():
         yur[4 + i * 5 + 1.5] = i
     yur.update({95: 6, 98: 0, 100: 0})
     tasma = _hafta_tasma(s, 96, 22, yur)
-    kelish = {'ota': (40, -30), 'ona': (46, -30), 'qiz': (52, 30), 'bola': (58, 30)}
+    kelish = {'ota': 40, 'ona': 46, 'qiz': 52, 'bola': 58}
     odamlar = ''
     for nom, odam in (('ota', ota), ('ona', ona), ('qiz', qiz), ('bola', bola)):
-        a, dx = kelish[nom]
+        a = kelish[nom]
         odam.qara(4 if odam.x < 165 else -4, 2).kul(0, 4, a + 10, 99).qis(a + 20)
-        sur, kor = _kelish(s, a, dx)
+        sur, kor = _kelish(s, a)
         odamlar += f'<g {kor}><g {sur}>{odam.chiz()}</g></g>'
     yilt = chaqna(s, [(96 + 6 * 20 + 20, 18, 0.6), (96 + 6 * 20 - 4, 52, 0.5)], 34, 46)
     return s.svg(tasma + odamlar + _sy_stol() + yilt)

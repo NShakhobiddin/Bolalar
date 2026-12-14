@@ -570,7 +570,7 @@ def a_dokon_3():
         p_ = eo((X[m] - 2, DK_Y + 19))
         yo[a], yo[b - 2] = p_, p_
     yo[68] = 'dam'
-    _chapaklar(ona, ((76, 94, 3),), y=-80, keng=26, kalit='dam', ust={'ong': yo})
+    _chapaklar(ona, ((76, 94, 3),), y=-82, keng=12, kalit='dam', ust={'ong': yo})   # yaqin kadr: kaftlar yelkadan ichkarida, tirsak pastga tushadi va kadrda qoladi
     o_orqa, o_old = _ikki_qatlam(s, ona, 'ong', ((28, 66),))
     ona.qara(8, 4).kul(0, 4, 70, 100).gapir(4, 22, qadam=4, kalit=False).gapir(30, 34, qadam=3, kalit=False).gapir(41, 45, qadam=3, kalit=False)
     # bola: barmoq bilan sanaydi (1, 2, 3, 4) va javob beradi
@@ -1428,7 +1428,7 @@ def a_tajriba_3():
     bola.kul(0, 4, 54, 99, kalit=True).qis(12, 36).gapir(58, 72, qadam=4, kalit=False)
     bola.qatlam('qosh_baland', (50, 62), kalit=False)
     soru = _gap(_suzadi('olma'), _chokadi('tosh'), _sorov_belgi(0, 0, 0.85, KUBIK), oraliq=34)
-    p1 = pufak(60, 36, 108, 50, dum=(4, 46), ich=soru, style=s.mayin((2, 99)))
+    p1 = pufak(62, 25, 108, 42, dum=(26, 38), ich=soru, style=s.mayin((2, 99)))
     p2 = pufak(262, 40, 62, 54, dum=(-10, 48), ich=_chiroq(1.0), style=s.mayin((52, 99)))
     return s.svg(jad + ona.chiz(qolsiz=('ong',)) + bola.chiz() + _qc_stol() + orqa + yuza + olma + tosh + old
                  + ona.qol_svg('ong') + p1 + p2 + kutish(s, 300, 100, 26, 48) + kutish(s, 100, 84, 28, 50)
