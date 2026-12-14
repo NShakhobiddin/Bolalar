@@ -7,7 +7,7 @@ Qoʻl va oyoq ikki boʻlakli; kaft/tovon nuqtasi beriladi, burchaklar hisoblanad
 """
 import math
 
-from .asos import (ANOR, AQL, KONTUR, KUBIK, KULRANG, KULRANG_OCH, MUHIT, OQ, PUSHTI, QUYOSH, QUYOSH_OCH,
+from .asos import (ANOR, AQL, JAMIYAT, KONTUR, KUBIK, KULRANG, KULRANG_OCH, MUHIT, OQ, PUSHTI, QUYOSH, QUYOSH_OCH,
                    SIYOH, TERI, TOPCHA, YER, YURAKCHA, O, T, boglam_style, kaft_yoli, kapsula, n, uch)
 
 SOCH = SIYOH
@@ -769,6 +769,25 @@ class Kichkintoy(_Tik):
 
     def _sochlar(self):
         return '', _kalta_soch(self.BOSH[1])
+
+
+class Dugona(Kichkintoy):
+    """Bolaning tengdosh oʻrtogʻi (qiz, 1–3 yosh): ikki kichik kokil, qizil bant, binafsha (Jamiyat) koʻylak.
+    Asosiy bola doim sariq kiyimda, oʻrtogʻi undan rangi va sochi bilan farq qiladi."""
+
+    KIYIM = 'koylak'
+    libos = JAMIYAT
+
+    def _sochlar(self):
+        kokil = ''.join(
+            f'<path d="M{z * 21} -112 Q{z * 35} -116 {z * 35} -102 Q{z * 35} -91 {z * 28} -88 Q{z * 25.5} -97 {z * 22} -105 Z" fill="{SOCH}"/>'
+            for z in (-1, 1))
+        bant = ''.join(
+            f'<path d="M{z * 22.5} -111 Q{z * 23} -120 {z * 30} -118 Q{z * 28} -113.5 {z * 31.5} -108.5 Q{z * 25.5} -106 {z * 22.5} -111 Z" '
+            f'fill="{ANOR}" stroke="{SIYOH}" stroke-width="{1.7 / self.sk:.2f}" stroke-linejoin="round"/>' for z in (-1, 1))
+        old = (f'<path d="M-25.5 -97 Q-29 -122.5 0 -123 Q29 -122.5 25.5 -97 Q22.5 -109 12 -113 Q0 -106 -12 -113 Q-22.5 -109 -25.5 -97 Z" '
+               f'fill="{SOCH}"/>' + bant)
+        return kokil, old
 
 
 class Ogil(_Tik):

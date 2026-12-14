@@ -5,6 +5,8 @@ keyframes bilan beriladi; har elementning inline `transform`/`opacity` qiymati k
 hisoblanadi: <style> olib tashlansa (animatsiyani kamaytirish rejimi) aynan shu poza qoladi.
 """
 import json
+import os
+import sys
 import math
 from pathlib import Path
 
@@ -230,6 +232,11 @@ def kaft_yoli(sahna, S, L1, L2, kalit, nuqtalar, tomon='tashqi', boluv=6):
     """Kaft nuqtadan nuqtaga toʻgʻri chiziqda yuradi; har oraliq kadrda burchaklar qayta
     hisoblanadi. Burchak emas, nuqta berilgani uchun qoʻl chetga aylanib ketmaydi.
     kalit: harakatsiz rejimdagi kaft nuqtasi. nuqtalar: {foiz: (x, y)} yoki None."""
+    if os.environ.get('QOL_YETMAYDI'):          # tekshiruv: kaft yetmaydigan nuqtalar (qoʻl choʻzilib qoladi)
+        for p, v in [('kalit', kalit)] + sorted((nuqtalar or {}).items()):
+            d = math.hypot(v[0] - S[0], v[1] - S[1])
+            if d > (L1 + L2) * 1.03:
+                print(f'  qoʻl yetmaydi: {p}: {d:.1f} > {L1 + L2}', file=sys.stderr)
     if not nuqtalar:
         return boglam_style(sahna, S, L1, ik_tanla(S, kalit, L1, L2, tomon))
     tartib = sorted(nuqtalar)
