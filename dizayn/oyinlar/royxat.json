@@ -46,6 +46,11 @@
   "a_goyo-2",
   "a_goyo-3"
  ],
+ "a_harf_tovush": [
+  "a_harf_tovush-1",
+  "a_harf_tovush-2",
+  "a_harf_tovush-3"
+ ],
  "a_hikoya": [
   "a_hikoya-1",
   "a_hikoya-2",
@@ -137,6 +142,11 @@
   "a_rasmkitob-1",
   "a_rasmkitob-2",
   "a_rasmkitob-3"
+ ],
+ "a_robot": [
+  "a_robot-1",
+  "a_robot-2",
+  "a_robot-3"
  ],
  "a_sana": [
   "a_sana-1",
@@ -347,10 +357,30 @@
   "t_agdar-2",
   "t_agdar-3"
  ],
+ "t_arqon": [
+  "t_arqon-1",
+  "t_arqon-2",
+  "t_arqon-3"
+ ],
+ "t_arqon_tortish": [
+  "t_arqon_tortish-1",
+  "t_arqon_tortish-2",
+  "t_arqon_tortish-3"
+ ],
+ "t_besh_tosh": [
+  "t_besh_tosh-1",
+  "t_besh_tosh-2",
+  "t_besh_tosh-3"
+ ],
  "t_bogbon": [
   "t_bogbon-1",
   "t_bogbon-2",
   "t_bogbon-3"
+ ],
+ "t_bogich": [
+  "t_bogich-1",
+  "t_bogich-2",
+  "t_bogich-3"
  ],
  "t_chiz": [
   "t_chiz-1",
