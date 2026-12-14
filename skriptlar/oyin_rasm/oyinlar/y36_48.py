@@ -11,7 +11,7 @@ from ..odamlar import *
 from ..royxat import sahna
 from .y12_24 import _egik, _strelka, _sorov_belgi, _nigoh, _chizish, _mum, _qalam_yoli, MUM_UCH, _doira_nuqtalar
 from .y24_36 import (_yetkaz, _gap, _yur_yol, _stol, _hovli, _quyosh, _bayroqcha, _sakrat, _hafta, _besh_daqiqa,
-                     _taqiqli, _xafa_yuz, _mushuk_belgi, _tomchilar, _puf, _olma)
+                     _taqiqli, _xafa_yuz, _mushuk_belgi, _tomchilar, _puf, _olma, _dasturxon, _uy_belgi, DX_STOL)
 
 BK = 0.92                     # 3–4 yoshli bola (Ogil) oʻlchami
 
@@ -3187,3 +3187,202 @@ def j_bekinmachoq_3():
     return s.svg(deraza(150, 132, eni=64, boyi=86) + _parda(x0, x1, y0, y1) + _kreslo(KX)
                  + soya(OX, 50) + ona.chiz() + ona_barmoq + soya(BX, 22) + bola.chiz() + bola_barmoq + tasdiq
                  + pufak(166, 42, 150, 54, dum=(-26, 54), ich=ich, style=s.mayin((48, 97))))
+
+
+# ---------------- j_mehmon: Xola-xola ----------------
+# Bola — mezbon, qoʻgʻirchoq va ayiqcha — mehmon. Salom (qoʻl koʻksida), choynakdan piyolaga choy, «marhamat»
+# (piyolani uzatish), «rahmat» (yurak). Soʻng rollar almashadi: ona mezbon, bola mehmon.
+
+CH_UCH = (-26, -27)                 # choynak jumragi uchi (choynak koordinatasida, k=1)
+CH_DASTA = (21, -14)                # choynak dastasi (ushlash nuqtasi)
+
+
+def _choynak(k=1.0, yon=1):
+    """Choynak (oq, koʻk paxta naqshli): (0, 0) — tubi oʻrtasi; jumragi chapga (yon=-1 da oʻngga)."""
+    gul = ''.join(f'<path d="M{x} {y - 3.4} L{x + 2.6} {y} L{x} {y + 3.4} L{x - 2.6} {y} Z" fill="{AQL}"/>' for x, y in ((-8, -12), (0, -10), (8, -12)))
+    return (f'<g transform="scale({k * -yon} {k})" transform-origin="0 0"><g transform="scale(-1 1)">'
+            f'<path d="M14 -22 Q27 -23 25 -12 Q23 -4 14 -6" fill="none" stroke="{SIYOH}" stroke-width="4.6" stroke-linecap="round"/>'
+            f'<path d="M14 -22 Q27 -23 25 -12 Q23 -4 14 -6" fill="none" stroke="{OQ}" stroke-width="1.8" stroke-linecap="round"/>'
+            f'<path d="M-13 -9 Q-21 -11 -26 -27 L-22.5 -28 Q-19 -17 -12 -16 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="M-15 0 Q-20 -10 -15 -20 Q-10 -27 0 -27 Q10 -27 15 -20 Q20 -10 15 0 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/>'
+            f'{gul}<ellipse cx="0" cy="-26.5" rx="8.5" ry="2.6" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<circle cx="0" cy="-30.5" r="2.6" fill="{AQL}" stroke="{SIYOH}" stroke-width="1.6"/></g></g>')
+
+
+def _bug(s, x, y, a, b, k=1.0):
+    """Piyoladan koʻtarilayotgan bugʻ."""
+    return ''.join(f'<g {s.suz(a + i * 5, b + i * 5, dy=-12, kalit=True)}><path d="M{x + dx:.1f} {y:.1f} q{-3 * k:.1f} {-4 * k:.1f} 0 {-8 * k:.1f} q{3 * k:.1f} {-4 * k:.1f} 0 {-8 * k:.1f}" '
+                   f'fill="none" stroke="{KULRANG}" stroke-width="2.2" stroke-linecap="round"/></g>' for i, dx in enumerate((-5 * k, 4 * k)))
+
+
+def _piyola_q(x, y, k=1.0, choy=False, style=''):
+    """Piyola (sahnada): (x, y) — tubi; choy=True — ichida choy (koʻrinadigan qatlam)."""
+    return f'<g {style}>{narsa("piyola", x, y - 34 * k * 0.36, 34 * k)}</g>'
+
+
+def _piyola_belgi(k=1.0):
+    """Pufak uchun: bugʻi chiqayotgan choyli piyola («marhamat»)."""
+    bug = ''.join(f'<path d="M{dx} -8 q-3 -4 0 -8 q3 -4 0 -8" fill="none" stroke="{KULRANG}" stroke-width="2" stroke-linecap="round"/>' for dx in (-5, 4))
+    return f'<g transform="scale({k})">{bug}{narsa("piyola", 0, 2, 34)}</g>'
+
+
+MH_DOLL = (136, 228)                                 # yaqin kadr: qoʻgʻirchoq markazi (stol ortida)
+MH_P = (196, QC_STOL)                                # mehmon piyolasi (stol ustida)
+
+
+def _mh_qogirchoq(s, kadrlar=None, x=MH_DOLL[0], y=MH_DOLL[1], olcham=92):
+    """Mehmon qoʻgʻirchoq (stol ortida oʻtiribdi); kadrlar — taʼzim (burilish) kadrlari."""
+    st = s.bur(0, kadrlar, nuqta=(x, QC_STOL + 20)) if kadrlar else ''
+    return f'<g {st}>{narsa("qogirchoq", x, y, olcham)}</g>'
+
+
+def _qol_koksida(odam, yon='ong'):
+    """Qoʻl koʻksida (salom / rahmat) — qoʻl koordinatasida."""
+    return (-3 if yon == 'ong' else 3, -78)
+
+
+def _korpacha(x, eni=46, rang=QALB):
+    """Polda koʻrpacha (oldidan): (x) — oʻrtasi."""
+    return (f'<rect x="{x - eni / 2}" y="{YER - 9}" width="{eni}" height="10" rx="4" fill="{rang}" stroke="{SIYOH}" stroke-width="2.2"/>'
+            f'<path d="M{x - eni / 2 + 6} {YER - 4} H{x + eni / 2 - 6}" stroke="{QUYOSH}" stroke-width="2" stroke-dasharray="4 3"/>')
+
+
+@sahna('j_mehmon', 1)
+def j_mehmon_1():
+    """Bola — mezbon: xontaxta ortida turibdi, dasturxonda choynak va piyolalar. Mehmonlar — oʻyinchoqlar:
+    ayiqcha koʻrpachada oʻtiribdi, ona qoʻgʻirchoqni «yurgizib» olib keladi va koʻrpachaga oʻtqazadi. Bola
+    qoʻlini koʻksiga qoʻyib salom beradi va kaftini ochib joyni koʻrsatadi — «marhamat»; qoʻgʻirchoq taʼzim qiladi."""
+    s = Sahna(14)
+    TX, OX, BX = 196, 52, 196
+    Q0, Q1, AYQ = 84, 120, 276                                    # qoʻgʻirchoq: kelishi, joyi; ayiqcha joyi
+    QY = YER - 8                                                  # qoʻgʻirchoq tagi (koʻrpacha ustida)
+    QO = 50                                                       # qoʻgʻirchoq oʻlchami
+    ona = Ona(s, OX, k=1.0).kul(0, 99).gapir(8, 28, qadam=5, kalit=False).gapir(74, 84, qadam=4, kalit=False)
+    ona.qara(9, 6)
+    # qoʻgʻirchoq: uch sakrash bilan keladi (6..30), oʻtiradi; 74..84 da taʼzim
+    qyol = {0: (Q0, QY), 6: (Q0, QY)}
+    for i in range(3):
+        a_ = 6 + 8 * i
+        qyol[a_ + 4] = (Q0 + (Q1 - Q0) * (i + 0.5) / 3, QY - 14)
+        qyol[a_ + 8] = (Q0 + (Q1 - Q0) * (i + 1) / 3, QY)
+    qyol[100] = (Q1, QY)
+    doll_st = s.bur(0, {0: 0, 74: 0, 78: 14, 82: 14, 86: 0, 100: 0}, nuqta=(0, 0))
+    doll = f'<g {s.yur((Q1, QY), qyol)}><g {doll_st}>{narsa("qogirchoq", 0, -QO * 0.43, QO)}</g></g>'
+    ush = lambda p: (p[0] - 12, p[1] - QO * 0.55)
+    _qol_yoli(ona, 'ong', ush((Q1, QY)), {t_: ush(p) for t_, p in qyol.items()} | {74: ush((Q1, QY)), 78: (Q1 - 4, QY - QO * 0.6), 82: (Q1 - 4, QY - QO * 0.6), 86: ush((Q1, QY))})
+    # bola: salom (34..46: qoʻl koʻksida, taʼzim), «marhamat» (50..72: kaft ochiq, joyni koʻrsatadi)
+    bola = _bola(s, BX).qara(-8, 4).kul(46, 99, kalit=True).gapir(34, 42, qadam=4, kalit=False).gapir(52, 62, qadam=4, kalit=False)
+    kok = _qol_koksida(bola)
+    bola.qol('ong', 'dam', {0: 'dam', 32: 'dam', 36: kok, 46: kok, 50: 'dam', 100: 'dam'}, tomon='tashqi')
+    MARH = (164, 204)
+    _qol_yoli(bola, 'ch', MARH, {0: bola.sahnaga(*bola.kaft_dam('ch')), 48: bola.sahnaga(*bola.kaft_dam('ch')), 54: MARH, 72: MARH,
+                                 78: bola.sahnaga(*bola.kaft_dam('ch')), 100: bola.sahnaga(*bola.kaft_dam('ch'))}, tomon='past')
+    kaft = bola.kaftda('ch', f'<g {s.korin((53, 73))}><g transform="rotate(-78)">{_barmoqlar(5, 0.9)}</g></g>', siljish=(-2, -2))
+    bola.bosh(0, {0: 0, 34: 0, 38: 10, 44: 10, 48: 0, 100: 0})
+    stol = (_dasturxon(TX, eni=124) + f'<g transform="translate({TX} {DX_STOL})">{_choynak(0.78)}</g>'
+            + _piyola_q(TX - 40, DX_STOL, k=0.7) + _piyola_q(TX + 40, DX_STOL, k=0.7))
+    ich = _gap(_uy_belgi(1.1), yurak(0, 0, 1.1), oraliq=30)
+    return s.svg(soya(OX, 50) + ona.chiz(qolsiz=('ong',)) + bola.chiz() + stol
+                 + _korpacha(Q1) + _korpacha(AYQ) + ayiq(AYQ, YER - 6, 52) + doll + ona.qol_svg('ong') + kaft
+                 + pufak(214, 56, 76, 46, dum=(-14, 46), ich=ich, style=s.mayin((50, 97)))
+                 + yurak(Q1 + 6, YER - 70, 0.8, s.suz(80, 97, dy=-16, kalit=False)))
+
+
+@sahna('j_mehmon', 2)
+def j_mehmon_2():
+    """Salomlashish va choy (yaqin kadr, dasturxon): mezbon bola qoʻlini koʻksiga qoʻyib taʼzim qiladi, ona
+    qoʻgʻirchoqni taʼzim qildiradi. Bola choynakdan mehmon piyolasiga choy quyadi va piyolani qoʻgʻirchoq tomon
+    suradi — «marhamat» (pufakda bugʻli piyola). Qoʻgʻirchoq «rahmat» deydi (pufakda yurak), bola quvonadi."""
+    s = Sahna(15)
+    ona, bola = _qc_odamlar(s, BX=252)
+    # salom: bola (2..14), qoʻgʻirchoq (8..18); rahmat: qoʻgʻirchoq (66..76)
+    tazim = s.bur(0, {0: 0, 3: 0, 8: -8, 13: -8, 17: 0, 100: 0}, nuqta=(252, 330))
+    dk = {0: 0, 9: 0, 13: -14, 17: -14, 20: 0, 66: 0, 70: -14, 75: -14, 78: 0, 100: 0}
+    doll = _mh_qogirchoq(s, dk)
+    ona.qol('ong', _koz_ostida(ona, 'ong', (MH_DOLL[0] - 24, MH_DOLL[1] + 8)), tomon='past')
+    ona.qara(8, 2).kul(0, 99).gapir(10, 18, qadam=4, kalit=False).gapir(66, 76, qadam=4, kalit=False)
+    # choynak: stolda (dam) -> koʻtariladi -> quyadi (26..38) -> joyiga
+    K = 1.45
+    CH0 = (298, QC_STOL)                                         # choynak tubi (stolda)
+    dasta = lambda p: (p[0] + CH_DASTA[0] * K, p[1] + CH_DASTA[1] * K)
+    QUY = (MH_P[0] + 40, MH_P[1] - 12)                           # quyish payti choynak tubi
+    hd, hq = dasta(CH0), dasta(QUY)
+    a = math.radians(-34)
+    dx, dy = CH_DASTA[0] * K, CH_DASTA[1] * K
+    hq_t = (QUY[0] + dx * math.cos(a) - dy * math.sin(a), QUY[1] + dx * math.sin(a) + dy * math.cos(a))   # egilgan choynak dastasi
+    kok = bola.sahnaga(*_qol_koksida(bola))
+    _qol_yoli(bola, 'ong', hd, {0: kok, 13: kok, 18: hd, 21: hd, 26: hq, 29: hq_t, 36: hq_t, 39: hq, 43: hd, 46: hd, 52: (300, 240), 100: (300, 240)})
+    ch_yol = {0: CH0, 21: CH0, 26: QUY, 38: QUY, 43: CH0, 100: CH0}
+    burch = s.bur(0, {0: 0, 26: 0, 29: -34, 36: -34, 39: 0, 100: 0}, nuqta=(0, 0))
+    choynak = f'<g {s.yur(CH0, ch_yol)}><g {burch}>{_choynak(K)}</g></g>'
+    # oqim: jumrak uchidan piyolaga (quyish paytida, burchak -34)
+    a = math.radians(-34)
+    ux, uy = CH_UCH[0] * K, CH_UCH[1] * K
+    tip = (QUY[0] + ux * math.cos(a) - uy * math.sin(a), QUY[1] + ux * math.sin(a) + uy * math.cos(a))
+    oqim = (f'<path d="M{tip[0]:.1f} {tip[1]:.1f} Q{tip[0] - 3:.1f} {tip[1] + 10:.1f} {MH_P[0] + 2:.1f} {MH_P[1] - 12:.1f}" fill="none" '
+            f'stroke="{TANA}" stroke-width="3.4" stroke-linecap="round" {s.korin((29.5, 36), kalit=False)}/>')
+    # piyola: stolda; 48..56 da bola uni qoʻgʻirchoq tomon suradi
+    P1 = (MH_P[0] - 26, MH_P[1])
+    p_yol = {0: MH_P, 48: MH_P, 56: P1, 97: P1, 99.5: MH_P, 100: MH_P}
+    sur_q = (MH_P[0] + 10, MH_P[1] - 14)
+    ch_dam = (262, 250)
+    _qol_yoli(bola, 'ch', ch_dam, {0: ch_dam, 44: ch_dam, 48: sur_q, 56: (P1[0] + 10, P1[1] - 14), 62: ch_dam, 100: ch_dam})
+    piyola = f'<g {s.sur((0, 0), {t_: (p[0] - MH_P[0], p[1] - MH_P[1]) for t_, p in p_yol.items()}, ease="ease-in-out")}>{_piyola_q(*MH_P, k=1.3)}{_bug(s, MH_P[0], MH_P[1] - 22, 40, 60)}{_bug(s, MH_P[0], MH_P[1] - 22, 60, 80)}</g>'
+    bola.qara(-7, 3, yol={0: (-8, 0), 18: (-8, 0), 21: (8, 4), 24: (-6, 5), 44: (-6, 5), 58: (-9, 0), 100: (-9, 0)})
+    bola.kul(76, 99, kalit=True).gapir(3, 12, qadam=4, kalit=False).gapir(56, 64, qadam=4, kalit=False)
+    marhamat = pufak(210, 54, 52, 46, dum=(14, 40), ich=_piyola_belgi(), style=s.mayin((56, 72)))
+    rahmat = pufak(150, 118, 50, 44, dum=(-8, 46), ich=yurak(0, 2, 1.3), style=s.mayin((66, 97)))
+    return s.svg(f'<g {tazim}>{bola.chiz(qolsiz=("ch", "ong"))}</g>' + ona.chiz(qolsiz=('ong',)) + doll + ona.qol_svg('ong')
+                 + _qc_stol() + piyola + oqim + f'<g {tazim}>{bola.qol_svg("ch")}</g>' + choynak + f'<g {tazim}>{bola.qol_svg("ong")}</g>'
+                 + marhamat + rahmat + yurak(176, 160, 0.9, s.suz(80, 97, dy=-14, kalit=False)))
+
+
+@sahna('j_mehmon', 3)
+def j_mehmon_3():
+    """Rollar almashadi (almashish belgisi): endi ona — mezbon, bola — mehmon. Ona qoʻlini koʻksiga qoʻyib
+    salom beradi, choynakdan bolaning piyolasiga choy quyadi va «marhamat» deydi. Bola qoʻlini koʻksiga
+    qoʻyib «rahmat» deydi (yurak) va piyolani ikki qoʻllab olib, choy ichgandek qiladi."""
+    s = Sahna(15)
+    ona, bola = _qc_odamlar(s, BX=246)
+    K = 1.45
+    P = (212, QC_STOL)                                            # bolaning piyolasi
+    CH0 = (122, QC_STOL)
+    QUY = (P[0] - 40, P[1] - 12)
+    A = 34                                                        # choynak oʻngga egiladi (jumragi oʻngda)
+    dasta = lambda p: (p[0] - CH_DASTA[0] * K, p[1] + CH_DASTA[1] * K)
+    a = math.radians(A)
+    dx, dy = -CH_DASTA[0] * K, CH_DASTA[1] * K
+    hd, hq = dasta(CH0), dasta(QUY)
+    hq_t = (QUY[0] + dx * math.cos(a) - dy * math.sin(a), QUY[1] + dx * math.sin(a) + dy * math.cos(a))
+    kok_o = ona.sahnaga(-3, -80)
+    _qol_yoli(ona, 'ong', hd, {0: hd, 12: hd, 16: kok_o, 24: kok_o, 28: hd, 31: hd, 36: hq, 39: hq_t, 47: hq_t, 50: hq, 54: hd, 100: hd})
+    ona.bosh(0, {0: 0, 16: 0, 19: 6, 23: 6, 26: 0, 100: 0})
+    ona.qara(9, 3).kul(0, 99).gapir(16, 24, qadam=4, kalit=False).gapir(56, 66, qadam=4, kalit=False)
+    ch_yol = {0: CH0, 31: CH0, 36: QUY, 50: QUY, 54: CH0, 100: CH0}
+    burch = s.bur(0, {0: 0, 36: 0, 39: A, 47: A, 50: 0, 100: 0}, nuqta=(0, 0))
+    choynak = f'<g {s.yur(CH0, ch_yol)}><g {burch}>{_choynak(K, yon=-1)}</g></g>'
+    ux, uy = -CH_UCH[0] * K, CH_UCH[1] * K
+    tip = (QUY[0] + ux * math.cos(a) - uy * math.sin(a), QUY[1] + ux * math.sin(a) + uy * math.cos(a))
+    oqim = (f'<path d="M{tip[0]:.1f} {tip[1]:.1f} Q{tip[0] + 3:.1f} {tip[1] + 10:.1f} {P[0] - 2:.1f} {P[1] - 12:.1f}" fill="none" '
+            f'stroke="{TANA}" stroke-width="3.4" stroke-linecap="round" {s.korin((39.5, 46), kalit=False)}/>')
+    # bola: salom (koʻksida), rahmat (66..76: koʻksida, taʼzim), keyin piyolani olib ichgandek (80..94)
+    tazim = s.bur(0, {0: 0, 16: 0, 20: -7, 24: -7, 27: 0, 66: 0, 70: -7, 75: -7, 78: 0, 100: 0}, nuqta=(246, 330))
+    kok_b = bola.sahnaga(*_qol_koksida(bola))
+    bdam_o, bdam_c = (296, 250), (252, 252)
+    lab = bola.yuz_sahnada('ogiz')
+    ICH = (lab[0] - 6, lab[1] + 22)
+    _qol_yoli(bola, 'ong', bdam_o, {0: bdam_o, 14: bdam_o, 18: kok_b, 26: kok_b, 30: bdam_o, 64: bdam_o, 68: kok_b, 77: kok_b, 80: (P[0] + 14, P[1] - 12),
+                                     83: (P[0] + 14, P[1] - 12), 88: (ICH[0] + 14, ICH[1] + 2), 94: (ICH[0] + 14, ICH[1] + 2), 97: bdam_o, 100: bdam_o})
+    _qol_yoli(bola, 'ch', bdam_c, {0: bdam_c, 78: bdam_c, 80: (P[0] - 13, P[1] - 10), 83: (P[0] - 13, P[1] - 10), 88: (ICH[0] - 13, ICH[1] + 4),
+                                   94: (ICH[0] - 13, ICH[1] + 4), 97: bdam_c, 100: bdam_c})
+    p_yol = {0: P, 83: P, 88: ICH, 94: ICH, 97: P, 100: P}
+    piyola = (f'<g {s.sur((0, 0), {t_: (q[0] - P[0], q[1] - P[1]) for t_, q in p_yol.items()})}>{_piyola_q(*P, k=1.3)}'
+              f'{_bug(s, P[0], P[1] - 22, 50, 70)}{_bug(s, P[0], P[1] - 22, 70, 86)}</g>')
+    bola.qara(-8, 2, yol={0: (-9, -2), 30: (-9, -2), 34: (-8, 5), 50: (-8, 5), 54: (-9, -1), 80: (-9, -1), 83: (-6, 6), 100: (-6, 6)})
+    bola.kul(66, 80, kalit=True).gapir(18, 26, qadam=4, kalit=False).gapir(66, 76, qadam=4, kalit=False).qatlam('koz_yumuq', (88, 94), kalit=False)
+    almash = f'<g transform="translate(165 40)"><g {s.pop(0, 16, kalit=True)}>{_almash_belgi(1.0)}</g></g>'
+    marhamat = pufak(132, 70, 52, 46, dum=(-20, 40), ich=_piyola_belgi(), style=s.mayin((56, 72)))
+    rahmat = pufak(206, 60, 50, 44, dum=(10, 40), ich=yurak(0, 2, 1.3), style=s.mayin((66, 97)))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + f'<g {tazim}>{bola.chiz(qolsiz=("ch", "ong"))}</g>' + _qc_stol()
+                 + oqim + piyola + f'<g {tazim}>{bola.qol_svg("ch")}{bola.qol_svg("ong")}</g>' + choynak + ona.qol_svg('ong')
+                 + almash + marhamat + rahmat)
