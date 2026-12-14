@@ -13,7 +13,7 @@ from .y12_24 import _sorov_belgi
 from .y24_36 import _quyosh, _mushuk_belgi, _gap, _plyus
 from .y36_48 import _qol_yoli, _koz_ostida, _sy_odamlar, _sy_stol, _zar, _raqam, _yulduz, _qc_odamlar, _qc_stol, _buvi_yuz, _bola_yuz
 from .y48_60 import _bola, _ortoq, _chapaklar, _ovoz, _yurish_bolak, _ona_yuz, _teng, _ikki_qatlam
-from .y60_72 import _lupa, _ruchka, _daftar, _yozuv, _oy_yarim, _yd_bet_tik
+from .y60_72 import _lupa, _ruchka, _daftar, _yozuv, _oy_yarim, _yd_bet_tik, _maysa
 
 BK = 1.0
 
@@ -882,3 +882,116 @@ def a_zar_hisob_3():
     return s.svg(ona.chiz(qolsiz=('ch', 'ong')) + ''.join(q_orqa) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol() + yorit + zar1 + zar2
                  + ''.join(q_old) + bola.qol_svg('ch') + bola.qol_svg('ong') + o_puf + b_puf
                  + chaqna(s, [(276, 22, 0.7), (222, 74, 0.6)], 68, 82))
+
+
+# ---------------- a_sakrab_sanash: sakrab sanash ----------------
+# Hovlida (maysa). Har sakrash qoʻnadigan joy ustida son paydo boʻladi; oyoq izi — nuqtali yoy.
+
+SS_Y = 42           # sonlar qatori
+SS_OX, SS_OK, SS_BK = 46, 0.88, 1.12
+
+
+def _sakrash_bolak(s, bola, sakrashlar, kalit_dx=0.0, baland=24):
+    """Bola sakraydi: sakrashlar [(a, b, dx)] — a da choʻkkalaydi, oʻrtada eng tepada, b da qoʻnadi.
+    Havoda oyoqlar bukiladi, qoʻllar koʻtariladi. Tashqi guruh uslubini qaytaradi; qoʻllar yoʻli ham shu yerda."""
+    yol, oy, x0 = {0: (0, 0)}, {0: T('none')}, 0
+    qol_yol = {0: 'dam'}
+    for a, b, dx in sakrashlar:
+        d = b - a
+        yol[a - 3], yol[a] = (x0, 0), (x0, 3)
+        for i in range(1, 6):
+            u = i / 6
+            yol[round(a + d * u, 2)] = (x0 + dx * u, -baland * 4 * u * (1 - u))
+        yol[b], yol[b + 2.5] = (x0 + dx, 3), (x0 + dx, 0)
+        oy[a], oy[round(a + d * 0.3, 2)], oy[round(b - d * 0.15, 2)], oy[b] = T('none'), T('translate(0px,-6px)'), T('translate(0px,-6px)'), T('none')
+        qol_yol[a - 3], qol_yol[a] = 'dam', 'orqa'
+        qol_yol[round(a + d * 0.45, 2)], qol_yol[b] = 'tepa', 'dam'
+        x0 += dx
+    yol[100], oy[100], qol_yol[100] = (x0, 0), T('none'), 'dam'
+    for yon, z in (('ch', -1), ('ong', 1)):
+        nuq = {'dam': 'dam', 'orqa': (z * 22, -60), 'tepa': (z * 42, -120)}
+        bola.qol(yon, 'dam', {p: nuq[v] for p, v in qol_yol.items()})
+    bola.qism('oyoq_ch', s.harakat(T('none'), oy, ease='ease-in-out'))
+    bola.qism('oyoq_ong', s.harakat(T('none'), oy, ease='ease-in-out'))
+    return s.sur((kalit_dx, 0), yol, ease='linear'), yol
+
+
+def _sakrash_soya(s, x, yol, kalit_dx):
+    """Bola ostidagi soya: x boʻyicha yuradi, havoda kichrayadi."""
+    sur = s.sur((kalit_dx, 0), {p: (v[0], 0) for p, v in yol.items()}, ease='linear')
+    kich = s.harakat(T('scale(1)'), {p: T(f'scale({max(0.55, 1 + v[1] / 40):.2f})') for p, v in yol.items()}, nuqta=(x, YER), ease='linear')
+    return f'<g {sur}><g {kich}>{soya(x, 28, 6)}</g></g>'
+
+
+def _sakrash_izi(s, x0, x1, a, b, baland=24):
+    """Sakrash yoyi (oyoq izi): nuqtali, sakrashdan keyin asta koʻrinadi."""
+    d = f'M{x0} {YER - 4} Q{(x0 + x1) / 2} {YER - 4 - baland * 2} {x1} {YER - 4}'
+    return (f'<path d="{d}" fill="none" stroke="{OQ}" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" '
+            f'{s.mayin((a, b), otish=3)}/>')
+
+
+def _sakrash_sahna(s, BX0, dx, sonlar, boshi=None, kalit_oxir=True):
+    """Ona chapda; bola BX0 dan dx qadam bilan 4 marta sakraydi. sonlar: har qoʻnishda paydo boʻladigan son.
+    boshi: boshlangʻich joy ustidagi son (boʻlsa)."""
+    vaqt = [(8, 18), (24, 34), (40, 50), (56, 66)]
+    ona = Ona(s, SS_OX, k=SS_OK, holat='tik').qara(5, -2, yol={0: (5, 1), 100: (5, 1)}).kul(0, 4, 70, 100)
+    for a, b in vaqt:
+        ona.gapir(b, b + 5, qadam=5, kalit=False)
+    chapak(ona, 74, 90, marta=3, y=-82, keng=22)
+    yon = 1 if dx > 0 else -1
+    bola = _bola(s, BX0, k=SS_BK).qara(5 * yon, -1).kul(70, 99)
+    for a, b in vaqt:
+        bola.gapir(b, b + 5, qadam=5, kalit=False)
+    jami = dx * len(vaqt)
+    st, yol = _sakrash_bolak(s, bola, [(a, b, dx) for a, b in vaqt], kalit_dx=jami)
+    korin = s.harakat('opacity:1', {0: 'opacity:0', 3: 'opacity:1', 93: 'opacity:1', 97: 'opacity:0', 100: 'opacity:0'}, ease='linear')
+    izlar = ''.join(_sakrash_izi(s, BX0 + dx * i, BX0 + dx * (i + 1), b, 96) for i, (a, b) in enumerate(vaqt))
+    raqam = lambda son, x: _raqam(son, x, SS_Y, 22 if son < 10 else 20, eni=3.2)
+    sonlar_svg = ''.join(f'<g transform="translate({BX0 + dx * (i + 1)} {SS_Y})"><g {s.pop(b, 96)}>'
+                         f'<g transform="translate({-(BX0 + dx * (i + 1))} {-SS_Y})">{raqam(son, BX0 + dx * (i + 1))}</g></g></g>'
+                         for i, ((a, b), son) in enumerate(zip(vaqt, sonlar)))
+    if boshi is not None:
+        sonlar_svg += f'<g {s.mayin((0, 97), otish=3)}>{raqam(boshi, BX0)}</g>'
+    sonlar_svg += chaqna(s, [(BX0 + jami + 18 * yon, SS_Y - 18, 0.7)], 66, 80)
+    return (_maysa() + soya(SS_OX, 36, 7) + ona.chiz() + izlar + f'<g {korin}>{_sakrash_soya(s, BX0, yol, jami)}'
+            f'<g {st}>{bola.chiz()}</g></g>' + sonlar_svg)
+
+
+@sahna('a_sakrab_sanash', 1)
+def a_sakrab_sanash_1():
+    """Hovlida: bola oldinga toʻrt marta sakraydi; har qoʻnishda ikkalasi sonni aytadi — joy ustida 2, 4, 6, 8
+    paydo boʻladi, orqada nuqtali yoy qoladi. Oxirida ona chapak chaladi."""
+    s = Sahna(10)
+    return s.svg(_sakrash_sahna(s, 128, 40, (2, 4, 6, 8)))
+
+
+@sahna('a_sakrab_sanash', 2)
+def a_sakrab_sanash_2():
+    """Chapak bilan 5 tadan: ona va bola yuzma-yuz turib, birga toʻrt marta chapak chaladi. Har chapakda
+    ikkalasi sonni aytadi — tepada 5, 10, 15, 20 paydo boʻladi; chapak ovozi yoylar bilan taraladi."""
+    s = Sahna(10)
+    OX, BX = 92, 236
+    ona = Ona(s, OX, k=SS_OK, holat='tik').qara(5, 0).kul(0, 4, 72, 100)
+    bola = _bola(s, BX, k=SS_BK).qara(-5, -1).kul(72, 100)
+    chapak(ona, 8, 72, marta=4, y=-82, keng=22)
+    chapak(bola, 8, 72, marta=4, y=-74, keng=20)
+    vaqt = [16, 32, 48, 64]
+    for t_ in vaqt:
+        ona.gapir(t_, t_ + 6, qadam=6, kalit=False)
+        bola.gapir(t_, t_ + 6, qadam=6, kalit=False)
+    o_q, b_q = ona.sahnaga(0, -82), bola.sahnaga(0, -74)
+    ovoz = _ovoz(s, o_q[0] + 12, o_q[1], 1, vaqt) + _ovoz(s, b_q[0] - 12, b_q[1], -1, vaqt)
+    xs = (130, 168, 210, 254)
+    sonlar = ''.join(f'<g transform="translate({x} {SS_Y})"><g {s.pop(t_, 96)}>'
+                     f'<g transform="translate({-x} {-SS_Y})">{_raqam(son, x, SS_Y, 22 if son < 10 else 20, eni=3.2)}</g></g></g>'
+                     for x, t_, son in zip(xs, vaqt, (5, 10, 15, 20)))
+    return s.svg(_maysa() + soya(OX, 36, 7) + ona.chiz() + soya(BX, 28, 6) + bola.chiz() + ovoz + sonlar
+                 + chaqna(s, [(266, SS_Y - 10, 0.7), (108, SS_Y + 2, 0.6)], 66, 80))
+
+
+@sahna('a_sakrab_sanash', 3)
+def a_sakrab_sanash_3():
+    """Teskari sanash: bola oʻngdan (ustida 10) onaga qarab orqaga toʻrt marta sakraydi; har qoʻnishda
+    ikkalasi sonni aytadi — 8, 6, 4, 2. Oxirida ona chapak chaladi."""
+    s = Sahna(10)
+    return s.svg(_sakrash_sahna(s, 288, -40, (8, 6, 4, 2), boshi=10))
