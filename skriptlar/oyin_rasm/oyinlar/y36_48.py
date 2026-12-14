@@ -1112,3 +1112,172 @@ def t_tirmashish_3():
     argimchoq = f'<g {s.bur(0, burchak, nuqta=AR_P)}>{zanjir}{ar_bola}{orindiq}</g>'
     return s.svg(_quyosh(170, 36, 13, s.bur(0, {0: 0, 100: 45}, ease='linear')) + _yumshoq_toshama(14, 318)
                  + _turnik() + _argimchoq_ramka() + soya(OX, 32) + ona.chiz() + turnik_bola + argimchoq)
+
+
+# ---------------- t_raqs ----------------
+
+RQ_KOL, RQ_ONA, RQ_BOLA = 40, 136, 252          # kolonka, ona, bola
+
+
+def _kolonka(s, x, ijro, y=YER, kalit_pauza=False):
+    """Musiqa kolonkasi: ijro [(a, b)] oraliqlarida karnaylari urib turadi va notalar uchadi; qolgan vaqtda
+    ustida «pauza» belgisi (ikki chiziq). Kalit: ijro holatida."""
+    urish = {0: T('scale(1)'), 100: T('scale(1)')}
+    for a, b in ijro:
+        t_ = a
+        while t_ + 6 <= b:
+            urish[t_], urish[t_ + 3], urish[t_ + 6] = T('scale(1)'), T('scale(1.18)'), T('scale(1)')
+            t_ += 6
+    karnay = ''.join(f'<g transform="translate({x} {y - cy})"><g {s.harakat(T("scale(1)"), urish)}>'
+                     f'<circle r="{r}" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2"/><circle r="{r * 0.4:.1f}" fill="{SIYOH}"/></g></g>'
+                     for cy, r in ((44, 7), (20, 11)))
+    quti = f'<rect x="{x - 19}" y="{y - 62}" width="38" height="62" rx="6" fill="{JAMIYAT}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+    notalar = ''
+    for i, (a, b) in enumerate(ijro):
+        d = b - a
+        for j in range(max(1, int(d // 12))):
+            t0 = a + j * 12
+            notalar += nota(x + 6 + (j % 3) * 9, y - 76, 1.25 + (j % 2) * 0.15, s.suz(t0, min(t0 + 28, b), dx=14 + j % 3 * 8, dy=-46, kalit=(i == 0 and j == 1 and not kalit_pauza)),
+                            rang=(EGIZAK, QUYOSH, YURAKCHA)[j % 3], juft=bool(j % 2))
+    tox = [(b, a2) for (_, b), (a2, _) in zip(ijro, ijro[1:])] + ([(ijro[-1][1], 100)] if ijro[-1][1] < 100 else [])
+    pauza = f'<g {s.korin(*tox, kalit=kalit_pauza)}><rect x="{x - 15}" y="{y - 98}" width="30" height="30" rx="8" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.4"/>' \
+            f'<path d="M{x - 5} {y - 90} V{y - 76} M{x + 5} {y - 90} V{y - 76}" stroke="{SIYOH}" stroke-width="4" stroke-linecap="round"/></g>'
+    return quti + karnay + notalar + pauza
+
+
+def _raqs(s, odam, oraliqlar, qollar, qotish=None, zarb=12, bola=True, qot_chay=0, qot_tep=(0, 0), qot_sakra=0, kalit_qot=False):
+    """Raqs: oraliqlar [(a, b)] da har zarbda qoʻllar almashadi, tana chayqaladi, sakraydi.
+    qollar: ((ch1, ong1), (ch2, ong2)) — ikki holat. qotish: {yon: nuqta} — oraliqdan tashqarida qotgan holat
+    (yoʻq boʻlsa ikkinchi holat). Kalit — birinchi holat."""
+    qot = qotish or {'ch': qollar[1][0], 'ong': qollar[1][1]}
+    yol = {'ch': {0: qot['ch']}, 'ong': {0: qot['ong']}}
+    chay, sakra, tep = {0: qot_chay}, {0: T(f'translateY({qot_sakra}px)')}, {0: qot_tep}
+    for a, b in oraliqlar:
+        t_, i = a, 0
+        while t_ + zarb <= b + 0.01:
+            h = qollar[i % 2]
+            for j, yon in enumerate(('ch', 'ong')):
+                yol[yon][t_ + 2] = h[j]
+                yol[yon][t_ + zarb] = h[j]
+            chay[t_ + zarb / 2] = 7 if i % 2 == 0 else -7
+            sakra[t_ + zarb / 4], sakra[t_ + zarb / 2] = T('translateY(-5px)'), T('none')
+            tep[t_ + zarb / 2] = 12 if i % 2 == 0 else -12
+            t_ += zarb
+            i += 1
+        for yon in ('ch', 'ong'):
+            yol[yon][t_ + 2] = qot[yon]
+        chay[t_ + 2], sakra[t_ + 2], tep[t_ + 2] = qot_chay, T(f'translateY({qot_sakra}px)'), qot_tep
+    for yon in ('ch', 'ong'):
+        yol[yon][100] = yol[yon][max(yol[yon])] if max(yol[yon]) > 99 else qot[yon]
+        odam.qol(yon, qot[yon] if kalit_qot else qollar[0][0 if yon == 'ch' else 1], dict(sorted(yol[yon].items())))
+    chay[100], sakra[100], tep[100] = chay[0], sakra[0], tep[0]
+    ch_t = {p: (v[0] if isinstance(v, tuple) else max(v, 0)) for p, v in tep.items()}
+    ong_t = {p: (v[1] if isinstance(v, tuple) else min(v, 0)) for p, v in tep.items()}
+    k_ = (lambda d: d[0]) if kalit_qot else (lambda d: 0)
+    if bola:
+        odam.qism('tana', s.bur(k_(chay), chay, nuqta=(0, -46)))
+        odam.qism('oyoq_ch', s.bur(k_(ch_t), ch_t, nuqta=odam.son('ch')))
+        odam.qism('oyoq_ong', s.bur(k_(ong_t), ong_t, nuqta=odam.son('ong')))
+    else:
+        odam.egil(0, {p: v * 0.7 for p, v in chay.items()})
+        if kalit_qot:
+            odam.p['tana'] = odam.p['tana'].replace('transform:rotate(0deg)', f'transform:rotate({n(float(chay[0] * 0.7))}deg)')
+    odam.qism('butun', s.harakat(sakra[0] if kalit_qot else T('none'), sakra))
+
+
+RQ_BOLA_Q = (((-34, -126), (36, -96)), ((-36, -96), (34, -126)))
+RQ_ONA_Q = (((-36, -160), (66, -110)), ((-66, -110), (36, -160)))
+
+
+@sahna('t_raqs', 1)
+def t_raqs_1():
+    """Musiqa yangraganda raqs tushing: kolonkadan notalar uchadi, ona va bola zarbga qoʻllarini navbat bilan
+    koʻtarib, chayqalib, sakrab raqs tushadi."""
+    s = Sahna(12)
+    ona = Ona(s, RQ_ONA, k=0.86, holat='tik').kul(0, 99).qis(30).qara(4, 0)
+    bola = _bola(s, RQ_BOLA).kul(0, 99).qara(-4, 0).gapir(30, 60, qadam=6, kalit=False)
+    _raqs(s, ona, [(0, 96)], RQ_ONA_Q, bola=False)
+    _raqs(s, bola, [(0, 96)], RQ_BOLA_Q)
+    return s.svg(_kolonka(s, RQ_KOL, [(0, 100)]) + soya(RQ_ONA, 36) + ona.chiz() + soya(RQ_BOLA, 26) + bola.chiz())
+
+
+def _qor(k=1.0, rang=AQL):
+    """Qor parchasi (qotish belgisi)."""
+    shox = ''.join(f'<g transform="rotate({a})"><path d="M0 -11 V11 M-4 -8 L0 -4 L4 -8 M-4 8 L0 4 L4 8" fill="none" stroke="{SIYOH}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>'
+                   f'<path d="M0 -11 V11 M-4 -8 L0 -4 L4 -8 M-4 8 L0 4 L4 8" fill="none" stroke="{rang}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>'
+                   for a in (0, 60, 120))
+    return f'<g transform="scale({k})">{shox}</g>'
+
+
+def _qor_parchalar(s, nuqtalar, a, b):
+    return ''.join(f'<g transform="translate({x} {y})"><g {s.pop(a + i * 3, b)}>{_qor(k)}</g></g>' for i, (x, y, k) in enumerate(nuqtalar))
+
+
+@sahna('t_raqs', 2)
+def t_raqs_2():
+    """Musiqa toʻxtasa — hamma qotib qoladi: raqs paytida musiqa toʻxtaydi (kolonkada pauza), ona va bola
+    aynan shu holatda qotadi (atrofida qor parchalari), musiqa qaytsa — yana raqs."""
+    s = Sahna(12)
+    ona = Ona(s, RQ_ONA, k=0.86, holat='tik').kul(0, 48, 82, 100, kalit=False).qis(30).qara(4, 0)
+    ona.qatlam('ogiz_o', (50, 82))
+    bola = _bola(s, RQ_BOLA).kul(0, 48, 84, 100, kalit=False).qara(-4, 0)
+    bola.qatlam('ogiz_o', (50, 84))
+    bola.qatlam('qosh_baland', (50, 84))
+    _raqs(s, ona, [(0, 48), (86, 98)], RQ_ONA_Q, bola=False, qot_chay=6, kalit_qot=True)
+    _raqs(s, bola, [(0, 48), (86, 98)], RQ_BOLA_Q, qot_chay=-7, qot_tep=(16, 0), kalit_qot=True)
+    qor = _qor_parchalar(s, [(RQ_ONA - 52, 92, 0.9), (RQ_ONA + 58, 70, 0.8), (RQ_BOLA + 40, 116, 0.8), (RQ_BOLA - 42, 150, 0.7)], 52, 84)
+    return s.svg(_kolonka(s, RQ_KOL, [(0, 48), (86, 100)], kalit_pauza=True) + soya(RQ_ONA, 36) + ona.chiz() + soya(RQ_BOLA, 26) + bola.chiz() + qor)
+
+
+def _bir_oyoq_belgi():
+    """Bir oyoqda turgan odamcha (chiziqlardan): (0, 0) — markaz."""
+    return (f'<circle cx="0" cy="-15" r="6" fill="{TERI}" stroke="{SIYOH}" stroke-width="2.4"/>'
+            f'<path d="M0 -9 V7 M-13 -3 H13 M0 7 V21 M0 7 L9 11 L3 15" fill="none" stroke="{SIYOH}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+@sahna('t_raqs', 3)
+def t_raqs_3():
+    """Qiyinlashtiring: ona «Bir oyoqda qot!» deydi (pufakda bir oyoqda turgan odamcha) — musiqa toʻxtaganda
+    ikkalasi bir oyoqda, qoʻllarini yoyib qotadi. Keyin «Hayvon boʻlib qot!» (pufakda mushuk) — mushukdek
+    panjalarini koʻtarib qotishadi. Oraliqlarda raqs."""
+    s = Sahna(14)
+    RAQS = [(0, 16), (46, 62), (92, 100)]
+    Q1, Q2 = (18, 46), (64, 92)
+    ona = Ona(s, RQ_ONA, k=0.86, holat='tik').qis(30).qara(-3, 0).kul(0, 18, 46, 64, 92, 100, kalit=False)
+    ona.gapir(12, 20, qadam=4, kalit=False).qatlam('ogiz_ochiq', (58, 66), kalit=False)
+    ona.qatlam('ogiz_o', Q1, kalit=False).qatlam('ogiz_ochiq', (66, 92))
+    bola = _TizzaliOgil(s, RQ_BOLA).qara(-4, 0).kul(0, 18, 46, 64, 92, 100, kalit=False)
+    bola.qatlam('ogiz_o', Q1, kalit=False).qatlam('ogiz_ochiq', (66, 92)).qatlam('qosh_baland', (66, 92))
+    # qoʻllar: raqs (ikki holat navbat bilan), 1-qotish — qoʻllar yon tomonga yoyilgan, 2-qotish — mushuk panjalari
+    def qollar(odam, raqs_h, q1, q2):
+        for j, yon in enumerate(('ch', 'ong')):
+            yol = {}
+            for a, b in RAQS:
+                for i, t_ in enumerate(range(a, b, 8)):
+                    yol[t_ + 2], yol[t_ + 8] = raqs_h[i % 2][j], raqs_h[i % 2][j]
+            for (a, b), q in ((Q1, q1), (Q2, q2)):
+                yol[a + 2], yol[b] = q[j], q[j]
+            yol[0], yol[100] = raqs_h[0][j], raqs_h[0][j]
+            odam.qol(yon, q2[j], dict(sorted(yol.items())))
+    qollar(bola, RQ_BOLA_Q, ((-52, -96), (52, -96)), ((-31, -112), (31, -112)))
+    qollar(ona, RQ_ONA_Q, ((-90, -102), (90, -102)), ((-42, -150), (42, -150)))
+    # tana chayqalishi va sakrash faqat raqsda
+    chay, sakra = {0: 0, 100: 0}, {0: T('none'), 100: T('none')}
+    for a, b in RAQS:
+        for i, t_ in enumerate(range(a, b, 8)):
+            chay[t_ + 4], chay[t_ + 8] = (6 if i % 2 == 0 else -6), 0
+            sakra[t_ + 2], sakra[t_ + 4] = T('translateY(-5px)'), T('none')
+    for a, b in (Q1, Q2):
+        chay[a], chay[b] = 0, 0
+        sakra[a], sakra[b] = T('none'), T('none')
+    bola.qism('tana', s.bur(0, chay, nuqta=(0, -46))).qism('butun', s.harakat(T('none'), sakra))
+    ona.egil(0, {p: v * 0.6 for p, v in chay.items()}).qism('butun', s.harakat(T('none'), sakra))
+    # 1-qotish: bola oʻng oyogʻini bukib koʻtaradi (laylakdek), ona ham oʻng oyogʻini koʻtaradi
+    tik, kotar = (9, 0), (1, -25)
+    bola.oyoq('ong', tik, {0: tik, Q1[0]: tik, Q1[0] + 4: kotar, Q1[1] - 2: kotar, Q1[1] + 2: tik, 100: tik})
+    ona.qism('oyoq_ong', s.harakat(T('none'), {0: T('none'), Q1[0]: T('none'), Q1[0] + 4: T('translate(6px,-14px)'), Q1[1] - 2: T('translate(6px,-14px)'),
+                                                  Q1[1] + 2: T('none'), 100: T('none')}, nuqta=(10, -30)))
+    belgi1 = f'<g {s.korin((12, 46), kalit=False)}>{_bir_oyoq_belgi()}</g>'
+    belgi2 = f'<g {s.korin((58, 92))}>{_mushuk_belgi(0.6)}</g>'
+    bubble = pufak(68, 42, 78, 62, dum=(50, 34), ich=belgi1 + belgi2, style=s.mayin((12, 46), (58, 92), otish=3))
+    return s.svg(_kolonka(s, RQ_KOL + 2, RAQS, kalit_pauza=True) + soya(RQ_ONA, 36) + ona.chiz() + soya(RQ_BOLA, 26) + bola.chiz() + bubble)
