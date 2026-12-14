@@ -397,10 +397,12 @@ class Ona(Odam):
         if self.holat == 'qorinda':
             return self._qorinda(qollar)
         if self.holat == 'tik':
-            oyoq = ''.join(
-                kapsula(z * 10, -30, z * 10, -9, 8, TERI, sw)
-                + f'<path d="M{z * 4} -9.5 Q{z * 3} 0 {z * 8} 0 L{z * 20} 0 Q{z * 24} -0.5 {z * 22.5} -5 Q{z * 19} -9.5 {z * 16} -9.5 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-                for z in (-1, 1))
+            # oyoq qismi berilsa (qism('oyoq_ong', ...)), oyoq son (±10, -30) atrofida harakatlanadi: tepish
+            def oyoq_svg(z, yon):
+                ich = (kapsula(z * 10, -30, z * 10, -9, 8, TERI, sw)
+                       + f'<path d="M{z * 4} -9.5 Q{z * 3} 0 {z * 8} 0 L{z * 20} 0 Q{z * 24} -0.5 {z * 22.5} -5 Q{z * 19} -9.5 {z * 16} -9.5 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+                return f'<g {self.p[f"oyoq_{yon}"]}>{ich}</g>' if f'oyoq_{yon}' in self.p else ich
+            oyoq = oyoq_svg(-1, 'ch') + oyoq_svg(1, 'ong')
             etak = (oyoq + f'<path d="M-20.5 -115 Q-26 -84 -37 -26 Q0 -17 37 -26 Q26 -84 20.5 -115 Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
                     f'<path d="M-35.3 -35 Q0 -26.5 35.3 -35 L37 -26 Q0 -17 -37 -26 Z" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
                     f'<path d="M-13 -92 Q-17 -66 -19 -46 M13 -92 Q17 -66 19 -46" fill="none" stroke="{SIYOH}" stroke-width="{ing:.2f}" stroke-linecap="round" opacity="0.45"/>')

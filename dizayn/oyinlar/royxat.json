@@ -93,6 +93,11 @@
   "a_sol-3",
   "a_sol-4"
  ],
+ "a_togri": [
+  "a_togri-1",
+  "a_togri-2",
+  "a_togri-3"
+ ],
  "a_tushir": [
   "a_tushir-1",
   "a_tushir-2",
@@ -199,6 +204,11 @@
   "t_itar-2",
   "t_itar-3"
  ],
+ "t_ortimdan": [
+  "t_ortimdan-1",
+  "t_ortimdan-2",
+  "t_ortimdan-3"
+ ],
  "t_pol": [
   "t_pol-1",
   "t_pol-2",
@@ -218,6 +228,11 @@
   "t_qorin2-1",
   "t_qorin2-2",
   "t_qorin2-3"
+ ],
+ "t_top": [
+  "t_top-1",
+  "t_top-2",
+  "t_top-3"
  ],
  "t_ushla": [
   "t_ushla-1",
