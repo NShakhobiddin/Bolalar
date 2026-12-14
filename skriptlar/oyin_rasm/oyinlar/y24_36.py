@@ -1681,3 +1681,232 @@ def q_nafas_3():
                  + _puf(s, oo[0] + 14, oo[1] + 2, kx - 6, ky - 28, 48, 58, kalit=False)
                  + chaqna(s, [(tepa[0] - 4, tepa[1] - 30, 0.8), (tepa[0] + 26, tepa[1] - 16, 0.6)], 62, 84)
                  + yurak(162, 118, 1.0, s.suz(68, 94, dy=-16, kalit=False)))
+
+
+# ---------------- j_oshxona: Oshxona yordamchisi ----------------
+
+def _tomchilar(nuqtalar, k=1.0):
+    """Suv tomchilari (yuvilgani bilinsin)."""
+    return ''.join(f'<path d="M{x} {y - 3.4 * k:.1f} Q{x + 2.4 * k:.1f} {y:.1f} {x} {y + 1.6 * k:.1f} Q{x - 2.4 * k:.1f} {y:.1f} {x} {y - 3.4 * k:.1f} Z" '
+                   f'fill="{AQL}" stroke="{SIYOH}" stroke-width="1"/>' for x, y in nuqtalar)
+
+
+def _sabzi(k=1.0, hol=True):
+    """Sabzi (yotgan, uchi oʻngda). (0, 0) — oʻrtasi."""
+    return (f'<g transform="scale({k})">'
+            f'<path d="M-12 -3 Q-14 -8 -19 -10 M-12 -2 Q-17 -3 -21 -1 M-12 -1 Q-15 3 -19 6" fill="none" stroke="{SIYOH}" stroke-width="5" stroke-linecap="round"/>'
+            f'<path d="M-12 -3 Q-14 -8 -19 -10 M-12 -2 Q-17 -3 -21 -1 M-12 -1 Q-15 3 -19 6" fill="none" stroke="{UYCHA}" stroke-width="2.6" stroke-linecap="round"/>'
+            f'<path d="M-12 -6 Q-4 -7.5 14 0 Q-4 7.5 -12 6 Q-14.5 0 -12 -6 Z" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/>'
+            f'<path d="M-4 -3.4 L-1 -2 M2 2.6 L5 1.4" stroke="{SIYOH}" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>'
+            + (_tomchilar([(-3, -9), (6, -6)], 0.9) if hol else '') + '</g>')
+
+
+def _pomidor(r=9.0, hol=True):
+    """Pomidor. (0, 0) — markazi."""
+    return (f'<circle r="{r}" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2.2"/>'
+            f'<path d="M0 {-r + 1} l-5 -2 l3 3.4 l-4 2 l5 -0.6 l1 3.6 l1 -3.6 l5 0.6 l-4 -2 l3 -3.4 Z" fill="{UYCHA}" stroke="{SIYOH}" stroke-width="1.3" stroke-linejoin="round"/>'
+            f'<path d="M{-r * 0.55:.1f} {-r * 0.1:.1f} Q{-r * 0.5:.1f} {-r * 0.5:.1f} {-r * 0.15:.1f} {-r * 0.6:.1f}" fill="none" stroke="{OQ}" stroke-width="2" stroke-linecap="round" opacity="0.7"/>'
+            + (_tomchilar([(r * 0.5, -r * 0.2)], 0.9) if hol else ''))
+
+
+def _tarelka(x, y, eni=46):
+    """Yassi likopcha (yon tomondan). (x, y) — ostining oʻrtasi."""
+    w = eni / 2
+    return (f'<path d="M{x - w} {y - 4} Q{x} {y + 3} {x + w} {y - 4} L{x + w - 6} {y} H{x - w + 6} Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/>')
+
+
+def _kafgir(uzun=24, style=''):
+    """Yogʻoch kafgir, tik ushlangan: (0, 0) — kaftdagi dastasi, choʻmichi pastda."""
+    return (f'<g {style}><path d="M0 -6 V{uzun - 6}" stroke="{SIYOH}" stroke-width="6.4" stroke-linecap="round"/>'
+            f'<path d="M0 -6 V{uzun - 6}" stroke="{TANA}" stroke-width="2.4" stroke-linecap="round"/>'
+            f'<ellipse cx="0" cy="{uzun}" rx="5.6" ry="8" fill="{TANA}" stroke="{SIYOH}" stroke-width="2.2"/></g>')
+
+
+def _kafgir_yotgan(x, y, uzun=30):
+    """Stol ustida yotgan kafgir. (x, y) — dastasining uchi, choʻmichi oʻngda."""
+    return (f'<path d="M{x} {y} H{x + uzun - 10}" stroke="{SIYOH}" stroke-width="6.4" stroke-linecap="round"/>'
+            f'<path d="M{x} {y} H{x + uzun - 10}" stroke="{TANA}" stroke-width="2.4" stroke-linecap="round"/>'
+            f'<ellipse cx="{x + uzun - 2}" cy="{y - 1}" rx="8" ry="4.4" fill="{TANA}" stroke="{SIYOH}" stroke-width="2.2"/>')
+
+
+OSH_STOL = YER - 36
+
+
+@sahna('j_oshxona', 1)
+def j_oshxona_1():
+    """Bolaga oddiy ish: likopchadagi yuvilgan sabzi va pomidorni bittalab idishga soladi, soʻng kafgir bilan
+    aralashtiradi. Ona yonida kuzatadi va maqtaydi."""
+    s = Sahna(12)
+    OX, BX, SX, IX = 72, 222, 180, 222
+    Y = OSH_STOL
+    ona = Ona(s, OX, k=1.0).qara(5, 3).kul(0, 99).gapir(64, 78, qadam=6, kalit=False)
+    bola = Kichkintoy(s, BX, k=1.04).qara(-3, 4).kul(0, 99).qis(30)
+    m = lambda yon, v: _yetkaz(bola, yon, bola.mahalliy(*v))
+    dam_ch, dam_ong = m('ch', (204, Y - 3)), m('ong', (242, Y - 3))
+    sabzi_joy, pom_joy = (SX - 6, Y - 9), (SX + 10, Y - 12)
+    ustida, ichida = (IX - 2, Y - 34), (IX - 2, Y - 24)
+    ch = {0: dam_ch, 6: dam_ch, 12: m('ch', sabzi_joy), 16: m('ch', sabzi_joy), 24: m('ch', ustida), 28: m('ch', ichida), 31: m('ch', ustida),
+          36: m('ch', pom_joy), 40: m('ch', pom_joy), 48: m('ch', ustida), 52: m('ch', ichida), 55: m('ch', ustida), 60: dam_ch, 100: dam_ch}
+    bola.qol('ch', dam_ch, ch)
+    kaf_joy = (250, Y - 3)
+    aral = (IX + 2, Y - 31)
+    ong = {0: dam_ong, 54: dam_ong, 58: m('ong', kaf_joy), 62: m('ong', aral)}
+    for i, t in enumerate(range(64, 86, 4)):
+        ong[t] = m('ong', (aral[0] + (-7 if i % 2 == 0 else 7), aral[1] + (1 if i % 2 == 0 else -1)))
+    ong.update({88: m('ong', aral), 92: m('ong', kaf_joy), 96: dam_ong, 100: dam_ong})
+    bola.qol('ong', m('ong', aral), ong)
+    # sabzavotlar: kaft bilan yuradi, idishga tushadi; sikl boshida likopchada qayta paydo boʻladi
+    yangila = s.harakat(O(1), {0: O(0), 3: O(1), 94: O(1), 98: O(0), 100: O(0)}, ease='linear')
+    sab_yol = {0: sabzi_joy, 12: sabzi_joy, 16: sabzi_joy, 24: (ustida[0], ustida[1] + 6), 28: (ichida[0] - 6, ichida[1] + 8), 100: (ichida[0] - 6, ichida[1] + 8)}
+    pom_yol = {0: pom_joy, 36: pom_joy, 40: pom_joy, 48: (ustida[0], ustida[1] + 7), 52: (ichida[0] + 8, ichida[1] + 7), 100: (ichida[0] + 8, ichida[1] + 7)}
+    silkin = s.sur((0, 0), {0: (0, 0), 62: (0, 0), 66: (-2, 0), 70: (2, -1), 74: (-2, 0), 78: (2, -1), 82: (-2, 0), 86: (0, 0), 100: (0, 0)})
+    sabzavot = (f'<g {silkin}><g {yangila}><g {s.yur(sab_yol[100], sab_yol)}>{_sabzi()}</g></g>'
+                f'<g {yangila}><g {s.yur(pom_yol[100], pom_yol)}>{_pomidor()}</g></g></g>')
+    orqa, old = idish(IX, Y, 58, 22)
+    qolda = s.korin((57, 93))
+    yotgan = s.yashirin((57, 93))
+    kafgir = bola.kaftda('ong', _kafgir(24, style=qolda))
+    return s.svg(soya(OX, 52) + ona.chiz() + bola.chiz(qolsiz=('ch', 'ong')) + kursi(196, YER, 156, YER - Y, TANA)
+                 + _tarelka(SX, Y) + f'<g {yotgan}>{_kafgir_yotgan(kaf_joy[0] - 4, Y - 3)}</g>'
+                 + orqa + sabzavot + kafgir + old + bola.qol_svg('ch') + bola.qol_svg('ong')
+                 + _nigoh(ona, SX + 4, Y - 20, s.mayin((6, 56), kalit=False), qisqa=12)
+                 + yurak(130, 116, 1.0, s.suz(74, 96, dy=-16, kalit=False)))
+
+
+def _suv_idish(x, y, eni=52, boyi=20):
+    """Suvli idish: (orqa, old). Suv yuzasi ogʻzidan sal pastda."""
+    orqa, old = idish(x, y, eni, boyi, rang=AQL)
+    w = eni / 2
+    suv = f'<ellipse cx="{x}" cy="{y - boyi + 3}" rx="{w - 5}" ry="5" fill="{AQL_FON}" stroke="{SIYOH}" stroke-width="1.4"/>'
+    return orqa + suv, old
+
+
+def _yuv_belgi():
+    """Pufak uchun: sabzi va tomchilar («yuvyapmiz»)."""
+    return f'<g transform="translate(-4 2)">{_sabzi(1.05, hol=False)}</g>' + _tomchilar([(-14, -12), (-4, -14), (8, -11), (16, -4)], 1.3)
+
+
+def _likopchaga_belgi():
+    """Pufak uchun: sabzi → likopcha."""
+    lik = (f'<path d="M-11 2 Q0 9 11 2 L8 7 H-8 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+           f'<ellipse cx="0" cy="1" rx="15" ry="5" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.2"/>'
+           f'<ellipse cx="0" cy="1" rx="8" ry="2.4" fill="none" stroke="{SIYOH}" stroke-width="1.2" opacity="0.4"/>')
+    return _gap(_sabzi(0.85, hol=False), _strelka('M-7 0 H5', (7, 0), 0), lik, oraliq=28)
+
+
+@sahna('j_oshxona', 2)
+def j_oshxona_2():
+    """Ona ish qilar ekan, aytib boradi: sabzini suvga botirib yuvadi («yuvyapmiz»), soʻng likopchaga qoʻyadi
+    («likopchaga qoʻyamiz»). Pufakda har gapning belgisi. Bola qarab turadi, boshini egib takrorlaydi."""
+    s = Sahna(12)
+    OX, BX, WX, LX = 82, 250, 142, 190
+    Y = OSH_STOL
+    EG = 16
+    ona = Ona(s, OX, k=1.0).qara(5, 4).kul(0, 99).gapir(8, 32, qadam=6, kalit=False).gapir(48, 72, qadam=6, kalit=False)
+    ona.egil(EG, {0: 0, 4: EG, 90: EG, 96: 0, 100: 0})
+    e = lambda x, y: _yetkaz(ona, 'ong', _egik(ona, x, y, EG))
+    tepa, past = (WX - 2, Y - 34), (WX - 2, Y - 16)
+    ong = {0: 'dam', 4: e(*tepa)}
+    for t in (10, 18, 26):
+        ong[t], ong[t + 4] = e(*past), e(*tepa)
+    ong.update({40: e(*tepa), 50: e(LX - 4, Y - 22), 56: e(LX - 4, Y - 12), 60: e(LX - 4, Y - 12), 66: e(LX - 10, Y - 30), 74: 'dam', 100: 'dam'})
+    ona.qol('ong', e(*past), ong)
+    # sabzi kaftda (0–58), soʻng likopchada qoladi; sikl boshida yana qoʻlda paydo boʻladi
+    kalit, yol = ona._kaft['ong']
+    sab = lambda v: (ona.sahnaga(*v)[0] + 5, ona.sahnaga(*v)[1] + 5)
+    sab_yol = {p: sab(v) for p, v in yol.items() if p <= 56}
+    sab_yol.update({60: (LX + 2, Y - 8), 100: (LX + 2, Y - 8)})
+    sab_yol[0] = sab(ona.kaft_dam('ong'))
+    yangila = s.harakat(O(1), {0: O(0), 4: O(1), 94: O(1), 98: O(0), 100: O(0)}, ease='linear')
+    sabzi = f'<g {yangila}><g {s.yur(sab(kalit), sab_yol)}>{_sabzi()}</g></g>'
+    sachrash = ''.join(f'<g {s.pop(t, t + 7, kalit=(t == 18))}>' + _tomchilar([(WX - 16, Y - 30), (WX + 14, Y - 32), (WX - 4, Y - 36)], 1.2) + '</g>'
+                       for t in (10, 18, 26))
+    orqa, old = _suv_idish(WX, Y)
+    bola = Kichkintoy(s, BX, k=1.0).qara(-6, 4).kul(0, 99).gapir(34, 40, qadam=6, kalit=False).gapir(76, 82, qadam=6, kalit=False).qis(44)
+    bola.bosh(0, {0: 0, 30: 0, 34: -7, 42: -7, 46: 0, 72: 0, 76: -7, 84: -7, 88: 0, 100: 0})
+    return s.svg(soya(OX, 52) + ona.chiz(qolsiz=('ong',)) + soya(BX, 26) + bola.chiz() + kursi(184, YER, 150, YER - Y, TANA)
+                 + _tarelka(LX, Y) + orqa + sabzi + old + sachrash + ona.qol_svg('ong')
+                 + pufak(140, 50, 66, 46, dum=(-24, 46), ich=_yuv_belgi(), style=s.mayin((6, 40)))
+                 + pufak(144, 50, 98, 46, dum=(-28, 46), ich=_likopchaga_belgi(), style=s.mayin((46, 80), kalit=False)))
+
+
+OSH_PEC_X, OSH_PEC_Y = 232, YER - 98                       # oshxona javoni: chap cheti va ust tomoni
+
+
+def _oshxona_javon():
+    """Kattalar balandligidagi oshxona javoni (shkaf), ustida isitgich; devorda yuqori tokcha."""
+    x, y = OSH_PEC_X, OSH_PEC_Y
+    w = ENI - x + 4
+    shkaf = (f'<rect x="{x}" y="{y}" width="{w}" height="{YER - y}" fill="{OQ}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+             f'<path d="M{x + w / 2:.1f} {y + 14} V{YER - 6}" stroke="{SIYOH}" stroke-width="2"/>'
+             + ''.join(f'<rect x="{cx - 2.5:.1f}" y="{y + 40}" width="5" height="16" rx="2.5" fill="{KULRANG}"/>' for cx in (x + w / 2 - 10, x + w / 2 + 10))
+             + f'<rect x="{x - 4}" y="{y - 2}" width="{w + 4}" height="10" rx="3" fill="{TANA}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>')
+    pec = (f'<rect x="{OSH_QOZON_X - 30}" y="{y - 8}" width="60" height="8" rx="2" fill="{SIYOH}"/>'
+           f'<ellipse cx="{OSH_QOZON_X}" cy="{y - 8}" rx="22" ry="3" fill="{ANOR}" opacity="0.85"/>')
+    tokcha = (f'<rect x="{OSH_TOKCHA[0] - 30}" y="{OSH_TOKCHA[1]}" width="60" height="7" rx="2" fill="{TANA}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+              + ''.join(f'<path d="M{cx} {OSH_TOKCHA[1] + 7} l0 9 l8 -9" fill="none" stroke="{SIYOH}" stroke-width="2.4" stroke-linejoin="round"/>'
+                        for cx in (OSH_TOKCHA[0] - 22, OSH_TOKCHA[0] + 14)))
+    return shkaf + pec + tokcha
+
+
+OSH_QOZON_X = 296
+OSH_TOKCHA = (246, 98)
+
+
+def _qozon(s, x, y):
+    """Bugʻ chiqib turgan qozon (issiq). (x, y) — ostining oʻrtasi."""
+    tana = (''.join(f'<path d="M{z * 24} -24 h{z * 7} v6 h{-z * 7}" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>' for z in (-1, 1))
+            + f'<path d="M-24 -28 L-22 -3 Q-21 0 -17 0 H17 Q21 0 22 -3 L24 -28 Z" fill="{AQL}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
+            + f'<path d="M-27 -28 Q0 -38 27 -28 Z" fill="{AQL}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
+            + f'<rect x="-5" y="-39" width="10" height="6" rx="3" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2"/>')
+    bug = ''
+    for i, dx in enumerate((-12, 0, 12)):
+        k = {0: 'opacity:0;transform:translateY(0px)', 100: 'opacity:0;transform:translateY(-14px)'}
+        for t0 in (i * 11, 33 + i * 11, 66 + i * 11):
+            k[t0], k[t0 + 12], k[t0 + 30] = 'opacity:0;transform:translateY(0px)', 'opacity:0.9;transform:translateY(-6px)', 'opacity:0;transform:translateY(-16px)'
+        st = s.harakat('opacity:0.8;transform:translateY(-5px)', {p: v for p, v in sorted(k.items()) if p <= 100}, ease='linear')
+        bug += f'<path d="M{dx} -44 q-5 -6 0 -12 q5 -6 0 -12" fill="none" stroke="{KULRANG}" stroke-width="2.6" stroke-linecap="round" {st}/>'
+    return f'<g transform="translate({x} {y})">{bug}{tana}</g>'
+
+
+def _pichoq(burchak=0):
+    """Oshxona pichogʻi. (0, 0) — dastasining oʻrtasi (kaftda), tigʻi oʻngda."""
+    return (f'<g transform="rotate({burchak})"><path d="M7 -3.5 H30 Q38 -3 42 2 Q34 4 7 4 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<rect x="-9" y="-4" width="17" height="8" rx="3" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2"/></g>')
+
+
+@sahna('j_oshxona', 3)
+def j_oshxona_3():
+    """Issiq va oʻtkir narsalar uzoqda: bola oʻz past stolchasida idishini aralashtiradi. Ona javon chetidagi
+    pichoqni olib, baland tokchaga qoʻyadi; qaynayotgan qozon va pichoq ustida taqiq belgisi. Ona bolaga qarab kuladi."""
+    s = Sahna(12)
+    OX, BX, IX = 186, 64, 74
+    Y = OSH_STOL
+    ona = Ona(s, OX, k=1.0, holat='tik').kul(0, 99)
+    ona.qara(6, 0, yol={0: (6, 0), 40: (6, 0), 46: (-6, 3), 86: (-6, 3), 92: (6, 0), 100: (6, 0)})
+    chet, tok = (246, OSH_PEC_Y - 2), (OSH_TOKCHA[0] - 8, OSH_TOKCHA[1] - 4)
+    m = lambda v: _yetkaz(ona, 'ong', ona.mahalliy(*v))
+    ona.qol('ong', m(tok), {0: 'dam', 8: 'dam', 14: m(chet), 18: m(chet), 28: m(tok), 34: m(tok), 40: 'dam', 100: 'dam'})
+    kalit, yol = ona._kaft['ong']
+    pq = lambda v: ona.sahnaga(*v)
+    p_yol = {p: pq(v) for p, v in yol.items() if 14 <= p <= 34}
+    p_yol.update({0: pq(yol[14]), 100: pq(yol[34])})
+    yangila = s.harakat(O(1), {0: O(0), 4: O(1), 94: O(1), 98: O(0), 100: O(0)}, ease='linear')
+    pichoq = (f'<g {yangila}><g {s.yur(pq(kalit), p_yol)}>{_pichoq(-6)}'
+              f'{taqiq(14, -22, 12, style=s.pop(4, 97))}</g></g>')
+    # bola: oʻz stolchasida aralashtiradi
+    bola = Kichkintoy(s, BX, k=1.04).qara(3, 4).kul(0, 99).qis(20, 70)
+    b = lambda yon, v: _yetkaz(bola, yon, bola.mahalliy(*v))
+    aral = (IX + 2, Y - 25)
+    ong = {0: b('ong', aral)}
+    for i, t in enumerate(range(4, 100, 6)):
+        ong[t] = b('ong', (aral[0] + (-7 if i % 2 == 0 else 7), aral[1] + (1 if i % 2 == 0 else -1)))
+    ong[100] = b('ong', aral)
+    bola.qol('ong', b('ong', aral), ong).qol('ch', b('ch', (IX - 26, Y - 4)))
+    orqa, old = idish(IX, Y, 54, 22)
+    kafgir = bola.kaftda('ong', _kafgir(20))
+    ichida = f'<g transform="translate({IX - 6} {Y - 14})">{_sabzi(0.8, hol=False)}</g><g transform="translate({IX + 9} {Y - 14})">{_pomidor(7, hol=False)}</g>'
+    return s.svg(_oshxona_javon() + _qozon(s, OSH_QOZON_X, OSH_PEC_Y - 8) + taqiq(OSH_QOZON_X + 4, OSH_PEC_Y - 96, 13, style=s.pop(4, 97))
+                 + soya(OX, 40) + ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ong',)) + kursi(IX, YER, 92, YER - Y, TANA)
+                 + orqa + ichida + kafgir + old + bola.qol_svg('ong') + pichoq + ona.qol_svg('ong')
+                 + yurak(130, 120, 1.0, s.suz(54, 82, dy=-16, kalit=False)))
