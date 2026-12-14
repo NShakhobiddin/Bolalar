@@ -173,6 +173,10 @@ class Odam:
         Oraliq: (a, b) juftliklar yoki ketma-ket sonlar: kul(20, 60) = kul((20, 60))."""
         if oraliq and not isinstance(oraliq[0], (tuple, list)):
             oraliq = list(zip(oraliq[::2], oraliq[1::2]))
+        # qayta chaqirilsa oraliqlar qoʻshiladi (gapir(...).gapir(...)); kalit — oxirgi chaqiruvniki
+        avval = self._q.get(nom)
+        if oraliq and avval and avval[0]:
+            oraliq = _birlashma(list(avval[0]) + list(oraliq))
         self._q[nom] = (list(oraliq), kalit)
         return self
 
