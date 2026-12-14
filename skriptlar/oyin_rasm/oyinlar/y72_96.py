@@ -11,9 +11,9 @@ from ..odamlar import *
 from ..royxat import sahna
 from .y12_24 import _sorov_belgi
 from .y24_36 import _quyosh, _mushuk_belgi, _gap, _plyus, _non, _piyola
-from .y36_48 import _qol_yoli, _koz_ostida, _sy_odamlar, _sy_stol, _zar, _raqam, _yulduz, _qc_odamlar, _qc_stol, QC_STOL, _buvi_yuz, _bola_yuz
+from .y36_48 import _qol_yoli, _koz_ostida, _sy_odamlar, _sy_stol, _zar, _raqam, _yulduz, _qc_odamlar, _qc_stol, QC_STOL, _buvi_yuz, _bola_yuz, _tanga
 from .y48_60 import _bola, _ortoq, _chapaklar, _ovoz, _yurish_bolak, _ona_yuz, _teng, _ikki_qatlam
-from .y60_72 import _lupa, _ruchka, _daftar, _yozuv, _oy_yarim, _yd_bet_tik, _maysa
+from .y60_72 import _lupa, _ruchka, _daftar, _yozuv, _oy_yarim, _yd_bet_tik, _maysa, _sumka
 
 BK = 1.0
 
@@ -1147,3 +1147,177 @@ def q_xato_dost_3():
     return s.svg(f'<g {o_sakra}>{ona.chiz(qolsiz=("ong",))}</g>' + f'<g {b_sakra}>{bola.chiz(qolsiz=("ch", "ong"))}</g>' + _qc_stol()
                  + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong')
                  + kulgi(14, 118, -1, 34) + kulgi(318, 140, 1, 36) + b_puf + belgi + yuraklar)
+
+
+# ---------------- j_tejash: tejash idishi ----------------
+# Uchta shaffof idish, yorligʻida belgi (soʻz emas): sarflash — xarid sumkasi, yigʻish — oʻsib boruvchi
+# tanga ustunlari, yordam — yurak. Tangalar sariq.
+
+def _tanga_yotgan(k=1.0):
+    """Yotgan tanga (yonidan, sal tepadan): (0, 0) — pastki markazi."""
+    return _fishka(k, rang=QUYOSH)
+
+
+def _tanga_ustun(soni, k=1.0):
+    return ''.join(f'<g transform="translate(0 {-i * 4 * k:.1f})">{_tanga_yotgan(k)}</g>' for i in range(soni))
+
+
+def _osish_belgi(k=1.0):
+    """«Yigʻish» yorligʻi: chapdan oʻngga oʻsib boruvchi uchta tanga ustuni."""
+    return (f'<g transform="scale({k})">' + ''.join(f'<g transform="translate({-8 + i * 8} 6)">{_tanga_ustun(i + 1, 0.5)}</g>' for i in range(3))
+            + '</g>')
+
+
+TJ_BELGI = {'sarflash': lambda: _sumka(0.78), 'yigish': lambda: _osish_belgi(1.0), 'yordam': lambda: yurak(0, 1, 0.5)}
+
+
+def _banka(x, y, w=32, h=46, belgi='', ich='', yh=None):
+    """Shaffof idish (oldidan): (x, y) — tubining oʻrtasi. ich: ichidagi tangalar (idish koordinatasida, (0, 0) — tub).
+    belgi: yorliqdagi belgi (yorliq idishning yuqori qismida)."""
+    hw = w / 2
+    tana = f'M{-hw} {-h + 8} Q{-hw} {-h + 4} {-hw + 4} {-h + 4} H{hw - 4} Q{hw} {-h + 4} {hw} {-h + 8} V-4 Q{hw} 0 {hw - 4} 0 H{-hw + 4} Q{-hw} 0 {-hw} -4 Z'
+    return (f'<g transform="translate({x} {y})"><path d="{tana}" fill="{AQL_FON}" opacity="0.55"/>{ich}'
+            f'<path d="{tana}" fill="none" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/>'
+            f'<rect x="{-hw - 2}" y="{-h}" width="{w + 4}" height="6" rx="2.4" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<path d="M{-hw + 4} {-h + 12} V{-14}" stroke="{OQ}" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>'
+            + (f'<rect x="{-hw + 4}" y="{-h + 10}" width="{w - 8}" height="{yh or w - 10}" rx="3" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.5"/>'
+               f'<g transform="translate(0 {-h + 10 + (yh or w - 10) / 2:.1f})">{belgi}</g>' if belgi else '') + '</g>')
+
+
+@sahna('j_tejash', 1)
+def j_tejash_1():
+    """Bolaga kichik pul: ona qoʻlidagi uchta tangani bolaning ochiq kaftiga birma-bir qoʻyadi (har birida
+    yiltillaydi). Bola kaftini yaqinroq olib qaraydi. Ona aytadi — pufagida tanga → chiroq (oʻrganish uchun)."""
+    s = Sahna(12)
+    ona, bola = _qc_odamlar(s, BX=248, OX=58)
+    KAFT = (182, 238)
+    dam_o, ustida = (112, 262), (KAFT[0] - 2, KAFT[1] - 36)
+    _qol_yoli(ona, 'ong', ustida, {0: dam_o, 4: dam_o, 10: ustida, 40: ustida, 46: dam_o, 100: dam_o}, tomon='past')
+    dam_b, yaqin = (212, 266), (200, 214)
+    _qol_yoli(bola, 'ch', KAFT, {0: dam_b, 2: dam_b, 8: KAFT, 44: KAFT, 52: yaqin, 70: yaqin, 76: KAFT, 100: KAFT}, tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (298, 266)), tomon='past')
+    tushish = (14, 24, 34)
+    o_stek = ''.join(ona.kaftda('ong', f'<g {s.korin((a, b), kalit=False)}><g transform="translate(0 {7 / ona.k:.2f}) scale({1 / ona.k:.3f})">'
+                                       f'{_tanga_ustun(n_, 1.6)}</g></g>')
+                     for n_, a, b in ((3, 0, 14), (2, 14, 24), (1, 24, 34)))
+    b_stek = ''.join(bola.kaftda('ch', f'<g {s.korin((a, b), kalit=(n_ == 3))}><g transform="translate(0 {-2 / bola.k:.2f}) scale({1 / bola.k:.3f})">'
+                                       f'{_tanga_ustun(n_, 1.6)}</g></g>')
+                     for n_, a, b in ((1, 15, 24), (2, 25, 34), (3, 35, 99.98)))
+    tush = ''.join(f'<g {s.korin((t_ - 1.5, t_ + 1), kalit=False)}><g {s.yur(KAFT, {0: (ustida[0], ustida[1] + 7), t_ - 1.5: (ustida[0], ustida[1] + 7), t_ + 1: (KAFT[0], KAFT[1] - 2 - i * 6.4), 100: (KAFT[0], KAFT[1])})}>'
+                   f'{_tanga_yotgan(1.6)}</g></g>' for i, t_ in enumerate((14, 24, 34)))
+    ona.qara(9, 5, yol={0: (9, 5), 46: (9, 5), 50: (9, 0), 100: (9, 0)}).kul(0, 4, 74, 99).gapir(52, 66, qadam=4, kalit=False)
+    bola.qara(-7, 7, yol={0: (-7, 7), 44: (-7, 7), 50: (-6, 4), 72: (-6, 4), 76: (-7, 7), 100: (-7, 7)}).kul(36, 99)
+    yilt = chaqna(s, [(KAFT[0] + 16, KAFT[1] - 18, 0.55)], 14, 22) + chaqna(s, [(KAFT[0] - 16, KAFT[1] - 22, 0.55)], 24, 32) \
+        + chaqna(s, [(KAFT[0] + 14, KAFT[1] - 28, 0.6)], 34, 44)
+    puf = pufak(134, 44, 92, 44, dum=(-30, 40), ich=_gap(_tanga(1.7), _strelka_kichik(1.0), _chiroq(1.2), oraliq=26),
+                style=s.mayin((50, 99.98), otish=3))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol()
+                 + bola.qol_svg('ch') + b_stek + tush + bola.qol_svg('ong') + ona.qol_svg('ong') + o_stek + yilt + puf)
+
+
+TJ_TK = 1.3         # idishdagi tanga
+
+
+@sahna('j_tejash', 2)
+def j_tejash_2():
+    """Uch idishga boʻlish: stolda uchta shaffof idish (yorliqlarida sumka, oʻsuvchi ustunlar, yurak). Bola
+    chap kaftidagi uchta tangadan birini olib birinchi idishga, keyingisini ikkinchisiga, oxirgisini
+    uchinchisiga tashlaydi — har birida tangalar bittaga koʻpayadi. Ona bosh irgʻab kuzatadi."""
+    s = Sahna(12)
+    ona, bola = _qc_odamlar(s, BX=252, OX=56)
+    JY, JW, JH = QC_STOL + 6, 34, 58
+    JX = (150, 192, 234)
+    BOR = (1, 2, 1)
+    KAFT = (268, 238)
+    OLISH = (KAFT[0] - 2, KAFT[1] - 10)
+    dam_b = (250, 254)
+    tashlash = (8, 28, 48)
+    yol = {0: dam_b, 3: dam_b}
+    for a, x in zip(tashlash, JX):
+        yol.update({a: OLISH, a + 2: OLISH, a + 5: (x + 6, JY - JH - 16), a + 8: (x + 2, JY - JH - 6), a + 10: (x + 2, JY - JH - 6)})
+    yol[60], yol[100] = dam_b, dam_b
+    _qol_yoli(bola, 'ch', dam_b, yol, tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', KAFT), tomon='past')
+    k_ = 1 / bola.k
+    qolda = ''.join(bola.kaftda('ch', f'<g {s.korin((a + 1, a + 9), kalit=False)}><g transform="translate(0 {5 * k_:.2f}) scale({k_:.3f})">'
+                                      f'{_tanga_yotgan(TJ_TK)}</g></g>') for a in tashlash)
+    kaftda = ''.join(bola.kaftda('ong', f'<g {s.korin((a, b), kalit=(n_ == 0))}><g transform="translate(0 {-3 * k_:.2f}) scale({k_:.3f})">'
+                                        f'{_tanga_ustun(n_, TJ_TK)}</g></g>')
+                     for n_, a, b in ((3, 0, 9), (2, 9, 29), (1, 29, 49), (0, 49, 99.98)) if n_)
+    bankalar = ''
+    for i, (a, x, belgi) in enumerate(zip(tashlash, JX, ('sarflash', 'yigish', 'yordam'))):
+        tepa = -2 - BOR[i] * 4 * TJ_TK
+        qoyish = bola.sahnaga(*_koz_ostida(bola, 'ch', (x + 2, JY - JH - 6)))
+        p0 = (qoyish[0] - x, qoyish[1] + 5 - JY)
+        tush = (f'<g {s.harakat("opacity:1", {0: "opacity:0", a + 9: "opacity:0", a + 9.01: "opacity:1", 95: "opacity:1", 98: "opacity:0", 100: "opacity:0"}, ease="linear")}>'
+                f'<g {s.yur((0, tepa), {0: p0, a + 9: p0, a + 13: (0, tepa), 100: (0, tepa)})}>{_tanga_yotgan(TJ_TK)}</g></g>')
+        bankalar += _banka(x, JY, JW, JH, TJ_BELGI[belgi](), _tanga_ustun(BOR[i], TJ_TK) + tush)
+        bankalar += chaqna(s, [(x + 14, JY - JH - 4, 0.5)], a + 12, a + 20)
+    bola.qara(-6, 7, yol={0: (-2, 7), 6: (2, 7), 9: (-4, 6), 26: (1, 7), 29: (-4, 6), 46: (1, 7), 49: (-2, 6), 62: (-6, 6), 100: (-6, 6)}).kul(64, 99)
+    ona.qara(9, 6).kul(0, 4, 64, 99).bosh(0, {0: 0, 20: 0, 23: 4, 26: 0, 40: 0, 43: 4, 46: 0, 60: 0, 63: 4, 66: 0, 100: 0})
+    ona.qol('ong', _koz_ostida(ona, 'ong', (108, 266)), tomon='past')
+    ch_orqa, ch_old = _ikki_qatlam(s, bola, 'ch', ((4, 60),), ich=qolda)
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + ona.qol_svg('ong')
+                 + bola.qol_svg('ong') + kaftda + ch_orqa + bankalar + ch_old)
+
+
+def _maqsad_rasm(k=1.0):
+    """Maqsad rasmi (velosiped) — yopishqoq tasmalar bilan: (0, 0) — markazi."""
+    tasma = ''.join(f'<rect x="{x - 5}" y="{y - 2.5}" width="10" height="5" rx="1" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="0.8" '
+                    f'opacity="0.9" transform="rotate({u} {x} {y})"/>' for x, y, u in ((-15, -12, -30), (15, -12, 30)))
+    return (f'<g transform="scale({k})"><rect x="-18" y="-14" width="36" height="28" rx="3" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            + narsa('velosiped', 0, 1, 30) + tasma + '</g>')
+
+
+def _kun_deraza(s, x, y, w, h, kunlar):
+    """Deraza: kunduz (quyosh, ochiq osmon) va kecha (oy, toʻq osmon) almashadi. kunlar: kunduz oraliqlari."""
+    kun = s.korin(*kunlar)
+    yul = ''.join(f'<g transform="translate({x + dx} {y + dy}) scale(0.36)">{_yulduz(1.0)}</g>' for dx, dy in ((w * 0.75, 9), (w * 0.3, 10)))
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'{_oy_yarim(x + w * 0.55, y + h * 0.62, 6)}{yul}'
+            f'<g {kun}><rect x="{x + 1.2}" y="{y + 1.2}" width="{w - 2.4}" height="{h - 2.4}" rx="2" fill="{AQL_FON}"/>'
+            f'{_quyosh(x + w * 0.5, y + h * 0.55, 7)}</g>'
+            f'<path d="M{x + w / 2} {y} V{y + h}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<rect x="{x - 4}" y="{y + h}" width="{w + 8}" height="5" rx="2" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>')
+
+
+@sahna('j_tejash', 3)
+def j_tejash_3():
+    """Maqsad: bola yigʻish idishiga velosiped rasmini yopishtiradi. Soʻng kunlar oʻtadi (derazada kun va tun
+    almashadi): har kuni bola idishga bitta tanga tashlaydi — tangalar ustuni koʻtariladi. Bola kuzatib
+    quvonadi, rasm yiltillaydi; ona yonida jilmayadi."""
+    s = Sahna(14)
+    ona, bola = _qc_odamlar(s, BX=252, OX=46)
+    JX, JY, JW, JH = 162, QC_STOL + 6, 62, 108
+    TK = 1.6
+    RASM = (JX, JY - JH + 52)
+    dam_b = (214, 268)
+    yol = {0: dam_b, 3: dam_b, 9: (RASM[0] + 4, RASM[1] + 6), 15: (RASM[0] + 4, RASM[1] + 6), 19: dam_b}
+    kunlar = [(28, 40), (44, 56), (60, 72), (76, 88)]
+    BOR = 2
+    for c0, c1 in kunlar:
+        yol.update({c0 + 1: dam_b, c0 + 4: (JX + 6, JY - JH - 10), c0 + 6: (JX + 4, JY - JH - 4), c0 + 7: (JX + 4, JY - JH - 4), c0 + 10: dam_b})
+    yol[100] = dam_b
+    _qol_yoli(bola, 'ch', dam_b, yol, tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (300, 268)), tomon='past')
+    k_ = 1 / bola.k
+    rasm_qolda = bola.kaftda('ch', f'<g {s.korin((0, 15), kalit=False)}><g transform="translate({-4 * k_:.2f} {-6 * k_:.2f}) scale({k_:.3f})">{_maqsad_rasm(1.0)}</g></g>')
+    rasm = f'<g {s.harakat("opacity:1", {0: "opacity:0", 15: "opacity:0", 15.01: "opacity:1", 95: "opacity:1", 98: "opacity:0", 100: "opacity:0"}, ease="linear")}><g transform="translate({RASM[0]} {RASM[1]})">{_maqsad_rasm(1.0)}</g></g>'
+    tanga_q = ''.join(bola.kaftda('ch', f'<g {s.korin((c0 + 1, c0 + 7), kalit=False)}><g transform="translate(0 {5 * k_:.2f}) scale({k_:.3f})">{_tanga_yotgan(TK)}</g></g>')
+                      for c0, c1 in kunlar)
+    ich = _tanga_ustun(BOR, TK)
+    for i, (c0, c1) in enumerate(kunlar):
+        q = bola.sahnaga(*_koz_ostida(bola, 'ch', (JX + 4, JY - JH - 4)))
+        p0, tepa = (q[0] - JX, q[1] + 5 - JY), -(BOR + i) * 4 * TK
+        ich += (f'<g {s.harakat("opacity:1", {0: "opacity:0", c0 + 7: "opacity:0", c0 + 7.01: "opacity:1", 95: "opacity:1", 98: "opacity:0", 100: "opacity:0"}, ease="linear")}>'
+                f'<g {s.yur((0, tepa), {0: p0, c0 + 7: p0, c0 + 11: (0, tepa), 100: (0, tepa)})}>{_tanga_yotgan(TK)}</g></g>')
+    banka = _banka(JX, JY, JW, JH, _osish_belgi(1.0), ich, yh=20)
+    deraza = _kun_deraza(s, 188, 10, 50, 40, [(0, 28), (34, 44), (50, 60), (66, 76), (82, 100)])
+    bola.qara(-7, 5, yol={0: (-7, 5), 20: (-7, 5), 24: (-7, 8), 88: (-7, 8), 91: (-5, 2), 100: (-5, 2)}).kul(90, 99).qis(30, 62)
+    bola.qatlam('qosh_baland', (40, 88), kalit=False)
+    ona.qara(9, 6, yol={0: (9, 6), 88: (9, 6), 91: (9, 2), 100: (9, 2)}).kul(0, 4, 88, 99)
+    ona.qol('ong', _koz_ostida(ona, 'ong', (98, 268)), tomon='past')
+    ch_orqa, ch_old = _ikki_qatlam(s, bola, 'ch', ((2, 20), *((c0, c0 + 11) for c0, c1 in kunlar)), ich=rasm_qolda + tanga_q)
+    return s.svg(deraza + ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + ona.qol_svg('ong') + bola.qol_svg('ong')
+                 + ch_orqa + banka + rasm + ch_old
+                 + chaqna(s, [(RASM[0] + 24, RASM[1] - 16, 0.7), (RASM[0] - 26, RASM[1] - 10, 0.55)], 88, 98))
