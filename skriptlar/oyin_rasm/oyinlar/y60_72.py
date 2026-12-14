@@ -2335,3 +2335,126 @@ def j_maktab_oyini_3():
     return s.svg(_quyosh(162, 32, 13, s.bur(0, {0: 0, 100: 45}, ease="linear")) + daraxt(30, UFQ + 4, 0.62)
                  + fon + _maktab_bino(s, asos=UFQ) + odamlar
                  + chaqna(s, [(199, 124, 0.55), (318, 166, 0.55), (254, 120, 0.5)], 60, 80))
+
+
+# ---------------- j_yordam_qilish: Mehr ishi ----------------
+MI_W, MI_H = 28, 38
+
+
+def _telefon(k=1.0):
+    """Telefon goʻshagi belgisi."""
+    d = 'M-7 -9 Q-10 -9 -10 -5 Q-10 6 3 9 Q7 10 8 6 L8 3 L3 1 L1 4 Q-4 2 -6 -3 L-3 -5 L-4 -9 Z'
+    return f'<path transform="scale({k})" d="{d}" fill="{AQL}" stroke="{SIYOH}" stroke-width="1.6" stroke-linejoin="round"/>'
+
+
+def _sumka(k=1.0):
+    """Xarid sumkasi (dastali), ichidan sabzi bargi koʻrinadi."""
+    return (f'<g transform="scale({k})"><path d="M-3 -9 Q-1 -15 2 -10 M1 -9 Q5 -14 7 -9" fill="none" stroke="{UYCHA}" stroke-width="2.4" stroke-linecap="round"/>'
+            f'<path d="M-5 -8 Q-5 -14 0 -14 Q5 -14 5 -8" fill="none" stroke="{SIYOH}" stroke-width="1.6"/>'
+            f'<path d="M-9 -8 H9 L7 7 H-7 Z" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/></g>')
+
+
+def _mehr_karta(tur, w=MI_W, h=MI_H):
+    """Mehr ishi kartasi (0, 0 — markazi): 'qongiroq' — buvi yuzi va goʻshak; 'qoshni' — qoʻshni uyi va sumka;
+    'rasm' — ramkadagi rasm (yurak) va bant — sovgʻa."""
+    fon = {'qongiroq': AQL_FON, 'qoshni': QUYOSH_OCH, 'rasm': QALB_FON}[tur]
+    nat = f'<rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" rx="5" fill="{fon}" stroke="{SIYOH}" stroke-width="2"/>'
+    if tur == 'qongiroq':
+        nat += f'<g transform="translate(0 -5)">{_buvi_yuz(0.5)}</g><g transform="translate(5 10)">{_telefon(0.62)}</g>'
+    elif tur == 'qoshni':
+        nat += _uycha(-4, 2, 0.78) + f'<g transform="translate(6 11)">{_sumka(0.72)}</g>'
+    else:
+        nat += (f'<rect x="-9" y="-8" width="18" height="20" rx="1.5" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.8"/>'
+                + yurak(0, 3, 0.62) + f'<g transform="translate(0 -9)">{_bant_belgi(0.6)}</g>')
+    return nat
+
+
+def _hafta_varaq(x0, x1, y0, y1, n=7):
+    """Hafta rejasi varagʻi (stolda tik turadi): yetti ustun, har ustun tepasida kun doirachasi."""
+    w = (x1 - x0) / n
+    chiziq = ''.join(f'<path d="M{x0 + w * i:.1f} {y0 + 4} V{y1 - 3}" stroke="{SIYOH}" stroke-width="1.2" opacity="0.35"/>' for i in range(1, n))
+    doira = ''.join(f'<circle cx="{x0 + w * (i + 0.5):.1f}" cy="{y0 + 8}" r="4.2" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.6"/>' for i in range(n))
+    return (f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="4" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.2"/>'
+            + chiziq + doira)
+
+
+@sahna('j_yordam_qilish', 1)
+def j_yordam_qilish_1():
+    """Haftaga mehr ishlari rejasi: stolda yetti ustunli hafta varagʻi. Ona «buvi-buvaga qoʻngʻiroq» kartasini
+    (buvi yuzi, goʻshak) bir kunga qoʻyadi, bola «qoʻshniga yordam» (uy, sumka) va «rasm sovgʻa» (ramkadagi
+    yurak, bant) kartalarini boshqa kunlarga qoʻyadi. Soʻng shu kunlar sariq yonadi, ustida yurakchalar chiqadi."""
+    s = Sahna(14)
+    ona, bola = _qc_odamlar(s, BX=262, OX=56)
+    S = QC_STOL
+    X0, X1 = 92, 238
+    w = (X1 - X0) / 7
+    Y0 = S - 58
+    cy = S - MI_H / 2 - 5
+    ustun = {'qongiroq': 1, 'qoshni': 3, 'rasm': 5}
+    qator = {t: X0 + w * (i + 0.5) for t, i in ustun.items()}
+    bosh = {'qongiroq': (84, -10), 'qoshni': (258, 9), 'rasm': (296, -8)}
+    rej = [('qongiroq', ona, 'ong', 6, 18), ('qoshni', bola, 'ch', 24, 36), ('rasm', bola, 'ch', 42, 54)]
+    nat, qolda = '', {(ona, 'ong'): '', (bola, 'ch'): '', (bola, 'ong'): ''}
+    yollar = {(ona, 'ong'): {}, (bola, 'ch'): {}, (bola, 'ong'): {}}
+    yonish = ''
+    for i, (tur, odam, yon, a, b) in enumerate(rej):
+        bx, bur = bosh[tur]
+        qx = qator[tur]
+        karta = _mehr_karta(tur)
+        t = 60 + 8 * i
+        nat += (f'<g {s.korin((0, a), kalit=False)}><g transform="translate({bx} {S - MI_H / 2}) rotate({bur})">{karta}</g></g>'
+                f'<g {s.korin((b, 99.98))}><g {_puls(s, t, 0, qx, S - 5)}><g transform="translate({qx:.1f} {cy})">{karta}</g></g></g>')
+        yonish += (f'<circle cx="{qx:.1f}" cy="{Y0 + 8}" r="4.2" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.6" {s.mayin((t, 99.98), otish=2)}/>'
+                   + f'<g {s.pop(82 + 4 * i, 99.98)}>' + yurak(round(qx, 1), Y0 - 12, 0.9) + '</g>')
+        y = yollar[(odam, yon)]
+        y.update({a - 4: (bx, S - MI_H - 6), a: (bx, S - MI_H + 4), (a + b) / 2: ((bx + qx) / 2, S - MI_H - 6),
+                  b: (qx, cy - MI_H / 2 + 6), b + 3: (qx, cy - MI_H / 2 - 8)})
+    dam = {(ona, 'ong'): (92, 266), (bola, 'ch'): (270, 262), (bola, 'ong'): (310, 258)}
+    for (odam, yon), y in yollar.items():
+        d = dam[(odam, yon)]
+        if y:
+            y[0] = y[min(y) - 5] = d
+            y[max(y) + 4] = d
+        y[100] = d
+        _qol_yoli(odam, yon, d, y, tomon='tashqi' if odam is bola else 'past')
+    for tur, odam, yon, a, b_ in rej:
+        qolda[(odam, yon)] += odam.kaftda(yon, f'<g {s.korin((a, b_), kalit=False)}>{_mehr_karta(tur)}</g>', siljish=(0, (MI_H / 2 - 4) / odam.k))
+    ona.qara(8, 6, yol={0: (8, 6), 56: (8, 6), 60: (6, 2), 80: (6, 2), 84: (9, 0), 100: (9, 0)}).kul(0, 99)
+    ona.gapir(6, 14, qadam=4, kalit=False).gapir(60, 72, qadam=4, kalit=False)
+    bola.qara(-8, 6, yol={0: (-8, 6), 56: (-8, 6), 60: (-10, 2), 80: (-10, 2), 84: (-9, 0), 100: (-9, 0)}).kul(0, 99)
+    bola.gapir(26, 32, qadam=3, kalit=False).gapir(44, 50, qadam=3, kalit=False)
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + _hafta_varaq(X0, X1, Y0, S - 1) + yonish + nat
+                 + ona.qol_svg('ong') + qolda[(ona, 'ong')] + bola.qol_svg('ch') + qolda[(bola, 'ch')]
+                 + bola.qol_svg('ong') + qolda[(bola, 'ong')])
+
+
+def _smartfon(x, y, k=1.0):
+    """Stolda yotgan telefon (yuqoridan biroz qiya): (x, y) — markazi."""
+    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-17 -5 L13 -7 Q17 -7 18 -4 L19 4 Q19 7 15 7 L-16 7 Q-20 7 -20 4 L-20 -2 Q-20 -5 -17 -5 Z" '
+            f'fill="{SIYOH}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="M-15 -3 L12 -4.6 L14 4 L-16 4.5 Z" fill="{AQL_FON}"/></g>')
+
+
+@sahna('j_yordam_qilish', 2)
+def j_yordam_qilish_2():
+    """Yaxshilikdan keyin suhbat: stolda telefon (buviga qoʻngʻiroq qilindi). Ona soʻraydi — pufakda buvining
+    yuzi va soʻroq. Bola oʻylab javob beradi — uning pufagida buvi kulib turibdi, atrofida yurakchalar chiqadi:
+    buvi xursand boʻldi. Ona tinglab, bosh irgʻab tabassum qiladi."""
+    s = Sahna(14)
+    ona, bola = _qc_odamlar(s, BX=250, OX=56)
+    S = QC_STOL
+    # ona: soʻraydi (6..18), keyin tinglaydi, 62..74 bosh irgʻaydi
+    ona.qara(8, 4, yol={0: (8, 4), 100: (8, 4)}).kul(0, 99).gapir(6, 18, qadam=4, kalit=False)
+    ona.bosh(0, {0: 0, 62: 0, 65: 5, 68: -1, 71: 5, 74: 0, 100: 0})
+    _qol_yoli(ona, 'ong', (96, 266), {0: (96, 266), 4: (96, 266), 8: (118, 236), 18: (118, 236), 22: (96, 266), 100: (96, 266)})
+    # bola: avval onaga qaraydi, oʻylaydi (yuqoriga qarab), soʻng gapirib beradi; qoʻli bilan imo qiladi
+    bola.qara(-8, 2, yol={0: (-8, 2), 20: (-8, 2), 24: (-3, -7), 32: (-3, -7), 35: (-8, 2), 100: (-8, 2)}).kul(0, 99)
+    bola.qatlam('ogiz_mmm', (22, 32), kalit=False).gapir(36, 58, qadam=4)
+    _qol_yoli(bola, 'ch', (222, 262), {0: (222, 262), 34: (222, 262), 38: (206, 226), 56: (206, 226), 60: (222, 262), 100: (222, 262)}, tomon='tashqi')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (288, 258)), tomon='past')
+    savol = f'<g transform="translate(-9 0)">{_buvi_yuz(0.82)}</g>' + _sorov_belgi(16, 1, 1.05, KUBIK)
+    ona_puf = pufak(118, 52, 64, 46, dum=(-14, 40), ich=savol, style=s.mayin((4, 30), kalit=False, otish=3))
+    yurak_ = ''.join(f'<g {s.pop(a, 99.98)}>' + yurak(x, y, 0.62) + '</g>' for a, x, y in ((44, -24, -8), (50, 24, -10), (56, 20, 12)))
+    bola_puf = pufak(206, 50, 74, 54, dum=(16, 44), ich=f'{_buvi_yuz(1.05)}{yurak_}', style=s.mayin((34, 99.98), otish=3))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + _smartfon(160, S + 18, 1.1)
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong') + ona_puf + bola_puf)
