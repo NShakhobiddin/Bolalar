@@ -98,8 +98,13 @@ class Sahna:
 
     def pop(self, a, b, kalit=True, kech=0):
         """Uchqun kabi: a da sakrab chiqadi, b da yoʻqoladi."""
-        k = {0: T('scale(0)'), a: T('scale(0)'), a + 7: T('scale(1.2)'), a + 13: T('scale(1)'),
-             b - 7: T('scale(1)'), b: T('scale(0)'), 100: T('scale(0)')}
+        d = b - a
+        if d >= 14:
+            k = {0: T('scale(0)'), a: T('scale(0)'), a + 7: T('scale(1.2)'), a + 13: T('scale(1)'),
+                 b - 7: T('scale(1)'), b: T('scale(0)'), 100: T('scale(0)')}
+        else:                   # qisqa oraliq: bosqichlar oraliqqa sigʻsin
+            k = {0: T('scale(0)'), a: T('scale(0)'), round(a + d * 0.35, 2): T('scale(1.2)'), round(a + d * 0.55, 2): T('scale(1)'),
+                 round(b - d * 0.2, 2): T('scale(1)'), b: T('scale(0)'), 100: T('scale(0)')}
         return self.harakat(T('scale(1)' if kalit else 'scale(0)'), k, kech=kech)
 
     def sakra(self, *vaqtlar, dy=-6, kalit=False, eni=7):

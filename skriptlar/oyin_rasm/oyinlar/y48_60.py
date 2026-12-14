@@ -1434,3 +1434,169 @@ def a_tajriba_3():
                  + ona.qol_svg('ong') + p1 + p2 + kutish(s, 300, 100, 26, 48) + kutish(s, 100, 84, 28, 50)
                  + f'<g transform="translate(262 40)"><g {s.pop(52, 70, kalit=False)}><circle r="20" fill="{QUYOSH_OCH}" opacity="0.8"/></g></g>'
                  + yurak(200, 150, 0.9, s.suz(88, 99, dy=-14, kalit=False)))
+
+
+# ---------------- q_kutish: Kutishni oʻrganish ----------------
+# Qum soat: qum yuqoridan pastga oqadi (a..b). Tugagach — kutilgan narsa beriladi.
+
+def _qum_soat(s, x, y, h, a, b, kalit=0.5, aylan=None, style=''):
+    """Qum soat: (x, y) — pastki oʻrta nuqta, boʻyi h. a..b oraligʻida qum oqadi; kalit — kalit pozada oqqan ulush.
+    aylan=(t0, t1): shu oraliqda 180° aylantiriladi (avval tugagan qum tepaga oʻtadi)."""
+    k = h / 82
+    f = lambda q: T(f'scaleY({max(q, 0.001):.3f})')
+    tepa = s.harakat(f(1 - kalit), {0: f(1), a: f(1), b: f(0), 100: f(0)}, ease='linear', nuqta=(50, 45))
+    past = s.harakat(f(kalit), {0: f(0), a: f(0), b: f(1), 100: f(1)}, ease='linear', nuqta=(50, 82))
+    oqim = s.korin((a, b), kalit=0 < kalit < 1)
+    ich = (f'<path d="M30 16 H70 C70 36 55 42 55 50 C55 58 70 64 70 84 H30 C30 64 45 58 45 50 C45 42 30 36 30 16 Z" fill="{OQ}"/>'
+           f'<path d="M37 30 H63 C60 37 55 41 50 45 C45 41 40 37 37 30 Z" fill="{QUYOSH}" {tepa}/>'
+           f'<path d="M35 82 C37 72 44 67 50 67 C56 67 63 72 65 82 Z" fill="{QUYOSH}" {past}/>'
+           f'<path d="M50 45 V80" stroke="{QUYOSH}" stroke-width="2.4" stroke-dasharray="3 2" {oqim}/>'
+           f'<path d="M30 16 H70 C70 36 55 42 55 50 C55 58 70 64 70 84 H30 C30 64 45 58 45 50 C45 42 30 36 30 16 Z" fill="none" stroke="{SIYOH}" '
+           f'stroke-width="{2.4 / k * 0.5:.2f}" stroke-linejoin="round"/>'
+           f'<path d="M36 22 C36 32 42 38 46 42" fill="none" stroke="{OQ}" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>'
+           + ''.join(f'<rect x="24" y="{yy}" width="52" height="9" rx="4.5" fill="{TANA}" stroke="{SIYOH}" stroke-width="{2.4 / k * 0.5:.2f}"/>' for yy in (9, 82)))
+    if aylan:
+        t0, t1 = aylan
+        r = lambda d: T(f'rotate({d}deg)')
+        ich = f'<g {s.harakat(r(0), {0: r(180), t0: r(180), t1: r(360), 100: r(360)}, nuqta=(50, 50))}>{ich}</g>'
+    return f'<g transform="translate({x - 50 * k:.1f} {y - 91 * k:.1f}) scale({k:.3f})"><g {style}>{ich}</g></g>'
+
+
+def _qum_belgi(k=1.0):
+    """Pufak uchun: qum soat (tepasi toʻla)."""
+    return narsa('qum-soat', 0, 0, 36 * k)
+
+
+QK_OX, QK_BX = 56, 236
+QK_QS = (146, QC_STOL)                                   # qum soat (stolda)
+QK_M = (96, QC_STOL)                                     # mashinacha (ona tomonda)
+
+
+def _mashinacha(k=1.0):
+    """Oʻyinchoq mashina: (0, 0) — gʻildiraklar tagi."""
+    return narsa('mashina', 0, 0, 44 * k, markaz=(50, 81))
+
+
+@sahna('q_kutish', 1)
+def q_kutish_1():
+    """Kichik narsani kutish (yaqin kadr): bola oʻyinchoq mashinaga qoʻl choʻzadi. Ona: «Qum soat tugaguncha kutamiz,
+    keyin olasan» (pufakda qum soat → mashina) va qum soatni agʻdaradi. Qum oqadi, bola qarab kutadi. Qum tugagach,
+    ona mashinani uzatadi — bola xursand."""
+    s = Sahna(14)
+    ona, bola = _qc_odamlar(s, BX=QK_BX, OX=QK_OX)
+    A, B = 20, 78                                          # qum oqadi
+    qx, qy = QK_QS
+    mx, my = QK_M
+    MO, MB = (178, 222), (196, 222)                        # uzatish: ona kafti, bola kafti
+    eo = lambda v: _koz_ostida(ona, 'ong', v)
+    eb = lambda v: _koz_ostida(bola, 'ch', v)
+    ostol = eo((mx - 30, 250))
+    ushla = eo((qx - 14, qy - 36))
+    yo = {0: ostol, 6: ostol, 11: ushla, 18: ushla, 23: ostol, 80: ostol, 84: eo((mx + 2, my - 12)), 87: eo((mx + 2, my - 12)),
+          92: eo(MO), 95: eo(MO), 99: ostol, 100: ostol}
+    ona.qol('ong', ostol, yo, tomon='past')
+    bstol = eb((QK_BX - 30, 250))
+    yb = {0: bstol, 2: bstol, 6: eb((150, 232)), 10: eb((150, 232)), 14: bstol, 88: bstol, 92: eb(MB), 95: eb(MB), 99: eb((QK_BX - 22, 236)),
+          100: eb((QK_BX - 22, 236))}
+    bola.qol('ch', bstol, yb, tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (QK_BX + 40, 250)))
+    # mashina: stolda -> ona kaftida -> bola kaftida
+    mash = lambda o, k_=False: f'<g {s.korin(*o, kalit=k_)}>{_mashinacha(0.9)}</g>'
+    ona_ich = ona.kaftda('ong', mash(((86, 94),)), siljish=(0, 4))
+    bola_ich = bola.kaftda('ch', mash(((94, 99.9),)), siljish=(0, 4))
+    stolda = f'<g transform="translate({mx} {my})">{mash(((0, 86),), True)}</g>'
+    o_orqa, o_old = _ikki_qatlam(s, ona, 'ong', ((8, 21), (82, 97)), ona_ich)
+    b_orqa, b_old = _ikki_qatlam(s, bola, 'ch', ((3, 13), (90, 99.9)), bola_ich)
+    ona.qara(8, 4, yol={0: (10, 2), 24: (10, 2), 28: (8, 6), 100: (8, 6)}).kul(0, 99).gapir(4, 18, qadam=4, kalit=False).gapir(90, 96, qadam=3, kalit=False)
+    bola.qara(-8, 5, yol={0: (-8, 3), 4: (-10, 6), 14: (-10, 6), 18: (-6, 6), 100: (-6, 6)})
+    bola.kul(0, 4, 92, 99).qatlam('qosh_baland', (2, 14), kalit=False).qis(30, 54, 72)
+    bola.bosh(0, {0: 0, 30: 0, 38: -4, 46: 0, 54: 4, 62: 0, 100: 0})
+    gap = _gap(_qum_belgi(), _strelka('M-7 0 H5', (7, 0), 0), _mashinacha(0.8), oraliq=34)
+    p1 = pufak(150, 44, 124, 60, dum=(-62, 48), ich=gap, style=s.mayin((2, 99)))
+    qum = _qum_soat(s, qx, qy, 58, A, B, kalit=0.45, aylan=(11, 18))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + o_orqa + bola.chiz(qolsiz=('ch',)) + b_orqa + _qc_stol() + qum + stolda
+                 + o_old + b_old + p1 + kutish(s, 296, 100, 36, 70)
+                 + chaqna(s, [(QK_BX - 50, 200, 0.6), (QK_BX + 40, 180, 0.6)], 90, 99))
+
+
+QK_KUB = [(312, QC_STOL), (291, QC_STOL), (301.5, QC_STOL - 20)]   # stoldagi kubiklar (pastki oʻrta)
+QK_MINORA = 210                                                 # minora shu yerda quriladi
+
+
+@sahna('q_kutish', 2)
+def q_kutish_2():
+    """Kutishda yordam beradigan usullar (yaqin kadr): qum oqib turibdi, mashina hali ona tomonda. Ona usullarni
+    aytadi — pufakda nota va kubik. Avval birga qoʻshiq aytishadi (notalar uchadi, ikkalasi chayqaladi), keyin bola
+    boshqa ish qiladi: kubiklardan minora quradi. Qum tugaydi — bola jilmayadi."""
+    s = Sahna(15)
+    ona, bola = _qc_odamlar(s, BX=QK_BX, OX=QK_OX)
+    qx, qy = QK_QS
+    mx, my = QK_M
+    eb = lambda v: _koz_ostida(bola, 'ong', v)
+    KO = 20                                                    # kubik oʻlchami
+    bstol = (QK_BX + 24, 250)
+    vaqt = [(52, 60), (64, 72), (76, 84)]                      # (olish, qoʻyish)
+    yb = {0: eb(bstol), 50: eb(bstol)}
+    ofs = (0, 12)                                              # kaftdan kubik tagigacha
+    for (t0, t1), (kx, ky), j in zip(vaqt, QK_KUB, range(3)):
+        ol = (kx - ofs[0], ky - ofs[1])
+        qoy = (QK_MINORA - ofs[0], QC_STOL - j * KO - ofs[1])
+        yb.update({t0 - 2: eb((ol[0], ol[1] - 6)), t0: eb(ol), t0 + 1.5: eb(ol), t1 - 2: eb((qoy[0], qoy[1] - 8)), t1: eb(qoy), t1 + 1.5: eb(qoy)})
+    yb.update({90: eb(bstol), 100: eb(bstol)})
+    bola.qol('ong', eb(bstol), yb, tomon='past')
+    ona.qol('ong', _koz_ostida(ona, 'ong', (mx - 30, 250)))
+    ranglar = (TOPCHA, KUBIK, YURAKCHA)
+    kub = lambda r, o, k_: f'<g {s.korin(*o, kalit=k_)}>{kubik(0, 0, KO, rang=r, shakl="")}</g>'
+    stolda, qolda, minora = '', '', ''
+    for (t0, t1), (kx, ky), j, r in zip(vaqt, QK_KUB, range(3), ranglar):
+        stolda += f'<g transform="translate({kx} {ky})">{kub(r, ((0, t0),), j > 1)}</g>'
+        qolda += bola.kaftda('ong', kub(r, ((t0, t1),), False), siljish=(0, ofs[1]))
+        minora += f'<g transform="translate({QK_MINORA} {QC_STOL - j * KO})">{kub(r, ((t1, 99.9),), j < 2)}</g>'
+    # qoʻshiq: 12..46
+    sw = lambda a, b, d: {0: 0, a: 0, **{a + (b - a) * i / 6: (d if i % 2 else -d) for i in range(1, 6)}, b: 0, 100: 0}
+    ona.kul(0, 99).gapir(3, 10, qadam=3, kalit=False).gapir(14, 46, qadam=5, kalit=False).qara(9, 2, yol={0: (10, 0), 48: (10, 0), 52: (9, 6), 100: (9, 6)})
+    ona.bosh(0, sw(14, 46, 5))
+    bola.bosh(0, sw(14, 46, -5))
+    bola.gapir(14, 46, qadam=5, kalit=False).kul(14, 46, 92, 99).qara(-6, 6, yol={0: (-8, 2), 12: (-8, 2), 48: (-6, 3), 52: (2, 9), 90: (2, 9),
+                                                                                   93: (-10, 6), 100: (-10, 6)})
+    notalar = ''.join(nota(x, y, 0.9, s.suz(t, t + 14, dy=-22, kalit=False), juft=j)
+                      for x, y, t, j in ((112, 120, 14, False), (196, 112, 20, True), (120, 112, 28, True), (204, 118, 34, False)))
+    gap = _gap(f'<g transform="translate(0 2)"><g {s.pop(3, 99)}>{nota(0, 0, 1.3)}</g></g>',
+               f'<g transform="translate(0 10)"><g {s.pop(8, 99)}>{kubik(0, 0, 20, rang=KUBIK, shakl="")}</g></g>', oraliq=36)
+    p1 = pufak(140, 44, 88, 54, dum=(-52, 48), ich=gap, style=s.mayin((1, 99)))
+    qum = _qum_soat(s, qx, qy, 58, 2, 94, kalit=0.6)
+    b_orqa, b_old = _ikki_qatlam(s, bola, 'ong', ((49, 91),), qolda, kalit=False)
+    return s.svg(ona.chiz(qolsiz=('ong',)) + ona.qol_svg('ong') + bola.chiz(qolsiz=('ong',)) + b_orqa + _qc_stol() + qum
+                 + f'<g transform="translate({mx} {my})">{_mashinacha(0.9)}</g>' + stolda + minora + b_old + p1 + notalar
+                 + chaqna(s, [(QK_MINORA + 18, 196, 0.6), (qx + 24, 196, 0.6)], 88, 100))
+
+
+@sahna('q_kutish', 3)
+def q_kutish_3():
+    """Kutish vaqtini asta uzaytirish va maqtash (yaqin kadr): stolda kichik qum soat (oldingi safar — tugagan).
+    Ona endi kattaroq qum soatni agʻdaradi (pufakda kichik → katta). Qum uzoqroq oqadi; bola xotirjam kutadi —
+    ohista xirgoyi qiladi. Qum tugagach, ona chapak chalib maqtaydi (pufakda yulduz va yurak), bola gʻururlanadi."""
+    s = Sahna(16)
+    ona, bola = _qc_odamlar(s, BX=QK_BX, OX=QK_OX)
+    KX, QX = 118, 160                                       # kichik va katta qum soat
+    A, B = 18, 80
+    eo = lambda v: _koz_ostida(ona, 'ong', v)
+    ushla = eo((QX - 16, QC_STOL - 44))
+    _chapaklar(ona, ((84, 96, 3),), y=-80, keng=15, kalit='dam', ust={'ong': {4: 'dam', 9: ushla, 16: ushla, 21: 'dam'}})
+    bola.qol('ch', _koz_ostida(bola, 'ch', (QK_BX - 28, 250))).qol('ong', _koz_ostida(bola, 'ong', (QK_BX + 40, 250)))
+    ona.qara(8, 4, yol={0: (10, 0), 22: (10, 0), 26: (8, 6), 80: (8, 6), 84: (12, 2), 100: (12, 2)})
+    ona.kul(0, 99).gapir(2, 14, qadam=4, kalit=False).gapir(84, 96, qadam=4, kalit=False)
+    bola.qara(-8, 5, yol={0: (-9, 0), 22: (-9, 0), 26: (-8, 6), 82: (-8, 6), 86: (-8, 0), 100: (-8, 0)})
+    bola.kul(0, 4, 84, 99, kalit=True).qis(34, 58).gapir(36, 44, qadam=6, kalit=False).gapir(56, 64, qadam=6, kalit=False)
+    bola.bosh(0, {0: 0, 84: 0, 88: -5, 92: 0, 96: -5, 100: 0})
+    kichik = _qum_soat(s, KX, QC_STOL, 36, 0, 0.2, kalit=1)
+    katta = _qum_soat(s, QX, QC_STOL, 64, A, B, kalit=0.5, aylan=(9, 16))
+    gap1 = _gap(_qum_belgi(0.7), _strelka('M-7 0 H5', (7, 0), 0), _qum_belgi(1.1), oraliq=30)
+    p1 = pufak(150, 44, 104, 62, dum=(-62, 48), ich=gap1, style=s.mayin((1, 34)))
+    gap2 = _gap(_yulduz(1.0), yurak(0, 0, 1.2), oraliq=34)
+    p2 = pufak(150, 44, 88, 52, dum=(-62, 48), ich=gap2, style=s.mayin((84, 99), kalit=False))
+    yulduz = f'<g transform="translate({QK_BX} 66)"><g {s.pop(86, 99)}>{_yulduz(1.3)}</g></g>'
+    notalar = ''.join(nota(x, y, 0.8, s.suz(t, t + 14, dy=-18, kalit=False)) for x, y, t in ((302, 132, 36), (306, 126, 56)))
+    return s.svg(ona.chiz() + bola.chiz() + _qc_stol() + kichik + katta + p1 + p2 + yulduz + notalar
+                 + kutish(s, 298, 100, 64, 80)
+                 + chaqna(s, [(QK_BX - 46, 118, 0.7), (QK_BX + 46, 110, 0.7)], 86, 100))
