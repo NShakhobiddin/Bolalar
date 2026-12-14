@@ -10,9 +10,9 @@ from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
 from .y12_24 import _strelka, _sorov_belgi, _nigoh, _chizish, _mum
-from .y24_36 import _yetkaz, _gap, _olma, _quyosh, _plyus
+from .y24_36 import _yetkaz, _gap, _olma, _quyosh, _plyus, _sabzi, _mushuk_belgi
 from .y36_48 import (QC_STOL, _qc_odamlar, _qc_stol, _bola_yuz, _ota_yuz, _buvi_yuz, _surat, _barmoqlar, _lavha, _belgi_tasdiq, _almash_belgi,
-                     _qol_yoli, _koz_ostida, _yulduz, _RAQAM_YOL, _raqam, _tanga, _siyrak, _mini_odamcha)
+                     _qol_yoli, _koz_ostida, _yulduz, _RAQAM_YOL, _raqam, _tanga, _siyrak, _mini_odamcha, _choynak)
 
 BK = 1.0                      # 4–5 yoshli bola (Ogil) oʻlchami
 
@@ -731,3 +731,145 @@ def a_uchdi_3():
     return s.svg(soya(UC_OX, 52) + ona.chiz() + soya(UC_BX, 26) + bola.chiz() + soya(UC_QX, 26) + qiz.chiz() + puf + notalar
                  + _qarsak(s, bola, _chapak_vaqt(66, 92, 5), y=-80)
                  + chaqna(s, [(UC_QX - 30, 100, 0.6), (UC_QX + 34, 96, 0.6)], 84, 98))
+
+
+
+# ---------------- a_topishmoq: Topishmoqlar ----------------
+# Topishmoq — belgilar qatori (alomatlar) va soʻroq; javob — pufakdagi rasm.
+
+def _quloqlar(k=1.0, yorit=''):
+    """Uzun quloqlar (quyonniki): (0, 0) — quloqlar asosi."""
+    return (f'<g transform="scale({k})">' + ''.join(
+        f'<g transform="translate({z * 5} 0) rotate({z * 16})"><ellipse cx="0" cy="-12" rx="5.2" ry="13" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.2"/>'
+        f'<ellipse cx="0" cy="-11" rx="2.4" ry="9" fill="{PUSHTI}"/></g>' for z in (-1, 1)) + '</g>')
+
+
+def _quyon_yuz(k=1.0, quloq_st='', ogiz_st=''):
+    """Quyonning boshi (oldidan): uzun quloqlar, pushti burun, moʻylovlar, ikki tishi."""
+    quloq = ''.join(f'<g transform="translate({z * 6} -9) rotate({z * 12})"><ellipse cx="0" cy="-12" rx="5.4" ry="13" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.2"/>'
+                    f'<ellipse cx="0" cy="-11" rx="2.4" ry="8.5" fill="{PUSHTI}"/></g>' for z in (-1, 1))
+    return (f'<g transform="scale({k})"><g {quloq_st}>{quloq}</g>'
+            f'<ellipse cx="0" cy="3" rx="14" ry="12.5" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.2"/>'
+            f'<circle cx="-5.5" cy="0" r="1.9" fill="{SIYOH}"/><circle cx="5.5" cy="0" r="1.9" fill="{SIYOH}"/>'
+            f'<ellipse cx="-9" cy="6" rx="2.6" ry="1.6" fill="{PUSHTI}"/><ellipse cx="9" cy="6" rx="2.6" ry="1.6" fill="{PUSHTI}"/>'
+            f'<path d="M-2.2 4.5 H2.2 L0 6.8 Z" fill="{PUSHTI}" stroke="{SIYOH}" stroke-width="1.2" stroke-linejoin="round"/>'
+            f'<g {ogiz_st}><path d="M0 6.8 V9 M-3.5 9 Q0 11 3.5 9" fill="none" stroke="{SIYOH}" stroke-width="1.5" stroke-linecap="round"/>'
+            f'<rect x="-2.4" y="9.6" width="4.8" height="3.6" rx="0.8" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.1"/></g>'
+            f'<path d="M-7 6 L-17 4 M-7 8 L-16 10 M7 6 L17 4 M7 8 L16 10" stroke="{SIYOH}" stroke-width="1" stroke-linecap="round" opacity="0.6"/></g>')
+
+
+def _bug_belgi(k=1.0):
+    """Issiq bugʻ: uchta toʻlqinli chiziq."""
+    return (f'<g transform="scale({k})">' + ''.join(
+        f'<path d="M{dx} 10 q-4 -5 0 -10 q4 -5 0 -10" fill="none" stroke="{KULRANG}" stroke-width="2.8" stroke-linecap="round"/>' for dx in (-7, 0, 7)) + '</g>')
+
+
+def _quyish_belgi(k=1.0):
+    """Piyolaga quyish: piyola va unga tushayotgan oqim strelkasi."""
+    return (f'<g transform="scale({k})">{narsa("piyola", 0, 6, 26)}'
+            f'<path d="M0 -14 V-3" stroke="{TANA}" stroke-width="3" stroke-linecap="round"/>'
+            f'<path d="M-4 -6 L0 -1.5 L4 -6" fill="none" stroke="{SIYOH}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>')
+
+
+def _topishmoq(*belgilar):
+    """Topishmoq pufagi ichi: alomat lavhalari va soʻroq."""
+    return _gap(*[_lavha(b, w=34, h=34) for b in belgilar], _sorov_belgi(0, 0, 0.95, KUBIK), oraliq=38)
+
+
+TP_OX, TP_BX = 84, 236
+
+
+def _oylash(s, odam, yon, a, b, iyak=None):
+    """Qoʻl iyakda (oʻylayapti) a..b oraligʻida; yol qoʻshimcha sifatida qaytadi."""
+    iyak = iyak or ((-5, -101) if yon == 'ch' else (5, -101))
+    return {a - 3: 'dam', a + 1: iyak, b - 1: iyak, b + 3: 'dam'}
+
+
+@sahna('a_topishmoq', 1)
+def a_topishmoq_1():
+    """Oddiy topishmoqlar: ona aytadi — pufakda alomatlar: uzun quloqlar, sabzi va soʻroq. Bola oʻylaydi (qoʻli
+    iyagida), «quyon!» deydi — pufagida quyon. Keyin uy buyumi: bugʻ va piyolaga quyish — bola «choynak!» deydi.
+    Ona har safar chapak chaladi."""
+    s = Sahna(13)
+    ona = Ona(s, TP_OX, k=1.0).qara(5, 1).kul(0, 99).gapir(4, 18, qadam=4, kalit=False).gapir(52, 66, qadam=4, kalit=False)
+    _chapaklar(ona, ((38, 48, 2), (86, 96, 2)), y=-80, keng=26, kalit='dam')
+    bola = _bola(s, TP_BX).qara(-5, 1).qis(8)
+    bola.qol('ch', 'dam', {0: 'dam', **_oylash(s, bola, 'ch', 22, 32), **_oylash(s, bola, 'ch', 68, 78), 100: 'dam'})
+    bola.qara(-5, 1, yol={0: (-5, 1), 22: (-5, 1), 25: (-3, -8), 32: (-3, -8), 35: (-5, 1), 68: (-5, 1), 71: (-3, -8), 78: (-3, -8),
+                          81: (-5, 1), 100: (-5, 1)})
+    bola.kul(0, 4, 34, 50, 82, 100).gapir(34, 40, qadam=3, kalit=False).gapir(82, 88, qadam=3, kalit=False)
+    q1 = _topishmoq(f'<g transform="translate(0 12)">{_quloqlar(0.8)}</g>', f'<g transform="rotate(-30)">{_sabzi(0.62)}</g>')
+    q2 = _topishmoq(_bug_belgi(0.8), _quyish_belgi(0.95))
+    puf = (pufak(150, 46, 132, 52, dum=(-48, 52), ich=q1, style=s.mayin((2, 34), kalit=False))
+           + pufak(150, 46, 132, 52, dum=(-48, 52), ich=q2, style=s.mayin((50, 82)))
+           + pufak(272, 56, 60, 56, dum=(-24, 50), ich=f'<g transform="translate(0 6)">{_quyon_yuz(1.0)}</g>', style=s.mayin((32, 50), kalit=False))
+           + pufak(272, 56, 60, 56, dum=(-24, 50), ich=f'<g transform="translate(0 15)">{_choynak(0.9)}</g>', style=s.mayin((80, 99))))
+    return s.svg(soya(TP_OX, 52) + ona.chiz() + soya(TP_BX, 26) + bola.chiz() + puf
+                 + kutish(s, 262, 104, 22, 32) + kutish(s, 262, 104, 68, 78)
+                 + chaqna(s, [(130, 118, 0.6), (284, 112, 0.6)], 38, 50) + chaqna(s, [(130, 118, 0.6), (284, 112, 0.6)], 86, 98))
+
+
+@sahna('a_topishmoq', 2)
+def a_topishmoq_2():
+    """«Nega quyon?»: ona soʻraydi (pufakda quyon va soʻroq). Bola tushuntiradi: kaftlarini boshiga qoʻyib quloq
+    yasaydi — pufagida uzun quloqlar yonida yashil belgi; soʻng sabzi kemirgandek qiladi — sabzi yonida ham belgi.
+    Ona bosh irgʻab tinglaydi, yurak."""
+    s = Sahna(12)
+    ona = Ona(s, TP_OX, k=1.0).qara(5, 1).kul(0, 99).gapir(4, 14, qadam=4, kalit=False).qis(30, 60)
+    ona.bosh(0, {0: 0, 74: 0, 77: 5, 80: 0, 83: 5, 86: 0, 100: 0})
+    bola = _bola(s, TP_BX).qara(-5, 1).kul(0, 4, 30, 46, 74, 100).qis(16)
+    quloq = ((-30, -127), (30, -127))
+    ogiz = (5, -104)
+    bola.qol('ch', quloq[0], {0: 'dam', 20: 'dam', 25: quloq[0], 44: quloq[0], 48: 'dam', 100: 'dam'})
+    yo = {0: 'dam', 20: 'dam', 25: quloq[1], 44: quloq[1], 49: ogiz}
+    for i in range(6):
+        yo[51 + i * 3], yo[52.5 + i * 3] = (ogiz[0], ogiz[1] + 3), ogiz
+    yo.update({70: ogiz, 74: 'dam', 100: 'dam'})
+    bola.qol('ong', quloq[1], yo)
+    bola.qatlam('ogiz_ochiq', *[(51 + i * 3, 52.5 + i * 3) for i in range(6)], kalit=False).gapir(24, 32, qadam=4, kalit=False)
+    barmoq = ''.join(bola.kaftda(yon, f'<g {s.korin((24, 46))}><g transform="rotate({z * 12})">{_barmoqlar(2, bola.k * 1.05, kaft=False)}</g></g>', siljish=(0, -6))
+                     for yon, z in (('ch', -1), ('ong', 1)))
+    tik = lambda x, t_: f'<g transform="translate({x} -16)"><g {s.pop(t_, 99)}>{_belgi_tasdiq(1.0)}</g></g>'
+    ich = (f'<g transform="translate(-42 0)">{_lavha(f"<g transform=\"translate(0 12)\">{_quloqlar(0.75)}</g>", w=34, h=34)}</g>'
+           f'<g transform="translate(0 4)">{_quyon_yuz(0.95)}</g>'
+           f'<g transform="translate(42 0)">{_lavha(f"<g transform=\"rotate(-30)\">{_sabzi(0.6)}</g>", w=34, h=34)}</g>'
+           + tik(-28, 30) + tik(56, 56))
+    puf = (pufak(150, 46, 72, 52, dum=(-48, 52), ich=_gap(_quyon_yuz(0.85), _sorov_belgi(0, 0, 0.95, KUBIK), oraliq=30), style=s.mayin((2, 22), kalit=False))
+           + pufak(214, 50, 140, 58, dum=(20, 56), ich=ich, style=s.mayin((20, 99))))
+    return s.svg(soya(TP_OX, 52) + ona.chiz() + soya(TP_BX, 26) + bola.chiz() + barmoq + puf
+                 + yurak(140, 112, 1.0, s.suz(78, 96, dy=-16, kalit=False)))
+
+
+def _sut_kosa(k=1.0):
+    """Sut quyilgan kosa."""
+    return (f'<g transform="scale({k})"><path d="M-14 -3 H14 Q13 10 0 10 Q-13 10 -14 -3 Z" fill="{AQL}" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/>'
+            f'<ellipse cx="0" cy="-3" rx="14" ry="4" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<path d="M-5 -14 q-2 -3 0 -6 M2 -13 q-2 -3 0 -6" fill="none" stroke="{OQ}" stroke-width="0" /></g>')
+
+
+def _sichqon(k=1.0):
+    """Sichqoncha (yon koʻrinish, chapga qaragan)."""
+    return (f'<g transform="scale({k})"><path d="M10 4 Q20 4 18 -6 Q17 -12 22 -13" fill="none" stroke="{SIYOH}" stroke-width="1.8" stroke-linecap="round"/>'
+            f'<path d="M-12 2 Q-14 -8 -2 -10 Q10 -11 11 2 Q11 6 0 6 H-8 Q-12 6 -12 2 Z" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<circle cx="-4" cy="-10" r="4.6" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="1.8"/><circle cx="-4" cy="-10" r="2.2" fill="{PUSHTI}"/>'
+            f'<circle cx="-8.5" cy="-3" r="1.3" fill="{SIYOH}"/><circle cx="-13.5" cy="0.5" r="1.6" fill="{PUSHTI}" stroke="{SIYOH}" stroke-width="1"/></g>')
+
+
+@sahna('a_topishmoq', 3)
+def a_topishmoq_3():
+    """Endi bola topishmoq toʻqiydi (almashish belgisi): pufagida alomatlar — kosada sut va sichqoncha, soʻroq.
+    Ona oʻylaydi (qoʻli iyagida), «mushuk!» deydi — pufagida mushuk. Bola quvonib chapak chaladi."""
+    s = Sahna(12)
+    ona = Ona(s, TP_OX, k=1.0).qara(5, 1).kul(0, 6, 50, 100).qis(20)
+    ona.qol('ong', 'dam', {0: 'dam', **_oylash(s, ona, 'ong', 32, 48, iyak=(6, -106)), 100: 'dam'}, tomon='past')
+    ona.qara(5, 1, yol={0: (5, 1), 32: (5, 1), 35: (3, -8), 48: (3, -8), 51: (5, 1), 100: (5, 1)}).gapir(52, 58, qadam=3, kalit=False)
+    bola = _bola(s, TP_BX).qara(-5, 1).kul(0, 4, 56, 100).gapir(14, 28, qadam=4, kalit=False).qis(38)
+    _chapaklar(bola, ((60, 82, 3),), kalit='dam')
+    bola.qism('butun', s.sakra(84, dy=-8, eni=5))
+    q = _topishmoq(f'<g transform="translate(0 2)">{_sut_kosa(0.9)}</g>', f'<g transform="translate(1 3)">{_sichqon(0.95)}</g>')
+    puf = (pufak(206, 48, 132, 52, dum=(30, 56), ich=q, style=s.mayin((10, 52)))
+           + pufak(100, 44, 64, 58, dum=(-12, 50), ich=f'<g transform="translate(0 2)">{_mushuk_belgi(0.62)}</g>', style=s.mayin((50, 99))))
+    almash = f'<g transform="translate(166 126)"><g {s.pop(0.5, 16, kalit=False)}>{_almash_belgi()}</g></g>'
+    return s.svg(soya(TP_OX, 52) + ona.chiz() + soya(TP_BX, 26) + bola.chiz() + puf + almash
+                 + kutish(s, 140, 108, 32, 48)
+                 + _qarsak(s, bola, _chapak_vaqt(60, 82, 3)) + chaqna(s, [(204, 104, 0.6), (274, 100, 0.6)], 84, 98))
