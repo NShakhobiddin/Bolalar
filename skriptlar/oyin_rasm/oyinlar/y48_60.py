@@ -1772,3 +1772,170 @@ def j_kozbog_3():
     p1 = pufak(150, 50, 124, 56, dum=(-62, 46), ich=ich, style=s.mayin((2, 99)))
     return s.svg(maydon + soya(OX, 52) + ona.chiz(qolsiz=('ong',)) + so + top_ + kub + sold + ona.qol_svg('ong')
                  + soya(230, 26) + bola.chiz(qolsiz=('ch',)) + bola.qol_svg('ch') + rom + soya(294, 26) + qiz.chiz() + p1 + tasdiq)
+
+
+# ---------------- j_qoshilish: Oʻyinga qoʻshilishni mashq qilish ----------------
+# Yaqin kadr: stolda qoʻgʻirchoqlar. Ona ikki qoʻgʻirchoq (A, B) uchun, bola uchinchisi (C) uchun gapiradi.
+
+def _qogirchoq(koylak=YURAKCHA, soch=TOPCHA, k=0.52, ogiz_st=None):
+    """Qoʻgʻirchoq (narsa-qogirchoq asosida, rangi tanlanadi): (0, 0) — oyoq tagi. ogiz_st: {'kul'|'xafa': style}."""
+    sw = 2 * min(1.2 / k, 3.2) * 0.9
+    s_ = f'stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round" stroke-linecap="round"'
+    ogiz_st = ogiz_st or {'kul': ''}
+    ogiz = {'kul': 'M45.5 36 Q50 39.6 54.5 36', 'xafa': 'M45.5 38.5 Q50 35 54.5 38.5'}
+    og = ''.join(f'<path d="{ogiz[m]}" fill="none" {s_} {st}/>' for m, st in ogiz_st.items())
+    return (f'<g transform="scale({k}) translate(-50 -93)">'
+            f'<ellipse cx="25" cy="58" rx="5.5" ry="12" fill="{TANA_FON}" {s_} transform="rotate(38 25 58)"/>'
+            f'<ellipse cx="75" cy="58" rx="5.5" ry="12" fill="{TANA_FON}" {s_} transform="rotate(-38 75 58)"/>'
+            f'<rect x="37" y="78" width="9" height="15" rx="4.5" fill="{TANA_FON}" {s_}/><rect x="54" y="78" width="9" height="15" rx="4.5" fill="{TANA_FON}" {s_}/>'
+            f'<path d="M39 44 H61 L74 82 H26 Z" fill="{koylak}" {s_}/>'
+            f'<circle cx="50" cy="28" r="18" fill="{TANA_FON}" {s_}/>'
+            f'<path d="M32 27 C31 9 69 9 68 27 C60 19 40 19 32 27 Z" fill="{soch}" {s_}/>'
+            f'<circle cx="44" cy="30" r="2.4" fill="{SIYOH}"/><circle cx="56" cy="30" r="2.4" fill="{SIYOH}"/>{og}'
+            f'<circle cx="50" cy="56" r="2.6" fill="{OQ}"/><circle cx="50" cy="66" r="2.6" fill="{OQ}"/></g>')
+
+
+QQ_OX, QQ_BX = 56, 240
+QQ_A, QQ_B = 102, 162                                  # ona qoʻgʻirchoqlari
+QQ_C0, QQ_C1 = 240, 216                                # bola qoʻgʻirchogʻi: boshida va yaqinlashgach
+QQ_RANG = {'A': (KUBIK, SIYOH), 'B': (MUHIT, TOPCHA), 'C': (QUYOSH, SIYOH), 'D': (JAMIYAT, TOPCHA)}
+
+
+def _qq(nom, k=0.7, ogiz_st=None):
+    return _qogirchoq(*QQ_RANG[nom], k=k, ogiz_st=ogiz_st)
+
+
+def _toplar_yoli(s, otishlar, kalit_t):
+    """Toʻp A va B oʻrtasida uchadi. otishlar: [(t0, t1, 'AB'|'BA')] — kim kimga. Toʻp kalit pozasi kalit_t vaqtidagi joyi."""
+    ya, yb = (QQ_A + 14, 224), (QQ_B - 14, 224)
+    tepa = ((ya[0] + yb[0]) / 2, 192)
+    yol = {}
+    for t0, t1, yon in otishlar:
+        p0, p1 = (ya, yb) if yon == 'AB' else (yb, ya)
+        yol[t0], yol[(t0 + t1) / 2], yol[t1] = p0, tepa, p1
+    bosh = otishlar[0][2]
+    yol[0] = ya if bosh == 'AB' else yb
+    yol[100] = yol[max(yol)]
+    kalit = tepa
+    return f'<g {s.yur(kalit, dict(sorted(yol.items())))}>{top(0, 0, 8)}</g>'
+
+
+@sahna('j_qoshilish', 1)
+def j_qoshilish_1():
+    """Qoʻgʻirchoqlar bilan sahna (yaqin kadr): stolda ikki qoʻgʻirchoq toʻp oʻynaydi — toʻp ulardan biriga, keyin
+    ikkinchisiga uchadi, ushlagani sakraydi. Ona B ni ushlab, ular nomidan gapiradi (pufakda: ikki qoʻgʻirchoq va toʻp).
+    Bola oʻz qoʻgʻirchogʻini (sariq) yaqinlashtiradi — u ham oʻynamoqchi (pufakda: sariq qoʻgʻirchoq, toʻp va yurak)."""
+    s = Sahna(14)
+    ona, bola = _qc_odamlar(s, BX=QQ_BX, OX=QQ_OX)
+    ot = [(4, 14, 'AB'), (20, 30, 'BA'), (36, 46, 'AB'), (52, 62, 'BA'), (68, 78, 'AB'), (84, 94, 'BA')]
+    toplar = _toplar_yoli(s, ot, 41)
+    a_sak = s.sakra(*[t1 - 2 for t0, t1, y in ot if y == 'BA'], dy=-7, eni=4)
+    b_sak = s.sakra(*[t1 - 2 for t0, t1, y in ot if y == 'AB'], dy=-7, eni=4)
+    dA = f'<g transform="translate({QQ_A} {QC_STOL})"><g {a_sak}>{_qq("A")}</g></g>'
+    dB = f'<g {b_sak}>{_qq("B")}</g>'
+    ona.qol('ong', _koz_ostida(ona, 'ong', (QQ_B, QC_STOL - 24)), tomon='past')
+    dB = f'<g transform="translate({QQ_B} {QC_STOL})">{dB}</g>'
+    eb = lambda v: _koz_ostida(bola, 'ch', v)
+    c0, c1 = (QQ_C0, QC_STOL - 24), (QQ_C1, QC_STOL - 24)
+    bola.qol('ch', eb(c1), {0: eb(c0), 28: eb(c0), 38: eb(c1), 100: eb(c1)}, tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (QQ_BX + 40, 250)))
+    dC = bola.kaftda('ch', _qq('C'), siljish=(0, 14))
+    ona.qara(8, 6).kul(0, 99).gapir(4, 24, qadam=5, kalit=False)
+    bola.qara(-8, 6).kul(0, 4, 40, 99).qis(16).gapir(46, 62, qadam=4, kalit=False)
+    gap_o = _gap(_qq('A', k=0.36), top(0, -8, 6), _qq('B', k=0.36), oraliq=28)
+    gap_b = _gap(_qq('C', k=0.36), top(0, -8, 6), yurak(0, -10, 1.0), oraliq=28)
+    p1 = pufak(118, 44, 104, 58, dum=(-36, 48), ich=f'<g transform="translate(0 16)">{gap_o}</g>', style=s.mayin((2, 99)))
+    p2 = pufak(256, 44, 104, 58, dum=(-6, 48), ich=f'<g transform="translate(0 16)">{gap_b}</g>', style=s.mayin((44, 99)))
+    nigoh = nuqtali(QQ_C1 - 14, 208, QQ_B + 26, 204, strelka='bir', style=s.mayin((38, 99)))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch',)) + _qc_stol() + ona.qol_svg('ong') + dA + dB
+                 + bola.qol_svg('ch') + dC + toplar + nigoh + p1 + p2)
+
+
+def _qq_sahna(s, ona, bola, c_yol=None, c_ogiz=None, c_st=''):
+    """Umumiy: ona B ni ushlaydi, bola C ni ushlaydi (c_yol — kaft yoʻli, sahnada). Qaytaradi: (ona qoʻli, dA uchun joy, dB, dC)."""
+    ona.qol('ong', _koz_ostida(ona, 'ong', (QQ_B, QC_STOL - 24)), tomon='past')
+    eb = lambda v: _koz_ostida(bola, 'ch', v)
+    c1 = (QQ_C1, QC_STOL - 24)
+    if c_yol:
+        bola.qol('ch', eb(c1), {t: eb(v) for t, v in c_yol.items()}, tomon='past')
+    else:
+        bola.qol('ch', eb(c1), tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (QQ_BX + 40, 250)))
+    return bola.kaftda('ch', f'<g {c_st}>{_qq("C", ogiz_st=c_ogiz)}</g>', siljish=(0, 14))
+
+
+@sahna('j_qoshilish', 2)
+def j_qoshilish_2():
+    """Avval kuzatish, keyin soʻrash (yaqin kadr): sariq qoʻgʻirchoq chetda turib oʻyinni kuzatadi (koʻz belgisi,
+    nuqtali nigoh). Soʻng bola uning nomidan soʻraydi: «Men ham oʻynasam boʻladimi?» (pufakda sariq qoʻgʻirchoq, toʻp,
+    soʻroq). Ona qoʻgʻirchoqlar nomidan «Ha!» deydi (yashil belgi). Toʻp sariq qoʻgʻirchoqqa ham uchadi — u sakraydi."""
+    s = Sahna(15)
+    ona, bola = _qc_odamlar(s, BX=QQ_BX, OX=QQ_OX)
+    pA, pB, pBo, pC = (QQ_A + 14, 224), (QQ_B - 14, 224), (QQ_B + 14, 224), (QQ_C1 - 14, 224)
+    tepa = lambda p, q, h=192: ((p[0] + q[0]) / 2, h)
+    yol = {0: pA, 4: pA, 9: tepa(pA, pB), 14: pB, 20: pB, 25: tepa(pA, pB), 30: pA, 36: pA, 41: tepa(pA, pB), 46: pB,
+           76: pB, 78: pBo, 82: tepa(pBo, pC, 204), 86: pC, 90: pC, 100: pC}
+    toplar = f'<g {s.yur(pC, yol)}>{top(0, 0, 8)}</g>'
+    a_sak = s.sakra(28, dy=-7, eni=4)
+    b_sak = s.sakra(12, 44, dy=-7, eni=4)
+    c_sak = s.sakra(84, dy=-8, eni=4)
+    dA = f'<g transform="translate({QQ_A} {QC_STOL})"><g {a_sak}>{_qq("A")}</g></g>'
+    dB = f'<g transform="translate({QQ_B} {QC_STOL})"><g {b_sak}>{_qq("B")}</g></g>'
+    dC = _qq_sahna(s, ona, bola, c_st=c_sak)
+    ona.qara(8, 6).kul(0, 99).gapir(62, 72, qadam=4, kalit=False)
+    bola.qara(-8, 6).kul(0, 4, 74, 99).qis(20).gapir(46, 58, qadam=4, kalit=False)
+    koz = pufak(256, 44, 84, 58, dum=(-6, 48), ich=_gap(f'<g transform="translate(0 16)">{_qq("C", k=0.36)}</g>', _koz_belgi(0.9), oraliq=32),
+                style=s.mayin((4, 42), kalit=False))
+    nigoh = nuqtali(QQ_C1 - 14, 208, QQ_B + 26, 204, strelka='bir', style=s.mayin((4, 44), kalit=False))
+    soru = _gap(_qq('C', k=0.36), top(0, -8, 6), _sorov_belgi(0, -8, 0.85, KUBIK), oraliq=28)
+    p2 = pufak(256, 44, 104, 58, dum=(-6, 48), ich=f'<g transform="translate(0 16)">{soru}</g>', style=s.mayin((44, 99)))
+    ha = _gap(f'<g transform="translate(0 16)">{_qq("A", k=0.36)}</g>', f'<g transform="translate(0 16)">{_qq("B", k=0.36)}</g>',
+              _belgi_tasdiq(1.3), oraliq=28)
+    p1 = pufak(118, 44, 104, 58, dum=(-36, 48), ich=ha, style=s.mayin((60, 99)))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch',)) + _qc_stol() + ona.qol_svg('ong') + dA + dB
+                 + bola.qol_svg('ch') + dC + toplar + nigoh + koz + p1 + p2
+                 + chaqna(s, [(QQ_C1 + 24, 200, 0.6), (QQ_B, 186, 0.6)], 86, 100))
+
+
+QQ_C2, QQ_D, QQ_MIN = 246, 304, 276                    # 3-qadam: C yangi joyda, D qoʻgʻirchoq, kubik minora
+
+
+@sahna('j_qoshilish', 3)
+def j_qoshilish_3():
+    """«Yoʻq» desa (yaqin kadr): sariq qoʻgʻirchoq soʻraydi, ona qoʻgʻirchoqlar nomidan «Yoʻq» deydi (qizil xoch) —
+    sariq biroz xafa. Ona boshqa yoʻlni koʻrsatadi: pufakda kubik bilan oʻynayotgan binafsha qoʻgʻirchoq. Bola sariqni
+    oʻsha tomonga olib boradi, soʻraydi va «Ha» javobini oladi; ikkalasi minoraga kubik qoʻyadi."""
+    s = Sahna(16)
+    ona, bola = _qc_odamlar(s, BX=QQ_BX, OX=QQ_OX)
+    pA, pB = (QQ_A + 14, 224), (QQ_B - 14, 224)
+    tepa = ((pA[0] + pB[0]) / 2, 192)
+    yol = {0: pA, 40: pA, 45: tepa, 50: pB, 56: pB, 61: tepa, 66: pA, 72: pA, 77: tepa, 82: pB, 88: pB, 93: tepa, 98: pA, 100: pA}
+    toplar = f'<g {s.yur(pA, yol)}>{top(0, 0, 8)}</g>'
+    dA = f'<g transform="translate({QQ_A} {QC_STOL})"><g {s.sakra(64, 96, dy=-6, eni=4)}>{_qq("A")}</g></g>'
+    dB = f'<g transform="translate({QQ_B} {QC_STOL})"><g {s.sakra(48, 80, dy=-6, eni=4)}>{_qq("B")}</g></g>'
+    c1, c2 = (QQ_C1, QC_STOL - 24), (QQ_C2, QC_STOL - 24)
+    dC = _qq_sahna(s, ona, bola, c_yol={0: c1, 44: c1, 54: c2, 100: c2},
+                   c_ogiz={'kul': s.yashirin((26, 46), kalit=False), 'xafa': s.korin((26, 46), kalit=False)},
+                   c_st=s.sakra(88, dy=-7, eni=4))
+    # D va minora
+    KO = 16
+    dD = f'<g transform="translate({QQ_D} {QC_STOL})"><g {s.sakra(74, dy=-6, eni=4)}>{_qq("D")}</g></g>'
+    minora = (kubik(QQ_MIN, QC_STOL, KO, rang=TOPCHA, shakl='') + kubik(QQ_MIN, QC_STOL - KO, KO, rang=AQL, shakl='')
+              + f'<g transform="translate({QQ_MIN} {QC_STOL - 2 * KO})"><g {s.yur((0, 0), {0: (0, -40), 80: (0, -40), 86: (0, 0), 100: (0, 0)})}>'
+              f'<g {s.korin((80, 99.9))}>{kubik(0, 0, KO, rang=YURAKCHA, shakl="")}</g></g></g>')
+    ona.qara(8, 6).kul(0, 14, 40, 99).gapir(18, 28, qadam=4, kalit=False).gapir(38, 48, qadam=4, kalit=False)
+    bola.qara(-8, 6, yol={0: (-8, 6), 44: (-8, 6), 50: (2, 7), 100: (2, 7)}).kul(0, 4, 74, 99).qis(12, 60)
+    bola.gapir(2, 14, qadam=4, kalit=False).gapir(58, 68, qadam=4, kalit=False).qatlam('ogiz_xafa', (28, 40), kalit=False)
+    mini = lambda nom: f'<g transform="translate(0 16)">{_qq(nom, k=0.36)}</g>'
+    yoq = _gap(mini('A'), mini('B'), _belgi_rad(1.3), oraliq=28)
+    boshqa = _gap(mini('D'), kubik(0, 8, 18, rang=YURAKCHA, shakl=''), oraliq=32)
+    soru1 = _gap(mini('C'), top(0, -8, 6), _sorov_belgi(0, -8, 0.85, KUBIK), oraliq=28)
+    soru2 = _gap(mini('C'), kubik(0, 2, 16, rang=YURAKCHA, shakl=''), _sorov_belgi(0, -8, 0.85, KUBIK), oraliq=28)
+    ha = _gap(mini('D'), _belgi_tasdiq(1.3), oraliq=32)
+    pL = lambda ich, st, w=104: pufak(118, 44, w, 58, dum=(-36, 48), ich=ich, style=st)
+    pR = lambda ich, st, w=104: pufak(256, 44, w, 58, dum=(-6, 48), ich=ich, style=st)
+    puflar = (pR(soru1, s.mayin((1, 24), kalit=False)) + pL(yoq, s.mayin((16, 38))) + pL(boshqa, s.mayin((38, 60), kalit=False), 84)
+              + pR(soru2, s.mayin((56, 72), kalit=False)) + pR(ha, s.mayin((70, 99)), 84))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch',)) + _qc_stol() + ona.qol_svg('ong') + dA + dB + minora + dD
+                 + bola.qol_svg('ch') + dC + toplar + puflar
+                 + chaqna(s, [(QQ_MIN - 18, 200, 0.6), (QQ_D + 10, 182, 0.6)], 84, 100))
