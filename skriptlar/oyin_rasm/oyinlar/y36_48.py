@@ -746,3 +746,212 @@ def t_qaychi_3():
                  + bola.qol_svg('ong')
                  + _nigoh(ona, UX, UY - 22, s.mayin((6, 72)), qisqa=14)
                  + chaqna(s, [(VX1 - 14, VY0 - 10, 1), (VX0 + 46, VY0 - 14, 0.8)], 74, 94))
+
+
+# ---------------- t_velosiped ----------------
+
+class _DubulgaliOgil(Ogil):
+    """Dubulgʻa kiygan oʻgʻil bola: dubulgʻa sochni yopadi, quloq yonida tasma."""
+
+    DUBULGA = AQL
+
+    def _sochlar(self):
+        orqa, old = super()._sochlar()
+        sw = KONTUR / (self.sk * self.BOSH_K)
+        dub = (f'<path d="M-30 -121 Q-33 -163 0 -164 Q33 -163 30 -121 Q27 -134 0 -136 Q-27 -134 -30 -121 Z" fill="{self.DUBULGA}" '
+               f'stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+               + ''.join(f'<path d="M{x} -157 Q{x * 1.1:.1f} -150 {x * 1.25:.1f} -143" stroke="{SIYOH}" stroke-width="{2.2 / self.sk:.2f}" '
+                         f'stroke-linecap="round" fill="none"/>' for x in (-9, 0, 9))
+               + ''.join(f'<path d="M{z * 25} -124 L{z * 21} -108" stroke="{SIYOH}" stroke-width="{2 / self.sk:.2f}" stroke-linecap="round"/>' for z in (-1, 1)))
+        return orqa, old + dub
+
+
+VL_K = BK
+VL_RUL = (14, -68)                 # rul dastasi (bola koordinatasida)
+
+
+def _gildirak(s, cx, cy, r, aylan):
+    """Velosiped gʻildiragi: shina, gʻildirak toʻgʻini, aylanuvchi parraklar. aylan — aylanish uslubi."""
+    parrak = ''.join(f'<path d="M{r * 0.78 * math.cos(math.radians(a)):.1f} {r * 0.78 * math.sin(math.radians(a)):.1f} '
+                     f'L{-r * 0.78 * math.cos(math.radians(a)):.1f} {-r * 0.78 * math.sin(math.radians(a)):.1f}" stroke="{KULRANG}" stroke-width="1.6"/>'
+                     for a in (0, 60, 120))
+    return (f'<g transform="translate({cx} {cy})"><circle r="{r}" fill="{OQ}" stroke="{SIYOH}" stroke-width="5"/>'
+            f'<g {aylan}>{parrak}</g><circle r="3.2" fill="{SIYOH}"/></g>')
+
+
+def _velosiped(s, aylan='', pedal=False, rang=ANOR):
+    """Bolalar velosipedi (yondan, oʻngga qaragan), bola koordinatasida: (0, 0) — egar ostidagi yer nuqtasi.
+    pedal=False: pedalsiz muvozanat velosipedi. Qaytaradi: (orqa qism, old qism) — bola ular orasida chiziladi."""
+    R, OR, OL = 19, (-26, -19), (34, -19)
+    ramka = (f'<path d="M{OR[0]} {OR[1]} L-6 -34 L20 -40" fill="none" stroke="{SIYOH}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+             f'<path d="M{OR[0]} {OR[1]} L-6 -34 L20 -40" fill="none" stroke="{rang}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+             f'<path d="M-4 -34 L-1 -44" stroke="{SIYOH}" stroke-width="4" stroke-linecap="round"/>')
+    if pedal:
+        ramka += (f'<path d="M-6 -34 L4 -20 L{OR[0]} {OR[1]}" fill="none" stroke="{SIYOH}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+                  f'<path d="M-6 -34 L4 -20 L{OR[0]} {OR[1]}" fill="none" stroke="{rang}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+                  f'<circle cx="4" cy="-20" r="5" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2"/>')
+    egar = (f'<path d="M-24 -46 Q-23 -50 -2 -49 Q10 -49 11 -46 Q4 -43 -24 -44 Z" fill="{SIYOH}"/>' if pedal else
+            f'<path d="M-15 -46 Q-14 -50 -2 -49 Q10 -49 11 -46 Q4 -43 -15 -44 Z" fill="{SIYOH}"/>')
+    rul = (f'<path d="M{OL[0]} {OL[1]} L20 -40 L{VL_RUL[0] + 1} {VL_RUL[1] + 2}" fill="none" stroke="{SIYOH}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+           f'<path d="M{OL[0]} {OL[1]} L20 -40 L{VL_RUL[0] + 1} {VL_RUL[1] + 2}" fill="none" stroke="{rang}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+           f'<path d="M{VL_RUL[0] - 6} {VL_RUL[1]} H{VL_RUL[0] + 8}" stroke="{SIYOH}" stroke-width="7" stroke-linecap="round"/>'
+           f'<path d="M{VL_RUL[0] + 2} {VL_RUL[1]} H{VL_RUL[0] + 8}" stroke="{KULRANG}" stroke-width="3.5" stroke-linecap="round"/>')
+    orqa = _gildirak(s, *OR, R, aylan) + _gildirak(s, *OL, R, aylan) + ramka + egar
+    return orqa, rul
+
+
+def _vl_aylanish(s, yol, r=19 * VL_K):
+    """Gʻildirak aylanishi siljishga mos: yol {foiz: x} — burchak = yoʻl / r."""
+    x0 = yol[min(yol)]
+    return s.bur(0, {p: (x - x0) / r * 180 / math.pi for p, x in yol.items()}, nuqta=(0, 0), ease='linear')
+
+
+@sahna('t_velosiped', 1)
+def t_velosiped_1():
+    """Avval pedalsiz muvozanat velosipedi: dubulgʻali bola egarda oʻtirib, oyoqlari bilan yerdan itarib
+    yuradi, keyin oyoqlarini koʻtarib sirgʻanadi. Ona chetda kuzatib, oxirida qarsak chaladi."""
+    s = Sahna(12)
+    BX, OX = 46, 288
+    ona = Ona(s, OX, k=0.86, holat='tik').qara(-7, 4).kul(0, 99).qis(30).gapir(84, 92, qadam=4, kalit=False)
+    chapak(ona, 82, 96, marta=2, y=-72, keng=20, kalit_birga=True)
+    bola = _DubulgaliOgil(s, BX, k=VL_K).kul(0, 99).qara(4, 1)
+    for yon in ('ch', 'ong'):
+        bola.qol(yon, _yetkaz(bola, yon, (VL_RUL[0] - 2 if yon == 'ch' else VL_RUL[0] + 4, VL_RUL[1])))
+    # oyoqlar: 4–40 itarish (navbat bilan orqaga), 40–60 sirgʻanish (ikkalasi oldinga koʻtarilgan), 60–80 yana itarish
+    ch, ong = {0: 0, 4: 0}, {0: 0, 4: 0}
+    for i, t_ in enumerate((4, 13, 22, 31, 60, 70)):
+        a, b = (ch, ong) if i % 2 == 0 else (ong, ch)
+        a[t_ + 4.5], b[t_ + 4.5] = 26, -8
+        a[t_ + 9], b[t_ + 9] = 0, 0
+    for d in (ch, ong):
+        d[44], d[56] = -24, -24
+        d[60], d[80], d[100] = 0, 0, 0
+    bola.qism('oyoq_ch', s.bur(-24, ch, nuqta=bola.son('ch')))
+    bola.qism('oyoq_ong', s.bur(-24, ong, nuqta=bola.son('ong')))
+    X1 = 150
+    yol = {0: 0, 4: 0, 40: X1 * 0.42, 60: X1 * 0.7, 80: X1, 100: X1}
+    tashqi = s.sur((X1 * 0.56, 0), {p: (v, 0) for p, v in yol.items()}, ease='linear')
+    orqa, old = _velosiped(s, _vl_aylanish(s, yol))
+    korinish = s.harakat(O(1), {0: O(0), 4: O(1), 90: O(1), 96: O(0), 100: O(0)}, ease='linear')
+    vel = f'<g transform="translate({BX} {YER}) scale({VL_K})">'
+    bola_g = (f'<g {korinish}><g {tashqi}>{soya(BX + 4, 40)}{vel}{orqa}</g>'
+              f'{bola.chiz(orqa_qol=("ch",))}{vel}{old}</g>{bola.qol_svg("ong")}</g></g>')
+    return s.svg(_hovli(s) + soya(OX, 40) + ona.chiz() + bola_g
+                 + chaqna(s, [(BX + X1 + 10, 150, 0.8)], 82, 94))
+
+
+VL_PEDAL, VL_KRANK = (4, -20), 8.5
+
+
+def _pedallar(s, aylan):
+    """Pedal krank: (0, 0) — oʻqi; aylan — aylanish uslubi (nuqta=(0, 0))."""
+    return (f'<g transform="translate({VL_PEDAL[0]} {VL_PEDAL[1]})"><g {aylan}>'
+            f'<path d="M0 {-VL_KRANK} V{VL_KRANK}" stroke="{SIYOH}" stroke-width="3.4" stroke-linecap="round"/>'
+            + ''.join(f'<rect x="-5" y="{y - 1.8}" width="10" height="3.6" rx="1.5" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="1.4"/>' for y in (-VL_KRANK, VL_KRANK))
+            + '</g></g>')
+
+
+class _PedalOgil(_DubulgaliOgil):
+    """Pedal aylantiradigan bola: oyoqlar tizzadan bukiladi (son va boldir, `oyoq` bilan nuqtaga)."""
+
+    O1, O2 = 24, 22
+
+    def _oyoq_tik(self, yon):
+        st = self.p.get('oyoq_' + yon)
+        if not isinstance(st, tuple):
+            return super()._oyoq_tik(yon)
+        sw = KONTUR / self.sk
+        hx, hy = self.son(yon)
+        ey = hy + self.O1 + self.O2
+        poyabzal = (f'<path d="M{hx - 4:g} {ey - 3:g} Q{hx - 5:g} {ey + 4:g} {hx:g} {ey + 4:g} L{hx + 9:g} {ey + 4:g} Q{hx + 12:g} {ey + 3:g} {hx + 10:g} {ey - 1:g} '
+                    f'Q{hx + 6:g} {ey - 4:g} {hx + 2:g} {ey - 4:g} Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+        return (f'<g {st[0]}>' + kapsula(hx, hy, hx, hy + self.O1, 8.6, TERI, sw)
+                + f'<g {st[1]}>' + kapsula(hx, hy + self.O1, hx, ey - 2, 8.6, TERI, sw) + poyabzal + '</g></g>')
+
+
+def _pedal_oyoq(s, bola, a, b, aylana, kalit_burchak=60):
+    """Oyoqlar pedalda: a..b foizda `aylana` marta aylanadi (ch va ong qarama-qarshi), tizzalar oldinga.
+    Krank aylanish uslubini qaytaradi."""
+    nuqta = lambda g: (round(VL_PEDAL[0] + VL_KRANK * math.sin(math.radians(g)), 2), round(VL_PEDAL[1] - VL_KRANK * math.cos(math.radians(g)), 2))
+    for yon, siljish, tomon in (('ch', 0, 'ichki'), ('ong', 180, 'tashqi')):
+        yol = {0: nuqta(siljish), a: nuqta(siljish)}
+        qadam = 12 * aylana
+        for i in range(1, qadam + 1):
+            yol[round(a + (b - a) * i / qadam, 2)] = nuqta(siljish + 360 * aylana * i / qadam)
+        yol[100] = nuqta(siljish)
+        bola.oyoq(yon, nuqta(siljish + kalit_burchak), yol, tomon=tomon)
+    return s.bur(kalit_burchak, {0: 0, a: 0, b: 360 * aylana, 100: 360 * aylana}, nuqta=(0, 0), ease='linear')
+
+
+@sahna('t_velosiped', 2)
+def t_velosiped_2():
+    """Yon gʻildiraklarsiz pedalli velosiped: bola pedal aylantiradi, ona orqasidan egarni ushlab birga yuguradi."""
+    s = Sahna(12)
+    BX, X1 = 112, 140
+    OX = BX - 88
+    ona = Ona(s, OX, k=0.82, holat='tik').qara(5, 4).kul(0, 99).qis(50).gapir(30, 44, qadam=4, kalit=False)
+    ona.SON = (10, -30)
+    _yur_yol(s, ona, [(4, 86, 0, X1)], qadam_px=24)
+    ona.egil(55)
+    ona.qol('ong', ona.mahalliy(BX - 22 * VL_K, YER - 47 * VL_K))
+    chx, chy = ona.sahnaga(*ona.yelka('ch'))
+    ona.qol('ch', ona.mahalliy(chx - 4, chy + 52))
+    bola = _PedalOgil(s, BX, k=VL_K).kul(0, 99).qara(4, 1)
+    for yon in ('ch', 'ong'):
+        bola.qol(yon, _yetkaz(bola, yon, (VL_RUL[0] - 2 if yon == 'ch' else VL_RUL[0] + 4, VL_RUL[1])))
+    krank = _pedal_oyoq(s, bola, 4, 86, 4)
+    yol = {0: 0, 4: 0, 86: X1, 100: X1}
+    tashqi = s.sur((X1 * 0.5, 0), {p: (v, 0) for p, v in yol.items()}, ease='linear')
+    orqa, old = _velosiped(s, _vl_aylanish(s, yol), pedal=True)
+    korinish = s.harakat(O(1), {0: O(0), 4: O(1), 90: O(1), 96: O(0), 100: O(0)}, ease='linear')
+    vel = f'<g transform="translate({BX} {YER}) scale({VL_K})">'
+    return s.svg(_hovli(s) + f'<g {korinish}><g {tashqi}>{soya(OX, 34)}{soya(BX + 4, 40)}{ona.chiz(qolsiz=("ong",))}'
+                 f'{vel}{orqa}{_pedallar(s, krank)}</g>{bola.chiz(orqa_qol=("ch",))}{vel}{old}</g>{bola.qol_svg("ong")}'
+                 f'{ona.qol_svg("ong")}</g></g>')
+
+
+def _mashina(rang=QALB):
+    """Yengil mashina (yondan, chapga qaragan): (0, 0) — gʻildiraklar orasidagi yer nuqtasi."""
+    return (f'<path d="M-36 -10 Q-37 -22 -26 -23 L-16 -24 L-8 -36 Q-5 -39 0 -39 L18 -39 Q24 -39 27 -33 L32 -24 Q38 -23 38 -16 L38 -10 Z" '
+            f'fill="{rang}" stroke="{SIYOH}" stroke-width="2.4" stroke-linejoin="round"/>'
+            f'<path d="M-11 -25 L-5 -34 L5 -34 L5 -25 Z M9 -25 L9 -34 L19 -34 Q22 -34 24 -30 L27 -25 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<rect x="-38" y="-18" width="6" height="4" rx="1.5" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.4"/>'
+            + ''.join(f'<circle cx="{x}" cy="-8" r="8" fill="{SIYOH}"/><circle cx="{x}" cy="-8" r="3.4" fill="{KULRANG}"/>' for x in (-20, 22)))
+
+
+def _vel_belgi():
+    """Kichik velosiped belgisi (taqiq ichida): (0, 0) — markaz."""
+    g = ''.join(f'<circle cx="{x}" cy="6" r="9" fill="none" stroke="{SIYOH}" stroke-width="3"/>' for x in (-13, 13))
+    return g + f'<path d="M-13 6 L-4 -6 L9 -6 L13 6 M-4 -6 L-7 -11 M9 -6 L7 -13 H12" fill="none" stroke="{SIYOH}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def _yol_fon(s, y0=146, y1=176):
+    """Orqada avtomobil yoʻli (mashina oʻtib turadi) va undan ajratuvchi buta qatori."""
+    yol = (f'<rect x="-4" y="{y0}" width="{ENI + 8}" height="{y1 - y0}" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2.4"/>'
+           f'<path d="M0 {(y0 + y1) / 2} H{ENI}" stroke="{OQ}" stroke-width="2.6" stroke-dasharray="14 12"/>')
+    mashina = f'<g {s.sur((150, 0), {0: (420, 0), 46: (-80, 0), 100: (-80, 0)}, ease="linear")}><g transform="translate(0 {y1 - 4}) scale(0.9)">{_mashina()}</g></g>'
+    buta = ''.join(f'<circle cx="{x}" cy="{y1 + 10}" r="13" fill="{MUHIT}" stroke="{SIYOH}" stroke-width="2.2"/>' for x in range(4, ENI + 20, 22))
+    return yol + mashina + f'<rect x="-4" y="{y1 + 8}" width="{ENI + 8}" height="{YER - y1}" fill="{MUHIT_FON}"/>' + buta
+
+
+@sahna('t_velosiped', 3)
+def t_velosiped_3():
+    """Faqat yoʻldan uzoq, tekis joyda: bola bogʻda (butalar bilan ajratilgan) dubulgʻada velosiped haydaydi.
+    Orqada avtomobil yoʻli, mashina oʻtadi; yoʻl ustida taqiq: velosiped yoʻlda emas. Ona yaqinda kuzatadi."""
+    s = Sahna(12)
+    BX, OX, X1 = 104, 40, 150
+    ona = Ona(s, OX, k=0.86, holat='tik').qara(7, 4).kul(0, 99).qis(30)
+    bola = _PedalOgil(s, BX, k=VL_K).kul(0, 99).qara(5, 1)
+    for yon in ('ch', 'ong'):
+        bola.qol(yon, _yetkaz(bola, yon, (VL_RUL[0] - 2 if yon == 'ch' else VL_RUL[0] + 4, VL_RUL[1])))
+    krank = _pedal_oyoq(s, bola, 4, 86, 3)
+    yol = {0: 0, 4: 0, 86: X1, 100: X1}
+    tashqi = s.sur((X1 * 0.55, 0), {p: (v, 0) for p, v in yol.items()}, ease='linear')
+    orqa, old = _velosiped(s, _vl_aylanish(s, yol), pedal=True)
+    korinish = s.harakat(O(1), {0: O(0), 4: O(1), 90: O(1), 96: O(0), 100: O(0)}, ease='linear')
+    vel = f'<g transform="translate({BX} {YER}) scale({VL_K})">'
+    bola_g = (f'<g {korinish}><g {tashqi}>{soya(BX + 4, 40)}{vel}{orqa}{_pedallar(s, krank)}</g>'
+              f'{bola.chiz(orqa_qol=("ch",))}{vel}{old}</g>{bola.qol_svg("ong")}</g></g>')
+    belgi = f'<g transform="translate(272 100)"><g {s.sakra(20, 64, dy=-4)}>{_vel_belgi()}<g transform="scale(0.62)">{taqiq(0, 0, 40)}</g></g></g>'
+    return s.svg(_yol_fon(s) + _quyosh(176, 42, 14, s.bur(0, {0: 0, 100: 45}, ease='linear'))
+                 + belgi + soya(OX, 34) + ona.chiz() + bola_g)

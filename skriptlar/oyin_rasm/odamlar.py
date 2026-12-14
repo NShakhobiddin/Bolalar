@@ -324,10 +324,11 @@ class Odam:
     def qol_svg(self, yon):
         """Bitta qoʻl alohida: boshqa narsa yoki qahramon ustidan chizish uchun."""
         ich = self._qol(yon)
-        if self.dy:
-            ich = f'<g transform="translate(0 {self.dy})">{ich}</g>'
+        # tartib `_tana` dagidek: butun > yuqori tana siljishi (dy) > tana (egilish shu siljish ichida)
         if 'tana' in self.p:
             ich = f'<g {self.p["tana"]}>{ich}</g>'
+        if self.dy:
+            ich = f'<g transform="translate(0 {self.dy})">{ich}</g>'
         if 'butun' in self.p:
             ich = f'<g {self.p["butun"]}>{ich}</g>'
         return self._ochish() + ich + '</g>'
