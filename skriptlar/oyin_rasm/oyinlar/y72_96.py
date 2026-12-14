@@ -10,9 +10,9 @@ from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
 from .y12_24 import _sorov_belgi
-from .y24_36 import _quyosh, _mushuk_belgi
-from .y36_48 import _qol_yoli, _koz_ostida, _sy_odamlar, _sy_stol, _zar, _yulduz, _qc_odamlar, _qc_stol, _buvi_yuz, _bola_yuz
-from .y48_60 import _bola, _ortoq, _chapaklar, _ovoz, _yurish_bolak, _ona_yuz
+from .y24_36 import _quyosh, _mushuk_belgi, _gap, _plyus
+from .y36_48 import _qol_yoli, _koz_ostida, _sy_odamlar, _sy_stol, _zar, _raqam, _yulduz, _qc_odamlar, _qc_stol, _buvi_yuz, _bola_yuz
+from .y48_60 import _bola, _ortoq, _chapaklar, _ovoz, _yurish_bolak, _ona_yuz, _teng, _ikki_qatlam
 from .y60_72 import _lupa, _ruchka, _daftar, _yozuv, _oy_yarim, _yd_bet_tik
 
 BK = 1.0
@@ -678,3 +678,207 @@ def a_navbat_oqish_3():
     bola_puf = pufak(214, 48, 84, 58, dum=(18, 46), ich=voqea + yurak_, style=s.mayin((34, 99.98), otish=3))
     return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + muqova
                  + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong') + ona_puf + bola_puf)
+
+
+# ---------------- a_zar_hisob: zar bilan qoʻshish-ayirish ----------------
+# Stol ortida (yuqoridan biroz koʻrinadi): ona chapda, bola oʻngda. Zarlar stolda katta (ZH_K).
+
+ZH_K = 1.4          # stoldagi zar
+ZH_PK = 1.2         # pufakdagi zar
+
+
+def _minus(k=1.0):
+    return f'<path d="M-6 0 H6" stroke="{SIYOH}" stroke-width="{3 * k:g}" stroke-linecap="round" transform="scale({k})"/>'
+
+
+def _zar_soya(x, y, k=ZH_K):
+    return f'<ellipse cx="{x}" cy="{y + 9 * k + 1:.1f}" rx="{10 * k:.1f}" ry="{2.4 * k:.1f}" fill="{SIYOH}" opacity="0.15"/>'
+
+
+def _zar_uchir(s, qol_yol, b, joy, son, oldingi, siljish=(0, 0), k=ZH_K, burchak=360, ora=(5, 2)):
+    """Zar qoʻldan uchadi: qol_yol {t: kaft nuqtasi} — birinchi vaqtda kaft zarni oladi (zar shu paytgacha
+    kaft + siljish nuqtasida yotadi, `oldingi` yuzi), oxirgi vaqtda qoʻyib yuboradi. Zar aylanib, b da `joy`
+    ga tushadi va `son` ni koʻrsatadi. Sikl oxirida (95..99) asta yoʻqolib, boshida joyida paydo boʻladi."""
+    tl = sorted(qol_yol)
+    t_ol, t0 = tl[0], tl[-1]
+    f = lambda p: (p[0] + siljish[0], p[1] + siljish[1])
+    yol = {0: f(qol_yol[t_ol])}
+    yol.update({t: f(p) for t, p in qol_yol.items()})
+    p0 = yol[t0]
+    yol[round((t0 + b) / 2, 2)] = ((p0[0] + joy[0]) / 2, min(p0[1], joy[1]) - 22)
+    yol[b] = joy
+    yol[b + 2] = (joy[0] + (joy[0] - p0[0]) * 0.04, joy[1] - 4)
+    yol[b + 4] = joy
+    yol[100] = joy
+    aylan = s.bur(0, {0: 0, t0: 0, b: burchak, 100: burchak}, nuqta=(0, 0), ease='ease-out')
+    orta = round((t0 + b) / 2, 2)
+    yuz = (f'<g {s.korin((0, t0), kalit=False)}>{_zar(oldingi, k)}</g>'
+           f'<g {s.korin((t0, orta), kalit=False)}>{_zar(ora[0], k)}</g>'
+           f'<g {s.korin((orta, b), kalit=False)}>{_zar(ora[1], k)}</g>'
+           f'<g {s.korin((b, 99.98))}>{_zar(son, k)}</g>')
+    soya_ = s.harakat('opacity:1', {0: 'opacity:0', t_ol: 'opacity:0', b: 'opacity:0', b + 0.5: 'opacity:1', 100: 'opacity:1'}, ease='step-end')
+    return (f'<g {s.mayin((0, 99), otish=3)}><g {soya_}>{_zar_soya(*joy, k=k)}</g>'
+            f'<g {s.yur(joy, yol)}><g {aylan}>{yuz}</g></g></g>')
+
+
+def _zar_yorit(s, x, y, a, b, k=ZH_K):
+    """Zar ortidagi yorugʻlik (sanalayotganda)."""
+    r = 13 * k
+    return f'<rect x="{x - r:.1f}" y="{y - r:.1f}" width="{2 * r:.1f}" height="{2 * r:.1f}" rx="{6 * k:.1f}" fill="{QUYOSH}" {s.mayin((a, b), kalit=False, otish=3)}/>'
+
+
+def _silkit_yoli(H, a, b, yuqori, throw, t_throw, marta=2):
+    """Kaft: a da H dan zarlarni oladi, yuqoriga koʻtarib silkitadi, t_throw da `throw` nuqtasida qoʻyib yuboradi."""
+    yol = {a: H, a + 3: yuqori}
+    d = (t_throw - 2 - (a + 3)) / (2 * marta)
+    for i in range(2 * marta):
+        yol[round(a + 3 + d * (i + 1), 2)] = (yuqori[0] + (5 if i % 2 == 0 else 0), yuqori[1] + (6 if i % 2 == 0 else 0))
+    yol[t_throw] = throw
+    return yol
+
+
+@sahna('a_zar_hisob', 1)
+def a_zar_hisob_1():
+    """Ikki zarni tashlab, qoʻshish: bola ikkala zarni qoʻliga olib silkitadi va stolga tashlaydi — toʻrt va uch.
+    Zarlar navbat bilan yorishadi, bolaning pufagida: toʻrt nuqtali zar + uch nuqtali zar = 7. Ona bosh irgʻaydi."""
+    s = Sahna(12)
+    ona, bola = _sy_odamlar(s, BX=264, OX=56)
+    H = (228, 238)
+    S1, S2 = (-8, -1), (8, 3)
+    L1, L2 = (150, 240), (184, 248)
+    zy = _silkit_yoli(H, 6, 20, (222, 204), (198, 214), 20)
+    dam_b = (230, 216)
+    bq = {0: dam_b, 3: dam_b}
+    bq.update(zy)
+    bq[25], bq[100] = dam_b, dam_b
+    _qol_yoli(bola, 'ch', dam_b, bq)
+    bola.qol('ong', _koz_ostida(bola, 'ong', (298, 216)))
+    bola.qara(-7, 7, yol={0: (-4, 8), 6: (-4, 8), 10: (-3, 1), 18: (-3, 1), 22: (-8, 7), 100: (-8, 7)}).kul(52, 99, kalit=False)
+    bola.gapir(31, 35, qadam=4, kalit=False).gapir(38, 42, qadam=4, kalit=False).gapir(46, 52, qadam=3, kalit=False)
+    ona.qara(7, 7, yol={0: (6, 5), 18: (6, 5), 24: (6, 8), 50: (6, 8), 53: (9, 2), 70: (9, 2), 74: (6, 5), 100: (6, 5)}).kul(0, 4, 54, 99).qis(12)
+    ona.bosh(0, {0: 0, 54: 0, 57: 5, 60: -1, 63: 5, 66: 0, 100: 0})
+    ona.qol('ong', _koz_ostida(ona, 'ong', (102, 228)), tomon='past')
+    zar1 = _zar_uchir(s, zy, 26, L1, 4, 2, siljish=S1, ora=(5, 1))
+    zar2 = _zar_uchir(s, zy, 28, L2, 3, 6, siljish=S2, burchak=-360, ora=(2, 6))
+    yorit = _zar_yorit(s, *L1, 29, 40) + _zar_yorit(s, *L2, 36, 46)
+    hisob = _gap(f'<g {s.pop(31, 99.98)}>{_zar(4, ZH_PK)}</g>', f'<g {s.pop(36, 99.98)}>{_plyus(0.8)}</g>',
+                 f'<g {s.pop(38, 99.98)}>{_zar(3, ZH_PK)}</g>', f'<g {s.pop(44, 99.98)}>{_teng(0.9)}</g>',
+                 f'<g {s.pop(47, 99.98)}>{_raqam(7, 0, 0, 22, eni=3.2)}</g>', oraliq=23)
+    puf = pufak(168, 44, 136, 46, dum=(52, 40), ich=hisob, style=s.mayin((30, 99.98), otish=3))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol() + yorit + zar1 + zar2
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong') + puf
+                 + chaqna(s, [(236, 26, 0.7), (100, 30, 0.6)], 48, 62))
+
+
+def _fishka(k=1.0, rang=ANOR):
+    """Ochko fishkasi (yonidan, sal tepadan): (0, 0) — pastki markazi; qalinligi 4k."""
+    return (f'<g transform="scale({k})"><path d="M-8 -4 V0 A8 3 0 0 0 8 0 V-4" fill="{rang}" stroke="{SIYOH}" stroke-width="1.5" stroke-linejoin="round"/>'
+            f'<ellipse cy="-4" rx="8" ry="3" fill="{rang}" stroke="{SIYOH}" stroke-width="1.5"/>'
+            f'<ellipse cy="-4" rx="4.4" ry="1.5" fill="none" stroke="{OQ}" stroke-width="1.2" opacity="0.75"/></g>')
+
+
+ZH_FK = 1.3         # fishka oʻlchami
+
+
+def _fishka_ustun(x, y, soni, k=ZH_FK, rang=ANOR):
+    """Ustun boʻlib turgan fishkalar: (x, y) — pastki markazi."""
+    return (f'<ellipse cx="{x}" cy="{y + 1}" rx="{9 * k:.1f}" ry="{2.6 * k:.1f}" fill="{SIYOH}" opacity="0.15"/>'
+            + ''.join(f'<g transform="translate({x} {y - i * 4 * k:.1f})">{_fishka(k, rang)}</g>' for i in range(soni)))
+
+
+def _tarelka(x, y, soni=4):
+    """Fishkalar turgan tarelka (sal tepadan): (x, y) — markazi."""
+    fish = ''.join(f'<g transform="translate({x + dx} {y + dy})">{_fishka(1.05)}</g>' for dx, dy in ((-9, 1), (7, 2), (-1, -1), (3, -5))[:soni])
+    return (f'<ellipse cx="{x}" cy="{y + 3}" rx="24" ry="8.5" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.2"/>'
+            f'<ellipse cx="{x}" cy="{y + 2}" rx="16" ry="5" fill="{AQL_FON}" stroke="{SIYOH}" stroke-width="1.2" opacity="0.8"/>' + fish)
+
+
+def _zar_yotgan(x, y, son, k=1.3):
+    return _zar_soya(x, y, k) + f'<g transform="translate({x} {y})">{_zar(son, k)}</g>'
+
+
+@sahna('a_zar_hisob', 2)
+def a_zar_hisob_2():
+    """Kim kattaroq son olsa — bitta ochko: ikkalasi ham zar tashlagan. Onaning zarlari (ikki va uch) yorishadi —
+    pufagida 5. Bolaniki (olti va ikki) — pufagida 8. Sakkiz kattaroq: bolaning pufagi yiltillaydi, ona bosh
+    irgʻaydi. Bola tarelkadan bitta fishkani olib, oʻz ustuniga qoʻyadi (bir edi — ikki boʻldi) va quvonadi."""
+    s = Sahna(13)
+    ona, bola = _sy_odamlar(s, BX=264, OX=62)
+    ZK = 1.3
+    MZ1, MZ2 = (74, 246), (102, 252)
+    BZ1, BZ2 = (252, 254), (282, 248)
+    M_ST, B_ST, TAR = (130, 238), (212, 242), (180, 220)
+    dam_b = (238, 216)
+    olish, qoy = (TAR[0] + 3, TAR[1] - 6), (B_ST[0] + 1, B_ST[1] - 4 * ZH_FK - 7)
+    bq = {0: dam_b, 46: dam_b, 50: olish, 52: olish, 55: (204, 212), 58: qoy, 60: qoy, 63: dam_b}
+    yuqori_ch, yuqori_ong = (-29, -127), (29, -127)
+    dam_ch, dam_ong = _koz_ostida(bola, 'ch', dam_b), _koz_ostida(bola, 'ong', (298, 218))
+    ch_yol = {p: _koz_ostida(bola, 'ch', v) for p, v in bq.items()}
+    ch_yol.update({67: yuqori_ch, 72: (-24, -131), 77: yuqori_ch, 82: (-24, -131), 87: dam_ch, 100: dam_ch})
+    bola.qol('ch', dam_ch, ch_yol, tomon='past')
+    bola.qol('ong', dam_ong, {0: dam_ong, 63: dam_ong, 67: yuqori_ong, 72: (24, -131), 77: yuqori_ong, 82: (24, -131), 87: dam_ong, 100: dam_ong})
+    bola.qara(-6, 8, yol={0: (-9, 4), 4: (-9, 6), 16: (-9, 6), 20: (3, 8), 34: (3, 8), 46: (-6, 6), 60: (-6, 7), 64: (-2, 2), 100: (-2, 2)})
+    bola.kul(62, 99).gapir(22, 28, qadam=3, kalit=False).qatlam('ogiz_ochiq', (64, 86), kalit=False)
+    sakra = s.sakra(68, 78, dy=-5, eni=5)
+    ona.qara(6, 8, yol={0: (6, 8), 16: (6, 8), 20: (9, 6), 34: (9, 6), 37: (9, 1), 46: (9, 5), 62: (9, 5), 66: (9, 1), 100: (9, 1)})
+    ona.kul(0, 4, 36, 99).gapir(6, 12, qadam=3, kalit=False)
+    ona.bosh(0, {0: 0, 38: 0, 41: 5, 44: 0, 47: 5, 50: 0, 100: 0})
+    ona.qol('ong', _koz_ostida(ona, 'ong', (112, 226)), tomon='past')
+    yorit = (_zar_yorit(s, *MZ1, 4, 18, ZK) + _zar_yorit(s, *MZ2, 4, 18, ZK)
+             + _zar_yorit(s, *BZ1, 20, 34, ZK) + _zar_yorit(s, *BZ2, 20, 34, ZK))
+    zarlar = _zar_yotgan(*MZ1, 2, ZK) + _zar_yotgan(*MZ2, 3, ZK) + _zar_yotgan(*BZ1, 6, ZK) + _zar_yotgan(*BZ2, 2, ZK)
+    yangi = bola.kaftda('ch', f'<g {s.korin((50, 59), kalit=False)}>{_fishka(ZH_FK)}</g>', siljish=(0, 5 / bola.k))
+    ustunda = (f'<g {s.harakat("opacity:1", {0: "opacity:0", 59: "opacity:0", 59.01: "opacity:1", 94: "opacity:1", 98: "opacity:0", 100: "opacity:0"}, ease="linear")}>'
+               f'<g transform="translate({B_ST[0]} {B_ST[1] - 4 * ZH_FK:.1f})">{_fishka(ZH_FK)}</g></g>')
+    stol = _tarelka(*TAR) + _fishka_ustun(*M_ST, 1) + _fishka_ustun(*B_ST, 1) + ustunda
+    tepish = s.harakat(T('scale(1)'), {0: T('scale(1)'), 36: T('scale(1)'), 39: T('scale(1.18)'), 42: T('scale(1)'), 45: T('scale(1.18)'),
+                                       48: T('scale(1)'), 100: T('scale(1)')}, nuqta=(0, 0))
+    m_puf = pufak(122, 44, 48, 44, dum=(-22, 38), ich=_raqam(5, 0, 0, 24, eni=3.4), style=s.mayin((6, 99.98), otish=3))
+    b_puf = (f'<g {s.mayin((22, 99.98), otish=3)}><g transform="translate(206 44)"><g {tepish}>'
+             + pufak(0, 0, 48, 44, dum=(22, 38), ich=_raqam(8, 0, 0, 24, eni=3.4)) + '</g></g></g>')
+    return s.svg(ona.chiz(qolsiz=('ong',)) + f'<g {sakra}>{bola.chiz(qolsiz=("ch", "ong"))}</g>' + _sy_stol() + yorit + zarlar + stol
+                 + ona.qol_svg('ong') + f'<g {sakra}>{bola.qol_svg("ong")}</g>' + yangi + f'<g {sakra}>{bola.qol_svg("ch")}</g>' + m_puf + b_puf
+                 + chaqna(s, [(238, 22, 0.7), (180, 18, 0.6)], 36, 50) + chaqna(s, [(B_ST[0] - 18, B_ST[1] - 20, 0.6)], 59, 72))
+
+
+@sahna('a_zar_hisob', 3)
+def a_zar_hisob_3():
+    """Ayirish: bola zarlarni tashlaydi — olti va ikki. Avval katta son (olti), keyin kichigi (ikki) yorishadi;
+    ona soʻraydi — pufagida: olti nuqtali zar − ikki nuqtali zar = ?. Bola oʻylaydi (qoʻli iyagida) va javob
+    beradi — pufagida 4. Ona chapak chaladi."""
+    s = Sahna(13)
+    ona, bola = _sy_odamlar(s, BX=264, OX=56)
+    H = (228, 238)
+    S1, S2 = (-8, -1), (8, 3)
+    L1, L2 = (146, 242), (184, 248)
+    zy = _silkit_yoli(H, 5, 19, (222, 204), (198, 214), 19)
+    dam_b = (230, 216)
+    bq = {0: dam_b, 2: dam_b}
+    bq.update(zy)
+    bq[24] = dam_b
+    ch_yol = {p: _koz_ostida(bola, 'ch', v) for p, v in bq.items()}
+    dam_l = ch_yol[24]
+    ch_yol.update({50: dam_l, 54: (-5, -101), 62: (-5, -101), 66: dam_l, 100: dam_l})
+    bola.qol('ch', dam_l, ch_yol, tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (298, 216)))
+    bola.qara(-7, 7, yol={0: (-4, 8), 5: (-4, 8), 9: (-3, 1), 17: (-3, 1), 21: (-8, 7), 30: (-8, 7), 34: (-9, 1), 52: (-9, 1),
+                          55: (-3, -8), 62: (-3, -8), 65: (-6, 2), 100: (-6, 2)})
+    bola.qatlam('ogiz_mmm', (54, 62), kalit=False).gapir(66, 72, qadam=3, kalit=False).kul(74, 99)
+    ona.qara(7, 7, yol={0: (6, 5), 17: (6, 5), 23: (6, 8), 28: (6, 8), 31: (9, 2), 100: (9, 2)}).kul(0, 4, 72, 99)
+    ona.gapir(31, 47, qadam=4, kalit=False)
+    o_dam = {'ch': _koz_ostida(ona, 'ch', (40, 224)), 'ong': _koz_ostida(ona, 'ong', (102, 228))}
+    _chapaklar(ona, ((76, 92, 3),), y=-88, keng=22, kalit=o_dam,
+               ust={yon: {0: v, 71: v, 97: v, 100: v} for yon, v in o_dam.items()})
+    zar1 = _zar_uchir(s, zy, 25, L1, 6, 3, siljish=S1, ora=(2, 5))
+    zar2 = _zar_uchir(s, zy, 27, L2, 2, 5, siljish=S2, burchak=-360, ora=(4, 1))
+    yorit = _zar_yorit(s, *L1, 30, 42) + _zar_yorit(s, *L2, 37, 48)
+    savol = _gap(f'<g {s.pop(32, 99.98)}>{_zar(6, ZH_PK)}</g>', f'<g {s.pop(37, 99.98)}>{_minus(0.8)}</g>',
+                 f'<g {s.pop(39, 99.98)}>{_zar(2, ZH_PK)}</g>', f'<g {s.pop(43, 99.98)}>{_teng(0.9)}</g>',
+                 f'<g {s.pop(45, 99.98)}>{_sorov_belgi(0, 0, 0.95, KUBIK)}</g>', oraliq=23)
+    o_puf = pufak(148, 30, 128, 42, dum=(-50, 38), ich=savol, style=s.mayin((30, 99.98), otish=3))
+    b_puf = pufak(246, 42, 46, 44, dum=(16, 40), ich=f'<g {s.pop(66, 99.98)}>{_raqam(4, 0, 0, 24, eni=3.4)}</g>',
+                  style=s.mayin((65, 99.98), otish=3))
+    q_orqa, q_old = zip(*(_ikki_qatlam(s, ona, yon, ((0, 73), (95, 100)), kalit=True) for yon in ('ch', 'ong')))
+    return s.svg(ona.chiz(qolsiz=('ch', 'ong')) + ''.join(q_orqa) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol() + yorit + zar1 + zar2
+                 + ''.join(q_old) + bola.qol_svg('ch') + bola.qol_svg('ong') + o_puf + b_puf
+                 + chaqna(s, [(276, 22, 0.7), (222, 74, 0.6)], 68, 82))
