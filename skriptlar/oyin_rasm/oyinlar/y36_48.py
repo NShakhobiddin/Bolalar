@@ -2273,3 +2273,153 @@ def a_juftini_top_3():
         b_ = _bola(s, x, k=k).kul(0, 99).qis(a + 20)
         bolalar += f'<g {s.mayin((a + 2, 97))}>{soya(x, 22 * k / 0.9)}{b_.chiz()}</g>'
     return s.svg(nat + bolalar)
+
+
+# ---------------- a_saralash ----------------
+
+SR_BX, SR_OX = 200, 50
+SR_L, SR_R = 160, 226                 # laganlar markazi (x)
+SR_LY = 250                            # laganlar qatori (y): old tomonda
+SR_JOY = {'L1': (147, SR_LY), 'L2': (173, SR_LY), 'R1': (213, SR_LY), 'R2': (239, SR_LY)}
+SR_UYUM = [(172, 216), (194, 216), (216, 216), (238, 216)]     # boshida bolaning oldida
+
+
+def _sr_odamlar(s, bola_cls=None):
+    ona = Ona(s, SR_OX, y=180 + 93 * SY_OK, k=SY_OK)
+    bola = (bola_cls or _bola)(s, SR_BX, y=192 + 93 * QC_BK, k=QC_BK)
+    return ona, bola
+
+
+def _shakl(tur, rang, k=1.0):
+    """Saralash narsasi: 'doira' yoki 'kvadrat', (0, 0) — markazi; k=1 da eni 18."""
+    if tur == 'doira':
+        return f'<circle r="{10.4 * k:.1f}" fill="{rang}" stroke="{SIYOH}" stroke-width="1.8"/>'
+    return f'<rect x="{-9.8 * k:.1f}" y="{-9.8 * k:.1f}" width="{19.6 * k:.1f}" height="{19.6 * k:.1f}" rx="2.5" fill="{rang}" stroke="{SIYOH}" stroke-width="1.8"/>'
+
+
+def _lagan(x, y, w=58, h=34, belgi='', belgi_st=''):
+    """Saralash idishi (yuqoridan): ichida qoida belgisi (xira)."""
+    return (f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="8" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.2"/>'
+            f'<rect x="{x - w / 2 + 4}" y="{y - h / 2 + 4}" width="{w - 8}" height="{h - 8}" rx="5" fill="none" stroke="{SIYOH}" stroke-width="1.2" opacity="0.3"/>'
+            f'<g transform="translate({x} {y})"><g {belgi_st}>{belgi}</g></g>')
+
+
+def _rang_dogi(rang):
+    return f'<path d="M-12 -2 Q-13 -10 -4 -10 Q2 -13 8 -8 Q14 -5 11 2 Q13 9 4 9 Q-3 12 -8 8 Q-14 6 -12 -2 Z" fill="{rang}" opacity="0.38"/>'
+
+
+def _shakl_izi(tur, k=1.0):
+    if tur == 'doira':
+        return f'<circle r="{10 * k:.1f}" fill="none" stroke="{KULRANG}" stroke-width="1.8" stroke-dasharray="3 2.4" opacity="0.7"/>'
+    return f'<rect x="{-9.5 * k:.1f}" y="{-9.5 * k:.1f}" width="{19 * k:.1f}" height="{19 * k:.1f}" rx="2" fill="none" stroke="{KULRANG}" stroke-width="1.8" stroke-dasharray="3 2.4" opacity="0.7"/>'
+
+
+def _qoida_pufak(s, ich, style):
+    return pufak(122, 40, 76, 50, dum=(-40, 48), ich=ich, style=style)
+
+
+def _kochir(odam, yon, harakatlar, dam):
+    """Qoʻl yoʻli: harakatlar [(a, b, P, Q)] — a da P dan oladi, b da Q ga qoʻyadi (sahna nuqtalari)."""
+    t = lambda v: (v[0] + 3, v[1] - 7)
+    yol = {0: dam, 100: dam}
+    for a, b, P, Q in harakatlar:
+        yol[a - 4], yol[a] = t(P), t(P)
+        yol[b], yol[b + 3] = t(Q), (Q[0] + 3, Q[1] - 16)
+        yol[b + 7] = dam
+    _qol_yoli(odam, yon, dam, yol)
+
+
+def _narsa_yoli(P, Q, a, b, kalit_Q=True):
+    """Narsa yoʻli: a gacha P da, a..b da Q ga (biroz koʻtarilib), oxirida yana P ga (sikl)."""
+    return {0: P, a: P, (a + b) / 2: ((P[0] + Q[0]) / 2, min(P[1], Q[1]) - 10), b: Q, 96: Q, 97: P, 100: P}
+
+
+@sahna('a_saralash', 1)
+def a_saralash_1():
+    """Rang boʻyicha saralash: ona «rang boʻyicha» deydi (pufakda qizil va koʻk dogʻ). Chap laganda qizil dogʻ,
+    oʻngda koʻk. Bola narsalarni birma-bir oladi: qizil doira va qizil kvadrat chapga, koʻk kvadrat va koʻk
+    doira oʻngga. Ona bosh irgʻab quvonadi."""
+    s = Sahna(13)
+    ona, bola = _sr_odamlar(s)
+    ona.qara(7, 5).kul(0, 99).gapir(2, 10, qadam=4, kalit=False)
+    ona.bosh(0, {0: 0, 58: 0, 61: 5, 64: 0, 67: 5, 70: 0, 100: 0})
+    bola.qara(-2, 8).kul(0, 99).qis(74)
+    narsalar = [('doira', ANOR, SR_UYUM[0], SR_JOY['L1'], 10, 18, 'ch'), ('kvadrat', AQL, SR_UYUM[3], SR_JOY['R2'], 18, 26, 'ong'),
+                ('kvadrat', ANOR, SR_UYUM[1], SR_JOY['L2'], 32, 40, 'ch'), ('doira', AQL, SR_UYUM[2], SR_JOY['R1'], 42, 50, 'ong')]
+    nat = ''
+    for tur, rang, P, Q, a, b, _ in narsalar:
+        nat += f'<g {s.yur(Q, _narsa_yoli(P, Q, a, b))}>{_shakl(tur, rang)}</g>'
+    _kochir(bola, 'ch', [(a, b, P, Q) for _, _, P, Q, a, b, y in narsalar if y == 'ch'], (146, 212))
+    _kochir(bola, 'ong', [(a, b, P, Q) for _, _, P, Q, a, b, y in narsalar if y == 'ong'], (254, 212))
+    pufak_ich = _gap(_rang_dogi(ANOR).replace('opacity="0.38"', ''), _rang_dogi(AQL).replace('opacity="0.38"', ''), oraliq=30)
+    return s.svg(ona.chiz() + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol()
+                 + _lagan(SR_L, SR_LY, belgi=_rang_dogi(ANOR)) + _lagan(SR_R, SR_LY, belgi=_rang_dogi(AQL))
+                 + nat + bola.qol_svg('ch') + bola.qol_svg('ong')
+                 + _qoida_pufak(s, pufak_ich, s.mayin((1, 97)))
+                 + chaqna(s, [(SR_L, SR_LY - 22, 0.6), (SR_R, SR_LY - 22, 0.6)], 54, 68))
+
+
+@sahna('a_saralash', 2)
+def a_saralash_2():
+    """Qoida oʻzgaradi: narsalar rang boʻyicha saralangan. Ona «Endi shakl boʻyicha!» deydi (pufakda doira va
+    kvadrat izi). Laganlardagi belgilar rang dogʻidan shakl iziga almashadi: chap — doira, oʻng — kvadrat. Bola
+    qizil kvadratni koʻtaradi, koʻk doirani chapga oʻtkazadi, qizil kvadratni oʻngga qoʻyadi."""
+    s = Sahna(13)
+    ona, bola = _sr_odamlar(s)
+    ona.qara(7, 5).kul(0, 99).gapir(6, 16, qadam=4, kalit=False).qatlam('qosh_baland', (6, 18), kalit=False)
+    ona.bosh(0, {0: 0, 70: 0, 73: 5, 76: 0, 100: 0})
+    bola.qara(-2, 8, yol={0: (-2, 8), 6: (-6, 0), 18: (-6, 0), 22: (-2, 8), 100: (-2, 8)}).kul(0, 99).qis(24)
+    bola.qatlam('ogiz_o', (16, 24), kalit=False)
+    L1, L2, R1, R2 = (SR_JOY[k] for k in ('L1', 'L2', 'R1', 'R2'))
+    HAVO = (193, 222)
+    # boshlanish: L1 qizil doira, L2 qizil kvadrat, R1 koʻk doira, R2 koʻk kvadrat
+    qk = {0: L2, 30: L2, 35: HAVO, 52: HAVO, 58: R1, 96: R1, 97: L2, 100: L2}
+    kd = {0: R1, 38: R1, 42: ((R1[0] + L2[0]) / 2, R1[1] - 12), 46: L2, 96: L2, 97: R1, 100: R1}
+    nat = (f'<g transform="translate({L1[0]} {L1[1]})">{_shakl("doira", ANOR)}</g>'
+           f'<g transform="translate({R2[0]} {R2[1]})">{_shakl("kvadrat", AQL)}</g>'
+           f'<g {s.yur(L2, kd)}>{_shakl("doira", AQL)}</g><g {s.yur(R1, qk)}>{_shakl("kvadrat", ANOR)}</g>')
+    t = lambda v: (v[0] + 3, v[1] - 7)
+    ch_dam, ong_dam = (146, 212), (254, 212)
+    _qol_yoli(bola, 'ch', ch_dam, {0: ch_dam, 26: ch_dam, 30: t(L2), 35: t(HAVO), 52: t(HAVO), 58: t(R1), 61: (R1[0] + 3, R1[1] - 16), 66: ch_dam, 100: ch_dam})
+    _qol_yoli(bola, 'ong', ong_dam, {0: ong_dam, 34: ong_dam, 38: t(R1), 42: (t(R1)[0] - 23, t(R1)[1] - 12), 46: t(L2), 49: (L2[0] + 3, L2[1] - 16),
+                                     54: ong_dam, 100: ong_dam})
+    eski = s.harakat(O(0), {0: O(1), 12: O(1), 18: O(0), 96: O(0), 99: O(1), 100: O(1)}, ease='linear')
+    yangi = s.harakat(O(1), {0: O(0), 12: O(0), 18: O(1), 96: O(1), 99: O(0), 100: O(0)}, ease='linear')
+    laganlar = (_lagan(SR_L, SR_LY) + _lagan(SR_R, SR_LY)
+                + f'<g {eski}><g transform="translate({SR_L} {SR_LY})">{_rang_dogi(ANOR)}</g><g transform="translate({SR_R} {SR_LY})">{_rang_dogi(AQL)}</g></g>'
+                + f'<g {yangi}><g transform="translate({SR_L} {SR_LY})">{_shakl_izi("doira", 1.3)}</g><g transform="translate({SR_R} {SR_LY})">{_shakl_izi("kvadrat", 1.3)}</g></g>')
+    eski_p = _qoida_pufak(s, _gap(_rang_dogi(ANOR).replace('opacity="0.38"', ''), _rang_dogi(AQL).replace('opacity="0.38"', ''), oraliq=30),
+                          s.mayin((0.5, 8), kalit=False))
+    yangi_p = _qoida_pufak(s, _gap(_shakl_izi('doira', 1.2).replace('opacity="0.7"', ''), _shakl_izi('kvadrat', 1.2).replace('opacity="0.7"', ''), oraliq=30),
+                           s.mayin((8, 97)))
+    return s.svg(ona.chiz() + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol() + laganlar + nat + bola.qol_svg('ong') + bola.qol_svg('ch')
+                 + eski_p + yangi_p + chaqna(s, [(162, 20, 0.7)], 8, 22) + chaqna(s, [(SR_L, SR_LY - 22, 0.6), (SR_R, SR_LY - 22, 0.6)], 64, 78))
+
+
+@sahna('a_saralash', 3)
+def a_saralash_3():
+    """Kattaroq bola uchun uchinchi qoida — oʻlcham: ona pufagida katta va kichik doira izi. Laganlarda ham: chap —
+    katta, oʻng — kichik. Opasi (kattaroq qiz) katta-kichik narsalarni oladi: rangi va shakli qanday boʻlmasin,
+    kattalari chapga, kichiklari oʻngga."""
+    s = Sahna(13)
+    ona, bola = _sr_odamlar(s, bola_cls=_ortoq)
+    ona.qara(7, 5).kul(0, 99).gapir(2, 10, qadam=4, kalit=False)
+    ona.bosh(0, {0: 0, 58: 0, 61: 5, 64: 0, 67: 5, 70: 0, 100: 0})
+    bola.qara(-2, 8).kul(0, 99).qis(74)
+    KK, KC = 1.2, 0.6
+    L1, L2, R1, R2 = (SR_JOY[k] for k in ('L1', 'L2', 'R1', 'R2'))
+    L1, L2 = (L1[0] - 3, L1[1]), (L2[0] + 1, L2[1])
+    narsalar = [('kvadrat', AQL, KK, SR_UYUM[0], L1, 10, 18, 'ch'), ('doira', ANOR, KC, SR_UYUM[3], R2, 18, 26, 'ong'),
+                ('doira', ANOR, KK, SR_UYUM[1], L2, 32, 40, 'ch'), ('kvadrat', AQL, KC, SR_UYUM[2], R1, 42, 50, 'ong')]
+    nat = ''
+    for tur, rang, k, P, Q, a, b, _ in narsalar:
+        nat += f'<g {s.yur(Q, _narsa_yoli(P, Q, a, b))}>{_shakl(tur, rang, k)}</g>'
+    _kochir(bola, 'ch', [(a, b, P, Q) for _, _, _, P, Q, a, b, y in narsalar if y == 'ch'], (146, 212))
+    _kochir(bola, 'ong', [(a, b, P, Q) for _, _, _, P, Q, a, b, y in narsalar if y == 'ong'], (254, 212))
+    katta, kichik = _shakl_izi('doira', 1.25), _shakl_izi('doira', 0.55)
+    pufak_ich = _gap(katta.replace('opacity="0.7"', ''), kichik.replace('opacity="0.7"', ''), oraliq=30)
+    return s.svg(ona.chiz() + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol()
+                 + _lagan(SR_L, SR_LY, belgi=katta) + _lagan(SR_R, SR_LY, belgi=kichik)
+                 + nat + bola.qol_svg('ch') + bola.qol_svg('ong')
+                 + _qoida_pufak(s, pufak_ich, s.mayin((1, 97)))
+                 + chaqna(s, [(SR_L, SR_LY - 22, 0.6), (SR_R, SR_LY - 22, 0.6)], 54, 68))
