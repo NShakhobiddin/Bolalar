@@ -1799,3 +1799,320 @@ def a_qofiya_3():
     p_bola = pufak(260, 70, 56, 52, dum=(-18, 46), ich=f'<g transform="translate(0 -5)">{_osh_b()}{_qofiya_iz()}</g>', style=s.mayin((46, 97)))
     return s.svg(soya(QF_OX, 52) + ona.chiz() + soya(QF_BX, 24) + bola.chiz() + notalar + p_ona + p_bola
                  + chaqna(s, [(158, 76, 0.7), (186, 40, 0.6)], 64, 82))
+
+
+# ---------------- a_son_yoli ----------------
+# Raqamlar shrift bilan emas, chiziq bilan chiziladi (0..6 x 0..10 birlikdagi qoʻlyozma shakllar).
+
+_RAQAM_YOL = {
+    '0': 'M3 0 C7 0 7 10 3 10 C-1 10 -1 0 3 0 Z',
+    '1': 'M0.8 2.4 L3.6 0 V10',
+    '2': 'M0.4 2.6 C0.6 -0.6 6 -0.8 5.6 3 C5.4 5 2 7 0.2 10 H6',
+    '3': 'M0.5 1 C2 -0.4 5.8 0 5.4 2.6 C5.1 4.4 3.4 4.9 2.2 4.9 C4 4.9 6 5.6 5.8 7.6 C5.6 10.4 1.6 10.6 0.2 9',
+    '4': 'M4.4 10 V0 L0 7 H6',
+    '5': 'M5.6 0 H1.2 L0.8 4.4 C2.6 3.4 5.8 3.8 5.8 6.8 C5.8 10.4 1.6 10.6 0.2 9',
+    '6': 'M5 0.6 C2 -0.4 0.2 3 0.2 6.4 C0.2 9 1.6 10 3 10 C4.8 10 5.8 8.6 5.8 6.8 C5.8 5 4.6 3.8 3 3.8 C1.6 3.8 0.4 4.8 0.2 6.4',
+    '7': 'M0.2 0 H5.8 L2.2 10',
+    '8': 'M3 4.8 C0.6 4.6 0.6 0 3 0 C5.4 0 5.4 4.6 3 4.8 C0.2 5 0.2 10 3 10 C5.8 10 5.8 5 3 4.8 Z',
+    '9': 'M5.8 3.6 C5.6 5.2 4.4 6.2 3 6.2 C1.4 6.2 0.2 5 0.2 3.2 C0.2 1.4 1.4 0 3 0 C4.6 0 5.8 1.4 5.8 3.6 C5.8 7 4.4 10 1 9.6',
+}
+
+
+def _raqam(son, x, y, h=16, rang=SIYOH, eni=2.4):
+    """Son (masalan 7 yoki 10): markazi (x, y), balandligi h px; har raqam chiziq bilan chiziladi."""
+    s_ = str(son)
+    k = h / 10
+    w = 6 + 2.2 * (len(s_) - 1) + 6 * (len(s_) - 1)
+    x0 = x - w * k / 2
+    return ''.join(f'<path d="{_RAQAM_YOL[c]}" transform="translate({x0 + i * 8.2 * k:.1f} {y - h / 2:.1f}) scale({k:.3f})" fill="none" '
+                   f'stroke="{rang}" stroke-width="{eni / k:.2f}" stroke-linecap="round" stroke-linejoin="round"/>' for i, c in enumerate(s_))
+
+
+def _figura(rang=QUYOSH, k=1.3):
+    """Oʻyin figurasi (yon koʻrinish): (0, 0) — taglik oʻrtasi; boshi (0, -21k) da."""
+    return (f'<g transform="scale({k})"><ellipse cx="0" cy="-1.5" rx="9" ry="3.2" fill="{rang}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<path d="M-7 -2 Q-6 -8 -3 -13 L-2.6 -15 H2.6 L3 -13 Q6 -8 7 -2 Z" fill="{rang}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<ellipse cx="0" cy="-15" rx="4.6" ry="1.8" fill="{rang}" stroke="{SIYOH}" stroke-width="1.6"/>'
+            f'<circle cy="-21" r="5.6" fill="{rang}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<path d="M-2.6 -23 Q-1 -25 1 -25" fill="none" stroke="{OQ}" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/></g>')
+
+
+_ZAR_NUQTA = {1: [(0, 0)], 2: [(-4, -4), (4, 4)], 3: [(-4, -4), (0, 0), (4, 4)], 4: [(-4, -4), (4, -4), (-4, 4), (4, 4)],
+              5: [(-4, -4), (4, -4), (0, 0), (-4, 4), (4, 4)], 6: [(-4, -4), (4, -4), (-4, 0), (4, 0), (-4, 4), (4, 4)]}
+
+
+def _zar(son, k=1.0):
+    """Zar (yuzi): (0, 0) — markazi, eni 18k."""
+    return (f'<g transform="scale({k})"><rect x="-9" y="-9" width="18" height="18" rx="4" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            + ''.join(f'<circle cx="{x}" cy="{y}" r="1.9" fill="{SIYOH}"/>' for x, y in _ZAR_NUQTA[son]) + '</g>')
+
+
+def _son_taxta(x0, y0, w, h, sonlar, yorit=None, oxir=None):
+    """Son yoʻli taxtasi: bir qator katak (chapdan oʻngga), har birida raqam. yorit: {son: style} — katak yorishi.
+    oxir: oxirgi katak ustidagi belgi (bayroqcha) uchun son."""
+    n_ = len(sonlar)
+    yorit = yorit or {}
+    nat = f'<rect x="{x0 - 4}" y="{y0 - 4}" width="{w * n_ + 8}" height="{h + 8}" rx="6" fill="{TANA}" stroke="{SIYOH}" stroke-width="2.2"/>'
+    for i, son in enumerate(sonlar):
+        x = x0 + i * w
+        nat += f'<rect x="{x + 1}" y="{y0}" width="{w - 2}" height="{h}" rx="3" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.4"/>'
+        if son in yorit:
+            nat += f'<rect x="{x + 1}" y="{y0}" width="{w - 2}" height="{h}" rx="3" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.4" {yorit[son]}/>'
+        nat += _raqam(son, x + w / 2, y0 + h / 2, h=min(h * 0.56, w * 0.62 if son < 10 else w * 0.42), eni=2.2 if h > 20 else 1.6)
+    if oxir:
+        fx = x0 + n_ * w + 4
+        nat = f'<g transform="translate({fx} {y0 + h - 2}) scale(0.62)">{_bayroqcha(ANOR)}</g>' + nat
+    return nat
+
+
+def _katak_x(x0, w, son, boshi=1):
+    return x0 + (son - boshi + 0.5) * w
+
+
+def _sakrash_yoli(nuqtalar, vaqtlar, baland=16):
+    """Figura sakrab yuradigan yoʻl: nuqtalar [(x, y)...], vaqtlar [(a, b)...] — har sakrash oraligʻi. Qaytaradi {foiz: (x, y)}."""
+    yol = {}
+    for (p, q), (a, b) in zip(zip(nuqtalar, nuqtalar[1:]), vaqtlar):
+        yol[a] = p
+        yol[(a + b) / 2] = ((p[0] + q[0]) / 2, min(p[1], q[1]) - baland)
+        yol[b] = q
+    return yol
+
+
+SY_ORQA, SY_OLD = 204, 266                        # stol usti: orqa va old cheti (usti biroz yuqoridan koʻrinadi)
+SY_X0, SY_W, SY_Y0, SY_H = 24, 28, 236, 24       # taxta: 1–10, chapdan oʻngga (stol ustida)
+SY_FK = 1.1                                       # figura oʻlchami
+SY_TAG = SY_Y0 + 3                                # figura taglik chizigʻi
+SY_ZAR = (186, 216)                               # zar tushadigan joy (taxta ortida, stolda)
+SY_BK, SY_OK = 1.6, 1.45
+
+
+def _sy_odamlar(s, BX=262, OX=56):
+    """Stol ortida: ona chapda, bola oʻngda; yelkalari stol ustidan yuqorida (y ~ 180)."""
+    ona = Ona(s, OX, y=180 + 93 * SY_OK, k=SY_OK)
+    bola = _bola(s, BX, y=180 + 93 * SY_BK, k=SY_BK)
+    return ona, bola
+
+
+def _sy_stol():
+    return (f'<rect x="-4" y="{SY_ORQA}" width="{ENI + 8}" height="{SY_OLD - SY_ORQA}" fill="{TANA_FON}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<rect x="-4" y="{SY_OLD}" width="{ENI + 8}" height="{BOYI - SY_OLD + 4}" fill="{TANA}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>')
+
+
+def _sy_x(son):
+    return _katak_x(SY_X0, SY_W, son)
+
+
+def _sy_figura(s, rang, kalit, yol):
+    return f'<g {s.yur(kalit, yol)}>{_figura(rang, SY_FK)}</g>'
+
+
+def _sy_tutish(x, y=SY_TAG):
+    """Figurani ushlash nuqtasi (sahnada): tanasidan."""
+    return (x + 2, y - 15 * SY_FK)
+
+
+def _zar_tashla(s, qol_yol, b, son, oldingi, kalit_son):
+    """Zar: qoʻl yoʻli (qol_yol: {foiz: (x, y)}) tugagach, aylanib SY_ZAR ga b da tushadi va `son` ni koʻrsatadi."""
+    t0 = max(qol_yol)
+    p0 = qol_yol[t0]
+    yol = {0: SY_ZAR}
+    yol.update(qol_yol)
+    yol[(t0 + b) / 2] = ((p0[0] + SY_ZAR[0]) / 2, min(p0[1], SY_ZAR[1]) - 18)
+    yol[b], yol[100] = SY_ZAR, SY_ZAR
+    aylan = s.bur(0, {0: 0, t0: 0, b: 360, 100: 360}, nuqta=(0, 0), ease='ease-out')
+    yuz = (f'<g {s.korin((0, t0), kalit=False)}>{_zar(oldingi)}</g>'
+           f'<g {s.korin((t0, b), kalit=False)}>{_zar(3)}</g>'
+           f'<g {s.korin((b, 99.98), kalit=(kalit_son == son))}>{_zar(son)}</g>')
+    return f'<g {s.yur(SY_ZAR, yol)}><g {aylan}>{yuz}</g></g>'
+
+
+def _qol_yoli(odam, yon, kalit, yol, tomon='past'):
+    odam.qol(yon, _koz_ostida(odam, yon, kalit), {p: _koz_ostida(odam, yon, v) for p, v in sorted(yol.items())}, tomon=tomon)
+
+
+@sahna('a_son_yoli', 1)
+def a_son_yoli_1():
+    """Navbat bilan: bola zarni silkitib tashlaydi (ikki), oʻz sariq figurasini ikki katak oldinga suradi. Keyin
+    ona zarni oladi, tashlaydi (bir), yashil figurasini bir katak suradi. Taxta — 1 dan 10 gacha bir qator."""
+    s = Sahna(14)
+    ona, bola = _sy_odamlar(s)
+    B0, B1 = 7, 9            # bola figurasi
+    O0, O1 = 4, 5            # ona figurasi
+    # bola: zarni oladi (4..8), silkitadi (8..16), tashlaydi (16..21); figura 7 -> 8 -> 9 (26..40)
+    silk = (204, 204)
+    zy = {4: SY_ZAR, 8: (SY_ZAR[0], SY_ZAR[1] - 6), 10: silk, 12: (silk[0], silk[1] - 6), 14: silk, 16: (silk[0], silk[1] - 6)}
+    bp = [(_sy_x(i), SY_TAG) for i in range(B0, B1 + 1)]
+    b_yol = {0: bp[0], 26: bp[0]}
+    b_yol.update(_sakrash_yoli(bp, [(27, 33), (34, 40)]))
+    b_yol.update({96: bp[-1], 97: bp[0], 100: bp[0]})
+    dam_b = (226, 214)
+    bq = {0: dam_b, 2: dam_b, 5: (SY_ZAR[0] + 6, SY_ZAR[1] - 2)}
+    bq.update({t_: (p[0] + 6, p[1] - 2) for t_, p in zy.items() if 8 <= t_})
+    bq[19] = (silk[0] - 6, silk[1] + 4)
+    bq[24] = _sy_tutish(*bp[0])
+    bq.update({t_: _sy_tutish(*p) for t_, p in b_yol.items() if 26 <= t_ <= 40})
+    bq[45], bq[100] = dam_b, dam_b
+    _qol_yoli(bola, 'ch', dam_b, bq)
+    bola.qol('ong', _koz_ostida(bola, 'ong', (296, 214)))
+    bola.qara(-6, 6, yol={0: (-6, 6), 18: (-7, 4), 24: (-3, 8), 42: (-8, 5), 100: (-6, 6)}).kul(0, 99).qis(60)
+    # ona: zarni oladi (48..52), silkitadi, tashlaydi (60..65); figura 4 -> 5 (68..76)
+    silk_o = (138, 202)
+    op = [(_sy_x(i), SY_TAG) for i in range(O0, O1 + 1)]
+    o_yol = {0: op[0], 67: op[0]}
+    o_yol.update(_sakrash_yoli(op, [(68, 76)]))
+    o_yol.update({96: op[-1], 97: op[0], 100: op[0]})
+    dam_o = (112, 214)
+    zo = {48: SY_ZAR, 52: (SY_ZAR[0], SY_ZAR[1] - 6), 54: silk_o, 56: (silk_o[0], silk_o[1] - 6), 58: silk_o, 60: (silk_o[0], silk_o[1] - 6)}
+    oq = {0: dam_o, 44: dam_o, 48: (SY_ZAR[0] - 6, SY_ZAR[1] - 2)}
+    oq.update({t_: (p[0] - 6, p[1] - 2) for t_, p in zo.items() if 52 <= t_})
+    oq[63] = (silk_o[0] + 8, silk_o[1] + 6)
+    oq[66] = _sy_tutish(*op[0])
+    oq.update({t_: _sy_tutish(*p) for t_, p in o_yol.items() if 67 <= t_ <= 76})
+    oq[81], oq[100] = dam_o, dam_o
+    _qol_yoli(ona, 'ong', dam_o, oq)
+    ona.qara(6, 6, yol={0: (6, 6), 4: (8, 4), 44: (8, 4), 48: (6, 6), 100: (6, 6)}).kul(0, 99).qis(30)
+    zar1 = f'<g {s.korin((0, 48), kalit=False)}>{_zar_tashla(s, zy, 22, 2, 1, 1)}</g>'
+    zar2 = f'<g {s.korin((48, 99.98))}>{_zar_tashla(s, zo, 65, 1, 2, 1)}</g>'
+    soya_z = f'<ellipse cx="{SY_ZAR[0]}" cy="{SY_ZAR[1] + 10}" rx="11" ry="2.4" fill="{SIYOH}" opacity="0.15"/>'
+    yorit = {8: s.mayin((32, 46), kalit=False), 9: s.mayin((39, 54)), 5: s.mayin((75, 90))}
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol() + soya_z
+                 + _son_taxta(SY_X0, SY_Y0, SY_W, SY_H, list(range(1, 11)), yorit=yorit, oxir=True)
+                 + _sy_figura(s, MUHIT, op[-1], o_yol) + _sy_figura(s, QUYOSH, bp[-1], b_yol)
+                 + zar1 + zar2 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong'))
+
+
+def _vergul(k=1.0):
+    return f'<path d="M1 -1 Q2 3 -1.6 6" fill="none" stroke="{SIYOH}" stroke-width="{2.6 * k:.1f}" stroke-linecap="round"/>'
+
+
+@sahna('a_son_yoli', 2)
+def a_son_yoli_2():
+    """Har qadamda raqamni aytish (yaqinroq): zar ikkini koʻrsatgan. Bola figurasini 3 dan 4 ga suradi — katak
+    yorishadi, bola «4» deydi; yana 5 ga — «5». Pufakda «4, 5». Ona tinglab, bosh irgʻaydi."""
+    s = Sahna(12)
+    ona, bola = _sy_odamlar(s)
+    X0 = 108                                        # taxta oʻngga surilgan: 4 va 5 bola oldida
+    sx = lambda son: _katak_x(X0, SY_W, son)
+    bp = [(sx(i), SY_TAG) for i in (3, 4, 5)]
+    b_yol = {0: bp[0], 10: bp[0]}
+    b_yol.update(_sakrash_yoli(bp, [(11, 18), (32, 39)]))
+    b_yol.update({95: bp[-1], 96: bp[0], 100: bp[0]})
+    dam_b = (226, 214)
+    bq = {0: dam_b, 4: dam_b, 9: _sy_tutish(*bp[0])}
+    bq.update({t_: _sy_tutish(*p) for t_, p in b_yol.items() if 10 <= t_ <= 39})
+    bq[44], bq[100] = dam_b, dam_b
+    _qol_yoli(bola, 'ch', dam_b, bq)
+    bola.qol('ong', _koz_ostida(bola, 'ong', (296, 214)))
+    bola.qara(-6, 7, yol={0: (-6, 7), 18: (-6, 7), 21: (-2, 2), 28: (-2, 2), 31: (-6, 7), 39: (-6, 7), 42: (-2, 2), 52: (-2, 2), 56: (-6, 7), 100: (-6, 7)})
+    bola.kul(0, 99).gapir(19, 27, qadam=4, kalit=False).gapir(40, 48, qadam=4, kalit=False)
+    ona.qara(7, 6).kul(0, 99).qis(70)
+    ona.bosh(0, {0: 0, 24: 0, 27: 5, 30: 0, 45: 0, 48: 5, 51: 0, 100: 0})
+    ona.qol('ong', _koz_ostida(ona, 'ong', (130, 214)), tomon='past')
+    yorit = {4: s.mayin((17, 40), kalit=False), 5: s.mayin((38, 95))}
+    pufak_ich = _gap(f'<g {s.pop(19, 97)}>{_raqam(4, 0, 0, 26, eni=3.4)}</g>', f'<g {s.pop(40, 97)}>{_vergul()}</g>',
+                     f'<g {s.pop(40, 97)}>{_raqam(5, 0, 0, 26, eni=3.4)}</g>', oraliq=17)
+    zar = f'<g transform="translate({SY_ZAR[0]} {SY_ZAR[1]})">{_zar(2)}</g>'
+    o_fig = f'<g transform="translate({sx(1)} {SY_TAG})">{_figura(MUHIT, SY_FK)}</g>'
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol()
+                 + f'<ellipse cx="{SY_ZAR[0]}" cy="{SY_ZAR[1] + 10}" rx="11" ry="2.4" fill="{SIYOH}" opacity="0.15"/>' + zar
+                 + _son_taxta(X0, SY_Y0, SY_W, SY_H, list(range(1, 11)), yorit=yorit, oxir=True)
+                 + o_fig + _sy_figura(s, QUYOSH, bp[-1], b_yol) + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong')
+                 + pufak(222, 46, 76, 52, dum=(16, 44), ich=pufak_ich, style=s.mayin((18, 97)))
+                 + chaqna(s, [(sx(5) + 14, SY_Y0 - 6, 0.6)], 40, 54))
+
+
+@sahna('a_son_yoli', 3)
+def a_son_yoli_3():
+    """Kim birinchi 10 ga yetsa — gʻolib: bola figurasini 8 dan 9 ga, 9 dan 10 ga (marra bayroqchasi) suradi.
+    10-katak yorishadi, uchqunlar; bola qoʻllarini koʻtarib quvonadi, ona qarsak chaladi."""
+    s = Sahna(12)
+    ona, bola = _sy_odamlar(s)
+    X0 = 16
+    sx = lambda son: _katak_x(X0, SY_W, son)
+    bp = [(sx(i), SY_TAG) for i in (8, 9, 10)]
+    b_yol = {0: bp[0], 10: bp[0]}
+    b_yol.update(_sakrash_yoli(bp, [(11, 18), (21, 28)]))
+    b_yol.update({95: bp[-1], 96: bp[0], 100: bp[0]})
+    dam_b = (226, 214)
+    yuqori_ch, yuqori_ong = (-29, -127), (29, -127)
+    bq = {0: dam_b, 4: dam_b, 9: _sy_tutish(*bp[0])}
+    bq.update({t_: _sy_tutish(*p) for t_, p in b_yol.items() if 10 <= t_ <= 28})
+    bq[31] = (bq[28][0] - 4, bq[28][1] - 8)
+    bola.qol('ch', _koz_ostida(bola, 'ch', dam_b), {**{p: _koz_ostida(bola, 'ch', v) for p, v in sorted(bq.items()) if p <= 31},
+                                                     36: yuqori_ch, 42: (-24, -131), 48: yuqori_ch, 54: (-24, -131), 60: yuqori_ch, 66: yuqori_ch,
+                                                     72: _koz_ostida(bola, 'ch', dam_b), 100: _koz_ostida(bola, 'ch', dam_b)}, tomon='past')
+    o_dam = _koz_ostida(bola, 'ong', (296, 214))
+    bola.qol('ong', o_dam, {0: o_dam, 31: o_dam, 36: yuqori_ong, 42: (24, -131), 48: yuqori_ong, 54: (24, -131), 60: yuqori_ong,
+                            66: yuqori_ong, 72: o_dam, 100: o_dam})
+    bola.qara(-6, 7, yol={0: (-6, 7), 32: (-6, 7), 36: (0, 2), 70: (0, 2), 74: (-6, 7), 100: (-6, 7)}).kul(0, 99)
+    bola.qatlam('ogiz_ochiq', (34, 70), kalit=False)
+    ona.qara(7, 5).kul(0, 99)
+    chapak(ona, 36, 66, marta=4, y=-84)
+    yorit = {10: s.mayin((27, 95))}
+    zar = f'<g transform="translate({SY_ZAR[0]} {SY_ZAR[1]})">{_zar(2)}</g>'
+    o_fig = f'<g transform="translate({sx(6)} {SY_TAG})">{_figura(MUHIT, SY_FK)}</g>'
+    sakra = s.sakra(38, 50, 62, dy=-6, eni=6)
+    return s.svg(ona.chiz() + f'<g {sakra}>{bola.chiz(qolsiz=("ch", "ong"))}</g>' + _sy_stol()
+                 + f'<ellipse cx="{SY_ZAR[0]}" cy="{SY_ZAR[1] + 10}" rx="11" ry="2.4" fill="{SIYOH}" opacity="0.15"/>' + zar
+                 + _son_taxta(X0, SY_Y0, SY_W, SY_H, list(range(1, 11)), yorit=yorit, oxir=True)
+                 + o_fig + _sy_figura(s, QUYOSH, bp[-1], b_yol) + f'<g {sakra}>{bola.qol_svg("ch")}{bola.qol_svg("ong")}</g>'
+                 + chaqna(s, [(sx(10) - 6, SY_Y0 - 26, 0.9), (sx(10) + 18, SY_Y0 - 40, 0.7), (sx(10) - 30, SY_Y0 - 44, 0.6)], 28, 46)
+                 + chaqna(s, [(176, 70, 0.8), (300, 92, 0.7)], 40, 70))
+
+
+def _mini_taxta():
+    """Hafta katagi uchun: kichik taxta va figura."""
+    return (f'<rect x="-10" y="-3" width="20" height="9" rx="2" fill="{TANA}" stroke="{SIYOH}" stroke-width="1.4"/>'
+            + ''.join(f'<rect x="{-8 + i * 5.6:.1f}" y="-1" width="4.4" height="5" rx="1" fill="{OQ}"/>' for i in range(3))
+            + f'<g transform="translate(1 -2) scale(0.42)">{_figura(QUYOSH, 1.0)}</g>')
+
+
+def _chorak_soat(s, x, y, r=24, a=4, b=90):
+    """15 daqiqa: soat yuzida 12 dan 3 gacha chorak va shu chorak boʻylab yuradigan mil (raqamsiz)."""
+    rr = r - 4
+    belgi = ''.join(f'<path d="M{x + (r - 3) * math.cos(math.radians(u)):.1f} {y + (r - 3) * math.sin(math.radians(u)):.1f} '
+                    f'L{x + (r - 7) * math.cos(math.radians(u)):.1f} {y + (r - 7) * math.sin(math.radians(u)):.1f}" stroke="{SIYOH}" '
+                    f'stroke-width="2.2" stroke-linecap="round"/>' for u in range(0, 360, 90))
+    mil = s.bur(90, {0: 0, a: 0, b: 90, 96: 90, 100: 0}, nuqta=(x, y), ease='linear')
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{OQ}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<path d="M{x} {y} V{y - rr} A{rr} {rr} 0 0 1 {x + rr} {y} Z" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/>'
+            + belgi + f'<g {mil}><path d="M{x} {y} V{y - rr + 3}" stroke="{SIYOH}" stroke-width="2.8" stroke-linecap="round"/></g>'
+            f'<circle cx="{x}" cy="{y}" r="3" fill="{SIYOH}"/>')
+
+
+@sahna('a_son_yoli', 4)
+def a_son_yoli_4():
+    """Haftada 3–4 marta, 15 daqiqadan: tepada hafta qatori — uch kunga taxta belgisi tushadi, toʻrtinchisi
+    xiraroq (ixtiyoriy); yonida chorak soat (15 daqiqa). Pastda: avval 1–10 taxta (figura 10 gacha sakraydi),
+    keyin strelka va 1–20 taxta (figura 20 gacha)."""
+    s = Sahna(13)
+    hafta = ''
+    for i in range(7):
+        x = 40 + i * 32
+        hafta += f'<rect x="{x - 13}" y="31" width="26" height="26" rx="6" fill="{OQ}" stroke="{SIYOH}" stroke-width="2.2"/>'
+    for i, a, xira in ((0, 4, False), (2, 10, False), (4, 16, False), (6, 22, True)):
+        x = 40 + i * 32
+        ich = f'<g opacity="0.45">{_mini_taxta()}</g>' if xira else _mini_taxta()
+        hafta += f'<g transform="translate({x} 44) scale(1.15)"><g {s.pop(a, 97)}>{ich}</g></g>'
+    soat = _chorak_soat(s, 290, 46, 24, 4, 50)
+    # 1–10 taxta
+    T1 = (34, 118, 26, 28)
+    t1p = [(_katak_x(T1[0], T1[2], i), T1[1] + 3) for i in range(1, 11)]
+    t1y = {0: t1p[0], 26: t1p[0]}
+    t1y.update(_sakrash_yoli(t1p, [(27 + i * 2.4, 28.8 + i * 2.4) for i in range(9)], baland=10))
+    t1y.update({96: t1p[-1], 97: t1p[0], 100: t1p[0]})
+    taxta1 = _son_taxta(*T1[:2], T1[2], T1[3], list(range(1, 11)), oxir=True) + f'<g {s.yur(t1p[-1], t1y)}>{_figura(QUYOSH, 1.0)}</g>'
+    # 1–20 taxta (strelkadan keyin)
+    T2 = (19, 222, 14.2, 22)
+    t2p = [(_katak_x(T2[0], T2[2], i), T2[1] + 3) for i in range(1, 21)]
+    t2y = {0: t2p[0], 62: t2p[0]}
+    t2y.update(_sakrash_yoli(t2p, [(63 + i * 1.5, 64.2 + i * 1.5) for i in range(19)], baland=8))
+    t2y.update({96: t2p[-1], 97: t2p[0], 100: t2p[0]})
+    taxta2 = (f'<g {s.mayin((54, 97))}>' + _son_taxta(*T2[:2], T2[2], T2[3], list(range(1, 21)), oxir=True)
+              + f'<g {s.yur(t2p[-1], t2y)}>{_figura(QUYOSH, 0.8)}</g></g>')
+    strelka = f'<g {s.mayin((50, 97))}>' \
+              f'<path d="M165 160 V192" stroke="{SIYOH}" stroke-width="6" stroke-linecap="round"/>' \
+              f'<path d="M165 160 V192" stroke="{QUYOSH}" stroke-width="2.6" stroke-linecap="round"/>' \
+              f'<path d="M157 188 L165 200 L173 188 Z" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/></g>'
+    return s.svg(hafta + soat + taxta1 + strelka + taxta2)
