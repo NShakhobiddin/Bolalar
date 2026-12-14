@@ -2,16 +2,17 @@
 a_hikoya, a_tajriba, q_kutish, j_kozbog, j_qoshilish, m_ism_raqam.
 Bola 4–5 yoshda: `Ogil` (sariq kiyimda) BK oʻlchamda; oʻrtogʻi yoki opasi `Qiz` (Jamiyat koʻylakda)."""
 import math
+import re
 
 from ..asos import *
 from ..joylashuv import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
-from .y12_24 import _strelka, _sorov_belgi, _nigoh
-from .y24_36 import _yetkaz, _gap, _olma, _quyosh
+from .y12_24 import _strelka, _sorov_belgi, _nigoh, _chizish, _mum
+from .y24_36 import _yetkaz, _gap, _olma, _quyosh, _plyus
 from .y36_48 import (QC_STOL, _qc_odamlar, _qc_stol, _bola_yuz, _ota_yuz, _buvi_yuz, _surat, _barmoqlar, _lavha, _belgi_tasdiq, _almash_belgi,
-                     _qol_yoli, _koz_ostida, _yulduz)
+                     _qol_yoli, _koz_ostida, _yulduz, _RAQAM_YOL, _raqam, _tanga, _siyrak)
 
 BK = 1.0                      # 4–5 yoshli bola (Ogil) oʻlchami
 
@@ -353,3 +354,245 @@ def a_birinchi_tovush_3():
              f'<g transform="translate(62 -18)"><g {s.pop(16, 99)}>{_belgi_tasdiq(1.05)}</g></g></g>')
     return s.svg(ona.chiz() + bola.chiz() + _qc_stol() + tol + lavha
                  + yurak(166, 120, 0.9, s.suz(84, 98, dy=-14, kalit=False)))
+
+
+
+# ---------------- a_dokon: Doʻkon oʻyini ----------------
+# Narxlar: olma — 1, nok — 2, mashinacha — 3 (rasmdagi misol). Pul — sariq tangalar.
+
+def _yol_namuna(d, qadam=0.8):
+    """Raqam yoʻli (M, L, H, V, C, Z; mutlaq) -> nuqtalar roʻyxati (chizish va qalam uchi uchun)."""
+    tok = re.findall(r'[MLHVCZ]|-?\d*\.?\d+', d)
+    i, cur, bosh, nat = 0, (0.0, 0.0), (0.0, 0.0), []
+
+    def chiziq(a, b):
+        n_ = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / qadam))
+        nat.extend((a[0] + (b[0] - a[0]) * j / n_, a[1] + (b[1] - a[1]) * j / n_) for j in range(1, n_ + 1))
+    while i < len(tok):
+        c = tok[i]
+        i += 1
+        if c == 'M':
+            cur = bosh = (float(tok[i]), float(tok[i + 1]))
+            nat.append(cur)
+            i += 2
+        elif c in 'LHV':
+            b = {'L': lambda: (float(tok[i]), float(tok[i + 1])), 'H': lambda: (float(tok[i]), cur[1]), 'V': lambda: (cur[0], float(tok[i]))}[c]()
+            i += 2 if c == 'L' else 1
+            chiziq(cur, b)
+            cur = b
+        elif c == 'C':
+            p1, p2, p3 = [(float(tok[i + 2 * j]), float(tok[i + 2 * j + 1])) for j in range(3)]
+            i += 6
+            for j in range(1, 11):
+                u = j / 10
+                nat.append(tuple((1 - u) ** 3 * cur[q] + 3 * (1 - u) ** 2 * u * p1[q] + 3 * (1 - u) * u * u * p2[q] + u ** 3 * p3[q] for q in (0, 1)))
+            cur = p3
+        elif c == 'Z':
+            chiziq(cur, bosh)
+            cur = bosh
+    return nat
+
+
+def _raqam_chiz(s, son, x, y, h, a, b, rang=AQL, eni=2.4):
+    """Son a..b oraligʻida qoʻlda yozilgandek chiziladi. Qaytaradi: (svg, qalam uchi vaqtlari)."""
+    s_ = str(son)
+    k = h / 10
+    w = 6 + 8.2 * (len(s_) - 1)
+    x0 = x - w * k / 2
+    svg, vaqt = '', []
+    d = (b - a) / len(s_)
+    for i, c in enumerate(s_):
+        pts = [(x0 + i * 8.2 * k + px * k, y - h / 2 + py * k) for px, py in _yol_namuna(_RAQAM_YOL[c])]
+        g, v = _chizish(s, pts, round(a + d * i, 2), round(a + d * (i + 0.85), 2), rang=rang, eni=eni)
+        svg += g
+        vaqt += v
+    return svg, vaqt
+
+
+def _nok(x, y, r=11, rang=MUHIT, style=''):
+    """Nok: (x, y) — pastki oʻrta nuqta."""
+    return (f'<g transform="translate({n(float(x))} {n(float(y))})"><g {style}>'
+            f'<path d="M0 {-r * 2.55:.1f} Q{r * 0.2:.1f} {-r * 2.9:.1f} {r * 0.5:.1f} {-r * 3.05:.1f}" fill="none" stroke="{SIYOH}" stroke-width="2.2" stroke-linecap="round"/>'
+            f'<path d="M0 {-r * 2.55:.1f} Q{-r * 0.55:.1f} {-r * 2.55:.1f} {-r * 0.6:.1f} {-r * 1.75:.1f} Q{-r * 1.15:.1f} {-r * 1.25:.1f} {-r * 1.05:.1f} {-r * 0.6:.1f} '
+            f'Q{-r * 0.75:.1f} 0 0 0 Q{r * 0.75:.1f} 0 {r * 1.05:.1f} {-r * 0.6:.1f} Q{r * 1.15:.1f} {-r * 1.25:.1f} {r * 0.6:.1f} {-r * 1.75:.1f} '
+            f'Q{r * 0.55:.1f} {-r * 2.55:.1f} 0 {-r * 2.55:.1f} Z" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>'
+            f'<path d="M{-r * 0.55:.1f} {-r * 1.2:.1f} Q{-r * 0.7:.1f} {-r * 0.8:.1f} {-r * 0.55:.1f} {-r * 0.5:.1f}" fill="none" stroke="{OQ}" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/></g></g>')
+
+
+DK_OX, DK_BX = 78, 232                         # yaqin kadr: ona va bola
+DK_Y = 273                                     # narx yorligʻi markazi (stol chetida)
+DK_X = {'olma': 124, 'nok': 156, 'mashina': 190}
+DK_NARX = {'olma': 1, 'nok': 2, 'mashina': 3}
+
+
+def _yorliq(x, y=DK_Y, ich=''):
+    """Narx yorligʻi: stol chetiga yopishtirilgan oq kartochka."""
+    return (f'<g transform="translate({x} {y})"><rect x="-13" y="-11" width="26" height="22" rx="4" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<circle cx="-8.5" cy="-6.5" r="1.4" fill="{KULRANG}"/></g>{ich}')
+
+
+def _mollar(kim=('olma', 'nok', 'mashina'), style=None):
+    style = style or {}
+    nat = ''
+    for m in kim:
+        x, st = DK_X[m], style.get(m, '')
+        nat += {'olma': lambda: _olma(x, QC_STOL, 13, st), 'nok': lambda: _nok(x, QC_STOL, 11.5, style=st),
+                'mashina': lambda: f'<g {st}>{narsa("mashina", x, QC_STOL - 15, 46)}</g>'}[m]()
+    return nat
+
+
+@sahna('a_dokon', 1)
+def a_dokon_1():
+    """Narx yozish: stol ustida olma, nok va oʻyinchoq mashina, stol chetida boʻsh yorliqlar. Ona qalam bilan
+    har biriga narx yozadi (1, 2, 3 — raqam chizilib boradi); bola har safar shuncha barmogʻini koʻtarib koʻrsatadi."""
+    s = Sahna(13)
+    ona, bola = _qc_odamlar(s, BX=DK_BX, OX=DK_OX)
+    oraliq = {'olma': (8, 16), 'nok': (34, 44), 'mashina': (62, 74)}
+    yozuv, yol = '', {}
+    MK = 1.3
+    uch = (5 * MK, 12 * MK)
+    for m, (a, b) in oraliq.items():
+        g, v = _raqam_chiz(s, DK_NARX[m], DK_X[m], DK_Y + 1, 13, a, b)
+        yozuv += g
+        v = _siyrak(v, 0.6)
+        (t0, p0), (t1, p1) = v[0], v[-1]
+        yol[t0 - 3] = (p0[0] - uch[0] - 2, p0[1] - uch[1] - 7)
+        yol.update({t_: (p[0] - uch[0], p[1] - uch[1]) for t_, p in v})
+        yol[t1 + 2] = (p1[0] - uch[0] - 2, p1[1] - uch[1] - 7)
+    e = lambda v: _koz_ostida(ona, 'ong', v)
+    oldin, keyin = min(yol), max(yol)
+    yol = {round(t_, 2): e(p) for t_, p in sorted(yol.items())}
+    yol.update({0: 'dam', oldin - 3: 'dam', keyin + 4: 'dam', 100: 'dam'})
+    ona.qol('ong', 'dam', yol, tomon='past')
+    ona.qara(8, 6).kul(0, 4, 84, 100).gapir(18, 24, qadam=3, kalit=False).gapir(46, 52, qadam=3, kalit=False).gapir(76, 82, qadam=3, kalit=False)
+    qalam = ona.kaftda('ong', f'<g transform="scale({MK})">{_mum(AQL, uch=(5, 12))}</g>')
+    old = (oldin - 0.5, keyin + 0.5)                       # qoʻl stol chetidan yuqorida: old qatlamga oʻtadi
+    qol_old = f'<g {s.korin(old, kalit=False)}>{ona.qol_svg("ong")}{qalam}</g>'
+    qol_orqa = f'<g {s.yashirin(old, kalit=False)}>{ona.qol_svg("ong")}{qalam}</g>'
+    # bola: har narxdan keyin barmoqlarini koʻtaradi
+    tepa = (-50, -110)
+    korsat = {'olma': (18, 32), 'nok': (46, 60), 'mashina': (76, 98)}
+    yb = {0: 'dam'}
+    for m, (a, b) in korsat.items():
+        yb.update({a - 2: 'dam', a + 3: tepa, b - 3: tepa, b + 2: 'dam'})
+    yb[100] = 'dam'
+    yb = {t_: v for t_, v in sorted(yb.items()) if t_ <= 100}
+    bola.qol('ch', tepa, yb, tomon='tashqi')
+    barmoq = ''.join(bola.kaftda('ch', f'<g {s.korin((a + 2, b - 2), kalit=(m == "mashina"))}>{_barmoqlar(DK_NARX[m], bola.k * 0.9, kaft=False)}</g>', siljish=(0, -4))
+                     for m, (a, b) in korsat.items())
+    bola.qara(-8, 6).kul(0, 4, 20, 30, 48, 58, 78, 100).gapir(20, 26, qadam=3, kalit=False).gapir(48, 54, qadam=3, kalit=False).gapir(78, 84, qadam=3, kalit=False)
+    yorliqlar = ''.join(_yorliq(x) for x in DK_X.values())
+    return s.svg(ona.chiz(qolsiz=('ong',)) + qol_orqa + bola.chiz() + barmoq + _qc_stol() + _mollar() + yorliqlar + yozuv + qol_old)
+
+
+def _ikki_qatlam(s, odam, yon, old_oraliq, ich='', kalit=False):
+    """Qoʻl stol ortida (dam) va oldida (stol ustida ishlayotganda): ikki nusxa, old_oraliq da old nusxa koʻrinadi.
+    ich: kaftdagi narsalar (shu qoʻl bilan birga qatlam almashadi). kalit=True: kalit pozada old nusxa.
+    Qaytaradi: (orqa, old)."""
+    q = odam.qol_svg(yon) + ich
+    return f'<g {s.yashirin(*old_oraliq, kalit=kalit)}>{q}</g>', f'<g {s.korin(*old_oraliq, kalit=kalit)}>{q}</g>'
+
+
+def _yorliqlar_yozilgan(yorit=None):
+    """Narxlari yozilgan yorliqlar. yorit: {mol: style} — shu yorliq atrofida sariq hoshiya."""
+    yorit = yorit or {}
+    nat = ''
+    for m, x in DK_X.items():
+        if m in yorit:
+            nat += f'<rect x="{x - 17}" y="{DK_Y - 15}" width="34" height="30" rx="7" fill="{QUYOSH}" {yorit[m]}/>'
+        nat += _yorliq(x) + _raqam(DK_NARX[m], x, DK_Y + 1, h=13, rang=AQL, eni=2.4)
+    return nat
+
+
+@sahna('a_dokon', 2)
+def a_dokon_2():
+    """Bola — sotuvchi, ona — xaridor: ona nokni koʻrsatadi (yorligʻida 2), kaftida ikki tanga uzatadi; bola
+    tangalarni olib sanaydi (pufakda tangalar birin-ketin), stolga qoʻyadi va nokni onaga beradi. Rollar
+    almashadi (almashish belgisi): bola olmani koʻrsatadi (yorligʻida 1), bitta tanga beradi, ona olmani uzatadi."""
+    s = Sahna(16)
+    ona, bola = _qc_odamlar(s, BX=DK_BX, OX=DK_OX)
+    MO, MB = (160, 210), (180, 210)                        # uchrashuv: ona kafti, bola kafti
+    ol = lambda m, dy=-12: (DK_X[m], QC_STOL + dy)         # stoldagi narsani olish nuqtasi
+    T1, T2 = (212, 246), (224, 246)                        # tangalar stolda
+    eo = lambda v: _koz_ostida(ona, 'ong', v)
+    eb = lambda v: _koz_ostida(bola, 'ch', v)
+    yo = {0: 'dam', 3: 'dam', 7: eo((152, 226)), 12: eo((152, 226)), 16: eo(MO), 50: eo(MO), 55: eo((104, 208)), 60: 'dam',
+          66: 'dam', 70: eo(MO), 80: eo(MO), 83: eo(ol('olma')), 86: eo(ol('olma')), 89: eo(MO), 92: eo(MO), 96: 'dam', 100: 'dam'}
+    ona.qol('ong', eo(MO), yo, tomon='past')
+    yb = {0: 'dam', 15: 'dam', 20: eb(MB), 24: eb(MB), 29: eb((204, 228)), 35: eb((204, 228)), 38: eb((T1[0] + 4, T1[1] - 10)),
+          40: eb((T1[0] + 4, T1[1] - 10)), 43: eb(ol('nok')), 45: eb(ol('nok')), 48: eb(MB), 51: eb(MB), 55: 'dam',
+          62: 'dam', 65: eb((140, 222)), 69: eb((140, 222)), 72: eb((T1[0], T1[1] - 10)), 74: eb((T1[0], T1[1] - 10)), 77: eb(MB),
+          80: eb(MB), 89: eb(MB), 91: eb(MB), 95: eb((206, 226)), 99: eb((206, 226)), 100: 'dam'}
+    bola.qol('ch', eb(MB), yb, tomon='past')
+    ona.qara(8, 5).kul(0, 4, 52, 60, 92, 100).gapir(6, 12, qadam=3, kalit=False).gapir(50, 54, qadam=4, kalit=False).gapir(88, 92, qadam=4, kalit=False)
+    bola.qara(-8, 5).kul(0, 4, 36, 44, 94, 100).qis(12).gapir(29, 35, qadam=3, kalit=False).gapir(64, 70, qadam=3, kalit=False)
+    tanga = lambda o, k=True: f'<g {s.korin(*o, kalit=k)}>{_tanga(1.25)}</g>'
+    ikki_tanga = lambda o, k=False: f'<g {s.korin(*o, kalit=k)}><g transform="translate(-5 2)">{_tanga(1.25)}</g><g transform="translate(5 -2)">{_tanga(1.25)}</g></g>'
+    nok_q = lambda o: f'<g {s.korin(*o, kalit=False)}>{_nok(0, 14, 11.5)}</g>'
+    olma_q = lambda o: f'<g {s.korin(*o, kalit=False)}>{_olma(0, 14, 13)}</g>'
+    # kaftdagi narsalar
+    ona_ich = (ona.kaftda('ong', ikki_tanga(((0, 22),), True), siljish=(0, -8)) + ona.kaftda('ong', nok_q(((51, 62),)), siljish=(0, -10))
+               + ona.kaftda('ong', tanga(((78, 98),), k=False), siljish=(0, -8)) + ona.kaftda('ong', olma_q(((84, 90),)), siljish=(0, -10)))
+    bola_ich = (bola.kaftda('ch', ikki_tanga(((22, 38),)), siljish=(0, -8)) + bola.kaftda('ch', nok_q(((44, 51),)), siljish=(0, -10))
+                + bola.kaftda('ch', tanga(((72, 78),), k=False), siljish=(0, -8)) + bola.kaftda('ch', olma_q(((90, 100),)), siljish=(0, -10)))
+    o_orqa, o_old = _ikki_qatlam(s, ona, 'ong', ((5, 58), (68, 94)), ona_ich, kalit=True)
+    b_orqa, b_old = _ikki_qatlam(s, bola, 'ch', ((17, 53), (63, 99.9)), bola_ich, kalit=True)
+    stolda = (_mollar(style={'nok': s.yashirin((44, 98), kalit=False), 'olma': s.yashirin((84, 98), kalit=False)})
+              + f'<g transform="translate({T1[0]} {T1[1]})">{tanga(((39, 73),), k=False)}</g>'
+              + f'<g transform="translate({T2[0]} {T2[1]})">{tanga(((39, 99.9),), k=False)}</g>')
+    yorliq = _yorliqlar_yozilgan({'nok': s.mayin((6, 50)), 'olma': s.mayin((63, 96), kalit=False)})
+    sanash = (f'<g transform="translate({DK_BX + 52} 74)"><g {s.mayin((26, 42), kalit=False)}>'
+              f'{pufak(0, 0, 60, 40, dum=(-22, 34))}'
+              f'<g transform="translate(-11 0)"><g {s.pop(28, 99, kalit=False)}>{_tanga(1.5)}</g></g>'
+              f'<g transform="translate(11 0)"><g {s.pop(33, 99, kalit=False)}>{_tanga(1.5)}</g></g></g></g>')
+    almash = f'<g transform="translate(150 58)"><g {s.pop(54, 68, kalit=False)}>{_almash_belgi()}</g></g>'
+    return s.svg(ona.chiz(qolsiz=('ong',)) + o_orqa + bola.chiz(qolsiz=('ch',)) + b_orqa + _qc_stol() + stolda + yorliq
+                 + o_old + b_old + sanash + almash)
+
+
+def _teng(k=1.0):
+    return f'<path d="M-6 -3 H6 M-6 3 H6" stroke="{SIYOH}" stroke-width="{2.6 * k:.2f}" stroke-linecap="round"/>'
+
+
+@sahna('a_dokon', 3)
+def a_dokon_3():
+    """«Ikkita olma va bitta nok — qancha boʻladi?»: stolda ikki olma (yorligʻi 1 va 1) va nok (2). Ona soʻraydi
+    (pufakda olma + olma + nok = soʻroq) va yorliqlarni birma-bir koʻrsatadi; bola barmoq bilan sanaydi: 1, 2, 3, 4.
+    Javob: toʻrt tanga (bolaning pufagida). Ona chapak chaladi."""
+    s = Sahna(13)
+    ona, bola = _qc_odamlar(s, BX=DK_BX, OX=DK_OX)
+    X = {'olma1': 122, 'olma2': 152, 'nok': 184}
+    NARX = {'olma1': 1, 'olma2': 1, 'nok': 2}
+    eo = lambda v: _koz_ostida(ona, 'ong', v)
+    korsat = {'olma1': (30, 38), 'olma2': (41, 49), 'nok': (52, 64)}
+    yo = {0: 'dam', 26: 'dam'}
+    for m, (a, b) in korsat.items():
+        p_ = eo((X[m] - 2, DK_Y + 19))
+        yo[a], yo[b - 2] = p_, p_
+    yo[68] = 'dam'
+    _chapaklar(ona, ((76, 94, 3),), y=-80, keng=26, kalit='dam', ust={'ong': yo})
+    o_orqa, o_old = _ikki_qatlam(s, ona, 'ong', ((28, 66),))
+    ona.qara(8, 4).kul(0, 4, 70, 100).gapir(4, 22, qadam=4, kalit=False).gapir(30, 34, qadam=3, kalit=False).gapir(41, 45, qadam=3, kalit=False)
+    # bola: barmoq bilan sanaydi (1, 2, 3, 4) va javob beradi
+    tepa = (-50, -110)
+    bola.qol('ch', tepa, {0: 'dam', 26: 'dam', 31: tepa, 96: tepa, 99: 'dam', 100: 'dam'}, tomon='tashqi')
+    sanoq = [(1, 32, 42), (2, 42, 53), (3, 53, 59), (4, 59, 98)]
+    barmoq = ''.join(bola.kaftda('ch', f'<g {s.korin((a, b), kalit=(son == 4))}>{_barmoqlar(son, bola.k * 0.9, kaft=False)}</g>', siljish=(0, -4))
+                     for son, a, b in sanoq)
+    bola.qara(-8, 6, yol={0: (-6, -2), 26: (-6, -2), 30: (-8, 6), 64: (-8, 6), 68: (-6, -2), 100: (-6, -2)}).kul(0, 4, 70, 100).qis(16)
+    for son, a, b in sanoq:
+        bola.gapir(a, a + 4, qadam=4, kalit=False)
+    bola.gapir(66, 74, qadam=4, kalit=False)
+    stolda = (_olma(X['olma1'], QC_STOL, 13) + _olma(X['olma2'], QC_STOL, 13) + _nok(X['nok'], QC_STOL, 11.5))
+    yorliq = ''
+    for m, x in X.items():
+        a, b = korsat[m]
+        yorliq += (f'<rect x="{x - 17}" y="{DK_Y - 15}" width="34" height="30" rx="7" fill="{QUYOSH}" {s.mayin((a - 2, b + 2), kalit=False)}/>'
+                   + _yorliq(x) + _raqam(NARX[m], x, DK_Y + 1, h=13, rang=AQL, eni=2.4))
+    savol = _gap(_olma(0, 11, 10), _plyus(0.8), _olma(0, 11, 10), _plyus(0.8), _nok(0, 13, 9), _teng(1.0), _sorov_belgi(0, 0, 0.95, KUBIK), oraliq=20)
+    javob = ''.join(f'<g transform="translate({-21 + i * 14} 0)">{_tanga(1.25)}</g>' for i in range(4))
+    puf_o = pufak(150, 40, 162, 46, dum=(-56, 46), ich=savol, style=s.mayin((2, 30)))
+    puf_b = pufak(274, 52, 74, 38, dum=(-16, 36), ich=javob, style=s.mayin((64, 99)))
+    return s.svg(ona.chiz(qolsiz=('ong',)) + o_orqa + bola.chiz() + barmoq + _qc_stol() + stolda + yorliq + o_old
+                 + puf_o + puf_b + chaqna(s, [(222, 70, 0.7), (316, 92, 0.6)], 74, 94)
+                 + yurak(150, 112, 0.9, s.suz(78, 96, dy=-14, kalit=False)))
