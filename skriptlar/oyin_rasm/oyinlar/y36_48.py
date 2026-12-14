@@ -2116,3 +2116,160 @@ def a_son_yoli_4():
               f'<path d="M165 160 V192" stroke="{QUYOSH}" stroke-width="2.6" stroke-linecap="round"/>' \
               f'<path d="M157 188 L165 200 L173 188 Z" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/></g>'
     return s.svg(hafta + soat + taxta1 + strelka + taxta2)
+
+
+# ---------------- a_juftini_top ----------------
+
+JT_W, JT_H = 30, 27
+
+
+def _karta_orqa(w=JT_W, h=JT_H):
+    return (f'<rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" rx="3.5" fill="{AQL}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<path d="M0 {-h / 2 + 5} L{w / 2 - 6} 0 L0 {h / 2 - 5} L{-w / 2 + 6} 0 Z" fill="none" stroke="{OQ}" stroke-width="1.6" opacity="0.7"/>')
+
+
+def _karta_yuz(tur, w=JT_W, h=JT_H):
+    rasm = {'yurak': yurak(0, 0.5, 1.1, rang=QALB),
+            'quyosh': _quyosh(0, 0, 5.4).replace('stroke-width="2.6"', 'stroke-width="1.6"').replace(f'stroke-width="{KONTUR}"', 'stroke-width="1.6"'),
+            'top': top(0, 0, 8.6).replace(f'stroke-width="{KONTUR}"', 'stroke-width="1.6"').replace('stroke-width="2"', 'stroke-width="1.3"')}[tur]
+    return f'<rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" rx="3.5" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.8"/>' + rasm
+
+
+def _ochar_karta(s, tur, ochiq=(), kalit_ochiq=False, otish=2.5):
+    """Ochiladigan karta: (0, 0) — markazi. ochiq: [(a, b)] — yuzi koʻrinadigan oraliqlar; a va b atrofida
+    `otish` davomida agʻdariladi (b >= 99 — oxirigacha ochiq). Qaytaradi: svg."""
+    if not ochiq:
+        return _karta_orqa()
+    k = {0: T('scaleX(1)'), 100: T('scaleX(1)')}
+    for a, b in ochiq:
+        k[a - otish], k[a], k[a + otish] = T('scaleX(1)'), T('scaleX(0.05)'), T('scaleX(1)')
+        if b < 99:
+            k[b - otish], k[b], k[b + otish] = T('scaleX(1)'), T('scaleX(0.05)'), T('scaleX(1)')
+    agdar = s.harakat(T('scaleX(1)'), k)
+    yuz_or = [(a, min(b, 99.98)) for a, b in ochiq]
+    return (f'<g {agdar}><g {s.yashirin(*yuz_or, kalit=kalit_ochiq)}>{_karta_orqa()}</g>'
+            f'<g {s.korin(*yuz_or, kalit=kalit_ochiq)}>{_karta_yuz(tur)}</g></g>')
+
+
+JT_OX, JT_BX = 70, 250
+JT_JOY = {'A': (136, 221), 'B': (172, 221), 'C': (208, 221), 'D': (136, 251), 'E': (172, 251), 'F': (208, 251)}
+JT_TUR = {'A': 'quyosh', 'B': 'yurak', 'C': 'yurak', 'D': 'top', 'E': 'quyosh', 'F': 'top'}
+
+
+def _jt_odamlar(s):
+    ona = Ona(s, JT_OX, y=180 + 93 * SY_OK, k=SY_OK)
+    bola = _bola(s, JT_BX, y=180 + 93 * QC_BK, k=QC_BK)
+    return ona, bola
+
+
+def _dasta(x, y, soni=3):
+    """Teskari turgan kartalar dastasi."""
+    return ''.join(f'<g transform="translate({x + i} {y - i * 2})">{_karta_orqa()}</g>' for i in range(soni))
+
+
+@sahna('a_juftini_top', 1)
+def a_juftini_top_1():
+    """Kartalarni teskari yoyish: ona va bola oʻz dastasidan kartani olib, stolga qator-qator teskari qoʻyadi
+    (ona toʻrttasini, bola ikkitasini). Oxirida stolda olti karta, hammasi orqasi bilan."""
+    s = Sahna(12)
+    ona, bola = _jt_odamlar(s)
+    ona.qara(7, 7).kul(0, 99).qis(70)
+    bola.qara(-6, 7).kul(0, 99).qis(64)
+    O_D, B_D = (102, 216), (246, 216)                      # dastalar
+    navbat = [('A', 'ona', 6), ('C', 'bola', 12), ('D', 'ona', 20), ('F', 'bola', 28), ('B', 'ona', 36), ('E', 'ona', 50)]
+    kartalar = ''
+    qyol = {'ona': {}, 'bola': {}}
+    for nom, kim, p in navbat:
+        d = O_D if kim == 'ona' else B_D
+        joy = JT_JOY[nom]
+        yol = {0: d, p: d, p + 8: joy, 96: joy, 97: d, 100: d}
+        kartalar += f'<g {s.korin((p, 97))}><g {s.yur(joy, yol)}>{_karta_orqa()}</g></g>'
+        q = qyol[kim]
+        q[p - 4], q[p] = (d[0], d[1] - 6), (d[0], d[1] - 6)
+        q[p + 8], q[p + 11] = (joy[0], joy[1] - 6), (joy[0] + (6 if kim == 'ona' else -6), joy[1] - 14)
+    o_dam, b_dam = (98, 212), (240, 210)
+    oy = {0: o_dam, 100: o_dam, 64: o_dam}
+    oy.update(qyol['ona'])
+    by = {0: b_dam, 100: b_dam, 44: b_dam}
+    by.update(qyol['bola'])
+    _qol_yoli(ona, 'ong', o_dam, oy)
+    _qol_yoli(bola, 'ch', b_dam, by)
+    bola.qol('ong', _koz_ostida(bola, 'ong', (296, 212)))
+    dastalar = (f'<g {s.korin((0, 50), (97, 99.98), kalit=False)}>{_dasta(*O_D)}</g>'
+                f'<g {s.korin((0, 28), (97, 99.98), kalit=False)}>{_dasta(*B_D)}</g>')
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol() + dastalar + kartalar
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong'))
+
+
+@sahna('a_juftini_top', 2)
+def a_juftini_top_2():
+    """Navbat bilan ikkitadan ochish: bola ikki kartani ochadi — ikkalasi yurak: uchqunlar, bola juftni oʻziga
+    oladi. Ona ikkitasini ochadi — quyosh va toʻp, bir xil emas: ikkalasi yana teskari yopiladi."""
+    s = Sahna(14)
+    ona, bola = _jt_odamlar(s)
+    UYUM = [(262, 216), (267, 211)]
+    o_dam, b_dam = (98, 212), (240, 210)
+    # bola: C (7) va B (14) ni ochadi; 30..44 da ikkalasini uyumga oladi
+    tutish = lambda v: (v[0] + 6, v[1] - 10)
+    by = {0: b_dam, 2: b_dam, 5: tutish(JT_JOY['C']), 8: tutish(JT_JOY['C']), 11: tutish(JT_JOY['B']), 15: tutish(JT_JOY['B']),
+          19: b_dam, 28: b_dam, 31: tutish(JT_JOY['C']), 36: tutish(UYUM[0]), 39: tutish(JT_JOY['B']), 44: tutish(UYUM[1]),
+          48: b_dam, 100: b_dam}
+    _qol_yoli(bola, 'ch', b_dam, by)
+    bola.qol('ong', _koz_ostida(bola, 'ong', (296, 212)))
+    bola.qara(-6, 7).kul(0, 99).qis(80).qatlam('ogiz_ochiq', (18, 28), kalit=False)
+    # ona: A (54) va D (62) ni ochadi, 78 da ikkalasini yopadi
+    oy = {0: o_dam, 48: o_dam, 52: tutish(JT_JOY['A']), 55: tutish(JT_JOY['A']), 59: tutish(JT_JOY['D']), 62: tutish(JT_JOY['D']),
+          66: o_dam, 72: o_dam, 75: tutish(JT_JOY['A']), 78: tutish(JT_JOY['A']), 80: tutish(JT_JOY['D']), 82: tutish(JT_JOY['D']),
+          87: o_dam, 100: o_dam}
+    _qol_yoli(ona, 'ong', o_dam, oy)
+    ona.qara(7, 7).kul(0, 64, 78, 100).qatlam('ogiz_o', (64, 76), kalit=False).qatlam('qosh_baland', (64, 76), kalit=False)
+    ona.bosh(0, {0: 0, 20: 0, 23: 5, 26: 0, 29: 5, 32: 0, 100: 0})
+    kartalar = ''
+    for nom, joy in JT_JOY.items():
+        tur = JT_TUR[nom]
+        if nom == 'C':
+            ich, yol = _ochar_karta(s, tur, [(7, 97)], kalit_ochiq=True), {0: joy, 31: joy, 36: UYUM[0], 96: UYUM[0], 97: joy, 100: joy}
+        elif nom == 'B':
+            ich, yol = _ochar_karta(s, tur, [(14, 97)], kalit_ochiq=True), {0: joy, 39: joy, 44: UYUM[1], 96: UYUM[1], 97: joy, 100: joy}
+        elif nom == 'A':
+            ich, yol = _ochar_karta(s, tur, [(54, 78)]), None
+        elif nom == 'D':
+            ich, yol = _ochar_karta(s, tur, [(62, 80)]), None
+        else:
+            ich, yol = _karta_orqa(), None
+        kalit = UYUM[0] if nom == 'C' else UYUM[1] if nom == 'B' else joy
+        kartalar += f'<g {s.yur(kalit, yol)}>{ich}</g>' if yol else f'<g transform="translate({joy[0]} {joy[1]})">{ich}</g>'
+    # B va C uyumga oxirgi boʻlib chiziladi (ustida)
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _sy_stol() + kartalar
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong')
+                 + chaqna(s, [(188, 202, 0.7), (214, 196, 0.6), (160, 198, 0.5)], 17, 30))
+
+
+def _karta_tor(x, y, ustun, qator, w=11, h=13, oraliq=2.4, style=''):
+    """Kichik teskari kartalar toʻri: markazi (x, y)."""
+    W, H = ustun * (w + oraliq) - oraliq, qator * (h + oraliq) - oraliq
+    x0, y0 = x - W / 2, y - H / 2
+    ich = ''.join(f'<rect x="{x0 + c * (w + oraliq):.1f}" y="{y0 + r * (h + oraliq):.1f}" width="{w}" height="{h}" rx="2" fill="{AQL}" stroke="{SIYOH}" stroke-width="1.4"/>'
+                  for r in range(qator) for c in range(ustun))
+    return f'<g {style}>{ich}</g>'
+
+
+@sahna('a_juftini_top', 3)
+def a_juftini_top_3():
+    """Kartalar sonini oshirish: 6 ta (2 x 3) -> 12 ta (3 x 4) -> 24 ta (4 x 6); har toʻr ustida soni.
+    Pastda bola kattalashib boradi (yoshga qarab)."""
+    s = Sahna(12)
+    tor = [(54, 6, 3, 2, 4), (150, 12, 4, 3, 30), (262, 24, 6, 4, 56)]
+    nat = ''
+    for x, son, u, q, a in tor:
+        nat += f'<g transform="translate({x} 46)"><g {s.pop(a, 97)}>{_raqam(son, 0, 0, 24, eni=3.2)}</g></g>'
+        nat += f'<g transform="translate({x} 102)"><g {s.pop(a + 4, 97)}>{_karta_tor(0, 0, u, q)}</g></g>'
+    for x0, x1, a in ((82, 112, 24), (192, 218, 50)):
+        nat += (f'<g {s.mayin((a, 97))}><path d="M{x0} 102 H{x1 - 6}" stroke="{SIYOH}" stroke-width="5.6" stroke-linecap="round"/>'
+                f'<path d="M{x0} 102 H{x1 - 6}" stroke="{QUYOSH}" stroke-width="2.4" stroke-linecap="round"/>'
+                f'<path d="M{x1 - 8} 95 L{x1 + 2} 102 L{x1 - 8} 109 Z" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/></g>')
+    bolalar = ''
+    for (x, son, u, q, a), k in zip(tor, (0.56, 0.66, 0.76)):
+        b_ = _bola(s, x, k=k).kul(0, 99).qis(a + 20)
+        bolalar += f'<g {s.mayin((a + 2, 97))}>{soya(x, 22 * k / 0.9)}{b_.chiz()}</g>'
+    return s.svg(nat + bolalar)
