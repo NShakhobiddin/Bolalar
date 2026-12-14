@@ -1321,3 +1321,197 @@ def j_tejash_3():
     return s.svg(deraza + ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + ona.qol_svg('ong') + bola.qol_svg('ong')
                  + ch_orqa + banka + rasm + ch_old
                  + chaqna(s, [(RASM[0] + 24, RASM[1] - 16, 0.7), (RASM[0] - 26, RASM[1] - 10, 0.55)], 88, 98))
+
+
+# ---------------- j_oila_kengash: oilaviy kengash ----------------
+# Stol ortida butun oila: ota, ona, opa va bola. Qoida varagʻi soʻzsiz: mavzu belgisi va chiziqlar.
+
+OK_X = {'ota': 46, 'ona': 124, 'qiz': 208, 'bola': 286}
+OK_KK, OK_BK = 1.24, 1.38           # kattalar va bolalar
+OK_YELKA = 180                      # kattalar yelkasi (bolalarniki biroz pastroq)
+
+
+def _oila_stolda(s):
+    ota = Ota(s, OK_X['ota'], y=OK_YELKA - 8 + 156 * 1.28, k=1.28)
+    ona = Ona(s, OK_X['ona'], y=OK_YELKA + 93 * OK_KK, k=OK_KK)
+    qiz = _ortoq(s, OK_X['qiz'], y=OK_YELKA + 10 + 93 * OK_BK, k=OK_BK)
+    bola = _bola(s, OK_X['bola'], y=OK_YELKA + 12 + 93 * OK_BK, k=OK_BK)
+    return ota, ona, qiz, bola
+
+
+def _oila_belgi(k=1.0):
+    """Kalendar katagi uchun: stol atrofida toʻrt bosh (oila yigʻilishi)."""
+    boshlar = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="{SIYOH}" stroke-width="1"/>'
+                      for x, y, r, c in ((-6, -3, 2.6, AQL), (-2, -4, 2.6, MUHIT), (2.5, -2, 2, JAMIYAT), (6, -2, 2, QUYOSH)))
+    return f'<g transform="scale({k})">{boshlar}<rect x="-8" y="0" width="16" height="3.4" rx="1.2" fill="{TANA}" stroke="{SIYOH}" stroke-width="1"/></g>'
+
+
+def _hafta_tasma(s, x, y, yur=None, kalit_kun=6, belgili=6):
+    """Devordagi hafta: yetti katak, `belgili` katakda oila belgisi. yur: {foiz: katak} — yoritgich yuradi."""
+    W, H = 20, 22
+    katak = ''.join(f'<rect x="{x + i * W}" y="{y}" width="{W - 2}" height="{H}" rx="3" fill="{QUYOSH_OCH if i == belgili else OQ}" '
+                    f'stroke="{SIYOH}" stroke-width="1.5"/>' for i in range(7))
+    belgi = f'<g transform="translate({x + belgili * W + (W - 2) / 2} {y + H / 2 + 1})">{_oila_belgi(1.0)}</g>'
+    ramka = f'<rect x="{x - 2}" y="{y - 2}" width="{W + 2}" height="{H + 4}" rx="4" fill="none" stroke="{ANOR}" stroke-width="3"/>'
+    st = s.sur((kalit_kun * W, 0), {p: (v * W, 0) for p, v in yur.items()}, ease='ease-in-out') if yur else ''
+    return (f'<rect x="{x - 6}" y="{y - 12}" width="{7 * W + 10}" height="{H + 18}" rx="4" fill="{AQL_FON}" stroke="{SIYOH}" stroke-width="2"/>'
+            + ''.join(f'<circle cx="{x + cx}" cy="{y - 12}" r="2.6" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.4"/>' for cx in (20, 68, 116))
+            + katak + belgi + f'<g {st}>{ramka}</g>')
+
+
+def _kelish(s, a, dx, kalit=True):
+    """a da yon tomondan kirib keladi (asta paydo boʻlib); sikl oxirida asta ketadi."""
+    sur = s.sur((0, 0), {0: (dx, 0), a: (dx, 0), a + 6: (0, 0), 94: (0, 0), 98: (dx, 0), 100: (dx, 0)})
+    kor = s.harakat('opacity:1', {0: 'opacity:0', a: 'opacity:0', a + 5: 'opacity:1', 94: 'opacity:1', 98: 'opacity:0', 100: 'opacity:0'}, ease='linear')
+    return sur, kor
+
+
+@sahna('j_oila_kengash', 1)
+def j_oila_kengash_1():
+    """Haftada bir marta: devordagi haftalik kalendarda yoritgich kunma-kun yuradi va oila belgisi bor kunga
+    yetadi — katak yiltillaydi. Shunda oila stol atrofiga birma-bir kelib oʻtiradi: ota, ona, opa, bola."""
+    s = Sahna(12)
+    ota, ona, qiz, bola = _oila_stolda(s)
+    yur = {0: 0, 4: 0}
+    for i in range(1, 7):
+        yur[4 + i * 5] = i
+        yur[4 + i * 5 + 1.5] = i
+    yur.update({95: 6, 98: 0, 100: 0})
+    tasma = _hafta_tasma(s, 96, 22, yur)
+    kelish = {'ota': (40, -30), 'ona': (46, -30), 'qiz': (52, 30), 'bola': (58, 30)}
+    odamlar = ''
+    for nom, odam in (('ota', ota), ('ona', ona), ('qiz', qiz), ('bola', bola)):
+        a, dx = kelish[nom]
+        odam.qara(4 if odam.x < 165 else -4, 2).kul(0, 4, a + 10, 99).qis(a + 20)
+        sur, kor = _kelish(s, a, dx)
+        odamlar += f'<g {kor}><g {sur}>{odam.chiz()}</g></g>'
+    yilt = chaqna(s, [(96 + 6 * 20 + 20, 18, 0.6), (96 + 6 * 20 - 4, 52, 0.5)], 34, 46)
+    return s.svg(tasma + odamlar + _sy_stol() + yilt)
+
+
+def _kichik_soat(k=1.0, mil=60):
+    """Kichik soat yuzi (raqamsiz): katta mil tepaga, kichik mil `mil` darajada."""
+    return (f'<g transform="scale({k})"><circle r="7" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.6"/>'
+            f'<path d="M0 0 V-5" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/>'
+            f'<path d="M0 0 L{3.6 * math.sin(math.radians(mil)):.1f} {-3.6 * math.cos(math.radians(mil)):.1f}" stroke="{ANOR}" stroke-width="1.8" stroke-linecap="round"/></g>')
+
+
+def _mavzu_belgi(tur, k=1.0, mil=60):
+    """Masala belgisi: 'ekran' — ekran va soat (ekran vaqti), 'yumush' — supurgi (uy yumushlari)."""
+    if tur == 'ekran':
+        return (f'<g transform="scale({k})">{narsa("ekran", -3, 0, 24)}'
+                f'<g transform="translate(9 7)">{_kichik_soat(1.0, mil)}</g></g>')
+    return f'<g transform="scale({k})">{supurgi(0, -14, uzun=34, burchak=-28, k=0.55)}</g>'
+
+
+def _mavzu_karta(tur, k=1.0):
+    """Stolda tik turgan karta (masala), ichida belgi: (0, 0) — kartaning pastki oʻrtasi."""
+    return (f'<g transform="scale({k})"><rect x="-20" y="-34" width="40" height="34" rx="5" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<g transform="translate(0 -17)">{_mavzu_belgi(tur, 1.0)}</g></g>')
+
+
+@sahna('j_oila_kengash', 2)
+def j_oila_kengash_2():
+    """Bitta masala: stolda ikki karta — ekran va soat (ekran vaqti) hamda supurgi (uy yumushlari). Ona
+    navbat bilan ikkalasini koʻrsatadi, oila qaraydi. Bittasi tanlanadi: supurgi kartasi chetga oladi,
+    ekran kartasini ona stol oʻrtasiga qoʻyadi — u yiltillaydi. Hamma bosh irgʻaydi."""
+    s = Sahna(12)
+    ota, ona, qiz, bola = _oila_stolda(s)
+    A0, B0, M = (146, 244), (204, 244), (174, 242)
+    dam_o = (112, 246)
+    tegish = lambda p: (p[0] + 4, p[1] - 38)
+    _qol_yoli(ona, 'ong', dam_o, {0: dam_o, 4: dam_o, 9: tegish(A0), 15: tegish(A0), 19: tegish(B0), 25: tegish(B0), 29: dam_o,
+                                  34: tegish(A0), 37: tegish(A0), 44: tegish(M), 47: tegish(M),
+                                  52: dam_o, 100: dam_o}, tomon='past')
+    qarash = {'ota': (6, 7), 'ona': (5, 8), 'qiz': (-5, 7), 'bola': (-7, 7)}
+    for nom, odam in (('ota', ota), ('ona', ona), ('qiz', qiz), ('bola', bola)):
+        dx, dy = qarash[nom]
+        odam.qara(dx, dy, yol={0: (dx, dy), 8: (dx - 2, dy), 16: (dx - 2, dy), 20: (dx + 2, dy), 28: (dx + 2, dy), 34: (dx, dy), 100: (dx, dy)})
+        odam.kul(0, 4, 56, 99).bosh(0, {0: 0, 54: 0, 57: 4, 60: 0, 63: 4, 66: 0, 100: 0})
+    ona.gapir(8, 14, qadam=3, kalit=False).gapir(19, 25, qadam=3, kalit=False)
+    a_yol = s.yur(M, {0: A0, 37: A0, 44: M, 100: M})
+    a_kat = s.harakat(T('scale(1)'), {0: T('scale(1)'), 44: T('scale(1)'), 48: T('scale(1.25)'), 52: T('scale(1.15)'), 100: T('scale(1.15)')}, nuqta=(0, 0))
+    karta_a = f'<g {a_yol}><g {a_kat}>{_mavzu_karta("ekran", 1.2)}</g></g>'
+    b_yol = s.yur((B0[0] + 50, B0[1]), {0: B0, 30: B0, 38: (B0[0] + 50, B0[1]), 100: (B0[0] + 50, B0[1])})
+    b_kor = s.harakat('opacity:0', {0: 'opacity:1', 30: 'opacity:1', 38: 'opacity:0', 100: 'opacity:0'}, ease='linear')
+    karta_b = f'<g {b_kor}><g {b_yol}>{_mavzu_karta("yumush", 1.2)}</g></g>'
+    yorit = (f'<rect x="{A0[0] - 28}" y="{A0[1] - 45}" width="56" height="49" rx="8" fill="{QUYOSH}" {s.mayin((7, 17), kalit=False, otish=2)}/>'
+             f'<rect x="{B0[0] - 28}" y="{B0[1] - 45}" width="56" height="49" rx="8" fill="{QUYOSH}" {s.mayin((17, 27), kalit=False, otish=2)}/>')
+    return s.svg(''.join(o.chiz(qolsiz=('ong',)) if o is ona else o.chiz() for o in (ota, ona, qiz, bola)) + _sy_stol()
+                 + yorit + ona.qol_svg('ong') + karta_b + karta_a
+                 + chaqna(s, [(M[0] + 32, M[1] - 50, 0.65), (M[0] - 34, M[1] - 40, 0.5)], 46, 60))
+
+
+OK_QOIDA_W, OK_QOIDA_H = 52, 64
+OK_QATOR = [[(-16, 8), (16, 8)], [(-16, 15), (10, 15)], [(-16, 22), (14, 22)]]
+
+
+def _qoida_varaq(s=None, chizish=None, k=1.0):
+    """Qoida varagʻi (soʻzsiz): tepada masala belgisi, uch qator chiziq, pastda oilaning toʻrt «imzosi» (rangli
+    nuqta). chizish: [(a, b)] — har qator shu oraliqda yoziladi (boʻlmasa tayyor)."""
+    w, h = OK_QOIDA_W, OK_QOIDA_H
+    qatorlar = ''
+    for i, q in enumerate(OK_QATOR):
+        if chizish:
+            qatorlar += _chiziq(s, q, *chizish[i], rang=SIYOH, eni=2.2)
+        else:
+            qatorlar += f'<path d="M{q[0][0]} {q[0][1]} H{q[1][0]}" stroke="{SIYOH}" stroke-width="2.2" stroke-linecap="round"/>'
+    imzo = ''.join(f'<circle cx="{-15 + i * 10}" cy="{h / 2 - 8}" r="3" fill="{c}" stroke="{SIYOH}" stroke-width="1"/>'
+                   for i, c in enumerate((AQL, MUHIT, JAMIYAT, QUYOSH)))
+    return (f'<g transform="scale({k})"><rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" rx="3" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<g transform="translate(0 {-h / 2 + 15})">{_mavzu_belgi("ekran", 0.9)}</g><g transform="translate(0 -6)">{qatorlar}</g>{imzo}</g>')
+
+
+@sahna('j_oila_kengash', 3)
+def j_oila_kengash_3():
+    """Har kim fikr aytadi: navbat bilan ota, ona, opa va bola gapiradi — pufaklarida ekran va soat (har kimniki
+    oʻzicha). Soʻng ona stoldagi varaqqa qoidani yozadi, hamma qaraydi. Varaq devorga koʻtarilib ilinadi
+    (qadoqcha bilan), hamma unga qarab jilmayadi."""
+    s = Sahna(14)
+    ota, ona, qiz, bola = _oila_stolda(s)
+    navbat = (('ota', ota, 4, 30), ('ona', ona, 15, 60), ('qiz', qiz, 26, 120), ('bola', bola, 37, 160))
+    pufaklar = ''
+    for nom, odam, a, mil in navbat:
+        odam.gapir(a + 1, a + 9, qadam=3, kalit=False)
+        x = OK_X[nom]
+        dum = (-6, 34) if nom in ('ota', 'ona') else (6, 34)
+        pufaklar += pufak(x + (6 if nom == 'ota' else 0), 50, 50, 40, dum=dum, ich=f'<g transform="translate(-4 0)">{narsa("ekran", -6, 0, 22)}'
+                          f'<g transform="translate(9 6) scale(1.25)">{_kichik_soat(1.0, mil)}</g></g>', style=s.mayin((a, a + 11), kalit=False, otish=2))
+    V = (170, 236)                                     # stoldagi varaq (yotgan)
+    VY = 0.5
+    chizish = [(56, 60), (61, 65), (66, 70)]
+    yotgan_ich = _qoida_varaq(s, chizish)
+    kor_yot = s.harakat('opacity:0', {0: 'opacity:0', 50: 'opacity:0', 52: 'opacity:1', 74: 'opacity:1', 77: 'opacity:0', 100: 'opacity:0'}, ease='linear')
+    yotgan = f'<g {kor_yot}><g transform="translate({V[0]} {V[1]}) scale(1 {VY})">{yotgan_ich}</g></g>'
+    sahna_nuqta = lambda p: (V[0] + p[0], V[1] + (p[1] - 6) * VY)
+    qalam = {0: (112, 246), 50: (112, 246), 54: sahna_nuqta((-16, 2))}
+    for (a, b), q in zip(chizish, OK_QATOR):
+        qalam[a - 0.5] = sahna_nuqta(q[0])
+        qalam[b] = sahna_nuqta(q[1])
+    qalam.update({73: (112, 246), 100: (112, 246)})
+    _qol_yoli(ona, 'ong', (112, 246), {t_: (p[0] + 3, p[1] - 4) if 52 <= t_ <= 72 else p for t_, p in qalam.items()}, tomon='past')
+    ruchka = ona.kaftda('ong', f'<g {s.korin((50, 74), kalit=False)}><g transform="scale({1 / ona.k:.3f})">{_ruchka(1.0)}</g></g>',
+                        siljish=(-3 / ona.k, 4 / ona.k))
+    DEVOR = (168, 44)
+    tik_kat = s.harakat(T('scale(1)'), {0: T('scale(0.4)'), 76: T('scale(0.4)'), 82: T('scale(1.08)'), 85: T('scale(1)'), 100: T('scale(1)')}, nuqta=(0, 0))
+    kor_tik = s.harakat('opacity:1', {0: 'opacity:0', 76: 'opacity:0', 79: 'opacity:1', 96: 'opacity:1', 99: 'opacity:0', 100: 'opacity:0'}, ease='linear')
+    tik = f'<g {kor_tik}><g transform="translate({DEVOR[0]} {DEVOR[1]})"><g {tik_kat}>{_qoida_varaq()}</g></g></g>'
+    pin = f'<g transform="translate({DEVOR[0]} {DEVOR[1] - OK_QOIDA_H / 2 + 3})"><g {s.pop(84, 96)}><circle r="4.2" fill="{ANOR}" stroke="{SIYOH}" stroke-width="1.6"/></g></g>'
+    qarash = {'ota': (6, 4), 'ona': (6, 6), 'qiz': (-5, 4), 'bola': (-7, 4)}
+    for nom, odam, a, mil in navbat:
+        dx, dy = qarash[nom]
+        sx = 4 if OK_X[nom] < OK_X[navbat[[n_[0] for n_ in navbat].index(nom)][0]] else 0
+        yol = {0: (dx, dy)}
+        for nom2, o2, a2, m2 in navbat:
+            if nom2 != nom:
+                d = 7 if OK_X[nom2] > OK_X[nom] else -7
+                yol[a2 + 1], yol[a2 + 10] = (d, 1), (d, 1)
+            else:
+                yol[a2 + 1], yol[a2 + 10] = (dx, 0), (dx, 0)
+        yol.update({50: (5 if OK_X[nom] < 168 else -5, 8), 74: (5 if OK_X[nom] < 168 else -5, 8),
+                    78: (3 if OK_X[nom] < 168 else -3, -8), 100: (3 if OK_X[nom] < 168 else -3, -8)})
+        odam.qara(*yol[100], yol=dict(sorted(yol.items())))
+        odam.kul(0, 4, 84, 99)
+    return s.svg(tik + pin + ''.join(o.chiz(qolsiz=('ong',)) if o is ona else o.chiz() for o in (ota, ona, qiz, bola)) + _sy_stol()
+                 + yotgan + ona.qol_svg('ong') + ruchka + pufaklar
+                 + chaqna(s, [(DEVOR[0] + 34, DEVOR[1] - 26, 0.7), (DEVOR[0] - 36, DEVOR[1] + 6, 0.55)], 84, 96))
