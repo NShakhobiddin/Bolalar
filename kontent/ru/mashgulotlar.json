@@ -706,6 +706,49 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: m_ichimlik",
       "matn": "При жажде давайте воду, к еде — молоко; газированные и сладкие напитки дома не держите.",
       "rasm": "suv"
+    },
+    "t_kokrak": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_kokrak",
+      "matn": "Лягте полусидя, положите малыша на грудь лицом к себе и разговаривайте."
+    },
+    "t_ikki_tomon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_ikki_tomon",
+      "matn": "Покажите погремушку с одной стороны и медленно перенесите на другую.",
+      "rasm": "shiqildoq"
+    },
+    "t_akaopa": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_akaopa",
+      "matn": "Малыш лежит на животе, старший брат или сестра поёт ему лицом к лицу."
+    },
+    "t_soya": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_soya",
+      "matn": "Во дворе в полной тени чередуйте положение на спине и на животе.",
+      "rasm": "gul"
+    },
+    "t_erkin": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_erkin",
+      "matn": "Распеленайте: пусть малыш лежит на полу на спине и свободно двигается.",
+      "rasm": "adyol"
+    },
+    "q_silash": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_silash",
+      "matn": "В спокойную минуту медленно гладьте ручки, ножки и спинку, напевая.",
+      "rasm": "yurak"
+    },
+    "a_kuzat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kuzat",
+      "matn": "Покажите яркую чашку, дождитесь взгляда и медленно ведите её в стороны.",
+      "rasm": "piyola"
+    },
+    "q_qoshiq": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_qoshiq",
+      "matn": "Пойте весёлую песню лицом к лицу и ждите ответа между строчками.",
+      "rasm": "musiqa"
+    },
+    "q_erkalama": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_erkalama",
+      "matn": "Напевно произнесите потешку и в её ритме мягко двигайте ручками малыша.",
+      "rasm": "musiqa"
     }
   }
 }

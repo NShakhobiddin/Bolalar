@@ -1426,5 +1426,89 @@
     "muallif": "AAP",
     "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx",
     "holat": "Yig'ildi (sahifa 2022-12-02 yangilangan)"
+  },
+  {
+    "id": "S120",
+    "nomi": "AAP HealthyChildren: Back to Sleep, Tummy to Play",
+    "daraja": "1",
+    "nima": "Qorin bilan yotish: ko'krakda yotish usuli, aka-opa bilan o'yin, holatni almashtirish",
+    "shart": "AAP mualliflik huquqi — havola, o'z so'zimiz",
+    "yosh": "0–6 oy",
+    "qitalar": "Tana",
+    "muallif": "AAP",
+    "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Back-to-Sleep-Tummy-to-Play.aspx",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12)"
+  },
+  {
+    "id": "S121",
+    "nomi": "Hewitt va hamk., Pediatrics 2020: qorin bilan yotish va sog'liq natijalari (tizimli sharh)",
+    "daraja": "2",
+    "nima": "Qorin bilan yotish harakat rivojlanishi bilan bog'liq va bosh shakli yassilanishining oldini olishga yordam beradi",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "0–12 oy",
+    "qitalar": "Tana",
+    "muallif": "Lyndel Hewitt va hamk.",
+    "url": "https://doi.org/10.1542/peds.2019-2168",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12)"
+  },
+  {
+    "id": "S122",
+    "nomi": "Bennett va hamk., Cochrane 2013: 6 oygacha chaqaloq massaji",
+    "daraja": "1",
+    "nima": "Kam xavfli chaqaloqlarda massajning rivojlanish va sog'liqqa foydasi tasdiqlanmagan",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "0–6 oy",
+    "qitalar": "Qalb",
+    "muallif": "Cathy Bennett va hamk.",
+    "url": "https://doi.org/10.1002/14651858.CD005038.pub3",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12)"
+  },
+  {
+    "id": "S123",
+    "nomi": "Cirelli, Jurewicz, Trehub, J Cogn Neurosci 2020: alla va o'yin qo'shig'i",
+    "daraja": "2",
+    "nima": "Sho'x ijro chaqaloq diqqatini onada ushlab turadi, mayin ijro ona va chaqaloqni tinchlantiradi",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "0–12 oy",
+    "qitalar": "Qalb, Aql",
+    "muallif": "Laura Cirelli va hamk.",
+    "url": "https://doi.org/10.1162/jocn_a_01402",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12)"
+  },
+  {
+    "id": "S124",
+    "nomi": "Cirelli, Wan, Trainor, Phil Trans R Soc B 2014: musiqaga birga tebranish va yordam",
+    "daraja": "2",
+    "nima": "Katta bilan bir ritmda tebratilgan 14 oyliklar unga ko'proq yordam bergan",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "0–24 oy",
+    "qitalar": "Jamiyat, Qalb",
+    "muallif": "Laura Cirelli va hamk.",
+    "url": "https://doi.org/10.1098/rstb.2013.0400",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12)"
+  },
+  {
+    "id": "S125",
+    "nomi": "AAP HealthyChildren: Sun Safety and Protection Tips",
+    "daraja": "1",
+    "nima": "6 oygacha chaqaloqni to'g'ridan-to'g'ri quyoshdan saqlash: soya, kiyim, shlyapa",
+    "shart": "AAP mualliflik huquqi — havola, o'z so'zimiz",
+    "yosh": "0–18 yosh",
+    "qitalar": "Muhit",
+    "muallif": "AAP",
+    "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Sun-Safety-and-Protection-Tips.aspx",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12)"
+  },
+  {
+    "id": "S126",
+    "nomi": "AAP HealthyChildren: Protecting Children from Extreme Heat",
+    "daraja": "1",
+    "nima": "Issiqda bolani himoya qilish; 32°C dan yuqori issiqlik indeksi xavfli",
+    "shart": "AAP mualliflik huquqi — havola, o'z so'zimiz",
+    "yosh": "0–18 yosh",
+    "qitalar": "Muhit",
+    "muallif": "AAP",
+    "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Protecting-Children-from-Extreme-Heat-Information-for-Parents.aspx",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12)"
   }
 ]

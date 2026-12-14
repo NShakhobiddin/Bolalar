@@ -4209,5 +4209,278 @@
       "S46"
     ],
     "milliy": false
+  },
+  {
+    "id": "t_kokrak",
+    "qitalar": [
+      "tana",
+      "qalb"
+    ],
+    "yosh": [
+      0,
+      4
+    ],
+    "nomi": "Ko'krakda yotish",
+    "maqsad": "Bo'yin va yelkani kuchaytirish, boshni ko'tarish",
+    "daqiqa": 3,
+    "materiallar": [
+      "Hech narsa kerak emas"
+    ],
+    "qadamlar": [
+      "Yarim suyanib yoting, chaqaloqni ko'kragingizga yuzma-yuz yotqizing",
+      "Gaplashing, yuz ifodalari qiling — sizni ko'rish uchun boshini ko'taradi",
+      "Har gal yonog'ini almashtiring; 3–5 daqiqadan, kuniga 2–3 marta"
+    ],
+    "manba": [
+      "S120",
+      "S04",
+      "S121"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Faqat ikkalangiz ham to'liq uyg'oq bo'lganda. Uyqungiz kelsa — chaqaloqni chalqancha o'z beshigiga yotqizing",
+    "osonroq": "Tikroq suyanib yoting",
+    "qiyinroq": "Yassiroq yoting, keyin polda qorin bilan yotqizing"
+  },
+  {
+    "id": "t_ikki_tomon",
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "yosh": [
+      0,
+      4
+    ],
+    "nomi": "Ikki tomonga qara",
+    "maqsad": "Boshni ikki tomonga burish, ko'z bilan kuzatish",
+    "daqiqa": 3,
+    "materiallar": [
+      "Shaqildoq yoki yorqin mato"
+    ],
+    "qadamlar": [
+      "Shaqildoqni bir tomonda ko'rsating",
+      "Sekin ikkinchi tomonga olib boring — boshini burib kuzatsin",
+      "Keyingi safar boshqa tomondan boshlang"
+    ],
+    "manba": [
+      "S120",
+      "S121",
+      "S14"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Shaqildoq katta va mayda qismsiz bo'lsin; uni beshikda qoldirmang",
+    "osonroq": "Chalqancha yotganda",
+    "qiyinroq": "Qorin bilan yotganda, o'yinchoqni biroz balandroqda tuting"
+  },
+  {
+    "id": "t_akaopa",
+    "qitalar": [
+      "tana",
+      "jamiyat"
+    ],
+    "yosh": [
+      1,
+      6
+    ],
+    "nomi": "Aka-opa bilan qorin o'yini",
+    "maqsad": "Boshni ko'tarish; aka-opa bilan yumshoq o'yin",
+    "daqiqa": 5,
+    "materiallar": [
+      "Poldagi gilamcha"
+    ],
+    "qadamlar": [
+      "Chaqaloqni qorni bilan yotqizing",
+      "Akasi yoki opasi yuzma-yuz yotib qo'shiq aytsin yoki o'yinchoq ko'rsatsin",
+      "Siz yonida o'tirib kuzating. Aka-opa bo'lmasa — buvi yoki bobo"
+    ],
+    "manba": [
+      "S120",
+      "S14"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Katta doim yonida bo'ladi. Aka-opa chaqaloqqa kichik buyum bermaydi va uni ko'tarmaydi",
+    "osonroq": "Yaqin va qisqa o'ynang",
+    "qiyinroq": "Aka-opa o'yinchoqni biroz yon tomonga sursin"
+  },
+  {
+    "id": "t_soya",
+    "qitalar": [
+      "tana",
+      "muhit"
+    ],
+    "yosh": [
+      2,
+      9
+    ],
+    "nomi": "Soyada gilamcha",
+    "maqsad": "Ochiq havoda harakat: chalqancha va qorin bilan yotish",
+    "daqiqa": 15,
+    "materiallar": [
+      "Qalin gilamcha",
+      "Soya joy",
+      "Shlyapa"
+    ],
+    "qadamlar": [
+      "Hovlida to'liq soyaga gilamcha to'shang, shlyapa kiydiring",
+      "Chalqancha va qorin bilan yotishni almashtiring",
+      "Barg va qushlarni ko'rsatib nomlang"
+    ],
+    "manba": [
+      "S125",
+      "S126",
+      "S04"
+    ],
+    "milliy": false,
+    "xavfsizlik": "6 oygacha to'g'ridan-to'g'ri quyosh tegmasin. Issiq paytda tashqariga chiqmang: 32°C dan yuqori issiqlik indeksi xavfli",
+    "osonroq": "Ko'proq chalqancha yotsin",
+    "qiyinroq": "Ko'proq qorin bilan yotsin, bargga tegib ko'rsin"
+  },
+  {
+    "id": "t_erkin",
+    "qitalar": [
+      "tana",
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      3
+    ],
+    "nomi": "Erkin qo'l-oyoq",
+    "maqsad": "Qo'l-oyoqni erkin harakatlantirish, yuzlarni ko'rish",
+    "daqiqa": 2,
+    "materiallar": [
+      "Poldagi ko'rpacha"
+    ],
+    "qadamlar": [
+      "Uyg'oq chaqaloqning yo'rgagini yeching, ko'rpachaga chalqancha yotqizing",
+      "Egilib, yuzma-yuz gaplashing",
+      "Bir necha daqiqa qo'l-oyog'ini erkin qimirlatsin"
+    ],
+    "manba": [
+      "S12",
+      "S04"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Faqat polda — karavot yoki divan chetida emas. Yonida bo'ling, xona iliq bo'lsin",
+    "osonroq": "Tizzangizda qiling",
+    "qiyinroq": "Keyin bir necha daqiqa qorin bilan yotqizing"
+  },
+  {
+    "id": "q_silash",
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "yosh": [
+      0,
+      6
+    ],
+    "nomi": "Mayin silash",
+    "maqsad": "Faqat yaqinlik va tinchlanish uchun",
+    "daqiqa": 2,
+    "materiallar": [
+      "Toza, iliq qo'llar"
+    ],
+    "qadamlar": [
+      "Tinch paytni tanlang, masalan cho'miltirgandan keyin",
+      "Qo'l-oyog'i va orqasini sekin silang, gaplashing yoki xirgoyi qiling",
+      "Yuziga qarang: yuzini bursa, qotib qolsa yoki yig'lasa — to'xtating"
+    ],
+    "manba": [
+      "S12",
+      "S122"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Bosh va qoringa bosmang",
+    "osonroq": "Faqat teri-teriga ushlab turing",
+    "qiyinroq": "Tekkan joyni nomlang: “qo'ling, oyog'ing”"
+  },
+  {
+    "id": "a_kuzat",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      0,
+      3
+    ],
+    "nomi": "Ko'z bilan kuzat",
+    "maqsad": "Harakatlanayotgan narsani ko'z bilan kuzatish",
+    "daqiqa": 2,
+    "materiallar": [
+      "Rangli, dastali piyola yoki o'z yuzingiz"
+    ],
+    "qadamlar": [
+      "Chaqaloq hushyor paytda piyolani ko'rsating",
+      "U qaraguncha kuting",
+      "Piyolani sekin u yondan bu yonga olib boring"
+    ],
+    "manba": [
+      "S12"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Chaqaloq ustida qarovsiz narsa osib qo'ymang. Yuzini burib olsa — to'xtating",
+    "osonroq": "O'z yuzingiz va ovozingiz bilan",
+    "qiyinroq": "Sekin aylana bo'ylab harakatlantiring"
+  },
+  {
+    "id": "q_qoshiq",
+    "qitalar": [
+      "qalb",
+      "aql",
+      "jamiyat"
+    ],
+    "yosh": [
+      1,
+      12
+    ],
+    "nomi": "O'yin qo'shig'i",
+    "maqsad": "Kattaga diqqat, birga quvonish",
+    "daqiqa": 3,
+    "materiallar": [
+      "Hech narsa kerak emas — oiladagi qo'shiq"
+    ],
+    "qadamlar": [
+      "Hushyor paytda yuzma-yuz, tabassum bilan sho'x qo'shiq ayting",
+      "Qatorlar orasida to'xtab, javobini kuting",
+      "Charchasa — sekin allaga o'ting"
+    ],
+    "manba": [
+      "S123"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Quloq yonida baland ovozda kuylamang",
+    "osonroq": "Xirgoyi qiling",
+    "qiyinroq": "6 oydan: qo'l harakatini qo'shing, pauzani tovush bilan to'ldirsin"
+  },
+  {
+    "id": "q_erkalama",
+    "qitalar": [
+      "qalb",
+      "aql",
+      "jamiyat"
+    ],
+    "yosh": [
+      0,
+      36
+    ],
+    "nomi": "Erkalama",
+    "maqsad": "Ritm, kutish, yaqinlik",
+    "daqiqa": 2,
+    "materiallar": [
+      "Hech narsa kerak emas"
+    ],
+    "qadamlar": [
+      "Qisqa erkalama qo'shiqchasini ohang bilan ayting",
+      "Shu ritmda qo'llarini yumshoq harakatlantiring",
+      "Har gal shu qo'shiqchani takrorlang — chaqaloq uni kutadigan bo'ladi"
+    ],
+    "manba": [
+      "S110",
+      "S39",
+      "S124"
+    ],
+    "milliy": true,
+    "xavfsizlik": "Yosh chaqaloqning boshi va bo'ynini ushlang. Hech qachon silkitmang va otmang"
   }
 ]

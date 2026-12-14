@@ -153,7 +153,7 @@ Prototip tayyor (`ilova/`): uch varaq, surish, sariq tugma, klaviatura, pastki m
 
 Egasi qarori 2026-12-11 (`docs/qarorlar.md`, 24). Rasm: `dizayn/ekranlar/4-oyin.png`, `4-oyin-rejim.png`.
 
-- **OY1. Roʻyxat.** `kontent/oyinlar.json`: bazadagi `kutubxona/mashgulotlar.json` dan tanlangan oʻyinlar (110 ta). Parvarish, xavfsizlik va tarbiya maslahatlari kirmaydi. Chiqarilganlar sababi bilan: `q_termometr` (svetofor ranglari), `t_oq_terak` (ikki guruh kerak). `t_lanka` ilovada umuman koʻrsatilmaydi (`kontent/yashirilgan.json`, `docs/qarorlar.md`, 25). Tekshiruv: har id bazada, takror yoʻq, 0–96 oyning har oyida kamida 5 oʻyin.
+- **OY1. Roʻyxat.** `kontent/oyinlar.json`: bazadagi `kutubxona/mashgulotlar.json` dan tanlangan oʻyinlar (119 ta; 9 tasi 2026-12-14 da tadqiqotdan qoʻshilgan 0–3 oylik oʻyinlar). Parvarish, xavfsizlik va tarbiya maslahatlari kirmaydi. Chiqarilganlar sababi bilan: `q_termometr` (svetofor ranglari), `t_oq_terak` (ikki guruh kerak). `t_lanka` ilovada umuman koʻrsatilmaydi (`kontent/yashirilgan.json`, `docs/qarorlar.md`, 25). Tekshiruv: har id bazada, takror yoʻq, 0–96 oyning har oyida kamida 5 oʻyin.
 - **OY2. Matn.** Qisqa jumla `kontent/<til>/mashgulotlar.json` dan, nomi, maqsad, materiallar, qadamlar, xavfsizlik, «osonroq / qiyinroq» bazadan (rus tilida `kontent/ru/baza/mashgulotlar.json`). Yangi matn yozilmaydi.
 - **OY3. Kunlik tanlov.** Server kerak emas. Bolaning toʻliq oyiga mos oʻyinlar (`yosh[0] ≤ oy ≤ yosh[1]`; 96 oydan katta bolaga 96 oy) sohalar boʻyicha navbatma-navbat teriladi: tana, aql, qalb, jamiyat, yana tana… Bugungi oʻyin `navbat[d mod n]`, `d` tugʻilgandan beri oʻtgan kunlar. Shu kuni «Bugun» 2-varagʻida chiqqan mashgʻulot navbat oxiriga suriladi. Kod: `ilova/src/tanlash.ts`, `kunlikOyinlar`.
 - **OY4. Ekran.** Rasm, «Bugungi oʻyin» yorligʻi, nom, jumla, daqiqa (va «Milliy oʻyin»). «Batafsil», «Boshqasi» va sariq «Oʻynaymiz». Fon oʻyin sohasining och rangi.
@@ -178,7 +178,7 @@ Egasi qarori 2026-12-11 (`docs/qarorlar.md`, 24). Rasm: `dizayn/ekranlar/4-oyin.
 |---|---|---|---|
 | «Nima boʻlyapti» jumlasi | `normal_holat` | 319 | 319 |
 | «Oʻsish» savoli (qisqa koʻnikma) | `normal_holat`, muhitsiz | 231 | 231 |
-| «Bugun sinab koʻring» jumlasi | `mashgulotlar` | 160 | 160 |
+| «Bugun sinab koʻring» jumlasi | `mashgulotlar` | 169 | 169 |
 | «Xavotir olmang» jumlasi | `afsonalar` | 33 | 33 |
 | Savol: yorliq, holat, javob, nima qilay, sinonimlar | `muammolar` | 48 ta, har biri 5 maydon | 48 x 5 |
 | «Oʻsish» natija matnlari | `svetofor` | 80 karta x 3 | 80 x 3 |

@@ -9,10 +9,11 @@
 
 - 4–8 yosh uchun 25 ta yangi karta va 85 ta yangi ko'nikma.
 - 160 ta o'yin va mashg'ulot (74 tasi yangi), shu jumladan 18 ta o'zbek milliy o'yin va an'ana (12 tasi yangi, xavfsizlik izohi bilan).
+- 2026-12-14: kunlik o'yinlar tadqiqotidan (`docs/tadqiqot/reports/`, 5.1-bo'lim) 0–3 oylik 9 ta o'yin qo'shildi (egasi tasdig'i bilan): `t_kokrak`, `t_ikki_tomon`, `t_akaopa`, `t_soya`, `t_erkin`, `q_silash`, `a_kuzat`, `q_qoshiq`, `q_erkalama` (milliy). Manbalar S120–S126. Endi 169 ta o'yin va mashg'ulot, 19 tasi milliy. Kartalar o'zgarmadi: yangi o'yinlar faqat «O'yin» bo'limida chiqadi.
 - 41 ta metod: mashhur kitoblar, pediatrlar va dalillangan ota-ona dasturlari, har biri A/B/C dalil darajasi bilan.
 - 48 ta muammo (23 tasi yangi) va 33 ta afsona (18 tasi yangi).
 - O'zbekiston davlat talablari (2018) bo'yicha bog'cha dasturi maqsadlari — kartada alohida bo'lim.
-- 119 ta manba (S01–S119); ilmiy maqolalar DOI havolasi bilan.
+- 126 ta manba (S01–S126); ilmiy maqolalar DOI havolasi bilan.
 - `Dalillar_sharhi_v0.3.md` — har bir bo'lim qaysi dalilga tayanishi, bahsli joylar va mutaxassis tekshiradigan joylar.
 
 ## Tuzilma
@@ -22,12 +23,12 @@
 | `karta_shablon.schema.json` | Har bir karta mos kelishi kerak bo'lgan JSON sxema (v0.3) |
 | `kartalar/<oy>oy_<qita>.json` | Bitta karta, masalan `72oy_aql.json` (6 yosh, aql) |
 | `kartalar/kartalar_hammasi.json` | 80 ta kartaning hammasi bitta faylda |
-| `kartalar/kutubxona/mashgulotlar.json` | 160 ta o'yin va mashg'ulot: yosh oralig'i, qit'alar, qadamlar, xavfsizlik |
+| `kartalar/kutubxona/mashgulotlar.json` | 169 ta o'yin va mashg'ulot: yosh oralig'i, qit'alar, qadamlar, xavfsizlik |
 | `kartalar/kutubxona/metodlar.json` | 41 ta metod: g'oya, qadamlar, dalil darajasi va izohi, ehtiyot |
 | `kartalar/kutubxona/muammolar.json` | 48 ta muammo: izoh va «qachon shifokorga» |
 | `kartalar/kutubxona/afsonalar.json` | 33 ta afsona va dalil |
 | `kartalar/kutubxona/ozbekiston_dasturi.json` | Davlat talablari (2018): 3–4, 4–5, 5–6, 6–7 yosh guruhlari |
-| `kartalar/kutubxona/manbalar.json` | 119 ta manba: havola, foydalanish sharti, holat |
+| `kartalar/kutubxona/manbalar.json` | 126 ta manba: havola, foydalanish sharti, holat |
 | `Bola_rivojlanishi_bilim_bazasi_0-8.xlsx` | Hammasi jadval ko'rinishida (oflayn nusxa) |
 | `Dalillar_sharhi_v0.3.md` | Dalillar sharhi |
 

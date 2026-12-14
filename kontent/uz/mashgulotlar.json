@@ -706,6 +706,49 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: m_ichimlik",
       "matn": "Chanqaganda suv, ovqatda sut bering; gazli va shirin ichimliklarni uyda saqlamang.",
       "rasm": "suv"
+    },
+    "t_kokrak": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_kokrak",
+      "matn": "Yarim suyanib yoting, chaqaloqni koʻkragingizga yuzma-yuz yotqizib gaplashing."
+    },
+    "t_ikki_tomon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_ikki_tomon",
+      "matn": "Shaqildoqni bir tomonda koʻrsating, sekin ikkinchi tomonga olib boring.",
+      "rasm": "shiqildoq"
+    },
+    "t_akaopa": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_akaopa",
+      "matn": "Chaqaloq qorni bilan yotadi, akasi yoki opasi yuzma-yuz qoʻshiq aytadi."
+    },
+    "t_soya": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_soya",
+      "matn": "Hovlida toʻliq soyada chalqancha va qorin bilan yotishni almashtiring.",
+      "rasm": "gul"
+    },
+    "t_erkin": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_erkin",
+      "matn": "Yoʻrgakni yeching: chaqaloq polda chalqancha yotib, qoʻl-oyogʻini erkin qimirlatsin.",
+      "rasm": "adyol"
+    },
+    "q_silash": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_silash",
+      "matn": "Tinch paytda qoʻl-oyogʻi va orqasini sekin silang, xirgoyi qiling.",
+      "rasm": "yurak"
+    },
+    "a_kuzat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kuzat",
+      "matn": "Rangli piyolani koʻrsating, qaraguncha kuting, sekin u yondan bu yonga olib boring.",
+      "rasm": "piyola"
+    },
+    "q_qoshiq": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_qoshiq",
+      "matn": "Yuzma-yuz, tabassum bilan shoʻx qoʻshiq ayting, qatorlar orasida javob kuting.",
+      "rasm": "musiqa"
+    },
+    "q_erkalama": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_erkalama",
+      "matn": "Erkalama qoʻshiqchasini ohang bilan ayting, shu ritmda qoʻllarini yumshoq harakatlantiring.",
+      "rasm": "musiqa"
     }
   }
 }
