@@ -311,6 +311,11 @@
   "m_ism_raqam-2",
   "m_ism_raqam-3"
  ],
+ "q_dim_dim": [
+  "q_dim_dim-1",
+  "q_dim_dim-2",
+  "q_dim_dim-3"
+ ],
  "q_jilmay": [
   "q_jilmay-1",
   "q_jilmay-2",

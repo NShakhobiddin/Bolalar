@@ -1723,3 +1723,127 @@ def a_vaqt_3():
     return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + soat_ + belgilar
                  + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong')
                  + chaqna(s, [(X + R + 12, Y - 30, 0.6), (X - R - 10, Y - 34, 0.6)], 60, 78))
+
+
+# ---------------- q_dim_dim: Dim-dim ----------------
+# Hamma qatorda turadi: chapda boshlovchi — ona, keyin ota, opasi (qiz) va bola. Jim turish — ogʻiz qisilgan
+# («mmm» qatlami); kulgan oʻyindan chiqadi: bir chetga oʻtib, xira tortadi.
+
+DD_X = {'ona': 50, 'ota': 132, 'qiz': 208, 'bola': 280}
+
+
+def _dd_odamlar(s):
+    ona = Ona(s, DD_X['ona'], k=0.86, holat='tik')
+    ota = Ota(s, DD_X['ota'], k=0.84)
+    qiz = _ortoq(s, DD_X['qiz'], k=1.0)
+    bola = _bola(s, DD_X['bola'], k=1.0)
+    return ona, ota, qiz, bola
+
+
+def _jim_belgi():
+    """Pufak uchun: «jim» — yuzcha, ogʻzi oldida tik barmoq."""
+    return (f'<circle r="13" fill="{TERI}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<circle cx="-4.5" cy="-3" r="1.6" fill="{SIYOH}"/><circle cx="4.5" cy="-3" r="1.6" fill="{SIYOH}"/>'
+            f'<path d="M-5 6 H5" stroke="{SIYOH}" stroke-width="2" stroke-linecap="round"/>'
+            f'<rect x="-2.6" y="-1" width="5.2" height="16" rx="2.6" fill="{TERI}" stroke="{SIYOH}" stroke-width="1.8"/>')
+
+
+def _kulgili_yuz(s, ona, a, b, tur='til'):
+    """Boshlovchi kulgili yuz qiladi: tur 'til' — til chiqarib, qoshlar baland, kaftlar quloq yonida silkinadi;
+    'o' — ogʻiz «o», bosh u yoq-bu yoqqa."""
+    ona.qatlam('qosh_baland', (a, b), kalit=False).qatlam('ogiz_til' if tur == 'til' else 'ogiz_o', (a, b), kalit=False)
+    ona.bosh(0, {0: 0, a: 0, a + 3: 8, a + 7: -8, a + 11: 8, a + 15: -8, a + 19: 8, min(a + 23, b): 0, 100: 0})
+    qx, qy = ona.yuz_sahnada('koz')
+    for yon, z in (('ch', -1), ('ong', 1)):
+        p1 = (qx + z * 30, qy - 2)
+        p2 = (qx + z * 32, qy - 12)
+        yol = {0: 'dam', a - 3: 'dam', 100: 'dam'}
+        t, i = a, 0
+        while t < b - 3:
+            yol[t] = p1 if i % 2 == 0 else p2
+            t += 3.5
+            i += 1
+        yol[b] = 'dam'
+        ona.qol(yon, 'dam', {k: (v if isinstance(v, str) else _koz_ostida(ona, yon, v)) for k, v in yol.items()}, tomon='tashqi')
+    return ona
+
+
+def _chiqish(s, a, b, dx=0, dy=8, xira=0.35):
+    """Oʻyindan chiqish: a..b da biroz siljib, xira tortadi (oxirigacha shunday qoladi)."""
+    f = lambda t, o: f'transform:translate({t * dx:.1f}px,{t * dy:.1f}px);opacity:{o}'
+    return s.harakat(f(1, xira), {0: f(0, 1), a: f(0, 1), b: f(1, xira), 100: f(1, xira)})
+
+
+@sahna('q_dim_dim', 1)
+def q_dim_dim_1():
+    """Hamma jim: ona (boshlovchi) barmogʻini labiga qoʻyib «jim» ishorasini qiladi (pufakda ham). Keyin hammaning
+    ogʻzi qisilgan, kulmay turishadi; bir-biriga qarab qoʻyishadi. Bola bir lahza kulib yuborishiga oz qoladi —
+    koʻzlari kuladi, lekin labini qisib chidaydi."""
+    s = Sahna(12)
+    ona, ota, qiz, bola = _dd_odamlar(s)
+    lab = ona.yuz_sahnada('ogiz')
+    ona.qol('ong', 'dam', {0: 'dam', 2: _koz_ostida(ona, 'ong', (lab[0] + 1, lab[1] + 2)), 18: _koz_ostida(ona, 'ong', (lab[0] + 1, lab[1] + 2)),
+                           24: 'dam', 100: 'dam'})
+    ona.qara(6, 2).qatlam('ogiz_mmm', (0, 99.98))
+    for odam, q in ((ota, (-6, 2)), (qiz, (-6, 1)), (bola, (-7, 1))):
+        odam.qatlam('ogiz_mmm', (16, 99.98))
+    ota.qara(-6, 2, yol={0: (-6, 2), 40: (-6, 2), 44: (6, 2), 60: (6, 2), 64: (-6, 2), 100: (-6, 2)}).qatlam('qosh_baland', (20, 99.98))
+    qiz.qara(-6, 1, yol={0: (-6, 1), 30: (-6, 1), 34: (6, 1), 52: (6, 1), 56: (-6, 1), 100: (-6, 1)})
+    bola.qara(-7, 1, yol={0: (-7, 1), 46: (-7, 1), 50: (-3, 0), 70: (-3, 0), 74: (-7, 1), 100: (-7, 1)})
+    bola.kul(50, 68, kalit=False).bosh(0, {0: 0, 50: 0, 52: 3, 54: -3, 56: 3, 58: -3, 60: 3, 62: -3, 66: 0, 100: 0})
+    return s.svg(soya(DD_X['ona'], 40) + soya(DD_X['ota'], 40) + soya(DD_X['qiz'], 32) + soya(DD_X['bola'], 32)
+                 + ona.chiz() + ota.chiz() + qiz.chiz() + bola.chiz()
+                 + pufak(100, 40, 48, 46, dum=(-22, 34), ich=_jim_belgi(), style=s.mayin((2, 24), kalit=False)))
+
+
+@sahna('q_dim_dim', 2)
+def q_dim_dim_2():
+    """Boshlovchi kulgili yuz qiladi: tilini chiqaradi, qoshlarini koʻtaradi, kaftlarini quloq yonida silkitadi,
+    boshini u yoq-bu yoqqa tebratadi. Birinchi boʻlib ota kulib yuboradi — u oʻyindan chiqadi: bir chetga
+    oʻtib, xira tortadi. Qiz va bola labini qisib chidab turibdi."""
+    s = Sahna(13)
+    ona, ota, qiz, bola = _dd_odamlar(s)
+    _kulgili_yuz(s, ona, 6, 44)
+    ona.qara(6, 2).kul(56, 99, kalit=True)
+    ota.qara(-6, 2).qatlam('ogiz_mmm', (0, 40)).kul(40, 99.98).qatlam('ogiz_ochiq', (40, 99.98)).qatlam('qosh_baland', (40, 60), kalit=False)
+    ota.bosh(0, {0: 0, 40: 0, 43: -6, 46: 4, 49: -6, 52: 4, 56: 0, 100: 0})
+    ota.qol('ch', 'dam', {0: 'dam', 40: 'dam', 45: _koz_ostida(ota, 'ch', (DD_X['ota'] - 10, YER - 54)), 60: _koz_ostida(ota, 'ch', (DD_X['ota'] - 10, YER - 54)), 66: 'dam', 100: 'dam'})
+    ota.qol('ong', 'dam', {0: 'dam', 40: 'dam', 45: _koz_ostida(ota, 'ong', (DD_X['ota'] + 10, YER - 50)), 60: _koz_ostida(ota, 'ong', (DD_X['ota'] + 10, YER - 50)), 66: 'dam', 100: 'dam'})
+    for odam, q in ((qiz, (-6, 1)), (bola, (-7, 1))):
+        odam.qara(*q).qatlam('ogiz_mmm', (0, 99.98))
+    qiz.qatlam('qosh_baland', (20, 44), kalit=False)
+    bola.qis(30, 70)
+    chiq = _chiqish(s, 60, 72, dx=0, dy=-6)
+    kulgi = ''.join(f'<g {s.pop(42 + i * 3, 60)}>{uchqun(DD_X["ota"] + dx, YER - 150 + dy, 0.6)}</g>' for i, (dx, dy) in enumerate(((-30, 6), (28, -2))))
+    return s.svg(soya(DD_X['ona'], 40) + f'<g {chiq}>{soya(DD_X["ota"], 40) + ota.chiz()}</g>' + soya(DD_X['qiz'], 32) + soya(DD_X['bola'], 32)
+                 + ona.chiz() + qiz.chiz() + bola.chiz() + kulgi)
+
+
+@sahna('q_dim_dim', 3)
+def q_dim_dim_3():
+    """Ota allaqachon chiqqan (xira). Boshlovchi yana kulgili yuz qiladi (ogʻzi «o», boshi tebranadi). Qiz kulib
+    yuboradi — u ham chiqadi. Bola oxirigacha chidadi — u gʻolib: boshi ustida yulduz, hamma chapak chaladi,
+    bola endi kulib sakraydi."""
+    s = Sahna(14)
+    ona, ota, qiz, bola = _dd_odamlar(s)
+    _kulgili_yuz(s, ona, 4, 34, tur='o')
+    ona.qara(6, 2).kul(56, 99, kalit=True)
+    qiz.qara(-6, 1).qatlam('ogiz_mmm', (0, 36)).kul(36, 99.98).qatlam('ogiz_ochiq', (36, 52), kalit=False)
+    qiz.bosh(0, {0: 0, 36: 0, 39: -6, 42: 4, 45: -6, 48: 0, 100: 0})
+    bola.qara(-7, 1, yol={0: (-7, 1), 60: (-7, 1), 64: (-4, 4), 100: (-4, 4)}).qatlam('ogiz_mmm', (0, 60)).kul(62, 99.98)
+    bola.qatlam('ogiz_ochiq', (62, 99.98))
+    ota.qara(6, 2).kul(0, 99.98)
+    _chapaklar(ona, [(64, 92, 5)], y=-84, keng=18, kalit='dam')
+    _chapaklar(ota, [(64, 92, 5)], y=-84, keng=18, kalit='dam')
+    _chapaklar(qiz, [(66, 92, 4)], y=-62, keng=14, kalit='dam')
+    bola.qol('ch', 'dam', {0: 'dam', 62: 'dam', 66: (-26, -120), 96: (-26, -120), 100: 'dam'})
+    bola.qol('ong', 'dam', {0: 'dam', 62: 'dam', 66: (26, -120), 96: (26, -120), 100: 'dam'})
+    sakra = s.sakra(70, 80, 90, dy=-10)
+    chiq = _chiqish(s, 52, 62, dx=0, dy=-4)
+    ota_xira = 'style="opacity:0.35;transform:translate(0px,-6px)"'
+    tepa = bola.sahnaga(0, -170)
+    return s.svg(soya(DD_X['ona'], 40) + f'<g {ota_xira}>{soya(DD_X["ota"], 40) + ota.chiz()}</g>'
+                 + f'<g {chiq}>{soya(DD_X["qiz"], 32) + qiz.chiz()}</g>' + soya(DD_X['bola'], 32)
+                 + ona.chiz() + f'<g {sakra}>{bola.chiz()}</g>'
+                 + f'<g {s.pop(64, 99.98)}><g transform="translate({tepa[0]} {tepa[1]})">{_yulduz(1.4)}</g></g>'
+                 + chaqna(s, [(tepa[0] - 26, tepa[1] + 10, 0.7), (tepa[0] + 26, tepa[1] + 8, 0.7)], 66, 86))
