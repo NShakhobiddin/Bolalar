@@ -2995,3 +2995,195 @@ def j_rolli_reja_3():
                  + pufak(150, 42, 84, 50, dum=(-50, 44), ich=ich, style=s.mayin((2, 30)))
                  + chaqna(s, [(118, 186, 0.8), (226, 196, 0.7)], 78, 96)
                  + yurak(250, 74, 0.9, s.suz(78, 96, dy=-16, kalit=False)))
+
+
+# ---------------- j_bekinmachoq ----------------
+# Xona: deraza, uzun parda (xavfsiz bekinish joyi), kreslo. Muzlatkich, sandiq, mashina yukxonasi —
+# faqat taqiq belgisi bilan (xavfsizlik maydoni), ularga bekinish chizilmaydi.
+
+BM_PARDA = (12, 100, 28, YER - 16)              # parda: x0, x1, tepa, past (oyoqlar koʻrinib turadi)
+
+
+def _parda(x0, x1, y0, y1, rang=JAMIYAT_FON, style=''):
+    """Polgacha tushgan parda: tepada sim va halqalar, burmalar, pastki cheti toʻlqinli."""
+    n_ = 5
+    w = (x1 - x0) / n_
+    past = ''.join(f' Q{x1 - w * (i + 0.5):.1f} {y1 + 5} {x1 - w * (i + 1):.1f} {y1}' for i in range(n_))
+    d = f'M{x0} {y0} H{x1} L{x1 + 2} {y1}{past} L{x0} {y0} Z'
+    burma = ''.join(f'<path d="M{x0 + w * i:.1f} {y0 + 6} Q{x0 + w * i - 3:.1f} {(y0 + y1) / 2:.1f} {x0 + w * i + 1:.1f} {y1 - 2}" fill="none" '
+                    f'stroke="{SIYOH}" stroke-width="1.8" stroke-linecap="round" opacity="0.25"/>' for i in range(1, n_))
+    halqa = ''.join(f'<circle cx="{x0 + 5 + (x1 - x0 - 10) * i / 4:.1f}" cy="{y0}" r="3.2" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.6"/>' for i in range(5))
+    return (f'<g {style}><path d="{d}" fill="{rang}" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>{burma}</g>'
+            f'<path d="M{x0 - 8} {y0 - 3} H{x1 + 12}" stroke="{SIYOH}" stroke-width="4.4" stroke-linecap="round"/>{halqa}')
+
+
+def _sanoq_pufak(s, x, y, vaqtlar, kalit_son=10, dum=(16, 26), kalit=True):
+    """Sanash pufagi: vaqtlar [(son, a, b)] — har son oʻz oraligʻida koʻrinadi."""
+    ich = ''.join(f'<g {s.korin((a, b), kalit=(son == kalit_son))}>{_raqam(son, 0, 0, h=18, eni=3)}</g>' for son, a, b in vaqtlar)
+    return pufak(x, y, 50, 42, dum=dum, ich=ich, style=s.mayin((vaqtlar[0][1] - 2, vaqtlar[-1][2] + 2), kalit=kalit))
+
+
+def _yuz_kaft(yon, k=1.0):
+    """Koʻzni yopgan kaft (old tomondan): toʻrt barmoq yuqoriga, bosh barmoq ichkariga; (0, 0) — kaft oʻrtasi."""
+    z = -1 if yon == 'ch' else 1
+    barmoq = ''.join(f'<rect x="{x - 2.4:.1f}" y="{-17 + abs(x + 1.5 * z) * 0.35:.1f}" width="4.8" height="14" rx="2.4" fill="{TERI}" stroke="{SIYOH}" stroke-width="1.6"/>'
+                     for x in (-6, -2, 2, 6))
+    return (f'<g transform="scale({k}) rotate({-12 * z})">{barmoq}'
+            f'<rect x="-8.6" y="-7" width="17.2" height="15" rx="6" fill="{TERI}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<path d="M{-7 * z} -5 H{-5 * z}" stroke="{TERI}" stroke-width="3"/>'
+            f'<path d="M{8 * z} 1 Q{12 * z} -1 {11 * z} -6" fill="{TERI}" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/></g>')
+
+
+def _koz_yopadi(odam, a=0, b=100):
+    """Ikki kaft bilan koʻzini yopadi (koʻzlar yumuq). Qaytaradi: kaftlar SVG (qoʻllardan keyin chiziladi)."""
+    kaft = ''
+    for yon in ('ch', 'ong'):
+        kx, ky = odam.yuz_nuqta('koz_' + yon)
+        z = -1 if yon == 'ch' else 1
+        odam.qol(yon, (kx + 6 * z, ky + 12), tomon='tashqi')
+        kaft += odam.kaftda(yon, _yuz_kaft(yon, odam.k * 1.05), siljish=(-5 * z, -9))
+    odam.qatlam('koz_yumuq', (a, b))
+    return kaft
+
+
+@sahna('j_bekinmachoq', 1)
+def j_bekinmachoq_1():
+    """Ona izlovchi: kaftlari bilan koʻzini yopib, ovoz chiqarib 10 gacha sanaydi (pufakda sonlar birin-ketin).
+    Bola sekin, oyoq uchida «tss» deb pardaga boradi va parda ortiga bekinadi — pastdan oyoqchalari koʻrinib
+    turadi; bir marta parda chetidan moʻralab qaraydi."""
+    s = Sahna(14)
+    OX, BX = 254, 192
+    ona = Ona(s, OX, k=0.95, holat='tik').kul(0, 99, kalit=False).gapir(4, 94, qadam=4.5)
+    kaftlar = _koz_yopadi(ona)
+    x0, x1, y0, y1 = BM_PARDA
+    YASH, MORA = 52, 110                                    # bola: parda ortida, moʻralaganda
+    bola = _bola(s, BX).kul(0, 99).qara(4, 0)
+    tashqi = _yur_yol(s, bola, [(6, 40, 0, YASH - BX), (56, 60, YASH - BX, MORA - BX), (74, 78, MORA - BX, YASH - BX)],
+                      kalit=(MORA - BX, 0), qadam_px=14)
+    lab = bola.yuz_nuqta('ogiz')
+    bola.qol('ong', (lab[0] + 3, lab[1] + 12), tomon='past')
+    shh = bola.kaftda('ong', _barmoqlar(1, 0.95), siljish=(0, -6))
+    qaytish = s.harakat(O(1), {0: O(0), 3: O(1), 95: O(1), 98: O(0), 100: O(0)}, ease='linear')
+    sonlar = [(i + 1, 4 + 9 * i, 4 + 9 * (i + 1)) for i in range(10)]
+    return s.svg(deraza(150, 132, eni=64, boyi=86)
+                 + f'<g {qaytish}><g {tashqi}>{soya(BX, 22)}{bola.chiz()}{shh}</g></g>'
+                 + _parda(x0, x1, y0, y1) + soya(OX, 34) + ona.chiz(qolsiz=('ch', 'ong')) + ona.qol_svg('ch') + ona.qol_svg('ong') + kaftlar
+                 + _sanoq_pufak(s, 190, 52, sonlar, dum=(30, 18)))
+
+
+def _kreslo(x, rang=QALB):
+    """Yumshoq kreslo (oldidan): suyanchigʻi baland — ortiga bekinish mumkin. (x) — oʻrtasi."""
+    sw = KONTUR
+    return (f'<path d="M{x - 40} {YER} v-8 M{x + 40} {YER} v-8" stroke="{SIYOH}" stroke-width="5" stroke-linecap="round"/>'
+            f'<rect x="{x - 44}" y="176" width="88" height="66" rx="16" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw}"/>'
+            f'<path d="M{x - 30} 188 Q{x} 182 {x + 30} 188" fill="none" stroke="{SIYOH}" stroke-width="1.8" opacity="0.25"/>'
+            f'<rect x="{x - 40}" y="222" width="80" height="26" rx="9" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw}"/>'
+            + ''.join(f'<rect x="{x + z * 46 - 10}" y="200" width="20" height="56" rx="9" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw}"/>' for z in (-1, 1)))
+
+
+@sahna('j_bekinmachoq', 2)
+def j_bekinmachoq_2():
+    """Topildi! Ona pardani ochadi — bola quvonib sakraydi, ikkalasi kuladi. Endi topilgan bola izlovchi
+    (almashish belgisi): bola koʻzini yopib sanaydi, ona esa sekin borib kreslo ortiga bekinadi — boshi
+    koʻrinib turadi."""
+    s = Sahna(15)
+    x0, x1, y0, y1 = BM_PARDA
+    OX, KX, BX = 134, 270, 72
+    # parda: 8..16 da chapga yigʻiladi (ona uni bolaning boshidan yuqorida ushlaydi)
+    FOLD = 0.45
+    parda_st = s.harakat(T(f'scale({FOLD},1)'), {0: T('none'), 8: T('none'), 16: T(f'scale({FOLD},1)'), 96: T(f'scale({FOLD},1)'), 99.5: T('none'), 100: T('none')},
+                         nuqta=(x0, y0))
+    # ona (tik): pardani tortadi, keyin kreslo ortiga yuradi va choʻkadi; 68 da tizzadagi ona bilan almashadi
+    ona = Ona(s, OX, k=0.95, holat='tik').kul(0, 99).gapir(18, 30, qadam=4, kalit=False)
+    ona.qara(-8, 2, yol={0: (-8, 2), 40: (-8, 2), 46: (8, 0), 66: (8, 0), 70: (-8, 2), 100: (-8, 2)})
+    chet = (x1 - 1, 96)
+    yigil = (x0 + (x1 - x0) * FOLD, 88)
+    _qol_yoli(ona, 'ch', ona.sahnaga(*ona.kaft_dam('ch')), {0: ona.sahnaga(*ona.kaft_dam('ch')), 4: chet, 8: chet, 16: yigil, 22: yigil, 30: ona.sahnaga(*ona.kaft_dam('ch')), 100: ona.sahnaga(*ona.kaft_dam('ch'))},
+              tomon='tashqi')
+    yur = {0: (0, 0), 48: (0, 0), 66: (KX - OX, 0), 70: (KX - OX, 58 * 0.95), 100: (KX - OX, 58 * 0.95)}
+    for i in range(6):
+        t_ = 48 + 3 * i + 1.5
+        yur[t_] = ((KX - OX) * (t_ - 48) / 18, -3)
+    ona_tik = (f'<clipPath id="bm_pol"><rect x="0" y="0" width="{ENI}" height="{YER}"/></clipPath>'
+               f'<g clip-path="url(#bm_pol)"><g {s.korin((0, 70), (99.9, 100))}><g {s.sur((0, 0), yur, ease="linear")}>{ona.chiz()}</g></g></g>')
+    ona2 = Ona(s, KX, k=0.95).kul(0, 99).qara(-9, 0).qis(80)
+    ona_tiz = (f'<clipPath id="bm_kreslo"><rect x="0" y="0" width="{ENI}" height="238"/></clipPath>'
+               f'<g clip-path="url(#bm_kreslo)"><g {s.korin((70, 99.9), kalit=False)}>{ona2.chiz()}</g></g>')
+    # qoʻllari kreslo ortida, faqat barmoqlari suyanchiq chetida koʻrinadi
+    barmoq = lambda x: ''.join(f'<rect x="{x + d - 2.3:.1f}" y="171" width="4.6" height="10" rx="2.3" fill="{TERI}" stroke="{SIYOH}" stroke-width="1.5"/>'
+                               for d in (-6, -2, 2, 6))
+    ona_tiz_qol = f'<g {s.korin((70, 99.9), kalit=False)}>{barmoq(KX - 24)}{barmoq(KX + 24)}</g>'
+    # bola: parda ortida -> topildi (sakrab, qoʻllar tepada) -> koʻzini yopib sanaydi
+    bola = _bola(s, BX).qara(6, 0).kul(16, 40, kalit=True).qatlam('ogiz_ochiq', (16, 34)).qatlam('koz_yumuq', (44, 96), kalit=False)
+    bola.gapir(48, 94, qadam=4.8, kalit=False)
+    kaft_ish = s.korin((44, 96), kalit=False)
+    yol = {}
+    for yon, tepa in (('ch', (-18, -133)), ('ong', (24, -131))):
+        kx, ky = bola.yuz_nuqta('koz_' + yon)
+        z = -1 if yon == 'ch' else 1
+        koz = (kx + 6 * z, ky + 12)
+        bola.qol(yon, tepa, {0: 'dam', 15: 'dam', 19: tepa, 34: tepa, 38: 'dam', 40: 'dam', 44: koz, 96: koz, 99: 'dam', 100: 'dam'}, tomon='tashqi')
+        yol[yon] = bola.kaftda(yon, f'<g {kaft_ish}>{_yuz_kaft(yon, bola.k * 1.05)}</g>', siljish=(-5 * z, -9))
+    sakra = s.sakra(20, 30, dy=-8, kalit=True)
+    sonlar = [(i + 1, 48 + 9.6 * i, 48 + 9.6 * (i + 1)) for i in range(5)]
+    almash = f'<g transform="translate(196 46)"><g {s.pop(38, 60)}>{_almash_belgi(0.9)}</g></g>'
+    return s.svg(deraza(150, 132, eni=64, boyi=86)
+                 + soya(BX, 22) + f'<g {sakra}>{bola.chiz()}{yol["ch"]}{yol["ong"]}</g>'
+                 + _parda(x0, x1, y0, y1, style=parda_st)
+                 + ona_tiz + f'<g {s.korin((0, 68), kalit=True)}><g {s.sur((0, 0), {k_: (v[0], 0) for k_, v in yur.items()}, ease="linear")}>{soya(OX, 34)}</g></g>'
+                 + ona_tik + _kreslo(KX) + ona_tiz_qol
+                 + almash + _sanoq_pufak(s, 122, 78, sonlar, kalit_son=0, dum=(-30, 44), kalit=False)
+                 + chaqna(s, [(106, 128, 0.9), (34, 118, 0.7)], 18, 34, kalit=True))
+
+
+def _muzlatkich_b():
+    """Belgi: muzlatkich (ikki eshikli, tutqichli)."""
+    return (f'<rect x="-8" y="-13" width="16" height="26" rx="3" fill="{AQL_FON}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<path d="M-8 -3 H8 M4.5 -10 V-6 M4.5 0 V6" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/>')
+
+
+def _sandiq_b():
+    """Belgi: sandiq (gumbaz qopqoqli, temir tasmali, qulfli)."""
+    return (f'<path d="M-13 -2 V11 H13 V-2 Z" fill="{TANA}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<path d="M-13 -2 Q-13 -12 0 -12 Q13 -12 13 -2 Z" fill="{TANA}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<path d="M-7 -11 V11 M7 -11 V11" stroke="{KULRANG}" stroke-width="2.2"/>'
+            f'<rect x="-2.6" y="-3" width="5.2" height="6" rx="1" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.2"/>')
+
+
+def _yukxona_b():
+    """Belgi: mashina (yondan), orqadagi yukxona qopqogʻi ochiq."""
+    return (f'<path d="M-9 -12 L-15 -21" stroke="{SIYOH}" stroke-width="3" stroke-linecap="round"/>'
+            f'<path d="M-15 4 V-4 Q-14 -8 -9 -9 L-6 -9 L-1 -15 H8 L13 -8 Q15 -7 15 -3 V4 Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<path d="M0.5 -13 H7 L10 -9 H0.5 Z" fill="{AQL_FON}" stroke="{SIYOH}" stroke-width="1.2" stroke-linejoin="round"/>'
+            + ''.join(f'<circle cx="{x}" cy="5" r="3.6" fill="{SIYOH}"/><circle cx="{x}" cy="5" r="1.4" fill="{KULRANG}"/>' for x in (-8, 8)))
+
+
+@sahna('j_bekinmachoq', 3)
+def j_bekinmachoq_3():
+    """Xavfsiz joylarni oldindan kelishib oling: ona parda va kreslo ortini koʻrsatadi — ularda yashil belgi
+    («mumkin»). Keyin pufakda muzlatkich, sandiq va mashina yukxonasi — har birida taqiq belgisi (qizil doira
+    va chiziq: «mumkin emas»); ona «yoʻq» deb bosh chayqaydi, bola tushunib bosh irgʻaydi."""
+    s = Sahna(14)
+    x0, x1, y0, y1 = BM_PARDA
+    OX, BX, KX = 146, 206, 272
+    ona = Ona(s, OX, k=1.0).kul(0, 99).gapir(8, 16, qadam=4, kalit=False).gapir(50, 70, qadam=4.5, kalit=False)
+    ona.qara(-8, 0, yol={0: (4, 2), 6: (-9, -1), 24: (-9, -1), 28: (9, 0), 46: (9, 0), 50: (6, -6), 100: (6, -6)})
+    dam_ch, dam_ong = ona.sahnaga(*ona.kaft_dam('ch')), ona.sahnaga(*ona.kaft_dam('ong'))
+    PARDA_K = (74, 140)
+    _qol_yoli(ona, 'ch', dam_ch, {0: dam_ch, 6: dam_ch, 12: PARDA_K, 24: PARDA_K, 30: dam_ch, 100: dam_ch}, tomon='tashqi')
+    ona_barmoq = ona.kaftda('ch', f'<g {s.korin((11, 25), kalit=False)}>{_barmoqlar(1, 1.0)}</g>', siljish=(0, -6))
+    ona.bosh(0, {0: 0, 72: 0, 74: -6, 77: 6, 80: -6, 83: 6, 86: 0, 100: 0})
+    bola = _bola(s, BX).qis(20, 60).kul(86, 99, kalit=True).gapir(32, 42, qadam=4, kalit=False)
+    # kreslo ortini bola oʻzi koʻrsatadi
+    bdam = bola.sahnaga(*bola.kaft_dam('ong'))
+    _qol_yoli(bola, 'ong', bdam, {0: bdam, 26: bdam, 32: (250, 168), 46: (250, 168), 52: bdam, 100: bdam}, tomon='past')
+    bola_barmoq = bola.kaftda('ong', f'<g {s.korin((31, 47), kalit=False)}>{_barmoqlar(1, 0.9)}</g>', siljish=(0, -6))
+    bola.qara(-8, 0, yol={0: (-6, 0), 8: (-10, -2), 26: (-10, -2), 30: (10, 0), 46: (10, 0), 50: (-4, -7), 84: (-4, -7), 88: (-6, 0), 100: (-6, 0)})
+    bola.bosh(0, {0: 0, 86: 0, 88.5: 6, 91: 0, 93.5: 6, 96: 0, 100: 0})
+    tasdiq = ''.join(f'<g transform="translate({x} {y})"><g {s.pop(t_, 97)}>{_belgi_tasdiq(1.3)}</g></g>'
+                     for x, y, t_ in ((56, 92, 13), (KX, 156, 33)))
+    lav = lambda ich, t_: f'<g {s.pop(t_, 97)}>{_lavha(_taqiqli(ich, 0.38), w=40, h=40)}</g>'
+    ich = _gap(lav(_muzlatkich_b(), 52), lav(_sandiq_b(), 60), lav(_yukxona_b(), 68), oraliq=46)
+    return s.svg(deraza(150, 132, eni=64, boyi=86) + _parda(x0, x1, y0, y1) + _kreslo(KX)
+                 + soya(OX, 50) + ona.chiz() + ona_barmoq + soya(BX, 22) + bola.chiz() + bola_barmoq + tasdiq
+                 + pufak(166, 42, 150, 54, dum=(-26, 54), ich=ich, style=s.mayin((48, 97))))
