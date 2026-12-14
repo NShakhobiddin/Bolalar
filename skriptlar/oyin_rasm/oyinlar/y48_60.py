@@ -12,7 +12,7 @@ from ..royxat import sahna
 from .y12_24 import _strelka, _sorov_belgi, _nigoh, _chizish, _mum
 from .y24_36 import _yetkaz, _gap, _olma, _quyosh, _plyus, _sabzi, _mushuk_belgi
 from .y36_48 import (QC_STOL, _qc_odamlar, _qc_stol, _bola_yuz, _ota_yuz, _buvi_yuz, _surat, _barmoqlar, _lavha, _belgi_tasdiq, _almash_belgi,
-                     _qol_yoli, _koz_ostida, _yulduz, _RAQAM_YOL, _raqam, _tanga, _siyrak, _mini_odamcha, _choynak)
+                     _qol_yoli, _koz_ostida, _yulduz, _RAQAM_YOL, _raqam, _tanga, _siyrak, _mini_odamcha, _choynak, _tezlik)
 
 BK = 1.0                      # 4–5 yoshli bola (Ogil) oʻlchami
 
@@ -873,3 +873,133 @@ def a_topishmoq_3():
     return s.svg(soya(TP_OX, 52) + ona.chiz() + soya(TP_BX, 26) + bola.chiz() + puf + almash
                  + kutish(s, 140, 108, 32, 48)
                  + _qarsak(s, bola, _chapak_vaqt(60, 82, 3)) + chaqna(s, [(204, 104, 0.6), (274, 100, 0.6)], 84, 98))
+
+
+
+# ---------------- a_tez_aytish: Tez aytish ----------------
+# Tezlik belgisi: shilliqqurt (sekin) va quyon (tez). Boʻgʻinlar — nuqtalar: sekin aytilganda siyrak, tezda zich.
+
+def _shilliqqurt(k=1.0):
+    """Shilliqqurt (oʻngga sudralyapti): (0, 0) — tanasi ostining oʻrtasi."""
+    return (f'<g transform="scale({k})">'
+            f'<path d="M-16 0 H10 Q16 0 16 -6 L15 -12 Q14 -15 12 -12 L11 -6 Q8 -3 4 -3 H-16 Z" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="M12 -12 L10 -19 M15 -12 L17 -19" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/>'
+            f'<circle cx="10" cy="-19.5" r="1.6" fill="{SIYOH}"/><circle cx="17" cy="-19.5" r="1.6" fill="{SIYOH}"/>'
+            f'<circle cx="-4" cy="-10" r="10" fill="{TANA}" stroke="{SIYOH}" stroke-width="2.2"/>'
+            f'<path d="M-4 -10 m0 -2.5 a2.5 2.5 0 1 1 -2.5 2.5 a5 5 0 0 1 5 -5 a7.5 7.5 0 0 1 7 7" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/></g>')
+
+
+def _tez_quyon(k=1.0):
+    """Tez: quyon boshi va orqasida tezlik chiziqlari."""
+    return (f'<g transform="scale({k})"><path d="M-26 -4 H-16 M-28 3 H-17 M-25 10 H-17" stroke="{SIYOH}" stroke-width="2" stroke-linecap="round" opacity="0.5"/>'
+            f'<g transform="translate(0 4)">{_quyon_yuz(0.78)}</g></g>')
+
+
+def _ritm(s, vaqtlar, oraliq, r=4.6, rang=QALB, kalit=True):
+    """Boʻgʻinlar ritmi: nuqtalar oʻz vaqtida chiqadi."""
+    return _boginlar(s, vaqtlar, oraliq=oraliq, r=r, rang=rang, kalit=kalit)
+
+
+def _sekin_gapir(odam, vaqtlar, ochiq=5):
+    """Har boʻgʻinda ogʻiz keng ochiladi (sekin, aniq)."""
+    for i, t_ in enumerate(vaqtlar):
+        odam.qatlam('ogiz_ochiq' if i % 2 == 0 else 'ogiz_o', (t_ - 1, t_ + ochiq), kalit=False)
+    return odam
+
+
+@sahna('a_tez_aytish', 1)
+def a_tez_aytish_1():
+    """Avval sekin va aniq: ona tez aytishni sekin aytadi — pufakda shilliqqurt va boʻgʻin nuqtalari siyrak, birin-ketin
+    chiqadi; har boʻgʻinda ogʻzi keng ochiladi va bosh irgʻaydi. Bola tinglab, xuddi shunday sekin takrorlaydi."""
+    s = Sahna(12)
+    OX, BX = 88, 236
+    vo, vb = [8, 17, 26, 35], [56, 65, 74, 83]
+    ona = Ona(s, OX, k=1.0).qara(5, 1).kul(0, 4, 44, 100)
+    _sekin_gapir(ona, vo)
+    ona.bosh(0, {0: 0, **{t_ + d: a for t_ in vo for d, a in ((-1, 0), (2.5, 4), (6, 0))}, 100: 0})
+    bola = _bola(s, BX).qara(-5, 1).kul(0, 4, 90, 100).qis(20)
+    _sekin_gapir(bola, vb)
+    bola.bosh(0, {0: 0, **{t_ + d: a for t_ in vb for d, a in ((-1, 0), (2.5, -4), (6, 0))}, 100: 0})
+    ich = lambda v, kalit: (f'<g transform="translate(-34 6)">{_shilliqqurt(1.0)}</g>'
+                            f'<g transform="translate(18 0)">{_ritm(s, v, oraliq=16, kalit=kalit)}</g>')
+    puf = (pufak(150, 48, 128, 48, dum=(-48, 50), ich=ich(vo, False), style=s.mayin((3, 46), kalit=False))
+           + pufak(196, 48, 128, 48, dum=(36, 56), ich=ich(vb, True), style=s.mayin((50, 99))))
+    return s.svg(soya(OX, 52) + ona.chiz() + soya(BX, 26) + bola.chiz() + puf)
+
+
+@sahna('a_tez_aytish', 2)
+def a_tez_aytish_2():
+    """Asta-sekin tezlashtirish: ona va bola birga aytadi. Pufakda yoʻl: shilliqqurtdan quyonga strelka; sariq
+    belgi sekindan tezga siljiydi. Har aylanishda boʻgʻinlar tezroq chiqadi — ogʻizlar tezroq ochilib-yopiladi,
+    boshlar tezroq tebranadi. Oxirida ikkalasi kuladi."""
+    s = Sahna(13)
+    OX, BX = 88, 236
+    davralar = [(8, 30, 4), (36, 54, 6), (60, 76, 8)]     # (boshi, oxiri, boʻgʻinlar soni)
+    ona = Ona(s, OX, k=1.0).qara(5, 1).kul(0, 4, 80, 100)
+    bola = _bola(s, BX).qara(-5, 1).kul(0, 4, 80, 100)
+    bo, bb = {0: 0, 100: 0}, {0: 0, 100: 0}
+    for a, b, son in davralar:
+        d = (b - a) / son
+        for i in range(son):
+            t_ = a + d * i
+            for o in (ona, bola):
+                o.qatlam('ogiz_ochiq', (t_, t_ + d * 0.55), kalit=False)
+            bo.update({t_: 0, t_ + d * 0.5: 4})
+            bb.update({t_: 0, t_ + d * 0.5: -4})
+        bo[b], bb[b] = 0, 0
+    ona.bosh(0, bo)
+    bola.bosh(0, bb)
+    # silkinib kulish
+    for o in (ona, bola):
+        o.qism('butun', s.sakra(82, 88, dy=-4, eni=3))
+    yol = 'M-24 18 H24'
+    marker = s.sur((48, 0), {0: (0, 0), 8: (0, 0), 30: (14, 0), 36: (14, 0), 54: (30, 0), 60: (30, 0), 76: (48, 0), 96: (48, 0), 100: (0, 0)})
+    ich = (f'<g transform="translate(-40 2)">{_shilliqqurt(0.9)}</g><g transform="translate(42 -2)">{_tez_quyon(0.9)}</g>'
+           f'<path d="M-24 18 H24" stroke="{SIYOH}" stroke-width="2.4" stroke-dasharray="3 4" stroke-linecap="round"/>'
+           f'<path d="M20 13 L26 18 L20 23" fill="none" stroke="{SIYOH}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+           f'<g transform="translate(-24 18)"><g {marker}><circle r="6" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="2"/></g></g>')
+    puf = pufak(165, 44, 136, 62, dum=(-4, 58), ich=ich, style=s.mayin((2, 99)))
+    return s.svg(soya(OX, 52) + ona.chiz() + soya(BX, 26) + bola.chiz() + puf
+                 + chaqna(s, [(132, 114, 0.6), (274, 110, 0.6)], 80, 96))
+
+
+def _chalkash(k=1.0):
+    """Adashgan tez aytish: chigallashgan chiziq (ip koptokdek)."""
+    d = 'M-16 4 C-10 -12 2 -12 0 0 C-2 10 -14 6 -8 -4 C-2 -14 14 -8 8 2 C4 10 -6 2 2 -6 C8 -12 18 -2 16 6'
+    return (f'<g transform="scale({k})"><path d="{d}" fill="none" stroke="{QALB}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>')
+
+
+def _doq_barmoq(k=1.0):
+    """Doʻq qilayotgan barmoq (tanbeh): koʻtarilgan koʻrsatkich barmoq va silkinish chiziqlari."""
+    return (f'<g transform="scale({k})"><g transform="translate(0 6)">{_barmoqlar(1, 1.0)}</g>'
+            f'<path d="M-10 -14 Q-13 -10 -10 -6 M10 -14 Q13 -10 10 -6" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/></g>')
+
+
+@sahna('a_tez_aytish', 3)
+def a_tez_aytish_3():
+    """Kulgi bilan, tanbehsiz: bola tez aytayotib adashadi — pufagida chigal chiziq, ogʻzi «o» boʻlib qoladi. Ona
+    kulib yuboradi, bola ham kuladi; ona uni yelkasidan quchadi. Ona pufagida: doʻq qilayotgan barmoq yonida qizil
+    xoch (tanbeh yoʻq) va yurak."""
+    s = Sahna(11)
+    OX, BX = 92, 184
+    ona = Ona(s, OX, k=1.0).qara(5, 1).kul(0, 4, 28, 100).qatlam('ogiz_ochiq', (30, 44), kalit=False)
+    bola = _bola(s, BX).qara(-5, 1).kul(0, 4, 32, 100).qis(12)
+    for i in range(8):
+        bola.qatlam('ogiz_ochiq', (4 + i * 2.6, 5.4 + i * 2.6), kalit=False)
+    bola.qatlam('ogiz_o', (25, 31), kalit=False).qatlam('qosh_baland', (24, 32), kalit=False).qatlam('ogiz_ochiq', (32, 46), kalit=True)
+    yelka = bola.sahnaga(*bola.yelka('ch'))
+    quch = _koz_ostida(ona, 'ong', (yelka[0] + 2, yelka[1] + 4))
+    ona.qol('ong', quch, {0: 'dam', 34: 'dam', 40: quch, 96: quch, 99: 'dam', 100: 'dam'}, tomon='past')
+    for o in (ona, bola):
+        o.qism('tana', s.sakra(34, 40, 46, dy=-3, eni=3))
+    tez = (f'<g transform="translate(-26 0)">{_tez_quyon(0.8)}</g>'
+           f'<g transform="translate(20 4)">{_ritm(s, [5 + i * 2.6 for i in range(6)], oraliq=8, r=3.4, kalit=False)}</g>')
+    chigal = (pufak(238, 50, 100, 50, dum=(-36, 52), ich=tez, style=s.mayin((2, 24), kalit=False, otish=2))
+              + pufak(238, 50, 60, 50, dum=(-36, 52), ich=_chalkash(1.15), style=s.mayin((22, 44), kalit=False, otish=2)))
+    ich = (f'<g transform="translate(-20 0)">{_lavha(_doq_barmoq(1.0), w=34, h=36)}</g>'
+           f'<g transform="translate(-6 -14)"><g {s.pop(54, 99)}>{_belgi_rad(0.95)}</g></g>'
+           + yurak(22, 0, 1.3))
+    puf = pufak(112, 46, 92, 54, dum=(-6, 50), ich=ich, style=s.mayin((48, 99)))
+    return s.svg(soya(OX, 52) + ona.chiz(qolsiz=('ong',)) + soya(BX, 26) + bola.chiz() + ona.qol_svg('ong') + chigal + puf
+                 + chaqna(s, [(150, 112, 0.6), (214, 100, 0.6)], 32, 48)
+                 + yurak(240, 96, 0.9, s.suz(70, 94, dy=-16, kalit=False)))
