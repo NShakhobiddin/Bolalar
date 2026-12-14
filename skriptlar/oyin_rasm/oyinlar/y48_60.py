@@ -9,10 +9,10 @@ from ..joylashuv import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
-from .y12_24 import _strelka, _sorov_belgi, _nigoh, _chizish, _mum
+from .y12_24 import _strelka, _sorov_belgi, _nigoh, _chizish, _mum, _doira_nuqtalar
 from .y24_36 import _yetkaz, _gap, _olma, _quyosh, _plyus, _sabzi, _mushuk_belgi
 from .y36_48 import (QC_STOL, _qc_odamlar, _qc_stol, _bola_yuz, _ota_yuz, _buvi_yuz, _surat, _barmoqlar, _lavha, _belgi_tasdiq, _almash_belgi,
-                     _qol_yoli, _koz_ostida, _yulduz, _RAQAM_YOL, _raqam, _tanga, _siyrak, _mini_odamcha, _choynak, _tezlik)
+                     _qol_yoli, _koz_ostida, _yulduz, _RAQAM_YOL, _raqam, _tanga, _siyrak, _mini_odamcha, _choynak, _tezlik, _tor)
 
 BK = 1.0                      # 4–5 yoshli bola (Ogil) oʻlchami
 
@@ -1003,3 +1003,196 @@ def a_tez_aytish_3():
     return s.svg(soya(OX, 52) + ona.chiz(qolsiz=('ong',)) + soya(BX, 26) + bola.chiz() + ona.qol_svg('ong') + chigal + puf
                  + chaqna(s, [(150, 112, 0.6), (214, 100, 0.6)], 32, 48)
                  + yurak(240, 96, 0.9, s.suz(70, 94, dy=-16, kalit=False)))
+
+
+
+# ---------------- a_hikoya: Hikoyani davom ettir ----------------
+# Hikoya — lavhalar: ona qoʻshgan lavha yashil (Muhit) hoshiyada, bolaniki — sariq (Quyosh).
+
+def _quyon_mini(k=1.0):
+    """Kichkina quyon (oʻtirgan, oldidan): (0, 0) — yerdagi oʻrta nuqta."""
+    return (f'<g transform="scale({k})"><ellipse cx="0" cy="-9" rx="10" ry="9" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<ellipse cx="-6" cy="-1" rx="4" ry="2.4" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.6"/>'
+            f'<ellipse cx="6" cy="-1" rx="4" ry="2.4" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.6"/>'
+            f'<g transform="translate(0 -22)">{_quyon_yuz(0.62)}</g></g>')
+
+
+def _hikoya_ich(tur):
+    """Hikoya lavhasi ichi ((0, 0) atrofida, ~46x38): 'quyon' — oʻtloqda quyon, 'sabzi' — quyon sabzi topdi,
+    'dost' — quyon va qush."""
+    yer = f'<path d="M-22 14 H22" stroke="{MUHIT}" stroke-width="3" stroke-linecap="round"/>'
+    if tur == 'quyon':
+        return yer + _quyosh(14, -10, 5).replace('stroke-width="2.6"', 'stroke-width="1.6"') + f'<g transform="translate(-4 14)">{_quyon_mini(0.82)}</g>'
+    if tur == 'sabzi':
+        return yer + f'<g transform="translate(-8 14)">{_quyon_mini(0.82)}</g><g transform="translate(13 9) rotate(-70)">{_sabzi(0.5)}</g>'
+    return yer + f'<g transform="translate(-9 14)">{_quyon_mini(0.82)}</g><g transform="translate(13 14)">{_qush(0.62)}</g>'
+
+
+def _hikoya_lavha(tur, rang, style=''):
+    return (f'<g {style}><rect x="-27" y="-22" width="54" height="44" rx="6" fill="{OQ}" stroke="{rang}" stroke-width="4"/>'
+            f'<rect x="-27" y="-22" width="54" height="44" rx="6" fill="none" stroke="{SIYOH}" stroke-width="1.4"/>'
+            f'<g transform="translate(0 2)">{_hikoya_ich(tur)}</g></g>')
+
+
+HK_OX, HK_BX = 84, 240
+
+
+@sahna('a_hikoya', 1)
+def a_hikoya_1():
+    """Ona hikoyani boshlaydi: «Bir kuni kichkina quyon…» — pufakda oʻtloqdagi quyon (lavha) va davomi kutilayotgan
+    uch nuqta. Bola qiziqib tinglaydi, soʻng qoʻlini iyagiga qoʻyib, keyingi gapni oʻylaydi."""
+    s = Sahna(11)
+    ona = Ona(s, HK_OX, k=1.0).qara(5, 1).kul(0, 4, 56, 100).gapir(6, 40, qadam=5, kalit=False)
+    ona.qol('ong', 'dam', {0: 'dam', 8: 'dam', 13: (40, -120), 38: (40, -120), 44: 'dam', 100: 'dam'})
+    bola = _bola(s, HK_BX).qara(-5, 1).kul(0, 4, 86, 100).qis(24)
+    bola.qatlam('qosh_baland', (14, 44), kalit=False).qatlam('ogiz_o', (20, 30), kalit=False)
+    bola.qol('ch', 'dam', {0: 'dam', **_oylash(s, bola, 'ch', 56, 84), 100: 'dam'})
+    bola.qara(-5, 1, yol={0: (-5, 1), 56: (-5, 1), 59: (-3, -8), 84: (-3, -8), 87: (-5, 1), 100: (-5, 1)})
+    sakra = s.sakra(14, 30, dy=-5, eni=4)
+    lav = f'<g transform="translate(-14 0)"><g transform="translate(0 2)">{_hikoya_lavha("quyon", MUHIT)}</g></g>'
+    ich = lav + kutish(s, 24, 6, 26, 99, kalit=True)
+    puf = pufak(156, 48, 112, 62, dum=(-50, 50), ich=ich, style=s.mayin((3, 99)))
+    return s.svg(soya(HK_OX, 52) + ona.chiz() + soya(HK_BX, 26) + bola.chiz() + puf
+                 + kutish(s, 264, 104, 58, 86))
+
+
+@sahna('a_hikoya', 2)
+def a_hikoya_2():
+    """Navbat bilan: tepada hikoya qatori. Ona gapiradi — birinchi lavha (oʻtloqdagi quyon, yashil hoshiya) chiqadi;
+    bola qoʻshadi — ikkinchi lavha (quyon sabzi topdi, sariq hoshiya); yana ona — uchinchi (quyon va qush doʻst).
+    Lavhalar orasida strelkalar — hikoya tartibi."""
+    s = Sahna(13)
+    ona = Ona(s, HK_OX, k=1.0).qara(5, -2).kul(0, 4, 26, 60, 84, 100).gapir(6, 24, qadam=4, kalit=False).gapir(62, 80, qadam=4, kalit=False)
+    bola = _bola(s, HK_BX).qara(-5, -2).kul(0, 4, 56, 100).gapir(32, 50, qadam=4, kalit=False).qis(16, 70)
+    bola.qol('ong', 'dam', {0: 'dam', 32: 'dam', 37: (36, -124), 50: (36, -124), 55: 'dam', 100: 'dam'})
+    ona.qol('ong', 'dam', {0: 'dam', 6: 'dam', 11: (42, -122), 22: (42, -122), 27: 'dam', 62: 'dam', 67: (42, -122), 78: (42, -122), 83: 'dam', 100: 'dam'})
+    slot = [(88, 46), (165, 46), (242, 46)]
+    lav = [('quyon', MUHIT, 12), ('sabzi', QUYOSH, 38), ('dost', MUHIT, 68)]
+    qator = ''
+    for (x, y), (tur, rang, t_) in zip(slot, lav):
+        qator += f'<g transform="translate({x} {y})"><g {s.pop(t_, 99)}>{_hikoya_lavha(tur, rang)}</g></g>'
+    strelka = ''.join(f'<g {s.mayin((t_, 99), otish=3)}><path d="M{x + 31} 46 H{x + 44}" stroke="{SIYOH}" stroke-width="2.4" stroke-linecap="round"/>'
+                      f'<path d="M{x + 40} 41.5 L{x + 45} 46 L{x + 40} 50.5" fill="none" stroke="{SIYOH}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>'
+                      for x, t_ in ((88, 38), (165, 68)))
+    # kim gapirayotgani: lavhadan gapiruvchiga nuqtali chiziq
+    iz = (nuqtali(98, 72, 112, 96, strelka='yoq', style=s.mayin((8, 30), kalit=False))
+          + nuqtali(176, 72, 216, 100, strelka='yoq', style=s.mayin((34, 56), kalit=False))
+          + nuqtali(232, 72, 116, 98, strelka='yoq', style=s.mayin((64, 86), kalit=False)))
+    return s.svg(soya(HK_OX, 52) + ona.chiz() + soya(HK_BX, 26) + bola.chiz() + qator + strelka + iz
+                 + chaqna(s, [(130, 110, 0.6), (272, 104, 0.6)], 86, 98))
+
+
+def _lenta(ich='', eni=64, style=''):
+    """Pufak uchun: nom lentasi (hikoya nomi) — ikki uchi ayri tasma, ichida belgilar."""
+    w = eni / 2
+    uch = lambda s_: (f'<path d="M{s_ * (w - 6)} -4 L{s_ * (w + 10)} -4 L{s_ * (w + 5)} 4 L{s_ * (w + 10)} 12 L{s_ * (w - 6)} 12 Z" '
+                      f'fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/>')
+    return (f'<g {style}>{uch(-1)}{uch(1)}<rect x="{-w}" y="-12" width="{eni}" height="22" rx="3" fill="{QUYOSH_OCH}" stroke="{SIYOH}" '
+            f'stroke-width="2"/>{ich}</g>')
+
+
+def _chizgi_seriya(s, ch, a, b, rang=AQL, eni=2.6, tanaf=1.2):
+    """Bir necha chizgʻi a..b da ketma-ket chiziladi (uzunligiga qarab). Qaytaradi: (svg, [vaqtlar])."""
+    uz = [sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(pts + ([pts[0]] if y else []), pts[1:] + ([pts[0]] if y else [])))
+          for pts, y in ch]
+    birlik = (b - a - tanaf * (len(ch) - 1)) / sum(uz)
+    svg, vaqtlar, t = '', [], a
+    for (pts, y), L in zip(ch, uz):
+        t1 = t + L * birlik
+        g, v = _chizish(s, pts, round(t, 2), round(t1, 2), rang=rang, eni=eni, yopiq=y)
+        svg += g
+        vaqtlar.append(v)
+        t = t1 + tanaf
+    return svg, vaqtlar
+
+
+def _qalam_kaft(vaqtlar, uch, ichida=None):
+    """Qalam uchi vaqtlari -> kaft yoʻli (chizgʻilar orasida qalam biroz koʻtariladi)."""
+    yol = {}
+    for v in vaqtlar:
+        (t0, p0), (t1, p1) = v[0], v[-1]
+        yol[t0 - 0.5] = (p0[0] - uch[0] + 2, p0[1] - uch[1] - 5)
+        yol.update({t_: (p[0] - uch[0], p[1] - uch[1]) for t_, p in _siyrak(v)})
+        yol[t1 + 0.5] = (p1[0] - uch[0] + 2, p1[1] - uch[1] - 5)
+    return yol
+
+
+HK_Q = (110, 164, 96, 82)                       # 3-qadam: taxtachadagi qogʻoz (x, y, eni, boʻyi)
+
+
+def _hk_nom_chizgi():
+    """Hikoya nomi (qoʻlyozma kabi toʻlqin chiziq, matn emas): ikki soʻz."""
+    x, y, w, h = HK_Q
+    nat = []
+    for x0, x1 in ((x + 14, x + 46), (x + 52, x + 82)):
+        n = int((x1 - x0) / 1.6)
+        pts = [(x0 + (x1 - x0) * i / n - 1.6 * math.sin(2 * math.pi * 4 * i / n),
+                y + 13 - 3.4 * abs(math.sin(math.pi * 4 * i / n))) for i in range(n + 1)]
+        nat.append((pts, False))
+    return nat
+
+
+def _hk_rasm_chizgi():
+    """Bolaning rasmi (sahna koordinatasida): quyon va qush yonma-yon, tagida yer."""
+    x, y, w, h = HK_Q
+    cx, cy = x + 32, y + 50                     # quyon boshi
+    qx, qy = x + 70, y + 64                     # qush tanasi
+    return [
+        (_doira_nuqtalar(cx, cy, 8), True),                                                     # quyon: bosh
+        ([(cx - 4, cy - 7), (cx - 7, cy - 16), (cx - 7, cy - 23), (cx - 4, cy - 24), (cx - 1, cy - 16), (cx - 0.5, cy - 8)], False),  # quloq
+        ([(cx + 2, cy - 8), (cx + 4, cy - 16), (cx + 7, cy - 23), (cx + 10, cy - 22), (cx + 8, cy - 14), (cx + 5, cy - 6.5)], False),  # quloq
+        (_doira_nuqtalar(cx, cy + 19, 10, n=10, ry=10), True),                                  # tana
+        (_doira_nuqtalar(qx, qy, 6.5, n=8), True),                                              # qush: tana
+        (_tor([(qx + 6, qy - 3), (qx + 12, qy - 1), (qx + 6.5, qy + 1.5)]), False),             # tumshuq
+        ([(qx - 5, qy), (qx - 1, qy - 5), (qx + 2, qy + 1)], False),                            # qanot
+        (_tor([(x + 10, y + 74), (x + 86, y + 74)]), False),                                    # yer
+    ]
+
+
+def _hk_taxta():
+    x, y, w, h = HK_Q
+    return (f'<rect x="{x - 7}" y="{y - 9}" width="{w + 14}" height="{QC_STOL - y + 9}" rx="5" fill="{TANA}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<rect x="{x + w / 2 - 13}" y="{y - 13}" width="26" height="10" rx="3" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2"/>')
+
+
+@sahna('a_hikoya', 3)
+def a_hikoya_3():
+    """Oxirida nom (yaqin kadr): ona soʻraydi — pufakda nom lentasi va soʻroq. Bola oʻylab aytadi — lentada quyon va
+    qush. Ona nomni qogʻoz tepasiga yozadi (toʻlqin chiziq, matn emas), bola tagiga hikoya rasmini chizadi:
+    quyon va qush. Ikkalasi rasmga qarab jilmayadi."""
+    s = Sahna(15)
+    ona, bola = _qc_odamlar(s, BX=242)
+    x, y, w, h = HK_Q
+    NA, NB = 30, 44                             # ona nom yozadi
+    RA, RB = 50, 88                             # bola rasm chizadi
+    nom, nv = _chizgi_seriya(s, _hk_nom_chizgi(), NA, NB, rang=MUHIT, eni=2.2, tanaf=2)
+    rasm, rv = _chizgi_seriya(s, _hk_rasm_chizgi(), RA, RB, rang=AQL, eni=2.6)
+    # ona: taxtachani ushlaydi, nom yozadi
+    OK_ = 1.3
+    ouch = (12 * OK_, -7 * OK_)
+    ushla = (x - 3, y + 66)
+    oy = {0: ushla, NA - 7: ushla, **_qalam_kaft(nv, ouch), NB + 6: ushla, 100: ushla}
+    _qol_yoli(ona, 'ong', ushla, {round(t_, 2): p for t_, p in sorted(oy.items())}, tomon='past')
+    oqalam = ona.kaftda('ong', f'<g transform="scale({OK_})">{_mum(MUHIT, uch=(12, -7))}</g>')
+    # bola: avval iyagida (oʻylaydi), soʻng stolda, keyin chizadi
+    MK = 1.5
+    buch = (-16 * MK, -6 * MK)
+    iyak = bola.sahnaga(-7, -101)
+    stol = (x + w + 36, QC_STOL - 2)
+    by = {0: stol, 6: stol, 10: iyak, 18: iyak, 23: stol, RA - 6: stol, **_qalam_kaft(rv, buch), RB + 5: stol, 100: stol}
+    _qol_yoli(bola, 'ch', stol, {round(t_, 2): p for t_, p in sorted(by.items())}, tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (298, 250)))
+    bqalam = bola.kaftda('ch', f'<g transform="scale({MK})">{_mum(AQL, uch=(-16, -6))}</g>')
+    ona.qara(8, 3, yol={0: (6, -3), 4: (6, -3), 19: (9, -3), 28: (9, 5), 100: (9, 5)}).kul(0, 99).gapir(3, 15, qadam=4, kalit=False).qis(46, 82)
+    ona.bosh(0, {0: 0, 90: 0, 92.5: 5, 95: 0, 97.5: 5, 100: 0})
+    bola.qara(-8, 6, yol={0: (-6, -2), 8: (-4, -8), 18: (-4, -8), 21: (-6, -2), 28: (-8, 6), 100: (-8, 6)})
+    bola.kul(0, 4, 20, 32, 89, 99, kalit=True).gapir(20, 30, qadam=4, kalit=False).qis(60)
+    soru = _lenta(_sorov_belgi(0, 0, 0.8, KUBIK), eni=48)
+    javob = _lenta(_gap(f'<g transform="translate(0 2)">{_quyon_yuz(0.42)}</g>', f'<g transform="translate(0 3)">{_qush(0.5)}</g>', oraliq=26), eni=58)
+    p1 = pufak(126, 40, 92, 50, dum=(-36, 48), ich=soru, style=s.mayin((2, 20), kalit=False))
+    p2 = pufak(246, 38, 96, 50, dum=(-4, 48), ich=javob, style=s.mayin((19, 99)))
+    orqa, old = _ikki_qatlam(s, bola, 'ch', ((8, 22), (RA - 4, RB + 4)), ich=bqalam)
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + bola.qol_svg('ong') + orqa
+                 + _hk_taxta() + nom + rasm + oqalam + ona.qol_svg('ong') + old + p1 + p2
+                 + chaqna(s, [(x + 18, y + 26, 0.6), (x + 88, y + 34, 0.6)], 88, 98))
