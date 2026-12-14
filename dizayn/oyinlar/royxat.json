@@ -107,6 +107,11 @@
   "a_kundalik-2",
   "a_kundalik-3"
  ],
+ "a_kuzat": [
+  "a_kuzat-1",
+  "a_kuzat-2",
+  "a_kuzat-3"
+ ],
  "a_minora": [
   "a_minora-1",
   "a_minora-2",
@@ -360,6 +365,11 @@
   "q_dim_dim-2",
   "q_dim_dim-3"
  ],
+ "q_erkalama": [
+  "q_erkalama-1",
+  "q_erkalama-2",
+  "q_erkalama-3"
+ ],
  "q_jilmay": [
   "q_jilmay-1",
   "q_jilmay-2",
@@ -411,6 +421,16 @@
   "q_qizil_yashil-2",
   "q_qizil_yashil-3"
  ],
+ "q_qoshiq": [
+  "q_qoshiq-1",
+  "q_qoshiq-2",
+  "q_qoshiq-3"
+ ],
+ "q_silash": [
+  "q_silash-1",
+  "q_silash-2",
+  "q_silash-3"
+ ],
  "q_teri": [
   "q_teri-1",
   "q_teri-2",
@@ -430,6 +450,11 @@
   "t_agdar-1",
   "t_agdar-2",
   "t_agdar-3"
+ ],
+ "t_akaopa": [
+  "t_akaopa-1",
+  "t_akaopa-2",
+  "t_akaopa-3"
  ],
  "t_arqon": [
   "t_arqon-1",
@@ -471,15 +496,30 @@
   "t_emakla-2",
   "t_emakla-3"
  ],
+ "t_erkin": [
+  "t_erkin-1",
+  "t_erkin-2",
+  "t_erkin-3"
+ ],
  "t_gimnastika": [
   "t_gimnastika-1",
   "t_gimnastika-2",
   "t_gimnastika-3"
  ],
+ "t_ikki_tomon": [
+  "t_ikki_tomon-1",
+  "t_ikki_tomon-2",
+  "t_ikki_tomon-3"
+ ],
  "t_itar": [
   "t_itar-1",
   "t_itar-2",
   "t_itar-3"
+ ],
+ "t_kokrak": [
+  "t_kokrak-1",
+  "t_kokrak-2",
+  "t_kokrak-3"
  ],
  "t_ortimdan": [
   "t_ortimdan-1",
@@ -525,6 +565,11 @@
   "t_raqs-1",
   "t_raqs-2",
   "t_raqs-3"
+ ],
+ "t_soya": [
+  "t_soya-1",
+  "t_soya-2",
+  "t_soya-3"
  ],
  "t_tirmashish": [
   "t_tirmashish-1",

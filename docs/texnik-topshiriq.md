@@ -354,7 +354,7 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 | 3 | Kontent tartibi va «Bugun» toʻliq | Skriptlar, tekshiruv, 319 + 160 + 33 oʻzbekcha matn, B1–B4 | 16 nuqtaning hammasida karta ochiladi; tekshiruv xatosiz |
 | 4 | «Savol» | 48 tashvish kontenti, S1–S6 | Har yosh uchun 6 ta tashvish; qidiruv ishlaydi |
 | 5 | «Oʻsish» | O1–O8, natija ekrani | Qoida testlari oʻtadi; qisman javobda natija chiqmaydi |
-| 5a | «Oʻyin» (2026-12-11) | OY1–OY6, 110 oʻyin, qadamma-qadam rejim | Har oyda kamida 5 oʻyin; tekshiruv xatosiz; 360 va 390 px da sigʻadi |
+| 5a | «Oʻyin» (2026-12-11) | OY1–OY6, 119 oʻyin, qadamma-qadam rejim | Har oyda kamida 5 oʻyin; tekshiruv xatosiz; 360 va 390 px da sigʻadi |
 | 6 | Telegram ichida | SDK, mavzu va tungi rejim, «Orqaga», Telegram Serverless ga joylash | iOS va Androidda Telegram ichida ishlaydi |
 | 7 | Bot | K1–K6, Telegram Serverless | Eslatma kelib, tugma ilovani ochadi; `/stop` ishlaydi |
 | 8 | Rus tili | Tarjima, kirill shrift, T1–T5 | Rus qamrovi 100%; mutaxassis koʻrgan |
