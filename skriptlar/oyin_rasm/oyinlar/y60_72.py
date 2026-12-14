@@ -2099,3 +2099,239 @@ def q_yutuq_daftar_3():
                  + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong')
                  + yurak(212, 112, 1.3, s.suz(70, 96, dy=-16, kalit=True))
                  + chaqna(s, [(X - 44, Y - H / 2 - 18, 0.5), (X + 46, Y - H / 2 - 16, 0.5)], 16, 30))
+
+
+# ---------------- j_maktab_oyini: Maktab oʻyini ----------------
+# Sinf: chapda moʻyqalam doskasi (shakllar: doira, uchburchak, kvadrat), oʻrtada oʻqituvchi koʻrsatkich bilan,
+# oʻngda parta — oʻquvchilar uning ortida oʻtiradi (pastki tanasi parta ortida).
+
+MK_PARTA = 212                   # parta usti
+
+
+def _doska(x=14, y=92, w=96, h=76):
+    """Doska (devorda, toʻq yashil): (x, y) — chap yuqori burchak; boʻr bilan doira, uchburchak, kvadrat
+    (kvadrat pastki qatorda: oʻqituvchining qoʻli yuz oldiga koʻtarilmasin)."""
+    ch = f'fill="none" stroke="{OQ}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"'
+    sh = {'doira': (x + 18, y + 24), 'uch': (x + 47, y + 24), 'kv': (x + 32, y + 54)}
+    return (f'<rect x="{x - 5}" y="{y - 5}" width="{w + 10}" height="{h + 10}" rx="4" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{UYCHA}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<circle cx="{sh["doira"][0]}" cy="{sh["doira"][1]}" r="11" {ch}/>'
+            f'<path d="M{sh["uch"][0] - 12} {sh["uch"][1] + 10} L{sh["uch"][0]} {sh["uch"][1] - 11} L{sh["uch"][0] + 12} {sh["uch"][1] + 10} Z" {ch}/>'
+            f'<rect x="{sh["kv"][0] - 10}" y="{sh["kv"][1] - 10}" width="20" height="20" {ch}/>'
+            f'<path d="M{x + 60} {y + 46} q5 -4 10 0 t10 0 M{x + 60} {y + 58} q5 -4 10 0 t10 0" fill="none" stroke="{OQ}" stroke-width="1.8" opacity="0.7" stroke-linecap="round"/>'
+            f'<rect x="{x + w - 22}" y="{y + h - 4}" width="16" height="5" rx="1.5" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.2"/>'), sh
+
+
+def _parta(x0, x1, y=MK_PARTA):
+    return (f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="8" rx="2" fill="{TANA}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<rect x="{x0 + 6}" y="{y + 8}" width="{x1 - x0 - 12}" height="{BOYI - y - 4}" fill="{TANA_FON}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<path d="M{x0 + 6} {y + 30} H{x1 - 6}" stroke="{SIYOH}" stroke-width="1.6" opacity="0.4"/>')
+
+
+def _korsatkich(uz=46, burchak=-150):
+    """Koʻrsatkich tayoq: (0, 0) — kaftda, burchak boʻyicha choʻzilgan."""
+    a = math.radians(burchak)
+    ex, ey = uz * math.cos(a), uz * math.sin(a)
+    return (f'<path d="M{-ex * 0.12:.1f} {-ey * 0.12:.1f} L{ex:.1f} {ey:.1f}" stroke="{SIYOH}" stroke-width="5" stroke-linecap="round"/>'
+            f'<path d="M{-ex * 0.12:.1f} {-ey * 0.12:.1f} L{ex:.1f} {ey:.1f}" stroke="{TOPCHA}" stroke-width="2.6" stroke-linecap="round"/>')
+
+
+def _almash_belgi(k=1.0):
+    """Navbat almashish: ikki egri strelka (aylanib oʻrin almashadi)."""
+    return (f'<g transform="scale({k})"><path d="M-14 -3 Q0 -16 14 -3" fill="none" stroke="{SIYOH}" stroke-width="2.6" stroke-linecap="round"/>'
+            f'<path d="M8 -6 L14 -3 L13 -10" fill="none" stroke="{SIYOH}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M14 5 Q0 18 -14 5" fill="none" stroke="{SIYOH}" stroke-width="2.6" stroke-linecap="round"/>'
+            f'<path d="M-8 8 L-14 5 L-13 12" fill="none" stroke="{SIYOH}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>')
+
+
+def _ryukzak(x, y, k=1.0):
+    """Ryukzak (yerda turgan): (x, y) — tagi oʻrtasi."""
+    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-8 -26 Q0 -34 8 -26" fill="none" stroke="{SIYOH}" stroke-width="2.4"/>'
+            f'<rect x="-13" y="-28" width="26" height="28" rx="7" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2.2"/>'
+            f'<rect x="-9" y="-12" width="18" height="10" rx="3" fill="{PUSHTI}" stroke="{SIYOH}" stroke-width="1.8"/></g>')
+
+
+def _korsat_yoli(odam, yon, nishonlar, dam='dam', kalit=None):
+    """Koʻrsatkich bilan shakllarni navbat bilan koʻrsatish: nishonlar [(a, b, (x, y))] — kaft nuqtasi.
+    kalit: kalit pozada qaysi nishon koʻrsatiladi (tartib raqami) yoki None — qoʻl pastda."""
+    yol = {0: dam, 100: dam}
+    for a, b, v in nishonlar:
+        yol[a - 2] = yol.get(a - 2, dam)
+        yol[a] = yol[b] = _koz_ostida(odam, yon, v)
+    odam.qol(yon, dam if kalit is None else _koz_ostida(odam, yon, nishonlar[kalit][2]), yol)
+
+
+@sahna('j_maktab_oyini', 1)
+def j_maktab_oyini_1():
+    """Navbat bilan: avval ona — oʻqituvchi: doska yonida koʻrsatkich bilan doira, uchburchak, kvadratni koʻrsatadi,
+    bola (ayiqcha bilan partada) javob beradi. Oʻrtada almashish belgisi — endi bola oʻqituvchi, ona partada
+    oʻquvchi: bola koʻrsatadi, ona javob beradi."""
+    s = Sahna(16)
+    doska, sh = _doska()
+    TX, PX0, PX1 = 140, 190, 334
+    BX = 116
+    A, B = (0, 50), (50, 99.98)
+    # A: ona oʻqituvchi, bola partada
+    ona_A = Ona(s, TX, k=0.86, holat='tik').qara(-4, 0, yol={0: (-4, 0), 4: (-8, -2), 40: (-8, -2), 44: (6, 2), 100: (6, 2)}).kul(0, 99)
+    bola_A = _bola(s, 252, y=YER + 30).qara(-8, -2).kul(0, 99)
+    def qol_nuqta(v, uz, burchak):
+        """Tayoq uchi shakl chetiga tegadigan kaft nuqtasi."""
+        a = math.radians(burchak)
+        return (v[0] + 6 - uz * math.cos(a), v[1] + 6 - uz * math.sin(a))
+    nish = [(a, b, qol_nuqta(sh[k], 40, -150)) for a, b, k in ((6, 14, 'doira'), (18, 26, 'uch'), (30, 38, 'kv'))]
+    _korsat_yoli(ona_A, 'ch', nish)
+    for a, b, _ in nish:
+        ona_A.gapir(a, a + 5, qadam=2.5, kalit=False)
+        bola_A.gapir(a + 6, b + 2, qadam=2.5, kalit=False)
+    bola_A.qol('ch', _koz_ostida(bola_A, 'ch', (236, MK_PARTA + 2)), tomon='past').qol('ong', _koz_ostida(bola_A, 'ong', (268, MK_PARTA + 2)), tomon='past')
+    # B: bola oʻqituvchi, ona partada
+    bola_B = _bola(s, BX).qara(-6, -2, yol={0: (-6, -2), 90: (-6, -2), 94: (6, 1), 100: (6, 1)}).kul(0, 99)
+    ona_B = Ona(s, 252, y=YER + 34, k=0.92).qara(-6, -2).kul(0, 99)
+    # bola kalta: kaft yuz oldiga chiqmasin — kaft yelkadan pastroqda turadi, tayoq esa shaklga qarab buriladi
+    kaft_b = {'doira': (70, 160), 'uch': (78, 166), 'kv': (84, 188)}
+    nish_b = [(a, b, kaft_b[k]) for a, b, k in ((60, 68, 'doira'), (72, 80, 'uch'), (84, 92, 'kv'))]
+    def burchak(k):
+        (hx, hy), (sx, sy) = kaft_b[k], sh[k]
+        return round(math.degrees(math.atan2(sy + 8 - hy, sx + 6 - hx)), 1)
+    bb = {k: burchak(k) for k in kaft_b}
+    tayoq_bur = s.bur(bb['uch'], {0: bb['doira'], 68: bb['doira'], 70: bb['uch'], 80: bb['uch'], 82: bb['kv'], 100: bb['kv']}, nuqta=(0, 0))
+    _korsat_yoli(bola_B, 'ch', nish_b, kalit=1)
+    for a, b, _ in nish_b:
+        bola_B.gapir(a, a + 5, qadam=2.5, kalit=False)
+        ona_B.gapir(a + 6, b + 2, qadam=2.5, kalit=False)
+    ona_B.qol('ch', _koz_ostida(ona_B, 'ch', (230, MK_PARTA + 2)), tomon='past').qol('ong', _koz_ostida(ona_B, 'ong', (274, MK_PARTA + 2)), tomon='past')
+    tayoq_A = ona_A.kaftda('ch', _korsatkich(40, -150))
+    tayoq_B = bola_B.kaftda('ch', f'<g {tayoq_bur}>{_korsatkich(48, 0)}</g>')
+    oqituvchi_A = f'<g {s.korin(A, kalit=False)}>{soya(TX, 40)}{ona_A.chiz(qolsiz=("ch",))}{ona_A.qol_svg("ch")}{tayoq_A}</g>'
+    oqituvchi_B = f'<g {s.korin(B)}>{soya(BX, 30)}{bola_B.chiz(qolsiz=("ch",))}{bola_B.qol_svg("ch")}{tayoq_B}</g>'
+    oquvchi = f'<g {s.korin(A, kalit=False)}>{bola_A.chiz()}</g><g {s.korin(B)}>{ona_B.chiz()}</g>'
+    ayiqcha = ayiq(308, MK_PARTA + 2, 46)
+    return s.svg(doska + _ryukzak(176, YER, 0.9) + oqituvchi_A + oqituvchi_B + oquvchi + ayiqcha + _parta(PX0, PX1)
+                 + f'<g {s.pop(44, 58, kalit=False)}><g transform="translate(162 22)">{_almash_belgi(1.2)}</g></g>')
+
+
+def _qongiroq(k=1.0):
+    """Maktab qoʻngʻirogʻi (qoʻl qoʻngʻirogʻi): (0, 0) — qoʻngʻiroq markazi."""
+    return (f'<g transform="scale({k})"><rect x="-2.5" y="-24" width="5" height="12" rx="2" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<path d="M-13 9 Q-13 -13 0 -13 Q13 -13 13 9 L16 12 H-16 Z" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/>'
+            f'<circle cx="0" cy="14" r="3.4" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="1.6"/></g>')
+
+
+@sahna('j_maktab_oyini', 2)
+def j_maktab_oyini_2():
+    """Sinf mashqi: ona — oʻqituvchi soʻraydi (pufakda soʻroq). Qiz va bola qoʻl koʻtaradi; ona avval qizni
+    koʻrsatadi — u javob beradi, bola qoʻli koʻtarilgancha navbat kutadi. Keyin bolani koʻrsatadi — u javob beradi.
+    Soʻng qoʻngʻiroq chalinadi — tanaffus: bolalar oʻrnidan turib, qoʻllarini koʻtarib sakraydi."""
+    s = Sahna(16)
+    doska, sh = _doska()
+    TX, PX0, PX1 = 132, 176, 334
+    QX, BX = 210, 284
+    ona = Ona(s, TX, k=0.86, holat='tik')
+    qiz = _ortoq(s, QX, y=YER + 30)
+    bola = _bola(s, BX, y=YER + 30)
+    # qiz: 14..34 qoʻli tepada (26..34 javob beradi); bola: 16..52 qoʻli tepada — navbat kutadi (44..52 javob beradi)
+    # tanaffus 70..96: ikkala qoʻl tepada, sakraydi
+    QOL = (37, -126)
+    qiz.qol('ong', QOL, {0: 'dam', 12: 'dam', 15: QOL, 32: QOL, 35: 'dam', 68: 'dam', 72: (26, -128), 96: (26, -128), 99: 'dam', 100: 'dam'})
+    qiz.qol('ch', 'dam', {0: 'dam', 68: 'dam', 72: (-26, -128), 96: (-26, -128), 99: 'dam', 100: 'dam'})
+    bola.qol('ong', QOL, {0: 'dam', 12: 'dam', 16: QOL, 50: QOL, 53: 'dam', 68: 'dam', 72: (26, -128), 96: (26, -128), 99: 'dam', 100: 'dam'})
+    bola.qol('ch', 'dam', {0: 'dam', 68: 'dam', 72: (-26, -128), 96: (-26, -128), 99: 'dam', 100: 'dam'})
+    qiz.qara(-6, -2).kul(0, 99).gapir(26, 34, qadam=3)
+    bola.qara(-7, -2, yol={0: (-7, -2), 25: (-7, -2), 27: (-3, -1), 35: (-3, -1), 37: (-7, -2), 100: (-7, -2)}).kul(0, 99).gapir(44, 52, qadam=3, kalit=False)
+    # oʻqituvchi: soʻraydi (3..12), qizni koʻrsatadi (22..34), bolani (40..52); 54..66 qoʻngʻiroq chaladi
+    ona.qara(6, 0, yol={0: (6, 0), 36: (6, 0), 39: (9, -1), 54: (9, -1), 56: (5, -2), 100: (5, -2)}).kul(0, 99).gapir(3, 12, qadam=3, kalit=False)
+    ko = lambda v: _koz_ostida(ona, 'ong', v)
+    q_nuqta, b_nuqta = (TX + 34, 138), (TX + 62, 116)
+    qong, qong2 = (TX + 40, 112), (TX + 46, 106)
+    ona.qol('ong', ko(q_nuqta), {0: 'dam', 20: 'dam', 23: ko(q_nuqta), 34: ko(q_nuqta), 38: ko(b_nuqta), 51: ko(b_nuqta),
+                                 54: ko(qong), 56: ko(qong2), 58: ko(qong), 60: ko(qong2), 62: ko(qong), 64: ko(qong2), 66: ko(qong), 69: 'dam', 100: 'dam'})
+    tayoq = (f'<g {s.korin((21, 37))}>' + ona.kaftda('ong', _korsatkich(40, -4)) + '</g>'
+             + f'<g {s.korin((37, 53), kalit=False)}>' + ona.kaftda('ong', _korsatkich(54, 12)) + '</g>')
+    qongiroq = tayoq + (f'<g {s.korin((53, 68), kalit=False)}>' + ona.kaftda('ong', f'<g transform="translate(0 15)">{_qongiroq(0.62)}</g>') + '</g>'
+                + _ovoz(s, qong2[0] + 14, qong2[1] + 14, 1, [55, 59, 63], kalit=False))
+    nuqtalar = ''.join(f'<circle cx="{dx}" cy="0" r="2.6" fill="{SIYOH}"/>' for dx in (-7, 0, 7))
+    javob = (pufak(QX + 22, 102, 34, 24, dum=(-10, 22), ich=nuqtalar, style=s.mayin((25, 35), otish=2))
+             + pufak(BX + 18, 102, 34, 24, dum=(-10, 22), ich=nuqtalar, style=s.mayin((43, 53), kalit=False, otish=2)))
+    tur = s.harakat(T('none'), {0: T('none'), 68: T('none'), 72: T('translate(0px,-30px)'), 76: T('translate(0px,-40px)'),
+                                80: T('translate(0px,-30px)'), 84: T('translate(0px,-40px)'), 88: T('translate(0px,-30px)'),
+                                92: T('translate(0px,-40px)'), 96: T('translate(0px,-30px)'), 99: T('none'), 100: T('none')})
+    savol = _sorov_belgi(0, 2, 1.4, KUBIK)
+    return s.svg(doska + _ryukzak(170, YER, 0.85) + soya(TX, 40) + ona.chiz(qolsiz=('ong',)) + ona.qol_svg('ong') + qongiroq
+                 + f'<g {tur}>{qiz.chiz()}{bola.chiz()}</g>' + _parta(PX0, PX1) + javob
+                 + pufak(178, 40, 44, 40, dum=(-22, 38), ich=savol, style=s.mayin((2, 18), kalit=False))
+                 + chaqna(s, [(QX, 96, 0.6), (BX, 96, 0.6)], 74, 94))
+
+
+def _mb_deraza(x, y, w=22, h=26):
+    """Maktab derazasi: (x, y) — chap yuqori burchagi."""
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="{AQL_FON}" stroke="{SIYOH}" stroke-width="2.2"/>'
+            f'<path d="M{x + w / 2} {y} V{y + h} M{x} {y + h * 0.42:.1f} H{x + w}" stroke="{SIYOH}" stroke-width="1.6"/>'
+            f'<path d="M{x + 3} {y + 9} L{x + 8} {y + 4}" stroke="{OQ}" stroke-width="2" stroke-linecap="round"/>')
+
+
+def _maktab_bino(s, x0=176, x1=346, cx=262, tepa=96, asos=206):
+    """Maktab binosi (yozuvsiz): ikki qator deraza, oʻrtada oq portal, uchburchak peshtoq va soat (raqamsiz),
+    eshik va zinapoya, tepada hilpiragan bayroqcha, oldida butalar."""
+    sw = 2.4
+    devor = (f'<rect x="{x0}" y="{tepa}" width="{x1 - x0}" height="{asos - tepa}" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="{sw}"/>'
+             f'<rect x="{x0 - 4}" y="{tepa - 8}" width="{x1 - x0 + 8}" height="10" rx="2" fill="{ANOR}" stroke="{SIYOH}" stroke-width="{sw}"/>')
+    derazalar = ''.join(_mb_deraza(x, y) for x in (x0 + 10, cx + 46) for y in (tepa + 14, tepa + 62))
+    portal = (f'<rect x="{cx - 34}" y="{tepa - 4}" width="68" height="{asos - tepa + 4}" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw}"/>'
+              + _mb_deraza(cx - 26, tepa + 14, 20, 24) + _mb_deraza(cx + 6, tepa + 14, 20, 24)
+              + f'<path d="M{cx - 42} {tepa - 2} L{cx} {tepa - 36} L{cx + 42} {tepa - 2} Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="{sw}" stroke-linejoin="round"/>'
+              f'<circle cx="{cx}" cy="{tepa - 15}" r="9" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+              f'<path d="M{cx} {tepa - 15} V{tepa - 21} M{cx} {tepa - 15} H{cx + 5}" stroke="{SIYOH}" stroke-width="1.8" stroke-linecap="round"/>')
+    eshik_y = asos - 58
+    eshik = (f'<path d="M{cx - 17} {asos - 10} V{eshik_y + 12} Q{cx - 17} {eshik_y} {cx} {eshik_y} Q{cx + 17} {eshik_y} {cx + 17} {eshik_y + 12} V{asos - 10} Z" '
+             f'fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="{sw}" stroke-linejoin="round"/>'
+             f'<path d="M{cx} {eshik_y} V{asos - 10}" stroke="{SIYOH}" stroke-width="1.8"/>'
+             f'<circle cx="{cx - 4}" cy="{asos - 32}" r="1.8" fill="{SIYOH}"/><circle cx="{cx + 4}" cy="{asos - 32}" r="1.8" fill="{SIYOH}"/>'
+             f'<rect x="{cx - 26}" y="{asos - 10}" width="52" height="6" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+             f'<rect x="{cx - 32}" y="{asos - 4}" width="64" height="6" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>')
+    py = tepa - 72
+    hilpira = s.harakat(T('none'), {0: T('none'), 25: T('scaleX(0.84) skewY(5deg)'), 50: T('none'), 75: T('scaleX(0.9) skewY(-4deg)'), 100: T('none')},
+                        nuqta=(cx + 2, py + 7), davom=1.6)
+    bayroq = (f'<path d="M{cx} {tepa - 36} V{py - 2}" stroke="{SIYOH}" stroke-width="3" stroke-linecap="round"/>'
+              f'<g {hilpira}><path d="M{cx + 1} {py} L{cx + 28} {py + 7} L{cx + 1} {py + 14} Z" fill="{AQL}" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/></g>')
+    buta = ''.join(f'<circle cx="{x}" cy="{asos - 8}" r="12" fill="{MUHIT}" stroke="{SIYOH}" stroke-width="2.2"/>' for x in (x0 + 6, x0 + 24, cx + 52, cx + 70))
+    return bayroq + devor + derazalar + portal + eshik + buta
+
+
+def _ryukzak_orqa(x, k=1.0):
+    """Bola yelkasidagi ryukzak: orqadan chetlari koʻrinadi (bola chizilishidan oldin)."""
+    return (f'<g transform="translate({x} {YER}) scale({k})"><rect x="-25" y="-95" width="50" height="44" rx="10" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2.4"/>'
+            f'<rect x="-25" y="-74" width="50" height="14" rx="4" fill="{PUSHTI}" stroke="{SIYOH}" stroke-width="2"/></g>')
+
+
+RYUKZAK_TASMA = (f'<path d="M-11 -91 Q-13 -76 -12 -62 M11 -91 Q13 -76 12 -62" fill="none" stroke="{SIYOH}" stroke-width="6.6" stroke-linecap="round"/>'
+                 f'<path d="M-11 -91 Q-13 -76 -12 -62 M11 -91 Q13 -76 12 -62" fill="none" stroke="{ANOR}" stroke-width="3.4" stroke-linecap="round"/>')
+
+
+@sahna('j_maktab_oyini', 3)
+def j_maktab_oyini_3():
+    """Maktab binosini oldindan koʻrish: ona va ryukzakli bola qoʻl ushlashib yoʻlakdan maktab tomon yuradi
+    (bino orqada, ufqda). Yetib kelgach toʻxtaydi; bola hayratlanib binoni koʻrsatadi, ona unga gapirib
+    tushuntiradi. Oxirida bola onasiga qarab kuladi. Bayroqcha hilpiraydi, derazalar yaltiraydi."""
+    s = Sahna(14)
+    OX, DX = 40, 66
+    CX = OX + 80
+    UFQ = 206
+    ona = Ona(s, OX, k=0.86, holat='tik')
+    bola = _bola(s, CX)
+    H = (OX + 41, 190)
+    ona.qol('ong', _koz_ostida(ona, 'ong', H))
+    bola.qol('ch', _koz_ostida(bola, 'ch', H))
+    yur = _yurish_bolak(s, ona, [(4, 46, DX, 6)], kalit_dx=DX)
+    _yurish_bolak(s, bola, [(4, 46, DX, 6)], kalit_dx=DX)
+    nishon = _koz_ostida(bola, 'ong', (CX + 44, 142))
+    bola.qol('ong', nishon, {0: 'dam', 50: 'dam', 55: nishon, 84: nishon, 89: 'dam', 100: 'dam'})
+    bola.qara(6, -4, yol={0: (5, 0), 48: (5, 0), 52: (6, -4), 86: (6, -4), 89: (-6, -2), 100: (-6, -2)}).kul(0, 99)
+    bola.qatlam('ogiz_o', (52, 62), kalit=False).qatlam('qosh_baland', (52, 66))
+    ona.qara(6, 3, yol={0: (6, 0), 50: (6, 0), 54: (6, 3), 100: (6, 3)}).kul(0, 99).gapir(60, 82, qadam=4, kalit=False)
+    odamlar = (f'<g {yur}>' + soya(OX, 40) + soya(CX, 30) + _ryukzak_orqa(CX, BK) + ona.chiz()
+               + bola.chiz(quchoq=RYUKZAK_TASMA) + '</g>')
+    fon = (f'<rect x="-4" y="{UFQ}" width="{ENI + 8}" height="{BOYI - UFQ + 4}" fill="{MUHIT_FON}" stroke="{SIYOH}" stroke-width="2"/>'
+           f'<path d="M236 {UFQ} H288 L{ENI + 30} {BOYI + 4} H-4 V{YER - 14} Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>')
+    return s.svg(_quyosh(162, 32, 13, s.bur(0, {0: 0, 100: 45}, ease="linear")) + daraxt(30, UFQ + 4, 0.62)
+                 + fon + _maktab_bino(s, asos=UFQ) + odamlar
+                 + chaqna(s, [(199, 124, 0.55), (318, 166, 0.55), (254, 120, 0.5)], 60, 80))
