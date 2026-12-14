@@ -9,9 +9,9 @@ from ..joylashuv import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
-from .y12_24 import _egik, _strelka, _sorov_belgi, _nigoh, _chizish, _mum, _qalam_yoli, MUM_UCH
+from .y12_24 import _egik, _strelka, _sorov_belgi, _nigoh, _chizish, _mum, _qalam_yoli, MUM_UCH, _doira_nuqtalar
 from .y24_36 import (_yetkaz, _gap, _yur_yol, _stol, _hovli, _quyosh, _bayroqcha, _sakrat, _hafta, _besh_daqiqa,
-                     _taqiqli, _xafa_yuz, _mushuk_belgi, _tomchilar, _puf)
+                     _taqiqli, _xafa_yuz, _mushuk_belgi, _tomchilar, _puf, _olma)
 
 BK = 0.92                     # 3–4 yoshli bola (Ogil) oʻlchami
 
@@ -2698,3 +2698,300 @@ def q_qayta_hikoya_3():
     return s.svg(_qh_xona() + ona.chiz() + f'<g {suyan}>{bola.chiz()}</g>'
                  + pufak(110, 50, 112, 56, dum=(-22, 54), ich=ich, style=s.mayin((4, 97)))
                  + yurak(150, 120, 1.0, s.suz(52, 76, dy=-18, kalit=False)) + yurak(176, 104, 0.8, s.suz(62, 86, dy=-18, kalit=True)))
+
+
+# ---------------- j_rolli_reja ----------------
+# Doʻkon oʻyini: reja (bola chizadi: ona — xaridor, savat bilan; bola — sotuvchi, peshtaxta ortida), oʻyin va
+# rollarni almashish (sotuvchi kepkasi onaga oʻtadi), oxirida rejani birga tekshirish.
+
+RR_BX = 224                                    # yaqin kadr: bola
+RR_Q = (124, 194, 88, 52)                      # reja qogʻozi: x, y, eni, boʻyi (taxtachada, stol ustida)
+RR_RANG = AQL                                  # bolaning mum qalami
+
+
+def _tor(nuqtalar, yopiq=False, qadam=4.0):
+    """Siniq chiziqni zichlaydi: Catmull-Rom burchaklarni yumaloqlamasin (qoʻl bilan chizilgan toʻgʻri chiziqlar)."""
+    P = list(nuqtalar) + ([nuqtalar[0]] if yopiq else [])
+    nat = []
+    for (x1, y1), (x2, y2) in zip(P, P[1:]):
+        m = max(1, int(math.hypot(x2 - x1, y2 - y1) / qadam))
+        nat += [(x1 + (x2 - x1) * i / m, y1 + (y2 - y1) * i / m) for i in range(m)]
+    nat.append(P[-1])
+    return nat
+
+
+def _reja_chizgilar():
+    """Bolaning reja rasmi (sahna koordinatasida): chapda ona (uchburchak koʻylak) savat bilan — xaridor;
+    oʻngda bola (boshida kepka) peshtaxta yonida, peshtaxtada ikki olma — sotuvchi. [(nuqtalar, yopiq)]."""
+    return [
+        (_doira_nuqtalar(138, 207, 5.5), True),                                     # ona: bosh
+        (_tor([(138, 213), (130, 235), (146, 235)], yopiq=True), False),            # koʻylak
+        (_tor([(134, 241), (134, 235.5), (142, 235.5), (142, 241)]), False),        # oyoqlar
+        (_tor([(143, 221), (151, 225)]), False),                                    # qoʻl
+        ([(149, 225), (151, 231), (157, 234), (163, 231), (165, 225)], True),       # savat
+        ([(151, 225), (153, 218.5), (157, 216.5), (161, 218.5), (163, 225)], False),  # savat dastasi
+        (_doira_nuqtalar(178, 211, 5), True),                                       # bola: bosh
+        ([(172.5, 209), (174, 204.5), (178, 203), (182, 204.5), (183.5, 208.5), (189, 209.5)], False),  # kepka
+        (_tor([(178, 216), (178, 228.5), (173.5, 240)]), False),                    # tana, oyoq
+        (_tor([(178, 228.5), (182.5, 240)]), False),                                # oyoq
+        (_tor([(178, 221), (186, 225)]), False),                                    # qoʻl
+        (_tor([(186, 226), (207, 226), (207, 242), (186, 242)], yopiq=True), False),  # peshtaxta
+        (_doira_nuqtalar(192, 222.4, 3.3, n=6), True),                              # olmalar
+        (_doira_nuqtalar(201, 222.4, 3.3, n=6), True),
+    ]
+
+
+def _reja_taxta():
+    """Taxtacha (qisqichli) va oq qogʻoz: stol ustida tik suyab qoʻyilgan."""
+    x, y, w, h = RR_Q
+    return (f'<rect x="{x - 7}" y="{y - 9}" width="{w + 14}" height="{QC_STOL - y + 9}" rx="5" fill="{TANA}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            f'<rect x="{x + w / 2 - 13}" y="{y - 13}" width="26" height="10" rx="3" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2"/>')
+
+
+def _reja_rasm(s, a=None, b=None):
+    """Reja rasmi. a..b berilsa — shu oraliqda chiziladi (qaytaradi: svg, vaqtlar); aks holda tayyor rasm."""
+    ch = _reja_chizgilar()
+    if a is None:
+        return ''.join(_chizish(s, p, 0, 0.5, rang=RR_RANG, eni=2.6, yopiq=y)[0] for p, y in ch), []
+    uz = [sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(pts + ([pts[0]] if y else []), pts[1:] + ([pts[0]] if y else []))) for pts, y in ch]
+    TANAF = 1.2                                     # chizgʻilar orasida qalamni koʻchirish
+    birlik = (b - a - TANAF * (len(ch) - 1)) / sum(uz)
+    svg, vaqtlar, t = '', [], a
+    for (pts, y), L in zip(ch, uz):
+        t1 = t + L * birlik
+        g, v = _chizish(s, pts, round(t, 2), round(t1, 2), rang=RR_RANG, eni=2.6, yopiq=y)
+        svg += g
+        vaqtlar.append(v)
+        t = t1 + TANAF
+    return svg, vaqtlar
+
+
+def _siyrak(vaqtlar, oraliq=0.7):
+    """Qalam yoʻli kadrlarini siyraklashtiradi (fayl hajmi uchun): kamida `oraliq` foiz, oxirgisi doim qoladi."""
+    nat = [vaqtlar[0]]
+    for t_, p in vaqtlar[1:-1]:
+        if t_ - nat[-1][0] >= oraliq:
+            nat.append((t_, p))
+    return nat + [vaqtlar[-1]]
+
+
+def _dokon_belgi(k=1.0):
+    """Pufak uchun: doʻkon — yoʻl-yoʻl soyabon, ustunlar, peshtaxtada olmalar."""
+    yol = ''.join(f'<rect x="{-15 + i * 7.5}" y="-15" width="7.5" height="9" fill="{ANOR if i % 2 == 0 else OQ}"/>' for i in range(4))
+    return (f'<g transform="scale({k})">'
+            f'<path d="M-12 -6 V6 M12 -6 V6" stroke="{SIYOH}" stroke-width="2"/>{yol}'
+            f'<path d="M-15 -15 H15 V-6 Q11.25 -2 7.5 -6 Q3.75 -2 0 -6 Q-3.75 -2 -7.5 -6 Q-11.25 -2 -15 -6 Z" fill="none" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<circle cx="-5" cy="3" r="3.4" fill="{ANOR}" stroke="{SIYOH}" stroke-width="1.4"/><circle cx="3" cy="3" r="3.4" fill="{ANOR}" stroke="{SIYOH}" stroke-width="1.4"/>'
+            f'<rect x="-15" y="6" width="30" height="9" rx="1.5" fill="{TANA}" stroke="{SIYOH}" stroke-width="1.8"/></g>')
+
+
+def _rr_odamlar(s):
+    ona, bola = _qc_odamlar(s, BX=RR_BX)
+    x, y, w, h = RR_Q
+    ona.qol('ong', _koz_ostida(ona, 'ong', (x - 4, y + 34)), tomon='past')           # taxtachani ushlab turadi
+    return ona, bola
+
+
+@sahna('j_rolli_reja', 1)
+def j_rolli_reja_1():
+    """Oʻyindan oldin reja: ona «Doʻkon oʻynaymiz. Kim kim boʻladi?» deb soʻraydi (pufakda doʻkon va soʻroq).
+    Bola aytib turib, taxtachadagi qogʻozga chizadi: ona — savat bilan xaridor, oʻzi — kepkali sotuvchi,
+    peshtaxtada olmalar. Ona jilmayib bosh irgʻaydi."""
+    s = Sahna(14)
+    ona, bola = _rr_odamlar(s)
+    A, B = 24, 88
+    rasm, vaqtlar = _reja_rasm(s, A, B)
+    MK = 1.5
+    uch = (-16 * MK, -6 * MK)
+    dam = bola.sahnaga(-7, -101)                       # mum qalamli qoʻl iyagida: oʻylaydi / tayyor
+    yol = {0: dam, A - 6: dam}
+    for v in vaqtlar:
+        (t0, p0), (t1, p1) = v[0], v[-1]
+        yol[t0 - 0.5] = (p0[0] - uch[0] + 2, p0[1] - uch[1] - 5)
+        yol.update({t_: (p[0] - uch[0], p[1] - uch[1]) for t_, p in _siyrak(v)})
+        yol[t1 + 0.5] = (p1[0] - uch[0] + 2, p1[1] - uch[1] - 5)
+    yol[B + 4], yol[100] = dam, dam
+    yol = {round(t_, 2): p for t_, p in sorted(yol.items())}
+    _qol_yoli(bola, 'ch', dam, yol, tomon='past')
+    bola.qol('ong', _koz_ostida(bola, 'ong', (272, 250)))
+    bola.qara(-8, 6, yol={0: (-7, -3), A - 4: (-7, -3), A: (-8, 6), 100: (-8, 6)}).kul(B + 2, 99, kalit=True).qis(12, 60)
+    bola.gapir(A + 4, A + 22, qadam=5, kalit=False).gapir(A + 34, A + 50, qadam=5, kalit=False)
+    ona.qara(10, 5, yol={0: (6, -2), A: (10, 5), 100: (10, 5)}).kul(0, 99).gapir(3, 16, qadam=4, kalit=False).qis(40)
+    ona.bosh(0, {0: 0, B: 0, B + 2.5: 5, B + 5: 0, B + 7.5: 5, B + 10: 0, 100: 0})
+    mum = bola.kaftda('ch', f'<g transform="scale({MK})">{_mum(RR_RANG, uch=(-16, -6))}</g>')
+    ochir = s.harakat(O(1), {0: O(1), 96: O(1), 99: O(0), 100: O(0)}, ease='linear')
+    ich = _gap(_dokon_belgi(1.0), _sorov_belgi(0, 0, 0.9, KUBIK), oraliq=36)
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + bola.qol_svg('ong')
+                 + _reja_taxta() + f'<g {ochir}>{rasm}</g>' + ona.qol_svg('ong') + mum + bola.qol_svg('ch')
+                 + pufak(150, 42, 84, 50, dum=(-50, 44), ich=ich, style=s.mayin((2, 97))))
+
+
+def _belgi_tasdiq(k=1.0):
+    """Rejadagi band bajarildi: yashil doirada oq belgi (shakl va rang)."""
+    return (f'<g transform="scale({k})"><circle r="8" fill="{MUHIT}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<path d="M-3.8 0.2 L-1 3.2 L4 -3" fill="none" stroke="{OQ}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>')
+
+
+def _reja_mini(k=1.0):
+    """Pufak uchun: kichik reja qogʻozi (taxtacha) — ichida ikki odamcha."""
+    return (f'<g transform="scale({k})"><rect x="-13" y="-14" width="26" height="30" rx="3" fill="{TANA}" stroke="{SIYOH}" stroke-width="1.8"/>'
+            f'<rect x="-10" y="-9" width="20" height="22" rx="1.5" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.4"/>'
+            f'<rect x="-5" y="-17" width="10" height="5" rx="1.5" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="1.4"/>'
+            + ''.join(f'<circle cx="{x}" cy="-2" r="2.4" fill="none" stroke="{RR_RANG}" stroke-width="1.5"/>'
+                      f'<path d="M{x} 0.5 V7 M{x - 3} 3 H{x + 3}" stroke="{RR_RANG}" stroke-width="1.5" stroke-linecap="round"/>' for x in (-4.5, 4.5))
+            + '</g>')
+
+
+# --- 2-qadam: doʻkon oʻyini ---
+
+RR_OX, RR_BX2 = 92, 224                         # ona (tizzada) va bola (tik) — peshtaxta ikki yonida
+RR_P0, RR_P1, RR_PY = 136, 204, 206             # peshtaxta: chap, oʻng, ust
+RR_OLMA = {'L': 166, 'M': 178, 'R': 190}        # peshtaxtadagi olmalar (x)
+RR_SAVAT = (148, RR_PY)                         # xaridor savati peshtaxtada
+RR_TANGA = (198, RR_PY - 2)                     # sotuvchi tangani shu yerga qoʻyadi
+RR_OR = 6                                       # olma radiusi
+
+
+def _tanga(k=1.0):
+    return (f'<g transform="scale({k})"><circle r="5.2" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.6"/>'
+            f'<circle r="2.6" fill="none" stroke="{SIYOH}" stroke-width="1" opacity="0.5"/></g>')
+
+
+def _kepka(k=1.0):
+    """Sotuvchi kepkasi: (0, 0) — gumbaz asosining oʻrtasi, soyabogʻi oʻngga."""
+    return (f'<g transform="scale({k})">'
+            f'<path d="M16 -2 Q30 -3 36 2 Q28 5 16 3 Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<path d="M-22 1 Q-23 -16 0 -18 Q23 -16 22 1 Q0 -3 -22 1 Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/>'
+            f'<path d="M-21 -3 Q0 -7 21 -3" fill="none" stroke="{OQ}" stroke-width="2.6"/>'
+            f'<circle cx="0" cy="-18" r="2.6" fill="{ANOR}" stroke="{SIYOH}" stroke-width="1.6"/></g>')
+
+
+def _kepka_joyi(odam, yb):
+    """Kepka asosi (sahnada) va masshtabi: yb — boshning (kattalashtirilmagan) koordinatasidagi balandlik."""
+    return odam.sahnaga(*odam._bosh_nuqta(odam.YUZ[0], yb)), odam.k * odam.BOSH_K
+
+
+def _soyabon(x0, x1, y0, y1, ustunlar):
+    """Doʻkon soyaboni: yoʻl-yoʻl, pastki cheti toʻlqinli; ustunlar peshtaxtadan koʻtariladi."""
+    n_ = 6
+    w = (x1 - x0) / n_
+    ust = ''.join(f'<path d="M{x} {RR_PY} V{y1}" stroke="{SIYOH}" stroke-width="5" stroke-linecap="round"/>'
+                  f'<path d="M{x} {RR_PY} V{y1}" stroke="{TANA}" stroke-width="2"/>' for x in ustunlar)
+    tolqin = ''.join(f' Q{x0 + w * (i + 0.5):.1f} {y1 + 7} {x0 + w * (i + 1):.1f} {y1}' for i in reversed(range(n_)))
+    tolqin = f'M{x1} {y0} L{x1} {y1}' + ''.join(f' Q{x1 - w * (i + 0.5):.1f} {y1 + 7} {x1 - w * (i + 1):.1f} {y1}' for i in range(n_)) + f' L{x0} {y0} Z'
+    yol = ''.join(f'<rect x="{x0 + i * w:.1f}" y="{y0}" width="{w:.1f}" height="{y1 - y0 + 7}" fill="{ANOR if i % 2 == 0 else OQ}"/>' for i in range(n_))
+    return (ust + f'<clipPath id="soyabon"><path d="{tolqin}"/></clipPath><g clip-path="url(#soyabon)">{yol}</g>'
+            f'<path d="{tolqin}" fill="none" stroke="{SIYOH}" stroke-width="{KONTUR}" stroke-linejoin="round"/>')
+
+
+def _peshtaxta():
+    x0, x1, y = RR_P0, RR_P1, RR_PY
+    return (f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="{YER - y}" fill="{TANA}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<rect x="{x0 - 5}" y="{y - 2}" width="{x1 - x0 + 10}" height="9" rx="3" fill="{TANA}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
+            f'<path d="M{x0 + 8} {y + 22} H{x1 - 8} M{x0 + 8} {y + 38} H{x1 - 8}" stroke="{SIYOH}" stroke-width="1.6" opacity="0.3"/>')
+
+
+def _almash_belgi(k=1.0):
+    """Rollarni almashish: ikki qarama-qarshi strelka (yuqorisi oʻngga, pastkisi chapga)."""
+    return (f'<g transform="scale({k})"><circle r="17" fill="{OQ}" stroke="{SIYOH}" stroke-width="2"/>'
+            + _strelka('M-9 -4 Q0 -12 9 -4', (9.5, -3.5), 40) + _strelka('M9 4 Q0 12 -9 4', (-9.5, 3.5), 220) + '</g>')
+
+
+@sahna('j_rolli_reja', 2)
+def j_rolli_reja_2():
+    """Reja boʻyicha oʻynash: peshtaxta ustida yoʻl-yoʻl soyabon (doʻkon). Bola — sotuvchi (qizil kepkada):
+    peshtaxtadan olma olib onaga uzatadi, ona tanga beradi va olmani savatiga soladi. Keyin rollar almashadi
+    (almashish belgisi): kepka boladan onaning boshiga oʻtadi. Endi ona sotadi — olma uzatadi, bola tanga beradi."""
+    s = Sahna(15)
+    ona = Ona(s, RR_OX, k=1.0)
+    bola = _bola(s, RR_BX2)
+    r_o, r_b = (112, 238), (210, 202)                     # dam: ona qoʻli tizzasida, bola qoʻli peshtaxta chetida
+    sv_x, sv_y = RR_SAVAT
+    olma_ush = lambda x: (x, RR_PY - RR_OR - 1)          # olmani ushlash nuqtasi
+    M_O, M_B = (160, 186), (174, 186)                     # A: uchrashish (ona, bola)
+    C_O, C_B = (174, 184), (188, 184)                     # C: uchrashish
+    # ona: A — tanga uzatadi, olmani savatga soladi; C — olma olib uzatadi, tanga oladi
+    _qol_yoli(ona, 'ong', M_O, {0: r_o, 4: r_o, 12: M_O, 20: M_O, 27: (sv_x, sv_y - 18), 31: (sv_x, sv_y - 18), 37: r_o,
+                               58: r_o, 65: olma_ush(RR_OLMA['L']), 67: olma_ush(RR_OLMA['L']), 72: C_O, 80: C_O, 87: r_o, 100: r_o}, tomon='past')
+    # bola: A — olma olib uzatadi, tangani peshtaxtaga qoʻyadi; C — tangani olib beradi, olmani oladi
+    _qol_yoli(bola, 'ch', M_B, {0: r_b, 3: r_b, 8: olma_ush(RR_OLMA['R']), 10: olma_ush(RR_OLMA['R']), 14: M_B, 20: M_B,
+                               25: (RR_TANGA[0], RR_TANGA[1] - 3), 27: (RR_TANGA[0], RR_TANGA[1] - 3), 31: r_b,
+                               58: r_b, 64: (RR_TANGA[0], RR_TANGA[1] - 3), 66: (RR_TANGA[0], RR_TANGA[1] - 3), 72: C_B, 80: C_B, 87: r_b, 100: r_b}, tomon='past')
+    bola.qol('ong', 'dam')
+    # narsalar: kaftda va peshtaxtada (koʻrinish oraliqlari)
+    olma_q = f'<g transform="translate(0 -1)">{_olma(0, RR_OR, RR_OR)}</g>'
+    narsa_ = ''
+    narsa_ += ona.kaftda('ong', f'<g {s.korin((0, 16), (76, 100))}>{_tanga()}</g>', siljish=(0, -6))
+    narsa_ += ona.kaftda('ong', f'<g {s.korin((16, 29), kalit=False)}>{olma_q}</g>', siljish=(0, -8))
+    narsa_ += ona.kaftda('ong', f'<g {s.korin((66, 76), kalit=False)}>{olma_q}</g>', siljish=(0, -8))
+    narsa_ += bola.kaftda('ch', f'<g {s.korin((9, 16))}>{olma_q}</g>', siljish=(0, -8))
+    narsa_ += bola.kaftda('ch', f'<g {s.korin((16, 26), (65, 76), kalit=False)}>{_tanga(0.92)}</g>', siljish=(0, -6))
+    narsa_ += bola.kaftda('ch', f'<g {s.korin((76, 97), kalit=False)}>{olma_q}</g>', siljish=(0, -8))
+    stolda = (f'<g {s.korin((0, 9), (97, 100), kalit=False)}>{_olma(RR_OLMA["R"], RR_PY, RR_OR)}</g>'
+              f'<g {s.korin((0, 66), (97, 100))}>{_olma(RR_OLMA["L"], RR_PY, RR_OR)}</g>'
+              + _olma(RR_OLMA['M'], RR_PY, RR_OR)
+              + f'<g transform="translate({RR_TANGA[0]} {RR_TANGA[1]})"><g {s.korin((26, 65), kalit=False)}>{_tanga()}</g></g>')
+    sv_orqa, sv_old = savat(sv_x, sv_y, eni=24, boyi=15, rang=QUYOSH)
+    savat_ = (f'<path d="M{sv_x - 10} {sv_y - 15} Q{sv_x} {sv_y - 32} {sv_x + 10} {sv_y - 15}" fill="none" stroke="{SIYOH}" stroke-width="4.4" stroke-linecap="round"/>'
+              f'<path d="M{sv_x - 10} {sv_y - 15} Q{sv_x} {sv_y - 32} {sv_x + 10} {sv_y - 15}" fill="none" stroke="{TANA}" stroke-width="2" stroke-linecap="round"/>'
+              + sv_orqa + f'<g {s.korin((29, 97), kalit=False)}>{_olma(sv_x + 1, sv_y - 9, RR_OR)}</g>' + sv_old)
+    # yuzlar
+    ona.kul(0, 99).gapir(14, 22, qadam=4, kalit=False).gapir(70, 78, qadam=4, kalit=False)
+    ona.qara(8, 3, yol={0: (8, 3), 38: (8, 3), 41: (9, -6), 52: (4, -7), 56: (8, 3), 100: (8, 3)})
+    bola.gapir(10, 18, qadam=4, kalit=False).gapir(78, 86, qadam=4, kalit=False).kul(38, 58, 88, 99, kalit=False)
+    bola.qara(-8, 3, yol={0: (-8, 3), 38: (-8, 3), 41: (-4, -7), 52: (-9, -5), 56: (-8, 3), 100: (-8, 3)})
+    # kepka: bolada -> (uchadi) -> onada
+    (kb, kbk), (ko, kok) = _kepka_joyi(bola, -139), _kepka_joyi(ona, -157)
+    tepa = ((kb[0] + ko[0]) / 2, min(kb[1], ko[1]) - 58)
+    kyol = {0: kb, 40: kb, 46: tepa, 52: ko, 96: ko, 99: ko, 99.5: kb, 100: kb}
+    kmas = s.harakat(T(f'scale({kbk:.3f})'), {0: T(f'scale({kbk:.3f})'), 40: T(f'scale({kbk:.3f})'), 52: T(f'scale({kok:.3f})'),
+                                             99: T(f'scale({kok:.3f})'), 99.5: T(f'scale({kbk:.3f})'), 100: T(f'scale({kbk:.3f})')}, origin='0 0')
+    kepka = f'<g {s.yur(kb, kyol)}><g {s.harakat(O(1), {0: O(1), 96: O(1), 99: O(0), 99.5: O(1), 100: O(1)}, ease="linear")}><g {kmas}>{_kepka()}</g></g></g>'
+    yoy = f'M{kb[0]:.1f} {kb[1] - 22:.1f} Q{tepa[0]:.1f} {tepa[1] - 30:.1f} {ko[0] + 4:.1f} {ko[1] - 26:.1f}'
+    yoy_st = s.mayin((34, 54))
+    ux, uy = ko[0] + 4, ko[1] - 26
+    a = math.atan2(uy - (tepa[1] - 30), ux - tepa[0])
+    uchi = ''.join(f'L{ux - 8 * math.cos(a + z * 0.55):.1f} {uy - 8 * math.sin(a + z * 0.55):.1f} M{ux:.1f} {uy:.1f} ' for z in (-1, 1))
+    yoy_ = (f'<g {yoy_st}><path d="{yoy}" fill="none" stroke="{SIYOH}" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>'
+            f'<path d="M{ux:.1f} {uy:.1f} {uchi}" fill="none" stroke="{SIYOH}" stroke-width="2.4" stroke-linecap="round"/></g>')
+    almash = f'<g transform="translate(170 34)"><g {s.pop(34, 60)}>{_almash_belgi()}</g></g>'
+    return s.svg(_soyabon(128, 212, 74, 98, (RR_P0 + 4, RR_P1 - 4)) + soya(RR_OX, 50) + soya(RR_BX2, 26)
+                 + ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch',)) + _peshtaxta() + stolda + savat_
+                 + ona.qol_svg('ong') + bola.qol_svg('ch') + narsa_ + kepka + yoy_ + almash
+                 + chaqna(s, [(150, 150, 0.7), (202, 160, 0.7)], 88, 97))
+
+
+@sahna('j_rolli_reja', 3)
+def j_rolli_reja_3():
+    """Oxirida: ona rejani koʻrsatib «Rejamiz bajarildimi?» deb soʻraydi (pufakda reja va soʻroq). Ona
+    qogʻozdagi har bir bandni koʻrsatadi — xaridor, sotuvchi va doʻkon; bola «ha!» deb bosh irgʻaydi va
+    bandning yonida yashil belgi chiqadi. Oxirida ikkalasi quvonadi."""
+    s = Sahna(12)
+    ona, bola = _qc_odamlar(s, BX=RR_BX)
+    rasm, _ = _reja_rasm(s)
+    x, y, w, h = RR_Q
+    ushla = (x - 4, y + 34)
+    BAND = [((138, 243), (154, 204), 28), ((190, 246), (198, 205), 52)]        # (ona koʻrsatadi, belgi, vaqt)
+    yol = {0: ushla, 22: ushla}
+    for (kp, _, t_) in BAND:
+        yol[t_ - 6], yol[t_ + 6] = kp, kp
+    yol[BAND[-1][2] + 14], yol[100] = ushla, ushla
+    _qol_yoli(ona, 'ong', ushla, yol)
+    ona.qara(10, 5, yol={0: (8, -2), 20: (8, -2), 24: (10, 6), 70: (10, 6), 76: (12, -1), 100: (12, -1)})
+    ona.kul(0, 99).gapir(4, 18, qadam=4, kalit=False).gapir(70, 80, qadam=4, kalit=False)
+    stol_ong, tepa = (272, 250), (290, 166)                   # oxirida bola qoʻlini quvonib koʻtaradi
+    _qol_yoli(bola, 'ong', stol_ong, {0: stol_ong, 76: stol_ong, 82: tepa, 92: tepa, 98: stol_ong, 100: stol_ong}, tomon='tashqi')
+    bola.qara(-8, 6, yol={0: (-7, -3), 20: (-7, -3), 24: (-8, 6), 70: (-8, 6), 76: (-10, -2), 100: (-10, -2)})
+    bosh = {0: 0, 100: 0}
+    for (_, _, t_) in BAND:
+        bosh.update({t_: 0, t_ + 2.5: 6, t_ + 5: 0, t_ + 7.5: 6, t_ + 10: 0})
+    bola.bosh(0, bosh).kul(BAND[0][2], BAND[0][2] + 12, BAND[1][2], 99, kalit=True)
+    bola.qatlam('ogiz_ochiq', (BAND[0][2], BAND[0][2] + 8), (BAND[1][2], BAND[1][2] + 8), (76, 92), kalit=False)
+    belgi = ''.join(f'<g transform="translate({bx} {by})"><g {s.pop(t_ + 2, 97)}>{_belgi_tasdiq(0.9)}</g></g>' for (_, (bx, by), t_) in BAND)
+    ich = _gap(_reja_mini(1.0), _sorov_belgi(0, 0, 0.9, KUBIK), oraliq=34)
+    return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ong',)) + _qc_stol() + bola.qol_svg('ong')
+                 + _reja_taxta() + rasm + belgi + ona.qol_svg('ong')
+                 + pufak(150, 42, 84, 50, dum=(-50, 44), ich=ich, style=s.mayin((2, 30)))
+                 + chaqna(s, [(118, 186, 0.8), (226, 196, 0.7)], 78, 96)
+                 + yurak(250, 74, 0.9, s.suz(78, 96, dy=-16, kalit=False)))
