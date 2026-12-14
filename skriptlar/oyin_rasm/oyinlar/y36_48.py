@@ -1281,3 +1281,155 @@ def t_raqs_3():
     belgi2 = f'<g {s.korin((58, 92))}>{_mushuk_belgi(0.6)}</g>'
     bubble = pufak(68, 42, 78, 62, dum=(50, 34), ich=belgi1 + belgi2, style=s.mayin((12, 46), (58, 92), otish=3))
     return s.svg(_kolonka(s, RQ_KOL + 2, RAQS, kalit_pauza=True) + soya(RQ_ONA, 36) + ona.chiz() + soya(RQ_BOLA, 26) + bola.chiz() + bubble)
+
+
+# ---------------- t_quvlash ----------------
+
+def _yulduz(k=1.0, rang=QUYOSH):
+    """Besh burchakli yulduz (quvlovchi belgisi): (0, 0) — markaz."""
+    nuq = []
+    for i in range(10):
+        r = 11 if i % 2 == 0 else 4.6
+        a = math.radians(-90 + i * 36)
+        nuq.append(f'{r * math.cos(a):.1f} {r * math.sin(a):.1f}')
+    return f'<path d="M{" L".join(nuq)} Z" fill="{rang}" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round" transform="scale({k})"/>'
+
+
+def _yugur(s, odam, oraliqlar, kalit=(0, 0), qadam_px=20, qollar=((-24, -84), (24, -66), (-22, -66), (26, -84)), tik_ona=False):
+    """Yugurish: _yur_yol qadamlari va har qadamda qoʻllar navbat bilan yuqori-past (bukilgan qoʻl).
+    qollar: (ch_yuqori, ong_past, ch_past, ong_yuqori). Tashqi siljish uslubini qaytaradi."""
+    if tik_ona:
+        odam.SON = (10, -30)
+    tashqi = _yur_yol(s, odam, oraliqlar, kalit=kalit, qadam_px=qadam_px)
+    ch, ong = {0: qollar[0]}, {0: qollar[1]}
+    for a, b, x0, x1 in oraliqlar:
+        q = max(2, round(abs(x1 - x0) / qadam_px))
+        d = (b - a) / q
+        for i in range(q + 1):
+            t_ = a + d * i
+            ch[round(t_, 2)], ong[round(t_, 2)] = (qollar[0], qollar[1]) if i % 2 == 0 else (qollar[2], qollar[3])
+    ch[100], ong[100] = qollar[0], qollar[1]
+    odam.qol('ch', qollar[0], ch)
+    odam.qol('ong', qollar[1], ong)
+    return tashqi
+
+
+QV_ONA_Q = ((-44, -36), (30, -28), (-30, -28), (44, -36))
+
+
+def _tezlik(x, y, style=''):
+    """Yugurish chiziqlari (orqada): (x, y) — oʻng uchi."""
+    return f'<g {style}>' + ''.join(f'<path d="M{x - d} {y + dy} H{x - d - L}" stroke="{SIYOH}" stroke-width="2.4" stroke-linecap="round" opacity="0.35"/>' for d, dy, L in ((0, -14, 16), (6, 0, 20), (0, 14, 14))) + '</g>'
+
+
+@sahna('t_quvlash', 1)
+def t_quvlash_1():
+    """Bitta bola «quvlovchi» (boshida yulduzcha), qolganlar qochadi: oʻgʻil orqadan yuguradi, qiz va ona
+    oldinda kulib qochadi."""
+    s = Sahna(12)
+    BX, QX, OX, DX = 40, 156, 236, 56
+    yangila = s.harakat(O(1), {0: O(0), 4: O(1), 90: O(1), 96: O(0), 100: O(0)}, ease='linear')
+    bola = _bola(s, BX).kul(0, 99).qara(6, 0).gapir(10, 80, qadam=10, kalit=False)
+    qiz = _ortoq(s, QX).kul(0, 99).qara(-7, 0).qatlam('ogiz_ochiq', (8, 88))
+    ona = Ona(s, OX, k=0.86, holat='tik').kul(0, 99).qara(-7, 0).qatlam('ogiz_ochiq', (8, 88))
+    tb = _yugur(s, bola, [(6, 88, 0, DX + 14)], kalit=(DX * 0.5, 0))
+    tq = _yugur(s, qiz, [(6, 88, 0, DX)], kalit=(DX * 0.5, 0))
+    to = _yugur(s, ona, [(6, 88, 0, DX - 10)], kalit=(DX * 0.45, 0), qadam_px=26, qollar=QV_ONA_Q, tik_ona=True)
+    yulduz = f'<g transform="translate({BX} {YER - 168 * BK})"><g {s.sakra(10, 34, 58, dy=-4, eni=6)}>{_yulduz(1.1)}</g></g>'
+    tez = s.korin((8, 88))
+    return s.svg(_hovli(s).replace(daraxt(40, YER, 0.86), '')
+                 + f'<g {yangila}><g {to}>{soya(OX, 32)}{_tezlik(OX - 42, YER - 90, tez)}{ona.chiz()}</g>'
+                 f'<g {tq}>{soya(QX, 24)}{_tezlik(QX - 30, YER - 70, tez)}{qiz.chiz()}</g>'
+                 f'<g {tb}>{soya(BX, 24)}{_tezlik(BX - 30, YER - 70, tez)}{bola.chiz()}{yulduz}</g></g>')
+
+
+@sahna('t_quvlash', 2)
+def t_quvlash_2():
+    """Quvlovchi tekkizsa — u yangi quvlovchi: oʻgʻil yetib olib qizning yelkasiga tegadi (uchqun), yulduzcha
+    uning boshidan qizning boshiga uchib oʻtadi; endi qiz quvlaydi, oʻgʻil kulib orqaga qochadi."""
+    s = Sahna(12)
+    BX, QX = 54, 168
+    YB, YQ = 88, 40                    # tegishgacha siljish (oʻgʻil, qiz)
+    yangila = s.harakat(O(1), {0: O(0), 4: O(1), 92: O(1), 97: O(0), 100: O(0)}, ease='linear')
+    bola = _bola(s, BX).kul(0, 99).qatlam('ogiz_ochiq', (6, 32), (58, 92))
+    bola.qara(6, 0, yol={0: (6, 0), 50: (6, 0), 56: (7, -1), 100: (7, -1)})
+    qiz = _ortoq(s, QX).kul(0, 34, 44, 100).qara(-7, 0).qatlam('ogiz_ochiq', (6, 32), (58, 92)).qatlam('ogiz_o', (34, 46), kalit=False)
+    qiz.qatlam('qosh_baland', (34, 46), kalit=False)
+    tb = _yugur(s, bola, [(4, 34, 0, YB), (56, 92, YB, -20)], kalit=(YB, 0))
+    tq = _yugur(s, qiz, [(4, 34, 0, YQ), (56, 92, YQ, -30)], kalit=(YQ, 0))
+    # tegish: oʻng qoʻl qizning yelkasiga
+    teg = (QX + YQ - 15 * BK, YER - 88 * BK)
+    teg_l = ((teg[0] - BX - YB) / BK, (teg[1] - YER) / BK)
+    kalit, yol = bola._kaft['ong']
+    yol = {p: v for p, v in yol.items() if not 32 < p < 48}
+    yol.update({33: (24, -66), 36: teg_l, 42: teg_l, 47: (24, -66)})
+    bola.qol('ong', teg_l, dict(sorted(yol.items())))
+    # yulduzcha: oʻgʻil boshida -> uchib -> qiz boshida
+    YY = YER - 168 * BK
+    y_bola = f'<g {s.korin((0, 42), kalit=False)}><g transform="translate({BX} {YY})">{_yulduz(1.1)}</g></g>'
+    y_qiz = f'<g {s.korin((54, 99.98))}><g transform="translate({QX} {YY})">{_yulduz(1.1)}</g></g>'
+    dx = (QX + YQ) - (BX + YB)
+    uch = s.sur((0, 0), {0: (0, 0), 42: (0, 0), 48: (dx / 2, -30), 54: (dx, 0), 100: (dx, 0)})
+    y_uch = f'<g {s.korin((42, 54), kalit=False)}><g transform="translate({BX + YB} {YY})"><g {uch}>{_yulduz(1.1)}</g></g></g>'
+    oz = lambda x, st: f'<g transform="translate({2 * x} 0) scale(-1 1)">{_tezlik(x, YER - 70, st)}</g>'    # oʻngda (chapga yugurganda)
+    return s.svg(_hovli(s).replace(daraxt(40, YER, 0.86), '')
+                 + f'<g {yangila}><g {tq}>{soya(QX, 24)}{_tezlik(QX - 30, YER - 70, s.korin((6, 34), kalit=False))}{oz(QX + 30, s.korin((58, 92), kalit=False))}'
+                 f'{qiz.chiz()}{y_qiz}</g>'
+                 f'<g {tb}>{soya(BX, 24)}{_tezlik(BX - 30, YER - 70, s.korin((6, 34), kalit=False))}{oz(BX + 30, s.korin((58, 92), kalit=False))}'
+                 f'{bola.chiz()}{y_bola}</g>{y_uch}</g>'
+                 + chaqna(s, [(teg[0] + 4, teg[1] - 8, 1.0)], 34, 46))
+
+
+def _konus(x, y, k=1.0, style=''):
+    """Yoʻl-yoʻl konus (chegara belgisi): (x, y) — asosi oʻrtasi."""
+    return (f'<g transform="translate({x} {y}) scale({k})"><g {style}>'
+            f'<rect x="-14" y="-5" width="28" height="6" rx="2" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2.2"/>'
+            f'<path d="M-9 -5 L-2.5 -34 Q0 -37 2.5 -34 L9 -5 Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2.2" stroke-linejoin="round"/>'
+            f'<path d="M-6.4 -16 L6.4 -16 L5.2 -22 L-5.2 -22 Z" fill="{OQ}"/></g></g>')
+
+
+QV_KONUS = [(20, 282), (34, 224), (296, 224), (310, 282)]      # chap-old, chap-orqa, oʻng-orqa, oʻng-old
+
+
+@sahna('t_quvlash', 3)
+def t_quvlash_3():
+    """Xavfsiz chegaralarni oldindan kelishib oling: ona gapirib qoʻllarini keng yoyadi, chegara chizigʻi
+    konusdan konusga birma-bir tortiladi (konus sakraydi), bolalar qarab turadi. Soʻng bolalar faqat chegara
+    ichida quvlashadi."""
+    s = Sahna(12)
+    OX, BX, QX = 165, 58, 272
+    ona = Ona(s, OX, k=0.84, holat='tik').kul(0, 99).qis(40).gapir(6, 56, qadam=7, kalit=False)
+    yoy = {'ch': (-84, -108), 'ong': (84, -108)}
+    for yon in ('ch', 'ong'):
+        ona.qol(yon, yoy[yon], {0: 'dam', 6: 'dam', 12: yoy[yon], 54: yoy[yon], 60: 'dam', 100: 'dam'})
+    oraliq = [(8, 20), (20, 32), (32, 44), (44, 56)]
+    yon_nigoh = [(-7, 4), (-6, -1), (6, -1), (7, 4)]
+    q = {0: (0, 2), 60: (0, 2), 100: (0, 2)}
+    for (a, b), v in zip(oraliq, yon_nigoh):
+        q[a + 2] = q[b] = v
+    ona.qara(0, 2, yol=q)
+    konus = [_konus(kx, ky, 0.95 if ky < 250 else 1.05, s.sakra(oraliq[min(i, 3)][0] if i < 4 else 56, dy=-7, eni=4)) for i, (kx, ky) in enumerate(QV_KONUS)]
+    chiziq = ''
+    for i, (a, b) in enumerate(oraliq[:3]):
+        (x0, y0), (x1, y1) = QV_KONUS[i], QV_KONUS[i + 1]
+        st = s.mayin((a + 4, 97), otish=4)
+        chiziq += (f'<g {st}><path d="M{x0} {y0 - 3} L{x1} {y1 - 3}" stroke="{SIYOH}" stroke-width="6" stroke-dasharray="10 7" stroke-linecap="round"/>'
+                   f'<path d="M{x0} {y0 - 3} L{x1} {y1 - 3}" stroke="{QUYOSH}" stroke-width="3" stroke-dasharray="10 7" stroke-linecap="round"/></g>')
+    (x0, y0), (x1, y1) = QV_KONUS[3], QV_KONUS[0]
+    old = (f'<g {s.mayin((48, 97), otish=4)}><path d="M{x0} {y0 - 3} L{x1} {y1 - 3}" stroke="{SIYOH}" stroke-width="6" stroke-dasharray="10 7" stroke-linecap="round"/>'
+           f'<path d="M{x0} {y0 - 3} L{x1} {y1 - 3}" stroke="{QUYOSH}" stroke-width="3" stroke-dasharray="10 7" stroke-linecap="round"/></g>')
+    # bolalar: chiziq tortilayotganda qaraydi, keyin chegara ichida quvlashadi
+    bola = _bola(s, BX).kul(0, 99).qatlam('ogiz_ochiq', (62, 96), kalit=False)
+    qiz = _ortoq(s, QX).kul(0, 99).qatlam('ogiz_ochiq', (62, 96), kalit=False)
+    for odam in (bola, qiz):
+        odam.qara(0, 2, yol=q)
+    tb = _yugur(s, bola, [(62, 78, 0, 56), (80, 96, 56, 0)])
+    tq = _yugur(s, qiz, [(62, 78, 0, -56), (80, 96, -56, 0)])
+    for odam in (bola, qiz):
+        for yon in ('ch', 'ong'):
+            k_, y_ = odam._kaft[yon]
+            odam.qol(yon, 'dam', {p: v for p, v in y_.items() if p >= 60} | {0: 'dam', 58: 'dam'})
+    return s.svg(_quyosh(292, 40, 14, s.bur(0, {0: 0, 100: 45}, ease='linear')) + f'<rect x="-4" y="216" width="{ENI + 8}" height="{BOYI - 212}" fill="{MUHIT_FON}"/>'
+                 + chiziq + konus[1] + konus[2] + soya(OX, 32) + ona.chiz()
+                 + f'<g {tb}>{soya(BX, 24)}{bola.chiz()}</g><g {tq}>{soya(QX, 24)}{qiz.chiz()}</g>'
+                 + old + konus[0] + konus[3])
