@@ -808,6 +808,26 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: j_video",
       "matn": "Bolani tizzangizga oʻtqazing, telefonni oʻzingiz ushlang: dada qoʻshiq aytsin, «Ana, dada!» deng.",
       "rasm": "ekran"
+    },
+    "t_divan": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_divan",
+      "matn": "Divanni ushlab turganda oʻyinchoqni sal nariroqqa qoʻying — yonlab yurib yetsin.",
+      "rasm": "top"
+    },
+    "t_tunnel": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_tunnel",
+      "matn": "Karton qutini tunnel qiling, narigi uchidan chaqiring — chiqqanda «Ku-ku!» deng.",
+      "rasm": "quti"
+    },
+    "a_korqil": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_korqil",
+      "matn": "Qutini silkitib koʻrsating, keyin bolaga bering va kuting — takrorlarmikan?",
+      "rasm": "shiqildoq"
+    },
+    "a_burun": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_burun",
+      "matn": "Oʻz burningizga, keyin bolanikiga tegib nomlang, soʻng soʻrang: «Burning qani?»",
+      "rasm": "qogirchoq"
     }
   }
 }

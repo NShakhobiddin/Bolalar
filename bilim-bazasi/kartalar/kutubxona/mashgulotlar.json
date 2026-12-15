@@ -4861,5 +4861,130 @@
     "xavfsizlik": "Faqat qarindosh uzoqda bo'lsa. Telefonni bolaga bermang, qo'ng'iroqdan keyin boshqa ekran ko'rsatmang",
     "osonroq": "1–2 daqiqalik qisqa qo'ng'iroq",
     "qiyinroq": "18 oydan: bola o'yinchog'ini yoki kitobchasini ko'rsatsin"
+  },
+  {
+    "id": "t_divan",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      9,
+      13
+    ],
+    "nomi": "Divan bo'ylab",
+    "maqsad": "Mebelni ushlab yonlab yurish, og'irlikni bir oyoqdan ikkinchisiga o'tkazish",
+    "daqiqa": 5,
+    "materiallar": [
+      "Past divan yoki mustahkam past stol",
+      "Sevimli o'yinchoq"
+    ],
+    "qadamlar": [
+      "Bola divanni ushlab turganda, o'yinchoqni sal nariroqqa qo'ying",
+      "Divanni ushlagan holda yonlab yurib, o'yinchoqqa yetsin",
+      "Yetganda maqtang, keyin o'yinchoqni boshqa tomonga qo'ying"
+    ],
+    "manba": [
+      "S01",
+      "S04",
+      "S132",
+      "S133"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Mebel devorga mahkamlangan bo'lsin, tortmalar yopiq, ustida og'ir narsa turmasin. Stolning o'tkir burchaklarini yoping. Yurgizgich (xodunok) ishlatmang",
+    "osonroq": "O'yinchoqni qo'li yetadigan joyga qo'ying",
+    "qiyinroq": "O'yinchoqni yaqin turgan stulga qo'ying: divandan stulga bir qadam bosib o'tsin"
+  },
+  {
+    "id": "t_tunnel",
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "yosh": [
+      9,
+      18
+    ],
+    "nomi": "Quti tunnel",
+    "maqsad": "Tor joyda emaklash, tanani his qilish, ko'zdan yo'qolgan narsa yo'qolmasligini bilish",
+    "daqiqa": 10,
+    "materiallar": [
+      "Ikki uchi ochiq katta karton quti",
+      "Ro'mol"
+    ],
+    "qadamlar": [
+      "Qutini yoni bilan yotqizing, ikki uchini oching",
+      "Narigi uchidan qarab, bolani chaqiring",
+      "U emaklab chiqqanda “Ku-ku!” deb kutib oling"
+    ],
+    "manba": [
+      "S04",
+      "S12"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Qutidagi stepler va lenta bo'laklarini olib tashlang, plastik paket ishlatmang. Chiqish tomonida turing",
+    "osonroq": "Kalta quti",
+    "qiyinroq": "Ikki qutidan uzun tunnel, oxirida ro'moldan parda"
+  },
+  {
+    "id": "a_korqil",
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "yosh": [
+      9,
+      18
+    ],
+    "nomi": "Ko'r va qil",
+    "maqsad": "Ko'rgan harakatni takrorlash va uni eslab qolish",
+    "daqiqa": 5,
+    "materiallar": [
+      "Ichida shaqildoq bor, mahkam yopilgan quti",
+      "Piyola",
+      "Ro'mol"
+    ],
+    "qadamlar": [
+      "Bitta oddiy harakatni ko'rsating: masalan, qutini silkiting",
+      "Buyumni bolaga bering va kuting. Takrorlasa — quvoning, takrorlamasa — yana bir marta ko'rsating",
+      "Ertasi kuni avval shu buyumni bering: eslab qoldimi?"
+    ],
+    "manba": [
+      "S131",
+      "S127",
+      "S12"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Ro'molni bo'yniga o'ramang. Quti mahkam yopilgan bo'lsin, ichidagi mayda narsa chiqmasin",
+    "osonroq": "Faqat imo: qo'l silkitish, qarsak chalish",
+    "qiyinroq": "12–18 oyda ikki qadamli harakat: o'yinchoqni piyolaga soling, keyin ag'darib chiqaring"
+  },
+  {
+    "id": "a_burun",
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "yosh": [
+      10,
+      24
+    ],
+    "nomi": "Burning qani?",
+    "maqsad": "Tana a'zolari nomini tushunish, gapirmasdan oldin imo bilan javob berish",
+    "daqiqa": 3,
+    "materiallar": [
+      "Hech narsa kerak emas"
+    ],
+    "qadamlar": [
+      "O'z burningizga tegib ayting: “Mening burnim!”",
+      "Bolaning burniga tegib ayting: “Sening burning!”",
+      "So'rang: “Burning qani?” va kuting. Har necha kunda bitta yangi a'zo qo'shing: ko'z, quloq, qo'l, oyoq"
+    ],
+    "manba": [
+      "S12",
+      "S01"
+    ],
+    "milliy": false,
+    "osonroq": "Faqat nomlang, so'ramang",
+    "qiyinroq": "18 oydan: “Dadangning burni qani?” yoki qo'g'irchoqda so'rang"
   }
 ]

@@ -808,6 +808,26 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: j_video",
       "matn": "Посадите на колени, телефон держите сами: папа поёт, а вы говорите: «Вот папа!»",
       "rasm": "ekran"
+    },
+    "t_divan": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_divan",
+      "matn": "Когда держится за диван, положите игрушку чуть дальше — пусть дойдёт боком.",
+      "rasm": "top"
+    },
+    "t_tunnel": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_tunnel",
+      "matn": "Сделайте туннель из коробки, позовите с другого конца — на выходе скажите «Ку-ку!»",
+      "rasm": "quti"
+    },
+    "a_korqil": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_korqil",
+      "matn": "Покажите, как трясти коробку, затем дайте малышу и подождите — повторит?",
+      "rasm": "shiqildoq"
+    },
+    "a_burun": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_burun",
+      "matn": "Дотроньтесь до своего носа, затем до его носа и спросите: «Где твой нос?»",
+      "rasm": "qogirchoq"
     }
   }
 }
