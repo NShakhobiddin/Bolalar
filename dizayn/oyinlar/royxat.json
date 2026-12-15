@@ -71,6 +71,11 @@
   "a_imo-2",
   "a_imo-3"
  ],
+ "a_juft": [
+  "a_juft-1",
+  "a_juft-2",
+  "a_juft-3"
+ ],
  "a_juftini_top": [
   "a_juftini_top-1",
   "a_juftini_top-2",
@@ -260,6 +265,11 @@
   "a_togri-2",
   "a_togri-3"
  ],
+ "a_topib": [
+  "a_topib-1",
+  "a_topib-2",
+  "a_topib-3"
+ ],
  "a_topishmoq": [
   "a_topishmoq-1",
   "a_topishmoq-2",
@@ -269,6 +279,11 @@
   "a_tushir-1",
   "a_tushir-2",
   "a_tushir-3"
+ ],
+ "a_uch": [
+  "a_uch-1",
+  "a_uch-2",
+  "a_uch-3"
  ],
  "a_uchdi": [
   "a_uchdi-1",
@@ -284,6 +299,11 @@
   "a_xarita-1",
   "a_xarita-2",
   "a_xarita-3"
+ ],
+ "a_yarim": [
+  "a_yarim-1",
+  "a_yarim-2",
+  "a_yarim-3"
  ],
  "a_yashir": [
   "a_yashir-1",
@@ -626,6 +646,11 @@
   "t_qaychi-2",
   "t_qaychi-3"
  ],
+ "t_qisqich": [
+  "t_qisqich-1",
+  "t_qisqich-2",
+  "t_qisqich-3"
+ ],
  "t_qoldan": [
   "t_qoldan-1",
   "t_qoldan-2",
@@ -705,6 +730,11 @@
   "t_velosiped-1",
   "t_velosiped-2",
   "t_velosiped-3"
+ ],
+ "t_yostiq": [
+  "t_yostiq-1",
+  "t_yostiq-2",
+  "t_yostiq-3"
  ],
  "t_zina": [
   "t_zina-1",
