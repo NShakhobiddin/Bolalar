@@ -12,7 +12,7 @@
 - 2026-12-14: kunlik o'yinlar tadqiqotidan (`docs/tadqiqot/reports/`, 5.1-bo'lim) 0–3 oylik 9 ta o'yin qo'shildi (egasi tasdig'i bilan): `t_kokrak`, `t_ikki_tomon`, `t_akaopa`, `t_soya`, `t_erkin`, `q_silash`, `a_kuzat`, `q_qoshiq`, `q_erkalama` (milliy). Manbalar S120–S126. Endi 169 ta o'yin va mashg'ulot, 19 tasi milliy. Kartalar o'zgarmadi: yangi o'yinlar faqat «O'yin» bo'limida chiqadi.
 - 2026-12-15: o'sha tadqiqotdan (5.2-bo'lim) 3–6 oylik 6 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_qolcha`, `t_atrof`, `a_ovoz`, `a_mato`, `t_tizza` (milliy), `t_chomil`. Manbalar S127–S128. Endi 175 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 2026-12-15: o'sha tadqiqotdan (5.3-bo'lim) 6–9 oylik 6 ta o'yin qo'shildi (egasi tasdig'i bilan): `t_qoldan`, `t_romol`, `a_qozon`, `a_oilakitob`, `t_patnis`, `j_video`. Manbalar S129–S130. Endi 181 ta o'yin va mashg'ulot, 20 tasi milliy.
-- 2026-12-15: o'sha tadqiqotdan (5.4-bo'lim) 9–12 oylik 4 ta o'yin qo'shildi (egasi tasdig'i bilan): `t_divan`, `t_tunnel`, `a_korqil`, `a_burun`. Manbalar S131–S133.
+- 2026-12-15: o'sha tadqiqotdan (5.4-bo'lim) 9–12 oylik 4 ta o'yin qo'shildi (egasi tasdig'i bilan): `t_divan`, `t_tunnel`, `a_korqil`, `a_burun`. Manbalar S131–S133. Endi 185 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 2026-12-15: o'sha tadqiqotdan (5.5-bo'lim) 12–18 oylik 6 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_kosacha`, `q_kitobyuz`, `t_zina`, `j_bekin`, `j_alo`, `t_qum`. Manbalar S134–S137. Endi 191 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 41 ta metod: mashhur kitoblar, pediatrlar va dalillangan ota-ona dasturlari, har biri A/B/C dalil darajasi bilan.
 - 48 ta muammo (23 tasi yangi) va 33 ta afsona (18 tasi yangi).
