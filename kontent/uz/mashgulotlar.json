@@ -885,6 +885,35 @@
     "a_yarim": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_yarim",
       "matn": "Rasmni ikki boʻlakka kesing. Bola «mushukni yana butun qilsin»."
+    },
+    "a_sevimli": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_sevimli",
+      "matn": "Bitta kitobni haftada kamida 3 kun oʻqing. Ikkinchi safardan soʻzni bola aytsin.",
+      "rasm": "kitob"
+    },
+    "t_lenta": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_lenta",
+      "matn": "Polga lenta yopishtiring. Qoʻllarni «qanot» qilib, lenta ustidan yuring."
+    },
+    "t_savat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_savat",
+      "matn": "Savatni 1 metr nariga qoʻying. Paypoq toʻpni pastdan oting: «Qara, silkit, qoʻyib yubor!»",
+      "rasm": "top"
+    },
+    "a_qayerda": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_qayerda",
+      "matn": "Bola koʻrib turganda oʻyinchoqni yashiring va joyini ayting: «Stol ostida».",
+      "rasm": "kubik"
+    },
+    "j_tashiymiz": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_tashiymiz",
+      "matn": "Oʻyinchoqlarni choyshabga qoʻying. Ikkovingiz burchagidan ushlab, «uy»ga tushirmay olib boring.",
+      "rasm": "adyol"
+    },
+    "a_quti": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_quti",
+      "matn": "Katta qutini nima uchunligini aytmay bering. Bola nima yasashini kuzating.",
+      "rasm": "quti"
     }
   }
 }

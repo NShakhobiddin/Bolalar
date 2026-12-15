@@ -1654,5 +1654,65 @@
     "muallif": "Center on the Developing Child, Harvard",
     "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/12/5-Games-to-Play-with-Toddlers_18_months.pdf",
     "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); PDF matni tekshirildi"
+  },
+  {
+    "id": "S139",
+    "nomi": "Horst va hamk., Front Psychol 2011; Williams va Horst, Front Psychol 2014: bir xil kitobni qayta o'qish va so'z o'rganish",
+    "daraja": "2",
+    "nima": "3 yoshlilar bir haftada bir xil hikoyani 3 marta eshitib, yangi so'zlarni o'rganib, eslab qolgan; uch xil hikoyani eshitganlar (yangi so'zni shuncha marta eshitgan bo'lsa ham) hech birini o'rganmagan. Qayta o'qish va o'qishdan keyin uxlash so'zni 7 kungacha eslab qolishga yordam bergan (tajriba)",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "3 yosh",
+    "qitalar": "Aql",
+    "muallif": "Jessica S. Horst, Kelly L. Parsons, Natasha M. Bryan; Sophie E. Williams",
+    "url": "https://doi.org/10.3389/fpsyg.2011.00017",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); PubMed tekshirildi (PMID 21713179, 24624111; Williams 2014: https://doi.org/10.3389/fpsyg.2014.00184)"
+  },
+  {
+    "id": "S140",
+    "nomi": "Logan va hamk., Child Care Health Dev 2012; Wick va hamk., Sports Med 2017: harakat ko'nikmasi dasturlari (meta-tahlillar)",
+    "daraja": "2",
+    "nima": "Rejali mashg'ulotlar yugurish, sakrash, otish kabi asosiy harakat ko'nikmalarini yaxshilagan (Logan: d=0,39; erkin o'yin guruhlarida d=0,06). Wick: 30 sinov, 3,3–5,5 yoshli 6126 bola, bog'cha sharoitida; predmet bilan ishlash SMD 1,36, joy almashtirish 0,94; ishonchlilik juda past",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "3–5,5 yosh",
+    "qitalar": "Tana",
+    "muallif": "Stephen W. Logan va hamk.; Kristin Wick va hamk.",
+    "url": "https://doi.org/10.1111/j.1365-2214.2011.01307.x",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); PubMed tekshirildi (PMID 21880055, 28386652; Wick 2017: https://doi.org/10.1007/s40279-017-0723-1)"
+  },
+  {
+    "id": "S141",
+    "nomi": "Pruden, Levine, Huttenlocher, Dev Sci 2011: fazo haqidagi so'zlar va fazoviy fikrlash",
+    "daraja": "2",
+    "nima": "Ota-ona 14–46 oylik bola bilan kundalik muloqotda fazo so'zlarini (katta, baland, aylana, chet) qancha ko'p ishlatsa, bola ham shuncha ko'p ishlatgan; ko'p ishlatgan bolalar 54 oyligida fazoviy masalalarni yaxshiroq yechgan (52 oila, kuzatuv)",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "14–54 oy",
+    "qitalar": "Aql",
+    "muallif": "Shannon M. Pruden, Susan C. Levine, Janellen Huttenlocher",
+    "url": "https://doi.org/10.1111/j.1467-7687.2011.01088.x",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); PubMed tekshirildi (PMID 22010900)"
+  },
+  {
+    "id": "S142",
+    "nomi": "Bay-Hinitz, Peterson, Quilitch, J Appl Behav Anal 1994: hamkorlik o'yinlari",
+    "daraja": "2",
+    "nima": "4–5 yoshli 70 bola (bog'cha): hamkorlik o'yinlarida hamkorlik ortib, tajovuz kamaygan; raqobat o'yinlaridan keyin aksincha. Keyingi erkin o'yinda ham shunday ta'sir kuzatilgan",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "4–5 yosh",
+    "qitalar": "Jamiyat, Qalb",
+    "muallif": "A. K. Bay-Hinitz, R. F. Peterson, H. R. Quilitch",
+    "url": "https://doi.org/10.1901/jaba.1994.27-435",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); PubMed tekshirildi (PMID 7928788)"
+  },
+  {
+    "id": "S143",
+    "nomi": "Bonawitz va hamk., Cognition 2011: ko'rsatma bolaning izlanishini toraytiradi",
+    "daraja": "2",
+    "nima": "Kattalar o'yinchoqning bitta vazifasini o'rgatib ko'rsatganda, maktabgacha yoshdagi bolalar deyarli faqat shu vazifa bilan o'ynagan; o'rgatilmagan bolalar keng izlangan (tajriba)",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "Maktabgacha yosh",
+    "qitalar": "Aql",
+    "muallif": "Elizabeth Bonawitz va hamk.",
+    "url": "https://doi.org/10.1016/j.cognition.2010.10.001",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); PubMed tekshirildi (PMID 21216395)"
   }
 ]

@@ -15,10 +15,11 @@
 - 2026-12-15: o'sha tadqiqotdan (5.4-bo'lim) 9–12 oylik 4 ta o'yin qo'shildi (egasi tasdig'i bilan): `t_divan`, `t_tunnel`, `a_korqil`, `a_burun`. Manbalar S131–S133. Endi 185 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 2026-12-15: o'sha tadqiqotdan (5.5-bo'lim) 12–18 oylik 6 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_kosacha`, `q_kitobyuz`, `t_zina`, `j_bekin`, `j_alo`, `t_qum`. Manbalar S134–S137.
 - 2026-12-15: o'sha tadqiqotdan (5.6-bo'lim) 18–24 oylik 6 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_topib`, `t_yostiq`, `a_juft`, `a_uch`, `t_qisqich`, `a_yarim`. Manba S138. Endi 197 ta o'yin va mashg'ulot, 20 tasi milliy.
+- 2026-12-15: o'sha tadqiqotdan (5.7-bo'lim) 2–3 yoshli 6 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_sevimli`, `t_lenta`, `t_savat`, `a_qayerda`, `j_tashiymiz`, `a_quti`. Manbalar S139–S143. Endi 203 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 41 ta metod: mashhur kitoblar, pediatrlar va dalillangan ota-ona dasturlari, har biri A/B/C dalil darajasi bilan.
 - 48 ta muammo (23 tasi yangi) va 33 ta afsona (18 tasi yangi).
 - O'zbekiston davlat talablari (2018) bo'yicha bog'cha dasturi maqsadlari — kartada alohida bo'lim.
-- 138 ta manba (S01–S138); ilmiy maqolalar DOI havolasi bilan.
+- 143 ta manba (S01–S143); ilmiy maqolalar DOI havolasi bilan.
 - `Dalillar_sharhi_v0.3.md` — har bir bo'lim qaysi dalilga tayanishi, bahsli joylar va mutaxassis tekshiradigan joylar.
 
 ## Tuzilma
@@ -28,7 +29,7 @@
 | `karta_shablon.schema.json` | Har bir karta mos kelishi kerak bo'lgan JSON sxema (v0.3) |
 | `kartalar/<oy>oy_<qita>.json` | Bitta karta, masalan `72oy_aql.json` (6 yosh, aql) |
 | `kartalar/kartalar_hammasi.json` | 80 ta kartaning hammasi bitta faylda |
-| `kartalar/kutubxona/mashgulotlar.json` | 197 ta o'yin va mashg'ulot: yosh oralig'i, qit'alar, qadamlar, xavfsizlik |
+| `kartalar/kutubxona/mashgulotlar.json` | 203 ta o'yin va mashg'ulot: yosh oralig'i, qit'alar, qadamlar, xavfsizlik |
 | `kartalar/kutubxona/metodlar.json` | 41 ta metod: g'oya, qadamlar, dalil darajasi va izohi, ehtiyot |
 | `kartalar/kutubxona/muammolar.json` | 48 ta muammo: izoh va «qachon shifokorga» |
 | `kartalar/kutubxona/afsonalar.json` | 33 ta afsona va dalil |

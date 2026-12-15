@@ -5348,5 +5348,187 @@
     "xavfsizlik": "Faqat katta bo'laklar; skrepka va o'tkir karton cheti bo'lmasin",
     "osonroq": "Rasmni o'rtasidan to'g'ri kesing",
     "qiyinroq": "3–4 bo'lak yoki qiya kesilgan rasm"
+  },
+  {
+    "id": "a_sevimli",
+    "qitalar": [
+      "aql",
+      "qalb"
+    ],
+    "yosh": [
+      24,
+      48
+    ],
+    "nomi": "Sevimli kitob — yana bir bor",
+    "maqsad": "Yangi so'zlarni o'rganish va eslab qolish",
+    "daqiqa": 10,
+    "materiallar": [
+      "Bitta rasmli kitob — ertak kitobi ham bo'ladi"
+    ],
+    "qadamlar": [
+      "Bir hafta uchun bitta kitob tanlang. Uni kamida 3 kun, iloji bo'lsa uyqu oldidan o'qing",
+      "Har safar 1–2 yangi so'zni rasmini ko'rsatib ayting",
+      "Ikkinchi o'qishdan boshlab so'z oldidan to'xtang — so'zni bola aytsin"
+    ],
+    "manba": [
+      "S139",
+      "S129",
+      "S01"
+    ],
+    "milliy": false,
+    "osonroq": "Har o'qishda bitta yangi so'z",
+    "qiyinroq": "Bola sahifani sizga “o'qib bersin”"
+  },
+  {
+    "id": "t_lenta",
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "yosh": [
+      24,
+      60
+    ],
+    "nomi": "Lenta ustida yur",
+    "maqsad": "Harakatdagi muvozanat, oyoqni chiziqqa qo'yish, diqqat",
+    "daqiqa": 5,
+    "materiallar": [
+      "2–3 metr qog'oz lenta; hovlida — arqon yoki bo'r"
+    ],
+    "qadamlar": [
+      "Polga 2–3 metr to'g'ri chiziq qilib lenta yopishtiring",
+      "Qo'llaringizni “qanot” qilib, lenta ustidan yurib ko'rsating",
+      "Endi bola yursin — oyog'i lentadan tushmasin"
+    ],
+    "manba": [
+      "S140",
+      "S04"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Paypoqni yeching yoki sirpanmaydigan paypoq kiydiring. Atrof bo'sh bo'lsin",
+    "osonroq": "Ikki chiziqli keng “yo'l” yasang",
+    "qiyinroq": "Tovon-barmoq qilib, orqaga yoki qo'lda piyola bilan yursin"
+  },
+  {
+    "id": "t_savat",
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "yosh": [
+      24,
+      48
+    ],
+    "nomi": "Savatga ot",
+    "maqsad": "Mo'ljalga otish, ko'z va qo'l muvofiqligi",
+    "daqiqa": 5,
+    "materiallar": [
+      "6 juft paypoqdan o'ralgan to'p",
+      "Kir savat"
+    ],
+    "qadamlar": [
+      "Savatni 1 metr nariga qo'ying",
+      "Pastdan otishni ko'rsating: “Qara, silkit, qo'yib yubor!”",
+      "Keyin yuqoridan oting. Paypoqlarni birga yig'ib, qaytadan boshlang"
+    ],
+    "manba": [
+      "S140",
+      "S01"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Deraza, televizor va odam yuziga qarab otilmaydi",
+    "osonroq": "1 metrdan katta savatga",
+    "qiyinroq": "2–3 metrdan kichik chelakka, faqat yuqoridan"
+  },
+  {
+    "id": "a_qayerda",
+    "qitalar": [
+      "aql",
+      "tana"
+    ],
+    "yosh": [
+      24,
+      48
+    ],
+    "nomi": "Ustida, ostida, ortida",
+    "maqsad": "Joyni bildiruvchi so'zlar: ustida, ichida, ostida, ortida",
+    "daqiqa": 5,
+    "materiallar": [
+      "Sevimli o'yinchoq"
+    ],
+    "qadamlar": [
+      "Bola ko'rib turganda o'yinchoqni yashiring va joyini ayting: “Stol ostida”",
+      "Keyin yashirincha bekiting va faqat so'z bilan ayting: “Savat ichida”",
+      "Endi bola yashirsin va qayerga qo'yganini aytsin"
+    ],
+    "manba": [
+      "S141",
+      "S01"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Zina, deraza va plita yonida yashirmang",
+    "osonroq": "Faqat uch so'z: ustida, ichida, ostida",
+    "qiyinroq": "“Ortida” so'zini qo'shing"
+  },
+  {
+    "id": "j_tashiymiz",
+    "qitalar": [
+      "jamiyat",
+      "tana"
+    ],
+    "yosh": [
+      24,
+      48
+    ],
+    "nomi": "Birga tashiymiz",
+    "maqsad": "Hamkorlik: harakatni boshqa odam bilan moslash",
+    "daqiqa": 5,
+    "materiallar": [
+      "Choyshab yoki sochiq",
+      "Yumshoq o'yinchoqlar"
+    ],
+    "qadamlar": [
+      "O'yinchoqlarni choyshabga qo'ying",
+      "Siz ikki burchagidan, bola qolgan ikki burchagidan ushlasin",
+      "O'yinchoqlarni tushirmay “uy”ga olib boring: “Birga uddaladik!”"
+    ],
+    "manba": [
+      "S142"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Yo'l bo'sh bo'lsin, zina yo'q",
+    "osonroq": "Avval yostiqni birga tashing",
+    "qiyinroq": "4 yoshdan: to'pni ikki kishi orqasi bilan, qo'lsiz tashiydi"
+  },
+  {
+    "id": "a_quti",
+    "qitalar": [
+      "aql",
+      "qalb",
+      "tana"
+    ],
+    "yosh": [
+      12,
+      72
+    ],
+    "nomi": "Katta karton quti",
+    "maqsad": "Go'yo o'yini, ijodkorlik, katta harakatlar",
+    "daqiqa": 15,
+    "materiallar": [
+      "Katta bo'sh karton quti"
+    ],
+    "qadamlar": [
+      "Qutini nima uchunligini aytmasdan bering",
+      "Bola undan nima yasashini kuzating: uy, mashina, kema",
+      "Bola boshlagan o'yinga ergashib qo'shiling va so'z qo'shing"
+    ],
+    "manba": [
+      "S01",
+      "S106",
+      "S143"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Temir skoba, lenta va plastikni olib tashlang. Quti zina va deraza yonida turmasin. Bola ichida o'tirganda qopqog'ini yopmang",
+    "qiyinroq": "30 oydan qutini rangli qalam bilan bo'yasin"
   }
 ]

@@ -885,6 +885,35 @@
     "a_yarim": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_yarim",
       "matn": "Разрежьте картинку на две части. Пусть малыш «снова соберёт кошку целой»."
+    },
+    "a_sevimli": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_sevimli",
+      "matn": "Читайте одну книжку не меньше 3 дней в неделю. Со второго раза слово говорит малыш.",
+      "rasm": "kitob"
+    },
+    "t_lenta": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_lenta",
+      "matn": "Наклейте ленту на пол. Раскиньте руки-«крылья» и пройдите по ленте."
+    },
+    "t_savat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_savat",
+      "matn": "Поставьте корзину в 1 метре. Бросьте мячик-носок снизу: «Смотри, замах, отпусти!»",
+      "rasm": "top"
+    },
+    "a_qayerda": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_qayerda",
+      "matn": "Спрячьте игрушку, пока малыш смотрит, и скажите, где она: «Под столом».",
+      "rasm": "kubik"
+    },
+    "j_tashiymiz": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_tashiymiz",
+      "matn": "Положите игрушки на простыню. Возьмитесь вдвоём за углы и донесите до «домика», не уронив.",
+      "rasm": "adyol"
+    },
+    "a_quti": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_quti",
+      "matn": "Дайте большую коробку, не говоря, для чего она. Посмотрите, что малыш сделает.",
+      "rasm": "quti"
     }
   }
 }
