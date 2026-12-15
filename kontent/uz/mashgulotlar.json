@@ -778,6 +778,36 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: t_chomil",
       "matn": "Bir qoʻl bilan boshi va orqasini ushlang, chaqaloq suvda tepinsin.",
       "rasm": "suv"
+    },
+    "t_qoldan": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_qoldan",
+      "matn": "Bir qoʻliga buyum bering, keyin oʻsha qoʻliga ikkinchisini uzating.",
+      "rasm": "qoshiq"
+    },
+    "t_romol": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_romol",
+      "matn": "Qutiga roʻmolchalar soling, uchini chiqarib qoʻying — oʻzi tortib chiqarsin.",
+      "rasm": "romol"
+    },
+    "a_qozon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_qozon",
+      "matn": "Qozonni ikki marta urib «Dum-dum!» deng, qoshiqni bering va kuting.",
+      "rasm": "musiqa"
+    },
+    "a_oilakitob": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_oilakitob",
+      "matn": "Oila suratlaridan kitobcha yasang, tizzangizda varaqlab nomlang: «Bu — buvi».",
+      "rasm": "kitob"
+    },
+    "t_patnis": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_patnis",
+      "matn": "Patnisga ozgina suv quying: shapillatsin, siqsin, quysin. Keyin suvni darhol toʻking.",
+      "rasm": "suv"
+    },
+    "j_video": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_video",
+      "matn": "Bolani tizzangizga oʻtqazing, telefonni oʻzingiz ushlang: dada qoʻshiq aytsin, «Ana, dada!» deng.",
+      "rasm": "ekran"
     }
   }
 }

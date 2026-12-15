@@ -778,6 +778,36 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: t_chomil",
       "matn": "Одной рукой держите голову и спинку, а малыш пусть толкается ножками в воде.",
       "rasm": "suv"
+    },
+    "t_qoldan": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_qoldan",
+      "matn": "Дайте предмет в одну ручку, затем протяните к ней же второй.",
+      "rasm": "qoshiq"
+    },
+    "t_romol": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_romol",
+      "matn": "Сложите платочки в коробку, оставьте кончик снаружи — пусть вытягивает сам.",
+      "rasm": "romol"
+    },
+    "a_qozon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_qozon",
+      "matn": "Стукните по кастрюле два раза: «Бум-бум!» — дайте ложку и подождите.",
+      "rasm": "musiqa"
+    },
+    "a_oilakitob": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_oilakitob",
+      "matn": "Сделайте книжку из семейных фото, листайте на коленях и называйте: «Это — бабушка».",
+      "rasm": "kitob"
+    },
+    "t_patnis": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_patnis",
+      "matn": "Налейте на поднос немного воды: пусть шлёпает, сжимает, переливает. Потом сразу вылейте.",
+      "rasm": "suv"
+    },
+    "j_video": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_video",
+      "matn": "Посадите на колени, телефон держите сами: папа поёт, а вы говорите: «Вот папа!»",
+      "rasm": "ekran"
     }
   }
 }

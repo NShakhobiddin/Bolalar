@@ -1534,5 +1534,29 @@
     "muallif": "Lyndel Hewitt va hamk.",
     "url": "https://doi.org/10.1016/j.infbeh.2017.10.001",
     "holat": "Kunlik o'yinlar tadqiqotidan (2026-12)"
+  },
+  {
+    "id": "S129",
+    "nomi": "Dowdall va hamk., Child Dev 2020: rasmli kitobni birga o'qish dasturlari (meta-tahlil)",
+    "daraja": "2",
+    "nima": "19 RCT: bolaning so'z ishlatishiga ta'siri d=0,41, tushunishiga d=0,26; dastur dozasi kam bo'lsa ta'sir minimal",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "1–6 yosh",
+    "qitalar": "Aql",
+    "muallif": "Nicholas Dowdall va hamk.",
+    "url": "https://doi.org/10.1111/cdev.13225",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); PubMed tekshirildi (PMID 30737957)"
+  },
+  {
+    "id": "S130",
+    "nomi": "AAP HealthyChildren: Water Beads — Harmful if Swallowed, Put in Ears (2025)",
+    "daraja": "1",
+    "nima": "Suv munchoqlari (gidrogel) yutilsa ichakda kattalashib to'sib qo'yadi; kichik bola bor uyda saqlamaslik eng xavfsiz",
+    "shart": "AAP mualliflik huquqi — havola, o'z so'zimiz",
+    "yosh": "0–6 yosh",
+    "qitalar": "Muhit",
+    "muallif": "AAP Council on Injury, Violence and Poison Prevention",
+    "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Water-Beads-Harmful.aspx",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); sahifa tekshirildi (yangilangan 2025-01-28)"
   }
 ]

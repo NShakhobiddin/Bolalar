@@ -4666,5 +4666,200 @@
     "xavfsizlik": "Bir qo'lingiz doim bolada bo'lsin, “bir soniyaga” ham ketmang. Suv haroratini tirsak bilan tekshiring. Suvni darhol to'king",
     "osonroq": "Oyoqlarini yumshoq harakatlantiring",
     "qiyinroq": "Oyoqlarini tog'ora chetiga tirab itarsin"
+  },
+  {
+    "id": "t_qoldan",
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "yosh": [
+      5,
+      9
+    ],
+    "nomi": "Qo'ldan qo'lga",
+    "maqsad": "Ushlash va qo'yib yuborish, buyumni bir qo'ldan ikkinchisiga o'tkazish",
+    "daqiqa": 5,
+    "materiallar": [
+      "2 xil xavfsiz buyum: mato, yog'och halqa, silikon qoshiq"
+    ],
+    "qadamlar": [
+      "Tizzangizda suyab o'tqazing yoki chalqancha yotqizing. Bitta qo'liga bitta buyum bering",
+      "Ikkinchisini o'sha qo'liga uzating — birinchisini boshqa qo'liga o'tkazsin",
+      "Harakatini nomlang: “Bu qo'lingdan — bu qo'lingga!”"
+    ],
+    "manba": [
+      "S12",
+      "S01",
+      "S14",
+      "S86"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Buyumlar og'ziga sig'maydigan darajada katta bo'lsin. O'zi o'tira olmasa, yostiq bilan o'tqazib qo'ymang",
+    "osonroq": "Bitta buyum bilan o'ynang",
+    "qiyinroq": "Ikkinchi buyumni yon tomondan uzating"
+  },
+  {
+    "id": "t_romol",
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "yosh": [
+      6,
+      12
+    ],
+    "nomi": "Ro'mol tortish",
+    "maqsad": "Ushlab tortish, ikki qo'lni birga ishlatish, sabab va oqibat",
+    "daqiqa": 5,
+    "materiallar": [
+      "Bo'sh salfetka qutisi",
+      "Bir-biriga bog'langan 4–6 ta kalta paxta ro'molcha"
+    ],
+    "qadamlar": [
+      "Ro'molchalarni qutiga soling, bir uchini chiqarib qo'ying",
+      "Bir marta sekin tortib ko'rsating",
+      "Hammasini o'zi tortib chiqarsin. Keyin birga qaytarib soling"
+    ],
+    "manba": [
+      "S12",
+      "S14"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Faqat kalta matolar: lenta va ip ishlatmang. O'yindan keyin yig'ishtirib qo'ying",
+    "osonroq": "Keng teshikli quti va bitta katta mato",
+    "qiyinroq": "Tor teshik; matoni qutiga o'zi qaytarib solsin"
+  },
+  {
+    "id": "a_qozon",
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "yosh": [
+      6,
+      12
+    ],
+    "nomi": "Qozon nog'orasi",
+    "maqsad": "Harakat va tovush bog'lanishi, navbat, taqlid",
+    "daqiqa": 3,
+    "materiallar": [
+      "Kichik qozon yoki qopqoq",
+      "Yog'och qoshiq",
+      "Plastik kosa"
+    ],
+    "qadamlar": [
+      "Yuzma-yuz o'tiring. Qozonni ikki marta urib, “Dum-dum!” deng",
+      "Qoshiqni bolaga bering va kuting",
+      "U ursa — jilmayib, uning ritmini takrorlang. Keyin kosani urib ko'ring: “Bu boshqacha ovoz!”"
+    ],
+    "manba": [
+      "S12",
+      "S14"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Idish sovuq va toza bo'lsin, plitadan uzoqda o'ynang",
+    "osonroq": "Bola urayotganda qozonni ushlab turing",
+    "qiyinroq": "10 oydan: 1 yoki 2 marta urib, takrorlashini kuting"
+  },
+  {
+    "id": "a_oilakitob",
+    "qitalar": [
+      "aql",
+      "qalb",
+      "jamiyat"
+    ],
+    "yosh": [
+      6,
+      24
+    ],
+    "nomi": "Oila kitobchasi",
+    "maqsad": "Rasmga qarash, odam va narsalar nomi, “o'qish”da navbat",
+    "daqiqa": 5,
+    "materiallar": [
+      "4–6 bo'lak karton",
+      "Oila suratlari yoki jurnaldan rasmlar",
+      "Yelim, shaffof lenta, ip"
+    ],
+    "qadamlar": [
+      "Har sahifaga bitta rasm yopishtiring, lenta bilan qoplang va ip bilan tiking",
+      "Tizzangizga o'tqazing, sahifani sekin ochib nomlang: “Bu — buvi”",
+      "Sahifani o'zi ochsin va ko'rsatsin. Keyingi kunlarda ham shu kitobni o'qing"
+    ],
+    "manba": [
+      "S12",
+      "S129",
+      "S107",
+      "S14"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Kitobcha mahkam tikilsin, stepler ishlatmang. Ko'chgan lenta bo'laklarini tekshiring",
+    "osonroq": "6–9 oyda: bitta sahifa va aniq ko'rinadigan yuzlar",
+    "qiyinroq": "15 oydan: “Buvi qani?”, keyin “Buvi nima qilyapti?” deb so'rang"
+  },
+  {
+    "id": "t_patnis",
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "yosh": [
+      8,
+      18
+    ],
+    "nomi": "Suv patnisi",
+    "maqsad": "Kaftni ochib-yopish, ilk quyish, sezgi va yangi so'zlar",
+    "daqiqa": 5,
+    "materiallar": [
+      "Patnis",
+      "1–2 sm suv",
+      "Piyola, gubka, qoshiq",
+      "Sochiq"
+    ],
+    "qadamlar": [
+      "Polda patnisga 1–2 sm suv quying, bola yonida o'tirsin",
+      "Shapillatishni, piyoladan quyishni, gubkani siqishni ko'rsating",
+      "Nomlang: “Ho'l”, “Sovuq”, “To'la”, “Bo'sh”. Tugagach, suvni darhol to'king"
+    ],
+    "manba": [
+      "S43",
+      "S130",
+      "S14"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Sayoz suvda ham qo'lingiz yetadigan joyda bo'ling. Suvni darhol to'king, polni arting. Suv munchoqlari (gidrogel) ishlatmang",
+    "osonroq": "Faqat qo'li bilan shapillatsin",
+    "qiyinroq": "Piyoladan o'zi quyib ko'rsin"
+  },
+  {
+    "id": "j_video",
+    "qitalar": [
+      "jamiyat",
+      "qalb"
+    ],
+    "yosh": [
+      6,
+      24
+    ],
+    "nomi": "Videoqo'ng'iroq",
+    "maqsad": "Uzoqdagi yaqin odam bilan muloqot, navbat",
+    "daqiqa": 5,
+    "materiallar": [
+      "Telefon",
+      "Uzoqdagi qarindosh: dada, buvi yoki bobo"
+    ],
+    "qadamlar": [
+      "Bolani tizzangizga o'tqazing. Telefon sizning qo'lingizda bo'lsin",
+      "Qarindosh har gal bir xil qo'shiq aytsin yoki qo'li bilan ku-ku o'ynasin. Ko'rsatib ayting: “Ana, dada!”",
+      "Oxirida birga qo'l silkitib, “Xayr!” deng"
+    ],
+    "manba": [
+      "S114",
+      "S08"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Faqat qarindosh uzoqda bo'lsa. Telefonni bolaga bermang, qo'ng'iroqdan keyin boshqa ekran ko'rsatmang",
+    "osonroq": "1–2 daqiqalik qisqa qo'ng'iroq",
+    "qiyinroq": "18 oydan: bola o'yinchog'ini yoki kitobchasini ko'rsatsin"
   }
 ]
