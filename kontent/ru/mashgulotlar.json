@@ -828,6 +828,35 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: a_burun",
       "matn": "Дотроньтесь до своего носа, затем до его носа и спросите: «Где твой нос?»",
       "rasm": "qogirchoq"
+    },
+    "a_kosacha": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kosacha",
+      "matn": "Вкладывайте мисочки одну в другую, стройте башню, говорите «большая», «маленькая».",
+      "rasm": "piyola"
+    },
+    "q_kitobyuz": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_kitobyuz",
+      "matn": "Покажите лицо в книжке: «Он грустит, мячик укатился». Потом спросите малыша.",
+      "rasm": "kitob"
+    },
+    "t_zina": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_zina",
+      "matn": "Держа за руку, поднимитесь по низким ступенькам и считайте: «Раз, два, три».",
+      "rasm": "poyabzal"
+    },
+    "j_bekin": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_bekin",
+      "matn": "Пусть малыш спрячется, а вы ищите вслух: «Где же он?.. Нашла!»",
+      "rasm": "yostiq"
+    },
+    "j_alo": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_alo",
+      "matn": "Поднесите банан к уху: «Алло, бабушка!» Потом малышу: «Это тебя!»"
+    },
+    "t_qum": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_qum",
+      "matn": "Насыпайте ложкой песок в пиалу: «Полная! Высыпали!»",
+      "rasm": "qoshiq"
     }
   }
 }

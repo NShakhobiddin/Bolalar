@@ -4986,5 +4986,187 @@
     "milliy": false,
     "osonroq": "Faqat nomlang, so'ramang",
     "qiyinroq": "18 oydan: “Dadangning burni qani?” yoki qo'g'irchoqda so'rang"
+  },
+  {
+    "id": "a_kosacha",
+    "qitalar": [
+      "aql",
+      "tana"
+    ],
+    "yosh": [
+      12,
+      24
+    ],
+    "nomi": "Kosachalar",
+    "maqsad": "Kattalikni farqlash, ichma-ich solish va ustma-ust qo'yish; “katta”, “kichik” so'zlari",
+    "daqiqa": 5,
+    "materiallar": [
+      "3–5 ta har xil kattalikdagi sinmaydigan kosa yoki stakan"
+    ],
+    "qadamlar": [
+      "Kosalarni bir-birining ichiga solib ko'rsating, keyin bittalab oling",
+      "Bola o'zi solsin. Ayting: “Katta kosa”, “Kichik kosa”",
+      "Kosalarni to'nkarib minora qiling — bola yiqitsin"
+    ],
+    "manba": [
+      "S12",
+      "S134"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Faqat sinmaydigan kosalar: chinni va shisha emas",
+    "osonroq": "Faqat ikkita kosa bilan boshlang",
+    "qiyinroq": "20 oydan 4–5 ta kosa bering va so'rang: “Eng kattasini ber”"
+  },
+  {
+    "id": "q_kitobyuz",
+    "qitalar": [
+      "qalb",
+      "aql"
+    ],
+    "yosh": [
+      12,
+      36
+    ],
+    "nomi": "Kitobdagi yuzlar",
+    "maqsad": "Hisni va uning sababini nomlash, boshqaga hamdard bo'lish",
+    "daqiqa": 5,
+    "materiallar": [
+      "Yuzlar tasvirlangan istalgan rasmli kitob"
+    ],
+    "qadamlar": [
+      "Kitobdagi yuzni ko'rsatib, hisni va sababini ayting: “U xafa, to'pi ketdi”",
+      "18 oydan boladan so'rang: “U qanday?” va kuting",
+      "So'rang: “Unga nima yordam beradi?” Birga ko'rsating: quchoqlash yoki to'pni berish"
+    ],
+    "manba": [
+      "S135"
+    ],
+    "milliy": false,
+    "osonroq": "Faqat “xursand” va “xafa” ni nomlang. Bola varaqlab ketsa, unga ergashing — imtihon qilmang",
+    "qiyinroq": "24–36 oyda so'rang: “Nega?” va “Sen nima qilarding?”"
+  },
+  {
+    "id": "t_zina",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      13,
+      24
+    ],
+    "nomi": "Zinapoyada",
+    "maqsad": "Zinaga chiqish, muvozanat va oyoq kuchi; sanash so'zlari",
+    "daqiqa": 5,
+    "materiallar": [
+      "2–4 ta past zina (ayvon yoki hovli zinasi)"
+    ],
+    "qadamlar": [
+      "Bolaning bir qo'lidan ushlab, zinadan sekin chiqing va sanang: “Bir, ikki, uch”",
+      "Pastga orqasi bilan emaklab yoki qo'lingizni ushlab tushsin",
+      "Tezligini emas, harakatini maqtang. U so'rasa, yana takrorlang"
+    ],
+    "manba": [
+      "S04",
+      "S136"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Siz doim bolaning pastki tomonida turing. Uydagi zinani kichik eshikcha yoki to'siq bilan yoping — bola zinaga yolg'iz chiqmasin",
+    "osonroq": "Emaklab chiqsin, siz orqasida turing",
+    "qiyinroq": "20 oydan bir qo'li bilan tutqichni, ikkinchisi bilan sizning qo'lingizni ushlasin"
+  },
+  {
+    "id": "j_bekin",
+    "qitalar": [
+      "jamiyat",
+      "qalb"
+    ],
+    "yosh": [
+      12,
+      24
+    ],
+    "nomi": "Kichik bekinmachoq",
+    "maqsad": "Kutish, odam qayerdaligini xayolda kuzatish, navbat va birga quvonish",
+    "daqiqa": 5,
+    "materiallar": [
+      "Parda, katta yostiq yoki stol"
+    ],
+    "qadamlar": [
+      "Bola parda yoki yostiq ortiga “bekinsin” — ko'rinib tursa ham bo'ladi",
+      "Ovoz chiqarib qidiring: “Stol ostidami? Yo'q! Shiftdami? Yo'q!”",
+      "“Topdim!” deb quchoqlang. Keyin siz bekining — biroz ko'rinib turing"
+    ],
+    "manba": [
+      "S134",
+      "S12",
+      "S137"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Bola doim ko'zingiz oldida bo'lsin. Mashina, ayniqsa yukxona, bekinmachoq uchun joy emas",
+    "osonroq": "Birga bekining",
+    "qiyinroq": "20 oydan ikki xil joyga navbat bilan bekining"
+  },
+  {
+    "id": "j_alo",
+    "qitalar": [
+      "jamiyat",
+      "aql"
+    ],
+    "yosh": [
+      12,
+      24
+    ],
+    "nomi": "Alo, buvi!",
+    "maqsad": "Go'yo o'yinining boshlanishi: bir narsa boshqasining o'rnida; suhbatda navbat",
+    "daqiqa": 3,
+    "materiallar": [
+      "Banan, kubik yoki kaftingiz — “telefon”"
+    ],
+    "qadamlar": [
+      "“Telefon”ni qulog'ingizga tuting: “Alo, buvi! Yaxshimisiz?”",
+      "Jiringlatib ayting: “Bu senga!” va “telefon”ni bolaning qulog'iga tuting",
+      "“Alo” deyishga undang va kuting. Nima desa ham javob bering"
+    ],
+    "manba": [
+      "S134",
+      "S04"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Haqiqiy telefon bermang",
+    "osonroq": "Faqat “Alo” deb qo'l silkiting",
+    "qiyinroq": "18 oydan dadasiga “qo'ng'iroq qilib”, bugun nima qilganini aytsin"
+  },
+  {
+    "id": "t_qum",
+    "qitalar": [
+      "tana",
+      "aql",
+      "muhit"
+    ],
+    "yosh": [
+      12,
+      24
+    ],
+    "nomi": "Qum va qoshiq",
+    "maqsad": "Solish va to'kish, qo'l harakatini boshqarish; “to'la”, “bo'sh” so'zlari",
+    "daqiqa": 10,
+    "materiallar": [
+      "Hovlidagi toza qum",
+      "Eski qoshiq va piyolalar",
+      "Chetlari silliq kichik chelak"
+    ],
+    "qadamlar": [
+      "Qoshiq bilan qumni piyolaga solishni ko'rsating",
+      "Bola o'zi to'ldirib to'ksin, qumni shapillatsin",
+      "Har harakatni ayting: “To'ldi!”, “To'kildi!”"
+    ],
+    "manba": [
+      "S12",
+      "S134",
+      "S14"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Avval qumni tekshiring: shisha, axlat va mayda tosh bo'lmasin. Qum og'ziga va ko'ziga tushmasin. Keyin qo'lini yuving",
+    "osonroq": "Faqat qumni ushlab, shapillatsin",
+    "qiyinroq": "20 oydan ikki piyolani “bir xil” to'ldirsin"
   }
 ]

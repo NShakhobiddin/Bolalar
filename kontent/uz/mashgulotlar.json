@@ -828,6 +828,35 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: a_burun",
       "matn": "Oʻz burningizga, keyin bolanikiga tegib nomlang, soʻng soʻrang: «Burning qani?»",
       "rasm": "qogirchoq"
+    },
+    "a_kosacha": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kosacha",
+      "matn": "Kosalarni ichma-ich soling, minora qiling: «katta», «kichik» deb ayting.",
+      "rasm": "piyola"
+    },
+    "q_kitobyuz": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_kitobyuz",
+      "matn": "Kitobdagi yuzni koʻrsating: «U xafa, toʻpi ketdi». Keyin boladan soʻrang.",
+      "rasm": "kitob"
+    },
+    "t_zina": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_zina",
+      "matn": "Qoʻlidan ushlab, past zinadan sanab chiqing: «Bir, ikki, uch».",
+      "rasm": "poyabzal"
+    },
+    "j_bekin": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_bekin",
+      "matn": "Bola bekinsin, siz ovoz chiqarib qidiring: «Qani u?.. Topdim!»",
+      "rasm": "yostiq"
+    },
+    "j_alo": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_alo",
+      "matn": "Bananni qulogʻingizga tuting: «Alo, buvi!» Keyin bolaga bering: «Bu senga!»"
+    },
+    "t_qum": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_qum",
+      "matn": "Qoshiq bilan qumni piyolaga soling: «Toʻldi! Toʻkildi!»",
+      "rasm": "qoshiq"
     }
   }
 }

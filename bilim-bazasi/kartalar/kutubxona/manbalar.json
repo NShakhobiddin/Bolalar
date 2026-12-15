@@ -1594,5 +1594,53 @@
     "muallif": "American Academy of Pediatrics",
     "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Baby-Walkers-A-Dangerous-Choice.aspx",
     "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); sahifa tekshirildi (yangilangan 2022-08-15)"
+  },
+  {
+    "id": "S134",
+    "nomi": "Harvard Center on the Developing Child: kichkintoy bilan 5 o'yin, 12 oy (2024)",
+    "daraja": "2",
+    "nima": "12 oylik uchun o'yinlar: taqlid, polda o'yin, go'yo telefon (“Bu senga!”), idishga solib to'kish, kichik bekinmachoq (bola bekinadi, katta ovoz chiqarib qidiradi)",
+    "shart": "Mualliflik huquqi — o'z so'zimiz bilan",
+    "yosh": "12 oy",
+    "qitalar": "Aql, Qalb, Jamiyat",
+    "muallif": "Center on the Developing Child, Harvard",
+    "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/12/5-Games-to-Play-with-Toddlers_12_months.pdf",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); PDF matni tekshirildi"
+  },
+  {
+    "id": "S135",
+    "nomi": "Brownell va hamk., Infancy 2013; Drummond va hamk., Front Psychol 2014: kitobdagi his-tuyg'ular haqida suhbat",
+    "daraja": "2",
+    "nima": "Kitob o'qiganda ota-ona hisni va uning sababini boladan so'rasa, 18–30 oylik bolalar tezroq va ko'proq yordam berib, ulashgan; hisni faqat o'zi aytishi bunday bog'liqlik bermagan (kuzatuv)",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "18–30 oy",
+    "qitalar": "Qalb, Jamiyat",
+    "muallif": "Celia A. Brownell, Jesse Drummond va hamk.",
+    "url": "https://doi.org/10.1111/j.1532-7078.2012.00125.x",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); PubMed tekshirildi (PMID 23264753, 24808877; Drummond 2014: https://doi.org/10.3389/fpsyg.2014.00361)"
+  },
+  {
+    "id": "S136",
+    "nomi": "CDC Positive Parenting Tips: Toddlers (1–2 yosh)",
+    "daraja": "1",
+    "nima": "Bola faol bo'lsin: yugurish, tirmashish, sakrash; narsalarni topib kelishni so'rang; zinani kichik eshikcha yoki to'siq bilan yoping",
+    "shart": "Jamoat mulki (AQSh hukumati) — iqtibos mumkin, havola bilan",
+    "yosh": "1–2 yosh",
+    "qitalar": "Tana, Aql, Muhit",
+    "muallif": "CDC",
+    "url": "https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-1-2-years.html",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); sahifa tekshirildi (yangilangan 2026-02-20)"
+  },
+  {
+    "id": "S137",
+    "nomi": "AAP HealthyChildren: Prevent Child Deaths in Hot Cars (2025)",
+    "daraja": "1",
+    "nima": "Qarovsiz mashinaga kirib qolgan bola issiqdan tez halok bo'lishi mumkin; mashinani qulflang; mashina, ayniqsa yukxona bekinmachoq kabi o'yinlar uchun joy emas",
+    "shart": "AAP mualliflik huquqi — havola, o'z so'zimiz",
+    "yosh": "0–8 yosh",
+    "qitalar": "Muhit",
+    "muallif": "American Academy of Pediatrics",
+    "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Prevent-Child-Deaths-in-Hot-Cars.aspx",
+    "holat": "Kunlik o'yinlar tadqiqotidan (2026-12); sahifa tekshirildi (yangilangan 2025-04-22)"
   }
 ]
