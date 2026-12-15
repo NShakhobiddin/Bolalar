@@ -40,6 +40,7 @@ Egasining javoblari. Tafsilot: `docs/texnik-topshiriq.md`.
 | 25 | Lanka (2026-12-11) | Egasi: kerak emas. Ilovaning hech bir ekranida koʻrsatilmaydi (`kontent/yashirilgan.json`): anʼanaviy lanka ichida qoʻrgʻoshin plastinka boʻladi, bazada ogohlantirish yoʻq. Bazaning oʻzida qoladi, olib tashlash mutaxassis tekshiruvi bilan birga |
 | 26 | Oʻyin qadamlari rasmlari (2026-12-12) | Har qadamga harakatli rasm: ona yoki ota bola bilan shu qadamni bajaradi. Egasi odam qahramonlar toʻplamini va onaning turmak sochini tasdiqladi. Teri rangi uchun bitta token (`rasm.teri`). Yasash: `python3 -m skriptlar.oyin_rasm`. Yosh guruhlari boʻyicha chiziladi: 1-guruh 0–6 oy (16 oʻyin, 48 rasm). Qoidalar: `docs/dizayn.md`, «Oʻyin qadamlari» |
 | 27 | Tadqiqotdagi yangi oʻyinlar (2026-12-14) | Egasi «Ikkalasi» tanladi: avval 337 rasm sifat tekshiruvi, keyin tadqiqot rejasidagi, bazada yoʻq oʻyinlar 0–3 oydan boshlab bazaga qoʻshiladi va rasmi chiziladi. 0–3 oy: 9 ta oʻyin (5.1-boʻlim: J01, J02, J03, J05, N1, N2, N3, N4, M02), manbalar S120–S126. Bazada borlari qayta qoʻshilmadi: M01 = `a_alla`, K03 = `a_navbat`, N7 ≈ `t_ushla`. Raqamlar va xavfsizlik tadqiqot eslatmalaridan; daqiqa oraligʻining kichigi olindi. Mutaxassis tekshiruvi qolgan bazadagidek kutiladi |
+| 28 | 3–6 oylik oʻyinlar (2026-12-15) | Egasi «Xa» dedi. Hisobotning 5.2-boʻlimidan 6 ta oʻyin: N6 `a_qolcha`, J04 `t_atrof`, N5 `a_ovoz`, N8 `a_mato`, N10 `t_tizza` (milliy), J06 `t_chomil`. Manbalar S127 (Harvard, 6 va 9 oylik oʻyinlar) va S128 (Hewitt 2017). Qayta qoʻshilmadi: N9 ≈ `t_ushla`, M05 = `j_kuku`, K03 = `a_navbat`. Dalili zaif (C): N8 (tamoyil CCD dan, oʻyinning oʻzi oʻrganilmagan), J06 ning harakatga foydasi, N10 (Harvard 6 oydan beradi; 4 oylik chegara tadqiqotdagi «bosh tik turganda» shartidan). Mutaxassis tekshiruvi bazadagidek kutiladi |
 
 ## Saqlanib qolgan qarorlar
 
@@ -50,4 +51,4 @@ Egasining javoblari. Tafsilot: `docs/texnik-topshiriq.md`.
 
 ## Bilim bazasi
 
-v0.3, 0–8 yosh: 80 karta, 169 oʻyin va mashgʻulot (9 tasi 2026-12-14 da qoʻshilgan, 27-qaror), 41 metod, 48 muammo, 33 afsona, 126 manba. Tafsilot: `bilim-bazasi/README.md` va `bilim-bazasi/Dalillar_sharhi_v0.3.md`.
+v0.3, 0–8 yosh: 80 karta, 175 oʻyin va mashgʻulot (15 tasi tadqiqotdan qoʻshilgan: 27 va 28-qarorlar), 41 metod, 48 muammo, 33 afsona, 128 manba. Tafsilot: `bilim-bazasi/README.md` va `bilim-bazasi/Dalillar_sharhi_v0.3.md`.

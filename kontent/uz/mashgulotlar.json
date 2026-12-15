@@ -749,6 +749,35 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: q_erkalama",
       "matn": "Erkalama qoʻshiqchasini ohang bilan ayting, shu ritmda qoʻllarini yumshoq harakatlantiring.",
       "rasm": "musiqa"
+    },
+    "a_qolcha": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_qolcha",
+      "matn": "Qoʻl yoki oyogʻini yuzi oldiga keltiring, nomlang: «Bu — oyoqcha!» va oʻping."
+    },
+    "t_atrof": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_atrof",
+      "matn": "Qorni bilan yotgan chaqaloq atrofiga, qoʻli yetmaydigan joyga oʻyinchoqlarni aylana qilib qoʻying.",
+      "rasm": "top"
+    },
+    "a_ovoz": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_ovoz",
+      "matn": "Shaqildoqni koʻrinmaydigan joyda sekin chaling, qidirsa koʻrsatib «Mana!» deng.",
+      "rasm": "shiqildoq"
+    },
+    "a_mato": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_mato",
+      "matn": "Har xil matoga qoʻl-oyogʻi bilan tegsin, siz esa «yumshoq», «silliq» deb nomlang.",
+      "rasm": "romol"
+    },
+    "t_tizza": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_tizza",
+      "matn": "Tizzangizda yuzma-yuz oʻtqazib, qoʻltigʻidan mahkam ushlang va qoʻshiqcha bilan yumshoq choptiring.",
+      "rasm": "musiqa"
+    },
+    "t_chomil": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_chomil",
+      "matn": "Bir qoʻl bilan boshi va orqasini ushlang, chaqaloq suvda tepinsin.",
+      "rasm": "suv"
     }
   }
 }

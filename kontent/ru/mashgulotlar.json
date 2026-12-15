@@ -749,6 +749,35 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: q_erkalama",
       "matn": "Напевно произнесите потешку и в её ритме мягко двигайте ручками малыша.",
       "rasm": "musiqa"
+    },
+    "a_qolcha": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_qolcha",
+      "matn": "Поднесите ручку или ножку к лицу малыша, назовите: «Это — ножка!» — и поцелуйте."
+    },
+    "t_atrof": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_atrof",
+      "matn": "Разложите игрушки по кругу вокруг малыша на животе, чуть дальше, чем он дотянется.",
+      "rasm": "top"
+    },
+    "a_ovoz": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_ovoz",
+      "matn": "Тихо потрясите погремушку там, где малыш её не видит; ищет — покажите: «Вот!».",
+      "rasm": "shiqildoq"
+    },
+    "a_mato": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_mato",
+      "matn": "Пусть трогает разные ткани ручками и ножками, а вы называйте: «мягкая», «гладкая».",
+      "rasm": "romol"
+    },
+    "t_tizza": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_tizza",
+      "matn": "Посадите на колени лицом к себе, крепко держите под мышками и мягко подпрыгивайте под потешку.",
+      "rasm": "musiqa"
+    },
+    "t_chomil": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_chomil",
+      "matn": "Одной рукой держите голову и спинку, а малыш пусть толкается ножками в воде.",
+      "rasm": "suv"
     }
   }
 }

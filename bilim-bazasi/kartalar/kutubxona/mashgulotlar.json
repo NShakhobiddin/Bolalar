@@ -4482,5 +4482,189 @@
     ],
     "milliy": true,
     "xavfsizlik": "Yosh chaqaloqning boshi va bo'ynini ushlang. Hech qachon silkitmang va otmang"
+  },
+  {
+    "id": "a_qolcha",
+    "qitalar": [
+      "aql",
+      "qalb"
+    ],
+    "yosh": [
+      2,
+      6
+    ],
+    "nomi": "Qo'lcha-oyoqcha",
+    "maqsad": "Tanasini sezish, qo'llarni o'rtaga keltirish, ilk nomlash",
+    "daqiqa": 2,
+    "materiallar": [
+      "Hech narsa yoki yorqin paypoq"
+    ],
+    "qadamlar": [
+      "Qo'lchalarini yuzi oldida birlashtiring yoki oyog'ini sekin ko'tarib ko'rsating",
+      "Nomlang: “Bu — oyoqcha!” Har qo'l va oyoqni nomlab, o'pib qo'ying",
+      "To'xtab kuting — o'z oyog'iga qarasin yoki uni ushlasin"
+    ],
+    "manba": [
+      "S12"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Paypoqda qo'ng'iroqcha, tugma va munchoq bo'lmasin",
+    "osonroq": "Taglik almashtirayotganda nomlang",
+    "qiyinroq": "9 oydan: “Oyoqcha qani?” deb so'rang va kuting"
+  },
+  {
+    "id": "t_atrof",
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "yosh": [
+      3,
+      7
+    ],
+    "nomi": "Atrofdagi o'yinchoqlar",
+    "maqsad": "Bir qo'lga tayanish, cho'zilish va aylanish; ag'darilish va emaklashga tayyorlanish",
+    "daqiqa": 5,
+    "materiallar": [
+      "3–5 ta xavfsiz uy buyumi: mato to'p, yog'och qoshiq, plastik piyola"
+    ],
+    "qadamlar": [
+      "Chaqaloqni polda qorni bilan yotqizing",
+      "Buyumlarni atrofiga, qo'li yetmaydigan joyga aylana qilib qo'ying",
+      "Cho'zilib, aylanib ko'rsin. Chin urinishdan keyin buyumni bering va harakatini so'z bilan maqtang"
+    ],
+    "manba": [
+      "S120",
+      "S121",
+      "S14"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Buyumlar og'ziga sig'maydigan darajada katta va ipsiz bo'lsin, pol toza bo'lsin. Doim kuzatuv ostida",
+    "osonroq": "Buyumlarni qo'li yetadigan joyga qo'ying",
+    "qiyinroq": "Uzoqroqqa yoki yelkasi ortiga qo'ying"
+  },
+  {
+    "id": "a_ovoz",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      2,
+      6
+    ],
+    "nomi": "Ovoz qayerda?",
+    "maqsad": "Ovoz tomonga burilish, ovozni narsa bilan bog'lash",
+    "daqiqa": 2,
+    "materiallar": [
+      "Uyda yasalgan shaqildoq: kichik plastik idishga ozgina guruch yoki yasmiq solingan, qopqog'i yelimlanib, lenta bilan o'ralgan"
+    ],
+    "qadamlar": [
+      "Shaqildoqni bir tomonda, ko'rinmaydigan joyda sekin chaling",
+      "Kuting: boshini bursa yoki ko'zi bilan qidirsa — ko'rsatib, jilmayib “Mana!” deng",
+      "Boshqa tomonda takrorlang"
+    ],
+    "manba": [
+      "S12",
+      "S14"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Ichidagi don bo'g'ilish xavfi: qopqoq yelimlanib, lenta bilan o'ralsin, har safar tekshiring. Shaqildoq kattaning qo'lida bo'lsin, yorilsa — tashlang. Qulog'i yonida chalmang",
+    "osonroq": "Avval old tomonda chaling, keyin sekin yonga olib boring",
+    "qiyinroq": "Ikki xil ovozli shaqildoq ishlating"
+  },
+  {
+    "id": "a_mato",
+    "qitalar": [
+      "aql",
+      "tana"
+    ],
+    "yosh": [
+      3,
+      9
+    ],
+    "nomi": "Matolarni his qil",
+    "maqsad": "Teginib o'rganish, ushlash, ilk sifat so'zlari",
+    "daqiqa": 3,
+    "materiallar": [
+      "3–4 xil toza mato, ro'molchadek yoki kattaroq: atlas, jun, paxta, sochiq"
+    ],
+    "qadamlar": [
+      "Bitta matoga qo'li va oyog'i bilan tegsin",
+      "Qanday ekanini ayting: “Yumshoq”, “Silliq”",
+      "Matoni almashtiring va yuziga qarang. Qo'lingizdan tortib olsin"
+    ],
+    "manba": [
+      "S12",
+      "S14"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Popuk, payetka va osilgan ip bo'lmasin. Matoni yuziga yopmang. O'yindan keyin yig'ib qo'ying, uyqu joyida qoldirmang",
+    "osonroq": "Matoni qo'liga sekin surting",
+    "qiyinroq": "8 oydan: matolarni bo'sh salfetka qutisiga soling — tortib olsin"
+  },
+  {
+    "id": "t_tizza",
+    "qitalar": [
+      "tana",
+      "qalb",
+      "jamiyat"
+    ],
+    "yosh": [
+      4,
+      12
+    ],
+    "nomi": "Tizzada choptirish",
+    "maqsad": "Tanish o'yinni kutish, birga quvonish, gavdani tutish",
+    "daqiqa": 2,
+    "materiallar": [
+      "Tizzangiz",
+      "Oila biladigan qo'shiqcha yoki sanama"
+    ],
+    "qadamlar": [
+      "Boshini tik tutadigan bo'lsa — tizzangizga yuzma-yuz o'tqazing, qo'ltig'idan mahkam ushlang",
+      "Qo'shiqcha aytib, ritmda yumshoq choptiring",
+      "Oxirida kichik “kutilmagan” harakat qiling — sekin orqaga engashtiring yoki biroz ko'taring — va ismini ayting"
+    ],
+    "manba": [
+      "S127",
+      "S110",
+      "S14"
+    ],
+    "milliy": true,
+    "xavfsizlik": "Faqat yumshoq. Hech qachon silkitmang va otmang, bosh va gavdasini ushlab turing. Ovqatdan keyin darrov o'ynamang",
+    "osonroq": "Choptirish o'rniga yonga tebrating",
+    "qiyinroq": "9 oydan: goh tez, goh sekin ayting; “yana” deganday o'zi sakrab ishora qilsin"
+  },
+  {
+    "id": "t_chomil",
+    "qitalar": [
+      "tana",
+      "qalb"
+    ],
+    "yosh": [
+      2,
+      8
+    ],
+    "nomi": "Cho'milishda tepinish",
+    "maqsad": "Oyoqlarni navbatma-navbat tepish, suvda tanani sezish",
+    "daqiqa": 5,
+    "materiallar": [
+      "Chaqaloq vannasi yoki tog'ora",
+      "Ozgina iliq suv"
+    ],
+    "qadamlar": [
+      "Bir qo'l bilan boshi va orqasini ushlab turing",
+      "Tepinib, suvni chalpillatsin. Ritm uchun qisqa qo'shiq ayting",
+      "Olib, o'rab qo'ying va suvni darhol to'king"
+    ],
+    "manba": [
+      "S43",
+      "S128",
+      "S14"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Bir qo'lingiz doim bolada bo'lsin, “bir soniyaga” ham ketmang. Suv haroratini tirsak bilan tekshiring. Suvni darhol to'king",
+    "osonroq": "Oyoqlarini yumshoq harakatlantiring",
+    "qiyinroq": "Oyoqlarini tog'ora chetiga tirab itarsin"
   }
 ]
