@@ -107,6 +107,11 @@
   "a_korqil-2",
   "a_korqil-3"
  ],
+ "a_kosacha": [
+  "a_kosacha-1",
+  "a_kosacha-2",
+  "a_kosacha-3"
+ ],
  "a_kozgu": [
   "a_kozgu-1",
   "a_kozgu-2",
@@ -296,6 +301,16 @@
   "a_zar_hisob-2",
   "a_zar_hisob-3"
  ],
+ "j_alo": [
+  "j_alo-1",
+  "j_alo-2",
+  "j_alo-3"
+ ],
+ "j_bekin": [
+  "j_bekin-1",
+  "j_bekin-2",
+  "j_bekin-3"
+ ],
  "j_bekinmachoq": [
   "j_bekinmachoq-1",
   "j_bekinmachoq-2",
@@ -419,6 +434,11 @@
   "q_kayfiyat-1",
   "q_kayfiyat-2",
   "q_kayfiyat-3"
+ ],
+ "q_kitobyuz": [
+  "q_kitobyuz-1",
+  "q_kitobyuz-2",
+  "q_kitobyuz-3"
  ],
  "q_kozgu": [
   "q_kozgu-1",
@@ -621,6 +641,11 @@
   "t_qorin2-2",
   "t_qorin2-3"
  ],
+ "t_qum": [
+  "t_qum-1",
+  "t_qum-2",
+  "t_qum-3"
+ ],
  "t_quvlash": [
   "t_quvlash-1",
   "t_quvlash-2",
@@ -680,5 +705,10 @@
   "t_velosiped-1",
   "t_velosiped-2",
   "t_velosiped-3"
+ ],
+ "t_zina": [
+  "t_zina-1",
+  "t_zina-2",
+  "t_zina-3"
  ]
 }
