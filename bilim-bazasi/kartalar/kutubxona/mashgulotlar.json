@@ -5168,5 +5168,185 @@
     "xavfsizlik": "Avval qumni tekshiring: shisha, axlat va mayda tosh bo'lmasin. Qum og'ziga va ko'ziga tushmasin. Keyin qo'lini yuving",
     "osonroq": "Faqat qumni ushlab, shapillatsin",
     "qiyinroq": "20 oydan ikki piyolani “bir xil” to'ldirsin"
+  },
+  {
+    "id": "a_topib",
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "yosh": [
+      14,
+      24
+    ],
+    "nomi": "Topib kel",
+    "maqsad": "Bir qadamli topshiriqni tushunish, narsalar nomi",
+    "daqiqa": 5,
+    "materiallar": [
+      "Xonadagi tanish narsalar: to'p, poyabzal, qoshiq"
+    ],
+    "qadamlar": [
+      "Ko'rinib turgan bitta narsani so'rang: “To'pni olib kel”",
+      "Kerak bo'lsa, qo'lingiz bilan ko'rsating",
+      "Olib kelsa, rahmat ayting va nomlang: “Rahmat! Bu — to'p”"
+    ],
+    "manba": [
+      "S136",
+      "S12"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Faqat ko'tarib kelish xavfsiz narsalarni so'rang: shisha, pichoq va issiq narsa emas",
+    "osonroq": "Narsani ko'rsatib turib so'rang",
+    "qiyinroq": "20 oydan ikki qadamli topshiriq bering: “To'pni ol va qutiga sol”"
+  },
+  {
+    "id": "t_yostiq",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      18,
+      36
+    ],
+    "nomi": "Yostiqdan yostiqqa",
+    "maqsad": "Harakatdagi muvozanat, qadamni moslash",
+    "daqiqa": 10,
+    "materiallar": [
+      "4–6 ta yassi yostiq yoki buklangan sochiq"
+    ],
+    "qadamlar": [
+      "Yostiqlarni polga qator qilib, orasini ozgina ochib qo'ying",
+      "Bola “daryo”ga — polga tegmasdan yostiqdan yostiqqa o'tsin",
+      "Avvaliga qo'lidan ushlab turing"
+    ],
+    "manba": [
+      "S04",
+      "S136",
+      "S66"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Sirpanmaydigan polda o'ynang — silliq kafelda paypoq bilan emas. Mebel burchaklaridan uzoqda",
+    "osonroq": "Yostiqlar bir-biriga tegib tursin, qo'lidan ushlang",
+    "qiyinroq": "Oraliqni kengaytiring: bola o'zi, qo'lida o'yinchoq bilan o'tsin"
+  },
+  {
+    "id": "a_juft",
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "yosh": [
+      18,
+      30
+    ],
+    "nomi": "Juftini top",
+    "maqsad": "Rang yoki kattalik bo'yicha moslash va saralash; uy ishida yordam",
+    "daqiqa": 5,
+    "materiallar": [
+      "3–4 juft bir-biridan aniq farq qiladigan paypoq"
+    ],
+    "qadamlar": [
+      "Har juftdan bittasini qator qilib qo'ying",
+      "Bir paypoqni olib so'rang: “Bu qaysi biriga o'xshaydi?”",
+      "Bola uni o'z jufti yoniga qo'ysin — kerak bo'lsa, yordam bering"
+    ],
+    "manba": [
+      "S136",
+      "S138",
+      "S12"
+    ],
+    "milliy": false,
+    "xavfsizlik": "3 yoshgacha mayda narsalar — shisha qopqog'i, tugma — saralanmaydi",
+    "osonroq": "Faqat 2 juft bilan boshlang",
+    "qiyinroq": "24 oydan kattalik bo'yicha: “Dadaniki — katta, seniki — kichik”"
+  },
+  {
+    "id": "a_uch",
+    "qitalar": [
+      "aql",
+      "tana"
+    ],
+    "yosh": [
+      18,
+      42
+    ],
+    "nomi": "Uch deganda!",
+    "maqsad": "O'zini tutish: ishorani kutib, keyin harakat qilish",
+    "daqiqa": 5,
+    "materiallar": [
+      "Yumshoq to'p"
+    ],
+    "qadamlar": [
+      "Bola to'pni ushlab tursin. Ayting: “Bir… ikki… uch!”",
+      "To'p faqat “uch” deganda dumalatiladi",
+      "Oldinroq dumalatsa, kulib qaytaring: “Yana bir marta, uchni kutamiz”"
+    ],
+    "manba": [
+      "S66"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Pol bo'sh bo'lsin, mebel burchaklaridan uzoqda o'ynang",
+    "osonroq": "Tez sanang; “uch”gacha bolaning qo'llarini ushlab turing",
+    "qiyinroq": "Aldovchi so'z qo'shing: “Bir, ikki… uchburchak!” — to'p dumalatilmaydi"
+  },
+  {
+    "id": "t_qisqich",
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "yosh": [
+      14,
+      36
+    ],
+    "nomi": "Kir qisqich",
+    "maqsad": "Barmoq kuchi, mo'ljalga solish; “ichida” va “tashqarida” so'zlari",
+    "daqiqa": 5,
+    "materiallar": [
+      "Og'zi keng plastik idish (masalan, tepasi kesilgan butilka)",
+      "Plastik kosa",
+      "5–8 ta katta, butun kir qisqich"
+    ],
+    "qadamlar": [
+      "Qisqichni idish og'zidan tushirib ko'rsating. Bola birma-bir solsin, siz sekin sanang",
+      "Hammasini to'kib, qaytadan boshlang: “Ichida!”, “Tashqarida!”",
+      "Qisqichlarni kosa chetiga qistiring — bola ularni tortib olsin"
+    ],
+    "manba": [
+      "S12"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Qisqich butun bo'lsin: prujinasi chiqib ketmasin — u mayda detal. Barmog'i qisilmasin, yonida bo'ling. Idish kesilgan bo'lsa, chetini lenta bilan yoping",
+    "osonroq": "Keng kosaga solsin",
+    "qiyinroq": "20 oydan qisqichni kosa chetiga o'zi qistirsin; 24 oydan rangini moslasin"
+  },
+  {
+    "id": "a_yarim",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      18,
+      30
+    ],
+    "nomi": "Ikki bo'lakli rasm",
+    "maqsad": "Qism va butunni ko'rish, bo'lakni burib moslash, sabr",
+    "daqiqa": 5,
+    "materiallar": [
+      "Kartonga yopishtirilib, 2 bo'lakka kesilgan katta rasm (mushuk, oila surati)"
+    ],
+    "qadamlar": [
+      "Avval butun rasmni ko'rsatib nomlang: “Bu — mushuk”",
+      "Ikki bo'lakni ajrating. So'rang: “Mushukni yana butun qilamizmi?”",
+      "Bo'lakni burishga yordam bering. Urinishini maqtang"
+    ],
+    "manba": [
+      "S12",
+      "S136"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Faqat katta bo'laklar; skrepka va o'tkir karton cheti bo'lmasin",
+    "osonroq": "Rasmni o'rtasidan to'g'ri kesing",
+    "qiyinroq": "3–4 bo'lak yoki qiya kesilgan rasm"
   }
 ]

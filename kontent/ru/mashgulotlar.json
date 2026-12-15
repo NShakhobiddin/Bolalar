@@ -857,6 +857,34 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: t_qum",
       "matn": "Насыпайте ложкой песок в пиалу: «Полная! Высыпали!»",
       "rasm": "qoshiq"
+    },
+    "a_topib": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_topib",
+      "matn": "Попросите предмет, который малыш видит: «Принеси мячик». Поблагодарите и назовите.",
+      "rasm": "top"
+    },
+    "t_yostiq": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_yostiq",
+      "matn": "Разложите подушки в ряд: малыш переходит с одной на другую, не касаясь «реки».",
+      "rasm": "yostiq"
+    },
+    "a_juft": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_juft",
+      "matn": "Положите по одному носку из пары. Покажите носок: «На какой он похож?»"
+    },
+    "a_uch": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_uch",
+      "matn": "Скажите «Раз… два… три!» — мяч катят только на «три».",
+      "rasm": "top"
+    },
+    "t_qisqich": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_qisqich",
+      "matn": "Пусть малыш по одной опускает прищепки в ёмкость, тихо считайте: «Раз, два…»",
+      "rasm": "piyola"
+    },
+    "a_yarim": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_yarim",
+      "matn": "Разрежьте картинку на две части. Пусть малыш «снова соберёт кошку целой»."
     }
   }
 }

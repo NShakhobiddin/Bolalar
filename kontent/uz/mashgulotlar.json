@@ -857,6 +857,34 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: t_qum",
       "matn": "Qoshiq bilan qumni piyolaga soling: «Toʻldi! Toʻkildi!»",
       "rasm": "qoshiq"
+    },
+    "a_topib": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_topib",
+      "matn": "Koʻrinib turgan narsani soʻrang: «Toʻpni olib kel». Rahmat aytib, nomlang.",
+      "rasm": "top"
+    },
+    "t_yostiq": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_yostiq",
+      "matn": "Yostiqlarni qator qoʻying: bola «daryo»ga tegmasdan yostiqdan yostiqqa oʻtsin.",
+      "rasm": "yostiq"
+    },
+    "a_juft": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_juft",
+      "matn": "Har juftdan bittasini qoʻying. Paypoqni koʻrsatib soʻrang: «Bu qaysi biriga oʻxshaydi?»"
+    },
+    "a_uch": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_uch",
+      "matn": "«Bir… ikki… uch!» deng — toʻp faqat «uch»da dumalatiladi.",
+      "rasm": "top"
+    },
+    "t_qisqich": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_qisqich",
+      "matn": "Kir qisqichlarni idishga birma-bir soldiring, sekin sanang: «Bir, ikki…»",
+      "rasm": "piyola"
+    },
+    "a_yarim": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_yarim",
+      "matn": "Rasmni ikki boʻlakka kesing. Bola «mushukni yana butun qilsin»."
     }
   }
 }
