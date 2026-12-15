@@ -737,15 +737,16 @@ class _Tik(Bola):
     KIYIM = 'shorti'
     etak = KUBIK
     DAM = (12, 14)
+    yalang = False          # yalangoyoq: paypoq va poyabzalsiz (masalan, silliq polda oʻynaganda)
 
     def _oyoq_tik(self, yon):
         sw = KONTUR / self.sk
         z = -1 if yon == 'ch' else 1
         hx, hy = self.SON[0] * z, self.SON[1]
-        return (f'<g {self.p.get("oyoq_" + yon, "")}>' + kapsula(hx, hy, hx, -9, 8.6, TERI, sw)
-                + f'<rect x="{hx - 5.6:g}" y="-15.5" width="11.2" height="6" rx="2.2" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+        paypoq = '' if self.yalang else f'<rect x="{hx - 5.6:g}" y="-15.5" width="11.2" height="6" rx="2.2" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
+        return (f'<g {self.p.get("oyoq_" + yon, "")}>' + kapsula(hx, hy, hx, -9, 8.6, TERI, sw) + paypoq
                 + f'<path d="M{hx - z * 6:g} -9.5 Q{hx - z * 7:g} 0 {hx - z * 2:g} 0 L{hx + z * 10:g} 0 Q{hx + z * 14:g} -0.5 {hx + z * 12.5:g} -5 Q{hx + z * 9:g} -9.5 {hx + z * 6:g} -9.5 Z" '
-                  f'fill="{ANOR}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/></g>')
+                  f'fill="{TERI if self.yalang else ANOR}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/></g>')
 
     def _kiyim(self):
         sw = KONTUR / self.sk
