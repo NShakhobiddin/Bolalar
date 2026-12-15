@@ -143,6 +143,11 @@
   "a_ogiz-2",
   "a_ogiz-3"
  ],
+ "a_oilakitob": [
+  "a_oilakitob-1",
+  "a_oilakitob-2",
+  "a_oilakitob-3"
+ ],
  "a_ovoz": [
   "a_ovoz-1",
   "a_ovoz-2",
@@ -167,6 +172,11 @@
   "a_qolcha-1",
   "a_qolcha-2",
   "a_qolcha-3"
+ ],
+ "a_qozon": [
+  "a_qozon-1",
+  "a_qozon-2",
+  "a_qozon-3"
  ],
  "a_rasmkitob": [
   "a_rasmkitob-1",
@@ -355,6 +365,11 @@
   "j_tejash-1",
   "j_tejash-2",
   "j_tejash-3"
+ ],
+ "j_video": [
+  "j_video-1",
+  "j_video-2",
+  "j_video-3"
  ],
  "j_yigishtir": [
   "j_yigishtir-1",
@@ -551,6 +566,11 @@
   "t_ortimdan-2",
   "t_ortimdan-3"
  ],
+ "t_patnis": [
+  "t_patnis-1",
+  "t_patnis-2",
+  "t_patnis-3"
+ ],
  "t_plastilin": [
   "t_plastilin-1",
   "t_plastilin-2",
@@ -571,6 +591,11 @@
   "t_qaychi-2",
   "t_qaychi-3"
  ],
+ "t_qoldan": [
+  "t_qoldan-1",
+  "t_qoldan-2",
+  "t_qoldan-3"
+ ],
  "t_qorin0": [
   "t_qorin0-1",
   "t_qorin0-2",
@@ -590,6 +615,11 @@
   "t_raqs-1",
   "t_raqs-2",
   "t_raqs-3"
+ ],
+ "t_romol": [
+  "t_romol-1",
+  "t_romol-2",
+  "t_romol-3"
  ],
  "t_soya": [
   "t_soya-1",
