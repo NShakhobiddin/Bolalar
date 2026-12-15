@@ -24,6 +24,11 @@
   "a_boshqotirma-2",
   "a_boshqotirma-3"
  ],
+ "a_burun": [
+  "a_burun-1",
+  "a_burun-2",
+  "a_burun-3"
+ ],
  "a_chapak": [
   "a_chapak-1",
   "a_chapak-2",
@@ -96,6 +101,11 @@
   "a_kontrast-1",
   "a_kontrast-2",
   "a_kontrast-3"
+ ],
+ "a_korqil": [
+  "a_korqil-1",
+  "a_korqil-2",
+  "a_korqil-3"
  ],
  "a_kozgu": [
   "a_kozgu-1",
@@ -526,6 +536,11 @@
   "t_chomil-2",
   "t_chomil-3"
  ],
+ "t_divan": [
+  "t_divan-1",
+  "t_divan-2",
+  "t_divan-3"
+ ],
  "t_dumalat": [
   "t_dumalat-1",
   "t_dumalat-2",
@@ -650,6 +665,11 @@
   "t_tosiq-1",
   "t_tosiq-2",
   "t_tosiq-3"
+ ],
+ "t_tunnel": [
+  "t_tunnel-1",
+  "t_tunnel-2",
+  "t_tunnel-3"
  ],
  "t_ushla": [
   "t_ushla-1",
