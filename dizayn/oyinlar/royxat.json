@@ -112,6 +112,11 @@
   "a_kuzat-2",
   "a_kuzat-3"
  ],
+ "a_mato": [
+  "a_mato-1",
+  "a_mato-2",
+  "a_mato-3"
+ ],
  "a_minora": [
   "a_minora-1",
   "a_minora-2",
@@ -138,6 +143,11 @@
   "a_ogiz-2",
   "a_ogiz-3"
  ],
+ "a_ovoz": [
+  "a_ovoz-1",
+  "a_ovoz-2",
+  "a_ovoz-3"
+ ],
  "a_owl": [
   "a_owl-1",
   "a_owl-2",
@@ -152,6 +162,11 @@
   "a_qofiya-1",
   "a_qofiya-2",
   "a_qofiya-3"
+ ],
+ "a_qolcha": [
+  "a_qolcha-1",
+  "a_qolcha-2",
+  "a_qolcha-3"
  ],
  "a_rasmkitob": [
   "a_rasmkitob-1",
@@ -466,6 +481,11 @@
   "t_arqon_tortish-2",
   "t_arqon_tortish-3"
  ],
+ "t_atrof": [
+  "t_atrof-1",
+  "t_atrof-2",
+  "t_atrof-3"
+ ],
  "t_besh_tosh": [
   "t_besh_tosh-1",
   "t_besh_tosh-2",
@@ -485,6 +505,11 @@
   "t_chiz-1",
   "t_chiz-2",
   "t_chiz-3"
+ ],
+ "t_chomil": [
+  "t_chomil-1",
+  "t_chomil-2",
+  "t_chomil-3"
  ],
  "t_dumalat": [
   "t_dumalat-1",
@@ -575,6 +600,11 @@
   "t_tirmashish-1",
   "t_tirmashish-2",
   "t_tirmashish-3"
+ ],
+ "t_tizza": [
+  "t_tizza-1",
+  "t_tizza-2",
+  "t_tizza-3"
  ],
  "t_top": [
   "t_top-1",
