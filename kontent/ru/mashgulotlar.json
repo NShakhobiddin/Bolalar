@@ -948,6 +948,37 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: j_polvon",
       "matn": "Сначала договоритесь: на «Стоп!» сразу останавливаемся. Потом толкайтесь подушками на матрасе.",
       "rasm": "yostiq"
+    },
+    "a_tarifla": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_tarifla",
+      "matn": "Малыш выбирает предмет в мешочке и описывает, не называя. Вы угадываете, потом меняетесь.",
+      "rasm": "quti"
+    },
+    "a_avval_keyin": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_avval_keyin",
+      "matn": "Нарисуйте событие в 3 картинках и перемешайте. Малыш раскладывает: «сначала, потом, в конце».",
+      "rasm": "qalam"
+    },
+    "t_katak": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_katak",
+      "matn": "Нарисуйте мелом 8 клеток. Бросьте камешек и прыгайте на одной ноге."
+    },
+    "a_son_sakra": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_son_sakra",
+      "matn": "Прыгайте по клеткам 1–10 на полу и называйте числа. «Прыгни на 6!»"
+    },
+    "q_qahramon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_qahramon",
+      "matn": "Читая, остановитесь: «Что чувствует герой? Почему?»",
+      "rasm": "kitob"
+    },
+    "a_teskari": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_teskari",
+      "matn": "Скажете «голова» — малыш держится за ноги, «ноги» — за голову."
+    },
+    "a_kim_kop": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kim_kop",
+      "matn": "Откройте по карточке: большее число забирает обе. «8 больше, чем 5»."
     }
   }
 }

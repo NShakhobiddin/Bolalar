@@ -5738,5 +5738,203 @@
     "xavfsizlik": "O'yinni doim katta boshqaradi. Bola haddan tashqari qo'zg'alsa, yig'lasa yoki og'risa — to'xtating. Uyqu oldidan o'ynamang",
     "osonroq": "Faqat yostiq bilan itarish",
     "qiyinroq": "6–8 yoshda: “Qo'l ko'tarsam, qotamiz” qoidasi"
+  },
+  {
+    "id": "a_tarifla",
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "nomi": "Ta'rifla — topay",
+    "maqsad": "Narsani nomini aytmay so'z bilan ta'riflash",
+    "daqiqa": 10,
+    "materiallar": [
+      "Qopcha yoki sumka",
+      "Uydagi narsalar"
+    ],
+    "qadamlar": [
+      "Bola qopchadan yashirincha bitta narsa tanlasin",
+      "Nomini aytmasdan ta'riflasin: rangi, kattaligi, nima uchun kerakligi. Siz topasiz",
+      "Keyin rollar almashadi: siz ta'riflaysiz, bola topadi"
+    ],
+    "manba": [
+      "S153"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Uka-singil bo'lsa, kichik narsa ishlatmang",
+    "osonroq": "Ha-yo'q savollar bilan yordam bering",
+    "qiyinroq": "Rangini aytish mumkin emas"
+  },
+  {
+    "id": "a_avval_keyin",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "nomi": "Avval, keyin, oxirida",
+    "maqsad": "Voqea tartibini aytish: hikoya qurish",
+    "daqiqa": 10,
+    "materiallar": [
+      "Qog'oz va qalam"
+    ],
+    "qadamlar": [
+      "Ertak yoki bugungi voqeadan keyin 3 ta tez rasm chizing: boshi, o'rtasi, oxiri",
+      "Rasmlarni aralashtiring. Bola ularni tartibga solsin",
+      "Bola rasmlarga qarab aytsin: “Avval…, keyin…, oxirida…”"
+    ],
+    "manba": [
+      "S152"
+    ],
+    "milliy": false,
+    "osonroq": "2 ta rasm",
+    "qiyinroq": "4–5 ta rasm; muammo va yechimni qo'shing"
+  },
+  {
+    "id": "t_katak",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "nomi": "Katakcha sakrash",
+    "maqsad": "Bir oyoqda sakrash va muvozanat",
+    "daqiqa": 15,
+    "materiallar": [
+      "Bo'r",
+      "Yassi tosh"
+    ],
+    "qadamlar": [
+      "Yerga bo'r bilan 8 ta katak chizing",
+      "Toshni 1-katakka tashlang. Uning ustidan bir oyoqda sakrab o'ting",
+      "Qaytishda toshni olib chiqing, keyin uni 2-katakka tashlang"
+    ],
+    "manba": [
+      "S140"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Tekis, mashina yurmaydigan joyda o'ynang. Tosh yerda qoladi, hech kimga otilmaydi",
+    "osonroq": "Faqat ikki oyoqlab sakrash",
+    "qiyinroq": "Kuchsizroq oyoqda sakrash"
+  },
+  {
+    "id": "a_son_sakra",
+    "qitalar": [
+      "aql",
+      "tana"
+    ],
+    "yosh": [
+      42,
+      72
+    ],
+    "nomi": "Son yo'lida sakra",
+    "maqsad": "Sonlarni to'g'ri chiziqda tasavvur qilish",
+    "daqiqa": 10,
+    "materiallar": [
+      "1–10 raqamli qog'oz kataklar",
+      "Yopishqoq lenta"
+    ],
+    "qadamlar": [
+      "Polga 1 dan 10 gacha kataklarni to'g'ri chiziq qilib yopishtiring",
+      "Bola 1 dan sakrab borib, har sonni aytsin",
+      "Topshiriq bering: “6 ga sakra!”, “3 dan 2 ta oldinga — qayerdasan?”"
+    ],
+    "manba": [
+      "S89"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Pol sirpanmasin, qog'oz mahkam yopishtirilsin",
+    "osonroq": "1 dan 5 gacha",
+    "qiyinroq": "1 dan 20 gacha yoki orqaga"
+  },
+  {
+    "id": "q_qahramon",
+    "qitalar": [
+      "qalb",
+      "aql"
+    ],
+    "yosh": [
+      36,
+      96
+    ],
+    "nomi": "Qahramon nima his qildi?",
+    "maqsad": "Hislarni nomlash va sababini tushunish",
+    "daqiqa": 10,
+    "materiallar": [
+      "Rasmli kitob yoki ertak"
+    ],
+    "qadamlar": [
+      "Kitob o'qiyotib muhim joyda to'xtang",
+      "So'rang: “Qahramon hozir nima his qilyapti? Nega? Sen nima qilarding?”",
+      "Oxirida so'rang: “Senda ham shunday bo'lganmi?”"
+    ],
+    "manba": [
+      "S150"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Qo'rqinchli ertak tinch yakun bilan tugasin",
+    "osonroq": "Bitta savol bering",
+    "qiyinroq": "5–8 yoshda: “Bo'ri echki nimani biladi deb o'yladi?” yoki ikki his birga"
+  },
+  {
+    "id": "a_teskari",
+    "qitalar": [
+      "aql",
+      "tana"
+    ],
+    "yosh": [
+      48,
+      84
+    ],
+    "nomi": "Bosh — oyoq teskari",
+    "maqsad": "O'zini boshqarish: odatdagi harakatni to'xtatib, teskarisini qilish",
+    "daqiqa": 5,
+    "materiallar": [],
+    "qadamlar": [
+      "Avval oddiy o'ynang: “Boshingni ushla!”, “Oyog'ingni ushla!”",
+      "Endi teskari: “bosh” desangiz — oyoq, “oyoq” desangiz — bosh ushlanadi",
+      "Avval sekin, keyin tezroq. Oxirida bola buyruq bersin"
+    ],
+    "manba": [
+      "S146"
+    ],
+    "milliy": false,
+    "osonroq": "Bitta juft, sekin",
+    "qiyinroq": "Juftlarni o'yin o'rtasida almashtiring yoki tartibsiz ayting"
+  },
+  {
+    "id": "a_kim_kop",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      48,
+      72
+    ],
+    "nomi": "Kimniki ko'p?",
+    "maqsad": "Sonlarni solishtirish",
+    "daqiqa": 15,
+    "materiallar": [
+      "Uyda yasalgan 1–10 kartalar: raqam va nuqtalar"
+    ],
+    "qadamlar": [
+      "Kartalarni ikkiga bo'ling. Ikkalangiz bittadan karta oching",
+      "Kattaroq son ikkala kartani oladi",
+      "Ovoz chiqarib solishtiring: “8 soni 5 dan ko'p”"
+    ],
+    "manba": [
+      "S151"
+    ],
+    "milliy": false,
+    "osonroq": "Faqat 1–5 kartalar",
+    "qiyinroq": "Nuqtasiz raqamlar yoki “kimniki kam” yutadi"
   }
 ]

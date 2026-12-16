@@ -948,6 +948,37 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: j_polvon",
       "matn": "Avval qoidani kelishing: «Toʻxta!» deyilsa, darhol toʻxtaymiz. Keyin matrasda yostiq bilan itarishing.",
       "rasm": "yostiq"
+    },
+    "a_tarifla": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_tarifla",
+      "matn": "Bola qopchadan narsa tanlab, nomini aytmay taʼriflaydi. Siz topasiz, keyin almashasiz.",
+      "rasm": "quti"
+    },
+    "a_avval_keyin": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_avval_keyin",
+      "matn": "Voqeani 3 rasmda chizing va aralashtiring. Bola tartiblab «avval, keyin, oxirida» deydi.",
+      "rasm": "qalam"
+    },
+    "t_katak": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_katak",
+      "matn": "Boʻr bilan 8 katak chizing. Toshni tashlab, bir oyoqda sakrab oʻting."
+    },
+    "a_son_sakra": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_son_sakra",
+      "matn": "Poldagi 1–10 kataklar boʻylab sakrab, har sonni ayting. «6 ga sakra!»"
+    },
+    "q_qahramon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_qahramon",
+      "matn": "Kitob oʻqiyotib toʻxtang: «Qahramon nima his qilyapti? Nega?»",
+      "rasm": "kitob"
+    },
+    "a_teskari": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_teskari",
+      "matn": "«Bosh» desangiz, bola oyogʻini ushlaydi; «oyoq» desangiz — boshini."
+    },
+    "a_kim_kop": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_kim_kop",
+      "matn": "Bittadan karta oching: kattaroq son ikkalasini oladi. «8 soni 5 dan koʻp»."
     }
   }
 }
