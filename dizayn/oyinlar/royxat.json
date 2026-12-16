@@ -9,6 +9,11 @@
   "a_alla-2",
   "a_alla-3"
  ],
+ "a_avval_keyin": [
+  "a_avval_keyin-1",
+  "a_avval_keyin-2",
+  "a_avval_keyin-3"
+ ],
  "a_birinchi_tovush": [
   "a_birinchi_tovush-1",
   "a_birinchi_tovush-2",
@@ -90,6 +95,11 @@
   "a_keyin-1",
   "a_keyin-2",
   "a_keyin-3"
+ ],
+ "a_kim_kop": [
+  "a_kim_kop-1",
+  "a_kim_kop-2",
+  "a_kim_kop-3"
  ],
  "a_kitob12": [
   "a_kitob12-1",
@@ -259,6 +269,11 @@
   "a_sol-3",
   "a_sol-4"
  ],
+ "a_son_sakra": [
+  "a_son_sakra-1",
+  "a_son_sakra-2",
+  "a_son_sakra-3"
+ ],
  "a_son_yoli": [
   "a_son_yoli-1",
   "a_son_yoli-2",
@@ -279,6 +294,16 @@
   "a_tangram-1",
   "a_tangram-2",
   "a_tangram-3"
+ ],
+ "a_tarifla": [
+  "a_tarifla-1",
+  "a_tarifla-2",
+  "a_tarifla-3"
+ ],
+ "a_teskari": [
+  "a_teskari-1",
+  "a_teskari-2",
+  "a_teskari-3"
  ],
  "a_tez_aytish": [
   "a_tez_aytish-1",
@@ -531,6 +556,11 @@
   "q_nomla-2",
   "q_nomla-3"
  ],
+ "q_qahramon": [
+  "q_qahramon-1",
+  "q_qahramon-2",
+  "q_qahramon-3"
+ ],
  "q_qayta_hikoya": [
   "q_qayta_hikoya-1",
   "q_qayta_hikoya-2",
@@ -655,6 +685,11 @@
   "t_itar-1",
   "t_itar-2",
   "t_itar-3"
+ ],
+ "t_katak": [
+  "t_katak-1",
+  "t_katak-2",
+  "t_katak-3"
  ],
  "t_kokrak": [
   "t_kokrak-1",
