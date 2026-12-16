@@ -5530,5 +5530,213 @@
     "milliy": false,
     "xavfsizlik": "Temir skoba, lenta va plastikni olib tashlang. Quti zina va deraza yonida turmasin. Bola ichida o'tirganda qopqog'ini yopmang",
     "qiyinroq": "30 oydan qutini rangli qalam bilan bo'yasin"
+  },
+  {
+    "id": "a_naqsh",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      36,
+      60
+    ],
+    "nomi": "Qoshiq-sanchqi naqshi",
+    "maqsad": "Naqshni ko'rish va davom ettirish",
+    "daqiqa": 5,
+    "materiallar": [
+      "Qoshiq va o'tmas sanchqilar"
+    ],
+    "qadamlar": [
+      "Qoshiq, sanchqi, qoshiq, sanchqi qilib qator tering",
+      "So'rang: “Keyingisi nima?” Bola qatorni davom ettirsin",
+      "Keyin bola o'z naqshini tuzsin"
+    ],
+    "manba": [
+      "S144"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Faqat o'tmas oshxona anjomlari",
+    "osonroq": "Faqat ikki narsa navbatma-navbat: qoshiq, sanchqi",
+    "qiyinroq": "Qoshiq, sanchqi, sanchqi yoki uch xil anjom"
+  },
+  {
+    "id": "a_nusxa",
+    "qitalar": [
+      "aql",
+      "tana"
+    ],
+    "yosh": [
+      30,
+      60
+    ],
+    "nomi": "Minoramni qur",
+    "maqsad": "Namunaga qarab qurish: fazoviy fikrlash",
+    "daqiqa": 10,
+    "materiallar": [
+      "6–8 ta rangli kubik"
+    ],
+    "qadamlar": [
+      "3 kubikdan minora quring. Bola yonida xuddi shundayini qursin",
+      "Kerak bo'lsa so'rang: “Qizili qayerda?”",
+      "Keyin bola quradi, siz nusxa olasiz — ataylab bitta xato qiling"
+    ],
+    "manba": [
+      "S91"
+    ],
+    "milliy": false,
+    "xavfsizlik": "3 yoshgacha yutib bo'ladigan mayda kubik bermang",
+    "osonroq": "2–3 kubikli minora",
+    "qiyinroq": "6–8 kubik yoki rasmga qarab qurish"
+  },
+  {
+    "id": "q_yuzcha",
+    "qitalar": [
+      "qalb",
+      "aql"
+    ],
+    "yosh": [
+      30,
+      72
+    ],
+    "nomi": "Yuzcha kartalar",
+    "maqsad": "Hislarni tanish va nomlash",
+    "daqiqa": 10,
+    "materiallar": [
+      "Qog'oz va qalam"
+    ],
+    "qadamlar": [
+      "Birga to'rt yuz chizing: xursand, xafa, jahldor, qo'rqqan",
+      "Bitta kartani tanlab, yuzini qilib ko'rsating va qachon shunday bo'lishingizni ayting",
+      "Kartalarni devorga iling. Hech bir hisni “yomon” demang"
+    ],
+    "manba": [
+      "S145"
+    ],
+    "milliy": false,
+    "osonroq": "Ikki karta: xursand va xafa",
+    "qiyinroq": "4–6 yoshda: hayron, faxrlangan, xavotirli, hafsalasi pir bo'lgan"
+  },
+  {
+    "id": "a_uxla",
+    "qitalar": [
+      "aql",
+      "tana"
+    ],
+    "yosh": [
+      36,
+      72
+    ],
+    "nomi": "Uxlayotgan hayvonlar",
+    "maqsad": "O'zini boshqarish: qimirlamay turish va ishorani kutish",
+    "daqiqa": 10,
+    "materiallar": [
+      "Yumshoq gilam yoki ko'rpacha"
+    ],
+    "qadamlar": [
+      "Qisqa alla ayting — hamma qimirlamay “uxlaydi”",
+      "“Uyg'onamiz… mushuk!” desangiz, hamma mushuk bo'ladi",
+      "Keyin yana “uxlash vaqti” — hamma yana qimirlamaydi"
+    ],
+    "manba": [
+      "S146"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Yumshoq joyda o'ynang. Aka-opa “uxlayotgan”lar ustiga sakramasin",
+    "osonroq": "Hayvon rasmini ko'rsating, “uyqu” qisqa bo'lsin",
+    "qiyinroq": "5 yoshdan: “M bilan boshlanadigan hayvon!”"
+  },
+  {
+    "id": "t_tabiat",
+    "qitalar": [
+      "tana",
+      "muhit",
+      "aql"
+    ],
+    "yosh": [
+      36,
+      96
+    ],
+    "nomi": "Tabiat ovi",
+    "maqsad": "Ochiq havoda harakat, kuzatish, yangi so'zlar",
+    "daqiqa": 25,
+    "materiallar": [
+      "Sumkacha",
+      "Rasm bilan chizilgan ro'yxat: barg, tosh, pat, tayoq, gul"
+    ],
+    "qadamlar": [
+      "Park yoki hovlida ro'yxatdagi narsalarni qidiring",
+      "Bola topganini sumkaga solsin",
+      "Uyda terib qo'yib, ular haqida gaplashing"
+    ],
+    "manba": [
+      "S147"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Qo'ziqorin, rezavor va notanish o'simlik terilmaydi. Keyin qo'l yuviladi",
+    "osonroq": "3 ta narsa",
+    "qiyinroq": "6 ta narsa yoki “Sariq narsa top”"
+  },
+  {
+    "id": "t_ombir",
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "yosh": [
+      36,
+      60
+    ],
+    "nomi": "Qisqich bilan ol",
+    "maqsad": "Nozik motorika: barmoqlar kuchi va aniqligi",
+    "daqiqa": 10,
+    "materiallar": [
+      "Oshxona qisqichi",
+      "Kir qisqichlar",
+      "Qog'oz sharchalar",
+      "Ikki kosa va likopcha"
+    ],
+    "qadamlar": [
+      "Qog'ozdan sharchalar yasang",
+      "Bola sharchalarni qisqich bilan bir kosadan boshqasiga olsin",
+      "Kir qisqichlarni likopcha chetiga “quyosh nurlari” qilib qistirsin"
+    ],
+    "manba": [
+      "S148"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Qisqich barmoqni qisishi mumkin. Yonida kichik uka-singil bo'lsa, narsalar og'zidan katta bo'lsin",
+    "osonroq": "Katta qisqich va katta sharcha",
+    "qiyinroq": "4 yoshdan: qand qisqichi va kichikroq narsa"
+  },
+  {
+    "id": "j_polvon",
+    "qitalar": [
+      "qalb",
+      "tana",
+      "jamiyat"
+    ],
+    "yosh": [
+      36,
+      96
+    ],
+    "nomi": "Polvon o'yini",
+    "maqsad": "Kuchni boshqarish, qoidaga amal qilish, yaqinlik",
+    "daqiqa": 10,
+    "materiallar": [
+      "Yumshoq matras yoki ko'rpacha",
+      "Yostiq"
+    ],
+    "qadamlar": [
+      "Avval qoidani kelishing: “To'xta!” deyilsa, darhol to'xtaymiz; yuz va boshga tegmaymiz; faqat matrasda",
+      "Yostiq bilan itarishing yoki tizzada kurashing. Bola ko'pincha, lekin har doim emas, yutsin",
+      "Oxirida tinchlaning va quchoqlashing"
+    ],
+    "manba": [
+      "S149"
+    ],
+    "milliy": false,
+    "xavfsizlik": "O'yinni doim katta boshqaradi. Bola haddan tashqari qo'zg'alsa, yig'lasa yoki og'risa — to'xtating. Uyqu oldidan o'ynamang",
+    "osonroq": "Faqat yostiq bilan itarish",
+    "qiyinroq": "6–8 yoshda: “Qo'l ko'tarsam, qotamiz” qoidasi"
   }
 ]

@@ -914,6 +914,40 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: a_quti",
       "matn": "Дайте большую коробку, не говоря, для чего она. Посмотрите, что малыш сделает.",
       "rasm": "quti"
+    },
+    "a_naqsh": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_naqsh",
+      "matn": "Выложите ряд: ложка-вилка-ложка-вилка. «Что дальше?» — пусть малыш продолжит.",
+      "rasm": "qoshiq"
+    },
+    "a_nusxa": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_nusxa",
+      "matn": "Постройте башню из 3 кубиков. Пусть малыш рядом построит такую же.",
+      "rasm": "kubik"
+    },
+    "q_yuzcha": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_yuzcha",
+      "matn": "Нарисуйте четыре лица: радость, грусть, злость, страх. Выберите одно и покажите его.",
+      "rasm": "qalam"
+    },
+    "a_uxla": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_uxla",
+      "matn": "Под колыбельную все «спят» и не шевелятся. «Просыпаемся… кошка!» — все становятся кошками.",
+      "rasm": "oy"
+    },
+    "t_tabiat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_tabiat",
+      "matn": "Ищите в парке лист, камень, перо, палочку и цветок. Дома поговорите о находках.",
+      "rasm": "gul"
+    },
+    "t_ombir": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_ombir",
+      "matn": "Перекладывайте бумажные шарики щипцами из одной миски в другую."
+    },
+    "j_polvon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_polvon",
+      "matn": "Сначала договоритесь: на «Стоп!» сразу останавливаемся. Потом толкайтесь подушками на матрасе.",
+      "rasm": "yostiq"
     }
   }
 }

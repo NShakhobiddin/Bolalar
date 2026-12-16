@@ -914,6 +914,40 @@
       "manba_maydon": "kutubxona/mashgulotlar.json: a_quti",
       "matn": "Katta qutini nima uchunligini aytmay bering. Bola nima yasashini kuzating.",
       "rasm": "quti"
+    },
+    "a_naqsh": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_naqsh",
+      "matn": "Qoshiq-sanchqi-qoshiq-sanchqi qatorini tering. «Keyingisi nima?» — bola davom ettirsin.",
+      "rasm": "qoshiq"
+    },
+    "a_nusxa": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_nusxa",
+      "matn": "3 kubikli minora quring. Bola yonida xuddi shundayini qursin.",
+      "rasm": "kubik"
+    },
+    "q_yuzcha": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_yuzcha",
+      "matn": "Toʻrt yuz chizing: xursand, xafa, jahldor, qoʻrqqan. Bittasini tanlab, yuzini qilib koʻrsating.",
+      "rasm": "qalam"
+    },
+    "a_uxla": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_uxla",
+      "matn": "Alla aytilganda hamma qimirlamay «uxlaydi». «Uygʻonamiz… mushuk!» desangiz, hamma mushuk boʻladi.",
+      "rasm": "oy"
+    },
+    "t_tabiat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_tabiat",
+      "matn": "Parkda barg, tosh, pat, tayoq va gul qidiring. Uyda ular haqida gaplashing.",
+      "rasm": "gul"
+    },
+    "t_ombir": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_ombir",
+      "matn": "Qogʻoz sharchalarni qisqich bilan bir kosadan boshqasiga oling."
+    },
+    "j_polvon": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_polvon",
+      "matn": "Avval qoidani kelishing: «Toʻxta!» deyilsa, darhol toʻxtaymiz. Keyin matrasda yostiq bilan itarishing.",
+      "rasm": "yostiq"
     }
   }
 }
