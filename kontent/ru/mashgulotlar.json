@@ -1000,6 +1000,18 @@
     "t_kuch": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_kuch",
       "matn": "Отжимания от стены, медведь, лягушка и планка: каждое — коротко."
+    },
+    "a_tovush_almash": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_tovush_almash",
+      "matn": "Замените первый звук в слове «дом» на «к». Малыш находит новое слово: «ком»."
+    },
+    "a_teskari_ayt": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_teskari_ayt",
+      "matn": "Назовите два числа, малыш говорит наоборот: «3, 7» — «7, 3». Потом три."
+    },
+    "j_buvim": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_buvim",
+      "matn": "Малыш расспрашивает бабушку или дедушку об их детстве, потом пересказывает за столом."
     }
   }
 }

@@ -1000,6 +1000,18 @@
     "t_kuch": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_kuch",
       "matn": "Devorga qoʻl bukish, ayiq yurishi, baqa sakrashi va taxta: har biri qisqa."
+    },
+    "a_tovush_almash": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_tovush_almash",
+      "matn": "«Tosh»dagi birinchi tovushni «b» ga almashtiring. Bola yangi soʻzni topadi: «bosh»."
+    },
+    "a_teskari_ayt": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_teskari_ayt",
+      "matn": "Ikki son ayting, bola teskari aytadi: «3, 7» — «7, 3». Keyin uchta."
+    },
+    "j_buvim": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_buvim",
+      "matn": "Bola buvi yoki bobodan bolaligi haqida soʻraydi, keyin hikoyani dasturxonda aytib beradi."
     }
   }
 }

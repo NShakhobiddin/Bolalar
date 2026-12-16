@@ -152,6 +152,8 @@
   "a_navbat_oqish",
   "a_vaqt",
   "a_tovush_quti",
+  "a_tovush_almash",
+  "a_teskari_ayt",
   "a_zar_hisob",
   "a_sakrab_sanash",
   "q_qizil_yashil",
@@ -173,6 +175,7 @@
   "j_maktab_oyini",
   "j_oila_kengash",
   "j_yordam_qilish",
+  "j_buvim",
   "m_ism_raqam"
  ],
  "chiqarilgan": {

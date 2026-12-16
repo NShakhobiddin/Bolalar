@@ -6076,5 +6076,85 @@
     "xavfsizlik": "Og'irlik ishlatmang, natijani yozib bormang",
     "osonroq": "Kamroq marta",
     "qiyinroq": "Qisqichbaqadek yurish va to'liq taxta"
+  },
+  {
+    "id": "a_tovush_almash",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      66,
+      96
+    ],
+    "nomi": "Bitta tovushni almashtir",
+    "maqsad": "So'zdagi tovushni almashtirib yangi so'z hosil qilish",
+    "daqiqa": 5,
+    "materiallar": [
+      "Harf kartochkalari (ixtiyoriy)"
+    ],
+    "qadamlar": [
+      "Qisqa so'z ayting: «tosh». So'rang: «Birinchi tovushni «b» ga almashtirsak?»",
+      "Bola yangi so'zni aytsin: «bosh». Kulgili so'z chiqsa ham bo'ladi",
+      "Keyin kartochkalarda ko'rsating: birinchi kartani boshqasiga almashtiring"
+    ],
+    "manba": [
+      "S155",
+      "S92"
+    ],
+    "milliy": false,
+    "osonroq": "Qofiyadosh so'zlar: tosh — bosh — qosh",
+    "qiyinroq": "O'rtadagi yoki oxirgi tovushni almashtiring"
+  },
+  {
+    "id": "a_teskari_ayt",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      66,
+      96
+    ],
+    "nomi": "Teskari ayt",
+    "maqsad": "Ish xotirasi: eshitganini eslab, teskari tartibda aytish",
+    "daqiqa": 5,
+    "materiallar": [],
+    "qadamlar": [
+      "Ikki son ayting: «3, 7». Bola teskari tartibda aytsin: «7, 3»",
+      "Uddalasa, uchta son: «2, 5, 8» — «8, 5, 2»",
+      "Keyin narsalar bilan: «kitob, to'p, piyola» — «piyola, to'p, kitob»"
+    ],
+    "manba": [
+      "S156"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Bola asabiylasha boshlashidan oldin to'xtating",
+    "osonroq": "Avval sonlarni o'sha tartibda takrorlasin",
+    "qiyinroq": "To'rtta son yoki to'rtta so'z"
+  },
+  {
+    "id": "j_buvim",
+    "qitalar": [
+      "jamiyat",
+      "aql"
+    ],
+    "yosh": [
+      72,
+      96
+    ],
+    "nomi": "Buvim bolaligida",
+    "maqsad": "Savol berish, tinglash va eshitganini hikoya qilib berish",
+    "daqiqa": 15,
+    "materiallar": [],
+    "qadamlar": [
+      "Bola bilan birga buvi yoki boboga 3 ta savol tayyorlang: «Bolaligingizda qanday o'yinlar o'ynardingiz?»",
+      "Bola savollarni o'zi bersin va javobni tinglasin",
+      "Keyin dasturxonda u eshitgan bitta hikoyani oilaga aytib bersin"
+    ],
+    "manba": [
+      "S157"
+    ],
+    "milliy": false,
+    "osonroq": "Bitta savol. Buvi uzoqda bo'lsa, videoqo'ng'iroq",
+    "qiyinroq": "Hikoyadan bitta gap yozsin"
   }
 ]
