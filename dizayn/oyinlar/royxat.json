@@ -142,6 +142,11 @@
   "a_minora-2",
   "a_minora-3"
  ],
+ "a_naqsh": [
+  "a_naqsh-1",
+  "a_naqsh-2",
+  "a_naqsh-3"
+ ],
  "a_navbat": [
   "a_navbat-1",
   "a_navbat-2",
@@ -157,6 +162,11 @@
   "a_nomla-2",
   "a_nomla-3",
   "a_nomla-4"
+ ],
+ "a_nusxa": [
+  "a_nusxa-1",
+  "a_nusxa-2",
+  "a_nusxa-3"
  ],
  "a_ogiz": [
   "a_ogiz-1",
@@ -304,6 +314,11 @@
   "a_uchdi-1",
   "a_uchdi-2",
   "a_uchdi-3"
+ ],
+ "a_uxla": [
+  "a_uxla-1",
+  "a_uxla-2",
+  "a_uxla-3"
  ],
  "a_vaqt": [
   "a_vaqt-1",
@@ -545,6 +560,11 @@
   "q_yutuq_daftar-1",
   "q_yutuq_daftar-2",
   "q_yutuq_daftar-3"
+ ],
+ "q_yuzcha": [
+  "q_yuzcha-1",
+  "q_yuzcha-2",
+  "q_yuzcha-3"
  ],
  "t_agdar": [
   "t_agdar-1",
