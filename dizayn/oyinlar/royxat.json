@@ -305,6 +305,11 @@
   "a_teskari-2",
   "a_teskari-3"
  ],
+ "a_teskari_ayt": [
+  "a_teskari_ayt-1",
+  "a_teskari_ayt-2",
+  "a_teskari_ayt-3"
+ ],
  "a_tez_aytish": [
   "a_tez_aytish-1",
   "a_tez_aytish-2",
@@ -324,6 +329,11 @@
   "a_topishmoq-1",
   "a_topishmoq-2",
   "a_topishmoq-3"
+ ],
+ "a_tovush_almash": [
+  "a_tovush_almash-1",
+  "a_tovush_almash-2",
+  "a_tovush_almash-3"
  ],
  "a_tovush_quti": [
   "a_tovush_quti-1",
@@ -400,6 +410,11 @@
   "j_bolishish-1",
   "j_bolishish-2",
   "j_bolishish-3"
+ ],
+ "j_buvim": [
+  "j_buvim-1",
+  "j_buvim-2",
+  "j_buvim-3"
  ],
  "j_dasturxon": [
   "j_dasturxon-1",
