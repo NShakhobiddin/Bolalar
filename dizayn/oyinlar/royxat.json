@@ -426,6 +426,11 @@
   "j_parvarish-2",
   "j_parvarish-3"
  ],
+ "j_polvon": [
+  "j_polvon-1",
+  "j_polvon-2",
+  "j_polvon-3"
+ ],
  "j_qoshilish": [
   "j_qoshilish-1",
   "j_qoshilish-2",
@@ -661,6 +666,11 @@
   "t_lenta-2",
   "t_lenta-3"
  ],
+ "t_ombir": [
+  "t_ombir-1",
+  "t_ombir-2",
+  "t_ombir-3"
+ ],
  "t_ortimdan": [
   "t_ortimdan-1",
   "t_ortimdan-2",
@@ -740,6 +750,11 @@
   "t_soya-1",
   "t_soya-2",
   "t_soya-3"
+ ],
+ "t_tabiat": [
+  "t_tabiat-1",
+  "t_tabiat-2",
+  "t_tabiat-3"
  ],
  "t_tirmashish": [
   "t_tirmashish-1",
