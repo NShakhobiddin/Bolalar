@@ -325,6 +325,11 @@
   "a_topishmoq-2",
   "a_topishmoq-3"
  ],
+ "a_tovush_quti": [
+  "a_tovush_quti-1",
+  "a_tovush_quti-2",
+  "a_tovush_quti-3"
+ ],
  "a_tushir": [
   "a_tushir-1",
   "a_tushir-2",
@@ -510,6 +515,11 @@
   "q_erkalama-2",
   "q_erkalama-3"
  ],
+ "q_ikki_his": [
+  "q_ikki_his-1",
+  "q_ikki_his-2",
+  "q_ikki_his-3"
+ ],
  "q_jilmay": [
   "q_jilmay-1",
   "q_jilmay-2",
@@ -585,6 +595,11 @@
   "q_teri-1",
   "q_teri-2",
   "q_teri-3"
+ ],
+ "q_toxta_oyla": [
+  "q_toxta_oyla-1",
+  "q_toxta_oyla-2",
+  "q_toxta_oyla-3"
  ],
  "q_xato_dost": [
   "q_xato_dost-1",
@@ -696,10 +711,20 @@
   "t_kokrak-2",
   "t_kokrak-3"
  ],
+ "t_kuch": [
+  "t_kuch-1",
+  "t_kuch-2",
+  "t_kuch-3"
+ ],
  "t_lenta": [
   "t_lenta-1",
   "t_lenta-2",
   "t_lenta-3"
+ ],
+ "t_olib_yur": [
+  "t_olib_yur-1",
+  "t_olib_yur-2",
+  "t_olib_yur-3"
  ],
  "t_ombir": [
   "t_ombir-1",
