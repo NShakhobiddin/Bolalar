@@ -5936,5 +5936,145 @@
     "milliy": false,
     "osonroq": "Faqat 1–5 kartalar",
     "qiyinroq": "Nuqtasiz raqamlar yoki “kimniki kam” yutadi"
+  },
+  {
+    "id": "a_tovush_quti",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      60,
+      96
+    ],
+    "nomi": "Tovush qutichalari",
+    "maqsad": "So'zdagi tovushlarni bittalab ajratish",
+    "daqiqa": 10,
+    "materiallar": [
+      "Qog'ozga chizilgan 3–4 katak",
+      "Tugma yoki loviya",
+      "Harf kartochkalari"
+    ],
+    "qadamlar": [
+      "Qisqa so'zni sekin ayting: «o-sh»",
+      "Bola har tovush uchun bitta tugmani katakka surib qo'ysin: «osh» — 2 ta",
+      "Keyin tugmalar o'rniga harf kartochkalarini qo'ying"
+    ],
+    "manba": [
+      "S155",
+      "S92"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Tugma va loviya 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting",
+    "osonroq": "2 tovushli so'zlar: «ot», «osh»",
+    "qiyinroq": "4 tovushli so'zlar, darhol harflar bilan"
+  },
+  {
+    "id": "t_olib_yur",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      60,
+      96
+    ],
+    "nomi": "To'pni olib yur",
+    "maqsad": "To'pni oyoq bilan boshqarish",
+    "daqiqa": 15,
+    "materiallar": [
+      "Futbol to'pi",
+      "Ozgina qum solingan 5 ta shisha"
+    ],
+    "qadamlar": [
+      "Shishalarni bir-biridan 1 metr oraliqda qatorlab qo'ying",
+      "Bola to'pni kichik tepishlar bilan shishalar orasidan ilon izi qilib olib o'tsin",
+      "Oxirida ikki poyabzal orasidagi «darvoza»ga gol ursin"
+    ],
+    "manba": [
+      "S140"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Mashina yo'li va ariqdan uzoqda o'ynang",
+    "osonroq": "Yurib olib o'tsin",
+    "qiyinroq": "Yugurib yoki kuchsizroq oyoq bilan"
+  },
+  {
+    "id": "q_ikki_his",
+    "qitalar": [
+      "qalb"
+    ],
+    "yosh": [
+      60,
+      96
+    ],
+    "nomi": "Ikki his birga",
+    "maqsad": "Bir vaqtda ikki xil his bo'lishi mumkinligini tushunish",
+    "daqiqa": 10,
+    "materiallar": [],
+    "qadamlar": [
+      "O'zingizdan misol ayting: «Mehmonlar ketganda dam olishdan xursand, xayrlashishdan xafa bo'laman»",
+      "So'rang: «Senda ham ikki his birga bo'lganmi?»",
+      "Bola aytgan ikkala hisni nomlab, qaytarib ayting"
+    ],
+    "manba": [
+      "S145"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Bola aytishni xohlamagan hisni aytishga majburlamang",
+    "osonroq": "Ertakdagi qahramondan bitta misol",
+    "qiyinroq": "Har bir his bilan nima qilish mumkinligini gaplashing"
+  },
+  {
+    "id": "q_toxta_oyla",
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "yosh": [
+      54,
+      96
+    ],
+    "nomi": "To'xta, o'yla, qil",
+    "maqsad": "Muammoni bosqichma-bosqich hal qilish",
+    "daqiqa": 10,
+    "materiallar": [
+      "Qog'oz: so'z va shakl yozilgan uchta doira"
+    ],
+    "qadamlar": [
+      "«To'xta»: chuqur nafas olib, tanani tinchlantiring",
+      "«O'yla»: muammo nima, qanday his, 2–3 ta fikr",
+      "«Qil»: bitta fikrni sinang, keyin so'rang: «Ishladimi?»"
+    ],
+    "manba": [
+      "S154"
+    ],
+    "milliy": false,
+    "osonroq": "Fikrlarni kattalar aytadi, bola tanlaydi",
+    "qiyinroq": "Bog'cha yoki maktabdagi haqiqiy muammo bilan"
+  },
+  {
+    "id": "t_kuch",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      60,
+      96
+    ],
+    "nomi": "Kuch daqiqasi",
+    "maqsad": "Mushaklarni o'z vazni bilan mashq qildirish",
+    "daqiqa": 10,
+    "materiallar": [],
+    "qadamlar": [
+      "Devorga tayanib 5 marta qo'l bukish",
+      "Ayiqdek yurish, keyin baqadek 5 marta sakrash",
+      "Tizzada taxtadek turib 10 gacha sanash. Hammasini yana bir marta"
+    ],
+    "manba": [
+      "S41"
+    ],
+    "milliy": false,
+    "xavfsizlik": "Og'irlik ishlatmang, natijani yozib bormang",
+    "osonroq": "Kamroq marta",
+    "qiyinroq": "Qisqichbaqadek yurish va to'liq taxta"
   }
 ]

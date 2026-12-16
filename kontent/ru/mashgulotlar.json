@@ -979,6 +979,27 @@
     "a_kim_kop": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_kim_kop",
       "matn": "Откройте по карточке: большее число забирает обе. «8 больше, чем 5»."
+    },
+    "a_tovush_quti": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_tovush_quti",
+      "matn": "Произнесите слово медленно. Малыш двигает в клетку пуговицу на каждый звук."
+    },
+    "t_olib_yur": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_olib_yur",
+      "matn": "Малыш ведёт мяч маленькими ударами между бутылками и забивает гол.",
+      "rasm": "top"
+    },
+    "q_ikki_his": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_ikki_his",
+      "matn": "Расскажите, как в одной ситуации вы и радовались, и грустили. Малыш находит свой пример."
+    },
+    "q_toxta_oyla": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_toxta_oyla",
+      "matn": "В проблеме три шага: стоп, подумай, сделай. Потом спросите: «Получилось?»"
+    },
+    "t_kuch": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_kuch",
+      "matn": "Отжимания от стены, медведь, лягушка и планка: каждое — коротко."
     }
   }
 }

@@ -18,10 +18,11 @@
 - 2026-12-15: o'sha tadqiqotdan (5.7-bo'lim) 2–3 yoshli 6 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_sevimli`, `t_lenta`, `t_savat`, `a_qayerda`, `j_tashiymiz`, `a_quti`. Manbalar S139–S143. Endi 203 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 2026-12-16: o'sha tadqiqotdan (5.8-bo'lim) 3–4 yoshli 7 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_naqsh`, `a_nusxa`, `q_yuzcha`, `a_uxla`, `t_tabiat`, `t_ombir`, `j_polvon`. Manbalar S144–S149. Endi 210 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 2026-12-16: o'sha tadqiqotdan (5.9-bo'lim) 4–5 yoshli 7 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_tarifla`, `a_avval_keyin`, `t_katak`, `a_son_sakra`, `q_qahramon`, `a_teskari`, `a_kim_kop`. Manbalar S150–S153. Endi 217 ta o'yin va mashg'ulot, 20 tasi milliy.
+- 2026-12-16: o'sha tadqiqotdan (5.10-bo'lim) 5–6 yoshli 5 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_tovush_quti`, `t_olib_yur`, `q_ikki_his`, `q_toxta_oyla`, `t_kuch`. Manbalar S154–S155. Endi 222 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 41 ta metod: mashhur kitoblar, pediatrlar va dalillangan ota-ona dasturlari, har biri A/B/C dalil darajasi bilan.
 - 48 ta muammo (23 tasi yangi) va 33 ta afsona (18 tasi yangi).
 - O'zbekiston davlat talablari (2018) bo'yicha bog'cha dasturi maqsadlari — kartada alohida bo'lim.
-- 153 ta manba (S01–S153); ilmiy maqolalar DOI havolasi bilan.
+- 155 ta manba (S01–S155); ilmiy maqolalar DOI havolasi bilan.
 - `Dalillar_sharhi_v0.3.md` — har bir bo'lim qaysi dalilga tayanishi, bahsli joylar va mutaxassis tekshiradigan joylar.
 
 ## Tuzilma
@@ -31,7 +32,7 @@
 | `karta_shablon.schema.json` | Har bir karta mos kelishi kerak bo'lgan JSON sxema (v0.3) |
 | `kartalar/<oy>oy_<qita>.json` | Bitta karta, masalan `72oy_aql.json` (6 yosh, aql) |
 | `kartalar/kartalar_hammasi.json` | 80 ta kartaning hammasi bitta faylda |
-| `kartalar/kutubxona/mashgulotlar.json` | 217 ta o'yin va mashg'ulot: yosh oralig'i, qit'alar, qadamlar, xavfsizlik |
+| `kartalar/kutubxona/mashgulotlar.json` | 222 ta o'yin va mashg'ulot: yosh oralig'i, qit'alar, qadamlar, xavfsizlik |
 | `kartalar/kutubxona/metodlar.json` | 41 ta metod: g'oya, qadamlar, dalil darajasi va izohi, ehtiyot |
 | `kartalar/kutubxona/muammolar.json` | 48 ta muammo: izoh va «qachon shifokorga» |
 | `kartalar/kutubxona/afsonalar.json` | 33 ta afsona va dalil |

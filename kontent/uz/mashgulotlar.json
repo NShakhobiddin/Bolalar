@@ -979,6 +979,27 @@
     "a_kim_kop": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_kim_kop",
       "matn": "Bittadan karta oching: kattaroq son ikkalasini oladi. «8 soni 5 dan koʻp»."
+    },
+    "a_tovush_quti": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: a_tovush_quti",
+      "matn": "Soʻzni sekin ayting. Bola har tovush uchun katakka bitta tugma suradi."
+    },
+    "t_olib_yur": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_olib_yur",
+      "matn": "Bola toʻpni kichik tepishlar bilan shishalar orasidan olib oʻtadi va gol uradi.",
+      "rasm": "top"
+    },
+    "q_ikki_his": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_ikki_his",
+      "matn": "Bir voqeada ham xursand, ham xafa boʻlganingizni ayting. Bola oʻz misolini topadi."
+    },
+    "q_toxta_oyla": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_toxta_oyla",
+      "matn": "Muammoda uch qadam: toʻxta, oʻyla, qil. Keyin «Ishladimi?» deb soʻrang."
+    },
+    "t_kuch": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: t_kuch",
+      "matn": "Devorga qoʻl bukish, ayiq yurishi, baqa sakrashi va taxta: har biri qisqa."
     }
   }
 }
