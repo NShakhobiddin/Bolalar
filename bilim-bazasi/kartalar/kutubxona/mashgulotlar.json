@@ -2777,9 +2777,12 @@
     ],
     "manba": [
       "S39",
-      "S106"
+      "S106",
+      "S14",
+      "S43"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Loviya urug'i 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting. Suv idishini ishdan keyin bo'shating"
   },
   {
     "id": "a_qofiya",
@@ -2965,10 +2968,12 @@
     ],
     "manba": [
       "S90",
-      "S106"
+      "S106",
+      "S14"
     ],
     "milliy": false,
-    "qiyinroq": "7–8 yosh: qaytim hisoblash"
+    "qiyinroq": "7–8 yosh: qaytim hisoblash",
+    "xavfsizlik": "Tanga 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting"
   },
   {
     "id": "a_juftini_top",
@@ -3044,9 +3049,11 @@
       "Kattaroq bola uchun: uchinchi qoida — o'lcham"
     ],
     "manba": [
-      "S66"
+      "S66",
+      "S14"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Tugma 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting"
   },
   {
     "id": "a_topishmoq",
