@@ -1,0 +1,66 @@
+{
+ "holat": "qoralama",
+ "izoh": "Kundalik odatlar (tadqiqot hisobotining 6-boʻlimi): oʻyin kartasi emas, «Bugun» ekranidagi «Bugun sinab koʻring» varagʻining «Batafsil» qismida kuniga bittasi chiqadi. Matn yangi yozilmaydi: har odat bazadagi mashgʻulotga bogʻlanadi, qisqa jumla va toʻliq matn oʻsha mashgʻulotdan olinadi. Bolaning yoshiga mos birinchi mashgʻulot tanlanadi.",
+ "odatlar": [
+  {
+   "id": "javob",
+   "mashgulotlar": [
+    "a_3t",
+    "a_navbat"
+   ]
+  },
+  {
+   "id": "qorin",
+   "mashgulotlar": [
+    "t_qorin0",
+    "t_qorin2"
+   ]
+  },
+  {
+   "id": "alla",
+   "mashgulotlar": [
+    "a_alla"
+   ]
+  },
+  {
+   "id": "kitob",
+   "mashgulotlar": [
+    "a_kitob2",
+    "a_rasmkitob",
+    "a_kitob12",
+    "a_sevimli",
+    "a_navbat_oqish"
+   ]
+  },
+  {
+   "id": "son",
+   "mashgulotlar": [
+    "a_sana"
+   ]
+  },
+  {
+   "id": "his",
+   "mashgulotlar": [
+    "q_mening_hissim"
+   ]
+  },
+  {
+   "id": "eslash",
+   "mashgulotlar": [
+    "q_kun_eslash"
+   ]
+  },
+  {
+   "id": "dasturxon",
+   "mashgulotlar": [
+    "j_dasturxon_suhbat"
+   ]
+  },
+  {
+   "id": "uyqu",
+   "mashgulotlar": [
+    "m_maktab_uyqu"
+   ]
+  }
+ ]
+}

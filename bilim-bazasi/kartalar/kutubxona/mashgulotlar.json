@@ -6156,5 +6156,77 @@
     "milliy": false,
     "osonroq": "Bitta savol. Buvi uzoqda bo'lsa, videoqo'ng'iroq",
     "qiyinroq": "Hikoyadan bitta gap yozsin"
+  },
+  {
+    "id": "q_kun_eslash",
+    "qitalar": [
+      "aql",
+      "qalb"
+    ],
+    "yosh": [
+      24,
+      96
+    ],
+    "nomi": "Kunni eslash",
+    "maqsad": "O'tgan voqeani birga eslash: nutq, xotira va hislarni tushunish",
+    "daqiqa": 5,
+    "materiallar": [],
+    "qadamlar": [
+      "Tinch paytda bugungi bitta voqeani birga eslang: “Bugun bog'chada nima bo'ldi?”",
+      "Ochiq savollar bering va bola aytganini kengaytiring: “Keyin-chi? Yoningda kim bor edi?”",
+      "Hislar va sababini nomlang: “Sen xursand bo'lding, chunki…”. Imtihon qilmang"
+    ],
+    "manba": [
+      "S157",
+      "S158"
+    ],
+    "milliy": false
+  },
+  {
+    "id": "j_dasturxon_suhbat",
+    "qitalar": [
+      "jamiyat",
+      "aql"
+    ],
+    "yosh": [
+      48,
+      96
+    ],
+    "nomi": "Dasturxon suhbati",
+    "maqsad": "Ko'z oldida yo'q narsalar (o'tgan kun, ertangi reja, sabab) haqida oilaviy suhbat",
+    "daqiqa": 10,
+    "materiallar": [],
+    "qadamlar": [
+      "Ovqat paytida televizorni o'chiring",
+      "Har kim kuni haqida bitta narsa aytsin, bola ham",
+      "“Ertaga nima qilamiz?”, “Nega…?” kabi savollar bering va javobni oxirigacha tinglang"
+    ],
+    "manba": [
+      "S153"
+    ],
+    "milliy": false
+  },
+  {
+    "id": "q_mening_hissim",
+    "qitalar": [
+      "qalb"
+    ],
+    "yosh": [
+      12,
+      96
+    ],
+    "nomi": "O'z hissimni aytaman",
+    "maqsad": "Bola kattalardan hislarni nomlash va ularni boshqarishni ko'rib o'rganadi",
+    "daqiqa": 1,
+    "materiallar": [],
+    "qadamlar": [
+      "Kuniga bir marta o'zingizning yengil hissingizni ayting: “Men charchadim”",
+      "Nima qilishingizni ham ayting: “Choy ichib, nafas olaman”",
+      "Kattalar tashvishini bolaga yuklamang va uni ayblamang"
+    ],
+    "manba": [
+      "S159"
+    ],
+    "milliy": false
   }
 ]

@@ -9,6 +9,7 @@
 // - yozuv: ʻ ʼ « », emoji va kirill yoʻq;
 // - sariq va qizil natijalar shifokorga yoʻnaltiradi;
 // - «Oʻyin» roʻyxati bazadagi mashgʻulotlardan va har oyga yetarli;
+// - kundalik odatlar bazadagi mashgʻulotga bogʻlangan va har oyga kamida bittadan;
 // - har til uchun paketlar yigʻiladi.
 
 import { existsSync } from 'node:fs'
@@ -84,6 +85,48 @@ export function kontentniTekshir() {
     }
     const rasmsiz = [...royxat].filter((id) => !rasmlar[id]).length
     if (rasmsiz) ogohlar.push(`oyinlar: ${rasmsiz} ta oʻyinning qadam rasmi hali yoʻq`)
+  }
+
+  // --- Kundalik odatlar (hisobotning 6-boʻlimi): bazadagi mashgʻulotga bogʻlanadi ---
+  const odatFayli = path.join(KONTENT, 'odatlar.json')
+  const odatlar = existsSync(odatFayli) ? json(odatFayli) : null
+  if (!odatlar) xatolar.push('odatlar.json: fayl yoʻq')
+  else {
+    if (!HOLATLAR.includes(odatlar.holat)) xatolar.push(`odatlar.json: holat «${odatlar.holat}» notoʻgʻri`)
+    const idlar = new Set()
+    for (const od of odatlar.odatlar ?? []) {
+      if (idlar.has(od.id)) xatolar.push(`odatlar.json: «${od.id}» takrorlangan`)
+      idlar.add(od.id)
+      for (const id of od.mashgulotlar ?? []) {
+        if (!baza.mashgulotlar.has(id)) xatolar.push(`odatlar.json: «${od.id}» → «${id}» bazada yoʻq`)
+        if (yashirin.has(id)) xatolar.push(`odatlar.json: «${od.id}» → «${id}» yashirilgan`)
+      }
+    }
+    for (let oy = 0; oy <= baza.yoshlar.at(-1); oy++) {
+      const bor = (odatlar.odatlar ?? []).some((od) =>
+        (od.mashgulotlar ?? []).some((id) => {
+          const m = baza.mashgulotlar.get(id)
+          return m && m.yosh[0] <= oy && oy <= m.yosh[1]
+        }),
+      )
+      if (!bor) xatolar.push(`odatlar.json: ${oy} oylik bolaga odat yoʻq`)
+    }
+    for (const til of TILLAR) {
+      const nomlar = existsSync(path.join(KONTENT, til, 'odatlar.json')) ? json(path.join(KONTENT, til, 'odatlar.json')).yozuvlar : null
+      if (!nomlar) {
+        xatolar.push(`[${til}] odatlar.json: fayl yoʻq`)
+        continue
+      }
+      for (const id of idlar) {
+        const nom = nomlar[id]?.nomi
+        if (!nom) xatolar.push(`[${til}] odatlar.json: «${id}» nomi yoʻq`)
+        else {
+          if (sozlarSoni(nom) > CHEGARA.yorliq) xatolar.push(`[${til}] odatlar.json: «${id}» nomi ${CHEGARA.yorliq} soʻzdan uzun`)
+          for (const sabab of yozuvXatolari(nom, til)) xatolar.push(`[${til}] odatlar.json: ${sabab} — «${nom}»`)
+        }
+      }
+      for (const id of Object.keys(nomlar)) if (!idlar.has(id)) xatolar.push(`[${til}] odatlar.json: «${id}» roʻyxatda yoʻq`)
+    }
   }
 
   const hisobot = {}

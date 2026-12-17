@@ -167,6 +167,19 @@ export function yoshPaketi(til, oy) {
     idlar.forEach((id) => manbaIdlari.add(id))
     return idlar
   }
+  const mashgulotQosh = (m) => {
+    if (mashgulotlar[m.id]) return
+    const q = qisqaMashgulot[m.id]
+    if (!q) throw new Error(`kontent/${til}/mashgulotlar.json: «${m.id}» yoʻq`)
+    mashgulotlar[m.id] = {
+      matn: q.matn,
+      ...(q.rasm ? { rasm: q.rasm } : {}),
+      daqiqa: m.daqiqa,
+      milliy: Boolean(m.milliy),
+      ...bazaMatni(til, 'mashgulotlar.json', m.id, ['nomi', 'maqsad', 'materiallar', 'qadamlar', 'xavfsizlik', 'osonroq', 'qiyinroq'], m),
+      m: manba(m.manba),
+    }
+  }
 
   for (const soha of SOHALAR) {
     const id = kartaId(oy, soha)
@@ -179,19 +192,7 @@ export function yoshPaketi(til, oy) {
 
     const korinadi = k.mashgulotlar.filter((m) => !yashirin.has(m.id))
     if (korinadi.length === 0) throw new Error(`${id}: yashirilgandan keyin mashgʻulot qolmadi`)
-    for (const m of korinadi) {
-      if (mashgulotlar[m.id]) continue
-      const q = qisqaMashgulot[m.id]
-      if (!q) throw new Error(`kontent/${til}/mashgulotlar.json: «${m.id}» yoʻq`)
-      mashgulotlar[m.id] = {
-        matn: q.matn,
-        ...(q.rasm ? { rasm: q.rasm } : {}),
-        daqiqa: m.daqiqa,
-        milliy: Boolean(m.milliy),
-        ...bazaMatni(til, 'mashgulotlar.json', m.id, ['nomi', 'maqsad', 'materiallar', 'qadamlar', 'xavfsizlik', 'osonroq', 'qiyinroq'], m),
-        m: manba(m.manba),
-      }
-    }
+    for (const m of korinadi) mashgulotQosh(m)
     for (const a of k.afsonalar) {
       if (afsonalar[a.id]) continue
       const q = qisqaAfsona[a.id]
@@ -255,6 +256,21 @@ export function yoshPaketi(til, oy) {
     }
   }
 
+  // Kundalik odatlar (hisobotning 6-boʻlimi): har odat bazadagi mashgʻulotga bogʻlanadi,
+  // shu yoshga mos birinchisi olinadi. Odat uchun yangi matn yozilmaydi, faqat nomi.
+  const odatlar = []
+  const odatNomi = oqi(til, 'odatlar.json')?.yozuvlar ?? {}
+  for (const o of json(path.join(KONTENT, 'odatlar.json')).odatlar) {
+    const m = o.mashgulotlar
+      .map((id) => baza.mashgulotlar.get(id))
+      .find((m) => m && !yashirin.has(m.id) && m.yosh[0] <= oy && oy <= m.yosh[1])
+    if (!m) continue
+    const nomi = odatNomi[o.id]?.nomi
+    if (!nomi) throw new Error(`kontent/${til}/odatlar.json: «${o.id}» yoʻq`)
+    mashgulotQosh(m)
+    odatlar.push({ id: o.id, nomi, mashgulot: m.id })
+  }
+
   const manbalar = {}
   for (const id of [...manbaIdlari].sort()) {
     const mb = baza.manbalar.get(id)
@@ -262,7 +278,7 @@ export function yoshPaketi(til, oy) {
     manbalar[id] = { nomi: manbaNomi(til, id, mb), ...(mb.url ? { url: mb.url } : {}) }
   }
 
-  return bolinmas({ til, oy, sohalar, mashgulotlar, afsonalar, manbalar, oldingi })
+  return bolinmas({ til, oy, sohalar, mashgulotlar, afsonalar, odatlar, manbalar, oldingi })
 }
 
 /** «Savol» ekrani: 48 tashvish. */

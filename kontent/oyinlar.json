@@ -180,6 +180,9 @@
  ],
  "chiqarilgan": {
   "q_termometr": "Hislarni yashil, sariq va qizil rang bilan belgilaydi: ilovadagi svetofor holati bilan adashmasin.",
-  "t_oq_terak": "Ikki guruh bola kerak: ona va bola ikkovi oʻynay olmaydi."
+  "t_oq_terak": "Ikki guruh bola kerak: ona va bola ikkovi oʻynay olmaydi.",
+  "q_kun_eslash": "Kundalik odat (hisobotning 6-boʻlimi): «Bugun» kartasining «Batafsil» ichida chiqadi, oʻyin emas.",
+  "j_dasturxon_suhbat": "Kundalik odat (hisobotning 6-boʻlimi): «Bugun» kartasining «Batafsil» ichida chiqadi, oʻyin emas.",
+  "q_mening_hissim": "Kundalik odat (hisobotning 6-boʻlimi): «Bugun» kartasining «Batafsil» ichida chiqadi, oʻyin emas."
  }
 }

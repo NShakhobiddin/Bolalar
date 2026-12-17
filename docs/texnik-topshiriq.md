@@ -92,6 +92,10 @@ Prototip tayyor (`ilova/`): uch varaq, surish, sariq tugma, klaviatura, pastki m
   Har birida manbalar roʻyxati (nomi va havolasi) bor. Telegramda «Orqaga» tugmasi bilan yopiladi.
 - **B4. Rasm.** SVG qismlardan yigʻiladi (`ilova/src/rasmlar.ts`). Mashgʻulot va afsona kontentida `rasm` maydoni boʻladi (narsa belgisi). Maydon boʻlmasa, polapon yolgʻiz chiziladi.
 - **B5.** Varaqlash: surish, sariq tugma, klaviatura strelkalari (bor).
+- **B6. Kundalik odat** (2026-12-17, `docs/qarorlar.md`, 38). «Bugun sinab koʻring» varagʻining «Batafsil» qismida, manbalardan oldin, kuniga bitta odat: nomi, bogʻlangan mashgʻulotning qisqa jumlasi va «Qanday qilinadi» tugmasi (mashgʻulotning toʻliq matnini ochadi; yopilganda oldingi «Batafsil»ga qaytadi).
+  - Roʻyxat: `kontent/odatlar.json` (9 odat, tadqiqot hisobotining 6-boʻlimi). Har odat bazadagi bir yoki bir nechta mashgʻulotga bogʻlanadi; nuqta yoshiga mos birinchisi olinadi. Odat uchun yangi matn yozilmaydi, faqat nomi (`kontent/uz|ru/odatlar.json`).
+  - Tanlash: yoshga mos odatlardan `d mod n`-chisi; bugungi mashgʻulot bilan bir xil boʻlsa, keyingisi (`ilova/src/tanlash.ts`, `bugungiOdat`).
+  - Tekshiruv: har mashgʻulot bazada, yashirilmagan; 0–96 oyning har oyida kamida bitta odat; har tilda nomi bor.
 
 ### 5.4 Savol
 
@@ -153,7 +157,7 @@ Prototip tayyor (`ilova/`): uch varaq, surish, sariq tugma, klaviatura, pastki m
 
 Egasi qarori 2026-12-11 (`docs/qarorlar.md`, 24). Rasm: `dizayn/ekranlar/4-oyin.png`, `4-oyin-rejim.png`.
 
-- **OY1. Roʻyxat.** `kontent/oyinlar.json`: bazadagi `kutubxona/mashgulotlar.json` dan tanlangan oʻyinlar (175 ta; 65 tasi tadqiqotdan qoʻshilgan: 9 tasi 0–3 oylik, 2026-12-14; 6 tasi 3–6 oylik, 6 tasi 6–9 oylik, 4 tasi 9–12 oylik, 6 tasi 12–18 oylik, 6 tasi 18–24 oylik va 6 tasi 2–3 yoshli, 2026-12-15; 7 tasi 3–4 yoshli, 7 tasi 4–5 yoshli, 5 tasi 5–6 yoshli va 3 tasi 6–8 yoshli, 2026-12-16). Parvarish, xavfsizlik va tarbiya maslahatlari kirmaydi. Chiqarilganlar sababi bilan: `q_termometr` (svetofor ranglari), `t_oq_terak` (ikki guruh kerak). `t_lanka` ilovada umuman koʻrsatilmaydi (`kontent/yashirilgan.json`, `docs/qarorlar.md`, 25). Tekshiruv: har id bazada, takror yoʻq, 0–96 oyning har oyida kamida 5 oʻyin.
+- **OY1. Roʻyxat.** `kontent/oyinlar.json`: bazadagi `kutubxona/mashgulotlar.json` dan tanlangan oʻyinlar (175 ta; 65 tasi tadqiqotdan qoʻshilgan: 9 tasi 0–3 oylik, 2026-12-14; 6 tasi 3–6 oylik, 6 tasi 6–9 oylik, 4 tasi 9–12 oylik, 6 tasi 12–18 oylik, 6 tasi 18–24 oylik va 6 tasi 2–3 yoshli, 2026-12-15; 7 tasi 3–4 yoshli, 7 tasi 4–5 yoshli, 5 tasi 5–6 yoshli va 3 tasi 6–8 yoshli, 2026-12-16). Parvarish, xavfsizlik va tarbiya maslahatlari kirmaydi. Chiqarilganlar sababi bilan: `q_termometr` (svetofor ranglari), `t_oq_terak` (ikki guruh kerak); `q_kun_eslash`, `j_dasturxon_suhbat`, `q_mening_hissim` kundalik odat (B6). `t_lanka` ilovada umuman koʻrsatilmaydi (`kontent/yashirilgan.json`, `docs/qarorlar.md`, 25). Tekshiruv: har id bazada, takror yoʻq, 0–96 oyning har oyida kamida 5 oʻyin.
 - **OY2. Matn.** Qisqa jumla `kontent/<til>/mashgulotlar.json` dan, nomi, maqsad, materiallar, qadamlar, xavfsizlik, «osonroq / qiyinroq» bazadan (rus tilida `kontent/ru/baza/mashgulotlar.json`). Yangi matn yozilmaydi.
 - **OY3. Kunlik tanlov.** Server kerak emas. Bolaning toʻliq oyiga mos oʻyinlar (`yosh[0] ≤ oy ≤ yosh[1]`; 96 oydan katta bolaga 96 oy) sohalar boʻyicha navbatma-navbat teriladi: tana, aql, qalb, jamiyat, yana tana… Bugungi oʻyin `navbat[d mod n]`, `d` tugʻilgandan beri oʻtgan kunlar. Shu kuni «Bugun» 2-varagʻida chiqqan mashgʻulot navbat oxiriga suriladi. Kod: `ilova/src/tanlash.ts`, `kunlikOyinlar`.
 - **OY4. Ekran.** Rasm, «Bugungi oʻyin» yorligʻi, nom, jumla, daqiqa (va «Milliy oʻyin»). «Batafsil», «Boshqasi» va sariq «Oʻynaymiz». Fon oʻyin sohasining och rangi.
@@ -178,7 +182,7 @@ Egasi qarori 2026-12-11 (`docs/qarorlar.md`, 24). Rasm: `dizayn/ekranlar/4-oyin.
 |---|---|---|---|
 | «Nima boʻlyapti» jumlasi | `normal_holat` | 319 | 319 |
 | «Oʻsish» savoli (qisqa koʻnikma) | `normal_holat`, muhitsiz | 231 | 231 |
-| «Bugun sinab koʻring» jumlasi | `mashgulotlar` | 225 | 225 |
+| «Bugun sinab koʻring» jumlasi | `mashgulotlar` | 228 | 228 |
 | «Xavotir olmang» jumlasi | `afsonalar` | 33 | 33 |
 | Savol: yorliq, holat, javob, nima qilay, sinonimlar | `muammolar` | 48 ta, har biri 5 maydon | 48 x 5 |
 | «Oʻsish» natija matnlari | `svetofor` | 80 karta x 3 | 80 x 3 |

@@ -1012,6 +1012,18 @@
     "j_buvim": {
       "manba_maydon": "kutubxona/mashgulotlar.json: j_buvim",
       "matn": "Bola buvi yoki bobodan bolaligi haqida soʻraydi, keyin hikoyani dasturxonda aytib beradi."
+    },
+    "q_kun_eslash": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_kun_eslash",
+      "matn": "Tinch paytda bugungi bitta voqeani birga eslang: savol bering, hislarni nomlang."
+    },
+    "j_dasturxon_suhbat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_dasturxon_suhbat",
+      "matn": "Ovqatda televizorni oʻchiring. Har kim kuni haqida bitta narsa aytsin."
+    },
+    "q_mening_hissim": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_mening_hissim",
+      "matn": "Bugun oʻz hissingizni ayting: «Men charchadim. Choy ichib, nafas olaman»."
     }
   }
 }

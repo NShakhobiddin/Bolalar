@@ -20,10 +20,11 @@
 - 2026-12-16: o'sha tadqiqotdan (5.9-bo'lim) 4–5 yoshli 7 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_tarifla`, `a_avval_keyin`, `t_katak`, `a_son_sakra`, `q_qahramon`, `a_teskari`, `a_kim_kop`. Manbalar S150–S153. Endi 217 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 2026-12-16: o'sha tadqiqotdan (5.10-bo'lim) 5–6 yoshli 5 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_tovush_quti`, `t_olib_yur`, `q_ikki_his`, `q_toxta_oyla`, `t_kuch`. Manbalar S154–S155. Endi 222 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 2026-12-16: o'sha tadqiqotdan (5.11-bo'lim) 6–8 yoshli 3 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_tovush_almash`, `a_teskari_ayt`, `j_buvim`. Manbalar S156–S157. Endi 225 ta o'yin va mashg'ulot, 20 tasi milliy.
+- 2026-12-17: tadqiqotning 6-bo'limidan 3 ta kundalik odat mashg'ulot sifatida qo'shildi (egasi tasdig'i bilan): `q_kun_eslash`, `j_dasturxon_suhbat`, `q_mening_hissim`. Ular «O'yin» ro'yxatiga kirmaydi, «Bugun» Batafsil ichida odat sifatida chiqadi (`kontent/odatlar.json`). Manbalar S158–S159. Endi 228 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 41 ta metod: mashhur kitoblar, pediatrlar va dalillangan ota-ona dasturlari, har biri A/B/C dalil darajasi bilan.
 - 48 ta muammo (23 tasi yangi) va 33 ta afsona (18 tasi yangi).
 - O'zbekiston davlat talablari (2018) bo'yicha bog'cha dasturi maqsadlari — kartada alohida bo'lim.
-- 157 ta manba (S01–S157); ilmiy maqolalar DOI havolasi bilan.
+- 159 ta manba (S01–S159); ilmiy maqolalar DOI havolasi bilan.
 - `Dalillar_sharhi_v0.3.md` — har bir bo'lim qaysi dalilga tayanishi, bahsli joylar va mutaxassis tekshiradigan joylar.
 
 ## Tuzilma
@@ -33,7 +34,7 @@
 | `karta_shablon.schema.json` | Har bir karta mos kelishi kerak bo'lgan JSON sxema (v0.3) |
 | `kartalar/<oy>oy_<qita>.json` | Bitta karta, masalan `72oy_aql.json` (6 yosh, aql) |
 | `kartalar/kartalar_hammasi.json` | 80 ta kartaning hammasi bitta faylda |
-| `kartalar/kutubxona/mashgulotlar.json` | 225 ta o'yin va mashg'ulot: yosh oralig'i, qit'alar, qadamlar, xavfsizlik |
+| `kartalar/kutubxona/mashgulotlar.json` | 228 ta o'yin va mashg'ulot: yosh oralig'i, qit'alar, qadamlar, xavfsizlik |
 | `kartalar/kutubxona/metodlar.json` | 41 ta metod: g'oya, qadamlar, dalil darajasi va izohi, ehtiyot |
 | `kartalar/kutubxona/muammolar.json` | 48 ta muammo: izoh va «qachon shifokorga» |
 | `kartalar/kutubxona/afsonalar.json` | 33 ta afsona va dalil |

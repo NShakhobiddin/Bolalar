@@ -1,0 +1,32 @@
+{
+  "holat": "qoralama",
+  "yozuvlar": {
+    "javob": {
+      "nomi": "Javob qaytarish"
+    },
+    "qorin": {
+      "nomi": "Qorin vaqti"
+    },
+    "alla": {
+      "nomi": "Alla"
+    },
+    "kitob": {
+      "nomi": "Haftaning kitobi"
+    },
+    "son": {
+      "nomi": "Son suhbati"
+    },
+    "his": {
+      "nomi": "Oʻz hissini aytish"
+    },
+    "eslash": {
+      "nomi": "Kunni eslash"
+    },
+    "dasturxon": {
+      "nomi": "Dasturxon suhbati"
+    },
+    "uyqu": {
+      "nomi": "Uyqu oldi tartibi"
+    }
+  }
+}

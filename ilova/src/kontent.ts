@@ -74,6 +74,14 @@ export interface Afsona {
   m: string[]
 }
 
+/** Kundalik odat (hisobotning 6-boʻlimi): bazadagi mashgʻulotga bogʻlangan, yangi matn yoʻq. */
+export interface Odat {
+  id: string
+  nomi: string
+  /** YoshPaketi.mashgulotlar kaliti. */
+  mashgulot: string
+}
+
 export interface Manba {
   nomi: string
   url?: string
@@ -85,6 +93,8 @@ export interface YoshPaketi {
   sohalar: Record<Soha, SohaKartasi>
   mashgulotlar: Record<string, Mashgulot>
   afsonalar: Record<string, Afsona>
+  /** Shu yoshga mos kundalik odatlar. */
+  odatlar: Odat[]
   manbalar: Record<string, Manba>
   /** Oldingi yosh nuqtasi savollari: qizil qoidasi uchun. Birinchi nuqtada null. */
   oldingi: { oy: number; savollar: Record<SavolSohasi, string[]> } | null

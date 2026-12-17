@@ -1,6 +1,6 @@
 // Kunlik karta tanlash (TZ 5.3, B1). Server kerak emas: ilova oʻzi hisoblaydi.
 
-import { SOHALAR, type Oyin, type OyinPaketi, type Soha, type YoshPaketi } from './kontent'
+import { SOHALAR, type Odat, type Oyin, type OyinPaketi, type Soha, type YoshPaketi } from './kontent'
 
 export interface BugungiTanlov {
   soha: Soha
@@ -32,6 +32,19 @@ export function bugungiTanlov(paket: YoshPaketi, kun: number): BugungiTanlov {
     mashgulot: karta.mashgulotlar[k % karta.mashgulotlar.length],
     afsona: karta.afsonalar[k % karta.afsonalar.length],
   }
+}
+
+/**
+ * Kundalik odat: yoshga mos odatlardan `kun mod n`-chisi. «Bugun sinab koʻring»da chiqqan
+ * mashgʻulot bilan bir xil boʻlsa, keyingisi olinadi.
+ */
+export function bugungiOdat(paket: YoshPaketi, kun: number, chetla?: string): Odat | null {
+  const royxat = paket.odatlar ?? []
+  if (royxat.length === 0) return null
+  const d = Math.max(0, Math.floor(kun))
+  const o = royxat[d % royxat.length]
+  if (o.mashgulot !== chetla || royxat.length === 1) return o
+  return royxat[(d + 1) % royxat.length]
 }
 
 /**

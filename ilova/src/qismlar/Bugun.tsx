@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { yoshPaketiniYukla, type Soha } from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
 import { narsaliSahna, qahramonliSahna, type Sahna } from '../rasmlar'
-import { bugungiTanlov } from '../tanlash'
+import { bugungiOdat, bugungiTanlov } from '../tanlash'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
-import { AfsonaBatafsil, KonikmaBatafsil, MashgulotBatafsil } from './Batafsil'
+import { AfsonaBatafsil, KonikmaBatafsil, MashgulotBatafsil, OdatBolagi } from './Batafsil'
 import { OngStrelka } from './Belgilar'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
 import { Rasm } from './Rasm'
@@ -30,7 +30,8 @@ export function Bugun({ sohaniBildir }: { sohaniBildir(soha: Soha | null): void 
   const { qiymat: paket, xato, qayta } = useYuklash(() => yoshPaketiniYukla(til, nuqta), `${til}/${nuqta}`)
   const tanlov = useMemo(() => (paket ? bugungiTanlov(paket, kun) : null), [paket, kun])
   const [faol, setFaol] = useState(0)
-  const [batafsil, setBatafsil] = useState<VaraqTuri | null>(null)
+  const [batafsil, setBatafsil] = useState<VaraqTuri | 'odat' | null>(null)
+  const odat = useMemo(() => (paket && tanlov ? bugungiOdat(paket, kun, tanlov.mashgulot) : null), [paket, tanlov, kun])
   const lenta = useRef<HTMLDivElement>(null)
 
   const soha = tanlov?.soha ?? null
@@ -182,7 +183,16 @@ export function Bugun({ sohaniBildir }: { sohaniBildir(soha: Soha | null): void 
         <KonikmaBatafsil paket={paket} soha={tanlov.soha} indeks={tanlov.konikma} yopish={() => setBatafsil(null)} />
       )}
       {batafsil === 'sinab' && (
-        <MashgulotBatafsil paket={paket} id={tanlov.mashgulot} soha={tanlov.soha} yopish={() => setBatafsil(null)} />
+        <MashgulotBatafsil
+          paket={paket}
+          id={tanlov.mashgulot}
+          soha={tanlov.soha}
+          yopish={() => setBatafsil(null)}
+          qoshimcha={odat && <OdatBolagi odat={odat} paket={paket} ochish={() => setBatafsil('odat')} />}
+        />
+      )}
+      {batafsil === 'odat' && odat && (
+        <MashgulotBatafsil paket={paket} id={odat.mashgulot} soha={tanlov.soha} yopish={() => setBatafsil('sinab')} />
       )}
       {batafsil === 'xavotir' && (
         <AfsonaBatafsil paket={paket} id={tanlov.afsona} soha={tanlov.soha} yopish={() => setBatafsil(null)} />

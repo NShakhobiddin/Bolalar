@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
-import type { Manba, Mashgulot, Soha, YoshPaketi } from '../kontent'
+import type { Manba, Mashgulot, Odat, Soha, YoshPaketi } from '../kontent'
 import { useIlova } from '../kontekst'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
-import { XatBelgisi } from './Belgilar'
+import { OngStrelka, XatBelgisi } from './Belgilar'
 import { Varaqa } from './Varaqa'
 
 /** «Batafsil» ortidagi toʻliq matn: bazadan olinadi, ekrandagi 15 soʻz chegarasi bu yerda amal qilmaydi. */
@@ -100,12 +100,15 @@ export function MashgulotVaraqasi({
   joy,
   qoralama,
   yopish,
+  qoshimcha,
 }: {
   m: Mashgulot
   manbalar: Record<string, Manba>
   joy: string
   qoralama: boolean
   yopish(): void
+  /** Manbalardan oldin chiqadigan qoʻshimcha boʻlak («Bugun»da kundalik odat). */
+  qoshimcha?: ReactNode
 }) {
   const { t } = useTil()
   return (
@@ -149,13 +152,37 @@ export function MashgulotVaraqasi({
           <p>{m.qiyinroq}</p>
         </Bolak>
       )}
+      {qoshimcha}
       <Manbalar manbalar={manbalar} idlar={m.m} />
       <Oxiri joy={joy} qoralama={qoralama} />
     </Varaqa>
   )
 }
 
-export function MashgulotBatafsil({ paket, id, soha, yopish }: Umumiy & { id: string; soha: Soha }) {
+/** Kundalik odat: nomi va bogʻlangan mashgʻulotning qisqa jumlasi; toʻliq matni tugma ortida. */
+export function OdatBolagi({ odat, paket, ochish }: { odat: Odat; paket: YoshPaketi; ochish(): void }) {
+  const { t } = useTil()
+  const m = paket.mashgulotlar[odat.mashgulot]
+  if (!m) return null
+  return (
+    <section className="bolak odat-quti">
+      <h3 className="bolak-nom">{t('bat.odat')}</h3>
+      <p className="odat-nom">{odat.nomi}</p>
+      <p>{m.matn}</p>
+      <button type="button" className="amal-qator" onClick={ochish}>
+        {t('bat.odat_qanday')} <OngStrelka />
+      </button>
+    </section>
+  )
+}
+
+export function MashgulotBatafsil({
+  paket,
+  id,
+  soha,
+  yopish,
+  qoshimcha,
+}: Umumiy & { id: string; soha: Soha; qoshimcha?: ReactNode }) {
   return (
     <MashgulotVaraqasi
       m={paket.mashgulotlar[id]}
@@ -163,6 +190,7 @@ export function MashgulotBatafsil({ paket, id, soha, yopish }: Umumiy & { id: st
       joy={`mashgulot: ${id}`}
       qoralama={paket.sohalar[soha].holat === 'qoralama'}
       yopish={yopish}
+      qoshimcha={qoshimcha}
     />
   )
 }

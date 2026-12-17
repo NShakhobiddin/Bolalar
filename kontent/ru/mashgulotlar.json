@@ -1012,6 +1012,18 @@
     "j_buvim": {
       "manba_maydon": "kutubxona/mashgulotlar.json: j_buvim",
       "matn": "Малыш расспрашивает бабушку или дедушку об их детстве, потом пересказывает за столом."
+    },
+    "q_kun_eslash": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_kun_eslash",
+      "matn": "В спокойную минуту вместе вспомните одно событие дня: спрашивайте, называйте чувства."
+    },
+    "j_dasturxon_suhbat": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: j_dasturxon_suhbat",
+      "matn": "За едой выключите телевизор. Пусть каждый расскажет одно о своём дне."
+    },
+    "q_mening_hissim": {
+      "manba_maydon": "kutubxona/mashgulotlar.json: q_mening_hissim",
+      "matn": "Сегодня назовите своё чувство: «Я устала. Выпью чаю и подышу»."
     }
   }
 }

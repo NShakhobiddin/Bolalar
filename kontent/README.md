@@ -22,9 +22,11 @@ Tekshiruv: `node skriptlar/tekshir.mjs` (ilova yigʻilganda ham ishlaydi). U qam
 | `belgilar.json` | Ruxsat etilgan rasm va belgi nomlari | — |
 | `uz/interfeys.json` | Tugma, sarlavha va xabarlar | — |
 | `uz/konikmalar/<oy>oy.json` | Koʻnikma va tavsiyalar: «Nima boʻlyapti» jumlasi va «Oʻsish» savoli | 319 |
-| `uz/mashgulotlar.json` | «Bugun sinab koʻring» va «Oʻyin» jumlasi | 225 |
+| `uz/mashgulotlar.json` | «Bugun sinab koʻring» va «Oʻyin» jumlasi | 228 |
 | `yashirilgan.json` | Bazada bor, lekin ilovada koʻrsatilmaydigan mashgʻulotlar va sababi (hozir `t_lanka`) | 1 |
 | `oyinlar.json` | «Oʻyin» boʻlimiga kiradigan mashgʻulotlar roʻyxati (id) va chiqarilganlar sababi | 175 |
+| `odatlar.json` | Kundalik odatlar: har biri bazadagi mashgʻulot(lar)ga bogʻlangan; «Bugun» Batafsil ichida chiqadi | 9 |
+| `uz/odatlar.json`, `ru/odatlar.json` | Odat nomi (3 soʻzgacha) | 9 |
 | `uz/afsonalar.json` | «Xavotir olmang» jumlasi | 33 |
 | `uz/natijalar.json` | «Oʻsish» natija matnlari | 31 |
 | `uz/savollar.json` | «Savol» tashvishlari | 48 |
