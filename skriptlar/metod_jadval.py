@@ -42,7 +42,7 @@ SAVOL = {
     'mt_ibuka': ('Pediatr, psixolog', '«Kech emas» jumlasi rivojlanishi kechikayotgan bolaning onasini kutib turishga undamaydimi? Kitobning oʻzini oʻqimaganmiz, gʻoyasi qidiruv natijasidan olingan.'),
     'mt_zaitsev': ('Logoped, psixolog', 'Kubiklarni tekshirgan tadqiqot topilmadi, hukm oʻqishni erta boshlash haqidagi tadqiqotga tayanadi. «Tavsiya etilmaydi» toʻgʻrimi yoki «Ehtiyotkorlik bilan» boʻlsinmi?'),
     'mt_massaj': ('Pediatr', 'Shifokor tayinlagan massaj haqidagi jumla toʻgʻrimi? Uyda silash uchun yana qanday ehtiyot chorasi kerak?'),
-    'mt_imo': ('Logoped, pediatr', 'Kartada kar yoki yaxshi eshitmaydigan bola haqida yozilmagan, faqat eshitishni tekshirish aytilgan. Bunday bolaning onasi «shart emas» degan gapni oʻziga tegishli deb oʻylamasligi uchun nima deb yozish kerak?'),
+    'mt_imo': ('Logoped, pediatr', 'Kar yoki yaxshi eshitmaydigan bola haqidagi izoh AAP sahifasi asosida yozildi. Izoh toʻgʻri va yetarlimi? Ota-onani shifokordan tashqari yana kimga yuborish kerak?'),
     'mt_waldorf': ('Pediatr, psixolog', 'Emlash haqidagi ogohlantirish shu yerda kerakmi va ohangi toʻgʻrimi?'),
     'mt_dagal_oyin': ('Psixolog, pediatr', 'Xavfsizlik qoidalari yetarlimi? Bunday oʻyin qaysi bolaga toʻgʻri kelmaydi?'),
     'mt_erkin_oyin': ('Psixolog, pediatr', '3 yoshli bola uchun «aralashmasdan kuzating» maslahati xavfsizmi yoki quyi yosh kattaroq boʻlsinmi? Greyning maqolasidan faqat sarlavhasi koʻrilgan.'),

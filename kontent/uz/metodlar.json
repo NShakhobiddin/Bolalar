@@ -156,15 +156,16 @@
   "mt_imo": {
    "manba_maydon": "kutubxona/metodlar.json: mt_imo",
    "tartib": 12,
-   "yorliq": "Imo tili",
+   "yorliq": "Chaqaloq imolari",
    "sinonimlar": [
     "baby sign",
+    "imo tili",
     "chaqaloq imo tili",
     "imo-ishora tili",
     "язык жестов",
     "жесты"
    ],
-   "javob": "Sinovda nutqni tezlashtirmagan, maxsus kurs shart emas. Oddiy imolarni soʻz bilan birga koʻrsating."
+   "javob": "Sinovda nutqni tezlashtirmagan. Oddiy imolarni soʻz bilan koʻrsating. Yaxshi eshitmaydigan bolaga bu xulosa tegishli emas."
   },
   "mt_musiqa": {
    "manba_maydon": "kutubxona/metodlar.json: mt_musiqa",
