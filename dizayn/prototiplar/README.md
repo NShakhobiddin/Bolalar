@@ -1,0 +1,27 @@
+# Yangi dizayn prototiplari (2026-12-22)
+
+Holat: **taklif**. Egasi bittasini tanlaydi, ilova kodi hali oʻzgarmagan. Tahlil: `docs/tadqiqot/dizayn-tahlili.md`.
+
+Bosib koʻriladigan sahifa (egasining claude.ai hisobida, yopiq): https://claude.ai/artifact/TiCwwwszT8uKrrcHj4QBWT
+
+| Yoʻnalish | Asosiy fikr | Rasm |
+|---|---|---|
+| 1. Kun | Kunning beshta payti: Tong, Tush, Sayr, Oqshom, Uyqu | `rasmlar/1-kun.jpg` |
+| 2. Javob | Savoldan boshlanadi, javobning oʻzi doira, uchburchak yoki kvadrat | `rasmlar/2-javob.jpg` |
+| 3. Kitob | Onaning rasmli kitobi: bitta sahifa, bitta jumla | `rasmlar/3-kitob.jpg` |
+| 4. Soʻzana | Bola yoshi soʻzana guli: har oy bitta gulbarg | `rasmlar/4-sozana.jpg` |
+| 5. Tovush | Qoʻli band ona uchun: matn oʻqib beriladi | `rasmlar/5-tovush.jpg` |
+
+Hammasida bitta bola (Ali, 15 oylik, oʻylab topilgan) va bazadagi bir xil matnlar: farq faqat dizayn va tuzilishda.
+
+## Qayta yasash
+
+`manba/` dagi skriptlar yasaydi, natija `manba/chiqish/` ga tushadi (gitga kirmaydi):
+
+```bash
+cd dizayn/prototiplar/manba && for f in kun_san p1_kun p2_javob p3_kitob p4_sozana p5_tovush sahifa; do python3 $f.py; done
+```
+
+- `rasm.py`: `dizayn/oyinlar/` dagi har qanday rasmni qora kontursiz yangi uslubga oʻtkazadi. 533 rasmni qayta chizish shart emas.
+- `yasa.py`: umumiy quruvchi va bazadan olingan matnlar. `sahifa.py`: joylashuv.
+- `koz.mjs`: rasmga olish va tekshiruv (44px, kontrast, chetdan chiqish). Avval `cp support-mahalliy.js chiqish/support.js`. Bu fayl faqat mahalliy koʻrish uchun, sahifaga yuklanmaydi.
