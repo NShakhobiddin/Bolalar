@@ -119,10 +119,11 @@
       ],
       "manba": [
         "S01",
-        "S168"
+        "S168",
+        "S185"
       ],
       "milliy": false,
-      "izoh": "Maxsus “chaqaloq imo tili”ni o'rgatish shart emas: 40 chaqaloq qatnashgan tasodifiy sinovda u nutqni tezlashtirmagan"
+      "izoh": "Maxsus “chaqaloq imo tili”ni o'rgatish shart emas: 40 chaqaloq qatnashgan tasodifiy sinovda u nutqni tezlashtirmagan. Kar yoki yaxshi eshitmaydigan bolaga bu tegishli emas: bunday bolada til bilan erta tanishish, og'zaki bo'lsin yoki imo-ishora tili bo'lsin, til rivojiga juda yaxshi ta'sir qiladi (AAP 2026). Shifokor bilan gaplashing"
     },
     {
       "id": "a_yashir",
@@ -304,9 +305,10 @@
     {
       "id": "f_imo",
       "afsona": "Chaqaloq imo tili bolani erta gapirtiradi",
-      "haqiqat": "Tasodifiy sinovda (Kirk 2013, 40 chaqaloq, 8–20 oy) imo-ishora o'rgatilgan chaqaloqlarning nutqi boshqalarnikidan farq qilmagan. Onalar esa bolaning so'zsiz belgilariga sezgirroq bo'lgan. “Xayr” deb qo'l silkitish kabi oddiy imolarni ko'rsating. Tovushlarga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
+      "haqiqat": "Tasodifiy sinovda (Kirk 2013, 40 chaqaloq, 8–20 oy) imo-ishora o'rgatilgan chaqaloqlarning nutqi boshqalarnikidan farq qilmagan. Onalar esa bolaning so'zsiz belgilariga sezgirroq bo'lgan. “Xayr” deb qo'l silkitish kabi oddiy imolarni ko'rsating. Tovushlarga javob bermasa — shifokorga, eshitish tekshiruvini so'rang. Kar yoki yaxshi eshitmaydigan bolaga bu xulosa tegishli emas: bunday bolada til bilan erta tanishish, og'zaki bo'lsin yoki imo-ishora tili bo'lsin, til rivojiga juda yaxshi ta'sir qiladi (AAP 2026)",
       "manba": [
         "S168",
+        "S185",
         "S01"
       ],
       "dalil": "B"
@@ -445,6 +447,11 @@
       "id": "S168",
       "nomi": "Kirk va hamk., Child Dev 2013: chaqaloqqa imo-ishora o'rgatish va nutq (tasodifiy sinov)",
       "url": "https://doi.org/10.1111/j.1467-8624.2012.01874.x"
+    },
+    {
+      "id": "S185",
+      "nomi": "AAP HealthyChildren.org: bolalarda eshitish pasayishi (2026)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Hearing-Loss.aspx"
     }
   ],
   "meta": {
