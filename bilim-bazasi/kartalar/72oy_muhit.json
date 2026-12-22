@@ -38,7 +38,7 @@
       "asl_matn": null,
       "soha": "Tavsiya",
       "manba": [
-        "S114",
+        "S166",
         "S38"
       ]
     },
@@ -79,7 +79,7 @@
     "matn": "Bu karta bolaning ko'nikmasi emas — shu yoshdagi rasmiy tavsiyalar (WHO, AAP, CDC). Ularni bajarish bolaning rivojlanishi uchun muhit yaratadi.",
     "manba": [
       "S41",
-      "S114"
+      "S166"
     ]
   },
   "keyingi_bosqich": [],
@@ -88,7 +88,7 @@
     "manba": [
       "S05",
       "S41",
-      "S114"
+      "S166"
     ],
     "dalil": "A"
   },
@@ -107,7 +107,7 @@
         "Biror narsa qo'rqitsa yoki noqulay bo'lsa — darhol kattaga aytish"
       ],
       "manba": [
-        "S114",
+        "S166",
         "S44"
       ],
       "milliy": false
@@ -233,7 +233,7 @@
       "turi": "jadval",
       "tavsif": "Ekransiz joylar va vaqtlar, kunlik chegaralar, kattalar uchun ham qoidalar",
       "manba": [
-        "S114"
+        "S166"
       ]
     },
     {
@@ -286,7 +286,7 @@
       "shart": "Ba'zilarini bajarish qiyin bo'lmoqda",
       "harakat": "Bittadan boshlang; uyqu, ovqat yoki ekran bo'yicha savol bo'lsa — shifokor bilan maslahatlashing",
       "manba": [
-        "S114",
+        "S166",
         "S05"
       ]
     },
@@ -318,7 +318,7 @@
       "qachon_shifokorga": "Ekransiz qolsa kuchli jahl chiqsa, uyqusi buzilsa, do'st va o'yinga qiziqishi yo'qolsa — pediatr bilan gaplashing",
       "manba": [
         "S100",
-        "S114"
+        "S166"
       ]
     },
     {
@@ -376,9 +376,10 @@
       "muallif": "Amerika Pediatriya Akademiyasi",
       "goya": "Ekran qachon, qayerda, qancha va nima uchun — oila birga kelishib, yozib qo'yadi.",
       "dalil": "B",
-      "dalil_izoh": "AAP 2016 tavsiyalari; ekran vaqti va keyingi rivojlanish skriningi natijalari o'rtasidagi yo'naltirilgan bog'liqlik (Madigan 2019).",
+      "dalil_izoh": "AAP 2026 va WHO 2019 tavsiyalari; ekran vaqti va keyingi rivojlanish skriningi natijalari o'rtasidagi yo'naltirilgan bog'liqlik (Madigan 2019).",
       "manba": [
-        "S114",
+        "S04",
+        "S166",
         "S100"
       ]
     },
@@ -434,6 +435,11 @@
       "id": "S01",
       "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
       "url": "https://www.cdc.gov/act-early/milestones/2-months.html"
+    },
+    {
+      "id": "S04",
+      "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
+      "url": "https://www.who.int/publications/i/item/9789241550536"
     },
     {
       "id": "S05",
@@ -536,14 +542,14 @@
       "url": "https://doi.org/10.1093/ije/dyi088"
     },
     {
-      "id": "S114",
-      "nomi": "AAP 2016: Media and Young Minds; Media Use in School-Aged Children and Adolescents",
-      "url": "https://doi.org/10.1542/peds.2016-2591"
-    },
-    {
       "id": "S119",
       "nomi": "AAP HealthyChildren: Fever — When to Call the Pediatrician (2022)",
       "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx"
+    },
+    {
+      "id": "S166",
+      "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
+      "url": "https://doi.org/10.1542/peds.2025-075320"
     }
   ],
   "meta": {

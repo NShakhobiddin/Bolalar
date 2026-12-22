@@ -151,9 +151,12 @@
       ],
       "manba": [
         "S39",
-        "S106"
+        "S106",
+        "S14",
+        "S43"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Loviya urug'i 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting. Suv idishini ishdan keyin bo'shating"
     },
     {
       "id": "t_velosiped",
@@ -381,6 +384,11 @@
       "id": "S04",
       "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
       "url": "https://www.who.int/publications/i/item/9789241550536"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
     },
     {
       "id": "S36",

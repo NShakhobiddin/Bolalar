@@ -363,8 +363,7 @@
     "izoh": "Har yoshdagi nutq ko'nikmalari — kuzatuv varaqasida",
     "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — shifokor bilan gaplashing va eshitish tekshiruvi so'rang; kutib turmang",
     "manba": [
-      "S01",
-      "S08"
+      "S01"
     ]
   },
   {
@@ -414,8 +413,8 @@
     "izoh": "18 oygacha ekran tavsiya etilmaydi; 2 yoshdan kuniga ≤1 soat",
     "qachon_shifokorga": "Nutq yoki muloqot ko'nikmalari orqada qolsa — shifokor bilan gaplashing",
     "manba": [
-      "S08",
-      "S04"
+      "S04",
+      "S166"
     ]
   },
   {
@@ -770,7 +769,7 @@
     "qachon_shifokorga": "Ekransiz qolsa kuchli jahl chiqsa, uyqusi buzilsa, do'st va o'yinga qiziqishi yo'qolsa — pediatr bilan gaplashing",
     "manba": [
       "S100",
-      "S114"
+      "S166"
     ]
   },
   {

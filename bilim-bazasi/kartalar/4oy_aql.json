@@ -248,7 +248,8 @@
       "afsona": "Multfilm va telefon gapirishni o'rgatadi",
       "haqiqat": "18 oygacha ekran tavsiya etilmaydi (video qo'ng'iroqdan tashqari). Bola nutqni jonli, navbatma-navbat muloqotdan o'rganadi",
       "manba": [
-        "S08",
+        "S04",
+        "S166",
         "S13"
       ],
       "dalil": "A"
@@ -333,9 +334,9 @@
       "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
     },
     {
-      "id": "S08",
-      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
-      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
+      "id": "S04",
+      "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
+      "url": "https://www.who.int/publications/i/item/9789241550536"
     },
     {
       "id": "S13",
@@ -386,6 +387,11 @@
       "id": "S110",
       "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
       "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+    },
+    {
+      "id": "S166",
+      "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
+      "url": "https://doi.org/10.1542/peds.2025-075320"
     }
   ],
   "meta": {

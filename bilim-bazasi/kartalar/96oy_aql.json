@@ -152,10 +152,12 @@
       ],
       "manba": [
         "S90",
-        "S106"
+        "S106",
+        "S14"
       ],
       "milliy": false,
-      "qiyinroq": "7–8 yosh: qaytim hisoblash"
+      "qiyinroq": "7–8 yosh: qaytim hisoblash",
+      "xavfsizlik": "Tanga 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting"
     },
     {
       "id": "a_tajriba",
@@ -393,6 +395,11 @@
       "id": "S01",
       "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
       "url": "https://www.cdc.gov/act-early/milestones/2-months.html"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
     },
     {
       "id": "S17",

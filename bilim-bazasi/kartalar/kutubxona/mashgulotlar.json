@@ -730,9 +730,11 @@
       "Takrorlasa — quvonib maqtang"
     ],
     "manba": [
-      "S01"
+      "S01",
+      "S168"
     ],
-    "milliy": false
+    "milliy": false,
+    "izoh": "Maxsus “chaqaloq imo tili”ni o'rgatish shart emas: 40 chaqaloq qatnashgan tasodifiy sinovda u nutqni tezlashtirmagan"
   },
   {
     "id": "a_yashir",
@@ -1995,7 +1997,8 @@
       "Yig'ini ekran bilan to'xtatmang"
     ],
     "manba": [
-      "S08",
+      "S04",
+      "S166",
       "S01"
     ],
     "milliy": false
@@ -2229,8 +2232,8 @@
       "Ekran o'rniga: kitob, o'yin, ochiq havo"
     ],
     "manba": [
-      "S08",
-      "S04"
+      "S04",
+      "S166"
     ],
     "milliy": false
   },
@@ -2245,7 +2248,7 @@
       24
     ],
     "nomi": "3T suhbati: diqqat qil, gapir, navbat ber",
-    "maqsad": "Nutq va miya rivojlanishi",
+    "maqsad": "Nutq va muloqot",
     "daqiqa": 10,
     "materiallar": [
       "Hech narsa kerak emas"
@@ -2659,7 +2662,7 @@
     "maqsad": "Muvozanat, koordinatsiya",
     "daqiqa": 10,
     "materiallar": [
-      "Lanka (yengil, patli yoki matoli to'pcha)"
+      "Qo'rg'oshinsiz lanka (yengil, patli yoki matoli to'pcha, ichida qum yoki guruch)"
     ],
     "qadamlar": [
       "Lankani oyoqning ichki tomoni bilan yerga tushirmay tepib turing",
@@ -2667,9 +2670,11 @@
       "Navbat bilan o'ynang va o'z rekordingizni yangilang"
     ],
     "manba": [
-      "S110"
+      "S110",
+      "S167"
     ],
-    "milliy": true
+    "milliy": true,
+    "xavfsizlik": "Faqat qo'rg'oshinsiz lanka: an'anaviy lankaga qo'rg'oshin bo'lagi tikilgan bo'lishi mumkin, bolalar uchun qo'rg'oshinning xavfsiz darajasi aniqlanmagan. Kichiklardan uzoq saqlang, o'yindan keyin qo'l yuving"
   },
   {
     "id": "t_quvlash",
@@ -4160,7 +4165,8 @@
       "Kattalar ham amal qilsin"
     ],
     "manba": [
-      "S114"
+      "S04",
+      "S166"
     ],
     "milliy": false
   },
@@ -4186,7 +4192,7 @@
       "Biror narsa qo'rqitsa yoki noqulay bo'lsa — darhol kattaga aytish"
     ],
     "manba": [
-      "S114",
+      "S166",
       "S44"
     ],
     "milliy": false
@@ -4861,8 +4867,7 @@
       "Oxirida birga qo'l silkitib, “Xayr!” deng"
     ],
     "manba": [
-      "S114",
-      "S08"
+      "S166"
     ],
     "milliy": false,
     "xavfsizlik": "Faqat qarindosh uzoqda bo'lsa. Telefonni bolaga bermang, qo'ng'iroqdan keyin boshqa ekran ko'rsatmang",

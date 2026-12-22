@@ -178,9 +178,11 @@
         "Kattaroq bola uchun: uchinchi qoida — o'lcham"
       ],
       "manba": [
-        "S66"
+        "S66",
+        "S14"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Tugma 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting"
     },
     {
       "id": "a_keyin",
@@ -298,8 +300,7 @@
       "izoh": "Har yoshdagi nutq ko'nikmalari — kuzatuv varaqasida",
       "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — shifokor bilan gaplashing va eshitish tekshiruvi so'rang; kutib turmang",
       "manba": [
-        "S01",
-        "S08"
+        "S01"
       ]
     },
     {
@@ -417,14 +418,14 @@
       "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
     },
     {
-      "id": "S08",
-      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
-      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
-    },
-    {
       "id": "S13",
       "nomi": "Harvard Center on the Developing Child",
       "url": "https://developingchild.harvard.edu"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
     },
     {
       "id": "S17",

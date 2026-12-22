@@ -94,6 +94,8 @@ function bazaMatni(til, fayl, id, maydonlar, asl) {
   return natija
 }
 
+const MASHGULOT_MAYDONLARI = ['nomi', 'maqsad', 'materiallar', 'qadamlar', 'xavfsizlik', 'osonroq', 'qiyinroq', 'izoh']
+
 /** Manba nomi: oʻzbekchada bazadagidek, boshqa tilda `kontent/<til>/baza/manbalar.json` dan. */
 function manbaNomi(til, id, mb) {
   if (til === 'uz') return lotin(mb.nomi)
@@ -178,7 +180,7 @@ export function yoshPaketi(til, oy) {
       ...(q.rasm ? { rasm: q.rasm } : {}),
       daqiqa: m.daqiqa,
       milliy: Boolean(m.milliy),
-      ...bazaMatni(til, 'mashgulotlar.json', m.id, ['nomi', 'maqsad', 'materiallar', 'qadamlar', 'xavfsizlik', 'osonroq', 'qiyinroq'], m),
+      ...bazaMatni(til, 'mashgulotlar.json', m.id, MASHGULOT_MAYDONLARI, m),
       m: manba(m.manba),
     }
   }
@@ -356,7 +358,7 @@ export function oyinPaketi(til) {
       ...(q.rasm ? { rasm: q.rasm } : {}),
       daqiqa: m.daqiqa,
       milliy: Boolean(m.milliy),
-      ...bazaMatni(til, 'mashgulotlar.json', id, ['nomi', 'maqsad', 'materiallar', 'qadamlar', 'xavfsizlik', 'osonroq', 'qiyinroq'], m),
+      ...bazaMatni(til, 'mashgulotlar.json', id, MASHGULOT_MAYDONLARI, m),
       m: m.manba ?? [],
     }
   })

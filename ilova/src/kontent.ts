@@ -68,6 +68,7 @@ export interface Mashgulot {
   xavfsizlik?: string
   osonroq?: string
   qiyinroq?: string
+  izoh?: string
   m: string[]
 }
 

@@ -152,6 +152,11 @@ export function MashgulotVaraqasi({
           <p>{m.qiyinroq}</p>
         </Bolak>
       )}
+      {m.izoh && (
+        <Bolak nom={t('bat.izoh')}>
+          <p>{m.izoh}</p>
+        </Bolak>
+      )}
       {qoshimcha}
       <Manbalar manbalar={manbalar} idlar={m.m} />
       <Oxiri joy={joy} qoralama={qoralama} />

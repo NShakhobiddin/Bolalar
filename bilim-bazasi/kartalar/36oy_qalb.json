@@ -242,7 +242,7 @@
       "qachon_shifokorga": "Ekransiz qolsa kuchli jahl chiqsa, uyqusi buzilsa, do'st va o'yinga qiziqishi yo'qolsa — pediatr bilan gaplashing",
       "manba": [
         "S100",
-        "S114"
+        "S166"
       ]
     }
   ],
@@ -418,14 +418,14 @@
       "url": "https://doi.org/10.3390/ijerph120606423"
     },
     {
-      "id": "S114",
-      "nomi": "AAP 2016: Media and Young Minds; Media Use in School-Aged Children and Adolescents",
-      "url": "https://doi.org/10.1542/peds.2016-2591"
-    },
-    {
       "id": "S116",
       "nomi": "Dadds va Tully, Am Psychol 2019: time-out qayta tahlili",
       "url": "https://doi.org/10.1037/amp0000449"
+    },
+    {
+      "id": "S166",
+      "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
+      "url": "https://doi.org/10.1542/peds.2025-075320"
     }
   ],
   "meta": {

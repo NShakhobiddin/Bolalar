@@ -50,7 +50,8 @@
       "asl_matn": null,
       "soha": "Tavsiya",
       "manba": [
-        "S08"
+        "S04",
+        "S166"
       ]
     }
   ],
@@ -58,7 +59,7 @@
     "matn": "Bu karta bolaning ko'nikmasi emas — shu yoshdagi rasmiy tavsiyalar (WHO, AAP, CDC). Ularni bajarish bolaning rivojlanishi uchun muhit yaratadi.",
     "manba": [
       "S04",
-      "S08"
+      "S166"
     ]
   },
   "keyingi_bosqich": [],
@@ -160,7 +161,8 @@
         "Yig'ini ekran bilan to'xtatmang"
       ],
       "manba": [
-        "S08",
+        "S04",
+        "S166",
         "S01"
       ],
       "milliy": false
@@ -226,8 +228,8 @@
       "izoh": "18 oygacha ekran tavsiya etilmaydi; 2 yoshdan kuniga ≤1 soat",
       "qachon_shifokorga": "Nutq yoki muloqot ko'nikmalari orqada qolsa — shifokor bilan gaplashing",
       "manba": [
-        "S08",
-        "S04"
+        "S04",
+        "S166"
       ]
     },
     {
@@ -326,11 +328,6 @@
       "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
     },
     {
-      "id": "S08",
-      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
-      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
-    },
-    {
       "id": "S14",
       "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
       "url": "https://www.healthychildren.org"
@@ -374,6 +371,11 @@
       "id": "S118",
       "nomi": "WHO guidelines on parenting interventions to prevent maltreatment and enhance parent–child relationships (2022)",
       "url": "https://www.who.int/publications/i/item/9789240065505"
+    },
+    {
+      "id": "S166",
+      "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
+      "url": "https://doi.org/10.1542/peds.2025-075320"
     }
   ],
   "meta": {

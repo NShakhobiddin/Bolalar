@@ -237,8 +237,7 @@
       "izoh": "Har yoshdagi nutq ko'nikmalari — kuzatuv varaqasida",
       "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — shifokor bilan gaplashing va eshitish tekshiruvi so'rang; kutib turmang",
       "manba": [
-        "S01",
-        "S08"
+        "S01"
       ]
     },
     {
@@ -277,7 +276,8 @@
       "haqiqat": "Chaqaloqlar videodan so'z o'rganmagan (DeLoache 2010); 8–16 oyliklarda har kuni ko'rilgan videolar kichikroq so'z boyligi bilan bog'liq bo'lgan (Zimmerman 2007). 18 oygacha ekran tavsiya etilmaydi.",
       "manba": [
         "S101",
-        "S08"
+        "S04",
+        "S166"
       ],
       "dalil": "B"
     },
@@ -286,7 +286,8 @@
       "afsona": "Multfilm va telefon gapirishni o'rgatadi",
       "haqiqat": "18 oygacha ekran tavsiya etilmaydi (video qo'ng'iroqdan tashqari). Bola nutqni jonli, navbatma-navbat muloqotdan o'rganadi",
       "manba": [
-        "S08",
+        "S04",
+        "S166",
         "S13"
       ],
       "dalil": "A"
@@ -358,9 +359,9 @@
       "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
     },
     {
-      "id": "S08",
-      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
-      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
+      "id": "S04",
+      "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
+      "url": "https://www.who.int/publications/i/item/9789241550536"
     },
     {
       "id": "S09",
@@ -416,6 +417,11 @@
       "id": "S115",
       "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
       "url": "https://doi.org/10.1037/0022-3514.75.1.33"
+    },
+    {
+      "id": "S166",
+      "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
+      "url": "https://doi.org/10.1542/peds.2025-075320"
     }
   ],
   "meta": {

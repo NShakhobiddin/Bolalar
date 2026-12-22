@@ -141,7 +141,7 @@
         "Biror narsa qo'rqitsa yoki noqulay bo'lsa — darhol kattaga aytish"
       ],
       "manba": [
-        "S114",
+        "S166",
         "S44"
       ],
       "milliy": false
@@ -485,14 +485,14 @@
       "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
     },
     {
-      "id": "S114",
-      "nomi": "AAP 2016: Media and Young Minds; Media Use in School-Aged Children and Adolescents",
-      "url": "https://doi.org/10.1542/peds.2016-2591"
-    },
-    {
       "id": "S117",
       "nomi": "Ollendick, Greene va hamk., J Clin Child Adolesc Psychol 2016: CPS va PMT RCT",
       "url": "https://doi.org/10.1080/15374416.2015.1004681"
+    },
+    {
+      "id": "S166",
+      "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
+      "url": "https://doi.org/10.1542/peds.2025-075320"
     }
   ],
   "meta": {

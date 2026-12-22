@@ -110,7 +110,7 @@
       "maqsad": "Muvozanat, koordinatsiya",
       "daqiqa": 10,
       "materiallar": [
-        "Lanka (yengil, patli yoki matoli to'pcha)"
+        "Qo'rg'oshinsiz lanka (yengil, patli yoki matoli to'pcha, ichida qum yoki guruch)"
       ],
       "qadamlar": [
         "Lankani oyoqning ichki tomoni bilan yerga tushirmay tepib turing",
@@ -118,9 +118,11 @@
         "Navbat bilan o'ynang va o'z rekordingizni yangilang"
       ],
       "manba": [
-        "S110"
+        "S110",
+        "S167"
       ],
-      "milliy": true
+      "milliy": true,
+      "xavfsizlik": "Faqat qo'rg'oshinsiz lanka: an'anaviy lankaga qo'rg'oshin bo'lagi tikilgan bo'lishi mumkin, bolalar uchun qo'rg'oshinning xavfsiz darajasi aniqlanmagan. Kichiklardan uzoq saqlang, o'yindan keyin qo'l yuving"
     },
     {
       "id": "t_arqon",
@@ -454,6 +456,11 @@
       "id": "S113",
       "nomi": "Papadatou-Pastou va hamk., Psychol Bull 2020: odam qo'lliligi meta-tahlili",
       "url": "https://doi.org/10.1037/bul0000229"
+    },
+    {
+      "id": "S167",
+      "nomi": "CDC: About Childhood Lead Poisoning Prevention",
+      "url": "https://www.cdc.gov/lead-prevention/about/index.html"
     }
   ],
   "meta": {

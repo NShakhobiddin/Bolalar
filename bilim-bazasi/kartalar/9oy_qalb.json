@@ -199,9 +199,9 @@
     {
       "id": "f_ekrantinch",
       "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
-      "haqiqat": "AAP ekranni bolani tinchlantirishning yagona usuli qilmaslikni tavsiya qiladi; tinchlanishning boshqa usullarini o'rgating",
+      "haqiqat": "Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
       "manba": [
-        "S08"
+        "S166"
       ],
       "dalil": "A"
     }
@@ -268,11 +268,6 @@
       "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
     },
     {
-      "id": "S08",
-      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
-      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
-    },
-    {
       "id": "S20",
       "nomi": "Wonder Weeks “sakrashlari”",
       "url": "—"
@@ -301,6 +296,11 @@
       "id": "S95",
       "nomi": "Kassai va hamk., Psychol Bull 2019: ijro funksiyasi mashqlarining ko'chishi",
       "url": "https://doi.org/10.1037/bul0000180"
+    },
+    {
+      "id": "S166",
+      "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
+      "url": "https://doi.org/10.1542/peds.2025-075320"
     }
   ],
   "meta": {

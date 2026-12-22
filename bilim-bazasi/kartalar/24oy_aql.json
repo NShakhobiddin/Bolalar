@@ -268,8 +268,7 @@
       "izoh": "Har yoshdagi nutq ko'nikmalari — kuzatuv varaqasida",
       "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — shifokor bilan gaplashing va eshitish tekshiruvi so'rang; kutib turmang",
       "manba": [
-        "S01",
-        "S08"
+        "S01"
       ]
     },
     {
@@ -384,11 +383,6 @@
       "id": "S02",
       "nomi": "Zubler va boshq., Pediatrics 2022 — ko'nikmalar metodologiyasi",
       "url": "https://publications.aap.org/pediatrics/article/149/3/e2021052138/184748"
-    },
-    {
-      "id": "S08",
-      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
-      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
     },
     {
       "id": "S09",

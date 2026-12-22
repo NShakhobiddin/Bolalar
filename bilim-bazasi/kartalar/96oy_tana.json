@@ -67,7 +67,7 @@
       "maqsad": "Muvozanat, koordinatsiya",
       "daqiqa": 10,
       "materiallar": [
-        "Lanka (yengil, patli yoki matoli to'pcha)"
+        "Qo'rg'oshinsiz lanka (yengil, patli yoki matoli to'pcha, ichida qum yoki guruch)"
       ],
       "qadamlar": [
         "Lankani oyoqning ichki tomoni bilan yerga tushirmay tepib turing",
@@ -75,9 +75,11 @@
         "Navbat bilan o'ynang va o'z rekordingizni yangilang"
       ],
       "manba": [
-        "S110"
+        "S110",
+        "S167"
       ],
-      "milliy": true
+      "milliy": true,
+      "xavfsizlik": "Faqat qo'rg'oshinsiz lanka: an'anaviy lankaga qo'rg'oshin bo'lagi tikilgan bo'lishi mumkin, bolalar uchun qo'rg'oshinning xavfsiz darajasi aniqlanmagan. Kichiklardan uzoq saqlang, o'yindan keyin qo'l yuving"
     },
     {
       "id": "t_oq_terak",
@@ -114,9 +116,12 @@
       ],
       "manba": [
         "S39",
-        "S106"
+        "S106",
+        "S14",
+        "S43"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Loviya urug'i 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting. Suv idishini ishdan keyin bo'shating"
     },
     {
       "id": "t_tirmashish",
@@ -360,6 +365,11 @@
       "url": "https://www.cdc.gov/act-early/milestones/2-months.html"
     },
     {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
       "id": "S36",
       "nomi": "Healthwise: Milestones for 6-, 7- and 8-Year-Olds (HealthLinkBC, 2023)",
       "url": "https://www.healthlinkbc.ca/healthwise/milestones-6-year-olds"
@@ -383,6 +393,11 @@
       "id": "S41",
       "nomi": "WHO 2020: jismoniy faollik va kam harakat bo'yicha qo'llanma (5–17 yosh)",
       "url": "https://doi.org/10.1136/bjsports-2020-102955"
+    },
+    {
+      "id": "S43",
+      "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2021-052227"
     },
     {
       "id": "S45",
@@ -448,6 +463,11 @@
       "id": "S113",
       "nomi": "Papadatou-Pastou va hamk., Psychol Bull 2020: odam qo'lliligi meta-tahlili",
       "url": "https://doi.org/10.1037/bul0000229"
+    },
+    {
+      "id": "S167",
+      "nomi": "CDC: About Childhood Lead Poisoning Prevention",
+      "url": "https://www.cdc.gov/lead-prevention/about/index.html"
     }
   ],
   "meta": {

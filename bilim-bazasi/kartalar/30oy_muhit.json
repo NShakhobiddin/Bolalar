@@ -34,7 +34,8 @@
       "asl_matn": null,
       "soha": "Tavsiya",
       "manba": [
-        "S08"
+        "S04",
+        "S166"
       ]
     },
     {
@@ -58,7 +59,7 @@
     "matn": "Bu karta bolaning ko'nikmasi emas — shu yoshdagi rasmiy tavsiyalar (WHO, AAP, CDC). Ularni bajarish bolaning rivojlanishi uchun muhit yaratadi.",
     "manba": [
       "S04",
-      "S08"
+      "S166"
     ]
   },
   "keyingi_bosqich": [],
@@ -66,7 +67,7 @@
     "matn": "Kuniga 180 daqiqa harakat, 1 soatdan kam ekran va doimiy uyqu vaqti — WHO va AAP tavsiyalarining yadrosi.",
     "manba": [
       "S04",
-      "S08"
+      "S166"
     ],
     "dalil": "A"
   },
@@ -85,8 +86,8 @@
         "Ekran o'rniga: kitob, o'yin, ochiq havo"
       ],
       "manba": [
-        "S08",
-        "S04"
+        "S04",
+        "S166"
       ],
       "milliy": false
     },
@@ -142,7 +143,8 @@
         "Kattalar ham amal qilsin"
       ],
       "manba": [
-        "S114"
+        "S04",
+        "S166"
       ],
       "milliy": false
     },
@@ -199,7 +201,7 @@
       "turi": "jadval",
       "tavsif": "Vaqt, joy va kontent qoidalari",
       "manba": [
-        "S08"
+        "S166"
       ]
     }
   ],
@@ -279,9 +281,9 @@
     {
       "id": "f_ekrantinch",
       "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
-      "haqiqat": "AAP ekranni bolani tinchlantirishning yagona usuli qilmaslikni tavsiya qiladi; tinchlanishning boshqa usullarini o'rgating",
+      "haqiqat": "Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
       "manba": [
-        "S08"
+        "S166"
       ],
       "dalil": "A"
     },
@@ -302,9 +304,10 @@
       "muallif": "Amerika Pediatriya Akademiyasi",
       "goya": "Ekran qachon, qayerda, qancha va nima uchun — oila birga kelishib, yozib qo'yadi.",
       "dalil": "B",
-      "dalil_izoh": "AAP 2016 tavsiyalari; ekran vaqti va keyingi rivojlanish skriningi natijalari o'rtasidagi yo'naltirilgan bog'liqlik (Madigan 2019).",
+      "dalil_izoh": "AAP 2026 va WHO 2019 tavsiyalari; ekran vaqti va keyingi rivojlanish skriningi natijalari o'rtasidagi yo'naltirilgan bog'liqlik (Madigan 2019).",
       "manba": [
-        "S114",
+        "S04",
+        "S166",
         "S100"
       ]
     },
@@ -356,11 +359,6 @@
       "id": "S04",
       "nomi": "WHO: jismoniy faollik, kam harakat va uyqu (5 yoshgacha, 2019)",
       "url": "https://www.who.int/publications/i/item/9789241550536"
-    },
-    {
-      "id": "S08",
-      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
-      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
     },
     {
       "id": "S09",
@@ -428,14 +426,14 @@
       "url": "https://www.komarovskiy.net"
     },
     {
-      "id": "S114",
-      "nomi": "AAP 2016: Media and Young Minds; Media Use in School-Aged Children and Adolescents",
-      "url": "https://doi.org/10.1542/peds.2016-2591"
-    },
-    {
       "id": "S119",
       "nomi": "AAP HealthyChildren: Fever — When to Call the Pediatrician (2022)",
       "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx"
+    },
+    {
+      "id": "S166",
+      "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
+      "url": "https://doi.org/10.1542/peds.2025-075320"
     }
   ],
   "meta": {

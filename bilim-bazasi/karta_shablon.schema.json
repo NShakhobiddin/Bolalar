@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "karta_shablon.schema.json",
   "title": "Rivojlanish kartasi (qit'a × yosh bosqichi), v0.3: 0–8 yosh",
-  "description": "Ilovadagi bitta karta: bitta yosh bosqichi va bitta qit'a. Har bir fakt manbalar ro'yxatidagi ID ga bog'lanadi (S01 … S119). Manbasiz fakt kartaga kiritilmaydi. Dalil darajasi: A — rasmiy tavsiya yoki konsensus (WHO, CDC, AAP); B — tadqiqot yoki sharh; C — ekspert fikri.",
+  "description": "Ilovadagi bitta karta: bitta yosh bosqichi va bitta qit'a. Har bir fakt manbalar ro'yxatidagi ID ga bog'lanadi (S01 … S168). Manbasiz fakt kartaga kiritilmaydi. Dalil darajasi: A — rasmiy tavsiya yoki konsensus (WHO, CDC, AAP); B — tadqiqot yoki sharh; C — ekspert fikri.",
   "type": "object",
   "required": [
     "id",
@@ -241,6 +241,10 @@
           },
           "qiyinroq": {
             "type": "string"
+          },
+          "izoh": {
+            "type": "string",
+            "description": "Xavfsizlikka aloqasi yo'q eslatma, masalan nima shart emasligi"
           },
           "milliy": {
             "type": "boolean",

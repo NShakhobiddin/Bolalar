@@ -993,7 +993,7 @@
     "id": "mt_media_reja",
     "nomi": "Oilaviy media reja",
     "muallif": "Amerika Pediatriya Akademiyasi",
-    "asar": "AAP, 2016",
+    "asar": "AAP, 2026",
     "turkum": "Muhit",
     "yosh": [
       24,
@@ -1012,9 +1012,10 @@
       "Kattalar ham qoidaga amal qilsin"
     ],
     "dalil": "B",
-    "dalil_izoh": "AAP 2016 tavsiyalari; ekran vaqti va keyingi rivojlanish skriningi natijalari o'rtasidagi yo'naltirilgan bog'liqlik (Madigan 2019).",
+    "dalil_izoh": "AAP 2026 va WHO 2019 tavsiyalari; ekran vaqti va keyingi rivojlanish skriningi natijalari o'rtasidagi yo'naltirilgan bog'liqlik (Madigan 2019).",
     "manba": [
-      "S114",
+      "S04",
+      "S166",
       "S100"
     ]
   },

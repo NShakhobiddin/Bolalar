@@ -51,7 +51,8 @@
       "asl_matn": null,
       "soha": "Tavsiya",
       "manba": [
-        "S08"
+        "S04",
+        "S166"
       ]
     }
   ],
@@ -59,14 +60,15 @@
     "matn": "Bu karta bolaning ko'nikmasi emas — shu yoshdagi rasmiy tavsiyalar (WHO, AAP, CDC). Ularni bajarish bolaning rivojlanishi uchun muhit yaratadi.",
     "manba": [
       "S04",
-      "S08"
+      "S166"
     ]
   },
   "keyingi_bosqich": [],
   "nega_muhim": {
     "matn": "18 oygacha ekran tavsiya etilmaydi. 9, 18 va 30 oyda rejali rivojlanish skriningi muammoni erta topish imkonini beradi.",
     "manba": [
-      "S08",
+      "S04",
+      "S166",
       "S09"
     ],
     "dalil": "A"
@@ -252,8 +254,8 @@
       "izoh": "18 oygacha ekran tavsiya etilmaydi; 2 yoshdan kuniga ≤1 soat",
       "qachon_shifokorga": "Nutq yoki muloqot ko'nikmalari orqada qolsa — shifokor bilan gaplashing",
       "manba": [
-        "S08",
-        "S04"
+        "S04",
+        "S166"
       ]
     }
   ],
@@ -358,11 +360,6 @@
       "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
     },
     {
-      "id": "S08",
-      "nomi": "AAP ekran vaqti tavsiyalari (2016)",
-      "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"
-    },
-    {
       "id": "S09",
       "nomi": "AAP/CDC rivojlanish skriningi jadvali",
       "url": "https://www.cdc.gov/ncbddd/actearly/screening.html"
@@ -406,6 +403,11 @@
       "id": "S119",
       "nomi": "AAP HealthyChildren: Fever — When to Call the Pediatrician (2022)",
       "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx"
+    },
+    {
+      "id": "S166",
+      "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
+      "url": "https://doi.org/10.1542/peds.2025-075320"
     }
   ],
   "meta": {

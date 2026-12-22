@@ -93,7 +93,7 @@
     "qitalar": "Muhit",
     "muallif": "AAP",
     "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx",
-    "holat": "Yig'ildi"
+    "holat": "Eskirgan: AAP 2026 (S166) o'rnini bosgan, kartalarda ishlatilmaydi; havola 2026-12-22 da ochilmadi (404)"
   },
   {
     "id": "S09",
@@ -1365,7 +1365,7 @@
     "qitalar": "Muhit, Qalb",
     "muallif": "AAP Council on Communications and Media",
     "url": "https://doi.org/10.1542/peds.2016-2591",
-    "holat": "DOI tekshirildi (maktab yoshi: 10.1542/peds.2016-2592)"
+    "holat": "Eskirgan: AAP 2026 (S166) o'rnini bosgan, kartalarda ishlatilmaydi"
   },
   {
     "id": "S115",
@@ -1978,5 +1978,41 @@
     "muallif": "Valerie Natale, Anuradha Rajagopalan",
     "url": "https://doi.org/10.1136/bmjopen-2013-003735",
     "holat": "O'lchamlar tadqiqoti (2026-12); PubMed tekshirildi (PMID 24401723)"
+  },
+  {
+    "id": "S166",
+    "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
+    "daraja": "1",
+    "nima": "Oilaviy media reja; ekransiz joy va vaqtlar (dasturxon, yotoqxona, yotishdan 1 soat oldin); sifatli kontent va birga ko'rish; tinchlantirishning boshqa usullari; video qo'ng'iroq ikki tomonlama muloqot imkonini beradi. Qat'iy soat chegarasi yo'q: kichiklarda kuniga 1 soatdan kam bo'lishi mumkin. AAP 2016 o'rnini bosgan",
+    "shart": "AAP mualliflik huquqi — havola, o'z so'zimiz",
+    "yosh": "0–18 yosh",
+    "qitalar": "Muhit",
+    "muallif": "AAP",
+    "url": "https://doi.org/10.1542/peds.2025-075320",
+    "holat": "Hisobot 9-bo'limi bo'yicha (2026-12-22); to'liq matn o'qildi (PMID 41556917, PMC13122503)"
+  },
+  {
+    "id": "S167",
+    "nomi": "CDC: About Childhood Lead Poisoning Prevention",
+    "daraja": "1",
+    "nima": "Bolalar qonida qo'rg'oshinning xavfsiz darajasi aniqlanmagan; 6 yoshgacha bolalar narsani og'ziga solib ko'proq zarar ko'radi; ayrim import o'yinchoqlar ham manba",
+    "shart": "CDC — ochiq ma'lumot, o'z so'zimiz bilan + havola",
+    "yosh": "0–8 yosh",
+    "qitalar": "Tana, Muhit",
+    "muallif": "CDC",
+    "url": "https://www.cdc.gov/lead-prevention/about/index.html",
+    "holat": "Hisobot 9-bo'limi bo'yicha (2026-12-22); sahifa kunlik o'yinlar tadqiqotida to'liq o'qilgan"
+  },
+  {
+    "id": "S168",
+    "nomi": "Kirk va hamk., Child Dev 2013: chaqaloqqa imo-ishora o'rgatish va nutq (tasodifiy sinov)",
+    "daraja": "2",
+    "nima": "40 chaqaloq, 8 oydan 20 oygacha: imo-ishora o'rgatilgan guruhda nutq tezlashmagan; onalar bolaning so'zsiz belgilariga sezgirroq bo'lgan",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "8–20 oy",
+    "qitalar": "Aql",
+    "muallif": "Elizabeth Kirk va hamk.",
+    "url": "https://doi.org/10.1111/j.1467-8624.2012.01874.x",
+    "holat": "Hisobot 9-bo'limi bo'yicha (2026-12-22); PubMed annotatsiyasi o'qildi (PMID 23033858)"
   }
 ]

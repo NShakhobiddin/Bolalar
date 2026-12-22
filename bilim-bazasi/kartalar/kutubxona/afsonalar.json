@@ -80,7 +80,8 @@
     "afsona": "Multfilm va telefon gapirishni o'rgatadi",
     "haqiqat": "18 oygacha ekran tavsiya etilmaydi (video qo'ng'iroqdan tashqari). Bola nutqni jonli, navbatma-navbat muloqotdan o'rganadi",
     "manba": [
-      "S08",
+      "S04",
+      "S166",
       "S13"
     ],
     "dalil": "A"
@@ -96,9 +97,9 @@
       96
     ],
     "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
-    "haqiqat": "AAP ekranni bolani tinchlantirishning yagona usuli qilmaslikni tavsiya qiladi; tinchlanishning boshqa usullarini o'rgating",
+    "haqiqat": "Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
     "manba": [
-      "S08"
+      "S166"
     ],
     "dalil": "A"
   },
@@ -282,7 +283,8 @@
     "haqiqat": "Chaqaloqlar videodan so'z o'rganmagan (DeLoache 2010); 8–16 oyliklarda har kuni ko'rilgan videolar kichikroq so'z boyligi bilan bog'liq bo'lgan (Zimmerman 2007). 18 oygacha ekran tavsiya etilmaydi.",
     "manba": [
       "S101",
-      "S08"
+      "S04",
+      "S166"
     ],
     "dalil": "B"
   },
