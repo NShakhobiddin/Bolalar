@@ -52,7 +52,8 @@
     "dalil_izoh": "Navbatma-navbat suhbat soni bolaning miyasidagi nutq faolligi bilan bog'liq (Romeo 2018); Suskind dasturining kichik RCT'si ijobiy. Lekin mashhur «30 mln so'z farqi» keyingi tadqiqotlarda tasdiqlanmagan (Sperry 2019) — muhimi so'z soni emas, suhbat sifati.",
     "manba": [
       "S78"
-    ]
+    ],
+    "hukm": "tavsiya_etiladi"
   },
   {
     "id": "mt_owl",
@@ -220,7 +221,8 @@
     "manba": [
       "S75",
       "S73"
-    ]
+    ],
+    "hukm": "ehtiyotkorlik"
   },
   {
     "id": "mt_faber",
@@ -249,7 +251,8 @@
     "dalil_izoh": "Keng tarqalgan amaliy kitoblar (Ginott an'anasi). Ko'nikmalar dalillangan ota-ona dasturlari tamoyillariga mos, lekin kitobning o'zi RCT'da kam sinalgan.",
     "manba": [
       "S74"
-    ]
+    ],
+    "hukm": "ehtiyotkorlik"
   },
   {
     "id": "mt_faol_tinglash",
@@ -277,7 +280,8 @@
     "dalil_izoh": "Rus tilida eng mashhur ota-ona kitoblaridan; Gordon (P.E.T.) an'anasi. Ilmiy sinovlari kam.",
     "manba": [
       "S76"
-    ]
+    ],
+    "hukm": "ehtiyotkorlik"
   },
   {
     "id": "mt_aap_intizom",
@@ -365,7 +369,8 @@
     "manba": [
       "S87",
       "S69"
-    ]
+    ],
+    "hukm": "tavsiya_etiladi"
   },
   {
     "id": "mt_incredible",
@@ -739,7 +744,8 @@
     "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
     "manba": [
       "S85"
-    ]
+    ],
+    "hukm": "ehtiyotkorlik"
   },
   {
     "id": "mt_pikler",
@@ -823,7 +829,8 @@
     "dalil_izoh": "AAP «O'yin kuchi» hisoboti (Yogman 2018) va yo'naltirilgan o'yin bo'yicha sharh (Weisberg 2016).",
     "manba": [
       "S106"
-    ]
+    ],
+    "hukm": "tavsiya_etiladi"
   },
   {
     "id": "mt_xavfli_oyin",
@@ -1163,5 +1170,446 @@
       "S110",
       "S66"
     ]
+  },
+  {
+    "id": "mt_ccd",
+    "nomi": "Bola rivojlanishi uchun g'amxo'rlik (CCD)",
+    "muallif": "WHO, UNICEF",
+    "asar": "Care for Child Development, 2012",
+    "turkum": "Umumiy",
+    "yosh": [
+      0,
+      36
+    ],
+    "qitalar": [
+      "aql",
+      "jamiyat",
+      "qalb"
+    ],
+    "goya": "Har yoshga mos o'yin va muloqot tavsiyasi: uy buyumlari bilan, kundalik parvarish paytida.",
+    "qadamlar": [
+      "Bolaning qarashi, ovozi va harakatini kuzatib, javob bering",
+      "Yoshiga mos bitta o'yin tanlang: qoshiq, piyola, quti yetadi",
+      "Ovqat, yuvinish va kiyinish paytida gaplashing"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "Rasmiy qo'llanma. Dastlabki 3 yildagi ota-ona dasturlari bo'yicha 102 tasodifiy sinov tahlilida fikrlash, nutq va harakatga ijobiy ta'sir topilgan (Jeong 2021); bu tahlil faqat CCD haqida emas.",
+    "manba": [
+      "S12",
+      "S176"
+    ],
+    "hukm": "tavsiya_etiladi"
+  },
+  {
+    "id": "mt_oyinchoq_aap",
+    "nomi": "Oddiy o'yinchoq tanlash (AAP)",
+    "muallif": "Amerika Pediatriya Akademiyasi",
+    "asar": "Healey va Mendelsohn, 2019",
+    "turkum": "O'yin",
+    "yosh": [
+      0,
+      72
+    ],
+    "qitalar": [
+      "aql",
+      "jamiyat",
+      "muhit"
+    ],
+    "goya": "Eng foydali o'yinchoq — ota-onani bola bilan gaplashishga va birga o'ynashga tortadigan oddiy o'yinchoq.",
+    "qadamlar": [
+      "Kubik, to'p, qo'g'irchoq, pazl yoki kitob — oddiysini tanlang",
+      "Birga o'ynang: gapiring, xayol qiling, savol bering",
+      "Yosh belgisi va mayda detallarga e'tibor bering"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "AAP klinik hisoboti: raqamli «o'yinchoqlar» shunday foyda berishiga dalil yetishmaydi (Healey 2019). 26 juftlik qatnashgan tajribada elektron o'yinchoq bilan ota-ona kamroq gapirgan (Sosa 2016).",
+    "manba": [
+      "S172",
+      "S171",
+      "S14"
+    ],
+    "ehtiyot": "Mayda detallar 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting",
+    "hukm": "tavsiya_etiladi"
+  },
+  {
+    "id": "mt_nikitin",
+    "nomi": "Nikitinlar o'yinlari (naqsh kubiklari)",
+    "muallif": "Boris va Lena Nikitin",
+    "asar": "«Ступеньки творчества, или Развивающие игры»",
+    "turkum": "O'yin",
+    "yosh": [
+      24,
+      72
+    ],
+    "qitalar": [
+      "aql"
+    ],
+    "goya": "Bola namunaga qarab rangli kubiklardan naqsh yig'adi, topshiriqlar asta qiyinlashadi.",
+    "qadamlar": [
+      "Kartondan rangli kvadratchalar kesib, uyda yasang",
+      "Oddiy naqshdan boshlang",
+      "Tayyor javobni bermang, bola o'zi topsin",
+      "Keyin o'zi naqsh o'ylab topsin"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Nikitinlar o'yinlarini tekshirgan nazoratli tadqiqot topilmadi. O'xshash mashg'ulot haqida: 2–4 yoshda pazl o'ynagan bolalar 4,5 yoshda shaklni xayolda aylantirish topshirig'ini yaxshiroq bajargan (Levine 2012, 53 bola, kuzatuv). «Rivojlanishni tezlashtiradi» degan va'da tasdiqlanmagan.",
+    "manba": [
+      "S184",
+      "S181",
+      "S174",
+      "S91"
+    ],
+    "hukm": "ehtiyotkorlik"
+  },
+  {
+    "id": "mt_voskobovich",
+    "nomi": "Voskobovich o'yinlari («Geokont», «Kvadrat»)",
+    "muallif": "Vyacheslav Voskobovich",
+    "asar": "O'yin to'plamlari",
+    "turkum": "O'yin",
+    "yosh": [
+      24,
+      84
+    ],
+    "qitalar": [
+      "aql"
+    ],
+    "goya": "Rezinka tortib yoki kvadratni buklab, shakl va narsalar yasash.",
+    "qadamlar": [
+      "Uyda: cho'p, ip yoki buklangan qog'oz bilan shakl yasang",
+      "Shakl nomini ayting: uchburchak, kvadrat",
+      "Avval namunaga qarab, keyin o'zi o'ylab yasasin",
+      "Qimmat to'plam shart emas"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Foydasini bog'cha qo'llanmalari va sharh maqolalar ta'kidlaydi, lekin nazoratli tadqiqot topilmadi. Kubik va pazl kabi arzon o'xshashlari fazoviy ko'nikma bilan bog'liq (Verdine 2014, Levine 2012, kuzatuv).",
+    "manba": [
+      "S183",
+      "S91",
+      "S174",
+      "S14"
+    ],
+    "ehtiyot": "Mayda detallar 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting",
+    "hukm": "ehtiyotkorlik"
+  },
+  {
+    "id": "mt_manipulyativ",
+    "nomi": "Rangli cho'plar va bloklar (Kuizener, Dyenesh)",
+    "muallif": "Georges Cuisenaire; Zoltan Dienes",
+    "asar": "Matematika o'rgatish buyumlari",
+    "turkum": "Hisob",
+    "yosh": [
+      48,
+      84
+    ],
+    "qitalar": [
+      "aql"
+    ],
+    "goya": "Son va shaklni qo'l bilan ushlab, ko'rib o'rganish.",
+    "qadamlar": [
+      "Uyda sanoq cho'plari yoki bir xil kubiklar yetadi",
+      "Narsani songa bog'lang: «Bu uchta cho'p — uch»",
+      "Savol bering: «Qaysi biri ko'p? Nechta qo'shsak, teng bo'ladi?»"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Meta-tahlilda buyumlar bilan o'rgatish faqat belgilar bilan o'rgatishdan foydaliroq chiqqan, lekin foyda qanday o'rgatilishiga bog'liq (Carbonneau 2013). Cho'pning o'zi emas, u bilan birga gaplashish muhim.",
+    "manba": [
+      "S177",
+      "S90",
+      "S14"
+    ],
+    "ehtiyot": "Mayda detallar 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting",
+    "hukm": "ehtiyotkorlik"
+  },
+  {
+    "id": "mt_musiqa",
+    "nomi": "Ota-ona bilan faol musiqa darslari",
+    "muallif": "Turli dasturlar (masalan, Gymboree, «Baby Play»)",
+    "asar": "Tadqiqot: Gerry va hamk., 2012",
+    "turkum": "O'yin",
+    "yosh": [
+      6,
+      12
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "goya": "Musiqani shunchaki tinglash emas, birga kuylash, chapak va harakat bilan qatnashish.",
+    "qadamlar": [
+      "Har kuni bitta qo'shiqni birga ayting",
+      "Ohangga chapak chaling yoki tebraning",
+      "Chaqaloq ovoz chiqarsa, to'xtab navbat bering"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Tasodifiy sinovda 6 oylikdan 6 oy faol musiqa darsi olgan chaqaloqlarda imo-ishora bilan muloqot va ijtimoiy xulq passiv tinglaganlarnikidan yaxshiroq bo'lgan (Gerry 2012). Gymboree yoki «Baby Play»ning o'zini tekshirgan sinov topilmadi. Musiqa mashg'uloti bolani umuman aqlliroq qiladi degan va'dani sifatli tadqiqotlar tasdiqlamagan (Sala va Gobet).",
+    "manba": [
+      "S175",
+      "S96"
+    ],
+    "hukm": "ehtiyotkorlik"
+  },
+  {
+    "id": "mt_dagal_oyin",
+    "nomi": "Dag'al-quvnoq o'yin (kurash, quvlashmachoq)",
+    "muallif": "Lawrence Cohen, Anthony DeBenedet",
+    "asar": "«The Art of Roughhousing»",
+    "turkum": "O'yin",
+    "yosh": [
+      36,
+      96
+    ],
+    "qitalar": [
+      "qalb",
+      "jamiyat",
+      "tana"
+    ],
+    "goya": "Ota-ona bilan xavfsiz kurash va quvlashmachoq: quvonch, yaqinlik va «to'xta» qoidasi.",
+    "qadamlar": [
+      "Avval kelishing: «To'xta!» deyilsa, darhol to'xtaysiz",
+      "Faqat matras yoki gilam ustida o'ynang",
+      "Bola ko'pincha, lekin har doim emas, yutsin",
+      "Oxirida tinchlaning va quchoqlashing"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "16 tadqiqot tahlilida ota bilan jismoniy o'yin ijtimoiy va hissiy ko'nikma, o'zini boshqarish va tajovuz bilan kuchsizdan o'rtachagacha bog'liq chiqqan (StGeorge 2017). Ota o'yinni kamroq boshqargan oilalarda esa bunday o'yin ko'proq tajovuz bilan bog'liq bo'lgan (Flanders 2009). Bular bog'liqlik, sabab isboti emas.",
+    "manba": [
+      "S149"
+    ],
+    "ehtiyot": "O'yinni doim katta boshqaradi, yuz va boshga tegilmaydi. Bola haddan tashqari qo'zg'alsa, yig'lasa yoki og'risa — to'xtating",
+    "hukm": "ehtiyotkorlik"
+  },
+  {
+    "id": "mt_erkin_oyin",
+    "nomi": "Erkin o'yin (Peter Gray)",
+    "muallif": "Peter Gray",
+    "asar": "«Free to Learn», 2013",
+    "turkum": "O'yin",
+    "yosh": [
+      36,
+      96
+    ],
+    "qitalar": [
+      "jamiyat",
+      "qalb",
+      "tana"
+    ],
+    "goya": "Kattalar boshqarmaydigan, katta-kichik bolalar birga o'ynaydigan o'yin.",
+    "qadamlar": [
+      "Har kuni rejasiz o'yin vaqti qoldiring",
+      "Qarindosh va qo'shni bolalar bilan katta-kichik birga o'ynasin",
+      "Xavf bo'lmasa, aralashmasdan kuzating"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "AAP o'yinni rivojlanish uchun muhim deb biladi (Yogman 2018), tavakkalli ochiq o'yin faollik va ijtimoiy salomatlik bilan ijobiy bog'liq (Brussoni 2015). Gray va hammualliflari mustaqil faollik kamaygani bolalar ruhiy holatini yomonlashtirgan deb yozadi (2023), lekin bu sababiy da'vo bahsli.",
+    "manba": [
+      "S180",
+      "S106",
+      "S111"
+    ],
+    "ehtiyot": "Suv va mashina yo'li yonida yolg'iz qoldirmang",
+    "hukm": "ehtiyotkorlik"
+  },
+  {
+    "id": "mt_waldorf",
+    "nomi": "Valdorf (Shtayner) yondashuvi",
+    "muallif": "Rudolf Steiner",
+    "asar": "Valdorf bog'cha va maktablari",
+    "turkum": "Ta'lim yondashuvi",
+    "yosh": [
+      36,
+      84
+    ],
+    "qitalar": [
+      "aql",
+      "jamiyat",
+      "qalb"
+    ],
+    "goya": "Og'zaki ertak, qo'shiq, oddiy tabiiy o'yinchoqlar va maktabgacha rasmiy o'qishsiz bog'cha.",
+    "qadamlar": [
+      "Ertakni kitobsiz, og'zaki aytib bering",
+      "Birga kuylang va qofiyalar ayting",
+      "Yog'och, mato kabi oddiy narsalar bilan o'ynang"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "2026-yilgi sharhda (37 tadqiqot, asosan maktab) o'qish natijasida aniq ustunlik topilmagan; ijtimoiy-hissiy natijalar ko'pincha Valdorf foydasiga, lekin dalil ishonchliligi juda past va sabab isbotlanmagan (Turós 2026). Oddiy o'yinchoq bilan birga o'ynash esa AAP tavsiyasiga mos (Healey 2019).",
+    "manba": [
+      "S178",
+      "S172",
+      "S179"
+    ],
+    "ehtiyot": "Emlash bo'yicha bolalar shifokoriga tayaning: antroposofiya jamoalarida qizamiq avj olishlari qayd etilgan va emlash darajasi bir qator tadqiqotlarda pastroq bo'lgan (2023-yilgi sharh)",
+    "hukm": "ehtiyotkorlik"
+  },
+  {
+    "id": "mt_barmoq",
+    "nomi": "Barmoq o'yinlari",
+    "muallif": "Turli mualliflar va xalq og'zaki ijodi",
+    "asar": "«Пальчиковые игры» qo'llanmalari",
+    "turkum": "Nutq",
+    "yosh": [
+      12,
+      48
+    ],
+    "qitalar": [
+      "tana",
+      "aql"
+    ],
+    "goya": "Qisqa qofiya va qo'l harakatlari birga aytiladi.",
+    "qadamlar": [
+      "Bitta qisqa qofiya tanlang",
+      "Sekin ayting, har gal bir xil harakat qiling",
+      "Keyin to'xtab, harakatni bola ko'rsatishini kuting"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "«Nutq markazini o'stiradi» degan va'dani tekshirgan nazoratli sinov topilmadi (PubMed, 2026-yil dekabr). Bolalar she'rlarini erta bilish keyingi o'qish bilan bog'liq (Bryant 1989, 64 bola, kuzatuv). Qofiya va navbat o'yini sifatida o'ynang.",
+    "manba": [
+      "S170",
+      "S138"
+    ],
+    "hukm": "ehtiyotkorlik"
+  },
+  {
+    "id": "mt_imo",
+    "nomi": "Chaqaloq imo tili (baby sign)",
+    "muallif": "Turli dasturlar",
+    "asar": "Tadqiqot: Kirk va hamk., 2013",
+    "turkum": "Nutq",
+    "yosh": [
+      8,
+      20
+    ],
+    "qitalar": [
+      "aql",
+      "jamiyat"
+    ],
+    "goya": "Gapirmaydigan chaqaloqqa maxsus imolarni o'rgatish.",
+    "qadamlar": [
+      "«Xayr», «ber» kabi oddiy imolarni so'z bilan birga ko'rsating",
+      "Bola qo'li bilan ko'rsatgan narsani nomlang",
+      "Maxsus kurs yoki to'plam shart emas"
+    ],
+    "dalil": "B",
+    "dalil_izoh": "Tasodifiy sinovda (40 chaqaloq, 8–20 oy) nutqni tezlashtirmagan, onalar esa bolaning so'zsiz belgilariga sezgirroq bo'lgan (Kirk 2013).",
+    "manba": [
+      "S168",
+      "S01"
+    ],
+    "ehtiyot": "Tovushlarga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
+    "hukm": "ehtiyotkorlik"
+  },
+  {
+    "id": "mt_massaj",
+    "nomi": "Chaqaloq massaji",
+    "muallif": "Turli kurslar",
+    "asar": "Sharh: Bennett va hamk., Cochrane 2013",
+    "turkum": "Chaqaloq",
+    "yosh": [
+      0,
+      6
+    ],
+    "qitalar": [
+      "tana",
+      "qalb"
+    ],
+    "goya": "Chaqaloqni muntazam uqalash. Faqat yaqinlik va tinchlantirish uchun, rivojlanish va'dasisiz.",
+    "qadamlar": [
+      "Mayin silang va bag'ringizga bosing",
+      "Yoqmasa yoki yig'lasa, to'xtating"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "Cochrane sharhi (34 tadqiqot, 6 oygacha sog'lom chaqaloqlar) xavfi past oilalar uchun qo'llashga asos topmagan: dalillar sifati past (Bennett 2013).",
+    "manba": [
+      "S122",
+      "S12"
+    ],
+    "ehtiyot": "Shifokor massaj tayinlagan bo'lsa, uning o'zi bilan gaplashing",
+    "hukm": "ehtiyotkorlik"
+  },
+  {
+    "id": "mt_doman",
+    "nomi": "Glenn Doman usuli (kartochkalar)",
+    "muallif": "Glenn Doman",
+    "asar": "«How to Teach Your Baby to Read»",
+    "turkum": "Savod",
+    "yosh": [
+      0,
+      48
+    ],
+    "qitalar": [
+      "aql"
+    ],
+    "goya": "Chaqaloqqa so'z va rasm kartochkalarini tez-tez ko'rsatib, erta o'qishga o'rgatish.",
+    "qadamlar": [
+      "O'rniga: bola qaragan narsa haqida jonli gaplashing",
+      "O'rniga: birga kitob ko'ring va savol bering",
+      "O'rniga: kundalik narsalarni birga sanang"
+    ],
+    "dalil": "A",
+    "dalil_izoh": "Shunga o'xshash «chaqaloq o'qiydi» to'plami (video, kartochka, kitob) tasodifiy sinovda chaqaloqlarga o'qishni o'rgatmagan, garchi ota-onalar foyda bor deb ishongan (Neuman 2014). «Patterning» mashqlarini AAP asossiz deb hisoblaydi (1999).",
+    "manba": [
+      "S102",
+      "S173",
+      "S90"
+    ],
+    "ehtiyot": "Rivojlanishida qiyinchilik bor bola uchun «patterning» emas, shifokor va mutaxassis bilan tuzilgan reja kerak",
+    "hukm": "tavsiya_etilmaydi"
+  },
+  {
+    "id": "mt_ibuka",
+    "nomi": "«3 yoshdan keyin kech» (Ibuka)",
+    "muallif": "Masaru Ibuka",
+    "asar": "«Kindergarten is Too Late!», 1971",
+    "turkum": "Ta'lim yondashuvi",
+    "yosh": [
+      0,
+      36
+    ],
+    "qitalar": [
+      "aql"
+    ],
+    "goya": "Eng muhim o'rganish 3 yoshgacha bo'ladi, shuning uchun ertaroq boshlash kerak, degan qarash.",
+    "qadamlar": [
+      "O'rniga: har yoshda bolaga mos o'yin va suhbat topiladi",
+      "O'rniga: bola murojaatiga iliq javob bering",
+      "Rivojlanishdan xavotir bo'lsa, yoshidan qat'i nazar shifokor bilan gaplashing"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Dastlabki yillar haqiqatan eng faol davr va poydevor, lekin miya qurilishi kattalikda ham davom etadi (Harvard). Muallif tadbirkor bo'lgan, kitob uning shaxsiy tajriba va kuzatuvlariga tayanadi.",
+    "manba": [
+      "S182",
+      "S169",
+      "S01"
+    ],
+    "hukm": "tavsiya_etilmaydi"
+  },
+  {
+    "id": "mt_zaitsev",
+    "nomi": "Zaysev kubiklari",
+    "muallif": "Nikolay Zaysev",
+    "asar": "Kubiklar va jadvallar",
+    "turkum": "Savod",
+    "yosh": [
+      24,
+      84
+    ],
+    "qitalar": [
+      "aql"
+    ],
+    "goya": "«Sklad» yozilgan kubik va jadvallarni kuylab, erta o'qishga o'rgatish.",
+    "qadamlar": [
+      "O'rniga: har kuni birga kitob o'qing",
+      "O'rniga: so'zni chapak bilan bo'g'inga bo'ling",
+      "O'rniga: 4 yoshdan tovush va qofiya o'yinlari, majburlamasdan"
+    ],
+    "dalil": "C",
+    "dalil_izoh": "Kubiklarni tekshirgan nazoratli tadqiqot topilmadi. O'qishni 5 va 7 yoshda boshlaganlar taxminan 10–11 yoshda tenglashgan (Suggate 2013). Zarari ham o'lchanmagan, lekin erta o'qish uchun sotib olish shart emas.",
+    "manba": [
+      "S181",
+      "S94",
+      "S92",
+      "S01"
+    ],
+    "hukm": "tavsiya_etilmaydi"
   }
 ]

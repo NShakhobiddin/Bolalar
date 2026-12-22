@@ -10,7 +10,7 @@ Bazada uch daraja ishlatiladi:
 - **B** — alohida RCT, kuzatuv tadqiqotlari yoki natijalari aralash meta-tahlillar.
 - **C** — mashhur kitob, ekspert fikri; ilmiy sinovi kam yoki yo'q.
 
-Metodlar kutubxonasidagi 41 usulning 16 tasi A, 17 tasi B, 8 tasi C darajasida. C darajali usullar (5 S, Pikler, Sears, Komarovskiy, Siegel, Faber, Gippenreyter, milliy an'analar) bazadan olib tashlanmagan, chunki ota-onalar ularni baribir uchratadi; ularning dalil izohida nima sinalmagani, xavfli joylarida esa «ehtiyot» va rasmiy tavsiya bilan farqi yozilgan.
+Metodlar kutubxonasidagi 56 usulning 20 tasi A, 21 tasi B, 15 tasi C darajasida. 2026-12-22 dan 22 usulda `hukm` ham bor (tavsiya etiladi, ehtiyotkorlik bilan, tavsiya etilmaydi). Daraja metodning yaxshiligini emas, xulosa tayangan dalil kuchini bildiradi: Doman usuli va chaqaloq massaji A darajada, chunki ularning va'dasini rad etgan dalil kuchli. C darajali usullar (5 S, Pikler, Sears, Komarovskiy, Siegel, Faber, Gippenreyter, milliy an'analar) bazadan olib tashlanmagan, chunki ota-onalar ularni baribir uchratadi; ularning dalil izohida nima sinalmagani, xavfli joylarida esa «ehtiyot» va rasmiy tavsiya bilan farqi yozilgan.
 
 ## Rivojlanish va o'rganish
 
@@ -66,6 +66,18 @@ Tavakkalli ochiq havo o'yini jismoniy faollik va ijtimoiy salomatlik bilan ijobi
 
 Montessori B darajasida: qur'a bilan qabul qilingan maktablarda ijobiy natijalar [Lillard 2006](https://doi.org/10.1126/science.1132362) (to'liq o'qilmagan), [Lillard 2017](https://doi.org/10.3389/fpsyg.2017.01783) (to'liq o'qilmagan), milliy RCT [Lillard 2025](https://doi.org/10.1073/pnas.2506130122) (to'liq o'qilmagan). Uydagi «Montessori uslubidagi» mashg'ulotlar alohida sinovdan o'tmagan.
 
+**Mashhur «erta rivojlantirish» usullari (2026-12-22).** Quyidagi ilmiy maqolalarning annotatsiyasi o'qildi, to'liq matni o'qilmagan; brendlar tavsifi qidiruv parchalaridan olindi (S181–S184).
+
+- *Doman — tavsiya etilmaydi.* AAP «patterning» mashqini eskirgan miya nazariyasiga asoslangan va asossiz deb hisoblaydi [AAP 1999](https://pubmed.ncbi.nlm.nih.gov/10545565/). «Chaqaloq o'qiydi» to'plami tasodifiy sinovda o'qishni o'rgatmagan (S102).
+- *Ibuka — tavsiya etilmaydi.* «3 yoshdan keyin kech» degan g'oyaga miya qurilishi kattalikda ham davom etishi zid (S169).
+- *Zaysev — tavsiya etilmaydi.* Kubiklarni tekshirgan nazoratli tadqiqot topilmadi; erta o'qish ustunligi keyin yo'qoladi (S94).
+- *Nikitin va Voskobovich — ehtiyotkorlik bilan.* O'zlarini tekshirgan nazoratli tadqiqot topilmadi. Pazl o'ynash 4,5 yoshdagi fazoviy ko'nikma bilan bog'liq [Levine 2012](https://doi.org/10.1037/a0025913), shuning uchun uyda yasalgan arzon variant olinadi, «tezlashtirish» va'dasi olinmaydi.
+- *Valdorf — ehtiyotkorlik bilan.* 37 tadqiqot sharhida o'qish natijasida aniq yo'nalish yo'q, ijtimoiy-hissiy natijalar 10 tadqiqotdan 8 tasida Valdorf foydasiga, ishonchlilik juda past [Turós 2026](https://doi.org/10.1016/j.actpsy.2026.108128). Antroposofiya jamoalarida 2000–2012-yillarda 18 ta qizamiq avj olishi qayd etilgan [Herzig van Wees 2023](https://doi.org/10.1186/s12889-023-17081-w); shu sabab kartada emlash bo'yicha ehtiyot qatori bor.
+- *Kuizener va Dyenesh — ehtiyotkorlik bilan, 4 yoshdan.* Buyumlarning foydasi qanday o'rgatilishiga bog'liq [Carbonneau 2013](https://eric.ed.gov/?id=EJ1007941) (faqat qidiruv parchasi).
+- *Faol musiqa darslari — ehtiyotkorlik bilan.* 6 oylikdan boshlangan tasodifiy sinovda imo-ishora va ijtimoiy xulq yaxshiroq [Gerry 2012](https://doi.org/10.1111/j.1467-7687.2012.01142.x). Brendlarning o'zi sinalmagan.
+- *CCD — tavsiya etiladi.* Dastlabki 3 yildagi 102 sinov tahlili ota-ona dasturlari foydasini ko'rsatadi [Jeong 2021](https://doi.org/10.1371/journal.pmed.1003602); tahlil faqat CCD haqida emas.
+- *Lupan va Petranovskaya* kutubxonaga kiritilmadi: baholash uchun ishonchli manba o'qilmadi.
+
 ### Ekran
 
 24 va 36 oylikdagi ko'proq ekran vaqti keyingi rivojlanish skriningidagi pastroq natija bilan bog'langan, teskari yo'nalishdagi bog'liqlik esa topilmagan (2 441 bola, uch to'lqinli kogorta) [Madigan 2019](https://doi.org/10.1001/jamapediatrics.2018.5056). Chaqaloqlar videodan so'z o'rganmagan [DeLoache 2010](https://doi.org/10.1177/0956797610384145) (to'liq o'qilmagan); 8–16 oylikda ko'p video ko'rish kichikroq so'z boyligi bilan bog'langan [Zimmerman 2007](https://doi.org/10.1016/j.jpeds.2007.04.071) (to'liq o'qilmagan), bu kesimli tadqiqot. «Chaqaloq o'qiy oladi» mahsuloti RCT'da o'qishni o'rgatmagan [Neuman 2014](https://doi.org/10.1037/a0035937) (to'liq o'qilmagan). Ekran chegaralaridagi yosh va soat raqamlari WHO 2019 dan: 2 yoshgacha ekran tavsiya etilmaydi, 2–4 yoshda kuniga ko'pi bilan 1 soat, kamroq — yaxshiroq [WHO 2019](https://www.who.int/publications/i/item/9789241550536) (to'liq o'qilmagan, WHO xabari orqali). Oilaviy media reja, dasturxon, yotoqxona va yotishdan 1 soat oldin ekransizlik, birga ko'rish va tinchlantirishning boshqa usullari — [AAP 2026](https://doi.org/10.1542/peds.2025-075320) (to'liq o'qildi). Bu hujjat AAP 2016 o'rnini bosgan. Unda «18 oygacha ekran yo'q» degan qat'iy qoida va aniq soat chegarasi yo'q: chaqaloqlar ekrandan o'rganmaydi, lekin ba'zan qisqa sifatli video zarar qilmaydi; kichiklar uchun chegara kuniga 1 soatdan kam bo'lishi mumkin. Bazadagi «18 oygacha ekran tavsiya etilmaydi» jumlasi WHO tavsiyasiga mos va o'zgartirilmadi; chegara 18 oymi yoki 2 yoshmi — pediatr hal qiladi.
@@ -118,6 +130,7 @@ Quyidagilar bazada bor, lekin cheklov bilan:
 5. **Komarovskiy** — ilmiy manba sifatida emas, «mashhur qarash» sifatida eslatiladi.
 6. **Ijro funksiyasi o'yinlari** — yaqin ko'chish bor, IQ va'dasi yo'q.
 7. **O'zbek imlosining shaffofligi** — Seymour 2003 dan qilingan xulosa, o'zbek tilida sinalmagan.
+8. **Petranovskaya va «5-10-15»** — kitob sharhiga ko'ra «Тайная опора» bu uyqu usuliga qarshi; bazada esa `mt_uyqu_mustaqil` A darajasida (S81). Kitobning o'zi o'qilmagan. Ilovada «5-10-15 zararli» degan jumla ishlatilmaydi.
 
 ### Mutaxassis tekshiradigan joylar
 

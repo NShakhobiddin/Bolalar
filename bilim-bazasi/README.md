@@ -21,14 +21,15 @@
 - 2026-12-16: o'sha tadqiqotdan (5.10-bo'lim) 5–6 yoshli 5 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_tovush_quti`, `t_olib_yur`, `q_ikki_his`, `q_toxta_oyla`, `t_kuch`. Manbalar S154–S155. Endi 222 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 2026-12-16: o'sha tadqiqotdan (5.11-bo'lim) 6–8 yoshli 3 ta o'yin qo'shildi (egasi tasdig'i bilan): `a_tovush_almash`, `a_teskari_ayt`, `j_buvim`. Manbalar S156–S157. Endi 225 ta o'yin va mashg'ulot, 20 tasi milliy.
 - 2026-12-17: tadqiqotning 6-bo'limidan 3 ta kundalik odat mashg'ulot sifatida qo'shildi (egasi tasdig'i bilan): `q_kun_eslash`, `j_dasturxon_suhbat`, `q_mening_hissim`. Ular «O'yin» ro'yxatiga kirmaydi, «Bugun» Batafsil ichida odat sifatida chiqadi (`kontent/odatlar.json`). Manbalar S158–S159. Endi 228 ta o'yin va mashg'ulot, 20 tasi milliy.
+- 2026-12-22: 15 ta yangi metod kartasi va `hukm` maydoni (egasi tasdig'i bilan): `mt_ccd`, `mt_oyinchoq_aap`, `mt_nikitin`, `mt_voskobovich`, `mt_manipulyativ`, `mt_musiqa`, `mt_dagal_oyin`, `mt_erkin_oyin`, `mt_waldorf`, `mt_barmoq`, `mt_imo`, `mt_massaj`, `mt_doman`, `mt_ibuka`, `mt_zaitsev`. Manbalar S173–S184. Endi 56 ta metod, 184 ta manba. Lupan va Petranovskaya kiritilmadi: ishonchli manba o'qilmadi.
 - 2026-12-22: 5 ta yangi afsona (egasi tasdig'i bilan): `f_uch_yosh`, `f_barmoq`, `f_imo`, `f_massaj`, `f_elektron_oyinchoq`. Manbalar S169–S172. Endi 38 ta afsona, 172 ta manba.
 - 2026-12-22: 4 ta tuzatish (egasi tasdig'i bilan): ekran bo'yicha AAP 2016 (S08, S114) o'rniga AAP 2026 (S166), soat raqamlari WHO 2019 (S04) ga bog'landi; `t_lanka` ga qo'rg'oshin ogohlantirishi (S167); `a_imo` ga `izoh` (S168); `a_3t` maqsadi «Nutq va muloqot». Kartalardagi mashg'ulot nusxalari kutubxona bilan tenglashtirildi.
 - 2026-12-22: `olchamlar.json` qo'shildi (egasi so'rovi bilan): vazn, bo'y va bosh aylanasi oralig'i, WHO jadvallaridan (S160–S165). Raqamlarni `skriptlar/olchamlar.py` yig'adi, qo'lda o'zgartirilmaydi.
 - 2026-12-17: tadqiqotning 7-bo'limi (xavfsizlik) bo'yicha `a_saralash`, `a_dokon`, `t_bogbon` ga xavfsizlik qatori qo'shildi (S14, S43).
-- 41 ta metod: mashhur kitoblar, pediatrlar va dalillangan ota-ona dasturlari, har biri A/B/C dalil darajasi bilan.
+- 56 ta metod: mashhur kitoblar, pediatrlar va dalillangan ota-ona dasturlari, har biri A/B/C dalil darajasi bilan. 22 tasida `hukm` bor: `tavsiya_etiladi` (5), `ehtiyotkorlik` (14: mashg'ulot olinadi, va'da olinmaydi), `tavsiya_etilmaydi` (3). Hukm tadqiqot hisobotida baholangan metodlargagina qo'yilgan; qolgan 34 tasida yo'q. `dalil` metodning yaxshiligini emas, xulosa qanchalik mustahkam dalilga tayanishini bildiradi: masalan, Doman usuli A darajali dalil bilan tavsiya etilmaydi.
 - 48 ta muammo (23 tasi yangi) va 38 ta afsona (18 tasi v0.3 da, 5 tasi 2026-12-22 da qo'shilgan).
 - O'zbekiston davlat talablari (2018) bo'yicha bog'cha dasturi maqsadlari — kartada alohida bo'lim.
-- 172 ta manba (S01–S172; S08 va S114 eskirgan, ishlatilmaydi); ilmiy maqolalar DOI havolasi bilan.
+- 184 ta manba (S01–S184; S08 va S114 eskirgan, ishlatilmaydi); ilmiy maqolalar DOI havolasi bilan.
 - `Dalillar_sharhi_v0.3.md` — har bir bo'lim qaysi dalilga tayanishi, bahsli joylar va mutaxassis tekshiradigan joylar.
 
 ## Tuzilma
@@ -39,11 +40,11 @@
 | `kartalar/<oy>oy_<qita>.json` | Bitta karta, masalan `72oy_aql.json` (6 yosh, aql) |
 | `kartalar/kartalar_hammasi.json` | 80 ta kartaning hammasi bitta faylda |
 | `kartalar/kutubxona/mashgulotlar.json` | 228 ta o'yin va mashg'ulot: yosh oralig'i, qit'alar, qadamlar, xavfsizlik |
-| `kartalar/kutubxona/metodlar.json` | 41 ta metod: g'oya, qadamlar, dalil darajasi va izohi, ehtiyot |
+| `kartalar/kutubxona/metodlar.json` | 56 ta metod: g'oya, qadamlar, dalil darajasi va izohi, ehtiyot, hukm (ixtiyoriy) |
 | `kartalar/kutubxona/muammolar.json` | 48 ta muammo: izoh va «qachon shifokorga» |
 | `kartalar/kutubxona/afsonalar.json` | 38 ta afsona va dalil |
 | `kartalar/kutubxona/ozbekiston_dasturi.json` | Davlat talablari (2018): 3–4, 4–5, 5–6, 6–7 yosh guruhlari |
-| `kartalar/kutubxona/manbalar.json` | 172 ta manba: havola, foydalanish sharti, holat |
+| `kartalar/kutubxona/manbalar.json` | 184 ta manba: havola, foydalanish sharti, holat |
 | `kartalar/kutubxona/olchamlar.json` | Vazn, bo'y, bosh aylanasi: 0–13 hafta va 0–107 oy, qiz va o'g'il, [−2 SD, mediana, +2 SD]; izohlar |
 | `Bola_rivojlanishi_bilim_bazasi_0-8.xlsx` | Hammasi jadval ko'rinishida (oflayn nusxa) |
 | `Dalillar_sharhi_v0.3.md` | Dalillar sharhi |
