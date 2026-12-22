@@ -52,7 +52,7 @@ Baho oʻrniga topilgan fikrlar berilgan, chunki doʻkon va sharh sahifalari bu m
 | Huckleberry [16] | Bir bosishda ish, tungi rejim | Koʻrinishi biroz eskirgan | Bir qoʻlda, tunda ishlatish |
 | Good Inside [17] | Qiyin paytda aytiladigan tayyor jumlalar | — | Qisqa matnni saqlash |
 
-Bebbo hisobotidan [3] (oʻzim oʻqidim): eng koʻp aytilgan istak savol bilan qidirish; maqolani ovozda eshitish istagini turli ota-onalar uch marta soʻralmasdan aytgan, onalar uni uy ishi bilan birga eshitmoqchi; ogʻirlik va boʻyning oddiy oraligʻini koʻrish istagi bor; emlash kuzatuvini roʻyxatdan oʻtganlarning taxminan 16 foizi kamida bir marta ishlatgan, yaʼni oʻzi toʻldiriladigan jurnalga kam odam qaytadi.
+Bebbo hisobotidan [3] (oʻzim oʻqidim): eng koʻp aytilgan istak savol bilan qidirish; maqolani ovozda eshitish istagini turli ota-onalar uch marta soʻralmasdan aytgan, onalar uni uy ishi bilan birga eshitmoqchi; ogʻirlik va boʻyning oddiy oraligʻini koʻrish istagi bor; Oʻzbekistonda kuzatuv vositalari, emlashdan tashqari, nisbatan kam ishlatiladi (hisobot offlayn foydalanish hisobga kirmaganini aytadi).
 
 ## 3. Besh yoʻnalish
 
