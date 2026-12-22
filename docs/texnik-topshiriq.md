@@ -127,6 +127,7 @@ Prototip tayyor (`ilova/`): uch varaq, surish, sariq tugma, klaviatura, pastki m
 - **O6. Natija qoidasi, 72–96 oy.** Bazada noaniq shart («koʻpchiligi bor») va aniq qizil belgilar bor. Qizil belgilar alohida savol sifatida soʻraladi. Mutaxassis chegara belgilaguncha: hammasi «Ha» boʻlsa yashil, aks holda sariq. 6–8 yosh bandlari skrining meʼyori emasligi ekranda aytiladi.
 - **O7.** Natija matni bazadagi `svetofor.harakat` dan, oʻz soʻzimiz bilan qisqartiriladi. Tashxis soʻzlari ishlatilmaydi. Sariq va qizilda shifokorga yoʻnaltiriladi.
 - **O8.** «Qaytadan tekshirish»: javoblar tozalanadi. Oxirgi natija sanasi saqlanadi.
+- **O9. Oʻlchamlar** (egasi, 2026-12-22). Yoʻl ostida karta: vazn, boʻy va bosh aylanasi (24 oygacha) oraligʻi, JSST jadvallaridan (−2…+2 SD). Raqam bolaning aniq oyi boʻyicha, 3 oygacha hafta boʻyicha olinadi; boshqa nuqta koʻrilayotganda shu nuqta oyi. Jins birinchi marta kartada soʻraladi va profilda saqlanadi (`jins`, ixtiyoriy). Persentil, grafik, svetofor va baho yoʻq. «Batafsil»: quyi, oʻrta va yuqori qiymat, maʼnosi, shifokorga qachon, qanday oʻlchanadi, manbalar.
 
 ### 5.6 Kunlik bot
 
@@ -252,7 +253,7 @@ Ona (Telegram)
 
 | Maʼlumot | Qayerda | Izoh |
 |---|---|---|
-| Bola ismi, tugʻilgan sana | Telegram CloudStorage | Bizning bazaga bormaydi |
+| Bola ismi, tugʻilgan sana, jinsi (ixtiyoriy) | Telegram CloudStorage | Bizning bazaga bormaydi |
 | «Oʻsish» javoblari, til, ogohlantirish koʻrilgani | Telegram CloudStorage | |
 | tg_id, til, eslatma holati, qoʻshilgan sana | Serverless bazasi, `obunachilar` jadvali | Faqat eslatma uchun |
 | Admin chat id, kunlik hisoblagichlar | Serverless `kv` | |

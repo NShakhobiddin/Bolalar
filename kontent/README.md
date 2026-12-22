@@ -27,6 +27,7 @@ Tekshiruv: `node skriptlar/tekshir.mjs` (ilova yigʻilganda ham ishlaydi). U qam
 | `oyinlar.json` | «Oʻyin» boʻlimiga kiradigan mashgʻulotlar roʻyxati (id) va chiqarilganlar sababi | 175 |
 | `odatlar.json` | Kundalik odatlar: har biri bazadagi mashgʻulot(lar)ga bogʻlangan; «Bugun» Batafsil ichida chiqadi | 9 |
 | `uz/odatlar.json`, `ru/odatlar.json` | Odat nomi (3 soʻzgacha) | 9 |
+| `uz/olchamlar.json`, `ru/olchamlar.json` | «Oʻlchamlar» kartasidagi jumla; raqam va izohlar bazadagi `kutubxona/olchamlar.json` dan | 1 |
 | `uz/afsonalar.json` | «Xavotir olmang» jumlasi | 33 |
 | `uz/natijalar.json` | «Oʻsish» natija matnlari | 31 |
 | `uz/savollar.json` | «Savol» tashvishlari | 48 |
@@ -159,6 +160,7 @@ Bazadagi har xil `svetofor.<rang>.harakat` matni uchun bitta yozuv. `manba_matn`
 | `ru/baza/afsonalar.json` | `afsona, haqiqat` |
 | `ru/baza/muammolar.json` | `nomi, izoh, qachon_shifokorga` |
 | `ru/baza/manbalar.json` | `{ "S01": "…" }`: manba nomi (inglizcha sarlavha oʻzgarmaydi) |
+| `ru/baza/olchamlar.json` | `{ "oraliq": { "matn": "…" } }`: oʻlchamlar izohlari |
 
 - `natijalar.json` da `manba_matn` oʻzbekcha asl matn boʻlib qoladi (ilova natijani shu bilan topadi), faqat `matn` ruscha.
 - `savollar.json` da `sinonimlar` ruscha qidiruv soʻzlari. Qidiruv ruscha soʻz oxirini kesib solishtiradi («температуры» → «температур»).

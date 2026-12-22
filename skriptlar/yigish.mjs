@@ -56,6 +56,7 @@ export function tilTayyormi(til) {
     ['afsonalar.json'],
     ['natijalar.json'],
     ['savollar.json'],
+    ['olchamlar.json'],
     ...yoshlar.map((oy) => ['konikmalar', `${oy}oy.json`]),
   ]
   if (til !== 'uz') {
@@ -65,6 +66,7 @@ export function tilTayyormi(til) {
       ['baza', 'kartalar.json'],
       ['baza', 'muammolar.json'],
       ['baza', 'manbalar.json'],
+      ['baza', 'olchamlar.json'],
     )
   }
   return kerak.every((q) => existsSync(kontentFayli(til, ...q)))
@@ -359,4 +361,36 @@ export function oyinPaketi(til) {
     }
   })
   return bolinmas({ til, holat: royxat.holat, oyinlar, manbalar })
+}
+
+/**
+ * «Oʻsish» ekranidagi oʻlchamlar: JSST jadvallaridan vazn, boʻy va bosh aylanasi oraligʻi.
+ * Raqamlar bazadan oʻzgarishsiz oʻtadi, izohlar bazadagi `izohlar` dan.
+ */
+export function olchamPaketi(til) {
+  const { olchamlar, manbalar: bazaManbalari } = bazaniOqi()
+  const qisqa = oqi(til, 'olchamlar.json')
+  if (!qisqa) throw new Error(`kontent/${til}/olchamlar.json topilmadi`)
+  const manbalar = {}
+  const manba = (idlar) => {
+    for (const id of idlar) {
+      const mb = bazaManbalari.get(id)
+      if (!mb) throw new Error(`manbalar.json: «${id}» yoʻq`)
+      manbalar[id] = { nomi: manbaNomi(til, id, mb), ...(mb.url ? { url: mb.url } : {}) }
+    }
+    return idlar
+  }
+  const izohlar = olchamlar.izohlar.map((z) => ({
+    id: z.id,
+    bolim: z.bolim,
+    yosh: z.yosh,
+    ...bazaMatni(til, 'olchamlar.json', z.id, ['matn'], z),
+    m: manba(z.manba),
+  }))
+  return {
+    ...bolinmas({ til, holat: qisqa.holat, matn: qisqa.yozuvlar.karta.matn, izohlar }),
+    hafta: olchamlar.hafta,
+    oy: olchamlar.oy,
+    manbalar,
+  }
 }

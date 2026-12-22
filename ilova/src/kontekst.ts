@@ -1,6 +1,7 @@
 // Ekranlar uchun umumiy holat: bola yoshi, qisqa xabar, profil va xato oynalari.
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import type { Jins } from './kontent'
 import type { Profil } from './saqlash'
 
 export interface IlovaHolati {
@@ -13,6 +14,8 @@ export interface IlovaHolati {
   kun: number
   /** Chipdagi yozuv: «Asal · 2 yosh». */
   chip: string
+  /** Profildagi jins: faqat oʻlchamlar jadvali uchun. */
+  jinsniYoz(jins: Jins): void
   xabarBer(matn: string): void
   /** Qaytarib boʻlmaydigan amal oldidan soʻrov; `ha` — tasdiqlash tugmasidagi yozuv. */
   tasdiq(matn: string, ha: string): Promise<boolean>

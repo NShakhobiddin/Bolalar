@@ -89,3 +89,12 @@ export function yoshYozuvi(oylar: number, t: Tarjima): string {
   if (oylar < 36 && o > 0) return t('yosh.yosh_oy', { y, o })
   return t('yosh.yosh', { n: y })
 }
+
+/** Dastlabki 3 oyda vazn va boʻy tez oʻzgaradi: JSST jadvali bu davrda hafta boʻyicha olinadi. */
+const HAFTALIK_OYLAR = 3
+const OXIRGI_HAFTA = 13
+
+/** Oʻlchamlar uchun toʻliq haftalar soni; 3 oydan katta bolada null (oylik jadval). */
+export function olchamHaftasi(oylar: number, kun: number): number | null {
+  return oylar < HAFTALIK_OYLAR ? Math.min(OXIRGI_HAFTA, Math.floor(kun / 7)) : null
+}

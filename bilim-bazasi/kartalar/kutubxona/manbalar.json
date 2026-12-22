@@ -1906,5 +1906,77 @@
     "muallif": "Gillian England-Mason, Krysta Andrews, Leslie Atkinson, Andrea Gonzalez",
     "url": "https://doi.org/10.1016/j.cpr.2023.102252",
     "holat": "Kunlik o'yinlar tadqiqotidan (2026-12, 6-bo'lim: kundalik odatlar); PubMed tekshirildi (PMID 36706555)"
+  },
+  {
+    "id": "S160",
+    "nomi": "WHO Child Growth Standards: yoshga nisbatan vazn, bo'y va bosh aylanasi (0–5 yosh, 2006–2007)",
+    "daraja": "1",
+    "nima": "Qiz va o'g'il bolalar uchun z-ball jadvallari: haftalar (0–13) va oylar (0–60) bo'yicha",
+    "shart": "WHO mualliflik huquqi — raqamlar jadvaldan, matn o'z so'zimiz bilan, havola; tijoriy foydalanish uchun WHO ruxsati kerak",
+    "yosh": "0–5 yosh",
+    "qitalar": "Tana",
+    "muallif": "WHO",
+    "url": "https://www.who.int/tools/child-growth-standards/standards",
+    "holat": "O'lchamlar tadqiqoti (2026-12); xlsx jadvallar yuklab tekshirildi"
+  },
+  {
+    "id": "S161",
+    "nomi": "WHO Growth reference 5–19 yosh: yoshga nisbatan vazn (5–10) va bo'y (de Onis va hamk., 2007)",
+    "daraja": "1",
+    "nima": "61-oydan boshlab vazn va bo'y z-ball jadvallari; 5 yoshda standart bilan silliq ulanadi",
+    "shart": "WHO mualliflik huquqi — raqamlar jadvaldan, matn o'z so'zimiz bilan, havola; tijoriy foydalanish uchun WHO ruxsati kerak",
+    "yosh": "5–19 yosh",
+    "qitalar": "Tana",
+    "muallif": "WHO",
+    "url": "https://doi.org/10.2471/BLT.07.043497",
+    "holat": "O'lchamlar tadqiqoti (2026-12); xlsx va PDF jadvallar solishtirildi (PMID 18026621)"
+  },
+  {
+    "id": "S162",
+    "nomi": "WHO Training Course on Child Growth Assessment (2008): o'lchash va talqin qilish (B va C modullar)",
+    "daraja": "1",
+    "nima": "Me'yorida o'sayotgan bola odatda −2 va +2 z-ball orasida; yo'nalish, to'xtab qolish, keskin o'zgarish; 2 yoshgacha yotqizib, keyin tik o'lchash (farq 0,7 sm); vaznni yechintirib tortish",
+    "shart": "WHO mualliflik huquqi — o'z so'zimiz bilan + havola",
+    "yosh": "0–5 yosh",
+    "qitalar": "Tana",
+    "muallif": "WHO",
+    "url": "https://iris.who.int/handle/10665/43601",
+    "holat": "O'lchamlar tadqiqoti (2026-12); B va C modullar o'qildi"
+  },
+  {
+    "id": "S163",
+    "nomi": "AAP HealthyChildren: Understanding Growth Charts — A Parent's Guide to Percentiles & Z-Scores",
+    "daraja": "1",
+    "nima": "Bitta nuqtadan ko'ra vaqt davomidagi yo'nalish muhim; foiz maktab bahosi emas; bosh aylanasi dastlabki 2 yilda kuzatiladi",
+    "shart": "AAP mualliflik huquqi — havola, o'z so'zimiz",
+    "yosh": "0–20 yosh",
+    "qitalar": "Tana",
+    "muallif": "AAP",
+    "url": "https://www.healthychildren.org/English/health-issues/conditions/Glands-Growth-Disorders/Pages/growth-charts-by-the-numbers.aspx",
+    "holat": "O'lchamlar tadqiqoti (2026-12)"
+  },
+  {
+    "id": "S164",
+    "nomi": "Kanada pediatrlari va diyetologlari, Paediatr Child Health 2010: WHO o'sish jadvallaridan foydalanish qo'llanmasi",
+    "daraja": "1",
+    "nima": "O'rtacha qiymat har bola uchun maqsad emas; muddatidan oldin tug'ilganda to'g'rilangan yosh (24 yoki 36 oygacha); bosh aylanasi 2 yoshgacha; uni o'lchash usuli",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "0–19 yosh",
+    "qitalar": "Tana",
+    "muallif": "Dietitians of Canada, CPS va hamk.",
+    "url": "https://doi.org/10.1093/pch/15.2.84",
+    "holat": "O'lchamlar tadqiqoti (2026-12); to'liq matn o'qildi (PMC2865941)"
+  },
+  {
+    "id": "S165",
+    "nomi": "Natale va Rajagopalan, BMJ Open 2014: dunyo bolalari o'lchamlari va WHO standartlari (tizimli sharh)",
+    "daraja": "2",
+    "nima": "55 mamlakat yoki etnik guruh: bo'y o'rtachasi odatda WHO nikidan 0,5 SD ichida, bosh aylanasi esa ko'p guruhda 0,5–1 SD yuqori; bitta xalqaro standart bosh aylanasi uchun mos emas",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "0–5 yosh",
+    "qitalar": "Tana",
+    "muallif": "Valerie Natale, Anuradha Rajagopalan",
+    "url": "https://doi.org/10.1136/bmjopen-2013-003735",
+    "holat": "O'lchamlar tadqiqoti (2026-12); PubMed tekshirildi (PMID 24401723)"
   }
 ]

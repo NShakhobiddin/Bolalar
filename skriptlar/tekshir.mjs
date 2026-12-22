@@ -10,13 +10,14 @@
 // - sariq va qizil natijalar shifokorga yoʻnaltiradi;
 // - «Oʻyin» roʻyxati bazadagi mashgʻulotlardan va har oyga yetarli;
 // - kundalik odatlar bazadagi mashgʻulotga bogʻlangan va har oyga kamida bittadan;
+// - oʻlchamlar jadvali toʻliq (har hafta va oy, ikki jins), tartibli va manbali;
 // - har til uchun paketlar yigʻiladi.
 
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { bazaniOqi, ILDIZ, json, kartaId, KONTENT, natijaManbalari, RANGLAR, SOHALAR } from './baza.mjs'
 import { raqamlar, sozlarSoni, yozuvXatolari } from './yozuv.mjs'
-import { oyinPaketi, savollarPaketi, tilTayyormi, TILLAR, yashirinMashgulotlar, yoshPaketi } from './yigish.mjs'
+import { olchamPaketi, oyinPaketi, savollarPaketi, tilTayyormi, TILLAR, yashirinMashgulotlar, yoshPaketi } from './yigish.mjs'
 
 const HOLATLAR = ['qoralama', 'mutaxassis_tekshiruvida', 'tasdiqlangan']
 const CHEGARA = { matn: 15, savol: 5, yorliq: 3, holat_matni: 4, javob: 15, band: 10 }
@@ -127,6 +128,26 @@ export function kontentniTekshir() {
       }
       for (const id of Object.keys(nomlar)) if (!idlar.has(id)) xatolar.push(`[${til}] odatlar.json: «${id}» roʻyxatda yoʻq`)
     }
+  }
+
+  // --- Oʻlchamlar jadvali (tilga bogʻliq emas): JSST dan skriptlar/olchamlar.py yigʻadi ---
+  const olcham = baza.olchamlar
+  const OLCHAM_UZUNLIGI = { hafta: { vazn: 14, boy: 14, bosh: 14 }, oy: { vazn: 108, boy: 108, bosh: 25 } }
+  for (const [davr, olchovlar] of Object.entries(OLCHAM_UZUNLIGI)) {
+    for (const jins of ['qiz', 'ogil']) {
+      for (const [nom, uzunlik] of Object.entries(olchovlar)) {
+        const qatorlar = olcham[davr]?.[jins]?.[nom] ?? []
+        const joy = `olchamlar.json: ${davr}.${jins}.${nom}`
+        if (qatorlar.length !== uzunlik) xatolar.push(`${joy}: ${qatorlar.length} qator, kutilgan ${uzunlik}`)
+        qatorlar.forEach((q, i) => {
+          if (!(q.length === 3 && q.every(Number.isFinite) && 0 < q[0] && q[0] < q[1] && q[1] < q[2])) xatolar.push(`${joy}[${i}]: «${q}» tartibsiz`)
+          if (i > 0 && q[1] < qatorlar[i - 1][1]) xatolar.push(`${joy}[${i}]: mediana kamaygan`)
+        })
+      }
+    }
+  }
+  for (const id of [...Object.values(olcham.jadval_manba).flat(), ...olcham.izohlar.flatMap((z) => z.manba)]) {
+    if (!baza.manbalar.has(id)) xatolar.push(`olchamlar.json: «${id}» manbasi yoʻq`)
   }
 
   const hisobot = {}
@@ -360,6 +381,23 @@ export function kontentniTekshir() {
       }
     }
 
+    // --- Oʻlchamlar: kartadagi jumla va izohlar ---
+    const olchamMatni = fayl('olchamlar.json')
+    if (!olchamMatni) x('olchamlar.json', 'fayl yoʻq')
+    else {
+      holatTekshir('olchamlar.json', olchamMatni.holat)
+      const karta = olchamMatni.yozuvlar?.karta
+      const manbaId = String(karta?.manba_maydon).match(/^kutubxona\/olchamlar\.json: (.+)$/)?.[1].split(', ') ?? []
+      const asl = manbaId.map((m) => olcham.izohlar.find((z) => `izohlar.${z.id}` === m))
+      if (asl.length === 0 || asl.includes(undefined)) x('olchamlar.json: karta', `manba_maydon «${karta?.manba_maydon}»`)
+      matnTekshir('olchamlar.json: karta', karta?.matn, CHEGARA.matn, asl.map((z) => z?.matn).join(' '))
+      if (til !== 'uz') {
+        const tarjima = fayl('baza', 'olchamlar.json') ?? {}
+        for (const z of olcham.izohlar) matnTekshir(`baza/olchamlar.json: ${z.id}`, tarjima[z.id]?.matn, Infinity, z.matn)
+        for (const id of Object.keys(tarjima)) if (!olcham.izohlar.some((z) => z.id === id)) x('baza/olchamlar.json', `bazada yoʻq id «${id}»`)
+      }
+    }
+
     // --- Interfeys ---
     const interfeys = fayl('interfeys.json')
     if (!interfeys) x('interfeys.json', 'fayl yoʻq')
@@ -404,6 +442,7 @@ export function kontentniTekshir() {
         }
         hajm += JSON.stringify(savollarPaketi(til)).length
         hajm += JSON.stringify(oyinPaketi(til)).length
+        hajm += JSON.stringify(olchamPaketi(til)).length
         sanoq.paketHajmiKB = Math.round(hajm / 1024)
       } catch (e) {
         x('paket', e.message)

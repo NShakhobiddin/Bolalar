@@ -1,6 +1,6 @@
 # Maxfiylik siyosati (qoralama)
 
-> **Qoralama.** Yurist hali koʻrmagan. Matn ilovaning hozirgi kodiga qarab yozilgan (2026-12-10):
+> **Qoralama.** Yurist hali koʻrmagan. Matn ilovaning hozirgi kodiga qarab yozilgan (2026-12-10, jins qatori 2026-12-22):
 > `ilova/src/saqlash.ts`, `ilova/tgcloud/`. Kod oʻzgarsa, bu matn ham yangilanadi.
 > Pastda: yurist uchun savollar. Ilovaga va BotFather ga faqat yurist koʻrgandan keyin qoʻyiladi.
 
@@ -21,6 +21,7 @@ Biz imkon qadar kam maʼlumot olamiz va bola haqidagi maʼlumotni oʻz serverimi
 | Maʼlumot | Qayerda | Kim koʻradi |
 |---|---|---|
 | Bola ismi (ixtiyoriy), tugʻilgan sanasi | Telegram CloudStorage — Telegram serverlarida, sizning Telegram hisobingizga bogʻlangan; nusxasi telefoningiz xotirasida | Faqat ilova, sizning telefoningizda. Bizning serverimizga yuborilmaydi |
+| Bola qizmi yoki oʻgʻilmi (ixtiyoriy, faqat «Oʻlchamlar» jadvali uchun) | Xuddi shunday | Xuddi shunday |
 | «Oʻsish» javoblari («Ha / Hali yoʻq»), tekshirilgan sana | Xuddi shunday | Xuddi shunday |
 | Ilova tili, ogohlantirish koʻrilganmi | Xuddi shunday | Xuddi shunday |
 
@@ -93,6 +94,7 @@ Polaponim — приложение и бот в Telegram с ежедневным
 | Данные | Где | Кто видит |
 |---|---|---|
 | Имя ребёнка (необязательно), дата рождения | Telegram CloudStorage — на серверах Telegram, привязано к вашему аккаунту; копия в памяти телефона | Только приложение на вашем телефоне. На наш сервер не отправляется |
+| Девочка или мальчик (необязательно, только для таблицы «Вес и рост») | Там же | Так же |
 | Ответы в разделе «Рост» («Да / Пока нет»), дата проверки | Там же | Так же |
 | Язык приложения, просмотрено ли предупреждение | Там же | Так же |
 

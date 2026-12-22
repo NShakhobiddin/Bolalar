@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
-import { YOSH_NUQTALARI, type Soha, type Til } from './kontent'
+import { YOSH_NUQTALARI, type Jins, type Soha, type Til } from './kontent'
 import { IlovaKonteksti, type IlovaHolati } from './kontekst'
 import { saqlash, type Profil as ProfilTuri } from './saqlash'
 import { telegram } from './telegram'
@@ -103,12 +103,13 @@ export function Ilova() {
       nuqta: yoshNuqtasi(oylar, YOSH_NUQTALARI),
       kun: Math.max(0, otganKunlar(tugilgan, bugun)),
       chip: profil.ism ? t('yosh.chip', { ism: profil.ism, yosh }) : yosh,
+      jinsniYoz: (jins: Jins) => yangila({ ...profil, jins }),
       xabarBer,
       tasdiq,
       profilniOch,
       xatoHaqida,
     }
-  }, [profil, t, xabarBer, tasdiq, profilniOch, xatoHaqida])
+  }, [profil, t, yangila, xabarBer, tasdiq, profilniOch, xatoHaqida])
 
   // «Bugun» va «Oʻyin» ekrani foni kun sohasining och rangi (docs/konsepsiya.md).
   const fonTokeni = holat && (bolim === 'bugun' || bolim === 'oyin') && soha ? `--${soha}-fon` : '--sut'

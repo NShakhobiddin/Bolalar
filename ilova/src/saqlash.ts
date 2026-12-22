@@ -2,7 +2,7 @@
 // Qurilma xotirasi (localStorage) nusxa sifatida ishlatiladi: ilova darhol ochiladi,
 // CloudStorage boʻlmasa (brauzer, eski Telegram) esa yagona joy boʻlib qoladi.
 
-import type { Rang, Til } from './kontent'
+import type { Jins, Rang, Til } from './kontent'
 import type { OsishJavoblari } from './osish-qoida'
 import { telegram } from './telegram'
 
@@ -12,6 +12,8 @@ export interface Profil {
   ism: string
   /** YYYY-MM-DD */
   tugilgan: string
+  /** Ixtiyoriy: «Oʻlchamlar» kartasida tanlanadi (JSST jadvali qiz va oʻgʻil uchun alohida). */
+  jins?: Jins
   til: Til
   /** Ogohlantirish koʻrilgan (F2). */
   ogoh: boolean

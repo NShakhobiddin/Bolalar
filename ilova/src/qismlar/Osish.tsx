@@ -1,5 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { SAVOL_SOHALARI, YOSHLAR, yoshNomi, yoshPaketiniYukla, type SavolSohasi, type YoshPaketi } from '../kontent'
+import {
+  olchamPaketiniYukla,
+  SAVOL_SOHALARI,
+  YOSHLAR,
+  yoshNomi,
+  yoshPaketiniYukla,
+  type SavolSohasi,
+  type YoshPaketi,
+} from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
 import {
   BOSH_JAVOBLAR,
@@ -16,20 +24,23 @@ import { POLAPON, QAHRAMONLAR, TUXUM } from '../rasmlar'
 import { saqlash } from '../saqlash'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
-import { bugunToshkent, sanaMatni } from '../yosh'
+import { bugunToshkent, olchamHaftasi, sanaMatni } from '../yosh'
 import { KonikmaBatafsil } from './Batafsil'
 import { HolatBelgisi } from './Holat'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
+import { Olchamlar } from './Olchamlar'
 
 /** «Oʻsish» ekrani: yosh bosqichlari yoʻli va hozirgi bosqichda «Ha / Hali yoʻq» savollari (TZ 5.5). */
 export function Osish() {
   const { til, t } = useTil()
-  const { profil, nuqta } = useIlova()
+  const { profil, nuqta, oylar, kun } = useIlova()
   const [korilayotgan, setKorilayotgan] = useState(nuqta)
-  const { qiymat: paket, xato, qayta } = useYuklash(
-    () => yoshPaketiniYukla(til, korilayotgan),
+  const { qiymat, xato, qayta } = useYuklash(
+    () => Promise.all([yoshPaketiniYukla(til, korilayotgan), olchamPaketiniYukla(til)]),
     `${til}/${korilayotgan}`,
   )
+  const [paket, olcham] = qiymat ?? [null, null]
+  const hozirgimi = korilayotgan === nuqta
 
   useEffect(() => setKorilayotgan(nuqta), [nuqta])
 
@@ -45,8 +56,15 @@ export function Osish() {
 
       {xato && <YuklashXatosi qayta={qayta} />}
       {!xato && !paket && <Yuklanmoqda />}
-      {paket && korilayotgan === nuqta && <Tekshiruv key={`${til}/${nuqta}`} paket={paket} />}
-      {paket && korilayotgan !== nuqta && (
+      {olcham && (
+        <Olchamlar
+          paket={olcham}
+          oy={hozirgimi ? oylar : korilayotgan}
+          hafta={hozirgimi ? olchamHaftasi(oylar, kun) : null}
+        />
+      )}
+      {paket && hozirgimi && <Tekshiruv key={`${til}/${nuqta}`} paket={paket} />}
+      {paket && !hozirgimi && (
         <Korish paket={paket} otgan={korilayotgan < nuqta} qaytish={() => setKorilayotgan(nuqta)} />
       )}
     </main>

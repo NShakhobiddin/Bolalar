@@ -52,7 +52,8 @@ Rasm: `dizayn/ekranlar/2-savol.png`. Namuna: `dizayn/namuna-html/savol.html`.
 Rasm: `dizayn/ekranlar/3-osish.png`. Namuna: `dizayn/namuna-html/osish.html`.
 
 - Yoʻl: tuxumdan katta polapongacha. Hozirgi bosqich katta va sariq doirada, oʻtgan va kelgusi bosqichlar xira.
-- Ostida «2 yoshda odatda» kartasi: koʻnikma va ikki tugma, «Ha» va «Hali yoʻq».
+- Yoʻl ostida «Oʻlchamlar» kartasi (2026-12-22): shu yoshdagi vazn, boʻy va bosh aylanasi oraligʻi. Qiz va oʻgʻil jadvali alohida.
+- Undan keyin «2 yoshda odatda» kartasi: koʻnikma va ikki tugma, «Ha» va «Hali yoʻq».
 - Natija bazadagi `svetofor` qoidasi bilan beriladi (yashil, sariq, qizil: `shart` va `harakat`).
 - Muhim: natija uchun shu yoshning barcha koʻnikmalari soʻralishi kerak. Rasmda uchtasi koʻrsatilgan, bu faqat koʻrinish. Qisman javobdan «hammasi joyida» degan xulosa chiqarilmaydi.
 

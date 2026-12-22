@@ -33,6 +33,7 @@ export function bazaniOqi() {
     afsonalar: royxat('afsonalar'),
     muammolar: royxat('muammolar'),
     manbalar: royxat('manbalar'),
+    olchamlar: kutubxona('olchamlar'),
   }
   return kesh
 }

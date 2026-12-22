@@ -1296,6 +1296,82 @@ img {
   color: var(--tun);
 }
 
+/* Vazn, boʻy va bosh aylanasi oraligʻi (JSST jadvali). */
+.olchamlar {
+  gap: 10px;
+}
+
+.olcham-savol {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.22;
+}
+
+.olcham-royxat {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.olcham-royxat > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+}
+
+.olcham-royxat dt {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.olcham-royxat dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.olcham-izoh {
+  color: var(--matn);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+.olcham-batafsil {
+  align-self: flex-start;
+  margin: -6px -4px -8px;
+}
+
+.olcham-jadval {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.olcham-jadval th,
+.olcham-jadval td {
+  padding: 10px 0 10px 8px;
+  font-size: 17px;
+  font-weight: 900;
+  text-align: right;
+}
+
+.olcham-jadval thead th {
+  color: var(--kulrang);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.olcham-jadval th[scope='row'] {
+  padding-left: 0;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: left;
+}
+
 /* ---------- Kirish ---------- */
 
 .kirish {

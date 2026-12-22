@@ -1,7 +1,14 @@
 // Kontent turlari va yuklagichlar. Matnlar ../kontent va ../bilim-bazasi dan
 // yigʻish paytida olinadi (kontent-plagini.ts), bu yerda faqat shakli tasvirlanadi.
 
-import { oyinYuklagichlari, savolYuklagichlari, TILLAR, yoshYuklagichlari, YOSHLAR } from 'virtual:polapon/kontent'
+import {
+  olchamYuklagichlari,
+  oyinYuklagichlari,
+  savolYuklagichlari,
+  TILLAR,
+  yoshYuklagichlari,
+  YOSHLAR,
+} from 'virtual:polapon/kontent'
 
 export { TILLAR, YOSHLAR }
 
@@ -143,6 +150,38 @@ export interface OyinPaketi {
   manbalar: Record<string, Manba>
 }
 
+export type Jins = 'qiz' | 'ogil'
+export const OLCHAMLAR = ['vazn', 'boy', 'bosh'] as const
+export type Olcham = (typeof OLCHAMLAR)[number]
+
+/** [−2 SD, mediana, +2 SD]: vazn kg, boʻy va bosh aylanasi sm. */
+export type Oraliq = [number, number, number]
+
+/** Indeks — toʻliq hafta yoki oy soni. Bosh aylanasi 24 oygacha, keyin yoʻq. */
+export type OlchamJadvali = Record<Jins, Record<Olcham, Oraliq[]>>
+
+export interface OlchamIzohi {
+  id: string
+  bolim: 'mano' | 'olchash' | 'shifokor'
+  /** Oyda [dan, gacha]: shu yoshda koʻrsatiladi. */
+  yosh: [number, number]
+  matn: string
+  m: string[]
+}
+
+/** JSST oʻsish jadvallari (bilim-bazasi/kartalar/kutubxona/olchamlar.json). */
+export interface OlchamPaketi {
+  til: Til
+  holat: Holat
+  matn: string
+  izohlar: OlchamIzohi[]
+  /** 0–13 hafta. */
+  hafta: OlchamJadvali
+  /** 0–107 oy. */
+  oy: OlchamJadvali
+  manbalar: Record<string, Manba>
+}
+
 export function yoshNomi(oy: number, til: Til): string {
   const nom = YOSHLAR.find((y) => y.oy === oy)?.nom
   return nom?.[til] ?? nom?.uz ?? `${oy}`
@@ -190,6 +229,20 @@ export function oyinPaketiniYukla(til: Til): Promise<OyinPaketi> {
     vada = yuklagich().then((m) => m.default)
     vada.catch(() => oyinKeshi.delete(til))
     oyinKeshi.set(til, vada)
+  }
+  return vada
+}
+
+const olchamKeshi = new Map<Til, Promise<OlchamPaketi>>()
+
+export function olchamPaketiniYukla(til: Til): Promise<OlchamPaketi> {
+  let vada = olchamKeshi.get(til)
+  if (!vada) {
+    const yuklagich = olchamYuklagichlari[til]
+    if (!yuklagich) return Promise.reject(new Error(`Kontent topilmadi: olcham/${til}`))
+    vada = yuklagich().then((m) => m.default)
+    vada.catch(() => olchamKeshi.delete(til))
+    olchamKeshi.set(til, vada)
   }
   return vada
 }
