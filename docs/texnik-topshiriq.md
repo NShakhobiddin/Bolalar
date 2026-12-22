@@ -184,7 +184,7 @@ Egasi qarori 2026-12-11 (`docs/qarorlar.md`, 24). Rasm: `dizayn/ekranlar/4-oyin.
 | «Nima boʻlyapti» jumlasi | `normal_holat` | 319 | 319 |
 | «Oʻsish» savoli (qisqa koʻnikma) | `normal_holat`, muhitsiz | 231 | 231 |
 | «Bugun sinab koʻring» jumlasi | `mashgulotlar` | 228 | 228 |
-| «Xavotir olmang» jumlasi | `afsonalar` | 33 | 33 |
+| «Xavotir olmang» jumlasi | `afsonalar` | 38 | 38 |
 | Savol: yorliq, holat, javob, nima qilay, sinonimlar | `muammolar` | 48 ta, har biri 5 maydon | 48 x 5 |
 | «Oʻsish» natija matnlari | `svetofor` | 80 karta x 3 | 80 x 3 |
 | «Batafsil» uchun baza matni | mashgʻulot, afsona, muammo, karta izohlari | bor (apostrof oʻgiriladi) | taxminan 20 000 soʻz tarjima |
@@ -221,7 +221,7 @@ Jami taxminan 1 200 ta oʻzbekcha qisqa matn (319 + 231 + 160 + 33 + 240 + 240) 
 | 6 | Muhit bandlari koʻnikma emas, tavsiya | «Oʻsish»da savol boʻlmaydi (O2) |
 | 7 | 72–96 oy svetofor sharti noaniq («koʻpchiligi») | O6, mutaxassis chegara belgilaydi |
 | 8 | `tavsiya_kitob`: 13 kartada «Ilk kitobim (Polapon)» seriyasi, nomi «tanlanadi» | Keyingi versiya |
-| 9 | Afsona atigi 33 ta, bittasi 12 kartagacha takrorlanadi | «Xavotir olmang» varagʻi tez-tez qaytadi; afsonalarni koʻpaytirish keyingi kontent ishi |
+| 9 | Afsona atigi 38 ta, bittasi 12 kartagacha takrorlanadi | «Xavotir olmang» varagʻi tez-tez qaytadi; afsonalarni koʻpaytirish keyingi kontent ishi |
 | 10 | 80 kartaning hammasi `qoralama`, tekshiruvchi va sana boʻsh | X1 va 6.3 |
 
 Ijobiy tomoni: 80 kartaning hammasi sxemaga toʻliq mos keladi. Alohida fayllar `kartalar_hammasi.json` bilan bir xil. Har kartada kamida bitta mashgʻulot va bitta afsona bor.

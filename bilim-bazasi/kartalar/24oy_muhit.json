@@ -300,6 +300,16 @@
         "S103"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_elektron_oyinchoq",
+      "afsona": "Elektron o'yinchoq bolaga yaxshiroq o'rgatadi",
+      "haqiqat": "Tajribada (Sosa 2016, 26 juftlik: ota-ona va bola, 10–16 oy) elektron o'yinchoq bilan o'ynaganda ota-ona kitob yoki oddiy o'yinchoqdagidan kamroq gapirgan va kamroq javob qaytargan. AAP (2019) raqamli “o'yinchoqlar” oddiylari kabi foyda berishiga dalil yetishmasligini aytadi. Kitob yoki oddiy o'yinchoq bilan birga o'ynang",
+      "manba": [
+        "S171",
+        "S172"
+      ],
+      "dalil": "B"
     }
   ],
   "metodlar": [
@@ -448,6 +458,16 @@
       "id": "S166",
       "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
       "url": "https://doi.org/10.1542/peds.2025-075320"
+    },
+    {
+      "id": "S171",
+      "nomi": "Sosa, JAMA Pediatr 2016: o'yinchoq turi va ota-ona bilan muloqot",
+      "url": "https://doi.org/10.1001/jamapediatrics.2015.3753"
+    },
+    {
+      "id": "S172",
+      "nomi": "AAP 2019: Selecting Appropriate Toys for Young Children in the Digital Era (Healey, Mendelsohn)",
+      "url": "https://doi.org/10.1542/peds.2018-3348"
     }
   ],
   "meta": {

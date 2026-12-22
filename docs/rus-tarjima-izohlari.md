@@ -27,6 +27,8 @@ Tekshiruv skripti oʻtgan: soʻz chegaralari, raqamlar (bazadagidek), « » qoʻ
 | shaxsiy joylar | «интимные места» | |
 | bulling | «травля (буллинг)» | |
 | oʻsish tafakkuri | «мышление роста» | rus nashrida «гибкое сознание» |
+| chaqaloq imo tili | «язык жестов для малышей» (baby sign) | eshitmaydiganlar imo tili bilan adashtirilmasin |
+| barmoq oʻyinlari | «пальчиковые игры» | |
 | ota-ona treningi | «родительский тренинг по управлению поведением» | |
 | odatiy duduqlanish | «обычные запинки» | «физиологические итерации», «логоневроз» sinonimi |
 | tungi qoʻrquv | «ночные страхи»; «судорожные подёргивания или застывание» | |

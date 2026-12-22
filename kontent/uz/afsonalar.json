@@ -147,6 +147,30 @@
   "f_obro": {
    "manba_maydon": "kutubxona/afsonalar.json: f_obro",
    "matn": "Mashhur shifokor maslahati ham xato chiqqan. Har qanday maslahatni dalil va rasmiy tavsiyalar bilan solishtiring."
+  },
+  "f_uch_yosh": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_uch_yosh",
+   "matn": "Miya 3 yoshdan keyin ham rivojlanadi. Xavotiringiz boʻlsa esa kutmang, shifokor bilan gaplashing.",
+   "rasm": "kubik"
+  },
+  "f_barmoq": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_barmoq",
+   "matn": "Barmoq oʻyini nutqni oʻstirishi isbotlanmagan. Lekin qoʻshiq va oʻyin sifatida birga oʻynayvering.",
+   "rasm": "musiqa"
+  },
+  "f_imo": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_imo",
+   "matn": "Tadqiqotda chaqaloq imo tili nutqni tezlashtirmagan. «Xayr» deb qoʻl silkitish kabi oddiy imolarni koʻrsating."
+  },
+  "f_massaj": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_massaj",
+   "matn": "Massaj sogʻlom chaqaloq rivojlanishini tezlashtirishi isbotlanmagan. Mayin silash — yaqinlik va tinchlantirish uchun.",
+   "rasm": "yurak"
+  },
+  "f_elektron_oyinchoq": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_elektron_oyinchoq",
+   "matn": "Tadqiqotda elektron oʻyinchoq bilan ota-ona kamroq gapirgan. Kitob yoki oddiy oʻyinchoq tanlang.",
+   "rasm": "kubik"
   }
  }
 }

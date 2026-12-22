@@ -72,7 +72,7 @@ Montessori B darajasida: qur'a bilan qabul qilingan maktablarda ijobiy natijalar
 
 ## Afsonalar
 
-Bazadagi 33 afsonadan 18 tasi v0.3 da qo'shildi. Ularning har biri meta-tahlil yoki rasmiy tavsiyaga tayanadi:
+Bazadagi 38 afsonadan 18 tasi v0.3 da, 5 tasi 2026-12-22 da qo'shildi. Ularning har biri meta-tahlil yoki rasmiy tavsiyaga tayanadi:
 
 - Mozart effekti: meta-tahlilda tasdiqlanmagan [Pietschnig 2010](https://doi.org/10.1016/j.intell.2010.03.001) (to'liq o'qilmagan).
 - O'rganish uslublari: moslab o'qitishni qo'llovchi to'g'ri tuzilgan tajriba yo'q [Pashler 2008](https://doi.org/10.1111/j.1539-6053.2009.01038.x) (to'liq o'qilmagan).
@@ -85,6 +85,11 @@ Bazadagi 33 afsonadan 18 tasi v0.3 da qo'shildi. Ularning har biri meta-tahlil y
 - Chapaqaylikni o'zgartirish: chapaqaylar taxminan 10%, bu me'yor [Papadatou-Pastou 2020](https://doi.org/10.1037/bul0000229) (to'liq o'qilmagan).
 - Mashhur shifokor aytsa to'g'ri: qorin bilan uxlatish maslahati dalillar xavfni ko'rsatgandan keyin ham yillab berilgan [Gilbert 2005](https://doi.org/10.1093/ije/dyi088) (to'liq o'qilmagan).
 - Yolg'on: jazolovchi muhitda bolalar ko'proq yolg'on gapirgan [Talwar 2011](https://doi.org/10.1111/j.1467-8624.2011.01663.x) (to'liq o'qilmagan).
+- 3 yoshdan keyin kech: miya qurilishi kattalikda ham davom etadi, lekin dastlabki yillar eng faol davr [Harvard](https://developingchild.harvard.edu/key-concept/brain-architecture/) (to'liq o'qildi). Rasmiy tavsiya yoki meta-tahlil emas, shuning uchun B.
+- Barmoq o'yinlari va nutq: nazoratli sinov topilmadi (PubMed, 2026-12-22, uch xil qidiruv). Bolalar she'rlarini bilish keyingi o'qish bilan bog'liq [Bryant 1989](https://doi.org/10.1017/s0305000900010485) (annotatsiya o'qildi).
+- Chaqaloq imo tili: nutqqa ustunlik topilmagan, 40 chaqaloq [Kirk 2013](https://doi.org/10.1111/j.1467-8624.2012.01874.x) (annotatsiya o'qildi). Kichik namuna.
+- Chaqaloq massaji: 34 tadqiqotning 20 tasida xatolik xavfi yuqori; xavfi past oilalar uchun qo'llashga asos yetarli emas [Bennett 2013](https://doi.org/10.1002/14651858.CD005038.pub3) (annotatsiya o'qildi). Bo'yga ta'siri sezgirlik tahlilida ham saqlangan, yirik motorika bo'yicha natija ikki tadqiqotdan: pediatr ko'rsin.
+- Elektron o'yinchoq: ota-ona kamroq gapirgan, 26 juftlik [Sosa 2016](https://doi.org/10.1001/jamapediatrics.2015.3753) (annotatsiya o'qildi); raqamli «o'yinchoqlar» foydasiga dalil yetishmaydi [Healey 2019](https://doi.org/10.1542/peds.2018-3348) (annotatsiya o'qildi).
 
 ## Salomatlik va xavfsizlik
 

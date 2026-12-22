@@ -241,6 +241,16 @@
         "S68"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_imo",
+      "afsona": "Chaqaloq imo tili bolani erta gapirtiradi",
+      "haqiqat": "Tasodifiy sinovda (Kirk 2013, 40 chaqaloq, 8–20 oy) imo-ishora o'rgatilgan chaqaloqlarning nutqi boshqalarnikidan farq qilmagan. Onalar esa bolaning so'zsiz belgilariga sezgirroq bo'lgan. “Xayr” deb qo'l silkitish kabi oddiy imolarni ko'rsating. Tovushlarga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
+      "manba": [
+        "S168",
+        "S01"
+      ],
+      "dalil": "B"
     }
   ],
   "metodlar": [
@@ -338,6 +348,11 @@
       "id": "S110",
       "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
       "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+    },
+    {
+      "id": "S168",
+      "nomi": "Kirk va hamk., Child Dev 2013: chaqaloqqa imo-ishora o'rgatish va nutq (tasodifiy sinov)",
+      "url": "https://doi.org/10.1111/j.1467-8624.2012.01874.x"
     }
   ],
   "meta": {

@@ -266,6 +266,16 @@
         "S14"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_barmoq",
+      "afsona": "Barmoq o'yinlari miyadagi nutq markazini o'stiradi",
+      "haqiqat": "Buni tekshirgan nazoratli sinov topilmadi (PubMed, 2026-yil dekabr). Foyda qofiyada bo'lishi mumkin: bolalar she'rlarini erta bilgan bolalar keyingi 3 yilda o'qish va yozishda yaxshiroq bo'lgan (Bryant 1989, 64 bola), lekin bu sabab isboti emas. Barmoq qo'shiqlarini harakat va ketma-ketlikni eslash o'yini sifatida Harvard tavsiya qiladi",
+      "manba": [
+        "S170",
+        "S138"
+      ],
+      "dalil": "B"
     }
   ],
   "metodlar": [
@@ -362,6 +372,16 @@
       "id": "S85",
       "nomi": "Montessori: Lillard va Else-Quest 2006; Lillard va hamk. 2017; Lillard va hamk. 2025 (milliy RCT)",
       "url": "https://doi.org/10.3389/fpsyg.2017.01783"
+    },
+    {
+      "id": "S138",
+      "nomi": "Harvard Center on the Developing Child: kichkintoy bilan 5 o'yin, 18 oy (2024)",
+      "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/12/5-Games-to-Play-with-Toddlers_18_months.pdf"
+    },
+    {
+      "id": "S170",
+      "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
+      "url": "https://doi.org/10.1017/s0305000900010485"
     }
   ],
   "meta": {

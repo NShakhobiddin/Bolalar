@@ -247,6 +247,16 @@
           "S04"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_massaj",
+        "afsona": "Massaj chaqaloqning rivojlanishini tezlashtiradi",
+        "haqiqat": "Cochrane sharhi (Bennett 2013, 34 tadqiqot, 6 oygacha sog'lom chaqaloqlar) buni tasdiqlamagan: dalillar sifati past, psixomotor rivojlanishdagi ustunlik xatolik xavfi yuqori tadqiqotlar chiqarilgach saqlanmagan. Mayin silash va bag'ringizga bosish — yaqinlik va tinchlantirish uchun. Shifokor massaj tayinlagan bo'lsa, uning o'zi bilan gaplashing",
+        "manba": [
+          "S122",
+          "S12"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -319,6 +329,11 @@
         "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
       },
       {
+        "id": "S12",
+        "nomi": "WHO/UNICEF Care for Child Development (2012)",
+        "url": "https://www.unicef.org/documents/care-child-development"
+      },
+      {
         "id": "S14",
         "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
         "url": "https://www.healthychildren.org"
@@ -377,6 +392,11 @@
         "id": "S110",
         "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
         "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+      },
+      {
+        "id": "S122",
+        "nomi": "Bennett va hamk., Cochrane 2013: 6 oygacha chaqaloq massaji",
+        "url": "https://doi.org/10.1002/14651858.CD005038.pub3"
       }
     ],
     "meta": {
@@ -2182,6 +2202,16 @@
           "S04"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_massaj",
+        "afsona": "Massaj chaqaloqning rivojlanishini tezlashtiradi",
+        "haqiqat": "Cochrane sharhi (Bennett 2013, 34 tadqiqot, 6 oygacha sog'lom chaqaloqlar) buni tasdiqlamagan: dalillar sifati past, psixomotor rivojlanishdagi ustunlik xatolik xavfi yuqori tadqiqotlar chiqarilgach saqlanmagan. Mayin silash va bag'ringizga bosish — yaqinlik va tinchlantirish uchun. Shifokor massaj tayinlagan bo'lsa, uning o'zi bilan gaplashing",
+        "manba": [
+          "S122",
+          "S12"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -2259,6 +2289,11 @@
         "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
       },
       {
+        "id": "S12",
+        "nomi": "WHO/UNICEF Care for Child Development (2012)",
+        "url": "https://www.unicef.org/documents/care-child-development"
+      },
+      {
         "id": "S14",
         "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
         "url": "https://www.healthychildren.org"
@@ -2302,6 +2337,11 @@
         "id": "S110",
         "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
         "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+      },
+      {
+        "id": "S122",
+        "nomi": "Bennett va hamk., Cochrane 2013: 6 oygacha chaqaloq massaji",
+        "url": "https://doi.org/10.1002/14651858.CD005038.pub3"
       }
     ],
     "meta": {
@@ -4078,6 +4118,16 @@
           "S04"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_massaj",
+        "afsona": "Massaj chaqaloqning rivojlanishini tezlashtiradi",
+        "haqiqat": "Cochrane sharhi (Bennett 2013, 34 tadqiqot, 6 oygacha sog'lom chaqaloqlar) buni tasdiqlamagan: dalillar sifati past, psixomotor rivojlanishdagi ustunlik xatolik xavfi yuqori tadqiqotlar chiqarilgach saqlanmagan. Mayin silash va bag'ringizga bosish — yaqinlik va tinchlantirish uchun. Shifokor massaj tayinlagan bo'lsa, uning o'zi bilan gaplashing",
+        "manba": [
+          "S122",
+          "S12"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -4155,6 +4205,11 @@
         "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
       },
       {
+        "id": "S12",
+        "nomi": "WHO/UNICEF Care for Child Development (2012)",
+        "url": "https://www.unicef.org/documents/care-child-development"
+      },
+      {
         "id": "S14",
         "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
         "url": "https://www.healthychildren.org"
@@ -4193,6 +4248,11 @@
         "id": "S110",
         "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
         "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+      },
+      {
+        "id": "S122",
+        "nomi": "Bennett va hamk., Cochrane 2013: 6 oygacha chaqaloq massaji",
+        "url": "https://doi.org/10.1002/14651858.CD005038.pub3"
       }
     ],
     "meta": {
@@ -7097,6 +7157,16 @@
           "S01"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_imo",
+        "afsona": "Chaqaloq imo tili bolani erta gapirtiradi",
+        "haqiqat": "Tasodifiy sinovda (Kirk 2013, 40 chaqaloq, 8–20 oy) imo-ishora o'rgatilgan chaqaloqlarning nutqi boshqalarnikidan farq qilmagan. Onalar esa bolaning so'zsiz belgilariga sezgirroq bo'lgan. “Xayr” deb qo'l silkitish kabi oddiy imolarni ko'rsating. Tovushlarga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
+        "manba": [
+          "S168",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -7200,6 +7270,11 @@
         "id": "S108",
         "nomi": "Sears «The Baby Book» (1993) va AAP xavfsiz uyqu tavsiyasi bilan farqi",
         "url": "https://doi.org/10.1542/peds.2022-057990"
+      },
+      {
+        "id": "S168",
+        "nomi": "Kirk va hamk., Child Dev 2013: chaqaloqqa imo-ishora o'rgatish va nutq (tasodifiy sinov)",
+        "url": "https://doi.org/10.1111/j.1467-8624.2012.01874.x"
       }
     ],
     "meta": {
@@ -8312,6 +8387,16 @@
           "S166"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_imo",
+        "afsona": "Chaqaloq imo tili bolani erta gapirtiradi",
+        "haqiqat": "Tasodifiy sinovda (Kirk 2013, 40 chaqaloq, 8–20 oy) imo-ishora o'rgatilgan chaqaloqlarning nutqi boshqalarnikidan farq qilmagan. Onalar esa bolaning so'zsiz belgilariga sezgirroq bo'lgan. “Xayr” deb qo'l silkitish kabi oddiy imolarni ko'rsating. Tovushlarga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
+        "manba": [
+          "S168",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -9004,6 +9089,16 @@
           "S01"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_imo",
+        "afsona": "Chaqaloq imo tili bolani erta gapirtiradi",
+        "haqiqat": "Tasodifiy sinovda (Kirk 2013, 40 chaqaloq, 8–20 oy) imo-ishora o'rgatilgan chaqaloqlarning nutqi boshqalarnikidan farq qilmagan. Onalar esa bolaning so'zsiz belgilariga sezgirroq bo'lgan. “Xayr” deb qo'l silkitish kabi oddiy imolarni ko'rsating. Tovushlarga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
+        "manba": [
+          "S168",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -9102,6 +9197,11 @@
         "id": "S108",
         "nomi": "Sears «The Baby Book» (1993) va AAP xavfsiz uyqu tavsiyasi bilan farqi",
         "url": "https://doi.org/10.1542/peds.2022-057990"
+      },
+      {
+        "id": "S168",
+        "nomi": "Kirk va hamk., Child Dev 2013: chaqaloqqa imo-ishora o'rgatish va nutq (tasodifiy sinov)",
+        "url": "https://doi.org/10.1111/j.1467-8624.2012.01874.x"
       }
     ],
     "meta": {
@@ -9397,6 +9497,16 @@
           "S28"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_elektron_oyinchoq",
+        "afsona": "Elektron o'yinchoq bolaga yaxshiroq o'rgatadi",
+        "haqiqat": "Tajribada (Sosa 2016, 26 juftlik: ota-ona va bola, 10–16 oy) elektron o'yinchoq bilan o'ynaganda ota-ona kitob yoki oddiy o'yinchoqdagidan kamroq gapirgan va kamroq javob qaytargan. AAP (2019) raqamli “o'yinchoqlar” oddiylari kabi foyda berishiga dalil yetishmasligini aytadi. Kitob yoki oddiy o'yinchoq bilan birga o'ynang",
+        "manba": [
+          "S171",
+          "S172"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -9518,6 +9628,16 @@
         "id": "S166",
         "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
         "url": "https://doi.org/10.1542/peds.2025-075320"
+      },
+      {
+        "id": "S171",
+        "nomi": "Sosa, JAMA Pediatr 2016: o'yinchoq turi va ota-ona bilan muloqot",
+        "url": "https://doi.org/10.1001/jamapediatrics.2015.3753"
+      },
+      {
+        "id": "S172",
+        "nomi": "AAP 2019: Selecting Appropriate Toys for Young Children in the Digital Era (Healey, Mendelsohn)",
+        "url": "https://doi.org/10.1542/peds.2018-3348"
       }
     ],
     "meta": {
@@ -9799,6 +9919,16 @@
           "S14"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_barmoq",
+        "afsona": "Barmoq o'yinlari miyadagi nutq markazini o'stiradi",
+        "haqiqat": "Buni tekshirgan nazoratli sinov topilmadi (PubMed, 2026-yil dekabr). Foyda qofiyada bo'lishi mumkin: bolalar she'rlarini erta bilgan bolalar keyingi 3 yilda o'qish va yozishda yaxshiroq bo'lgan (Bryant 1989, 64 bola), lekin bu sabab isboti emas. Barmoq qo'shiqlarini harakat va ketma-ketlikni eslash o'yini sifatida Harvard tavsiya qiladi",
+        "manba": [
+          "S170",
+          "S138"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -9895,6 +10025,16 @@
         "id": "S85",
         "nomi": "Montessori: Lillard va Else-Quest 2006; Lillard va hamk. 2017; Lillard va hamk. 2025 (milliy RCT)",
         "url": "https://doi.org/10.3389/fpsyg.2017.01783"
+      },
+      {
+        "id": "S138",
+        "nomi": "Harvard Center on the Developing Child: kichkintoy bilan 5 o'yin, 18 oy (2024)",
+        "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/12/5-Games-to-Play-with-Toddlers_18_months.pdf"
+      },
+      {
+        "id": "S170",
+        "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
+        "url": "https://doi.org/10.1017/s0305000900010485"
       }
     ],
     "meta": {
@@ -10226,6 +10366,16 @@
           "S13"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_imo",
+        "afsona": "Chaqaloq imo tili bolani erta gapirtiradi",
+        "haqiqat": "Tasodifiy sinovda (Kirk 2013, 40 chaqaloq, 8–20 oy) imo-ishora o'rgatilgan chaqaloqlarning nutqi boshqalarnikidan farq qilmagan. Onalar esa bolaning so'zsiz belgilariga sezgirroq bo'lgan. “Xayr” deb qo'l silkitish kabi oddiy imolarni ko'rsating. Tovushlarga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
+        "manba": [
+          "S168",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -10912,6 +11062,16 @@
           "S68"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_imo",
+        "afsona": "Chaqaloq imo tili bolani erta gapirtiradi",
+        "haqiqat": "Tasodifiy sinovda (Kirk 2013, 40 chaqaloq, 8–20 oy) imo-ishora o'rgatilgan chaqaloqlarning nutqi boshqalarnikidan farq qilmagan. Onalar esa bolaning so'zsiz belgilariga sezgirroq bo'lgan. “Xayr” deb qo'l silkitish kabi oddiy imolarni ko'rsating. Tovushlarga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
+        "manba": [
+          "S168",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -11009,6 +11169,11 @@
         "id": "S110",
         "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
         "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+      },
+      {
+        "id": "S168",
+        "nomi": "Kirk va hamk., Child Dev 2013: chaqaloqqa imo-ishora o'rgatish va nutq (tasodifiy sinov)",
+        "url": "https://doi.org/10.1111/j.1467-8624.2012.01874.x"
       }
     ],
     "meta": {
@@ -11312,6 +11477,16 @@
           "S14"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_elektron_oyinchoq",
+        "afsona": "Elektron o'yinchoq bolaga yaxshiroq o'rgatadi",
+        "haqiqat": "Tajribada (Sosa 2016, 26 juftlik: ota-ona va bola, 10–16 oy) elektron o'yinchoq bilan o'ynaganda ota-ona kitob yoki oddiy o'yinchoqdagidan kamroq gapirgan va kamroq javob qaytargan. AAP (2019) raqamli “o'yinchoqlar” oddiylari kabi foyda berishiga dalil yetishmasligini aytadi. Kitob yoki oddiy o'yinchoq bilan birga o'ynang",
+        "manba": [
+          "S171",
+          "S172"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -11433,6 +11608,16 @@
         "id": "S166",
         "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
         "url": "https://doi.org/10.1542/peds.2025-075320"
+      },
+      {
+        "id": "S171",
+        "nomi": "Sosa, JAMA Pediatr 2016: o'yinchoq turi va ota-ona bilan muloqot",
+        "url": "https://doi.org/10.1001/jamapediatrics.2015.3753"
+      },
+      {
+        "id": "S172",
+        "nomi": "AAP 2019: Selecting Appropriate Toys for Young Children in the Digital Era (Healey, Mendelsohn)",
+        "url": "https://doi.org/10.1542/peds.2018-3348"
       }
     ],
     "meta": {
@@ -11696,6 +11881,16 @@
           "S01"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_barmoq",
+        "afsona": "Barmoq o'yinlari miyadagi nutq markazini o'stiradi",
+        "haqiqat": "Buni tekshirgan nazoratli sinov topilmadi (PubMed, 2026-yil dekabr). Foyda qofiyada bo'lishi mumkin: bolalar she'rlarini erta bilgan bolalar keyingi 3 yilda o'qish va yozishda yaxshiroq bo'lgan (Bryant 1989, 64 bola), lekin bu sabab isboti emas. Barmoq qo'shiqlarini harakat va ketma-ketlikni eslash o'yini sifatida Harvard tavsiya qiladi",
+        "manba": [
+          "S170",
+          "S138"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -11793,6 +11988,16 @@
         "id": "S86",
         "nomi": "Pikler va RIE (Magda Gerber) yondashuvi",
         "url": "https://www.rie.org"
+      },
+      {
+        "id": "S138",
+        "nomi": "Harvard Center on the Developing Child: kichkintoy bilan 5 o'yin, 18 oy (2024)",
+        "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/12/5-Games-to-Play-with-Toddlers_18_months.pdf"
+      },
+      {
+        "id": "S170",
+        "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
+        "url": "https://doi.org/10.1017/s0305000900010485"
       }
     ],
     "meta": {
@@ -12879,6 +13084,16 @@
           "S68"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_imo",
+        "afsona": "Chaqaloq imo tili bolani erta gapirtiradi",
+        "haqiqat": "Tasodifiy sinovda (Kirk 2013, 40 chaqaloq, 8–20 oy) imo-ishora o'rgatilgan chaqaloqlarning nutqi boshqalarnikidan farq qilmagan. Onalar esa bolaning so'zsiz belgilariga sezgirroq bo'lgan. “Xayr” deb qo'l silkitish kabi oddiy imolarni ko'rsating. Tovushlarga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
+        "manba": [
+          "S168",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -12975,6 +13190,11 @@
         "id": "S85",
         "nomi": "Montessori: Lillard va Else-Quest 2006; Lillard va hamk. 2017; Lillard va hamk. 2025 (milliy RCT)",
         "url": "https://doi.org/10.3389/fpsyg.2017.01783"
+      },
+      {
+        "id": "S168",
+        "nomi": "Kirk va hamk., Child Dev 2013: chaqaloqqa imo-ishora o'rgatish va nutq (tasodifiy sinov)",
+        "url": "https://doi.org/10.1111/j.1467-8624.2012.01874.x"
       }
     ],
     "meta": {
@@ -13280,6 +13500,16 @@
           "S28"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_elektron_oyinchoq",
+        "afsona": "Elektron o'yinchoq bolaga yaxshiroq o'rgatadi",
+        "haqiqat": "Tajribada (Sosa 2016, 26 juftlik: ota-ona va bola, 10–16 oy) elektron o'yinchoq bilan o'ynaganda ota-ona kitob yoki oddiy o'yinchoqdagidan kamroq gapirgan va kamroq javob qaytargan. AAP (2019) raqamli “o'yinchoqlar” oddiylari kabi foyda berishiga dalil yetishmasligini aytadi. Kitob yoki oddiy o'yinchoq bilan birga o'ynang",
+        "manba": [
+          "S171",
+          "S172"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -13408,6 +13638,16 @@
         "id": "S166",
         "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
         "url": "https://doi.org/10.1542/peds.2025-075320"
+      },
+      {
+        "id": "S171",
+        "nomi": "Sosa, JAMA Pediatr 2016: o'yinchoq turi va ota-ona bilan muloqot",
+        "url": "https://doi.org/10.1001/jamapediatrics.2015.3753"
+      },
+      {
+        "id": "S172",
+        "nomi": "AAP 2019: Selecting Appropriate Toys for Young Children in the Digital Era (Healey, Mendelsohn)",
+        "url": "https://doi.org/10.1542/peds.2018-3348"
       }
     ],
     "meta": {
@@ -13690,6 +13930,16 @@
           "S01"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_barmoq",
+        "afsona": "Barmoq o'yinlari miyadagi nutq markazini o'stiradi",
+        "haqiqat": "Buni tekshirgan nazoratli sinov topilmadi (PubMed, 2026-yil dekabr). Foyda qofiyada bo'lishi mumkin: bolalar she'rlarini erta bilgan bolalar keyingi 3 yilda o'qish va yozishda yaxshiroq bo'lgan (Bryant 1989, 64 bola), lekin bu sabab isboti emas. Barmoq qo'shiqlarini harakat va ketma-ketlikni eslash o'yini sifatida Harvard tavsiya qiladi",
+        "manba": [
+          "S170",
+          "S138"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -13786,6 +14036,16 @@
         "id": "S91",
         "nomi": "Verdine va hamk., Child Dev 2014: fazoviy yig'ish va matematika",
         "url": "https://doi.org/10.1111/cdev.12165"
+      },
+      {
+        "id": "S138",
+        "nomi": "Harvard Center on the Developing Child: kichkintoy bilan 5 o'yin, 18 oy (2024)",
+        "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/12/5-Games-to-Play-with-Toddlers_18_months.pdf"
+      },
+      {
+        "id": "S170",
+        "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
+        "url": "https://doi.org/10.1017/s0305000900010485"
       }
     ],
     "meta": {
@@ -14093,6 +14353,16 @@
           "S13"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_uch_yosh",
+        "afsona": "3 yoshdan keyin o'rgatish kech",
+        "haqiqat": "3 yosh — chegara emas: miya qurilishi tug'ilishdan oldin boshlanib, kattalikda ham davom etadi, yangi bog'lanishlar umr bo'yi hosil bo'la oladi (Harvard). Dastlabki yillar esa eng faol davr va poydevor. Rivojlanishdan xavotir bo'lsa — kutmang, shifokor bilan gaplashing",
+        "manba": [
+          "S169",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -14224,6 +14494,11 @@
         "id": "S166",
         "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
         "url": "https://doi.org/10.1542/peds.2025-075320"
+      },
+      {
+        "id": "S169",
+        "nomi": "Harvard Center on the Developing Child: Brain Architecture",
+        "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
       }
     ],
     "meta": {
@@ -15298,6 +15573,16 @@
           "S14"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_elektron_oyinchoq",
+        "afsona": "Elektron o'yinchoq bolaga yaxshiroq o'rgatadi",
+        "haqiqat": "Tajribada (Sosa 2016, 26 juftlik: ota-ona va bola, 10–16 oy) elektron o'yinchoq bilan o'ynaganda ota-ona kitob yoki oddiy o'yinchoqdagidan kamroq gapirgan va kamroq javob qaytargan. AAP (2019) raqamli “o'yinchoqlar” oddiylari kabi foyda berishiga dalil yetishmasligini aytadi. Kitob yoki oddiy o'yinchoq bilan birga o'ynang",
+        "manba": [
+          "S171",
+          "S172"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -15426,6 +15711,16 @@
         "id": "S166",
         "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
         "url": "https://doi.org/10.1542/peds.2025-075320"
+      },
+      {
+        "id": "S171",
+        "nomi": "Sosa, JAMA Pediatr 2016: o'yinchoq turi va ota-ona bilan muloqot",
+        "url": "https://doi.org/10.1001/jamapediatrics.2015.3753"
+      },
+      {
+        "id": "S172",
+        "nomi": "AAP 2019: Selecting Appropriate Toys for Young Children in the Digital Era (Healey, Mendelsohn)",
+        "url": "https://doi.org/10.1542/peds.2018-3348"
       }
     ],
     "meta": {
@@ -15713,6 +16008,16 @@
           "S01"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_barmoq",
+        "afsona": "Barmoq o'yinlari miyadagi nutq markazini o'stiradi",
+        "haqiqat": "Buni tekshirgan nazoratli sinov topilmadi (PubMed, 2026-yil dekabr). Foyda qofiyada bo'lishi mumkin: bolalar she'rlarini erta bilgan bolalar keyingi 3 yilda o'qish va yozishda yaxshiroq bo'lgan (Bryant 1989, 64 bola), lekin bu sabab isboti emas. Barmoq qo'shiqlarini harakat va ketma-ketlikni eslash o'yini sifatida Harvard tavsiya qiladi",
+        "manba": [
+          "S170",
+          "S138"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -15824,6 +16129,16 @@
         "id": "S113",
         "nomi": "Papadatou-Pastou va hamk., Psychol Bull 2020: odam qo'lliligi meta-tahlili",
         "url": "https://doi.org/10.1037/bul0000229"
+      },
+      {
+        "id": "S138",
+        "nomi": "Harvard Center on the Developing Child: kichkintoy bilan 5 o'yin, 18 oy (2024)",
+        "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/12/5-Games-to-Play-with-Toddlers_18_months.pdf"
+      },
+      {
+        "id": "S170",
+        "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
+        "url": "https://doi.org/10.1017/s0305000900010485"
       }
     ],
     "meta": {
@@ -16158,6 +16473,16 @@
           "S102"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_uch_yosh",
+        "afsona": "3 yoshdan keyin o'rgatish kech",
+        "haqiqat": "3 yosh — chegara emas: miya qurilishi tug'ilishdan oldin boshlanib, kattalikda ham davom etadi, yangi bog'lanishlar umr bo'yi hosil bo'la oladi (Harvard). Dastlabki yillar esa eng faol davr va poydevor. Rivojlanishdan xavotir bo'lsa — kutmang, shifokor bilan gaplashing",
+        "manba": [
+          "S169",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -16278,6 +16603,11 @@
         "id": "S115",
         "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
         "url": "https://doi.org/10.1037/0022-3514.75.1.33"
+      },
+      {
+        "id": "S169",
+        "nomi": "Harvard Center on the Developing Child: Brain Architecture",
+        "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
       }
     ],
     "meta": {
@@ -17341,6 +17671,16 @@
           "S103"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_elektron_oyinchoq",
+        "afsona": "Elektron o'yinchoq bolaga yaxshiroq o'rgatadi",
+        "haqiqat": "Tajribada (Sosa 2016, 26 juftlik: ota-ona va bola, 10–16 oy) elektron o'yinchoq bilan o'ynaganda ota-ona kitob yoki oddiy o'yinchoqdagidan kamroq gapirgan va kamroq javob qaytargan. AAP (2019) raqamli “o'yinchoqlar” oddiylari kabi foyda berishiga dalil yetishmasligini aytadi. Kitob yoki oddiy o'yinchoq bilan birga o'ynang",
+        "manba": [
+          "S171",
+          "S172"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -17489,6 +17829,16 @@
         "id": "S166",
         "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
         "url": "https://doi.org/10.1542/peds.2025-075320"
+      },
+      {
+        "id": "S171",
+        "nomi": "Sosa, JAMA Pediatr 2016: o'yinchoq turi va ota-ona bilan muloqot",
+        "url": "https://doi.org/10.1001/jamapediatrics.2015.3753"
+      },
+      {
+        "id": "S172",
+        "nomi": "AAP 2019: Selecting Appropriate Toys for Young Children in the Digital Era (Healey, Mendelsohn)",
+        "url": "https://doi.org/10.1542/peds.2018-3348"
       }
     ],
     "meta": {
@@ -17767,6 +18117,16 @@
           "S01"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_barmoq",
+        "afsona": "Barmoq o'yinlari miyadagi nutq markazini o'stiradi",
+        "haqiqat": "Buni tekshirgan nazoratli sinov topilmadi (PubMed, 2026-yil dekabr). Foyda qofiyada bo'lishi mumkin: bolalar she'rlarini erta bilgan bolalar keyingi 3 yilda o'qish va yozishda yaxshiroq bo'lgan (Bryant 1989, 64 bola), lekin bu sabab isboti emas. Barmoq qo'shiqlarini harakat va ketma-ketlikni eslash o'yini sifatida Harvard tavsiya qiladi",
+        "manba": [
+          "S170",
+          "S138"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -17883,6 +18243,16 @@
         "id": "S113",
         "nomi": "Papadatou-Pastou va hamk., Psychol Bull 2020: odam qo'lliligi meta-tahlili",
         "url": "https://doi.org/10.1037/bul0000229"
+      },
+      {
+        "id": "S138",
+        "nomi": "Harvard Center on the Developing Child: kichkintoy bilan 5 o'yin, 18 oy (2024)",
+        "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/12/5-Games-to-Play-with-Toddlers_18_months.pdf"
+      },
+      {
+        "id": "S170",
+        "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
+        "url": "https://doi.org/10.1017/s0305000900010485"
       }
     ],
     "meta": {
@@ -18213,6 +18583,16 @@
           "S97"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_uch_yosh",
+        "afsona": "3 yoshdan keyin o'rgatish kech",
+        "haqiqat": "3 yosh — chegara emas: miya qurilishi tug'ilishdan oldin boshlanib, kattalikda ham davom etadi, yangi bog'lanishlar umr bo'yi hosil bo'la oladi (Harvard). Dastlabki yillar esa eng faol davr va poydevor. Rivojlanishdan xavotir bo'lsa — kutmang, shifokor bilan gaplashing",
+        "manba": [
+          "S169",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -18323,6 +18703,11 @@
         "id": "S107",
         "nomi": "AAP Literacy Promotion (2014; 2024 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2024-069090"
+      },
+      {
+        "id": "S169",
+        "nomi": "Harvard Center on the Developing Child: Brain Architecture",
+        "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
       }
     ],
     "meta": {
@@ -19813,6 +20198,16 @@
           "S01"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_barmoq",
+        "afsona": "Barmoq o'yinlari miyadagi nutq markazini o'stiradi",
+        "haqiqat": "Buni tekshirgan nazoratli sinov topilmadi (PubMed, 2026-yil dekabr). Foyda qofiyada bo'lishi mumkin: bolalar she'rlarini erta bilgan bolalar keyingi 3 yilda o'qish va yozishda yaxshiroq bo'lgan (Bryant 1989, 64 bola), lekin bu sabab isboti emas. Barmoq qo'shiqlarini harakat va ketma-ketlikni eslash o'yini sifatida Harvard tavsiya qiladi",
+        "manba": [
+          "S170",
+          "S138"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -19956,6 +20351,16 @@
         "id": "S113",
         "nomi": "Papadatou-Pastou va hamk., Psychol Bull 2020: odam qo'lliligi meta-tahlili",
         "url": "https://doi.org/10.1037/bul0000229"
+      },
+      {
+        "id": "S138",
+        "nomi": "Harvard Center on the Developing Child: kichkintoy bilan 5 o'yin, 18 oy (2024)",
+        "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/12/5-Games-to-Play-with-Toddlers_18_months.pdf"
+      },
+      {
+        "id": "S170",
+        "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
+        "url": "https://doi.org/10.1017/s0305000900010485"
       }
     ],
     "meta": {
@@ -20313,6 +20718,16 @@
           "S50"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_uch_yosh",
+        "afsona": "3 yoshdan keyin o'rgatish kech",
+        "haqiqat": "3 yosh — chegara emas: miya qurilishi tug'ilishdan oldin boshlanib, kattalikda ham davom etadi, yangi bog'lanishlar umr bo'yi hosil bo'la oladi (Harvard). Dastlabki yillar esa eng faol davr va poydevor. Rivojlanishdan xavotir bo'lsa — kutmang, shifokor bilan gaplashing",
+        "manba": [
+          "S169",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -20468,6 +20883,11 @@
         "id": "S112",
         "nomi": "de Bruin, Treccani, Della Sala, Psychol Sci 2015: ikki tillilik ustunligi va nashr xolisligi",
         "url": "https://doi.org/10.1177/0956797614557866"
+      },
+      {
+        "id": "S169",
+        "nomi": "Harvard Center on the Developing Child: Brain Architecture",
+        "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
       }
     ],
     "meta": {
@@ -22171,6 +22591,16 @@
           "S01"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_barmoq",
+        "afsona": "Barmoq o'yinlari miyadagi nutq markazini o'stiradi",
+        "haqiqat": "Buni tekshirgan nazoratli sinov topilmadi (PubMed, 2026-yil dekabr). Foyda qofiyada bo'lishi mumkin: bolalar she'rlarini erta bilgan bolalar keyingi 3 yilda o'qish va yozishda yaxshiroq bo'lgan (Bryant 1989, 64 bola), lekin bu sabab isboti emas. Barmoq qo'shiqlarini harakat va ketma-ketlikni eslash o'yini sifatida Harvard tavsiya qiladi",
+        "manba": [
+          "S170",
+          "S138"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -22349,6 +22779,16 @@
         "id": "S113",
         "nomi": "Papadatou-Pastou va hamk., Psychol Bull 2020: odam qo'lliligi meta-tahlili",
         "url": "https://doi.org/10.1037/bul0000229"
+      },
+      {
+        "id": "S138",
+        "nomi": "Harvard Center on the Developing Child: kichkintoy bilan 5 o'yin, 18 oy (2024)",
+        "url": "https://developingchild.harvard.edu/wp-content/uploads/2024/12/5-Games-to-Play-with-Toddlers_18_months.pdf"
+      },
+      {
+        "id": "S170",
+        "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
+        "url": "https://doi.org/10.1017/s0305000900010485"
       }
     ],
     "meta": {
@@ -22730,6 +23170,16 @@
           "S94"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_uch_yosh",
+        "afsona": "3 yoshdan keyin o'rgatish kech",
+        "haqiqat": "3 yosh — chegara emas: miya qurilishi tug'ilishdan oldin boshlanib, kattalikda ham davom etadi, yangi bog'lanishlar umr bo'yi hosil bo'la oladi (Harvard). Dastlabki yillar esa eng faol davr va poydevor. Rivojlanishdan xavotir bo'lsa — kutmang, shifokor bilan gaplashing",
+        "manba": [
+          "S169",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -22898,6 +23348,11 @@
         "id": "S110",
         "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
         "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+      },
+      {
+        "id": "S169",
+        "nomi": "Harvard Center on the Developing Child: Brain Architecture",
+        "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
       }
     ],
     "meta": {
@@ -25263,6 +25718,16 @@
           "S98"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_uch_yosh",
+        "afsona": "3 yoshdan keyin o'rgatish kech",
+        "haqiqat": "3 yosh — chegara emas: miya qurilishi tug'ilishdan oldin boshlanib, kattalikda ham davom etadi, yangi bog'lanishlar umr bo'yi hosil bo'la oladi (Harvard). Dastlabki yillar esa eng faol davr va poydevor. Rivojlanishdan xavotir bo'lsa — kutmang, shifokor bilan gaplashing",
+        "manba": [
+          "S169",
+          "S01"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -25435,6 +25900,11 @@
         "id": "S110",
         "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
         "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+      },
+      {
+        "id": "S169",
+        "nomi": "Harvard Center on the Developing Child: Brain Architecture",
+        "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
       }
     ],
     "meta": {

@@ -318,6 +318,16 @@
         "S102"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_uch_yosh",
+      "afsona": "3 yoshdan keyin o'rgatish kech",
+      "haqiqat": "3 yosh — chegara emas: miya qurilishi tug'ilishdan oldin boshlanib, kattalikda ham davom etadi, yangi bog'lanishlar umr bo'yi hosil bo'la oladi (Harvard). Dastlabki yillar esa eng faol davr va poydevor. Rivojlanishdan xavotir bo'lsa — kutmang, shifokor bilan gaplashing",
+      "manba": [
+        "S169",
+        "S01"
+      ],
+      "dalil": "B"
     }
   ],
   "metodlar": [
@@ -438,6 +448,11 @@
       "id": "S115",
       "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
       "url": "https://doi.org/10.1037/0022-3514.75.1.33"
+    },
+    {
+      "id": "S169",
+      "nomi": "Harvard Center on the Developing Child: Brain Architecture",
+      "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
     }
   ],
   "meta": {

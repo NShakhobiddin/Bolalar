@@ -246,6 +246,16 @@
         "S04"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_massaj",
+      "afsona": "Massaj chaqaloqning rivojlanishini tezlashtiradi",
+      "haqiqat": "Cochrane sharhi (Bennett 2013, 34 tadqiqot, 6 oygacha sog'lom chaqaloqlar) buni tasdiqlamagan: dalillar sifati past, psixomotor rivojlanishdagi ustunlik xatolik xavfi yuqori tadqiqotlar chiqarilgach saqlanmagan. Mayin silash va bag'ringizga bosish — yaqinlik va tinchlantirish uchun. Shifokor massaj tayinlagan bo'lsa, uning o'zi bilan gaplashing",
+      "manba": [
+        "S122",
+        "S12"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -318,6 +328,11 @@
       "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
     },
     {
+      "id": "S12",
+      "nomi": "WHO/UNICEF Care for Child Development (2012)",
+      "url": "https://www.unicef.org/documents/care-child-development"
+    },
+    {
       "id": "S14",
       "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
       "url": "https://www.healthychildren.org"
@@ -376,6 +391,11 @@
       "id": "S110",
       "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
       "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+    },
+    {
+      "id": "S122",
+      "nomi": "Bennett va hamk., Cochrane 2013: 6 oygacha chaqaloq massaji",
+      "url": "https://doi.org/10.1002/14651858.CD005038.pub3"
     }
   ],
   "meta": {

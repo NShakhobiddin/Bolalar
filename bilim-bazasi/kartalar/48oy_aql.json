@@ -365,6 +365,16 @@
         "S94"
       ],
       "dalil": "B"
+    },
+    {
+      "id": "f_uch_yosh",
+      "afsona": "3 yoshdan keyin o'rgatish kech",
+      "haqiqat": "3 yosh — chegara emas: miya qurilishi tug'ilishdan oldin boshlanib, kattalikda ham davom etadi, yangi bog'lanishlar umr bo'yi hosil bo'la oladi (Harvard). Dastlabki yillar esa eng faol davr va poydevor. Rivojlanishdan xavotir bo'lsa — kutmang, shifokor bilan gaplashing",
+      "manba": [
+        "S169",
+        "S01"
+      ],
+      "dalil": "B"
     }
   ],
   "metodlar": [
@@ -533,6 +543,11 @@
       "id": "S110",
       "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
       "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+    },
+    {
+      "id": "S169",
+      "nomi": "Harvard Center on the Developing Child: Brain Architecture",
+      "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
     }
   ],
   "meta": {

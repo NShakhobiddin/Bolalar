@@ -2014,5 +2014,53 @@
     "muallif": "Elizabeth Kirk va hamk.",
     "url": "https://doi.org/10.1111/j.1467-8624.2012.01874.x",
     "holat": "Hisobot 9-bo'limi bo'yicha (2026-12-22); PubMed annotatsiyasi o'qildi (PMID 23033858)"
+  },
+  {
+    "id": "S169",
+    "nomi": "Harvard Center on the Developing Child: Brain Architecture",
+    "daraja": "1",
+    "nima": "Miya qurilishi tug'ilishdan oldin boshlanib, kattalikda ham davom etadi; yangi bog'lanishlar umr bo'yi hosil bo'la oladi; dastlabki yillar eng faol davr va poydevor; moslashuvchanlik yosh o'tgan sari kamayadi",
+    "shart": "Mualliflik huquqi — havola, o'z so'zimiz",
+    "yosh": "0–18 yosh",
+    "qitalar": "Aql",
+    "muallif": "Harvard universiteti",
+    "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/",
+    "holat": "Hisobot 9-bo'limi bo'yicha (2026-12-22); sahifa to'liq o'qildi"
+  },
+  {
+    "id": "S170",
+    "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
+    "daraja": "2",
+    "nima": "64 bola, 3 yosh 4 oydan 6 yosh 3 oygacha: bolalar she'rlarini erta bilish keyingi 3 yildagi o'qish va yozish bilan bog'liq (kuzatuv, sabab isboti emas)",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "3–6 yosh",
+    "qitalar": "Aql",
+    "muallif": "Peter Bryant va hamk.",
+    "url": "https://doi.org/10.1017/s0305000900010485",
+    "holat": "Hisobot 9-bo'limi bo'yicha (2026-12-22); PubMed annotatsiyasi o'qildi (PMID 2760133)"
+  },
+  {
+    "id": "S171",
+    "nomi": "Sosa, JAMA Pediatr 2016: o'yinchoq turi va ota-ona bilan muloqot",
+    "daraja": "2",
+    "nima": "26 juftlik, 10–16 oylik: elektron o'yinchoq bilan o'ynaganda kattalar so'zi, navbatma-navbat muloqot va ota-ona javobi kitob yoki oddiy o'yinchoqdagidan kam",
+    "shart": "Ilmiy maqola — o'z so'zimiz bilan + havola",
+    "yosh": "10–16 oy",
+    "qitalar": "Aql, Muhit",
+    "muallif": "Anna V. Sosa (Shimoliy Arizona universiteti)",
+    "url": "https://doi.org/10.1001/jamapediatrics.2015.3753",
+    "holat": "Hisobot 9-bo'limi bo'yicha (2026-12-22); PubMed annotatsiyasi o'qildi (PMID 26720437)"
+  },
+  {
+    "id": "S172",
+    "nomi": "AAP 2019: Selecting Appropriate Toys for Young Children in the Digital Era (Healey, Mendelsohn)",
+    "daraja": "1",
+    "nima": "O'yinchoqning foydasi kattalar bilan birga, suhbat va xayolga boy o'yinda; raqamli «o'yinchoqlar» shunday foyda berishiga dalil yetishmaydi",
+    "shart": "AAP mualliflik huquqi — havola, o'z so'zimiz",
+    "yosh": "0–6 yosh",
+    "qitalar": "Aql, Muhit",
+    "muallif": "AAP",
+    "url": "https://doi.org/10.1542/peds.2018-3348",
+    "holat": "Hisobot 9-bo'limi bo'yicha (2026-12-22); PubMed annotatsiyasi o'qildi (PMID 30509931)"
   }
 ]

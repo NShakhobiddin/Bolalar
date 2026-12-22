@@ -147,6 +147,30 @@
   "f_obro": {
    "manba_maydon": "kutubxona/afsonalar.json: f_obro",
    "matn": "Даже совет известного врача оказался ошибочным. Сверяйте любой совет с доказательствами и официальными рекомендациями."
+  },
+  "f_uch_yosh": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_uch_yosh",
+   "matn": "Мозг развивается и после 3 лет. Но если что-то беспокоит, не ждите — поговорите с врачом.",
+   "rasm": "kubik"
+  },
+  "f_barmoq": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_barmoq",
+   "matn": "Что пальчиковые игры развивают речь, не доказано. Но играйте вместе ради песенки и радости.",
+   "rasm": "musiqa"
+  },
+  "f_imo": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_imo",
+   "matn": "В исследовании «язык жестов для малышей» не ускорил речь. Показывайте простые жесты, например «пока»."
+  },
+  "f_massaj": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_massaj",
+   "matn": "Не доказано, что массаж ускоряет развитие здорового малыша. Нежно гладьте его ради близости и спокойствия.",
+   "rasm": "yurak"
+  },
+  "f_elektron_oyinchoq": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_elektron_oyinchoq",
+   "matn": "В исследовании с электронными игрушками родители говорили меньше. Выбирайте книгу или простую игрушку.",
+   "rasm": "kubik"
   }
  }
 }
