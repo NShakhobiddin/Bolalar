@@ -30,6 +30,8 @@ Beshta asosiy rang bir xil yorugʻlikda: ustida Tun matn kontrasti 8,3:1.
 
 Svetofor: yashil #86C99A (doira), sariq #F2CB6B (uchburchak), qizil #EC8A88 (kvadrat). Doim shakl va soʻz bilan.
 
+Metod hukmi («Savol», mashhur metodlar) svetofor emas: rangsiz yorliq, belgi (tasdiq, undov, xoch) va soʻz bilan. Svetofor ranglari va shakllari faqat bolaning holati uchun.
+
 ## Tungi rejim
 
 Telegram mavzusiga ergashadi (`colorScheme`), Telegramdan tashqarida qurilma sozlamasiga. Tokenlar `dizayn/tokens.css` da `[data-mavzu='tun']` ostida; nomlar oʻzgarmaydi, faqat qiymat almashadi.

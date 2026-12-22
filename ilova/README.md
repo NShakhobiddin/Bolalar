@@ -60,6 +60,7 @@ Kontentda xato boʻlsa (manba maydoni yoʻq, raqam bazadagidan farq qiladi, soʻ
 | `src/qismlar/Kirish.tsx`, `BolaShakli.tsx` | Birinchi ochilish: salom, bola tugʻilgan sanasi |
 | `src/qismlar/Bugun.tsx` | Kunlik karta: uch varaq, surish, sariq tugma |
 | `src/qismlar/Savol.tsx` | Tashvishlar, qidiruv, svetofor javobi |
+| `src/qismlar/Metod.tsx` | «Savol»dagi mashhur metod javobi: hukm, bitta jumla, «Batafsil» |
 | `src/qismlar/Osish.tsx` | Oʻsish yoʻli, «Ha / Hali yoʻq» savollari, natija |
 | `src/qismlar/Profil.tsx`, `XatoXabari.tsx` | Sozlamalar, ogohlantirish, xato haqida xabar |
 | `src/qismlar/Varaqa.tsx`, `Tasdiq.tsx`, `oyna.ts` | Toʻliq ekranli oyna, tasdiq soʻrovi, «Orqaga» navbati |

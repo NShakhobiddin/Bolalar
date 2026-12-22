@@ -10,6 +10,7 @@
 // - sariq va qizil natijalar shifokorga yoʻnaltiradi;
 // - «Oʻyin» roʻyxati bazadagi mashgʻulotlardan va har oyga yetarli;
 // - kundalik odatlar bazadagi mashgʻulotga bogʻlangan va har oyga kamida bittadan;
+// - metodlar: bazadagi hukmi bor har metod uchun matn va (ruschada) tarjima bor;
 // - oʻlchamlar jadvali toʻliq (har hafta va oy, ikki jins), tartibli va manbali;
 // - har til uchun paketlar yigʻiladi.
 
@@ -17,10 +18,11 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { bazaniOqi, ILDIZ, json, kartaId, KONTENT, natijaManbalari, RANGLAR, SOHALAR } from './baza.mjs'
 import { raqamlar, sozlarSoni, yozuvXatolari } from './yozuv.mjs'
-import { olchamPaketi, oyinPaketi, savollarPaketi, tilTayyormi, TILLAR, yashirinMashgulotlar, yoshPaketi } from './yigish.mjs'
+import { hukmliMetodlar, olchamPaketi, oyinPaketi, savollarPaketi, tilTayyormi, TILLAR, yashirinMashgulotlar, yoshPaketi } from './yigish.mjs'
 
 const HOLATLAR = ['qoralama', 'mutaxassis_tekshiruvida', 'tasdiqlangan']
 const CHEGARA = { matn: 15, savol: 5, yorliq: 3, holat_matni: 4, javob: 15, band: 10 }
+const HUKMLAR = ['tavsiya_etiladi', 'ehtiyotkorlik', 'tavsiya_etilmaydi']
 /** «Oʻyin» ekranida har oylik bolaga kamida shuncha oʻyin boʻlsin. */
 const OYIN_KAMIDA = 5
 
@@ -150,6 +152,13 @@ export function kontentniTekshir() {
     if (!baza.manbalar.has(id)) xatolar.push(`olchamlar.json: «${id}» manbasi yoʻq`)
   }
 
+  // --- Metodlar: hukm bazada, qisqa javob kontentda ---
+  const metodlar = new Map(hukmliMetodlar().map((m) => [m.id, m]))
+  for (const [id, m] of metodlar) {
+    if (!HUKMLAR.includes(m.hukm)) xatolar.push(`metodlar.json: «${id}» hukmi «${m.hukm}» notoʻgʻri`)
+    for (const mid of m.manba) if (!baza.manbalar.has(mid)) xatolar.push(`metodlar.json: «${id}» → «${mid}» manbasi yoʻq`)
+  }
+
   const hisobot = {}
 
   for (const til of TILLAR) {
@@ -170,7 +179,7 @@ export function kontentniTekshir() {
         if (raqamlar(nom).join() !== raqamlar(y.nom.uz ?? '').join()) x(`yoshlar.json: ${y.oy}`, `raqam oʻzbekcha nomdan farq qiladi — «${nom}»`)
       }
     }
-    const sanoq = { konikma: 0, savol: 0, mashgulot: 0, afsona: 0, natija: 0, tashvish: 0, qoralama: 0, jami: 0 }
+    const sanoq = { konikma: 0, savol: 0, mashgulot: 0, afsona: 0, natija: 0, tashvish: 0, metod: 0, qoralama: 0, jami: 0 }
 
     const fayl = (...qism) => {
       const f = path.join(papka, ...qism)
@@ -381,6 +390,50 @@ export function kontentniTekshir() {
       }
     }
 
+    // --- Metodlar ---
+    const metodMatni = fayl('metodlar.json')
+    if (!metodMatni) x('metodlar.json', 'fayl yoʻq')
+    else {
+      const holat = holatTekshir('metodlar.json', metodMatni.holat)
+      const tarjima = til === 'uz' ? null : (fayl('baza', 'metodlar.json') ?? {})
+      const korilgan = { tartib: new Set(), yorliq: new Set() }
+      for (const id of Object.keys(metodMatni.yozuvlar ?? {})) if (!metodlar.has(id)) x('metodlar.json', `bazada hukmli metod emas: «${id}»`)
+      for (const id of Object.keys(tarjima ?? {})) if (!metodlar.has(id)) x('baza/metodlar.json', `bazada hukmli metod emas: «${id}»`)
+      for (const [id, m] of metodlar) {
+        const q = metodMatni.yozuvlar?.[id]
+        const joy = `metodlar: ${id}`
+        if (!q) {
+          x(joy, 'yoʻq')
+          continue
+        }
+        const kutilgan = `kutubxona/metodlar.json: ${id}`
+        if (q.manba_maydon !== kutilgan && !(q.manba_maydon?.startsWith(`${kutilgan}.`) && m[q.manba_maydon.slice(kutilgan.length + 1)])) {
+          x(joy, `manba_maydon «${q.manba_maydon}»`)
+        }
+        for (const kalit of ['tartib', 'yorliq']) {
+          if (korilgan[kalit].has(q[kalit])) x(joy, `${kalit} «${q[kalit]}» takrorlangan`)
+          korilgan[kalit].add(q[kalit])
+        }
+        if (!Number.isInteger(q.tartib)) x(joy, 'tartib butun son emas')
+        if (!Array.isArray(q.sinonimlar)) x(joy, 'sinonimlar roʻyxat emas')
+        const asl = JSON.stringify([m.nomi, m.goya, m.qadamlar, m.dalil_izoh, m.ehtiyot])
+        matnTekshir(`${joy}.yorliq`, q.yorliq, CHEGARA.yorliq, asl)
+        const uzunSoz = String(q.yorliq ?? '').split(/\s+/).find((s) => s.length > 12)
+        if (uzunSoz) x(joy, `yorliqdagi «${uzunSoz}» soʻzi 12 harfdan uzun, kartaga sigʻmaydi`)
+        matnTekshir(`${joy}.javob`, q.javob, CHEGARA.javob, asl)
+        if (tarjima) {
+          const r = tarjima[id] ?? {}
+          for (const kalit of ['nomi', 'goya', 'dalil_izoh', 'ehtiyot']) {
+            if (m[kalit] != null) matnTekshir(`baza/metodlar.json: ${id}.${kalit}`, r[kalit], Infinity, m[kalit])
+          }
+          if (r.qadamlar?.length !== m.qadamlar.length) x(`baza/metodlar.json: ${id}`, `qadamlar soni ${r.qadamlar?.length}, bazada ${m.qadamlar.length}`)
+          else r.qadamlar.forEach((s, i) => matnTekshir(`baza/metodlar.json: ${id}.qadamlar[${i}]`, s, Infinity, m.qadamlar[i]))
+        }
+        sanoq.metod++
+        if (holat === 'qoralama') sanoq.qoralama++
+      }
+    }
+
     // --- Oʻlchamlar: kartadagi jumla va izohlar ---
     const olchamMatni = fayl('olchamlar.json')
     if (!olchamMatni) x('olchamlar.json', 'fayl yoʻq')
@@ -448,7 +501,7 @@ export function kontentniTekshir() {
         x('paket', e.message)
       }
     }
-    sanoq.jami = sanoq.konikma + sanoq.savol + sanoq.mashgulot + sanoq.afsona + sanoq.natija + sanoq.tashvish
+    sanoq.jami = sanoq.konikma + sanoq.savol + sanoq.mashgulot + sanoq.afsona + sanoq.natija + sanoq.tashvish + sanoq.metod
     hisobot[til] = { tayyor, ...sanoq }
   }
 
@@ -461,7 +514,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   for (const [til, h] of Object.entries(hisobot)) {
     console.log(
       `${til}: ${h.tayyor ? 'toʻliq' : 'TOʻLIQ EMAS'} — koʻnikma ${h.konikma}, savol ${h.savol}, mashgʻulot ${h.mashgulot}, ` +
-        `afsona ${h.afsona}, natija ${h.natija}, tashvish ${h.tashvish}; qoralama ${h.qoralama}` +
+        `afsona ${h.afsona}, natija ${h.natija}, tashvish ${h.tashvish}, metod ${h.metod}; qoralama ${h.qoralama}` +
         (h.paketHajmiKB ? `; paketlar ${h.paketHajmiKB} KB` : ''),
     )
   }

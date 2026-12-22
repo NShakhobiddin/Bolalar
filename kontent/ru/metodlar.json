@@ -1,0 +1,276 @@
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "mt_doman": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_doman",
+   "tartib": 1,
+   "yorliq": "Доман",
+   "sinonimlar": [
+    "гленн доман",
+    "карточки домана",
+    "методика домана",
+    "паттернинг",
+    "чтение с пеленок",
+    "doman"
+   ],
+   "javob": "Похожие карточки и видео в исследовании не научили малышей читать. Лучше беседуйте и смотрите книжки."
+  },
+  "mt_montessori": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_montessori",
+   "tartib": 2,
+   "yorliq": "Монтессори",
+   "sinonimlar": [
+    "монтесори",
+    "игрушки монтессори",
+    "методика монтессори",
+    "montessori"
+   ],
+   "javob": "Давайте наливать воду, вытирать стол. Купить особые игрушки — ещё не программа."
+  },
+  "mt_zaitsev": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_zaitsev.dalil_izoh",
+   "tartib": 3,
+   "yorliq": "Кубики Зайцева",
+   "sinonimlar": [
+    "зайцев",
+    "методика зайцева",
+    "чтение по складам",
+    "раннее чтение",
+    "zaitsev"
+   ],
+   "javob": "Контролируемых исследований не нашлось. Читавшие с 5 и 7 лет сравнялись примерно к 10–11 годам."
+  },
+  "mt_nikitin": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_nikitin",
+   "tartib": 4,
+   "yorliq": "Игры Никитиных",
+   "sinonimlar": [
+    "никитин",
+    "кубики никитина",
+    "сложи узор",
+    "развивающие игры",
+    "nikitin"
+   ],
+   "javob": "Достаточно игры с узорами, сделанной дома. Обещание ускорить развитие не подтверждено."
+  },
+  "mt_ibuka": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_ibuka",
+   "tartib": 5,
+   "yorliq": "Ибука",
+   "sinonimlar": [
+    "масару ибука",
+    "после трех уже поздно",
+    "после 3 уже поздно",
+    "поздно развивать",
+    "ibuka"
+   ],
+   "javob": "Не поздно: мозг развивается и у взрослых. Если развитие ребёнка беспокоит, поговорите с врачом."
+  },
+  "mt_voskobovich": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_voskobovich",
+   "tartib": 6,
+   "yorliq": "Воскобович",
+   "sinonimlar": [
+    "игры воскобовича",
+    "геоконт",
+    "квадрат воскобовича",
+    "voskobovich"
+   ],
+   "javob": "Дорогой набор не нужен: достаточно палочек, верёвки или бумаги. Контролируемых исследований не нашлось."
+  },
+  "mt_manipulyativ": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_manipulyativ",
+   "tartib": 7,
+   "yorliq": "Кюизенер и Дьенеш",
+   "sinonimlar": [
+    "палочки кюизенера",
+    "блоки дьенеша",
+    "логические блоки",
+    "счетные палочки",
+    "цветные палочки",
+    "cuisenaire"
+   ],
+   "javob": "Важны не сами палочки, а разговор вместе с ребёнком. Подойдут и обычные счётные палочки."
+  },
+  "mt_waldorf": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_waldorf",
+   "tartib": 8,
+   "yorliq": "Вальдорф",
+   "sinonimlar": [
+    "вальдорфская школа",
+    "вальдорфский сад",
+    "штайнер",
+    "waldorf"
+   ],
+   "javob": "Берите сказки, песни и простые игрушки. А о прививках слушайте врача."
+  },
+  "mt_faol_tinglash": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_faol_tinglash",
+   "tartib": 9,
+   "yorliq": "Гиппенрейтер",
+   "sinonimlar": [
+    "юлия гиппенрейтер",
+    "активное слушание",
+    "я-сообщение",
+    "общаться с ребенком как",
+    "gippenreiter"
+   ],
+   "javob": "Слушайте ребёнка и называйте вслух его чувства. Научных проверок мало."
+  },
+  "mt_massaj": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_massaj",
+   "tartib": 10,
+   "yorliq": "Массаж",
+   "sinonimlar": [
+    "массаж малышу",
+    "массаж грудничку",
+    "поглаживание"
+   ],
+   "javob": "Только ради близости и спокойствия. Если массаж назначил врач, обсудите это с ним."
+  },
+  "mt_barmoq": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_barmoq.dalil_izoh",
+   "tartib": 11,
+   "yorliq": "Пальчиковые игры",
+   "sinonimlar": [
+    "пальчиковая гимнастика",
+    "мелкая моторика",
+    "игры для пальчиков"
+   ],
+   "javob": "Играйте ради рифмы и очерёдности. Доказательств, что они развивают речевой центр, не нашлось."
+  },
+  "mt_imo": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_imo",
+   "tartib": 12,
+   "yorliq": "Язык жестов",
+   "sinonimlar": [
+    "жесты для малышей",
+    "беби сайн",
+    "детские жесты",
+    "baby sign"
+   ],
+   "javob": "В исследовании речь не ускорил, курсы не нужны. Показывайте простые жесты вместе со словами."
+  },
+  "mt_musiqa": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_musiqa",
+   "tartib": 13,
+   "yorliq": "Занятия музыкой",
+   "sinonimlar": [
+    "музыкальные занятия",
+    "музыка для малышей",
+    "джимбори",
+    "gymboree",
+    "baby play"
+   ],
+   "javob": "Пойте и хлопайте вместе. Обещание, что ребёнок станет умнее, не подтверждено."
+  },
+  "mt_oyinchoq_aap": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_oyinchoq_aap",
+   "tartib": 14,
+   "yorliq": "Выбор игрушек",
+   "sinonimlar": [
+    "какие игрушки",
+    "игрушка",
+    "электронные игрушки",
+    "развивающие игрушки",
+    "aap"
+   ],
+   "javob": "Выбирайте простую игрушку и играйте вместе. Пользы цифровых игрушек пока не доказали."
+  },
+  "mt_ccd": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_ccd",
+   "tartib": 15,
+   "yorliq": "Программа ВОЗ",
+   "sinonimlar": [
+    "воз",
+    "юнисеф",
+    "ccd",
+    "who",
+    "unicef"
+   ],
+   "javob": "Играйте с простыми домашними предметами. Беседуйте за едой, купанием и одеванием."
+  },
+  "mt_3t": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_3t",
+   "tartib": 16,
+   "yorliq": "Метод 3T",
+   "sinonimlar": [
+    "30 миллионов слов",
+    "дана сасскинд",
+    "больше говорить",
+    "suskind"
+   ],
+   "javob": "Важно не число слов, а качество беседы: замечайте, говорите, давайте очередь."
+  },
+  "mt_kazdin": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_kazdin",
+   "tartib": 17,
+   "yorliq": "Метод Каздина",
+   "sinonimlar": [
+    "алан каздин",
+    "метод abc",
+    "поощрение",
+    "kazdin"
+   ],
+   "javob": "Хвалите хорошее поведение сразу, конкретно и тепло. Опирайтесь на поощрение, а не на наказание."
+  },
+  "mt_faber": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_faber",
+   "tartib": 18,
+   "yorliq": "Фабер и Мазлиш",
+   "sinonimlar": [
+    "фабер",
+    "мазлиш",
+    "как говорить чтобы дети слушали",
+    "faber"
+   ],
+   "javob": "Вместо приказа признайте чувства и дайте выбор. Саму книгу проверяли мало."
+  },
+  "mt_siegel": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_siegel",
+   "tartib": 19,
+   "yorliq": "Книга Сигела",
+   "sinonimlar": [
+    "дэниел сигел",
+    "воспитание с умом",
+    "тина брайсон",
+    "siegel"
+   ],
+   "javob": "Сначала успокойте ребёнка, потом беседуйте. Приёмы книги напрямую не проверяли."
+  },
+  "mt_yonaltirilgan_oyin": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_yonaltirilgan_oyin",
+   "tartib": 20,
+   "yorliq": "Обучение игрой",
+   "sinonimlar": [
+    "направляемая игра",
+    "учеба через игру",
+    "хирш-пасек"
+   ],
+   "javob": "Игрой управляет ребёнок. Вы помогаете вопросом и маленькой подсказкой."
+  },
+  "mt_erkin_oyin": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_erkin_oyin",
+   "tartib": 21,
+   "yorliq": "Свободная игра",
+   "sinonimlar": [
+    "питер грей",
+    "самостоятельная игра",
+    "игра без взрослых"
+   ],
+   "javob": "Каждый день оставляйте время для игры без плана. Если нет опасности, наблюдайте не вмешиваясь."
+  },
+  "mt_dagal_oyin": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_dagal_oyin",
+   "tartib": 22,
+   "yorliq": "Шумная возня",
+   "sinonimlar": [
+    "борьба",
+    "догонялки",
+    "возня с папой",
+    "roughhousing"
+   ],
+   "javob": "Играйте только на матрасе или ковре. Услышали «стоп» — сразу остановитесь."
+  }
+ }
+}

@@ -46,6 +46,7 @@ Rasm: `dizayn/ekranlar/2-savol.png`. Namuna: `dizayn/namuna-html/savol.html`.
 - Tashvish bosilganda javob kartasi: svetofor yorligʻi («Bu yoshda odatiy»), bitta jumla, ikki tugma: «Nima qilay?» va «Shifokorga qachon?».
 - Manba: `kartalar/kutubxona/muammolar.json` (`nomi`, `izoh`, `qachon_shifokorga`, `yosh`).
 - Tashvish yorliqlari onaning tilida yoziladi: bazada «Nutq kechikishi», ekranda «Gapirmaydi».
+- Mashhur metodlar (2026-12-22): ona «Doman» yoki «Zaysev» deb qidirsa, hukm va bitta jumla chiqadi. Roʻyxati «Hammasi» oxirida. Manba: `kartalar/kutubxona/metodlar.json` (`hukm`, `goya`, `qadamlar`, `dalil_izoh`, `ehtiyot`).
 
 ## 3. Oʻsish
 

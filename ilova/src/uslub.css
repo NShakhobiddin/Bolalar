@@ -1012,6 +1012,42 @@ img {
   line-height: 1.45;
 }
 
+/* Metod hukmi: svetoforga oʻxshamasin, shuning uchun rangsiz; belgi va soʻz bilan. */
+.hukm-qator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.hukm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 14px 4px 10px;
+  border: var(--kontur);
+  border-radius: 999px;
+  background: var(--qaymoq);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.hukm svg {
+  flex: none;
+}
+
+.hukm-yosh {
+  color: var(--kulrang);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.hukm-ehtiyot {
+  margin-top: 10px;
+}
+
 /* ---------- Oʻsish ---------- */
 
 .yol {

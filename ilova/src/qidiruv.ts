@@ -47,22 +47,32 @@ export function ruschaOzak(soz: string): string {
   return ozak
 }
 
+/** Qidiruvda topiladigan yozuv: tashvish yoki metod. */
+interface Qidiriladigan {
+  yorliq: string
+  nomi: string
+  sinonimlar: string[]
+  tartib: number
+}
+
 /**
- * Soʻrov soʻzlarining har biri yorliq, sinonim yoki bazadagi nomda uchrasa, tashvish topiladi.
- * Yorliqdagi moslik oldinda turadi.
+ * Soʻrov soʻzlarining har biri yorliq, sinonim yoki bazadagi nomda uchrasa, yozuv topiladi.
+ * Yorliqdagi moslik oldinda turadi. `sozBoshidan`: faqat soʻz boshidan solishtiriladi; metodlar
+ * uchun, chunki «очки» soʻrovi «карточки» orqali metodga emas, faqat tashvishga olib borsin.
  */
-export function qidir(tashvishlar: Tashvish[], sorov: string): Tashvish[] {
+export function qidir<T extends Qidiriladigan>(yozuvlar: T[], sorov: string, sozBoshidan = false): T[] {
   const sozlar = tenglashtir(sorov).split(' ').filter(Boolean).map(ruschaOzak)
   if (sozlar.length === 0) return []
-  const natija: { t: Tashvish; ball: number }[] = []
-  for (const t of tashvishlar) {
+  const bor = (matn: string, soz: string) => (sozBoshidan ? ` ${matn}`.includes(` ${soz}`) : matn.includes(soz))
+  const natija: { t: T; ball: number }[] = []
+  for (const t of yozuvlar) {
     const yorliq = tenglashtir(t.yorliq)
     const qolgan = tenglashtir([t.nomi, ...t.sinonimlar].join(' '))
     let ball = 0
     let hammasi = true
     for (const soz of sozlar) {
-      if (yorliq.includes(soz)) ball += 2
-      else if (qolgan.includes(soz)) ball += 1
+      if (bor(yorliq, soz)) ball += 2
+      else if (bor(qolgan, soz)) ball += 1
       else {
         hammasi = false
         break

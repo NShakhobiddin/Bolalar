@@ -129,10 +129,35 @@ export interface Tashvish {
   m: string[]
 }
 
+export type Hukm = 'tavsiya_etiladi' | 'ehtiyotkorlik' | 'tavsiya_etilmaydi'
+
+/** Mashhur metod yoki kitob: hukmi bazadan (kutubxona/metodlar.json), javobi qisqa kontentdan. */
+export interface Metod {
+  id: string
+  tartib: number
+  /** Metod mos keladigan yosh, oyda [dan, gacha]. */
+  yosh: [number, number]
+  soha: Soha
+  hukm: Hukm
+  yorliq: string
+  sinonimlar: string[]
+  javob: string
+  nomi: string
+  goya: string
+  qadamlar: string[]
+  dalil_izoh: string
+  ehtiyot?: string
+  /** Xulosa tayangan dalil kuchi (metodning yaxshiligi emas). */
+  dalil: 'A' | 'B' | 'C'
+  m: string[]
+}
+
 export interface SavolPaketi {
   til: Til
   holat: Holat
   yozuvlar: Tashvish[]
+  metodHolati: Holat
+  metodlar: Metod[]
   manbalar: Record<string, Manba>
 }
 

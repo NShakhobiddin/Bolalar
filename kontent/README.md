@@ -31,6 +31,7 @@ Tekshiruv: `node skriptlar/tekshir.mjs` (ilova yigʻilganda ham ishlaydi). U qam
 | `uz/afsonalar.json` | «Xavotir olmang» jumlasi | 38 |
 | `uz/natijalar.json` | «Oʻsish» natija matnlari | 31 |
 | `uz/savollar.json` | «Savol» tashvishlari | 48 |
+| `uz/metodlar.json` | «Savol»dagi mashhur metodlar: bazada `hukm` maydoni bor hammasi | 22 |
 | `ru/` | Xuddi shu tuzilma, rus tilida, va `ru/baza/`: «Batafsil» matnlari tarjimasi (pastda) | |
 | `namuna_*.json` | Birinchi namunalar (tarix uchun; ilova ishlatmaydi) | 3 |
 
@@ -149,6 +150,28 @@ Bazadagi har xil `svetofor.<rang>.harakat` matni uchun bitta yozuv. `manba_matn`
 - `nima_qilay`: 3 tagacha band, har biri bazadagi maydondan (`manba_maydon` bilan). Bazada maslahat boʻlmasa, boʻsh roʻyxat.
 - «Shifokorga qachon?» matni bu yerda yozilmaydi: bazadagi `qachon_shifokorga` toʻliq chiqadi.
 
+### Metodlar: `uz/metodlar.json`
+
+```json
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "mt_ibuka": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_ibuka",
+   "tartib": 5,
+   "yorliq": "Ibuka",
+   "sinonimlar": ["masaru ibuka", "3 yoshdan keyin kech", "ибука"],
+   "javob": "Kech emas: miya rivojlanishi kattalikda ham davom etadi. Rivojlanishidan xavotir boʻlsa, shifokor bilan gaplashing."
+  }
+ }
+}
+```
+
+- Hukm bu yerda yozilmaydi: bazadagi `hukm` dan olinadi. Bazada hukmi bor har metodning matni boʻlishi shart, hukmsizi qoʻshilmaydi.
+- `manba_maydon`: bitta maydondan olingan boʻlsa, `.maydon` bilan; bir nechta maydondan boʻlsa, faqat id.
+- `yorliq`: tashvishdagidek, 3 soʻzgacha, soʻz 12 harfdan uzun emas. `sinonimlar` da boshqa yozilishlari ham boʻlsin («zaytsev», «зайцев»): metod faqat soʻz boshidan qidiriladi.
+- `javob`: 15 soʻzgacha, bazadagi `goya`, `qadamlar`, `dalil_izoh` yoki `ehtiyot` dan. Metodni maqtash yoki yomonlash emas: nima maʼlum va nima qilish kerak.
+
 ## Rus tili
 
 `kontent/ru/` da oʻzbekchadagi barcha fayllar bor, ular oʻzbekcha qisqa matndan tarjima qilinadi (CDC ning inglizcha yoki ruscha rasmiy matnidan emas). Qoʻshimcha `ru/baza/`: bazadagi uzun matnlar faqat oʻzbekchada, shuning uchun «Batafsil» uchun tarjima alohida turadi.
@@ -159,6 +182,7 @@ Bazadagi har xil `svetofor.<rang>.harakat` matni uchun bitta yozuv. `manba_matn`
 | `ru/baza/mashgulotlar.json` | `nomi, maqsad, materiallar, qadamlar, xavfsizlik, osonroq, qiyinroq` |
 | `ru/baza/afsonalar.json` | `afsona, haqiqat` |
 | `ru/baza/muammolar.json` | `nomi, izoh, qachon_shifokorga` |
+| `ru/baza/metodlar.json` | `nomi, goya, qadamlar, dalil_izoh, ehtiyot`, faqat hukmi bor metodlar |
 | `ru/baza/manbalar.json` | `{ "S01": "…" }`: manba nomi (inglizcha sarlavha oʻzgarmaydi) |
 | `ru/baza/olchamlar.json` | `{ "oraliq": { "matn": "…" } }`: oʻlchamlar izohlari |
 

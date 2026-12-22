@@ -114,6 +114,14 @@ export function TasdiqBelgisi(p: Props) {
   )
 }
 
+export function EhtiyotBelgisi(p: Props) {
+  return (
+    <Chiziq {...p} qalin={2.6}>
+      <path d="M12 4.5 V13.5 M12 19 V19.1" />
+    </Chiziq>
+  )
+}
+
 export function QongiroqBelgisi(p: Props) {
   return (
     <Chiziq {...p}>

@@ -1,0 +1,300 @@
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "mt_doman": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_doman",
+   "tartib": 1,
+   "yorliq": "Doman",
+   "sinonimlar": [
+    "glenn doman",
+    "doman kartochkalari",
+    "kartochkalar",
+    "patterning",
+    "erta oʻqish",
+    "доман",
+    "карточки домана"
+   ],
+   "javob": "Shunga oʻxshash kartochka va videolar sinovda chaqaloqqa oʻqishni oʻrgatmagan. Oʻrniga suhbatlashing, kitob koʻring."
+  },
+  "mt_montessori": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_montessori",
+   "tartib": 2,
+   "yorliq": "Montessori",
+   "sinonimlar": [
+    "montesori",
+    "montessori oʻyinchoqlari",
+    "mariya montessori",
+    "монтессори"
+   ],
+   "javob": "Suv quyish, artish kabi ishlarni bering. Maxsus oʻyinchoq sotib olishning oʻzi dastur emas."
+  },
+  "mt_zaitsev": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_zaitsev.dalil_izoh",
+   "tartib": 3,
+   "yorliq": "Zaysev kubiklari",
+   "sinonimlar": [
+    "zaytsev",
+    "zaitsev",
+    "zaysev",
+    "sklad",
+    "erta oʻqish",
+    "кубики зайцева",
+    "зайцев"
+   ],
+   "javob": "Nazoratli tadqiqot topilmadi. Oʻqishni 5 va 7 yoshda boshlaganlar taxminan 10–11 yoshda tenglashgan."
+  },
+  "mt_nikitin": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_nikitin",
+   "tartib": 4,
+   "yorliq": "Nikitin oʻyinlari",
+   "sinonimlar": [
+    "nikitinlar",
+    "nikitin kubiklari",
+    "naqsh kubiklari",
+    "никитин",
+    "кубики никитина",
+    "сложи узор"
+   ],
+   "javob": "Uyda yasalgan naqsh oʻyini yetadi. Rivojlanishni tezlashtiradi degan vaʼda tasdiqlanmagan."
+  },
+  "mt_ibuka": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_ibuka",
+   "tartib": 5,
+   "yorliq": "Ibuka",
+   "sinonimlar": [
+    "masaru ibuka",
+    "3 yoshdan keyin kech",
+    "uch yoshdan keyin kech",
+    "ибука",
+    "после трех уже поздно"
+   ],
+   "javob": "Kech emas: miya rivojlanishi kattalikda ham davom etadi. Rivojlanishidan xavotir boʻlsa, shifokor bilan gaplashing."
+  },
+  "mt_voskobovich": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_voskobovich",
+   "tartib": 6,
+   "yorliq": "Voskobovich",
+   "sinonimlar": [
+    "geokont",
+    "kvadrat voskobovicha",
+    "воскобович",
+    "геоконт",
+    "игры воскобовича"
+   ],
+   "javob": "Qimmat toʻplam shart emas: choʻp, ip yoki qogʻoz yetadi. Nazoratli tadqiqot topilmadi."
+  },
+  "mt_manipulyativ": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_manipulyativ",
+   "tartib": 7,
+   "yorliq": "Kuizener va Dyenesh",
+   "sinonimlar": [
+    "kyuizener",
+    "kuizener choʻplari",
+    "dyenesh bloklari",
+    "dienes",
+    "cuisenaire",
+    "mantiqiy bloklar",
+    "sanoq choʻplari",
+    "rangli choʻplar",
+    "палочки кюизенера",
+    "блоки дьенеша"
+   ],
+   "javob": "Choʻpning oʻzi emas, birga gaplashish muhim. Oddiy sanoq choʻplari ham yetadi."
+  },
+  "mt_waldorf": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_waldorf",
+   "tartib": 8,
+   "yorliq": "Valdorf",
+   "sinonimlar": [
+    "waldorf",
+    "shtayner",
+    "steiner",
+    "valdorf bogʻchasi",
+    "вальдорф",
+    "штайнер"
+   ],
+   "javob": "Ertak, qoʻshiq va oddiy oʻyinchoqlarni oling. Emlash boʻyicha esa shifokorga tayaning."
+  },
+  "mt_faol_tinglash": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_faol_tinglash",
+   "tartib": 9,
+   "yorliq": "Gippenreyter",
+   "sinonimlar": [
+    "yuliya gippenreyter",
+    "gippenreiter",
+    "faol tinglash",
+    "men-xabar",
+    "гиппенрейтер",
+    "общаться с ребенком как"
+   ],
+   "javob": "Bolani tinglang, his-tuygʻusini ovoz chiqarib qaytaring. Ilmiy sinovlari kam."
+  },
+  "mt_massaj": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_massaj",
+   "tartib": 10,
+   "yorliq": "Massaj",
+   "sinonimlar": [
+    "chaqaloq massaji",
+    "uqalash",
+    "silash",
+    "массаж"
+   ],
+   "javob": "Faqat yaqinlik va tinchlantirish uchun. Shifokor tayinlagan boʻlsa, uning oʻzi bilan gaplashing."
+  },
+  "mt_barmoq": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_barmoq.dalil_izoh",
+   "tartib": 11,
+   "yorliq": "Barmoq oʻyinlari",
+   "sinonimlar": [
+    "barmoq gimnastikasi",
+    "mayda motorika",
+    "пальчиковые игры",
+    "мелкая моторика"
+   ],
+   "javob": "Qofiya va navbat oʻyini sifatida oʻynang. Nutq markazini oʻstirishiga dalil topilmadi."
+  },
+  "mt_imo": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_imo",
+   "tartib": 12,
+   "yorliq": "Imo tili",
+   "sinonimlar": [
+    "baby sign",
+    "chaqaloq imo tili",
+    "imo-ishora tili",
+    "язык жестов",
+    "жесты"
+   ],
+   "javob": "Sinovda nutqni tezlashtirmagan, maxsus kurs shart emas. Oddiy imolarni soʻz bilan birga koʻrsating."
+  },
+  "mt_musiqa": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_musiqa",
+   "tartib": 13,
+   "yorliq": "Musiqa darslari",
+   "sinonimlar": [
+    "gymboree",
+    "baby play",
+    "musiqa mashgʻuloti",
+    "музыкальные занятия",
+    "джимбори"
+   ],
+   "javob": "Birga kuylang va chapak chaling. Bolani aqlliroq qiladi degan vaʼda tasdiqlanmagan."
+  },
+  "mt_oyinchoq_aap": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_oyinchoq_aap",
+   "tartib": 14,
+   "yorliq": "Oʻyinchoq tanlash",
+   "sinonimlar": [
+    "qanday oʻyinchoq",
+    "oʻyinchoqlar",
+    "elektron oʻyinchoq",
+    "aap",
+    "какие игрушки",
+    "игрушки"
+   ],
+   "javob": "Oddiy oʻyinchoq tanlang va birga oʻynang. Raqamli oʻyinchoq foydasiga dalil yetishmaydi."
+  },
+  "mt_ccd": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_ccd",
+   "tartib": 15,
+   "yorliq": "JSST dasturi",
+   "sinonimlar": [
+    "ccd",
+    "who",
+    "unicef",
+    "yunisef",
+    "воз",
+    "юнисеф"
+   ],
+   "javob": "Uydagi oddiy buyumlar bilan oʻynang. Ovqat, yuvinish va kiyinish paytida gaplashing."
+  },
+  "mt_3t": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_3t",
+   "tartib": 16,
+   "yorliq": "3T usuli",
+   "sinonimlar": [
+    "dana suskind",
+    "30 million soʻz",
+    "koʻproq gapirish",
+    "30 миллионов слов",
+    "сасскинд"
+   ],
+   "javob": "Soʻz soni emas, suhbat sifati muhim: eʼtibor bering, gapiring, navbat bering."
+  },
+  "mt_kazdin": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_kazdin",
+   "tartib": 17,
+   "yorliq": "Kazdin usuli",
+   "sinonimlar": [
+    "alan kazdin",
+    "abc usuli",
+    "maqtov usuli",
+    "каздин"
+   ],
+   "javob": "Yaxshi xulqni darhol, aniq va iliq maqtang. Jazoga emas, ragʻbatga tayaning."
+  },
+  "mt_faber": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_faber",
+   "tartib": 18,
+   "yorliq": "Faber va Mazlish",
+   "sinonimlar": [
+    "faber",
+    "mazlish",
+    "фабер мазлиш",
+    "как говорить чтобы дети слушали"
+   ],
+   "javob": "Buyruq oʻrniga his-tuygʻusini tan oling, tanlov bering. Kitobning oʻzi kam sinalgan."
+  },
+  "mt_siegel": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_siegel",
+   "tartib": 19,
+   "yorliq": "Siegel kitobi",
+   "sinonimlar": [
+    "daniel siegel",
+    "zigel",
+    "whole brain",
+    "дэниел сигел",
+    "сигел"
+   ],
+   "javob": "Avval bolani tinchlantiring, keyin gaplashing. Kitob usullari toʻgʻridan-toʻgʻri sinalmagan."
+  },
+  "mt_yonaltirilgan_oyin": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_yonaltirilgan_oyin",
+   "tartib": 20,
+   "yorliq": "Oʻyin bilan oʻrganish",
+   "sinonimlar": [
+    "yoʻnaltirilgan oʻyin",
+    "hirsh-pasek",
+    "golinkoff",
+    "направляемая игра"
+   ],
+   "javob": "Oʻyinni bola boshqaradi. Siz savol va kichik ishora bilan yordam bering."
+  },
+  "mt_erkin_oyin": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_erkin_oyin",
+   "tartib": 21,
+   "yorliq": "Erkin oʻyin",
+   "sinonimlar": [
+    "peter gray",
+    "piter grey",
+    "mustaqil oʻyin",
+    "свободная игра",
+    "питер грей"
+   ],
+   "javob": "Har kuni rejasiz oʻyin vaqti qoldiring. Xavf boʻlmasa, aralashmasdan kuzating."
+  },
+  "mt_dagal_oyin": {
+   "manba_maydon": "kutubxona/metodlar.json: mt_dagal_oyin",
+   "tartib": 22,
+   "yorliq": "Quvnoq kurash",
+   "sinonimlar": [
+    "dagʻal oʻyin",
+    "polvon",
+    "quvlashmachoq",
+    "roughhousing",
+    "шумная возня",
+    "борьба"
+   ],
+   "javob": "Faqat matras yoki gilam ustida oʻynang. «Toʻxta» deyilsa, darhol toʻxtang."
+  }
+ }
+}

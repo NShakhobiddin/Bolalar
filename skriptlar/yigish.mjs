@@ -56,6 +56,7 @@ export function tilTayyormi(til) {
     ['afsonalar.json'],
     ['natijalar.json'],
     ['savollar.json'],
+    ['metodlar.json'],
     ['olchamlar.json'],
     ...yoshlar.map((oy) => ['konikmalar', `${oy}oy.json`]),
   ]
@@ -65,6 +66,7 @@ export function tilTayyormi(til) {
       ['baza', 'afsonalar.json'],
       ['baza', 'kartalar.json'],
       ['baza', 'muammolar.json'],
+      ['baza', 'metodlar.json'],
       ['baza', 'manbalar.json'],
       ['baza', 'olchamlar.json'],
     )
@@ -95,6 +97,8 @@ function bazaMatni(til, fayl, id, maydonlar, asl) {
 }
 
 const MASHGULOT_MAYDONLARI = ['nomi', 'maqsad', 'materiallar', 'qadamlar', 'xavfsizlik', 'osonroq', 'qiyinroq', 'izoh']
+
+const METOD_MAYDONLARI = ['nomi', 'goya', 'qadamlar', 'dalil_izoh', 'ehtiyot']
 
 /** Manba nomi: oʻzbekchada bazadagidek, boshqa tilda `kontent/<til>/baza/manbalar.json` dan. */
 function manbaNomi(til, id, mb) {
@@ -285,11 +289,18 @@ export function yoshPaketi(til, oy) {
   return bolinmas({ til, oy, sohalar, mashgulotlar, afsonalar, odatlar, manbalar, oldingi })
 }
 
-/** «Savol» ekrani: 48 tashvish. */
+/** «Savol»da chiqadigan metodlar: bazada hukmi borlar. Hukmsiz metod koʻrsatilmaydi. */
+export function hukmliMetodlar() {
+  return [...bazaniOqi().metodlar.values()].filter((m) => m.hukm)
+}
+
+/** «Savol» ekrani: 48 tashvish va hukmi bor mashhur metodlar. */
 export function savollarPaketi(til) {
   const baza = bazaniOqi()
   const qisqa = oqi(til, 'savollar.json')
   if (!qisqa) throw new Error(`kontent/${til}/savollar.json topilmadi`)
+  const qisqaMetod = oqi(til, 'metodlar.json')
+  if (!qisqaMetod) throw new Error(`kontent/${til}/metodlar.json topilmadi`)
   const manbalar = {}
   const yozuvlar = [...baza.muammolar.values()].map((p) => {
     const q = qisqa.yozuvlar[p.id]
@@ -325,7 +336,31 @@ export function savollarPaketi(til) {
     }
   })
   yozuvlar.sort((a, b) => a.tartib - b.tartib)
-  return bolinmas({ til, holat: qisqa.holat, yozuvlar, manbalar })
+
+  const metodlar = hukmliMetodlar().map((m) => {
+    const q = qisqaMetod.yozuvlar[m.id]
+    if (!q) throw new Error(`kontent/${til}/metodlar.json: «${m.id}» yoʻq`)
+    for (const id of m.manba) {
+      const mb = baza.manbalar.get(id)
+      if (!mb) throw new Error(`manbalar.json: «${id}» yoʻq`)
+      manbalar[id] = { nomi: manbaNomi(til, id, mb), ...(mb.url ? { url: mb.url } : {}) }
+    }
+    return {
+      id: m.id,
+      tartib: q.tartib,
+      yosh: m.yosh,
+      soha: m.qitalar[0],
+      hukm: m.hukm,
+      yorliq: q.yorliq,
+      sinonimlar: q.sinonimlar ?? [],
+      javob: q.javob,
+      ...bazaMatni(til, 'metodlar.json', m.id, METOD_MAYDONLARI, m),
+      dalil: m.dalil,
+      m: m.manba,
+    }
+  })
+  metodlar.sort((a, b) => a.tartib - b.tartib)
+  return bolinmas({ til, holat: qisqa.holat, yozuvlar, metodHolati: qisqaMetod.holat, metodlar, manbalar })
 }
 
 /**
