@@ -99,6 +99,16 @@ Tanlansa, tasdiq kerak: yangi token, shrift (Inter Tight) va konturning olib tas
 
 **Birlashgan variant (2026-12-23).** Egasi ikkalasini birlashtirishni soʻradi. Koʻrinish Nastarindan, imkoniyatlar Iliqdan: salomlashish va bola surati, yosh kunigacha, hayotining nechanchi kuni, keyingi oygacha chiziq, polaponli bosqich kartasi, toʻrt yoʻnalish, bugungi oʻyin. Uch varaq («Nima boʻlyapti», «Sinab koʻring», «Xavotir olmang») saqlandi. «Odatdagi vazn» kartasi bosh ekrandan olindi, u «Oʻsish»da bor.
 
+**Birlashgan asosida 5 prototip (2026-12-23).** Koʻrinish va matn bir xil, bosh ekran tuzilishi har xil: Hikoya, Kartalar, Mozaika, Yoʻl, Polapon. Tafsiloti: `dizayn/prototiplar/README.md`.
+
+| Prototip | Kuchli tomoni | Zaif tomoni |
+|---|---|---|
+| Hikoya | «Bitta ekran, bitta fikr» qoidasiga eng yaqin, rasm eng katta | Oʻyin va yosh kartalari pastda, aylantirish kerak |
+| Kartalar | Uch varaq ham bir qarashda koʻrinadi, ortiqcha matn yoʻq | Yosh va bosqich pastroqda |
+| Mozaika | Hammasi aylantirmasdan koʻrinadi | Eng zich ekran, 15 soʻz qoidasidan eng uzogʻi |
+| Yoʻl | Kun oʻyin kabi, polapon harakatlanadi | Koʻp rasm kerak, oʻyin mexanikasiga oʻxshab qolish xavfi |
+| Polapon | Brend qahramoni eng kuchli | Ona va bola rasmi deyarli yoʻq |
+
 ## 5. Nima tekshirilmagan
 
 - Onalar bilan sinov yoʻq. Tanlangan yoʻnalishni 5 ta onaga koʻrsatish yetarli boshlanish boʻladi.

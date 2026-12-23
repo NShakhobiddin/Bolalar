@@ -16,7 +16,8 @@ def rasmlar(k):
     svg(f'{x}-quchoq',400,470,quchoq(p,True,x)); svg(f'{x}-quchoq2',400,470,quchoq(p,False,x))
     svg(f'{x}-yuz',170,170,portret(p,x),'65 150 172 172')
     for i in (1,2,3): svg(f'{x}-burun-{i}',330,290,RM+ich(f'a_burun-{i}',0,0,330,pal,'#4A2A22','#4A2A22',pre=f'{x}b{i}'),'34 24 284 250')
-    svg(f'{x}-yurish',330,290,RM+ich('t_itar-3',0,0,330,pal,'#4A2A22','#4A2A22',pre=f'{x}y'),'138 98 194 171')
+    yu=ich('t_itar-3',0,0,330,pal,'#4A2A22','#4A2A22',pre=f'{x}y'); i0=yu.index('<ellipse cx="82"'); i1=yu.index('<ellipse cx="292"',i0); i1=yu.rindex('<g ',i0,yu.rindex('<g ',i0,i1))
+    svg(f'{x}-yurish',330,290,RM+yu[:i0]+yu[i1:],'132 96 200 176')   # chapdagi stolcha olib tashlandi, bola va arava qoladi
     svg(f'{x}-tik',220,214,tik(x)); svg(f'{x}-tuxum',220,214,tuxumda(x))
 def belgi(d,n=24,w=1.8,c='currentColor',f='none'): return f'<svg width="{n}" height="{n}" viewBox="0 0 24 24" fill="{f}" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none">{d}</svg>'
 UY='<path d="M4 10.500 12 4l8 6.500V19a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19z"></path><path d="M9.500 20.500V15a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5.500"></path>'
@@ -157,19 +158,22 @@ for(const f of ['uy','oyin','savol','osish']){r['r_'+f]=S.e===f?'$matn':'$siyoh'
 componentDidMount(){if(this.props.past){const g=()=>document.querySelectorAll('[data-uy]').forEach(x=>x.scrollTop=9999);g();setTimeout(g,400);}}
 componentDidUpdate(p,s){if(s&&s.e!==this.state.e&&typeof document!=='undefined')document.querySelectorAll('[data-scr]').forEach(x=>x.scrollTop=0);}
 }'''
-def qur(k,fayl,sarlavha,bosh,bir=False):
+def qur(k,fayl,sarlavha,bosh,bir=False,ekranlar={},js2='',css2='',kf=''):
     m=dict(M[k]); m['x']=m['pre'].lower(); m['bosh']=bosh; h=m['bg'].lstrip('#'); m['bg0']=f'rgba({int(h[:2],16)},{int(h[2:4],16)},{int(h[4:],16)},0)'
     m['past0'],m['past']=(('rgba(66,32,18,0)','rgba(66,32,18,.86)') if k=='i' else ('rgba(38,20,66,0)','rgba(38,20,66,.86)')); m['yolx']={'n':'#CDB4F4','t':'#5A4A78','i':'#EBCB7D'}[k]; m['tunmi']='true' if k=='t' else 'false'
     m.update(SAVOL=SAVOL.strip().replace(' — shifokorga\'','\u00a0—\u00a0shifokorga\''),KON=KON.strip(),QAD=QAD.strip())
     al=lambda t: re.sub(r'\$([A-Za-z_]\w*)',lambda g: m[g[1]] if g[1] in m else g[0],t)
     rasmlar(k)
-    tpl='<div class="ildiz">'+IF('eKirish',KIRISH,bosh=='kirish')+IF('eUy',BUGUN_B() if bir else BUGUN_I() if k=='i' else BUGUN_N(),bosh=='uy')+IF('eOyin',OYIN_B() if bir else OYIN)+IF('eQadam',QADAM)+IF('eSavol',SAVOL_E)+IF('eJavob',JAVOB)+IF('eOsish',OSISH)+IF('eSoha',SOHA)+IF('nav',NAV(),bosh=='uy')+'</div>'
-    tpl,js=al(tpl),al(JS); x=m['x']
+    E=dict(kirish=KIRISH,uy=BUGUN_B() if bir else BUGUN_I() if k=='i' else BUGUN_N(),oyin=OYIN_B() if bir else OYIN,qadam=QADAM,savol=SAVOL_E,javob=JAVOB,osish=OSISH,soha=SOHA); E.update(ekranlar)
+    tpl='<div class="ildiz">'+''.join(IF('e'+a.capitalize(),E[a],bosh==a) for a in ('kirish','uy','oyin','qadam','savol','javob','osish','soha'))+IF('nav',NAV(),bosh=='uy')+'</div>'
+    j=JS
+    if js2: a="for(const f of ['uy','oyin'"; assert a in j; j=j.replace(a,js2.strip()+'\n'+a)
+    tpl,js=al(tpl),al(j); x=m['x']
     # dinamik rasmlar: har biri harfma-harf yoʻl bilan
     tpl=re.sub(r'<img src="\{\{ s\.rasm \}\}"([^>]*)>',lambda g:''.join(IF(f's.r{i}',f'<img src="./img/{x}-burun-{i}.svg"{g[1]}>') for i in (1,2,3)),tpl)
     tpl=re.sub(r'<img src="\{\{ tRasm \}\}"([^>]*)>',lambda g:''.join(IF(f't{i}',f'<img src="./img/{x}-burun-{i}.svg"{g[1]}>') for i in (1,2,3)),tpl)
     js=re.sub(r"rasm:'[^']*'\+\(i\+1\)\+'\.svg'","r1:i===0,r2:i===1,r3:i===2",js); js=re.sub(r"tRasm:'[^']*'\+\(S\.q\+1\)\+'\.svg'","t1:S.q===0,t2:S.q===1,t3:S.q===2",js)
-    dc(fayl+'.dc.html',sarlavha,F,al(css),tpl,js,{'ekran':{'editor':None,'default':bosh}})
+    dc(fayl+'.dc.html',sarlavha,F,al(css+css2),tpl,js,{'ekran':{'editor':None,'default':bosh}},kf=kf)
 def n(f,a,s,**k): nusxa(f+'.dc.html',a,s,k,'')
 if __name__=='__main__':
     qur('n','Main','Nastarin','kirish'); qur('t','Nastarin-tun','Nastarin: tungi','uy'); qur('i','Iliq','Iliq','uy')
