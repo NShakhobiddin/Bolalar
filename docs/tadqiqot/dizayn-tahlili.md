@@ -97,6 +97,8 @@ Egasi besh yoʻnalishdan keyin oʻziga yoqqan uslubni koʻrsatdi: Pinterestdagi 
 
 Tanlansa, tasdiq kerak: yangi token, shrift (Inter Tight) va konturning olib tashlanishi. «Iliq»da qoʻshimcha: toʻrt yoʻnalish bosh ekranda koʻrinadi (hozirgi qoidaga zid), ekran 15 soʻzdan uzun, bosqich nomlari («Ilk qadamlar») yangi matn.
 
+**Birlashgan variant (2026-12-23).** Egasi ikkalasini birlashtirishni soʻradi. Koʻrinish Nastarindan, imkoniyatlar Iliqdan: salomlashish va bola surati, yosh kunigacha, hayotining nechanchi kuni, keyingi oygacha chiziq, polaponli bosqich kartasi, toʻrt yoʻnalish, bugungi oʻyin. Uch varaq («Nima boʻlyapti», «Sinab koʻring», «Xavotir olmang») saqlandi. «Odatdagi vazn» kartasi bosh ekrandan olindi, u «Oʻsish»da bor.
+
 ## 5. Nima tekshirilmagan
 
 - Onalar bilan sinov yoʻq. Tanlangan yoʻnalishni 5 ta onaga koʻrsatish yetarli boshlanish boʻladi.

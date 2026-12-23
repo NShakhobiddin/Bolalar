@@ -18,6 +18,7 @@ Egasi yuborgan namunalar (Pinterest va ChatGPT maketi) uslubida, 2026-12-23: htt
 |---|---|---|
 | Nastarin | Och kulrang fon, nastarin rang, bosh ekranda ona-bola rasmi va ikki karta | `rasmlar/6-nastarin.jpg` |
 | Iliq | Krem fon, sariq, bola kartasi, polapon, toʻrt yoʻnalish | `rasmlar/7-iliq.jpg` |
+| **Birlashgan** (egasi soʻradi) | Nastarin koʻrinishi, Iliq imkoniyatlari | `rasmlar/8-birlashgan.jpg` |
 
 Hammasida bitta bola (Ali, 15 oylik, oʻylab topilgan) va bazadagi bir xil matnlar: farq faqat dizayn va tuzilishda.
 
