@@ -1,6 +1,6 @@
 // node koz.mjs <chiqish.png> <olcham> fayl1 fayl2 ...  : yonma-yon rasm + tekshiruv
 import {chromium} from '/opt/node22/lib/node_modules/playwright/index.mjs'; import http from 'http'; import fs from 'fs'; import {execFileSync} from 'child_process'; import path from 'path';
-const J=path.dirname(new URL(import.meta.url).pathname)+'/chiqish/',R=J,K=J+'shrift/';fs.mkdirSync(K,{recursive:true});
+const J=path.dirname(new URL(import.meta.url).pathname)+'/'+(process.env.CHIQ||'chiqish')+'/',R=J,K=J+'shrift/';fs.mkdirSync(K,{recursive:true});
 const [,,out,sc,...F]=process.argv; const T={html:'text/html',js:'text/javascript',svg:'image/svg+xml',png:'image/png'};
 const srv=http.createServer((q,r)=>{const f=R+decodeURIComponent(q.url.split('?')[0].slice(1));if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[f.split('.').pop()]+';charset=utf-8'});r.end(fs.readFileSync(f))}).listen(0);
 const port=srv.address().port; const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:+sc});

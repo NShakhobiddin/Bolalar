@@ -1,6 +1,6 @@
 import re, json, os, sys
 JOY=os.path.dirname(os.path.abspath(__file__))
-PR=JOY+'/chiqish/'   # yasalgan sahifalar (gitga kirmaydi)
+PR=JOY+'/'+os.environ.get('CHIQ','chiqish')+'/'   # yasalgan sahifalar (gitga kirmaydi)
 os.makedirs(PR+'img',exist_ok=True)
 def uslub(css): return {m[1]:re.sub(r'\s*\n\s*',' ',m[2]).strip().rstrip(';') for m in re.finditer(r'\.([\w-]+)\s*\{([^}]*)\}',css)}
 def singdir(t,css):

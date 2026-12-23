@@ -12,6 +12,13 @@ Bosib koʻriladigan sahifa (egasining claude.ai hisobida, yopiq): https://claude
 | 4. Soʻzana | Bola yoshi soʻzana guli: har oy bitta gulbarg | `rasmlar/4-sozana.jpg` |
 | 5. Tovush | Qoʻli band ona uchun: matn oʻqib beriladi | `rasmlar/5-tovush.jpg` |
 
+Egasi yuborgan namunalar (Pinterest va ChatGPT maketi) uslubida, 2026-12-23: https://claude.ai/artifact/8UrfUdiK2BBwKvJ2hEVXQQ
+
+| Variant | Asosiy fikr | Rasm |
+|---|---|---|
+| Nastarin | Och kulrang fon, nastarin rang, bosh ekranda ona-bola rasmi va ikki karta | `rasmlar/6-nastarin.jpg` |
+| Iliq | Krem fon, sariq, bola kartasi, polapon, toʻrt yoʻnalish | `rasmlar/7-iliq.jpg` |
+
 Hammasida bitta bola (Ali, 15 oylik, oʻylab topilgan) va bazadagi bir xil matnlar: farq faqat dizayn va tuzilishda.
 
 ## Qayta yasash
@@ -22,6 +29,7 @@ Hammasida bitta bola (Ali, 15 oylik, oʻylab topilgan) va bazadagi bir xil matnl
 cd dizayn/prototiplar/manba && for f in kun_san p1_kun p2_javob p3_kitob p4_sozana p5_tovush sahifa; do python3 $f.py; done
 ```
 
+- Nastarin va Iliq: `python3 p6_uslub.py`, natija `manba/chiqish2/` ga tushadi. Rasmlar: `quchoq.py` (ona va bola), `jojo.py` (polapon). Tekshirish: `CHIQ=chiqish2 node koz.mjs …`.
 - `rasm.py`: `dizayn/oyinlar/` dagi har qanday rasmni qora kontursiz yangi uslubga oʻtkazadi. 533 rasmni qayta chizish shart emas.
 - `yasa.py`: umumiy quruvchi va bazadan olingan matnlar. `sahifa.py`: joylashuv.
 - `koz.mjs`: rasmga olish va tekshiruv (44px, kontrast, chetdan chiqish). Avval `cp support-mahalliy.js chiqish/support.js`. Bu fayl faqat mahalliy koʻrish uchun, sahifaga yuklanmaydi.

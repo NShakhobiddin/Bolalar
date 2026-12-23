@@ -86,6 +86,17 @@ Tanlangandan keyin kerak boʻladigan qarorlar:
 - 2-yoʻnalishdagi «Vazni nechchi?» yangi imkoniyat: 41-qarorda bolaning oʻz oʻlchovini yozish kiritilmagan. Bahosiz, svetoforsiz koʻrsatilgan, qoʻshish uchun alohida qaror kerak.
 - Yangi shrift, ranglar va tungi rejim `dizayn/tokens.css` da qaytadan belgilanadi.
 
+## 4a. Egasi yuborgan namunalar (2026-12-23)
+
+Egasi besh yoʻnalishdan keyin oʻziga yoqqan uslubni koʻrsatdi: Pinterestdagi «Baby Tracker» (och kulrang fon, bitta nastarin rang, oq yumaloq kartalar, suzuvchi menyu, iliq ona-bola rasmi) va ChatGPT maketi (krem fon, bola kartasi, polapon, toʻrt yoʻnalish, bugungi mashgʻulot). Shu asosda ikki variant chizildi: **Nastarin** va **Iliq** (`dizayn/prototiplar/`).
+
+- Olindi: uslub va joylashuv. Rasmlar oʻzimizniki, namunadan koʻchirilmagan.
+- Olinmadi: ovqat, uyqu, taglik hisobi va foizli grafiklar, «Kundalik» bandi (kundalik yoʻq degan qaror). Namunadagi ustunlar bizda yosh bosqichlari: balandligi oʻlcham emas.
+- Menyu oʻzgarmadi: Bugun, Oʻyin, Savol, Oʻsish.
+- Nastarin ustidagi oq yozuv oʻqilmaydi, shuning uchun u yerda toʻq yozuv.
+
+Tanlansa, tasdiq kerak: yangi token, shrift (Inter Tight) va konturning olib tashlanishi. «Iliq»da qoʻshimcha: toʻrt yoʻnalish bosh ekranda koʻrinadi (hozirgi qoidaga zid), ekran 15 soʻzdan uzun, bosqich nomlari («Ilk qadamlar») yangi matn.
+
 ## 5. Nima tekshirilmagan
 
 - Onalar bilan sinov yoʻq. Tanlangan yoʻnalishni 5 ta onaga koʻrsatish yetarli boshlanish boʻladi.
