@@ -56,14 +56,22 @@ export function BolaShakli({ boshlangich, tugmaMatni, saqla, children }: Props) 
     [yil, oy],
   )
   const oylar = useMemo(() => oyNomlari(til).map((matn, i) => ({ qiymat: i + 1, matn })), [til])
-  const yillar = useMemo(() => {
-    const soni = Math.ceil(ENG_KATTA_OY / 12) + 1
-    return Array.from({ length: soni }, (_, i) => bugun.y - soni + 1 + i).map((y) => ({ qiymat: y, matn: String(y) }))
-  }, [bugun.y])
+  // Saqlangan bola 6 yoshdan oshgan boʻlsa, uning yili ham gʻildirakda turadi.
+  const birinchiYil = Math.min(bugun.y - Math.ceil(ENG_KATTA_OY / 12), boshi.y)
+  const yillar = useMemo(
+    () =>
+      Array.from({ length: bugun.y - birinchiYil + 1 }, (_, i) => birinchiYil + i).map((y) => ({
+        qiymat: y,
+        matn: String(y),
+      })),
+    [bugun.y, birinchiYil],
+  )
 
   // 31-kun tanlangan boʻlsa va oy qisqaroq boʻlsa, oyning oxirgi kuni olinadi.
   const sana = { y: yil, m: oy, d: Math.min(kun, kunlar.length) }
-  const sabab = tugilganSanaXatosi(sana, bugun)
+  const xato = tugilganSanaXatosi(sana, bugun)
+  // Ilovada oʻsib 6 yoshdan oshgan bola: sanasi oʻzgarmasa, ismini tuzatish mumkin.
+  const sabab = xato === 'katta' && sanaMatni(sana) === boshlangich?.tugilgan ? null : xato
 
   function yubor(e: FormEvent) {
     e.preventDefault()

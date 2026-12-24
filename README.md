@@ -1,6 +1,6 @@
 # Polaponim
 
-Onalar uchun bola rivojlanishi boʻyicha Telegram Mini App loyihasi (0–8 yosh).
+Onalar uchun bola rivojlanishi boʻyicha Telegram Mini App loyihasi (0–6 yosh).
 
 Sayt: https://nshakhobiddin.github.io/Bolalar/ (qoralama, matnlarni mutaxassis hali tekshirmagan).
 
@@ -12,7 +12,7 @@ Claude Code bilan boshlash: `BOSHLASH.md`.
 |---|---|
 | `CLAUDE.md` | Claude Code har sessiyada oʻqiydigan qoidalar |
 | `docs/` | Texnik topshiriq, konsepsiya, dizayn qoidalari, qarorlar, ochiq savollar |
-| `bilim-bazasi/` | 80 karta, kutubxonalar, sxema, dalillar sharhi (qoralama) |
+| `bilim-bazasi/` | 80 karta (0–8 yosh; ilova 0–6 yoshni qamraydi), kutubxonalar, sxema, dalillar sharhi (qoralama) |
 | `kontent/` | Ilova uchun qisqa matn formati va namunalar |
 | `dizayn/` | Tokenlar, SVG belgilar, ekran rasmlari, namuna HTML |
 | `ilova/` | Ilova kodi: Vite + React + TypeScript. Ishga tushirish: `ilova/README.md` |

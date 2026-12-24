@@ -1,6 +1,6 @@
 # Polaponim
 
-Onalar uchun bola rivojlanishi boʻyicha Telegram Mini App (0–8 yosh). Dalilga asoslangan bilim bazasi tayyor, dizayn yoʻnalishi tanlangan. Kod `ilova/` papkasida, 1-bosqich: «Bugun» ekrani. Texnik topshiriq: `docs/texnik-topshiriq.md`. Bu papka claude.ai dagi ishdan koʻchirilgan.
+Onalar uchun bola rivojlanishi boʻyicha Telegram Mini App (0–6 yosh: 6 yoshga toʻlguncha, asosiy urgʻu 0–3 yosh; egasi, 2026-12-24). Dalilga asoslangan bilim bazasi tayyor, dizayn yoʻnalishi tanlangan. Kod `ilova/` papkasida, 1-bosqich: «Bugun» ekrani. Texnik topshiriq: `docs/texnik-topshiriq.md`. Bu papka claude.ai dagi ishdan koʻchirilgan.
 
 Egasi: Shakhobiddin. U bilan oʻzbekcha, qisqa va aniq gaplash. Tez iteratsiya qiladi: variant koʻrsat, bir soʻzli tasdiq kut.
 
@@ -48,7 +48,7 @@ Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 
 ## Papkalar
 
-- `bilim-bazasi/`: 80 karta (16 yosh x 5 soha), kutubxonalar, sxema, dalillar sharhi. Oʻqish uchun; oʻzgartirish kerak boʻlsa avval soʻra.
+- `bilim-bazasi/`: 80 karta (16 yosh x 5 soha, 0–8 yosh), kutubxonalar, sxema, dalillar sharhi. Ilova 0–6 yoshni qamraydi, 72–96 oylik 15 karta oʻchirilmaydi: keyin ochilishi mumkin. Oʻqish uchun; oʻzgartirish kerak boʻlsa avval soʻra.
 - `kontent/`: ilova uchun qisqa matnlar formati va uchta namuna. Qolganini yaratish kerak: `kontent/README.md`.
 - `dizayn/`: tokenlar, SVG belgilar, ekran rasmlari, namuna HTML, rad etilgan variantlar rasmlari.
 - `docs/`: konsepsiya, dizayn qoidalari, qarorlar tarixi, ochiq savollar.

@@ -10,7 +10,7 @@ Talablar raqamlangan (F1, B2, S3 …): ish, test va qabul shu raqamlarga tayanad
 
 ## 1. Maqsad
 
-Polaponim (avvalgi ish nomi: Polapon Olami): 0–8 yoshli bola onalari uchun Telegram Mini App va bot. Ona uch savolga tez javob oladi:
+Polaponim (avvalgi ish nomi: Polapon Olami): 0–6 yoshli bola onalari uchun Telegram Mini App va bot. Ona uch savolga tez javob oladi:
 
 | Savol | Ekran |
 |---|---|
@@ -62,7 +62,7 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 
 - **F1.** Til: birinchi ochilishda soʻraladi («Tilni tanlang / Выберите язык», ikki teng tugma; egasi, 2026-12-10). Sabab: oʻzbekzabon ona Telegramni ruscha yoki inglizcha ishlatishi mumkin. Tanlovgacha va eski profillarda: Telegram tili `ru` boʻlsa rus, aks holda oʻzbek. Profilda almashtiriladi. Bot ham Telegram tilidan boshlaydi, `/til` bilan almashtiriladi.
 - **F2.** Ogohlantirish ekrani, bir marta, «Tushundim» tugmasi bilan: ilova shifokor oʻrnini bosmaydi; matnlar mutaxassis tekshiruvida; tashvish boʻlsa shifokorga murojaat qiling. Matni yuridik koʻrikdan oʻtadi (12-boʻlim).
-- **F3.** Bola: ism (ixtiyoriy, 30 belgigacha) va tugʻilgan sana. Sana kelajakda boʻlmaydi; bola 107 oydan katta boʻlmaydi (ilova 8 yoshgacha). Sana uch gʻildirakda (kun, oy, yil) barmoq bilan aylantirib tanlanadi; yangi bola uchun bugundan boshlanadi, ostida yosh yoki xato darhol chiqadi (egasi, 2026-12-10). Gʻildirak ochiq turganda Telegramning pastga surib yopishi oʻchiriladi (`disableVerticalSwipes`, Bot API 7.7+).
+- **F3.** Bola: ism (ixtiyoriy, 30 belgigacha) va tugʻilgan sana. Sana kelajakda boʻlmaydi; bola 6 yoshga toʻlmagan boʻladi (71 oygacha; egasi, 2026-12-24). Ilovada oʻsib 6 yoshdan oshgan bola chiqarib yuborilmaydi: unga 72–96 oylik kontent chiqadi, sanasi oʻzgarmasa ismini tuzatish mumkin. Sana uch gʻildirakda (kun, oy, yil) barmoq bilan aylantirib tanlanadi; yangi bola uchun bugundan boshlanadi, ostida yosh yoki xato darhol chiqadi (egasi, 2026-12-10). Gʻildirak ochiq turganda Telegramning pastga surib yopishi oʻchiriladi (`disableVerticalSwipes`, Bot API 7.7+).
 - **F4.** Profil oynasi bola chipini bosganda ochiladi (menyu bandlari oʻzgarmaydi). Ichida: ism, sana, til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
 - **F5.** «Maʼlumotlarimni oʻchirish»: profil va javoblar oʻchadi, chat bot roʻyxatidan chiqariladi.
 
@@ -70,7 +70,7 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 
 - **Y1.** Bugungi sana Toshkent vaqti (UTC+5) bilan olinadi.
 - **Y2.** Yosh oyda: toʻliq oylar soni. Tugʻilgan kun shu oyda boʻlmasa (masalan 31-sana), oyning oxirgi kuni olinadi.
-- **Y3.** Yosh nuqtasi: `kontent/yoshlar.json` dagi 16 nuqtadan bola yoshidan kichik yoki teng eng kattasi. 96–107 oy: 96 nuqtasi.
+- **Y3.** Yosh nuqtasi: `kontent/yoshlar.json` dagi 16 nuqtadan bola yoshidan kichik yoki teng eng kattasi. 72, 84 va 96 nuqtalari faqat ilovada oʻsib 6 yoshdan oshgan bolaga; «Oʻsish» yoʻli boshqalarda 60 oyda (5 yosh) tugaydi.
 - **Y4.** Chipda haqiqiy yosh: 1 yoshgacha «N oy», 1–3 yosh «N yosh M oy», 3 yoshdan «N yosh». Ism boʻlsa oldida: «Asal · 2 yosh».
 - **Y5.** Yangi nuqtaga oʻtganda «Bugun» va «Oʻsish» yangi nuqta kontentiga oʻtadi; «Oʻsish»da yangi bosqich belgisi chiqadi.
 

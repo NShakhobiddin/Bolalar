@@ -4,6 +4,8 @@ BotFather ga qoʻyiladigan matn va rasmlar. Uzunliklar Telegram chegarasidan tek
 
 Matnlar ilovadagi ogohlantirishlar bilan bir xil maʼnoda: shifokor oʻrnini bosmaydi, mutaxassislar hali tekshirmoqda (`kontent/uz/interfeys.json`: `kirish.ogoh1`, `kirish.ogoh2`, `profil.haqida_matn`). Ruscha matnni rusiyzabon mutaxassis tekshiradi.
 
+Yosh 0–8 dan 0–6 ga oʻzgardi (egasi, 2026-12-24): qisqa tavsif va tavsif BotFather da qayta qoʻyiladi.
+
 ## Nom
 
 `Polaponim`
@@ -15,13 +17,13 @@ Profil sahifasida va bot havolasi ulashilganda chiqadi.
 **uz** (96):
 
 ```
-0–8 yoshli bola rivoji: har kuni bitta karta va bitta oʻyin. Onalar uchun, oʻzbek va rus tilida.
+0–6 yoshli bola rivoji: har kuni bitta karta va bitta oʻyin. Onalar uchun, oʻzbek va rus tilida.
 ```
 
 **ru** (97):
 
 ```
-Развитие ребёнка 0–8 лет: каждый день одна карточка и одна игра. Для мам, на узбекском и русском.
+Развитие ребёнка 0–6 лет: каждый день одна карточка и одна игра. Для мам, на узбекском и русском.
 ```
 
 ## Tavsif (Description, /setdescription, 512 belgigacha)
@@ -31,7 +33,7 @@ Bot bilan boʻsh chatda, «Bu bot nima qila oladi?» ostida chiqadi.
 **uz** (491):
 
 ```
-Polaponim — 0–8 yoshli bola rivoji boʻyicha onalar uchun kunlik yordamchi.
+Polaponim — 0–6 yoshli bola rivoji boʻyicha onalar uchun kunlik yordamchi.
 
 Har kuni bolangiz yoshiga mos:
 — bitta karta: bugun nima boʻlyapti, nima sinab koʻrish mumkin;
@@ -47,7 +49,7 @@ Matnlar dalilga asoslangan bilim bazasidan olingan, mutaxassislar hali tekshirmo
 **ru** (488):
 
 ```
-Polaponim — ежедневный помощник для мам о развитии ребёнка от 0 до 8 лет.
+Polaponim — ежедневный помощник для мам о развитии ребёнка от 0 до 6 лет.
 
 Каждый день по возрасту вашего ребёнка:
 — одна карточка: что сейчас происходит и что можно попробовать;

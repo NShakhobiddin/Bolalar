@@ -13,7 +13,7 @@ Ikki til: [Oʻzbekcha](#ozbekcha) · [Русский](#русский)
 **Polaponim: maxfiylik siyosati**
 Kuchga kirgan sana: ____ (yurist tasdiqlagach)
 
-Polaponim — 0–8 yoshli bola rivojlanishi boʻyicha kunlik maslahat beradigan Telegram ilovasi va bot.
+Polaponim — 0–6 yoshli bola rivojlanishi boʻyicha kunlik maslahat beradigan Telegram ilovasi va bot.
 Biz imkon qadar kam maʼlumot olamiz va bola haqidagi maʼlumotni oʻz serverimizga yubormaymiz.
 
 ### 1. Siz kiritadigan maʼlumot va u qayerda turadi
@@ -86,7 +86,7 @@ Savol uchun: ilovadagi «Xato haqida xabar» yoki ____ (aloqa manzili — egasi 
 **Polaponim: политика конфиденциальности**
 Дата вступления в силу: ____ (после проверки юристом)
 
-Polaponim — приложение и бот в Telegram с ежедневными советами о развитии ребёнка от 0 до 8 лет.
+Polaponim — приложение и бот в Telegram с ежедневными советами о развитии ребёнка от 0 до 6 лет.
 Мы собираем как можно меньше данных и не отправляем данные о ребёнке на свой сервер.
 
 ### 1. Что вы вводите и где это хранится

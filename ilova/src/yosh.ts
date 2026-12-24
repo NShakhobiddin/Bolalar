@@ -12,8 +12,11 @@ export interface Sana {
 const TOSHKENT_SILJISHI_MS = 5 * 60 * 60 * 1000
 const KUN_MS = 24 * 60 * 60 * 1000
 
-/** Ilova 8 yoshgacha: 107 oydan katta bola qabul qilinmaydi (F3). */
-export const ENG_KATTA_OY = 107
+/**
+ * Ilova 0–6 yosh uchun (47-qaror): yangi bola 6 yoshga toʻlmagan boʻlishi kerak (F3).
+ * Ilovada oʻsib 6 yoshdan oshgan bola chiqarib yuborilmaydi, 72–96 oylik kontent bazada bor.
+ */
+export const ENG_KATTA_OY = 71
 
 /** Y1: bugungi sana Toshkent vaqti (UTC+5) bilan. */
 export function bugunToshkent(hozir: Date = new Date()): Sana {
@@ -72,7 +75,7 @@ export function yoshNuqtasi(oylar: number, nuqtalar: readonly number[]): number 
 
 export type SanaXatosi = 'sana' | 'kelajak' | 'katta'
 
-/** F3: sana mavjud, kelajakda emas va bola 107 oydan katta emas. */
+/** F3: sana mavjud, kelajakda emas va bola 6 yoshga toʻlmagan. */
 export function tugilganSanaXatosi(s: Sana, bugun: Sana): SanaXatosi | null {
   if (!sanaBormi(s)) return 'sana'
   if (otganKunlar(s, bugun) < 0) return 'kelajak'

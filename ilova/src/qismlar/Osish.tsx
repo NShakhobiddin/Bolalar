@@ -24,7 +24,7 @@ import { POLAPON, QAHRAMONLAR, TUXUM } from '../rasmlar'
 import { saqlash } from '../saqlash'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
-import { bugunToshkent, olchamHaftasi, sanaMatni } from '../yosh'
+import { bugunToshkent, ENG_KATTA_OY, olchamHaftasi, sanaMatni } from '../yosh'
 import { KonikmaBatafsil } from './Batafsil'
 import { HolatBelgisi } from './Holat'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
@@ -86,11 +86,14 @@ function nuqtaJoyi(i: number): { x: number; y: number } {
 function Yol({ hozirgi, tanlangan, tanla }: { hozirgi: number; tanlangan: number; tanla(oy: number): void }) {
   const { t, til } = useTil()
   const lenta = useRef<HTMLDivElement>(null)
-  const eni = CHET * 2 + (YOSHLAR.length - 1) * QADAM
+  // Yoʻl 5 yosh bosqichida tugaydi; 6 yoshdan oshgan bolada oʻz bosqichigacha (47-qaror).
+  const oxirgi = Math.max(ENG_KATTA_OY, hozirgi)
+  const yoshlar = useMemo(() => YOSHLAR.filter((y) => y.oy <= oxirgi), [oxirgi])
+  const eni = CHET * 2 + (yoshlar.length - 1) * QADAM
 
   const chiziq = useMemo(() => {
     let d = ''
-    YOSHLAR.forEach((_, i) => {
+    yoshlar.forEach((_, i) => {
       const { x, y } = nuqtaJoyi(i)
       if (i === 0) d = `M${x} ${y}`
       else {
@@ -99,15 +102,15 @@ function Yol({ hozirgi, tanlangan, tanla }: { hozirgi: number; tanlangan: number
       }
     })
     return d
-  }, [])
+  }, [yoshlar])
 
   // Hozirgi bosqich ochilganda oʻrtada turadi.
   useLayoutEffect(() => {
     const el = lenta.current
     if (!el) return
-    const i = Math.max(0, YOSHLAR.findIndex((y) => y.oy === hozirgi))
+    const i = Math.max(0, yoshlar.findIndex((y) => y.oy === hozirgi))
     el.scrollLeft = nuqtaJoyi(i).x - el.clientWidth / 2
-  }, [hozirgi])
+  }, [hozirgi, yoshlar])
 
   return (
     <div className="yol" ref={lenta} role="group" aria-label={t('osish.yol')}>
@@ -115,7 +118,7 @@ function Yol({ hozirgi, tanlangan, tanla }: { hozirgi: number; tanlangan: number
         <svg className="yol-chiziq" width={eni} height={BOYI} aria-hidden="true" focusable="false">
           <path d={chiziq} />
         </svg>
-        {YOSHLAR.map((y, i) => {
+        {yoshlar.map((y, i) => {
           const { x, y: tepa } = nuqtaJoyi(i)
           const hozir = y.oy === hozirgi
           const tur = hozir ? 'hozir' : y.oy < hozirgi ? 'otgan' : 'oldinda'

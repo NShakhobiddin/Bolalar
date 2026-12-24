@@ -229,7 +229,7 @@ def main():
 
     sarlavha = f(size=13, bold=True, color=TUN)
     qator('Polaponim: mashhur metodlar hukmini tekshirish', f(size=18, bold=True, color=TUN), 34)
-    qator('Polaponim — 0–8 yoshli bolalar onalari uchun Telegram ilova. Ona «Savol» boʻlimida metod nomini yozsa, unga hukm, bitta jumla va maslahat chiqadi. '
+    qator('Polaponim — 0–6 yoshli bolalar onalari uchun Telegram ilova. Ona «Savol» boʻlimida metod nomini yozsa, unga hukm, bitta jumla va maslahat chiqadi. '
           'Bu matnlarni sunʼiy intellekt yordamida tadqiqotlar asosida tayyorladik. Hali birorta mutaxassis tekshirmagan, ilovada esa «qoralama» deb turibdi.')
     q += 1
     qator('Sizdan nima kerak', sarlavha, 22)

@@ -2,7 +2,7 @@
 
 ## Kim uchun
 
-Asosiy auditoriya: 20–35 yoshli onalar. Oʻqishga vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Ilova sodda, chiroyli va koʻzni charchatmaydigan boʻlishi kerak.
+Asosiy auditoriya: 20–35 yoshli onalar. Bola yoshi: 0–6 (6 yoshga toʻlguncha), asosiy urgʻu 0–3 yosh (egasi, 2026-12-24). Oʻqishga vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Ilova sodda, chiroyli va koʻzni charchatmaydigan boʻlishi kerak.
 
 ## Ona ilovani nima uchun ochadi
 

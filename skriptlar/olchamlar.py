@@ -36,7 +36,8 @@ SAHIFALAR = [
 ]
 
 JINSLAR = {'qiz': 'girls', 'ogil': 'boys'}
-# Ilova 107 oygacha ishlaydi (ilova/src/yosh.ts: ENG_KATTA_OY).
+# Jadval 107 oygacha: ilovada oʻsib 6 yoshdan oshgan bolalar uchun ham kerak.
+# Yangi bola chegarasi alohida, 71 oy (ilova/src/yosh.ts: ENG_KATTA_OY).
 ENG_KATTA_OY = 107
 # Bosh aylanasi 2 yoshgacha kuzatiladi (manbalar.json: S163, S164); JSST jadvali 5 yoshgacha bor.
 BOSH_OXIRGI_OY = 24
