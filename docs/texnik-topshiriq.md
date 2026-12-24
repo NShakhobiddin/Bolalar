@@ -285,7 +285,7 @@ Jadval `tgcloud.jsonc` da: `"kunlik-eslatma": { "task": "eslatma", "cron": "0 4 
 
 Admin: `/admin` buyrugʻini birinchi yuborgan foydalanuvchi admin boʻladi (kv da saqlanadi). Egasi botni ochgach darhol shuni yuboradi. `/url <manzil>` Mini App manzilini saqlaydi (eslatma tugmasi va menyu tugmasi uchun): kod bu manzilni platformadan ololmaydi.
 
-Sinov: `ilova/sinov/` (soxta `sdk` bilan, `npm run sinov:server`); GitHub Actions: `.github/workflows/joylash.yml` (har push da tekshiruv; `TGCLOUD_TOKEN` boʻlsa asosiy tarmoqdan joylash).
+Sinov: `ilova/sinov/` (bot soxta `sdk` bilan, ilova qoidalari haqiqiy kontent bilan, `npm run sinov:server`); GitHub Actions: `.github/workflows/joylash.yml` (har push da tekshiruv; `TGCLOUD_TOKEN` boʻlsa asosiy tarmoqdan joylash).
 
 ### 7.4 Telegram integratsiyasi (rasmiy hujjatdan tekshirildi, Bot API 10.1)
 
@@ -346,7 +346,7 @@ Batafsil: `ilova/README.md`, «Joylash».
 
 ## 9. Test va qabul
 
-- Unit testlar: yosh hisoblash (oy oxiri, kabisa yil), kunlik karta tanlash (B1), svetofor qoidasi (O5, O6), qidiruvda harflarni tenglashtirish (S5).
+- Unit testlar (`npm run sinov:server`, har push da): yosh hisoblash (oy oxiri, kabisa yil), kunlik karta tanlash (B1), oʻyin navbati, svetofor qoidasi (O4–O6): `ilova/sinov/qoidalar.test.mjs`; qidiruv (S5): `ilova/sinov/qidiruv.test.mjs`.
 - Kontent tekshiruvi (6.3) har commit da ishlaydi.
 - Ekranlar 360, 390 va 430px da rasmga olinadi va dizayn bilan solishtiriladi.
 - Telegram ichida: iOS, Android, Desktop; yorugʻ va qorongʻi mavzu.

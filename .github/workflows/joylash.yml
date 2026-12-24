@@ -34,7 +34,7 @@ jobs:
       - run: npm ci
       - name: Kontent tekshiruvi
         run: node ../skriptlar/tekshir.mjs
-      - name: Bot sinovlari
+      - name: Bot va ilova qoidalari sinovlari
         run: npm run sinov:server
       - name: Yigʻish
         run: npm run build

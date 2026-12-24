@@ -31,7 +31,7 @@ Telefonda koʻrish: kompyuter va telefon bitta Wi-Fi da boʻlsa, `npm run dev` c
 | `npm run preview` | Yigʻilgan `dist/` ni koʻrsatish |
 | `npm run tekshir` | Faqat TypeScript tekshiruvi |
 | `node ../skriptlar/tekshir.mjs` | Faqat kontent tekshiruvi (qamrov, soʻz soni, raqamlar, manba maydonlari) |
-| `npm run sinov:server` | Bot sinovlari (soxta SDK bilan, internetsiz) va «Savol» qidiruvi sinovi |
+| `npm run sinov:server` | Bot sinovlari (soxta SDK bilan, internetsiz), ilova qoidalari (yosh, kunlik karta, «Oʻsish» natijasi) va «Savol» qidiruvi |
 | `npm run deploy` | Yigʻish va Telegramga joylash (`tgcloud push`) |
 | `npm run migrate` | Baza jadvalini yangilash (`tgcloud migrate`) |
 
