@@ -16,7 +16,8 @@ export function PastkiMenyu({ faol, tanla }: { faol: Bolim; tanla(b: Bolim): voi
   const { t } = useTil()
   return (
     <nav className="menyu" aria-label={t('menyu.nom')}>
-      {BANDLAR.map(({ id, Belgi }) => (
+      <div className="menyu-ich">
+        {BANDLAR.map(({ id, Belgi }) => (
         <button
           key={id}
           type="button"
@@ -27,7 +28,8 @@ export function PastkiMenyu({ faol, tanla }: { faol: Bolim; tanla(b: Bolim): voi
           <Belgi />
           <span>{t(`menyu.${id}`)}</span>
         </button>
-      ))}
+        ))}
+      </div>
     </nav>
   )
 }

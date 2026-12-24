@@ -1,6 +1,7 @@
 """Oʻyin rasmlari asosi: ranglar (dizayn/tokens.json dan), sahna, animatsiya, boʻgʻinlar hisobi.
 
-Har rasm bitta SVG fayl: 330x290 maydon, 2,5px Siyoh kontur, tekis rang. Harakat CSS
+Har rasm bitta SVG fayl: 330x290 maydon, tekis rang. Bu yerda kontur 2,5px Siyoh bilan
+chiziladi, yozishdan oldin uslub.py uni har rangning oʻz soyasiga almashtiradi. Harakat CSS
 keyframes bilan beriladi; har elementning inline `transform`/`opacity` qiymati kalit poza
 hisoblanadi: <style> olib tashlansa (animatsiyani kamaytirish rejimi) aynan shu poza qoladi.
 """
@@ -13,18 +14,23 @@ from pathlib import Path
 ILDIZ = Path(__file__).resolve().parents[2]
 _T = json.loads((ILDIZ / 'dizayn' / 'tokens.json').read_text(encoding='utf-8'))
 
-SIYOH = _T['doimiy']['siyoh']
-OQ = _T['rang']['oq']
-KULRANG = _T['rang']['kulrang']
-KULRANG_OCH = _T['tungi_mavzu']['rang']['kulrang']
-QUYOSH = _T['rang']['quyosh']
-QUYOSH_OCH = _T['rang']['quyosh_och']
-ANOR = _T['rang']['anor']
-PUSHTI = _T['rang']['pushti']
-TERI = _T['rasm']['teri']
-TANA, AQL, QALB, JAMIYAT, MUHIT = (_T['soha'][k]['asosiy'] for k in ('tana', 'aql', 'qalb', 'jamiyat', 'muhit'))
-TANA_FON, AQL_FON, QALB_FON, JAMIYAT_FON, MUHIT_FON = (_T['soha'][k]['fon'] for k in ('tana', 'aql', 'qalb', 'jamiyat', 'muhit'))
-TOPCHA, KUBIK, YURAKCHA, EGIZAK, UYCHA = (_T['soha'][k]['qahramon'] for k in ('tana', 'aql', 'qalb', 'jamiyat', 'muhit'))
+_R = _T['rasm']
+SIYOH = _R['siyoh']
+SOCH = _R['soch']
+BELGI = _R['belgi']         # ovoz, nota, yoʻnalish, uyqu: ishora chiziqlari
+OQ = _R['oq']
+KULRANG = _R['kulrang']
+KULRANG_OCH = _R['kulrang_och']
+QUYOSH = _R['quyosh']
+QUYOSH_OCH = _R['quyosh_och']
+ANOR = _R['anor']
+PUSHTI = _R['pushti']
+TERI = _R['teri']
+ONA_LIBOSI = _R['ona_libosi']
+BOLA_LIBOSI = _R['bola_libosi']
+TANA, AQL, QALB, JAMIYAT, MUHIT = (_R[k]['asosiy'] for k in ('tana', 'aql', 'qalb', 'jamiyat', 'muhit'))
+TANA_FON, AQL_FON, QALB_FON, JAMIYAT_FON, MUHIT_FON = (_R[k]['fon'] for k in ('tana', 'aql', 'qalb', 'jamiyat', 'muhit'))
+TOPCHA, KUBIK, YURAKCHA, EGIZAK, UYCHA = (_R[k]['qahramon'] for k in ('tana', 'aql', 'qalb', 'jamiyat', 'muhit'))
 
 ENI, BOYI, YER = 330, 290, 262
 KONTUR = 2.5
@@ -282,7 +288,7 @@ def ovoz(x, y, yon=1, style='', k=1.0, burchak=0):
     """Ovoz chiziqlari (matnsiz gap): uchta yoy. yon: +1 oʻngga, -1 chapga."""
     d = ''.join(
         f'<path d="M{yon * r * 0.2:.1f} {-r} Q{yon * r * 1.1:.1f} 0 {yon * r * 0.2:.1f} {r}" '
-        f'fill="none" stroke="{SIYOH}" stroke-width="{2.4 / k:.2f}" stroke-linecap="round"/>'
+        f'fill="none" stroke="{BELGI}" stroke-width="{2.4 / k:.2f}" stroke-linecap="round"/>'
         for r in (5, 9.5, 14))
     return f'<g transform="translate({n(float(x))} {n(float(y))}) rotate({burchak}) scale({k})"><g {style}>{d}</g></g>'
 
@@ -291,12 +297,12 @@ def nota(x, y, k=1.0, style='', rang=EGIZAK, juft=False):
     """Musiqa notasi (qoʻshiq, alla)."""
     sw = 2 / k
     if juft:
-        ich = (f'<path d="M-5 6 V-9 L8 -12 V3" fill="none" stroke="{SIYOH}" stroke-width="{sw + 0.6:.2f}" stroke-linejoin="round" stroke-linecap="round"/>'
-               f'<ellipse cx="-8.5" cy="6.5" rx="4.6" ry="3.6" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate(-18 -8.5 6.5)"/>'
-               f'<ellipse cx="4.5" cy="3.5" rx="4.6" ry="3.6" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate(-18 4.5 3.5)"/>')
+        ich = (f'<path d="M-5 6 V-9 L8 -12 V3" fill="none" stroke="{BELGI}" stroke-width="{sw + 0.6:.2f}" stroke-linejoin="round" stroke-linecap="round"/>'
+               f'<ellipse cx="-8.5" cy="6.5" rx="4.6" ry="3.6" fill="{rang}" stroke="{BELGI}" stroke-width="{sw:.2f}" transform="rotate(-18 -8.5 6.5)"/>'
+               f'<ellipse cx="4.5" cy="3.5" rx="4.6" ry="3.6" fill="{rang}" stroke="{BELGI}" stroke-width="{sw:.2f}" transform="rotate(-18 4.5 3.5)"/>')
     else:
-        ich = (f'<path d="M3 6 V-11 Q8 -9 9 -3" fill="none" stroke="{SIYOH}" stroke-width="{sw + 0.6:.2f}" stroke-linejoin="round" stroke-linecap="round"/>'
-               f'<ellipse cx="-0.5" cy="6.5" rx="4.8" ry="3.8" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate(-18 -0.5 6.5)"/>')
+        ich = (f'<path d="M3 6 V-11 Q8 -9 9 -3" fill="none" stroke="{BELGI}" stroke-width="{sw + 0.6:.2f}" stroke-linejoin="round" stroke-linecap="round"/>'
+               f'<ellipse cx="-0.5" cy="6.5" rx="4.8" ry="3.8" fill="{rang}" stroke="{BELGI}" stroke-width="{sw:.2f}" transform="rotate(-18 -0.5 6.5)"/>')
     return f'<g transform="translate({x} {y}) scale({k})"><g {style}>{ich}</g></g>'
 
 
@@ -308,7 +314,7 @@ def yurak(x, y, k=1.0, style='', rang=YURAKCHA):
 
 def uyqu(x, y, k=1.0, style=''):
     """Uyqu belgisi: «z» shaklidagi chiziq (harf emas, shakl)."""
-    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-5 -5 H5 L-5 5 H5" fill="none" stroke="{SIYOH}" '
+    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-5 -5 H5 L-5 5 H5" fill="none" stroke="{BELGI}" '
             f'stroke-width="{2.4 / k:.2f}" stroke-linecap="round" stroke-linejoin="round" {style}/></g>')
 
 
@@ -327,7 +333,7 @@ def nuqtali(x1, y1, x2, y2, strelka='ikki', style=''):
         uchlar += uch_(x2, y2, 1)
     if strelka == 'ikki':
         uchlar += uch_(x1, y1, -1)
-    return (f'<g {style}><g opacity="0.45" stroke="{SIYOH}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+    return (f'<g {style}><g opacity="0.45" stroke="{BELGI}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">'
             f'<path d="M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}" stroke-dasharray="2 7"/><path d="{uchlar}"/></g></g>')
 
 
@@ -346,7 +352,7 @@ def kutish(sahna, x, y, a, b, kalit=False):
     nat = ''
     for i in range(3):
         st = sahna.korin((a + d * i, b), kalit=kalit)
-        nat += f'<circle cx="{x + i * 11}" cy="{y}" r="3.4" fill="{SIYOH}" opacity="0.55" {st}/>'
+        nat += f'<circle cx="{x + i * 11}" cy="{y}" r="3.4" fill="{BELGI}" opacity="0.55" {st}/>'
     return nat
 
 

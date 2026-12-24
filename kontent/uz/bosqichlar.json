@@ -1,0 +1,18 @@
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "0": { "nomi": "Ilk tanishuv", "manba_maydon": "0oy_jamiyat.normal_holat[0]" },
+  "2": { "nomi": "Ilk tabassum", "manba_maydon": "2oy_jamiyat.normal_holat[1]" },
+  "4": { "nomi": "Ilk gʻu-gʻu", "manba_maydon": "4oy_aql.normal_holat[0]" },
+  "6": { "nomi": "Ilk kulgi", "manba_maydon": "6oy_qalb.normal_holat[1]" },
+  "9": { "nomi": "Tayanchsiz oʻtirish", "manba_maydon": "9oy_tana.normal_holat[3]" },
+  "12": { "nomi": "Oyoqqa turish", "manba_maydon": "12oy_tana.normal_holat[0]" },
+  "15": { "nomi": "Ilk qadamlar", "manba_maydon": "15oy_tana.normal_holat[0]" },
+  "18": { "nomi": "Kichik yordamchi", "manba_maydon": "18oy_aql.normal_holat[2]" },
+  "24": { "nomi": "Yugurish davri", "manba_maydon": "24oy_tana.normal_holat[1]" },
+  "30": { "nomi": "Menga qara!", "manba_maydon": "30oy_qalb.normal_holat[0]" },
+  "36": { "nomi": "Savollar davri", "manba_maydon": "36oy_aql.normal_holat[1]" },
+  "48": { "nomi": "Rolli oʻyinlar", "manba_maydon": "48oy_jamiyat.normal_holat[0]" },
+  "60": { "nomi": "Kichik hikoyachi", "manba_maydon": "60oy_aql.normal_holat[0]" }
+ }
+}

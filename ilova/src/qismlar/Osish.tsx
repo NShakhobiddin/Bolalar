@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import {
   olchamPaketiniYukla,
   SAVOL_SOHALARI,
@@ -20,20 +20,25 @@ import {
   type OsishJavoblari,
   type OsishSavoli,
 } from '../osish-qoida'
-import { POLAPON, QAHRAMONLAR, TUXUM } from '../rasmlar'
+import { POLAPON, TUXUM } from '../rasmlar'
 import { saqlash } from '../saqlash'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { bugunToshkent, ENG_KATTA_OY, olchamHaftasi, sanaMatni } from '../yosh'
-import { KonikmaBatafsil } from './Batafsil'
-import { HolatBelgisi } from './Holat'
+import { Bolak, KonikmaBatafsil } from './Batafsil'
+import { ChapStrelka, OdamBelgisi } from './Belgilar'
+import { KattaHolat } from './Holat'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
+import { KattaRasm } from './KattaRasm'
 import { Olchamlar } from './Olchamlar'
 
-/** «Oʻsish» ekrani: yosh bosqichlari yoʻli va hozirgi bosqichda «Ha / Hali yoʻq» savollari (TZ 5.5). */
+/**
+ * «Oʻsish» ekrani (TZ 5.5): yosh bosqichlari ustunlari, hozirgi bosqichda bittadan
+ * «Ha / Hali yoʻq» savollari va shu yoshdagi oʻlchamlar.
+ */
 export function Osish() {
   const { til, t } = useTil()
-  const { profil, nuqta, oylar, kun } = useIlova()
+  const { nuqta, oylar, kun, ismYosh, profilniOch } = useIlova()
   const [korilayotgan, setKorilayotgan] = useState(nuqta)
   const { qiymat, xato, qayta } = useYuklash(
     () => Promise.all([yoshPaketiniYukla(til, korilayotgan), olchamPaketiniYukla(til)]),
@@ -44,112 +49,122 @@ export function Osish() {
 
   useEffect(() => setKorilayotgan(nuqta), [nuqta])
 
+  const olchamlar = olcham && (
+    <Olchamlar
+      paket={olcham}
+      oy={hozirgimi ? oylar : korilayotgan}
+      hafta={hozirgimi ? olchamHaftasi(oylar, kun) : null}
+    />
+  )
+
   return (
     <main className="sahifa osish">
-      <header className="sahifa-tepa">
-        <h1 className="sarlavha">
-          {profil.ism ? t('osish.sarlavha_ism', { ism: profil.ism }) : t('osish.sarlavha')}
-        </h1>
+      <header className="kapsula-tepa">
+        <h1 className="kapsula-nom">{ismYosh}</h1>
+        <button type="button" className="doira-tugma" onClick={() => profilniOch()} aria-label={t('yosh.profil')}>
+          <OdamBelgisi />
+        </button>
       </header>
 
       <Yol hozirgi={nuqta} tanlangan={korilayotgan} tanla={setKorilayotgan} />
 
       {xato && <YuklashXatosi qayta={qayta} />}
       {!xato && !paket && <Yuklanmoqda />}
-      {olcham && (
-        <Olchamlar
-          paket={olcham}
-          oy={hozirgimi ? oylar : korilayotgan}
-          hafta={hozirgimi ? olchamHaftasi(oylar, kun) : null}
-        />
+      {paket && hozirgimi && (
+        <Tekshiruv key={`${til}/${nuqta}`} paket={paket}>
+          {olchamlar}
+        </Tekshiruv>
       )}
-      {paket && hozirgimi && <Tekshiruv key={`${til}/${nuqta}`} paket={paket} />}
       {paket && !hozirgimi && (
-        <Korish paket={paket} otgan={korilayotgan < nuqta} qaytish={() => setKorilayotgan(nuqta)} />
+        <>
+          <Korish paket={paket} otgan={korilayotgan < nuqta} qaytish={() => setKorilayotgan(nuqta)} />
+          {olchamlar}
+        </>
       )}
     </main>
   )
 }
 
-/* ---------- Yoʻl ---------- */
+/* ---------- Bosqichlar: har yosh bitta ustun, polapon hozirgisida turadi ---------- */
 
-const QADAM = 92
-const CHET = 70
-const BOYI = 178
-const ORTA = 88
-const TEBRANISH = 22
-
-function nuqtaJoyi(i: number): { x: number; y: number } {
-  return { x: CHET + i * QADAM, y: ORTA + (i % 2 === 0 ? TEBRANISH : -TEBRANISH) }
-}
+/** Ustun balandligi, px: birinchi yoshdan oxirgisigacha bir tekis oʻsadi. */
+const ENG_PAST = 60
+const ENG_BALAND = 152
 
 function Yol({ hozirgi, tanlangan, tanla }: { hozirgi: number; tanlangan: number; tanla(oy: number): void }) {
   const { t, til } = useTil()
   const lenta = useRef<HTMLDivElement>(null)
-  // Yoʻl 5 yosh bosqichida tugaydi; 6 yoshdan oshgan bolada oʻz bosqichigacha (47-qaror).
+  // Ustunlar 5 yoshda tugaydi; 6 yoshdan oshgan bolada oʻz bosqichigacha (47-qaror).
   const oxirgi = Math.max(ENG_KATTA_OY, hozirgi)
   const yoshlar = useMemo(() => YOSHLAR.filter((y) => y.oy <= oxirgi), [oxirgi])
-  const eni = CHET * 2 + (yoshlar.length - 1) * QADAM
-
-  const chiziq = useMemo(() => {
-    let d = ''
-    yoshlar.forEach((_, i) => {
-      const { x, y } = nuqtaJoyi(i)
-      if (i === 0) d = `M${x} ${y}`
-      else {
-        const oldingi = nuqtaJoyi(i - 1)
-        d += ` C${oldingi.x + QADAM / 2} ${oldingi.y} ${x - QADAM / 2} ${y} ${x} ${y}`
-      }
-    })
-    return d
-  }, [yoshlar])
 
   // Hozirgi bosqich ochilganda oʻrtada turadi.
   useLayoutEffect(() => {
     const el = lenta.current
-    if (!el) return
-    const i = Math.max(0, yoshlar.findIndex((y) => y.oy === hozirgi))
-    el.scrollLeft = nuqtaJoyi(i).x - el.clientWidth / 2
+    const ustun = el?.querySelector<HTMLElement>('.ustun-hozir')
+    if (el && ustun) el.scrollLeft = ustun.offsetLeft + ustun.offsetWidth / 2 - el.clientWidth / 2
   }, [hozirgi, yoshlar])
 
   return (
-    <div className="yol" ref={lenta} role="group" aria-label={t('osish.yol')}>
-      <div className="yol-ich" style={{ width: eni, height: BOYI }}>
-        <svg className="yol-chiziq" width={eni} height={BOYI} aria-hidden="true" focusable="false">
-          <path d={chiziq} />
-        </svg>
+    <section className="yol" aria-label={t('osish.yol')}>
+      <h2 className="kichik-nom">{t('osish.yol')}</h2>
+      <div className="ustunlar" ref={lenta}>
         {yoshlar.map((y, i) => {
-          const { x, y: tepa } = nuqtaJoyi(i)
           const hozir = y.oy === hozirgi
           const tur = hozir ? 'hozir' : y.oy < hozirgi ? 'otgan' : 'oldinda'
+          const [son, birlik] = y.oy === 0 ? ['0', ''] : yoshNomi(y.oy, til).split(' ')
           return (
             <button
               key={y.oy}
               type="button"
-              className={`yol-nuqta yol-${tur}`}
-              style={{ left: x, top: tepa }}
+              className={`ustun ustun-${tur}`}
+              style={{ '--boyi': `${Math.round(ENG_PAST + ((ENG_BALAND - ENG_PAST) * i) / (yoshlar.length - 1))}px` } as CSSProperties}
               aria-pressed={y.oy === tanlangan}
-              aria-label={`${yoshNomi(y.oy, til)}. ${t(`osish.${tur === 'hozir' ? 'hozir' : tur}`)}`}
+              aria-label={`${yoshNomi(y.oy, til)}. ${t(`osish.${tur}`)}`}
               onClick={() => {
                 telegram.titra('tanlov')
                 tanla(y.oy)
               }}
             >
-              <span className="yol-doira">
-                <img src={y.oy === 0 && !hozir ? TUXUM : POLAPON} alt="" />
+              {(hozir || y.oy === 0) && <img src={hozir ? POLAPON : TUXUM} alt="" />}
+              <span className="ustun-tana">
+                <span className="ustun-son">{son}</span>
+                <span className="ustun-birlik">{birlik}</span>
               </span>
-              <span className="yol-nom">{y.oy === 0 && !hozir ? t('osish.tuxum') : yoshNomi(y.oy, til)}</span>
             </button>
           )
         })}
       </div>
-    </div>
+    </section>
   )
 }
 
 /* ---------- Hozirgi bosqich: savollar va natija ---------- */
 
-function Tekshiruv({ paket }: { paket: YoshPaketi }) {
+/** Navbatdagi bitta savol: shu yosh koʻnikmasi, oldingi yosh koʻnikmasi yoki xavotirli belgilar. */
+type Band = { id: string; qism: 'joriy' | 'oldingi'; savol: OsishSavoli } | { id: 'belgi'; qism: 'belgi' }
+
+function bandlar(paket: YoshPaketi, javoblar: OsishJavoblari): Band[] {
+  const band = (qism: 'joriy' | 'oldingi') => (savol: OsishSavoli) => ({ id: `${qism}.${savol.kalit}`, qism, savol })
+  return [
+    ...joriySavollar(paket).map(band('joriy')),
+    ...oldingiSavollar(paket, javoblar).map(band('oldingi')),
+    { id: 'belgi', qism: 'belgi' },
+  ]
+}
+
+function bandJavobi(b: Band, javoblar: OsishJavoblari): Javob | null | undefined {
+  return b.qism === 'belgi' ? javoblar.belgi : javoblar[b.qism][b.savol.kalit]
+}
+
+/** `keyin` dan keyingi birinchi javobsiz savol; boʻlmasa boshidan qidiriladi. */
+function javobsiz(royxat: Band[], javoblar: OsishJavoblari, keyin = -1): string | null {
+  const navbat = [...royxat.slice(keyin + 1), ...royxat.slice(0, keyin + 1)]
+  return navbat.find((b) => bandJavobi(b, javoblar) == null)?.id ?? null
+}
+
+/** `children` (oʻlchamlar) savol va roʻyxatdan keyin, tavsiyalardan oldin turadi. */
+function Tekshiruv({ paket, children }: { paket: YoshPaketi; children: ReactNode }) {
   const { t, til } = useTil()
   const { xabarBer, tasdiq } = useIlova()
   const oy = paket.oy
@@ -158,6 +173,9 @@ function Tekshiruv({ paket }: { paket: YoshPaketi }) {
     const y = saqlash.osishTez(oy)
     return y ? { joriy: y.joriy, oldingi: y.oldingi, belgi: y.belgi } : BOSH_JAVOBLAR
   })
+  /** Ekrandagi savol; null — hammasiga javob berilgan. */
+  const [joy, setJoy] = useState<string | null>(() => javobsiz(bandlar(paket, javoblar), javoblar))
+  const [royxatOchiq, setRoyxatOchiq] = useState(false)
   const [batafsil, setBatafsil] = useState<{ soha: SavolSohasi; indeks: number } | null>(null)
   const ozgardi = useRef(false)
 
@@ -166,16 +184,17 @@ function Tekshiruv({ paket }: { paket: YoshPaketi }) {
     let bekor = false
     saqlash.osish(oy).then((y) => {
       if (bekor || !y || ozgardi.current) return
+      const j = { joriy: y.joriy, oldingi: y.oldingi, belgi: y.belgi }
       setYozuv(y)
-      setJavoblar({ joriy: y.joriy, oldingi: y.oldingi, belgi: y.belgi })
+      setJavoblar(j)
+      setJoy(javobsiz(bandlar(paket, j), j))
     })
     return () => {
       bekor = true
     }
-  }, [oy])
+  }, [oy, paket])
 
-  const joriy = useMemo(() => joriySavollar(paket), [paket])
-  const oldingi = useMemo(() => oldingiSavollar(paket, javoblar), [paket, javoblar])
+  const royxat = useMemo(() => bandlar(paket, javoblar), [paket, javoblar])
   const belgilar = useMemo(() => qizilBelgilar(paket), [paket])
   const holat = useMemo(() => osishHolati(paket, javoblar), [paket, javoblar])
   const tavsiyalar = paket.sohalar.muhit.konikmalar
@@ -191,102 +210,110 @@ function Tekshiruv({ paket }: { paket: YoshPaketi }) {
     if (h.rang && !holat.rang) telegram.titra('tayyor')
   }
 
+  function javobBer(b: Band, j: Javob, keyingiga = true) {
+    telegram.titra('tanlov')
+    const yangi = b.qism === 'belgi' ? { ...javoblar, belgi: j } : javobniQoy(paket, javoblar, b.qism, b.savol.kalit, j)
+    saqla(yangi)
+    const yangiRoyxat = bandlar(paket, yangi)
+    if (keyingiga || joy === null) {
+      setJoy(javobsiz(yangiRoyxat, yangi, keyingiga ? yangiRoyxat.findIndex((x) => x.id === b.id) : -1))
+    }
+  }
+
   async function qaytadan() {
     if (!(await tasdiq(t('osish.qayta_savol'), t('osish.qayta_ha')))) return
-    saqla({ joriy: {}, oldingi: {}, belgi: null })
+    saqla(BOSH_JAVOBLAR)
+    setRoyxatOchiq(false)
+    setJoy(javobsiz(bandlar(paket, BOSH_JAVOBLAR), BOSH_JAVOBLAR))
     xabarBer(t('osish.hisob', { jami: holat.jami, n: 0 }))
   }
 
-  const qator = (s: OsishSavoli, qism: 'joriy' | 'oldingi') => (
-    <SavolQatori
-      key={`${qism}.${s.kalit}`}
-      savol={s}
-      javob={javoblar[qism][s.kalit]}
-      javobBer={(j) => {
-        telegram.titra('tanlov')
-        saqla(javobniQoy(paket, javoblar, qism, s.kalit, j))
-      }}
-      batafsil={
-        qism === 'joriy'
-          ? () => {
-              const [soha, indeks] = s.kalit.split('.')
-              setBatafsil({ soha: soha as SavolSohasi, indeks: Number(indeks) })
-            }
-          : undefined
-      }
-    />
-  )
+  const n = royxat.findIndex((b) => b.id === joy)
+  const band = n >= 0 ? royxat[n] : null
+  const konikma = band?.qism === 'joriy' ? konikmaJoyi(band.savol.kalit) : null
+  // Bazada koʻnikma darak gap («yuradi»): ekranda soʻroq boʻlib chiqadi («yuradimi?»).
+  const savolMatni = !band ? '' : band.qism === 'belgi' ? t('osish.belgilar') : t('osish.savol_matni', { matn: band.savol.matn })
+  const oldingiYosh = paket.oldingi ? t('osish.oldingi', { yosh: yoshNomi(paket.oldingi.oy, til) }) : ''
 
   return (
     <>
-      <section className="karta">
-        <h2 className="kichik-nom">{t('osish.odatda')}</h2>
-        <div className="olchov-blok">
+      {band && (
+        <section className="karta savol-karta" aria-live="polite">
+          <div className="karta-tepa">
+            <p className="hisob-yozuv">{t('osish.savol_n', { n: n + 1, jami: holat.jami })}</p>
+            {n > 0 && (
+              <button
+                type="button"
+                className="savol-orqaga"
+                aria-label={t('osish.oldingi_savol')}
+                onClick={() => setJoy(royxat[n - 1].id)}
+              >
+                <ChapStrelka size={20} />
+              </button>
+            )}
+          </div>
           <div className="olchov" aria-hidden="true">
             <span style={{ width: `${(holat.javobBerilgan / holat.jami) * 100}%` }} />
           </div>
-          <p className="hisob-yozuv" role="status">
-            {t('osish.hisob', { jami: holat.jami, n: holat.javobBerilgan })}
-          </p>
-        </div>
-        {oy >= 72 && <p className="eslatma-yozuv">{t('osish.skrining')}</p>}
-        <ul className="savollar">{joriy.map((s) => qator(s, 'joriy'))}</ul>
-      </section>
-
-      {oldingi.length > 0 && paket.oldingi && (
-        <section className="karta">
-          <h2 className="kichik-nom">{t('osish.oldingi', { yosh: yoshNomi(paket.oldingi.oy, til) })}</h2>
-          <p className="eslatma-yozuv">{t('osish.oldingi_izoh')}</p>
-          <ul className="savollar">{oldingi.map((s) => qator(s, 'oldingi'))}</ul>
+          {konikma && (
+            <div className="savol-rasm">
+              <KattaRasm kalit={paket.sohalar[konikma.soha].konikmalar[konikma.indeks].bosh} />
+            </div>
+          )}
+          {band.qism === 'oldingi' && (
+            <p className="eslatma-yozuv">
+              {oldingiYosh}. {t('osish.oldingi_izoh')}
+            </p>
+          )}
+          <h2 className="savol-katta">{savolMatni}</h2>
+          {band.qism === 'belgi' && (
+            <ul className="nuqtali">
+              {belgilar.orqaga && <li>{t('osish.orqaga')}</li>}
+              {belgilar.belgilar.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          )}
+          <div className="ikki-tugma" role="group" aria-label={savolMatni}>
+            {(band.qism === 'belgi' ? BELGI_JAVOBLARI : KONIKMA_JAVOBLARI).map(({ javob, matn, asosiy }) => (
+              <button
+                key={javob}
+                type="button"
+                className={asosiy ? 'asosiy-tugma' : 'oddiy-tugma'}
+                aria-pressed={bandJavobi(band, javoblar) === javob}
+                onClick={() => javobBer(band, javob)}
+              >
+                {t(matn)}
+              </button>
+            ))}
+          </div>
+          {konikma && (
+            <button type="button" className="matn-tugma" onClick={() => setBatafsil(konikma)}>
+              {t('umumiy.batafsil')}
+            </button>
+          )}
+          {oy >= 72 && <p className="eslatma-yozuv">{t('osish.skrining')}</p>}
         </section>
       )}
 
-      <section className="karta">
-        <h2 className="kichik-nom">{t('osish.belgilar')}</h2>
-        <ul className="nuqtali">
-          {belgilar.orqaga && <li>{t('osish.orqaga')}</li>}
-          {belgilar.belgilar.map((b) => (
-            <li key={b}>{b}</li>
-          ))}
-        </ul>
-        <div className="ikki-tugma" role="group" aria-label={t('osish.belgilar')}>
-          <button
-            type="button"
-            className="tanlov-tugma"
-            aria-pressed={javoblar.belgi === 0}
-            onClick={() => saqla({ ...javoblar, belgi: 0 })}
-          >
-            {t('osish.yoq_bor')}
-          </button>
-          <button
-            type="button"
-            className="tanlov-tugma"
-            aria-pressed={javoblar.belgi === 1}
-            onClick={() => saqla({ ...javoblar, belgi: 1 })}
-          >
-            {t('osish.bor')}
-          </button>
-        </div>
-      </section>
-
-      {holat.rang && (
-        <section className={`karta natija natija-${holat.rang}`} aria-live="polite">
+      {!band && holat.rang && (
+        <section className="karta natija" aria-live="polite">
           <h2 className="kichik-nom">{t('osish.natija')}</h2>
-          <HolatBelgisi rang={holat.rang} matn={t(`osish.natija_${holat.rang}`)} katta />
+          <KattaHolat rang={holat.rang} matn={t(`osish.natija_${holat.rang}`)} />
           {holat.matnlar.map((m) => (
             <p key={m} className="natija-matn">
               {m}
             </p>
           ))}
           {holat.haliYoq.length > 0 && (
-            <>
-              <h3 className="bolak-nom">{t('osish.hali_yoq')}</h3>
+            <div className="natija-yoq">
+              <h3>{t('osish.hali_yoq')}</h3>
               <ul className="nuqtali">
                 {holat.haliYoq.map((s) => (
                   <li key={s.kalit}>{s.matn}</li>
                 ))}
               </ul>
-            </>
+            </div>
           )}
           <div className="qator-orasi">
             {yozuv?.natija && <span className="hisob-yozuv">{t('osish.sana', { sana: sanaKorinishi(yozuv.natija.sana) })}</span>}
@@ -297,18 +324,41 @@ function Tekshiruv({ paket }: { paket: YoshPaketi }) {
         </section>
       )}
 
+      <button type="button" className="oddiy-tugma royxat-tugma" aria-expanded={royxatOchiq} onClick={() => setRoyxatOchiq((o) => !o)}>
+        {t(royxatOchiq ? 'osish.royxat_yop' : 'osish.royxat')}
+        <span className="hisob-yozuv">
+          {holat.javobBerilgan}/{holat.jami}
+        </span>
+      </button>
+
+      {royxatOchiq && (
+        <section className="karta">
+          <h2 className="kichik-nom">{t('osish.odatda')}</h2>
+          <ul className="savollar">
+            {royxat.map((b) => (
+              <SavolQatori
+                key={b.id}
+                matn={b.qism === 'belgi' ? t('osish.belgilar') : b.savol.matn}
+                izoh={b.qism === 'oldingi' ? oldingiYosh : undefined}
+                javoblar={b.qism === 'belgi' ? BELGI_JAVOBLARI : KONIKMA_JAVOBLARI}
+                javob={bandJavobi(b, javoblar)}
+                javobBer={(j) => javobBer(b, j, false)}
+              />
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {children}
+
       {tavsiyalar.length > 0 && (
-        <section className="karta soha-muhit tavsiyalar">
-          <h2 className="kichik-nom">
-            <img src={QAHRAMONLAR.muhit} alt="" className="kichik-qahramon" />
-            {t('osish.tavsiyalar')}
-          </h2>
-          <ul className="nuqtali">
+        <Bolak nom={t('osish.tavsiyalar')}>
+          <ul className="satrlar">
             {tavsiyalar.map((k) => (
               <li key={k.matn}>{k.matn}</li>
             ))}
           </ul>
-        </section>
+        </Bolak>
       )}
 
       {batafsil && (
@@ -324,37 +374,56 @@ function sanaKorinishi(sana: string): string {
   return `${d}.${m}.${y}`
 }
 
+/** «tana.0» → soha va koʻnikma tartibi. */
+function konikmaJoyi(kalit: string): { soha: SavolSohasi; indeks: number } {
+  const [soha, indeks] = kalit.split('.')
+  return { soha: soha as SavolSohasi, indeks: Number(indeks) }
+}
+
+interface JavobTugmasi {
+  javob: Javob
+  /** Interfeys kaliti. */
+  matn: string
+  /** Qora tugma: xavotirsiz javob. */
+  asosiy: boolean
+}
+
+const KONIKMA_JAVOBLARI: JavobTugmasi[] = [
+  { javob: 1, matn: 'osish.ha', asosiy: true },
+  { javob: 0, matn: 'osish.yoq', asosiy: false },
+]
+const BELGI_JAVOBLARI: JavobTugmasi[] = [
+  { javob: 0, matn: 'osish.yoq_bor', asosiy: true },
+  { javob: 1, matn: 'osish.bor', asosiy: false },
+]
+
+/** «Hamma savollar» roʻyxatidagi qator: javobni koʻrish va oʻzgartirish. */
 function SavolQatori({
-  savol,
+  matn,
+  izoh,
+  javoblar,
   javob,
   javobBer,
-  batafsil,
 }: {
-  savol: OsishSavoli
-  javob: Javob | undefined
+  matn: string
+  izoh?: string
+  javoblar: JavobTugmasi[]
+  javob: Javob | null | undefined
   javobBer(j: Javob): void
-  batafsil?: () => void
 }) {
   const { t } = useTil()
   return (
     <li className="savol-qator">
-      <span className={`savol-qahramon soha-${savol.soha}`}>
-        <img src={QAHRAMONLAR[savol.soha]} alt="" />
+      <span className="savol-matn">
+        {izoh && <span className="hisob-yozuv">{izoh}</span>}
+        {matn}
       </span>
-      {batafsil ? (
-        <button type="button" className="savol-matn" onClick={batafsil}>
-          {savol.matn}
-        </button>
-      ) : (
-        <span className="savol-matn">{savol.matn}</span>
-      )}
-      <span className="javoblar" role="group" aria-label={savol.matn}>
-        <button type="button" className="javob javob-ha" aria-pressed={javob === 1} onClick={() => javobBer(1)}>
-          {t('osish.ha')}
-        </button>
-        <button type="button" className="javob javob-yoq" aria-pressed={javob === 0} onClick={() => javobBer(0)}>
-          {t('osish.yoq')}
-        </button>
+      <span className="javoblar" role="group" aria-label={matn}>
+        {javoblar.map((j) => (
+          <button key={j.javob} type="button" className="javob" aria-pressed={javob === j.javob} onClick={() => javobBer(j.javob)}>
+            {t(j.matn)}
+          </button>
+        ))}
       </span>
     </li>
   )
@@ -365,23 +434,14 @@ function SavolQatori({
 function Korish({ paket, otgan, qaytish }: { paket: YoshPaketi; otgan: boolean; qaytish(): void }) {
   const { t, til } = useTil()
   return (
-    <section className="karta">
+    <section className="karta korish">
       <div className="karta-tepa">
         <h2 className="kichik-nom">{yoshNomi(paket.oy, til)}</h2>
         <span className="hisob-yozuv">{t(otgan ? 'osish.otgan' : 'osish.oldinda')}</span>
       </div>
-      <ul className="savollar korish">
+      <ul className="nuqtali">
         {SAVOL_SOHALARI.flatMap((soha) =>
-          paket.sohalar[soha].konikmalar
-            .filter((k) => k.savol)
-            .map((k) => (
-              <li key={`${soha}.${k.savol}`} className="savol-qator">
-                <span className={`savol-qahramon soha-${soha}`}>
-                  <img src={QAHRAMONLAR[soha]} alt="" />
-                </span>
-                <span className="savol-matn">{k.savol}</span>
-              </li>
-            )),
+          paket.sohalar[soha].konikmalar.filter((k) => k.savol).map((k) => <li key={`${soha}.${k.savol}`}>{k.savol}</li>),
         )}
       </ul>
       <button type="button" className="oddiy-tugma" onClick={qaytish}>

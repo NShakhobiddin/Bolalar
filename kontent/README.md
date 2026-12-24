@@ -20,6 +20,9 @@ Tekshiruv: `node skriptlar/tekshir.mjs` (ilova yigʻilganda ham ishlaydi). U qam
 |---|---|---|
 | `yoshlar.json` | 16 yosh nuqtasi: oy va har tilda qisqa nom (`{"uz": "1,5 yosh", "ru": "1,5 года"}`) | 16 |
 | `belgilar.json` | Ruxsat etilgan rasm va belgi nomlari | — |
+| `bosh-rasmlar.json` | «Bugun»ning katta rasmlari: har koʻnikma, afsona va oʻyin boʻlmagan mashgʻulotga bittadan | — |
+| `yonalishlar.json` | Toʻrt yoʻnalish: bazadagi `soha` belgisi qaysi yoʻnalishga kirishi | 4 |
+| `uz/bosqichlar.json`, `ru/bosqichlar.json` | Yosh bosqichi nomi, har biri bazadagi bitta koʻnikmadan (`manba_maydon`) | 13 |
 | `uz/interfeys.json` | Tugma, sarlavha va xabarlar | — |
 | `uz/konikmalar/<oy>oy.json` | Koʻnikma va tavsiyalar: «Nima boʻlyapti» jumlasi va «Oʻsish» savoli | 319 |
 | `uz/mashgulotlar.json` | «Bugun sinab koʻring» va «Oʻyin» jumlasi | 228 |
@@ -77,7 +80,7 @@ Har kartadagi yozuvlar bazadagi `normal_holat` bilan bir xil tartibda va sonda.
 }
 ```
 
-- `rasm` ixtiyoriy: `belgilar.json` dagi `narsalar` roʻyxatidan. Boʻlmasa polapon yolgʻiz chiziladi. Fayli: `dizayn/belgilar/narsa-<nom>.svg`.
+- `rasm` ixtiyoriy: `belgilar.json` dagi `narsalar` roʻyxatidan, qadam rasmi yoʻq joyda chiqadi. Fayli: `dizayn/belgilar/narsa-<nom>.svg`. «Bugun»ning katta rasmi `bosh-rasmlar.json` dan.
 - Daqiqa bazadan avtomatik olinadi, bu yerda yozilmaydi.
 
 ### Afsonalar: `uz/afsonalar.json`

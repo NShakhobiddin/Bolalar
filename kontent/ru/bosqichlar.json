@@ -1,0 +1,18 @@
+{
+ "holat": "qoralama",
+ "yozuvlar": {
+  "0": { "nomi": "Первое знакомство", "manba_maydon": "0oy_jamiyat.normal_holat[0]" },
+  "2": { "nomi": "Первая улыбка", "manba_maydon": "2oy_jamiyat.normal_holat[1]" },
+  "4": { "nomi": "Первое агуканье", "manba_maydon": "4oy_aql.normal_holat[0]" },
+  "6": { "nomi": "Первый смех", "manba_maydon": "6oy_qalb.normal_holat[1]" },
+  "9": { "nomi": "Сидит без опоры", "manba_maydon": "9oy_tana.normal_holat[3]" },
+  "12": { "nomi": "Встаёт на ножки", "manba_maydon": "12oy_tana.normal_holat[0]" },
+  "15": { "nomi": "Первые шаги", "manba_maydon": "15oy_tana.normal_holat[0]" },
+  "18": { "nomi": "Маленький помощник", "manba_maydon": "18oy_aql.normal_holat[2]" },
+  "24": { "nomi": "Время бегать", "manba_maydon": "24oy_tana.normal_holat[1]" },
+  "30": { "nomi": "Смотри на меня!", "manba_maydon": "30oy_qalb.normal_holat[0]" },
+  "36": { "nomi": "Время вопросов", "manba_maydon": "36oy_aql.normal_holat[1]" },
+  "48": { "nomi": "Игры в роли", "manba_maydon": "48oy_jamiyat.normal_holat[0]" },
+  "60": { "nomi": "Маленький рассказчик", "manba_maydon": "60oy_aql.normal_holat[0]" }
+ }
+}

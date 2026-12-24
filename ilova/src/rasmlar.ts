@@ -1,8 +1,7 @@
-// Rasmlar dizayn/belgilar dagi SVG qismlardan yigʻiladi: polapon, bitta narsa,
-// bir-ikki uchqun, ostida soya (docs/dizayn.md). Fayllar nusxalanmaydi.
+// Rasmlar dizayn/ papkasidan olinadi, nusxalanmaydi: oʻyin qadamlari (dizayn/oyinlar), katta
+// rasmlar (dizayn/rasmlar) va narsalar (dizayn/belgilar). Narsali sahna shu yerda yigʻiladi:
+// polapon, bitta narsa, bir-ikki uchqun, ostida soya (docs/dizayn.md).
 // Narsa kalitlari: kontent/belgilar.json. Fayl nomi: narsa-<kalit>.svg yoki <kalit>.svg.
-
-import type { Soha } from './kontent'
 
 const fayllar = import.meta.glob('../../dizayn/belgilar/*.svg', {
   eager: true,
@@ -14,23 +13,26 @@ function fayl(nom: string): string | undefined {
   return fayllar[`../../dizayn/belgilar/${nom}.svg`]
 }
 
-function kerakli(nom: string): string {
-  const url = fayl(nom)
-  if (!url) throw new Error(`dizayn/belgilar/${nom}.svg topilmadi`)
+// Katta rasmlar va polapon holatlari: `python3 -m skriptlar.bosh_rasm` yasaydi (dizayn/rasmlar).
+const boshFayllari = import.meta.glob('../../dizayn/rasmlar/*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>
+
+function boshFayli(nom: string): string {
+  const url = boshFayllari[`../../dizayn/rasmlar/${nom}.svg`]
+  if (!url) throw new Error(`dizayn/rasmlar/${nom}.svg topilmadi`)
   return url
 }
 
-/** Vaqtinchalik maskot: rasmiy fayl kelguncha (CLAUDE.md). */
-export const POLAPON = kerakli('polapon-vaqtinchalik')
-export const TUXUM = kerakli('tuxum')
-
-export const QAHRAMONLAR: Record<Soha, string> = {
-  tana: kerakli('qahramon-topcha-tana'),
-  aql: kerakli('qahramon-kubik-aql'),
-  qalb: kerakli('qahramon-yurakcha-qalb'),
-  jamiyat: kerakli('qahramon-egizaklar-jamiyat'),
-  muhit: kerakli('qahramon-uycha-muhit'),
-}
+/** Polapon — vaqtinchalik oʻrinbosar, rasmiy maskot emas (CLAUDE.md). */
+export const POLAPON = boshFayli('polapon')
+export const POLAPON_YURAK = boshFayli('polapon-quchoq')
+export const TUXUM = boshFayli('polapon-tuxum')
+export const BOLA = boshFayli('bola')
+export const QUCHOQ = 'bosh:quchoq'
+export const BAGRIDA = 'bosh:bagrida'
 
 export function narsaRasmi(kalit: string | undefined): string | undefined {
   return kalit ? (fayl(`narsa-${kalit}`) ?? fayl(kalit)) : undefined
@@ -50,10 +52,20 @@ const oyinRoyxati = import.meta.glob('../../dizayn/oyinlar/royxat.json', { eager
 >
 const ROYXAT = Object.values(oyinRoyxati)[0] ?? {}
 
-/** Oʻyin qadamining rasmi (n — 0 dan). Hali chizilmagan boʻlsa undefined: oddiy sahna chiziladi. */
-export function oyinQadamRasmi(oyin: string, n: number): string | undefined {
-  const nom = ROYXAT[oyin]?.[n]
-  return nom ? oyinFayllari[`../../dizayn/oyinlar/${nom}.svg`] : undefined
+/** Oʻyin qadamining rasm kaliti (n — 0 dan): «a_burun-2». Qadam rasmi yoʻq kundalik ishda undefined. */
+export function qadamKaliti(oyin: string, n: number): string | undefined {
+  return ROYXAT[oyin]?.[n] ?? undefined
+}
+
+export type KattaRasmTuri = { tur: 'bosh' | 'qadam'; nom: string; src: string } | { tur: 'sahna'; sahna: Sahna }
+
+/** kontent/bosh-rasmlar.json kaliti → rasm. Kalit yoʻq yoki topilmasa polapon yolgʻiz chiqadi. */
+export function kattaRasm(kalit: string | undefined): KattaRasmTuri {
+  const [, tur, nom] = kalit?.match(/^(?:(bosh|narsa):)?(.+)$/) ?? []
+  if (nom && tur === 'bosh') return { tur: 'bosh', nom, src: boshFayli(nom) }
+  const src = nom && !tur ? oyinFayllari[`../../dizayn/oyinlar/${nom}.svg`] : undefined
+  if (nom && src) return { tur: 'qadam', nom, src }
+  return { tur: 'sahna', sahna: narsaliSahna(tur === 'narsa' ? nom : undefined) }
 }
 
 /** «Savol» ekrani belgisi (24 x 24 chiziqli). Topilmasa umumiy belgi chiziladi. */
@@ -84,24 +96,8 @@ export interface Sahna {
   uchqunlar: Uchqun[]
 }
 
-/** Polapon chapda, yonida soha qahramoni: «Nima boʻlyapti» varagʻi. */
-export function qahramonliSahna(soha: Soha): Sahna {
-  return {
-    soya: { rx: 120, ry: 19 },
-    belgilar: [
-      { src: POLAPON, x: 20, y: 78, w: 180, h: 180 },
-      { src: QAHRAMONLAR[soha], x: 196, y: 120, w: 120, h: 120 },
-    ],
-    uchqunlar: [
-      { x: 214, y: 84, kattalik: 1.4 },
-      { x: 292, y: 104, kattalik: 1 },
-      { x: 36, y: 70, kattalik: 1 },
-    ],
-  }
-}
-
 /** Polapon yolgʻiz: kirish ekrani va narsasiz varaqlar. */
-export function yolgizPolapon(): Sahna {
+function yolgizPolapon(): Sahna {
   return {
     soya: { rx: 100, ry: 16 },
     belgilar: [{ src: POLAPON, x: 75, y: 84, w: 180, h: 180 }],

@@ -9,10 +9,9 @@ Ilova maʼlumotni nusxalamaydi, repozitoriydan toʻgʻridan-toʻgʻri oʻqiydi:
 | Nima | Qayerdan |
 |---|---|
 | Matnlar | `../kontent/<til>/*.json`, yigʻishda `../bilim-bazasi/` bilan birlashtiriladi |
-| Belgilar (SVG) | `../dizayn/belgilar/` |
-| Ranglar, kontur, shrift nomi | `../dizayn/tokens.css` (tungi rejim ham shu yerda) |
-| Nunito shrifti | `@fontsource/nunito` (ilova ichida, Google Fonts siz) |
-| ʻ va ʼ belgilari | `../dizayn/shrift/tutuq.css` («Polapon Tutuq») |
+| Rasmlar (SVG) | `../dizayn/rasmlar/`, `../dizayn/oyinlar/`, `../dizayn/belgilar/` |
+| Ranglar, soya, shrift nomi | `../dizayn/tokens.css` (tungi rejim ham shu yerda) |
+| Inter Tight shrifti | `@fontsource/inter-tight` (ilova ichida, Google Fonts siz) |
 | Logo | `../dizayn/logo/polaponim-*.svg` (`src/qismlar/Logo.tsx`) |
 
 ## Ishga tushirish
@@ -56,12 +55,13 @@ Kontentda xato boʻlsa (manba maydoni yoʻq, raqam bazadagidan farq qiladi, soʻ
 | `src/yosh.ts`, `src/tanlash.ts` | Yosh hisobi; kunlik karta tanlovi |
 | `src/osish-qoida.ts` | «Oʻsish» natijasi qoidasi (yashil, sariq, qizil) |
 | `src/qidiruv.ts` | «Savol» qidiruvi |
-| `src/rasmlar.ts` | Rasm qaysi belgilardan yigʻilishi |
+| `src/rasmlar.ts`, `src/qismlar/KattaRasm.tsx` | Rasm kaliti qaysi faylga tushishi; katta rasm |
 | `src/qismlar/Kirish.tsx`, `BolaShakli.tsx` | Birinchi ochilish: salom, bola tugʻilgan sanasi |
-| `src/qismlar/Bugun.tsx` | Kunlik karta: uch varaq, surish, sariq tugma |
+| `src/qismlar/Bugun.tsx` | Bosh ekran: uch varaq, bugungi oʻyin, yosh hisobi, bosqich, toʻrt yoʻnalish |
+| `src/qismlar/Oyin.tsx`, `OyinRejimi.tsx` | Kunlik oʻyin va qadamma-qadam rejim |
 | `src/qismlar/Savol.tsx` | Tashvishlar, qidiruv, svetofor javobi |
 | `src/qismlar/Metod.tsx` | «Savol»dagi mashhur metod javobi: hukm, bitta jumla, «Batafsil» |
-| `src/qismlar/Osish.tsx` | Oʻsish yoʻli, «Ha / Hali yoʻq» savollari, natija |
+| `src/qismlar/Osish.tsx` | Oʻsish ustunlari, bittadan «Ha / Hali yoʻq» savollari, natija |
 | `src/qismlar/Profil.tsx`, `XatoXabari.tsx` | Sozlamalar, ogohlantirish, xato haqida xabar |
 | `src/qismlar/Varaqa.tsx`, `Tasdiq.tsx`, `oyna.ts` | Toʻliq ekranli oyna, tasdiq soʻrovi, «Orqaga» navbati |
 | `src/qismlar/Batafsil.tsx` | «Batafsil» sahifalari: manba, dalil darajasi, «Qoralama» belgisi |

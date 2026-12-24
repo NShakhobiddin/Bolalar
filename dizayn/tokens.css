@@ -1,73 +1,84 @@
-/* Polaponim dizayn tokenlari. Manba: dizayn/tokens.json, qoidalar: docs/dizayn.md.
+/* Polaponim dizayn tokenlari, «Hikoya». Manba: dizayn/tokens.json, qoidalar: docs/dizayn.md.
    Kunduzgi mavzu :root da, tungi mavzu [data-mavzu='tun'] da (Telegram mavzusiga ergashadi). */
 :root {
   color-scheme: light;
 
-  --sut: #FFFAF4;
-  --oq: #FFFFFF;
-  --qaymoq: #F6EDE4;
-  --tun: #141B34;
-  --matn: #2B3050;
-  --kulrang: #4A5270;
-  --quyosh: #FFC21A;
-  --quyosh-och: #FFF0BF;
-  --anor: #FF4A3D;
-  --pushti: #FF9A8B;
-  --tana: #E3A886;
-  --tana-fon: #F7E1D3;
-  --tana-qahramon: #E0793E;
-  --aql: #9AB7E4;
-  --aql-fon: #E1E6EF;
-  --aql-qahramon: #6495E6;
-  --qalb: #E6A3B0;
-  --qalb-fon: #F8E0E0;
-  --qalb-qahramon: #E66F8A;
-  --jamiyat: #C0ACE3;
-  --jamiyat-fon: #ECE3EF;
-  --jamiyat-qahramon: #A683E2;
-  --muhit: #7CC2B4;
-  --muhit-fon: #D8E9E1;
-  --muhit-qahramon: #34A59A;
-  --yashil: #86C99A;
-  --sariq: #F2CB6B;
-  --qizil: #EC8A88;
+  --sahifa: #EFEEF2;
+  --karta: #FFFFFF;
+  --tashqi: #E1DFE8;
+  --siyoh: #17131F;
+  --matn: #3A3346;
+  --kulrang: #635C70;
+  --nastarin: #C29BFB;
+  --nastarin-toq: #A872F5;
+  --nastarin-matn: #6F38C4;
+  --nastarin-och: #EEE4FE;
+  --chip: #E2E0E8;
+  --chiziq: #E7E3EE;
+  --tugma: #17131F;
+  --tugma-matn: #FFFFFF;
+  --osmon-tepa: #F3EBFF;
+  --osmon-past: #D3BBFC;
 
-  /* Mavzuga bogʻliq emas: yorqin rang ustidagi matn (sariq tugma, svetofor)
-     va rasm ostidagi och panel. Rasmlar konturi doim Siyoh, shuning uchun
-     tungi mavzuda ular och panelda turadi. */
-  --siyoh: #141B34;
+  /* Mavzuga bogʻliq emas: nastarin, soha va svetofor ranglari ustidagi matn doim qoramtir. */
+  --ustki: #17131F;
   --qogoz: #FFFFFF;
-  --tana-och: #F7E1D3;
-  --aql-och: #E1E6EF;
-  --qalb-och: #F8E0E0;
-  --jamiyat-och: #ECE3EF;
-  --muhit-och: #D8E9E1;
 
-  /* Xira chiziq (toʻlmagan belgi), parda (oyna ortidagi qorongʻilik). */
-  --xira: rgb(20 27 52 / 0.18);
-  --parda: rgb(20 27 52 / 0.48);
+  /* Soha: fon va shu fondagi belgi rangi. */
+  --tana-fon: #DFF1E7;
+  --tana-matn: #28705F;
+  --aql-fon: #ECE6F9;
+  --aql-matn: #6A45B8;
+  --nutq-fon: #FBE3DB;
+  --nutq-matn: #A8482F;
+  --qalb-fon: #FCEFC4;
+  --qalb-matn: #8A6100;
+  --jamiyat-fon: #FBE3EC;
+  --jamiyat-matn: #A33A66;
+  --muhit-fon: #E0ECF8;
+  --muhit-matn: #2F5F92;
 
-  --kontur: 2px solid var(--tun);
-  --qattiq-soya: 0 4px 0 var(--tun);
-  --shrift: 'Polapon Tutuq', Nunito, system-ui, sans-serif;
+  /* Svetofor: shakl rangi va yorliq foni. Doim shakl va soʻz bilan (docs/dizayn.md). */
+  --yashil: #2F9E6B;
+  --yashil-fon: #DDF1E6;
+  --sariq: #F0AE2C;
+  --sariq-fon: #FCEFC9;
+  --qizil: #D2453A;
+  --qizil-fon: #F9DAD6;
+
+  /* Rasm ortidagi och doiralar, oyna ortidagi parda, menyu foni. */
+  --halqa: rgb(255 255 255 / 0.34);
+  --parda: rgb(23 19 31 / 0.48);
+  --menyu-fon: rgb(255 255 255 / 0.92);
+
+  --soya: 0 1px 2px rgb(40 24 72 / 0.04), 0 10px 28px rgb(40 24 72 / 0.06);
+  --menyu-soya: 0 0 0 1px rgb(40 24 72 / 0.05), 0 12px 32px rgb(40 24 72 / 0.14);
+  --shrift: 'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif;
 }
 
 [data-mavzu='tun'] {
   color-scheme: dark;
 
-  --sut: #10162B;
-  --oq: #1C2442;
-  --qaymoq: #0A0E1D;
-  --tun: #F4EFE7;
-  --matn: #D9DCEA;
-  --kulrang: #AEB5CF;
+  --sahifa: #16121E;
+  --karta: #241E30;
+  --tashqi: #0D0A13;
+  --siyoh: #F5F1FB;
+  --matn: #DCD5E8;
+  --kulrang: #B2A9C0;
+  --nastarin: #BC92FA;
+  --nastarin-toq: #BC92FA;
+  --nastarin-matn: #CFAEFF;
+  --nastarin-och: #382C50;
+  --chip: #2C2539;
+  --chiziq: #372F46;
+  --tugma: #F5F1FB;
+  --tugma-matn: #17131F;
+  --osmon-tepa: #2C2340;
+  --osmon-past: #4A3A70;
 
-  --tana-fon: #3A2A23;
-  --aql-fon: #212C4A;
-  --qalb-fon: #3B2530;
-  --jamiyat-fon: #2D2649;
-  --muhit-fon: #193634;
-
-  --xira: rgb(244 239 231 / 0.22);
-  --parda: rgb(4 6 14 / 0.66);
+  --halqa: rgb(255 255 255 / 0.07);
+  --parda: rgb(6 4 10 / 0.66);
+  --menyu-fon: rgb(44 37 57 / 0.94);
+  --soya: none;
+  --menyu-soya: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 32px rgb(0 0 0 / 0.4);
 }

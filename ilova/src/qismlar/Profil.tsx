@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { TILLAR } from '../kontent'
-import { useIlova } from '../kontekst'
+import { useIlova, type ProfilJoyi } from '../kontekst'
 import { saqlash, type Profil as ProfilTuri } from '../saqlash'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
@@ -10,6 +10,8 @@ import { Logo } from './Logo'
 import { Varaqa } from './Varaqa'
 
 interface Props {
+  /** Ochilganda shu blok koʻrinib tursin. */
+  joy?: ProfilJoyi
   yopish(): void
   yangila(p: Omit<ProfilTuri, 'v' | 'yangilangan'>): void
   /** Hamma maʼlumot oʻchirilgach chaqiriladi (F5). */
@@ -19,12 +21,17 @@ interface Props {
 const VERSIYA = '0.2'
 
 /** Profil: bola, til, kunlik eslatma, xato haqida xabar, maʼlumotni oʻchirish (TZ 5.6). */
-export function Profil({ yopish, yangila, ochirildi }: Props) {
+export function Profil({ joy, yopish, yangila, ochirildi }: Props) {
   const { til, t } = useTil()
   const { profil, xabarBer, tasdiq, xatoHaqida } = useIlova()
   const serverBor = telegram.serverBor()
   const [eslatma, setEslatma] = useState<boolean | null>(null)
   const [band, setBand] = useState(false)
+  const eslatmaBloki = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (joy === 'eslatma') eslatmaBloki.current?.scrollIntoView({ block: 'center' })
+  }, [joy])
 
   useEffect(() => {
     if (!serverBor) return
@@ -100,7 +107,7 @@ export function Profil({ yopish, yangila, ochirildi }: Props) {
         </section>
       )}
 
-      <section className="blok">
+      <section className="blok" ref={eslatmaBloki}>
         <h3 className="blok-nom">
           <QongiroqBelgisi /> {t('profil.eslatma')}
         </h3>

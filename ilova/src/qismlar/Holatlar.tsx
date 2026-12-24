@@ -6,7 +6,7 @@ export function Yuklanmoqda() {
   const { t } = useTil()
   return (
     <div className="holat-ekran" role="status">
-      <span className="doira-fon tebranish">
+      <span className="holat-doira tebranish">
         <img src={POLAPON} alt="" />
       </span>
       <p className="yashirin">{t('umumiy.yuklanmoqda')}</p>
@@ -19,7 +19,7 @@ export function YuklashXatosi({ qayta }: { qayta(): void }) {
   const { t } = useTil()
   return (
     <div className="holat-ekran" role="alert">
-      <span className="doira-fon">
+      <span className="holat-doira">
         <img src={POLAPON} alt="" />
       </span>
       <h2 className="holat-nom">{t('umumiy.xato')}</h2>

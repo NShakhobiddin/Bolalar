@@ -1,28 +1,36 @@
-import { useEffect, useMemo, useState } from 'react'
-import { oyinPaketiniYukla, yoshPaketiniYukla, type Soha } from '../kontent'
+import { useMemo, useState } from 'react'
+import { oyinPaketiniYukla, yoshPaketiniYukla } from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
-import { narsaliSahna } from '../rasmlar'
+import { qadamKaliti } from '../rasmlar'
 import { bugungiTanlov, kunlikOyinlar } from '../tanlash'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { MashgulotVaraqasi } from './Batafsil'
-import { OngStrelka } from './Belgilar'
+import { AylanBelgisi } from './Belgilar'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
+import { Doiralar, KattaRasm } from './KattaRasm'
 import { OyinRejimi } from './OyinRejimi'
-import { Rasm } from './Rasm'
+
+/** «Ogʻzi keng idish (masalan, butilka)» → «ogʻzi keng idish»: qator ichida qisqa, toʻliq nomi Batafsilda. */
+function qisqaNarsa(nom: string): string {
+  const qisqa = nom.replace(/\s*\([^)]*\)/g, '')
+  return /^\p{Lu}[\p{Ll}ʻʼ]/u.test(qisqa) ? qisqa.charAt(0).toLowerCase() + qisqa.slice(1) : qisqa
+}
 
 /**
- * «Oʻyin» ekrani (TZ 5.9): kuniga bitta oʻyin, bazadagi mashgʻulotlardan.
- * «Oʻynaymiz» qadamma-qadam rejimni ochadi, «Boshqasi» shu kunning navbatidagi
- * keyingi oʻyinni koʻrsatadi. Ball, seriya va «bajardim» yoʻq (CLAUDE.md).
+ * «Oʻyin» ekrani (TZ 5.9): kuniga bitta oʻyin, bazadagi mashgʻulotlardan. Tepada qadam rasmi,
+ * ostida qadamlar: bosilgan qadamning rasmi koʻrinadi. «Oʻynaymiz» qadamma-qadam rejimni ochadi,
+ * dumaloq tugma shu kunning navbatidagi keyingi oʻyinni koʻrsatadi. Ball, seriya va «bajardim»
+ * yoʻq (CLAUDE.md).
  */
-export function Oyin({ sohaniBildir }: { sohaniBildir(soha: Soha | null): void }) {
+export function Oyin() {
   const { til, t } = useTil()
-  const { oylar, nuqta, kun, chip, xabarBer, profilniOch } = useIlova()
+  const { oylar, nuqta, kun, xabarBer } = useIlova()
   const oyinlar = useYuklash(() => oyinPaketiniYukla(til), `oyin/${til}`)
   // «Bugun» ekranidagi mashgʻulot shu kuni bu yerda birinchi boʻlib chiqmasin.
   const yosh = useYuklash(() => yoshPaketiniYukla(til, nuqta), `${til}/${nuqta}`)
   const [tartib, setTartib] = useState(0)
+  const [qadam, setQadam] = useState<number | null>(null)
   const [ochiq, setOchiq] = useState<'rejim' | 'batafsil' | null>(null)
 
   const yoshTayyor = yosh.qiymat !== null || yosh.xato
@@ -40,17 +48,12 @@ export function Oyin({ sohaniBildir }: { sohaniBildir(soha: Soha | null): void }
   }, [oyinlar.qiymat, yosh.qiymat, yoshTayyor, oylar, kun])
 
   const oyin = navbat && navbat.length > 0 ? navbat[tartib % navbat.length] : null
-  const soha = oyin?.soha ?? null
-  useEffect(() => {
-    sohaniBildir(soha)
-    return () => sohaniBildir(null)
-  }, [soha, sohaniBildir])
 
-  if (oyinlar.xato) return <main className="bugun"><YuklashXatosi qayta={oyinlar.qayta} /></main>
-  if (!oyinlar.qiymat || !navbat) return <main className="bugun"><Yuklanmoqda /></main>
+  if (oyinlar.xato) return <main className="sahifa"><YuklashXatosi qayta={oyinlar.qayta} /></main>
+  if (!oyinlar.qiymat || !navbat) return <main className="sahifa"><Yuklanmoqda /></main>
   if (!oyin) {
     return (
-      <main className="bugun">
+      <main className="sahifa">
         <div className="holat-ekran" role="status">
           <p className="holat-izoh">{t('oyin.yoq')}</p>
         </div>
@@ -59,68 +62,84 @@ export function Oyin({ sohaniBildir }: { sohaniBildir(soha: Soha | null): void }
   }
 
   const qoralama = oyinlar.qiymat.holat === 'qoralama'
-  const izoh = [t('bugun.izoh_daqiqa', { n: oyin.daqiqa }), ...(oyin.milliy ? [t('bat.milliy')] : [])].join(' · ')
+  const vaqt = [t('bugun.izoh_daqiqa', { n: oyin.daqiqa }), ...(oyin.milliy ? [t('bat.milliy')] : [])].join(' · ')
+  // Boshida oʻrtadagi qadam: oʻyinning eng koʻrinarli lahzasi.
+  const tanlangan = qadam ?? Math.floor(oyin.qadamlar.length / 2)
 
   return (
-    <main className="bugun">
-      <header className="bugun-tepa">
-        <div className="tepa-qator oyin-tepa">
-          <button type="button" className="chip" onClick={profilniOch} aria-label={`${chip}. ${t('yosh.profil')}`}>
-            {chip}
-          </button>
+    <main className="bosh oyin">
+      <section className="osmon osmon-past" aria-label={t(tartib === 0 ? 'oyin.bugungi' : 'oyin.boshqa')}>
+        <Doiralar />
+        <KattaRasm
+          key={`${oyin.id}.${tanlangan}`}
+          kalit={qadamKaliti(oyin.id, tanlangan) ?? (oyin.rasm ? `narsa:${oyin.rasm}` : undefined)}
+        />
+        <header className="osmon-tepa oyin-tepa">
+          <h2 className="bolim-nomi">{t(tartib === 0 ? 'oyin.bugungi' : 'oyin.boshqa')}</h2>
+          {navbat.length > 1 && (
+            <button
+              type="button"
+              className="doira-tugma doira-oq"
+              aria-label={t('oyin.boshqasi')}
+              onClick={() => {
+                telegram.titra('tanlov')
+                setQadam(null)
+                setTartib((n) => n + 1)
+              }}
+            >
+              <AylanBelgisi />
+            </button>
+          )}
+        </header>
+      </section>
+
+      <div className="oq-varaq">
+        <h1 className={oyin.nomi.length > 34 ? 'oyin-nomi oyin-nomi-uzun' : 'oyin-nomi'} aria-live="polite">
+          {oyin.nomi}
+        </h1>
+        <p className="oyin-vaqt">
+          {vaqt}. {oyin.materiallar.length > 0 ? `${t('bat.kerak')}: ${oyin.materiallar.map(qisqaNarsa).join(', ')}.` : t('oyin.materialsiz')}
+        </p>
+        <div className="izoh-qator">
           {qoralama && (
             <button type="button" className="qoralama" onClick={() => xabarBer(t('qoralama.izoh'))}>
               {t('qoralama.nom')}
             </button>
           )}
-        </div>
-      </header>
-
-      <section className="varaq oyin-varaq" aria-labelledby="oyin-nomi">
-        <div className="rasm-joyi">
-          <div className="sahna">
-            <Rasm sahna={narsaliSahna(oyin.rasm)} />
-          </div>
-        </div>
-        <div className="matn-blok">
-          <span className="yorliq">{tartib === 0 ? t('oyin.bugungi') : t('oyin.boshqa')}</span>
-          <h1 className="oyin-nomi" id="oyin-nomi">
-            {oyin.nomi}
-          </h1>
-          <p className="jumla">{oyin.matn}</p>
-          <p className="izoh">{izoh}</p>
-        </div>
-      </section>
-
-      <div className="amallar oyin-amallar">
-        <div className="oyin-havolalar">
-          <button type="button" className="batafsil" onClick={() => setOchiq('batafsil')}>
+          <button type="button" className="matn-tugma izoh-batafsil" onClick={() => setOchiq('batafsil')}>
             {t('umumiy.batafsil')}
           </button>
-          {navbat.length > 1 && (
-            <button
-              type="button"
-              className="batafsil"
-              onClick={() => {
-                telegram.titra('tanlov')
-                setTartib((n) => n + 1)
-              }}
-            >
-              {t('oyin.boshqasi')}
-            </button>
-          )}
         </div>
-        <button
-          type="button"
-          className="asosiy-tugma oyin-boshla"
-          onClick={() => {
-            telegram.titra('yengil')
-            setOchiq('rejim')
-          }}
-        >
-          {t('oyin.boshlash')}
-          <OngStrelka size={22} />
-        </button>
+        <ol className="oyin-qadamlar">
+          {oyin.qadamlar.map((x, n) => (
+            <li key={n}>
+              <button
+                type="button"
+                className="oyin-qadam"
+                aria-pressed={n === tanlangan}
+                onClick={() => {
+                  if (n !== tanlangan) telegram.titra('tanlov')
+                  setQadam(n)
+                }}
+              >
+                <span className="qadam-raqam">{n + 1}</span>
+                <span>{x}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="oyin-amal">
+          <button
+            type="button"
+            className="asosiy-tugma"
+            onClick={() => {
+              telegram.titra('yengil')
+              setOchiq('rejim')
+            }}
+          >
+            {t('oyin.boshlash')}
+          </button>
+        </div>
       </div>
 
       {ochiq === 'rejim' && <OyinRejimi oyin={oyin} yopish={() => setOchiq(null)} />}

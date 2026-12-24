@@ -20,6 +20,8 @@ Egasi yuborgan namunalar (Pinterest va ChatGPT maketi) uslubida, 2026-12-23: htt
 | Iliq | Krem fon, sariq, bola kartasi, polapon, toʻrt yoʻnalish | `rasmlar/7-iliq.jpg` |
 | **Birlashgan** (egasi soʻradi) | Nastarin koʻrinishi, Iliq imkoniyatlari | `rasmlar/8-birlashgan.jpg` |
 
+**Tanlangan: 1. Hikoya (egasi, 2026-12-24).** Ilovaga koʻchirilgan, qoidalari `docs/dizayn.md` da.
+
 Birlashgan dizayn asosida 5 ta bosh ekran, 2026-12-23 (egasi soʻradi): https://claude.ai/artifact/XLduNyq5ZUGxLWf96rVLxq
 
 Rang, shrift, menyu, matn va imkoniyatlar bir xil, bosh ekranning tuzilishi har xil. Har birida bosh ekran, ikkinchi varaq va bitta oʻziga xos ekran bor.

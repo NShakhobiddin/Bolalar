@@ -21,6 +21,10 @@ export type Soha = (typeof SOHALAR)[number]
 export const SAVOL_SOHALARI = ['tana', 'aql', 'qalb', 'jamiyat'] as const
 export type SavolSohasi = (typeof SAVOL_SOHALARI)[number]
 
+/** «Bugun» ekranidagi toʻrt yoʻnalish (kontent/yonalishlar.json). */
+export const YONALISHLAR = ['fikrlash', 'harakat', 'nutq', 'his'] as const
+export type Yonalish = (typeof YONALISHLAR)[number]
+
 export const RANGLAR = ['yashil', 'sariq', 'qizil'] as const
 export type Rang = (typeof RANGLAR)[number]
 
@@ -39,6 +43,12 @@ export interface Konikma {
   savol?: string
   /** CDC koʻnikmasi: mazmuni oʻz soʻzimiz bilan berilgan, manba sifatida CDC koʻrsatiladi. */
   cdc?: boolean
+  /** Katta rasm (kontent/bosh-rasmlar.json): «a_yuz-1», «bosh:quchoq» yoki «narsa:suv». */
+  bosh?: string
+  /** Muhit tavsiyalarida yoʻq. */
+  yonalish?: Yonalish
+  /** Shu yosh bosqichining nomi: «Ilk qadamlar». Har yosh paketida bitta koʻnikmada. */
+  bosqich?: string
   /** Manba id lari (YoshPaketi.manbalar kalitlari). */
   m: string[]
 }
@@ -59,6 +69,8 @@ export interface SohaKartasi {
 export interface Mashgulot {
   matn: string
   rasm?: string
+  /** Qadam rasmi yoʻq kundalik ishning katta rasmi (kontent/bosh-rasmlar.json). */
+  bosh?: string
   daqiqa: number
   milliy: boolean
   nomi: string
@@ -75,6 +87,8 @@ export interface Mashgulot {
 export interface Afsona {
   matn: string
   rasm?: string
+  /** Katta rasm (kontent/bosh-rasmlar.json). */
+  bosh?: string
   dalil: 'A' | 'B' | 'C' | null
   manba_qisqa?: string
   afsona: string

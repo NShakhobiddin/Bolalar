@@ -12,17 +12,31 @@
 // - kundalik odatlar bazadagi mashgʻulotga bogʻlangan va har oyga kamida bittadan;
 // - metodlar: bazadagi hukmi bor har metod uchun matn va (ruschada) tarjima bor;
 // - oʻlchamlar jadvali toʻliq (har hafta va oy, ikki jins), tartibli va manbali;
+// - «Bugun»: har koʻnikma va afsonaga katta rasm, har koʻnikmaga yoʻnalish, har yoshga bosqich nomi;
 // - har til uchun paketlar yigʻiladi.
 
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { bazaniOqi, ILDIZ, json, kartaId, KONTENT, natijaManbalari, RANGLAR, SOHALAR } from './baza.mjs'
 import { raqamlar, sozlarSoni, yozuvXatolari } from './yozuv.mjs'
-import { hukmliMetodlar, olchamPaketi, oyinPaketi, savollarPaketi, tilTayyormi, TILLAR, yashirinMashgulotlar, yoshPaketi } from './yigish.mjs'
+import {
+  hukmliMetodlar,
+  olchamPaketi,
+  oyinPaketi,
+  savollarPaketi,
+  tilTayyormi,
+  TILLAR,
+  yashirinMashgulotlar,
+  YONALISHLAR,
+  yonalishi,
+  yoshPaketi,
+} from './yigish.mjs'
 
 const HOLATLAR = ['qoralama', 'mutaxassis_tekshiruvida', 'tasdiqlangan']
 const CHEGARA = { matn: 15, savol: 5, yorliq: 3, holat_matni: 4, javob: 15, band: 10 }
 const HUKMLAR = ['tavsiya_etiladi', 'ehtiyotkorlik', 'tavsiya_etilmaydi']
+/** Ilova 6 yoshgacha (72 oy): undan katta yoshga katta rasm va bosqich nomi shart emas. */
+const ILOVA_OXIRI = 72
 /** «Oʻyin» ekranida har oylik bolaga kamida shuncha oʻyin boʻlsin. */
 const OYIN_KAMIDA = 5
 
@@ -159,6 +173,48 @@ export function kontentniTekshir() {
     for (const mid of m.manba) if (!baza.manbalar.has(mid)) xatolar.push(`metodlar.json: «${id}» → «${mid}» manbasi yoʻq`)
   }
 
+  // --- «Bugun»ning katta rasmlari: har koʻnikma va afsonaga bittadan ---
+  const yonalishlar = json(path.join(KONTENT, 'yonalishlar.json')).yonalishlar
+  if (Object.keys(yonalishlar).join() !== YONALISHLAR.join()) xatolar.push(`yonalishlar.json: kalitlar ${YONALISHLAR.join(', ')} boʻlsin`)
+  const boshRasmlar = json(path.join(KONTENT, 'bosh-rasmlar.json'))
+  const boshRasm = (joy, r) => {
+    const [, tur, nom] = String(r).match(/^(?:(bosh|narsa):)?(.+)$/) ?? []
+    const f = tur === 'bosh' ? ['rasmlar', nom] : tur === 'narsa' ? ['belgilar', `narsa-${nom}`] : ['oyinlar', nom]
+    if (!existsSync(path.join(ILDIZ, 'dizayn', f[0], `${f[1]}.svg`))) xatolar.push(`bosh-rasmlar.json: ${joy} → «${r}» rasmi yoʻq`)
+  }
+  for (const oy of baza.yoshlar) {
+    for (const soha of SOHALAR) {
+      const id = kartaId(oy, soha)
+      const holatlar = baza.karta.get(id).normal_holat
+      const r = boshRasmlar.konikmalar[id]
+      if (r) {
+        if (r.length !== holatlar.length) xatolar.push(`bosh-rasmlar.json: ${id} da ${r.length} rasm, bazada ${holatlar.length} koʻnikma`)
+        r.forEach((q, i) => boshRasm(`${id}[${i}]`, q))
+      } else if (oy < ILOVA_OXIRI) xatolar.push(`bosh-rasmlar.json: ${id} yoʻq`)
+      if (soha === 'muhit' || oy >= ILOVA_OXIRI) continue
+      for (const n of holatlar) if (!yonalishi(soha, n.soha)) xatolar.push(`yonalishlar.json: «${n.soha}» (${id}) hech bir yoʻnalishda yoʻq`)
+    }
+  }
+  for (const id of baza.afsonalar.keys()) {
+    if (boshRasmlar.afsonalar[id]) boshRasm(id, boshRasmlar.afsonalar[id])
+    else xatolar.push(`bosh-rasmlar.json: «${id}» afsonasi yoʻq`)
+  }
+  // Ilovada koʻrinadigan har mashgʻulotning rasmi bor: oʻyin qadami yoki shu fayldagi rasm.
+  const qadamRasmlari = json(path.join(ILDIZ, 'dizayn', 'oyinlar', 'royxat.json'))
+  for (const [id, r] of Object.entries(boshRasmlar.mashgulotlar)) {
+    if (!baza.mashgulotlar.has(id)) xatolar.push(`bosh-rasmlar.json: «${id}» mashgʻuloti bazada yoʻq`)
+    boshRasm(id, r)
+  }
+  for (const oy of baza.yoshlar.filter((o) => o < ILOVA_OXIRI)) {
+    for (const soha of SOHALAR) {
+      for (const { id } of baza.karta.get(kartaId(oy, soha)).mashgulotlar) {
+        if (!yashirin.has(id) && !qadamRasmlari[id] && !boshRasmlar.mashgulotlar[id]) xatolar.push(`bosh-rasmlar.json: «${id}» mashgʻulotining rasmi yoʻq`)
+      }
+    }
+  }
+  for (const id of Object.keys(boshRasmlar.konikmalar)) if (!baza.karta.has(id)) xatolar.push(`bosh-rasmlar.json: «${id}» kartasi bazada yoʻq`)
+  for (const id of Object.keys(boshRasmlar.afsonalar)) if (!baza.afsonalar.has(id)) xatolar.push(`bosh-rasmlar.json: «${id}» afsonasi bazada yoʻq`)
+
   const hisobot = {}
 
   for (const til of TILLAR) {
@@ -253,6 +309,23 @@ export function kontentniTekshir() {
             sanoq.savol++
           }
         })
+      }
+    }
+
+    // --- Bosqich nomlari: har yoshda bitta, ostida qaysi koʻnikma jumlasi chiqishi manba_maydon da ---
+    const bosqichlar = fayl('bosqichlar.json')
+    if (!bosqichlar) x('bosqichlar.json', 'fayl yoʻq')
+    else {
+      holatTekshir('bosqichlar.json', bosqichlar.holat)
+      for (const oy of baza.yoshlar) {
+        const b = bosqichlar.yozuvlar[oy]
+        if (!b) {
+          if (oy < ILOVA_OXIRI) x('bosqichlar.json', `${oy} oy yoʻq`)
+          continue
+        }
+        matnTekshir(`bosqichlar.json: ${oy}`, b.nomi, CHEGARA.yorliq, '')
+        const [, id, i] = String(b.manba_maydon).match(/^(\d+oy_(?!muhit)\w+)\.normal_holat\[(\d+)\]$/) ?? []
+        if (!id || !id.startsWith(`${oy}oy_`) || !baza.karta.get(id)?.normal_holat[Number(i)]) x(`bosqichlar.json: ${oy}`, `manba_maydon «${b.manba_maydon}»`)
       }
     }
 

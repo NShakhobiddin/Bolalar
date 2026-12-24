@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
-import type { Manba, Mashgulot, Odat, Soha, YoshPaketi } from '../kontent'
+import { SOHALAR, type Manba, type Mashgulot, type Odat, type Soha, type Yonalish, type YoshPaketi } from '../kontent'
 import { useIlova } from '../kontekst'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { OngStrelka, XatBelgisi } from './Belgilar'
+import { KattaRasm } from './KattaRasm'
 import { Varaqa } from './Varaqa'
 
 /** «Batafsil» ortidagi toʻliq matn: bazadan olinadi, ekrandagi 15 soʻz chegarasi bu yerda amal qilmaydi. */
@@ -12,7 +13,7 @@ export function Bolak({ nom, children }: { nom: string; children: ReactNode }) {
   return (
     <section className="bolak">
       <h3 className="bolak-nom">{nom}</h3>
-      {children}
+      <div className="karta">{children}</div>
     </section>
   )
 }
@@ -70,12 +71,43 @@ interface Umumiy {
   yopish(): void
 }
 
+/** Bitta yoʻnalishda shu yoshdagi koʻnikmalar: har biri rasm va jumla, bosilsa «Batafsil». */
+export function YonalishVaraqasi({
+  paket,
+  yonalish,
+  yosh,
+  ochish,
+  yopish,
+}: Umumiy & { yonalish: Yonalish; yosh: string; ochish(soha: Soha, indeks: number): void }) {
+  const { t } = useTil()
+  const bandlar = SOHALAR.flatMap((soha) =>
+    paket.sohalar[soha].konikmalar.flatMap((k, indeks) => (k.yonalish === yonalish ? [{ soha, indeks, k }] : [])),
+  )
+  return (
+    <Varaqa sarlavha={t(`yonalish.${yonalish}`)} ustYozuv={yosh} yopish={yopish}>
+      <ul className="konikma-royxat">
+        {bandlar.map(({ soha, indeks, k }) => (
+          <li key={`${soha}.${indeks}`}>
+            <button type="button" className="konikma-qator" onClick={() => ochish(soha, indeks)}>
+              <span className={`konikma-rasm rang-${yonalish}`}>
+                <KattaRasm kalit={k.bosh} />
+              </span>
+              <span className="konikma-matn">{k.matn}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <Oxiri joy={`${paket.oy}oy: ${yonalish}`} qoralama={bandlar.some(({ soha }) => paket.sohalar[soha].holat === 'qoralama')} />
+    </Varaqa>
+  )
+}
+
 export function KonikmaBatafsil({ paket, soha, indeks, yopish }: Umumiy & { soha: Soha; indeks: number }) {
   const { t } = useTil()
   const karta = paket.sohalar[soha]
   const k = karta.konikmalar[indeks]
   return (
-    <Varaqa sarlavha={k.matn} ustYozuv={t(`soha.${soha}`)} yopish={yopish}>
+    <Varaqa sarlavha={k.matn} ustYozuv={t(k.yonalish ? `yonalish.${k.yonalish}` : `soha.${soha}`)} yopish={yopish} rasm={k.bosh}>
       {karta.nega && (
         <Bolak nom={t('bat.nega')}>
           <p>{karta.nega}</p>
@@ -137,10 +169,9 @@ export function MashgulotVaraqasi({
         </ol>
       </Bolak>
       {m.xavfsizlik && (
-        <section className="bolak ogoh-quti">
-          <h3 className="bolak-nom">{t('bat.xavfsizlik')}</h3>
+        <Bolak nom={t('bat.xavfsizlik')}>
           <p>{m.xavfsizlik}</p>
-        </section>
+        </Bolak>
       )}
       {m.osonroq && (
         <Bolak nom={t('bat.osonroq')}>
@@ -170,14 +201,13 @@ export function OdatBolagi({ odat, paket, ochish }: { odat: Odat; paket: YoshPak
   const m = paket.mashgulotlar[odat.mashgulot]
   if (!m) return null
   return (
-    <section className="bolak odat-quti">
-      <h3 className="bolak-nom">{t('bat.odat')}</h3>
+    <Bolak nom={t('bat.odat')}>
       <p className="odat-nom">{odat.nomi}</p>
       <p>{m.matn}</p>
       <button type="button" className="amal-qator" onClick={ochish}>
-        {t('bat.odat_qanday')} <OngStrelka />
+        {t('bat.odat_qanday')} <OngStrelka size={18} />
       </button>
-    </section>
+    </Bolak>
   )
 }
 
@@ -204,7 +234,7 @@ export function AfsonaBatafsil({ paket, id, soha, yopish }: Umumiy & { id: strin
   const { t } = useTil()
   const a = paket.afsonalar[id]
   return (
-    <Varaqa sarlavha={a.matn} ustYozuv={t('bugun.xavotir_olmang')} yopish={yopish}>
+    <Varaqa sarlavha={a.matn} ustYozuv={t('bugun.xavotir_olmang')} yopish={yopish} rasm={a.bosh}>
       <Bolak nom={t('bat.afsona')}>
         <p className="afsona-matn">{a.afsona}</p>
       </Bolak>

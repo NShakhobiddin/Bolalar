@@ -17,46 +17,47 @@ Shuning uchun menyuda shu toʻrt band bor («Oʻyin» 2026-12-11 da qoʻshildi, 
 
 ## 1. Bugun
 
-Rasm: `dizayn/ekranlar/1-bugun-1.png`, `-2.png`, `-3.png`. Namuna: `dizayn/namuna-html/bugun.html`.
+Rasm: `dizayn/ekranlar/1-bugun.png`, `1-bugun-past.png`. Dizayn: «Hikoya» (egasi, 2026-12-24, `docs/qarorlar.md`, 48).
 
 - Kuniga bitta karta, uch varaq. Instagram «stories» kabi varaqlanadi.
-- Varaq tuzilishi: tepada uch boʻlakli chiziq va bola chipi, katta rasm, sariq yorliq, bitta jumla (30px), kulrang izoh, «Batafsil» va sariq «keyingi» tugmasi.
+- Birinchi koʻrinish: tepada salom va bolaning yoshi, uch boʻlakli chiziq, butun enli rasm, ustiga chiqqan oq varaqda bitta jumla, izoh, «Batafsil» (oʻyinda «Oʻynaymiz») va «keyingi».
 - Varaqlar:
   1. «Nima boʻlyapti»: shu yoshdagi bitta koʻnikma. Manba: `normal_holat`.
-  2. «Bugun sinab koʻring»: bitta mashgʻulotning bitta qadami va davomiyligi. Manba: `mashgulotlar`.
+  2. «Sinab koʻring»: bitta mashgʻulotning bitta qadami va davomiyligi. Manba: `mashgulotlar`.
   3. «Xavotir olmang»: bitta afsonaning rad etilishi. Manba: `afsonalar`.
-- Karta foni sohaning och rangi. Kun sohasi kunlar boʻyicha almashadi.
-- «Batafsil»: shu kartaning bazadagi toʻliq matni (hali chizilmagan).
+- Pastga aylantirilsa: bugungi oʻyin, hayotining nechanchi kuni va keyingi oyigacha qolgan kun, yosh bosqichi kartasi («Tayanchsiz oʻtirish»), «Bu yoshda nimalar rivojlanadi?»: toʻrt yoʻnalish (fikrlash, harakat, nutq, his-tuygʻular). Bular qisqa yorliq, uzun matn «Batafsil» ortida.
+- Yoʻnalish bosilsa, shu yoshdagi koʻnikmalar roʻyxati ochiladi. Bu menyu bandi emas va baho emas.
+- «Hayotining N-kuni» taqvim hisobi, seriya emas: kirgan-kirmaganga bogʻliq emas.
 
 ## Oʻyin
 
 Rasm: `dizayn/ekranlar/4-oyin.png`, `4-oyin-rejim.png`.
 
-- Kuniga bitta oʻyin: katta rasm, «Bugungi oʻyin» yorligʻi, oʻyin nomi, bitta jumla, daqiqa. Fon oʻyin sohasining och rangi.
-- «Oʻynaymiz» (sariq): qadamma-qadam rejim. Avval kerakli narsalar va xavfsizlik, keyin har qadam alohida katta harf bilan, oxirida «osonroq / qiyinroq» (bazada boʻlsa).
+- Kuniga bitta oʻyin: katta rasm, oʻyin nomi, daqiqa, kerakli narsalar va qadamlar roʻyxati.
+- «Oʻynaymiz» (asosiy tugma): qadamma-qadam rejim. Avval kerakli narsalar va xavfsizlik, keyin har qadam alohida katta harf bilan, oxirida «osonroq / qiyinroq» (bazada boʻlsa).
 - «Batafsil»: maqsad, materiallar, qadamlar, xavfsizlik, manbalar. «Boshqasi»: shu kunning keyingi oʻyini (masalan, kerakli narsa uyda boʻlmasa).
 - Oʻyinlar bazadagi mashgʻulotlardan (`kontent/oyinlar.json`), bolaning aniq oyiga qarab. Sohalar navbatma-navbat almashadi; roʻyxat tugagach takrorlanadi.
 - Hech narsa hisoblanmaydi: ball, seriya, «bajardim» yoʻq.
 
 ## 2. Savol
 
-Rasm: `dizayn/ekranlar/2-savol.png`. Namuna: `dizayn/namuna-html/savol.html`.
+Rasm: `dizayn/ekranlar/2-savol.png`, `2-javob.png`.
 
-- Sarlavha «Nima bezovta qilyapti?», qidiruv maydoni, shu yoshda koʻp soʻraladigan 6 ta tashvish (belgi va 1–2 soʻz).
-- Tashvish bosilganda javob kartasi: svetofor yorligʻi («Bu yoshda odatiy»), bitta jumla, ikki tugma: «Nima qilay?» va «Shifokorga qachon?».
+- Sarlavha «Nima bezovta qilyapti?», qidiruv maydoni, shu yoshda koʻp soʻraladigan 6 ta tashvish (belgi, 1–2 soʻz va svetofor holati).
+- Tashvish bosilganda javob oynasi: svetofor holati («Bu yoshda odatiy»), bitta jumla, «Nima qilay?» va «Shifokorga qachon?».
 - Manba: `kartalar/kutubxona/muammolar.json` (`nomi`, `izoh`, `qachon_shifokorga`, `yosh`).
 - Tashvish yorliqlari onaning tilida yoziladi: bazada «Nutq kechikishi», ekranda «Gapirmaydi».
 - Mashhur metodlar (2026-12-22): ona «Doman» yoki «Zaysev» deb qidirsa, hukm va bitta jumla chiqadi. Roʻyxati «Hammasi» oxirida. Manba: `kartalar/kutubxona/metodlar.json` (`hukm`, `goya`, `qadamlar`, `dalil_izoh`, `ehtiyot`).
 
 ## 3. Oʻsish
 
-Rasm: `dizayn/ekranlar/3-osish.png`. Namuna: `dizayn/namuna-html/osish.html`.
+Rasm: `dizayn/ekranlar/3-osish.png`.
 
-- Yoʻl: tuxumdan katta polapongacha. Hozirgi bosqich katta va sariq doirada, oʻtgan va kelgusi bosqichlar xira.
+- Yoʻl: yoshlar oʻsib boradigan ustunlar, hozirgi yosh ustunida polapon turadi. Boshqa ustun bosilsa, oʻsha yosh koʻrinadi.
 - Yoʻl ostida «Oʻlchamlar» kartasi (2026-12-22): shu yoshdagi vazn, boʻy va bosh aylanasi oraligʻi. Qiz va oʻgʻil jadvali alohida.
-- Undan keyin «2 yoshda odatda» kartasi: koʻnikma va ikki tugma, «Ha» va «Hali yoʻq».
+- Savollar bittadan chiqadi: bitta savol, «Ha» va «Hali yoʻq». «Hamma savollar» roʻyxatida javobni koʻrish va oʻzgartirish mumkin.
 - Natija bazadagi `svetofor` qoidasi bilan beriladi (yashil, sariq, qizil: `shart` va `harakat`).
-- Muhim: natija uchun shu yoshning barcha koʻnikmalari soʻralishi kerak. Rasmda uchtasi koʻrsatilgan, bu faqat koʻrinish. Qisman javobdan «hammasi joyida» degan xulosa chiqarilmaydi.
+- Muhim: natija uchun shu yoshning barcha koʻnikmalari soʻralishi kerak. Qisman javobdan «hammasi joyida» degan xulosa chiqarilmaydi.
 
 ## Ekrandan tashqari gʻoyalar
 
@@ -64,7 +65,3 @@ Rasm: `dizayn/ekranlar/3-osish.png`. Namuna: `dizayn/namuna-html/osish.html`.
 - «Dadasiga yuborish»: kartani oilaga ulashish.
 - Har bosqichda shu yoshga mos Polapon kitobi tavsiyasi (bazada `tavsiya_kitob` maydoni bor, hozir boʻsh).
 - Kuzatuv varaqasini chop etish (bazada `chop_etiladigan`).
-
-## Hali chizilmagan
-
-Kirish va yosh tanlash, «Batafsil» sahifasi, javob kartasining «Nima qilay?» va «Shifokorga qachon?» holatlari, Oʻsish natijasi, tungi rejim, boʻsh va xato holatlar.

@@ -1,4 +1,4 @@
-// Interfeys belgilari: 24 x 24, 2px chiziq, emoji emas (CLAUDE.md).
+// Interfeys belgilari: 24 x 24, 1,8px chiziq, emoji emas (CLAUDE.md).
 
 import type { ReactNode } from 'react'
 
@@ -6,7 +6,7 @@ interface Props {
   size?: number
 }
 
-function Chiziq({ size = 22, qalin = 2, children }: Props & { qalin?: number; children: ReactNode }) {
+function Chiziq({ size = 22, qalin = 1.8, children }: Props & { qalin?: number; children: ReactNode }) {
   return (
     <svg
       width={size}
@@ -28,8 +28,8 @@ function Chiziq({ size = 22, qalin = 2, children }: Props & { qalin?: number; ch
 export function BugunBelgisi(p: Props) {
   return (
     <Chiziq {...p}>
-      <rect x="5" y="4" width="14" height="16" rx="3" />
-      <path d="M9 9 H15 M9 13 H13" />
+      <path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" />
+      <path d="M9.5 20.5V15a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5.5" />
     </Chiziq>
   )
 }
@@ -38,9 +38,9 @@ export function BugunBelgisi(p: Props) {
 export function OyinBelgisi(p: Props) {
   return (
     <Chiziq {...p}>
-      <rect x="3.5" y="13" width="8" height="7.5" rx="1.5" />
-      <rect x="12.5" y="13" width="8" height="7.5" rx="1.5" />
-      <path d="M8 10 L12 3.5 L16 10 Z" />
+      <rect x="3.5" y="12.5" width="8" height="8" rx="2" />
+      <rect x="12.5" y="12.5" width="8" height="8" rx="2" />
+      <rect x="8" y="3.5" width="8" height="8" rx="2" />
     </Chiziq>
   )
 }
@@ -48,9 +48,8 @@ export function OyinBelgisi(p: Props) {
 export function SavolBelgisi(p: Props) {
   return (
     <Chiziq {...p}>
-      <path d="M5 4.5 H19 A1 1 0 0 1 20 5.5 V15 A1 1 0 0 1 19 16 H12 L8 20 V16 H5 A1 1 0 0 1 4 15 V5.5 A1 1 0 0 1 5 4.5 Z" />
-      <path d="M10 8.6 A2.1 2.1 0 1 1 12.9 10.6 C12.3 10.9 12 11.3 12 12" />
-      <path d="M12 13.9 V14" />
+      <path d="M12 4c4.7 0 8.5 3.2 8.5 7.3s-3.8 7.3-8.5 7.3c-1 0-2-.2-3-.5L4.5 20l1.2-3.6C4.3 15 3.5 13.3 3.5 11.3 3.5 7.2 7.3 4 12 4z" />
+      <path d="M10 9.7a2 2 0 1 1 2.8 1.9c-.6.3-.8.6-.8 1.2 M12 15.2v.01" />
     </Chiziq>
   )
 }
@@ -58,16 +57,16 @@ export function SavolBelgisi(p: Props) {
 export function OsishBelgisi(p: Props) {
   return (
     <Chiziq {...p}>
-      <path d="M12 20 V11" />
-      <path d="M12 12 C12 7.5 8.5 6 5 6 C5 10 7.5 12 12 12 Z" />
-      <path d="M12 15 C12 11.5 15 10 19 10 C19 13.5 16.5 15 12 15 Z" />
+      <path d="M12 20.5V11" />
+      <path d="M12 13.5c0-3.6-2.5-6-7-6 0 4 2.5 6.3 7 6z" />
+      <path d="M12 11c0-4 2.8-6.5 7.5-6.5 0 4.5-3 7-7.5 6.5z" />
     </Chiziq>
   )
 }
 
-export function OngStrelka({ size = 26 }: Props) {
+export function OngStrelka({ size = 24 }: Props) {
   return (
-    <Chiziq size={size} qalin={2.6}>
+    <Chiziq size={size} qalin={2}>
       <path d="M5 12 H19 M13 6 L19 12 L13 18" />
     </Chiziq>
   )
@@ -75,7 +74,7 @@ export function OngStrelka({ size = 26 }: Props) {
 
 export function ChapStrelka({ size = 22 }: Props) {
   return (
-    <Chiziq size={size} qalin={2.4}>
+    <Chiziq size={size} qalin={2}>
       <path d="M19 12 H5 M11 6 L5 12 L11 18" />
     </Chiziq>
   )
@@ -83,7 +82,7 @@ export function ChapStrelka({ size = 22 }: Props) {
 
 export function QidiruvBelgisi(p: Props) {
   return (
-    <Chiziq {...p} qalin={2.4}>
+    <Chiziq {...p} qalin={2}>
       <circle cx="10.5" cy="10.5" r="6" />
       <path d="M15 15 L20 20" />
     </Chiziq>
@@ -92,7 +91,7 @@ export function QidiruvBelgisi(p: Props) {
 
 export function YopishBelgisi(p: Props) {
   return (
-    <Chiziq {...p} qalin={2.4}>
+    <Chiziq {...p} qalin={2}>
       <path d="M6 6 L18 18 M18 6 L6 18" />
     </Chiziq>
   )
@@ -100,7 +99,7 @@ export function YopishBelgisi(p: Props) {
 
 export function PastBelgisi(p: Props) {
   return (
-    <Chiziq {...p} qalin={2.4}>
+    <Chiziq {...p} qalin={2}>
       <path d="M6 9 L12 15 L18 9" />
     </Chiziq>
   )
@@ -108,7 +107,7 @@ export function PastBelgisi(p: Props) {
 
 export function TasdiqBelgisi(p: Props) {
   return (
-    <Chiziq {...p} qalin={2.6}>
+    <Chiziq {...p} qalin={2.2}>
       <path d="M5 12.5 L10 17.5 L19 7" />
     </Chiziq>
   )
@@ -116,7 +115,7 @@ export function TasdiqBelgisi(p: Props) {
 
 export function EhtiyotBelgisi(p: Props) {
   return (
-    <Chiziq {...p} qalin={2.6}>
+    <Chiziq {...p} qalin={2.2}>
       <path d="M12 4.5 V13.5 M12 19 V19.1" />
     </Chiziq>
   )
@@ -184,4 +183,48 @@ export function KitobBelgisi(p: Props) {
       <path d="M12 7 V19.5" />
     </Chiziq>
   )
+}
+
+/** Yana biri: «Oʻyin»dagi boshqa oʻyin. */
+export function AylanBelgisi(p: Props) {
+  return (
+    <Chiziq {...p}>
+      <path d="M4.5 12a7.5 7.5 0 0 1 13-5.1L19.5 9 M19.5 4.5V9H15 M19.5 12a7.5 7.5 0 0 1-13 5.1L4.5 15 M4.5 19.5V15H9" />
+    </Chiziq>
+  )
+}
+
+export function PleyBelgisi({ size = 20 }: Props) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M8.5 5.8v12.4a.6.6 0 0 0 .9.5l9.6-6.2a.6.6 0 0 0 0-1L9.4 5.3a.6.6 0 0 0-.9.5z" />
+    </svg>
+  )
+}
+
+export function OdamBelgisi(p: Props) {
+  return (
+    <Chiziq {...p}>
+      <circle cx="12" cy="8.5" r="4" />
+      <path d="M4.5 20c.8-3.8 3.7-6 7.5-6s6.7 2.2 7.5 6" />
+    </Chiziq>
+  )
+}
+
+/** Toʻrt yoʻnalish va sohalar belgilari: `kalit` — yoʻnalish yoki soha nomi. */
+const YONALISH_SHAKLLARI: Record<string, ReactNode> = {
+  fikrlash: (
+    <path d="M12 5.5a3 3 0 0 0-5.5 1A3.2 3.2 0 0 0 4 10a3.2 3.2 0 0 0 .7 4.5A3.2 3.2 0 0 0 8 18.7a2.6 2.6 0 0 0 4-.7z M12 5.5a3 3 0 0 1 5.5 1A3.2 3.2 0 0 1 20 10a3.2 3.2 0 0 1-.7 4.5 3.2 3.2 0 0 1-3.3 4.2 2.6 2.6 0 0 1-4-.7z M8 10.5c1.2 0 2 .8 2 2 M16 10.5c-1.2 0-2 .8-2 2" />
+  ),
+  harakat: (
+    <path d="M8.5 4c1.9 0 2.8 1.9 2.7 4.3-.1 1.8-.7 2.9-.7 4.2H6.3C6 11 5.5 10 5.5 8c0-2.4 1.2-4 3-4z M6.5 15h4c0 1.7-.7 2.8-2 2.8s-2-1.1-2-2.8z M15.7 7c1.8 0 2.9 1.6 2.9 4 0 1.8-.5 2.8-.8 4.2h-4.1c0-1.3-.6-2.4-.7-4.2C12.9 8.7 13.9 7 15.7 7z M13.7 17.7h4c0 1.7-.7 2.8-2 2.8s-2-1.1-2-2.8z" />
+  ),
+  nutq: (
+    <path d="M12 4.5c4.7 0 8.5 3 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L4.5 20l1.2-3.5c-1.4-1.2-2.2-3-2.2-5 0-4 3.8-7 8.5-7z M8.3 11.5v.01 M12 11.5v.01 M15.7 11.5v.01" />
+  ),
+  his: <path d="M12 20s-7.8-4.5-7.8-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.8 2.4C19.8 15.5 12 20 12 20z" />,
+}
+
+export function YonalishBelgisi({ kalit, size = 24 }: { kalit: string; size?: number }) {
+  return <Chiziq size={size}>{YONALISH_SHAKLLARI[kalit]}</Chiziq>
 }

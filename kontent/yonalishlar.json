@@ -1,0 +1,9 @@
+{
+ "izoh": "«Bugun» ekranidagi toʻrt yoʻnalish: bazadagi koʻnikmaning `soha` belgisi qaysi yoʻnalishga kirishi. Boʻlinish CDC koʻnikmalarining toʻrt guruhiga oʻxshash: fikrlash, harakat (ovqatlanish va kiyinish ham), nutq, his-tuygʻular (muloqot va birga oʻynash ham). Muhit tavsiyalari yoʻnalishga kirmaydi.",
+ "yonalishlar": {
+  "fikrlash": ["Fikrlash", "Ko'rish", "Hisob", "Diqqat"],
+  "harakat": ["Harakat", "Yirik harakat", "Mayda harakat", "Refleks", "O'sish", "Mustaqillik", "O'ziga xizmat"],
+  "nutq": ["Nutq", "Eshitish", "Savod"],
+  "his": ["Hissiyot", "Bog'lanish", "Muloqot", "O'yin", "Empatiya", "Hamdardlik", "O'zini anglash", "O'zini boshqarish", "O'zini ifoda", "O'ziga ishonch", "Qo'rquv", "Tartib", "Do'stlik", "Yordam", "Qoidalar", "Munosabat", "Guruh"]
+ }
+}

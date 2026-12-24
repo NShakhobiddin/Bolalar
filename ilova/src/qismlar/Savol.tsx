@@ -1,25 +1,24 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { savolPaketiniYukla, type SavolPaketi, type Soha, type Tashvish } from '../kontent'
+import { useMemo, useState, type ReactNode } from 'react'
+import { savolPaketiniYukla, yoshNomi, type SavolPaketi, type Soha, type Tashvish } from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
 import { qidir, yoshdaKorinishi, yoshgaMos } from '../qidiruv'
-import { POLAPON, savolBelgisi } from '../rasmlar'
+import { savolBelgisi } from '../rasmlar'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { Bolak, Manbalar, Oxiri } from './Batafsil'
 import { KitobBelgisi, QidiruvBelgisi, SavolBelgisi, YopishBelgisi } from './Belgilar'
-import { HolatBelgisi } from './Holat'
+import { KattaHolat, Shakl } from './Holat'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
-import { MetodJavobi } from './Metod'
+import { HukmBelgisi, MetodJavobi } from './Metod'
 import { Varaqa } from './Varaqa'
 
 /** Bosh sahifada koʻrinadigan tashvishlar soni (TZ S2). */
 const KOP_SORALADI = 6
 
-type Ochiq = 'nima' | 'shifokor' | null
-
 /**
- * «Savol» ekrani: ona tashvishini tanlaydi yoki qidiradi, javob bitta jumla va
- * svetofor holati (rang, shakl, soʻz) bilan chiqadi. Tashxis qoʻyilmaydi.
+ * «Savol» ekrani: ona tashvishini tanlaydi yoki qidiradi. Roʻyxatda har tashvish yonida shu
+ * yoshdagi svetofor holati (rang, shakl, soʻz); bosilsa javob alohida oynada ochiladi.
+ * Tashxis qoʻyilmaydi.
  * Mashhur metodlar («Doman», «Montessori») qidiruvda va «Hammasi» oxirida, alohida sarlavha ostida.
  */
 export function Savol() {
@@ -46,20 +45,12 @@ export function Savol() {
   const metod = paket.metodlar.find((x) => x.id === tanlangan)
   const tanla = (id: string) => {
     telegram.titra('tanlov')
-    setTanlangan(id === tanlangan ? null : id)
+    setTanlangan(id)
   }
 
   return (
     <main className="sahifa savol">
-      <header className="sahifa-tepa">
-        <h1 className="sarlavha">{t('savol.sarlavha')}</h1>
-        <span className="doira-fon tepa-polapon">
-          <img src={POLAPON} alt="" />
-        </span>
-      </header>
-
       <label className="qidiruv">
-        <QidiruvBelgisi size={24} />
         <span className="yashirin">{t('savol.qidiruv')}</span>
         <input
           type="search"
@@ -73,11 +64,18 @@ export function Savol() {
           }}
         />
         {sorov && (
-          <button type="button" className="qidiruv-tozalash" onClick={() => setSorov('')} aria-label={t('savol.tozalash')}>
-            <YopishBelgisi size={18} />
+          <button type="button" className="doira-tugma" onClick={() => setSorov('')} aria-label={t('savol.tozalash')}>
+            <YopishBelgisi size={20} />
           </button>
         )}
+        {!sorov && (
+          <span className="doira-tugma" aria-hidden="true">
+            <QidiruvBelgisi />
+          </span>
+        )}
       </label>
+
+      <h1 className="sarlavha">{t('savol.sarlavha')}</h1>
 
       {topilmadi && (
         <div className="topilmadi" role="status">
@@ -89,7 +87,9 @@ export function Savol() {
       {royxat.length > 0 && (
         <>
           <div className="royxat-tepa">
-            <h2 className="kichik-nom">{qidirilmoqda && !topilmadi ? t('savol.natijalar') : t('savol.kop')}</h2>
+            <h2 className="kichik-nom">
+              {qidirilmoqda && !topilmadi ? t('savol.natijalar') : hammasi ? t('savol.hammasi') : t('savol.kop')}
+            </h2>
             {!qidirilmoqda && (
               <button type="button" className="matn-tugma" aria-expanded={hammasi} onClick={() => setHammasi((h) => !h)}>
                 {hammasi ? t('savol.kamroq') : t('savol.hammasi')}
@@ -98,15 +98,13 @@ export function Savol() {
           </div>
           <ul className="tashvishlar">
             {royxat.map((x) => (
-              <Tanlov key={x.id} yozuv={x} tanlangan={tanlangan} tanla={tanla}>
-                <TashvishBelgisi kalit={x.belgi} />
+              <Tanlov key={x.id} yozuv={x} tanla={tanla} belgi={<TashvishBelgisi kalit={x.belgi} />}>
+                <HolatYozuvi tashvish={yoshdaKorinishi(x, nuqta)} />
               </Tanlov>
             ))}
           </ul>
         </>
       )}
-
-      {javob && <Javob key={javob.id} tashvish={javob} paket={paket} />}
 
       {metodlar.length > 0 && (
         <>
@@ -115,144 +113,111 @@ export function Savol() {
           </div>
           <ul className="tashvishlar">
             {metodlar.map((x) => (
-              <Tanlov key={x.id} yozuv={x} tanlangan={tanlangan} tanla={tanla}>
-                <KitobBelgisi size={24} />
+              <Tanlov key={x.id} yozuv={x} tanla={tanla} belgi={<KitobBelgisi size={24} />}>
+                <HukmBelgisi hukm={x.hukm} />
               </Tanlov>
             ))}
           </ul>
         </>
       )}
 
-      {metod && <MetodJavobi key={metod.id} metod={metod} paket={paket} />}
+      {paket.holat === 'qoralama' && <p className="eslatma-yozuv">{t('qoralama.izoh')}.</p>}
+
+      {javob && <Javob tashvish={javob} paket={paket} yosh={yoshNomi(nuqta, til)} yopish={() => setTanlangan(null)} />}
+      {metod && <MetodJavobi metod={metod} paket={paket} yopish={() => setTanlangan(null)} />}
     </main>
   )
 }
 
-/** Roʻyxatdagi bitta karta: tashvish yoki metod. */
+/** Roʻyxatdagi bitta qator: tashvish yoki metod. */
 function Tanlov({
   yozuv: x,
-  tanlangan,
   tanla,
+  belgi,
   children,
 }: {
   yozuv: { id: string; soha: Soha; yorliq: string }
-  tanlangan: string | null
   tanla(id: string): void
+  belgi: ReactNode
   children: ReactNode
 }) {
   return (
     <li>
-      <button type="button" className={`tashvish soha-${x.soha}`} aria-pressed={x.id === tanlangan} onClick={() => tanla(x.id)}>
-        <span className="tashvish-belgi">{children}</span>
-        <TashvishNomi matn={x.yorliq} />
+      <button type="button" className="tashvish" onClick={() => tanla(x.id)}>
+        <span className={`tashvish-belgi rang-${x.soha}`}>{belgi}</span>
+        <span className="tashvish-matn">
+          <span className="tashvish-nom">{x.yorliq}</span>
+          {children}
+        </span>
       </button>
     </li>
   )
 }
 
-/** Yorliq shrifti shundan kichraymaydi; undan keyin soʻz boʻlinadi (oxirgi chora). */
-const YORLIQ_ENG_KICHIK = 12
-
-/**
- * Tashvish yorligʻi. Eng uzun soʻz kartaga sigʻmasa («Температура», «koʻrsatmaydi»), shrift
- * yarim pikseldan kichrayadi: soʻz oʻrtasidan boʻlinmasin. Harflar soni emas, haqiqiy kenglik
- * oʻlchanadi, chunki kirill harflari lotindan keng.
- */
-function TashvishNomi({ matn }: { matn: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const moslash = () => {
-      el.style.fontSize = ''
-      el.classList.add('olchanmoqda')
-      let olcham = parseFloat(getComputedStyle(el).fontSize)
-      while (el.scrollWidth > el.clientWidth + 0.5 && olcham > YORLIQ_ENG_KICHIK) {
-        olcham -= 0.5
-        el.style.fontSize = `${olcham}px`
-      }
-      el.classList.remove('olchanmoqda')
-    }
-    moslash()
-    let tirik = true
-    // Shrift keyinroq yuklansa, kengliklar oʻzgaradi.
-    void document.fonts?.ready.then(() => tirik && moslash())
-    window.addEventListener('resize', moslash)
-    return () => {
-      tirik = false
-      window.removeEventListener('resize', moslash)
-    }
-  }, [matn])
+function HolatYozuvi({ tashvish: x }: { tashvish: Tashvish }) {
+  const { t } = useTil()
   return (
-    <span ref={ref} className="tashvish-nom">
-      {matn}
+    <span className="holat-yozuv">
+      <Shakl rang={x.rang} size={14} />
+      <span className="yashirin">{t(`shakl.${x.rang}`)}: </span>
+      {x.holat_matni}
     </span>
   )
 }
 
 function TashvishBelgisi({ kalit }: { kalit: string }) {
   const src = savolBelgisi(kalit)
-  return src ? <img src={src} alt="" width={24} height={24} /> : <SavolBelgisi size={24} />
+  return src ? <img src={src} alt="" width={25} height={25} /> : <SavolBelgisi size={25} />
 }
 
-function Javob({ tashvish: x, paket }: { tashvish: Tashvish; paket: SavolPaketi }) {
+/** Javob oynasi: katta svetofor shakli, bitta jumla, nima qilish va qachon shifokorga. */
+function Javob({
+  tashvish: x,
+  paket,
+  yosh,
+  yopish,
+}: {
+  tashvish: Tashvish
+  paket: SavolPaketi
+  yosh: string
+  yopish(): void
+}) {
   const { t } = useTil()
-  const [ochiq, setOchiq] = useState<Ochiq>(null)
   const [batafsil, setBatafsil] = useState(false)
-  const karta = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const tinch = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    karta.current?.scrollIntoView({ block: 'nearest', behavior: tinch ? 'auto' : 'smooth' })
-  }, [ochiq])
-
-  const almashtir = (q: Exclude<Ochiq, null>) => setOchiq((o) => (o === q ? null : q))
-
   return (
-    <section className="javob-karta" ref={karta} aria-live="polite">
-      {x.rang === 'qizil' && <p className="shoshilinch">{t('savol.kutmasdan')}</p>}
-      <HolatBelgisi rang={x.rang} matn={x.holat_matni} />
-      <p className="javob-matn">{x.javob}</p>
-      <div className="javob-tugmalar">
-        {x.nima_qilay.length > 0 && (
-          <button type="button" className="kapsula" aria-expanded={ochiq === 'nima'} onClick={() => almashtir('nima')}>
-            {t('savol.nima')}
-          </button>
-        )}
-        <button
-          type="button"
-          className="kapsula kapsula-sariq"
-          aria-expanded={ochiq === 'shifokor'}
-          onClick={() => almashtir('shifokor')}
-        >
-          {t('savol.shifokor')}
-        </button>
-      </div>
-      {ochiq === 'nima' && (
-        <ul className="nuqtali javob-ochiq">
-          {x.nima_qilay.map((b) => (
-            <li key={b}>{b}</li>
-          ))}
-        </ul>
+    <Varaqa sarlavha={x.yorliq} ustYozuv={yosh} yopish={yopish} tus={x.rang}>
+      <KattaHolat rang={x.rang} matn={x.holat_matni} />
+      <section className="karta">
+        {x.rang === 'qizil' && <p className="shoshilinch">{t('savol.kutmasdan')}</p>}
+        <p className="javob-matn">{x.javob}</p>
+      </section>
+      {x.nima_qilay.length > 0 && (
+        <Bolak nom={t('savol.nima')}>
+          <ul className="satrlar">
+            {x.nima_qilay.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </Bolak>
       )}
-      {ochiq === 'shifokor' && <p className="javob-ochiq">{x.qachon_shifokorga}</p>}
-      <button type="button" className="batafsil" onClick={() => setBatafsil(true)}>
-        {t('umumiy.batafsil')}
-      </button>
-
-      {batafsil && (
-        <Varaqa sarlavha={x.nomi} ustYozuv={x.yorliq} yopish={() => setBatafsil(false)}>
+      <Bolak nom={t('savol.shifokor')}>
+        <p>{x.qachon_shifokorga}</p>
+      </Bolak>
+      {batafsil ? (
+        <>
           <Bolak nom={t('bat.izoh')}>
-            <p>{x.izoh}</p>
+            <p>
+              <strong>{x.nomi}.</strong> {x.izoh}
+            </p>
           </Bolak>
-          <section className="bolak ogoh-quti">
-            <h3 className="bolak-nom">{t('bat.shifokor')}</h3>
-            <p>{x.qachon_shifokorga}</p>
-          </section>
           <Manbalar manbalar={paket.manbalar} idlar={x.m} />
-          <Oxiri joy={`savol: ${x.id}`} qoralama={paket.holat === 'qoralama'} />
-        </Varaqa>
+        </>
+      ) : (
+        <button type="button" className="oddiy-tugma" onClick={() => setBatafsil(true)}>
+          {t('umumiy.batafsil')}
+        </button>
       )}
-    </section>
+      <Oxiri joy={`savol: ${x.id}`} qoralama={paket.holat === 'qoralama'} />
+    </Varaqa>
   )
 }

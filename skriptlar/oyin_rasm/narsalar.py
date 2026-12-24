@@ -5,7 +5,7 @@ qalinligi sahnadagi 2,5px chiziqqa moslab qayta hisoblanadi.
 """
 import re
 
-from .asos import (O, ANOR, AQL, ILDIZ, JAMIYAT, TANA, KONTUR, KUBIK, KULRANG, MUHIT, OQ, PUSHTI, QALB, QUYOSH, QUYOSH_OCH,
+from .asos import (O, ONA_LIBOSI, ANOR, AQL, ILDIZ, JAMIYAT, TANA, KONTUR, KUBIK, KULRANG, MUHIT, OQ, PUSHTI, QALB, QUYOSH, QUYOSH_OCH,
                    SIYOH, TERI, YER, YURAKCHA, EGIZAK, UYCHA, TOPCHA, AQL_FON, kapsula, n)
 
 _KESH = {}
@@ -125,7 +125,7 @@ def tagliq(x, y, k=1.0, style='', burchak=0):
             f'<path d="M-12 -3 H-7 M7 -3 H12" stroke="{MUHIT}" stroke-width="3" stroke-linecap="round"/></g></g>')
 
 
-def bilak(x, y, burchak=0, k=1.0, style='', uzunlik=190, rang=MUHIT):
+def bilak(x, y, burchak=0, k=1.0, style='', uzunlik=190, rang=ONA_LIBOSI):
     """Kadr chetidan kirib kelgan ona qoʻli (yaqindan olingan sahnalar uchun). (x, y) — kaft markazi.
     burchak: 0 — qoʻl pastdan keladi; musbat — soat mili boʻyicha."""
     sw = KONTUR / k

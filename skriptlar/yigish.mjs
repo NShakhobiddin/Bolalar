@@ -24,6 +24,16 @@ const STANDART_QIZIL = /^Avval qila olgan narsasini qila olmay qoldi yoki olding
 
 const kontentFayli = (til, ...qism) => path.join(KONTENT, til, ...qism)
 
+/** «Bugun» ekranidagi yoʻnalishlar tartibi (kontent/yonalishlar.json kalitlari). */
+export const YONALISHLAR = ['fikrlash', 'harakat', 'nutq', 'his']
+
+/** Bazadagi koʻnikmaning `soha` belgisi qaysi yoʻnalishga kiradi. Muhit tavsiyalarida yoʻnalish yoʻq. */
+export function yonalishi(soha, belgi) {
+  if (soha === 'muhit') return null
+  const { yonalishlar } = umumiyFayl('yonalishlar.json')
+  return YONALISHLAR.find((y) => yonalishlar[y].includes(belgi)) ?? null
+}
+
 const kesh = new Map()
 function oqi(til, ...qism) {
   const fayl = kontentFayli(til, ...qism)
@@ -58,6 +68,7 @@ export function tilTayyormi(til) {
     ['savollar.json'],
     ['metodlar.json'],
     ['olchamlar.json'],
+    ['bosqichlar.json'],
     ...yoshlar.map((oy) => ['konikmalar', `${oy}oy.json`]),
   ]
   if (til !== 'uz') {
@@ -166,6 +177,8 @@ export function yoshPaketi(til, oy) {
   const qisqaAfsona = oqi(til, 'afsonalar.json')?.yozuvlar ?? {}
   const tarjimaKarta = til === 'uz' ? null : oqi(til, 'baza', 'kartalar.json')
   const yashirin = yashirinMashgulotlar()
+  const boshRasmlar = umumiyFayl('bosh-rasmlar.json')
+  const bosqich = oqi(til, 'bosqichlar.json')?.yozuvlar[oy]
 
   const sohalar = {}
   const mashgulotlar = {}
@@ -184,6 +197,7 @@ export function yoshPaketi(til, oy) {
       ...(q.rasm ? { rasm: q.rasm } : {}),
       daqiqa: m.daqiqa,
       milliy: Boolean(m.milliy),
+      ...(boshRasmlar.mashgulotlar[m.id] ? { bosh: boshRasmlar.mashgulotlar[m.id] } : {}),
       ...bazaMatni(til, 'mashgulotlar.json', m.id, MASHGULOT_MAYDONLARI, m),
       m: manba(m.manba),
     }
@@ -198,6 +212,7 @@ export function yoshPaketi(til, oy) {
       throw new Error(`${id}: bazada ${k.normal_holat.length} ta koʻnikma, kontentda ${qisqa.length} ta`)
     }
 
+    const yonalish = (i) => yonalishi(soha, k.normal_holat[i].soha)
     const korinadi = k.mashgulotlar.filter((m) => !yashirin.has(m.id))
     if (korinadi.length === 0) throw new Error(`${id}: yashirilgandan keyin mashgʻulot qolmadi`)
     for (const m of korinadi) mashgulotQosh(m)
@@ -209,6 +224,7 @@ export function yoshPaketi(til, oy) {
         matn: q.matn,
         ...(q.rasm ? { rasm: q.rasm } : {}),
         dalil: a.dalil ?? null,
+        ...(boshRasmlar.afsonalar[a.id] ? { bosh: boshRasmlar.afsonalar[a.id] } : {}),
         ...qisqaManba(a.manba),
         ...bazaMatni(til, 'afsonalar.json', a.id, ['afsona', 'haqiqat'], a),
         m: manba(a.manba),
@@ -238,6 +254,9 @@ export function yoshPaketi(til, oy) {
         matn: q.matn,
         ...(q.savol ? { savol: q.savol } : {}),
         ...(k.normal_holat[i].cdc ? { cdc: true } : {}),
+        ...(boshRasmlar.konikmalar[id] ? { bosh: boshRasmlar.konikmalar[id][i] } : {}),
+        ...(yonalish(i) ? { yonalish: yonalish(i) } : {}),
+        ...(bosqich?.manba_maydon === `${id}.normal_holat[${i}]` ? { bosqich: bosqich.nomi } : {}),
         m: manba(k.normal_holat[i].manba),
       })),
       mashgulotlar: korinadi.map((m) => m.id),

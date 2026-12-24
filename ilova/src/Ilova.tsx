@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
-import { YOSH_NUQTALARI, type Jins, type Soha, type Til } from './kontent'
-import { IlovaKonteksti, type IlovaHolati } from './kontekst'
+import { YOSH_NUQTALARI, type Jins, type Til } from './kontent'
+import { IlovaKonteksti, type IlovaHolati, type ProfilJoyi } from './kontekst'
 import { saqlash, type Profil as ProfilTuri } from './saqlash'
 import { telegram } from './telegram'
 import { tarjimaYarat, TilKonteksti, tilniTanla } from './til'
-import { bugunToshkent, otganKunlar, sanaOqi, toliqOylar, yoshNuqtasi, yoshYozuvi } from './yosh'
+import { bugunToshkent, keyingiMarra, otganKunlar, sanaOqi, toliqOylar, yoshNuqtasi, yoshToliq } from './yosh'
 import { Bugun } from './qismlar/Bugun'
 import { Yuklanmoqda } from './qismlar/Holatlar'
 import { Kirish } from './qismlar/Kirish'
@@ -42,8 +42,7 @@ export function Ilova() {
   const [profil, setProfil] = useState<ProfilTuri | null>(() => saqlash.profilTez())
   const [tekshirildi, setTekshirildi] = useState(() => saqlash.profilTez() !== null)
   const [bolim, setBolim] = useState<Bolim>('bugun')
-  const [soha, setSoha] = useState<Soha | null>(null)
-  const [profilOchiq, setProfilOchiq] = useState(false)
+  const [profilOyna, setProfilOyna] = useState<{ joy?: ProfilJoyi } | null>(null)
   const [xatoJoyi, setXatoJoyi] = useState<string | null>(null)
   const [xabar, setXabar] = useState<{ matn: string; kalit: number } | null>(null)
   const [sorov, setSorov] = useState<{ matn: string; ha: string; hal(javob: boolean): void } | null>(null)
@@ -83,7 +82,11 @@ export function Ilova() {
     (matn: string, ha: string) => new Promise<boolean>((hal) => setSorov({ matn, ha, hal })),
     [],
   )
-  const profilniOch = useCallback(() => setProfilOchiq(true), [])
+  const profilniOch = useCallback((joy?: ProfilJoyi) => setProfilOyna({ joy }), [])
+  const bolimgaOt = useCallback((b: Bolim) => {
+    telegram.titra('tanlov')
+    setBolim(b)
+  }, [])
   const xatoHaqida = useCallback((joy: string) => setXatoJoyi(joy), [])
 
   const yangila = useCallback((p: Omit<ProfilTuri, 'v' | 'yangilangan'>) => {
@@ -96,13 +99,14 @@ export function Ilova() {
     if (!profil || !tugilgan) return null
     const bugun = bugunToshkent()
     const oylar = Math.max(0, toliqOylar(tugilgan, bugun))
-    const yosh = yoshYozuvi(oylar, t)
+    const yosh = yoshToliq(tugilgan, bugun, t)
     return {
       profil,
       oylar,
       nuqta: yoshNuqtasi(oylar, YOSH_NUQTALARI),
       kun: Math.max(0, otganKunlar(tugilgan, bugun)),
-      chip: profil.ism ? t('yosh.chip', { ism: profil.ism, yosh }) : yosh,
+      ismYosh: profil.ism ? t('yosh.ismli', { ism: profil.ism, yosh }) : yosh,
+      marra: keyingiMarra(tugilgan, bugun),
       jinsniYoz: (jins: Jins) => yangila({ ...profil, jins }),
       xabarBer,
       tasdiq,
@@ -111,13 +115,10 @@ export function Ilova() {
     }
   }, [profil, t, yangila, xabarBer, tasdiq, profilniOch, xatoHaqida])
 
-  // «Bugun» va «Oʻyin» ekrani foni kun sohasining och rangi (docs/konsepsiya.md).
-  const fonTokeni = holat && (bolim === 'bugun' || bolim === 'oyin') && soha ? `--${soha}-fon` : '--sut'
+  // «Bugun», «Oʻyin» va kirish ekrani tepasida nastarin osmon: Telegram sarlavhasi shunga ulanadi.
+  const fonTokeni = !holat || bolim === 'bugun' || bolim === 'oyin' ? '--osmon-tepa' : '--sahifa'
   useFonRangi(fonTokeni, mavzu)
-  const uslub = {
-    '--fon': `var(${fonTokeni})`,
-    ...(soha ? { '--sahna-och': `var(--${soha}-och)` } : {}),
-  } as CSSProperties
+  const uslub = { '--fon': `var(${fonTokeni})` } as CSSProperties
 
   let ichi
   if (!holat) {
@@ -131,23 +132,21 @@ export function Ilova() {
   } else {
     ichi = (
       <IlovaKonteksti.Provider value={holat}>
-        {bolim === 'bugun' && <Bugun sohaniBildir={setSoha} />}
-        {bolim === 'oyin' && <Oyin sohaniBildir={setSoha} />}
+        {bolim === 'bugun' && <Bugun oyingaOt={() => bolimgaOt('oyin')} />}
+        {bolim === 'oyin' && <Oyin />}
         {bolim === 'savol' && <Savol />}
         {bolim === 'osish' && <Osish />}
         <PastkiMenyu
           faol={bolim}
-          tanla={(b) => {
-            if (b !== bolim) telegram.titra('tanlov')
-            setBolim(b)
-          }}
+          tanla={(b) => b !== bolim && bolimgaOt(b)}
         />
-        {profilOchiq && (
+        {profilOyna && (
           <Profil
-            yopish={() => setProfilOchiq(false)}
+            joy={profilOyna.joy}
+            yopish={() => setProfilOyna(null)}
             yangila={yangila}
             ochirildi={() => {
-              setProfilOchiq(false)
+              setProfilOyna(null)
               setProfil(null)
               setBolim('bugun')
             }}

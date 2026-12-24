@@ -1,85 +1,78 @@
 # Dizayn qoidalari
 
-Manba: `dizayn/tokens.json`. Koʻrinishi: `dizayn/ekranlar/uslub-doskasi.png`.
+**«Hikoya» (egasi, 2026-12-24).** Manba: `dizayn/tokens.json`, CSS nusxasi: `dizayn/tokens.css`. Koʻrinishi: `dizayn/ekranlar/` (ilovaning oʻzidan olingan rasmlar). Qaysi prototipdan: `dizayn/prototiplar/README.md`. Avvalgi, qora konturli uslub: `dizayn/avvalgi/kontur-uslubi/`.
 
-Ilovaning oʻzidan olingan rasmlar (390x844, 2026-12-10): `dizayn/ekranlar/ilova-kunduzgi.png` va `dizayn/ekranlar/ilova-tungi.png`. Maketlar bilan farq boʻlsa, maket emas, shu qoidalar va tokenlar asos.
+Bir jumlada: butun ekranli iliq rasm, ustiga pastdan oq varaq chiqadi, unda bitta jumla va bitta qora tugma.
 
 ## Ranglar
 
-| Nom | Kod | Qayerda |
-|---|---|---|
-| Sut | #FFFAF4 | Ekran foni |
-| Oq | #FFFFFF | Karta |
-| Tun | #141B34 | Kontur, sarlavha |
-| Matn | #2B3050 | Uzun matn |
-| Kulrang | #4A5270 | Izoh |
-| Quyosh | #FFC21A | Asosiy tugma, faol menyu, polapon |
-| Anor | #FF4A3D | Kichik urgʻu (polapon tumshugʻi) |
-
-Sohalar (asosiy, karta foni, qahramon rangi):
-
-| Soha | Asosiy | Fon | Qahramon |
+| Token | Kunduzi | Tunda | Qayerda |
 |---|---|---|---|
-| Tana | #E3A886 | #F7E1D3 | Toʻpcha #E0793E |
-| Aql | #9AB7E4 | #E1E6EF | Kubik #6495E6 |
-| Qalb | #E6A3B0 | #F8E0E0 | Yurakcha #E66F8A |
-| Jamiyat | #C0ACE3 | #ECE3EF | Egizaklar #A683E2 |
-| Muhit | #7CC2B4 | #D8E9E1 | Uycha #34A59A |
+| `sahifa` | #EFEEF2 | #16121E | Ekran foni |
+| `karta` | #FFFFFF | #241E30 | Karta, varaq, menyu |
+| `tashqi` | #E1DFE8 | #0D0A13 | Keng ekranda ilovadan tashqi maydon |
+| `siyoh` | #17131F | #F5F1FB | Sarlavha, asosiy jumla |
+| `matn` | #3A3346 | #DCD5E8 | Uzun matn |
+| `kulrang` | #635C70 | #B2A9C0 | Izoh |
+| `nastarin` | #C29BFB | #BC92FA | Yagona urgʻu: dumaloq tugmalar, oʻsish ustunlari |
+| `nastarin-toq` | #A872F5 | #BC92FA | Oʻyin plitasi, hozirgi yosh ustuni |
+| `nastarin-matn` | #6F38C4 | #CFAEFF | Matnli tugma, faol menyu bandi |
+| `nastarin-och` | #EEE4FE | #382C50 | Belgi orqasi |
+| `tugma` / `tugma-matn` | #17131F / #FFFFFF | #F5F1FB / #17131F | Asosiy tugma |
+| `osmon-tepa` → `osmon-past` | #F3EBFF → #D3BBFC | #2C2340 → #4A3A70 | Rasm ortidagi osmon |
 
-Beshta asosiy rang bir xil yorugʻlikda: ustida Tun matn kontrasti 8,3:1.
+Tungi rejim Telegram mavzusiga ergashadi (`colorScheme`), Telegramdan tashqarida qurilma sozlamasiga: `[data-mavzu='tun']`. Rasmlarning tungi nusxasi yoʻq: kontursiz boʻlgani uchun ikkala fonda ham koʻrinadi.
 
-Svetofor: yashil #86C99A (doira), sariq #F2CB6B (uchburchak), qizil #EC8A88 (kvadrat). Doim shakl va soʻz bilan.
+Toʻrt yoʻnalish (bosh ekran) va sohalar: fon va shu fondagi belgi rangi.
+
+| | Fon | Belgi |
+|---|---|---|
+| Fikrlash (aql) | #ECE6F9 | #6A45B8 |
+| Harakat (tana) | #DFF1E7 | #28705F |
+| Nutq | #FBE3DB | #A8482F |
+| His-tuygʻular (qalb) | #FCEFC4 | #8A6100 |
+| Jamiyat | #FBE3EC | #A33A66 |
+| Muhit | #E0ECF8 | #2F5F92 |
+
+Svetofor: yashil #2F9E6B (doira), sariq #F0AE2C (uchburchak), qizil #D2453A (kvadrat). Doim shakl va soʻz bilan. Javob oynasining tepasi shu rangning och tusida.
 
 Metod hukmi («Savol», mashhur metodlar) svetofor emas: rangsiz yorliq, belgi (tasdiq, undov, xoch) va soʻz bilan. Svetofor ranglari va shakllari faqat bolaning holati uchun.
 
-## Tungi rejim
-
-Telegram mavzusiga ergashadi (`colorScheme`), Telegramdan tashqarida qurilma sozlamasiga. Tokenlar `dizayn/tokens.css` da `[data-mavzu='tun']` ostida; nomlar oʻzgarmaydi, faqat qiymat almashadi.
-
-| Nom | Kunduzi | Tunda | Qayerda |
-|---|---|---|---|
-| Sut | #FFFAF4 | #10162B | Ekran foni |
-| Oq | #FFFFFF | #1C2442 | Karta |
-| Qaymoq | #F6EDE4 | #0A0E1D | Keng ekranda ilovadan tashqi maydon |
-| Tun | #141B34 | #F4EFE7 | Kontur, sarlavha |
-| Matn | #2B3050 | #D9DCEA | Uzun matn |
-| Kulrang | #4A5270 | #AEB5CF | Izoh |
-| Soha fonlari | pastel | #3A2A23, #212C4A, #3B2530, #2D2649, #193634 | «Bugun» foni, tashvish kartasi |
-
-Tunda ham oʻzgarmaydigan ranglar:
-
-- **Siyoh** #141B34: yorqin fon ustidagi matn va kontur (sariq tugma, svetofor yorligʻi, faol menyu bandi). Sariq ustida oq matn yozilmaydi.
-- **Qogʻoz** #FFFFFF: «Savol» belgisi turadigan doira.
-- **Rasm paneli.** Rasmlar konturi doim Siyoh, shuning uchun tunda rasm qorongʻi fonga emas, sohaning och pastel paneliga (`--<soha>-och`, burchagi yumaloq) qoʻyiladi. Rasm fayllarining tungi nusxasi chizilmaydi.
-
-Kontrast (tungi fonlarning hammasida, eng past qiymat): Tun 11,3:1, Matn 9,5:1, Kulrang 6,4:1. Siyoh matn sariq tugmada 10,5:1, svetofor yorliqlarida 6,9:1 dan yuqori.
+Kontrast 2026-12-24 da ilovaning oʻzida oʻlchandi (uz va ru, kunduz va tun, hamma ekran): matn 4,5:1 dan past joy yoʻq.
 
 ## Shakl
 
-- Kontur: 2px Tun. Burchak 20–28px, tugma va chiplar toʻliq yumaloq.
-- Qattiq soya `0 4px 0 #141B34` faqat asosiy tugma va asosiy kartada.
-- Ekranda bitta sariq tugma.
+- Kontur yoʻq. Karta fondan rangi va yumshoq soyasi (`--soya`) bilan ajraladi.
+- Burchak: karta 26px, varaq 36px, tugma va tepadagi yorliq toʻliq yumaloq.
+- Ekranda bitta asosiy tugma: toʻliq enli, qora (tunda oq), 56px. Yonida koʻpi bilan bitta dumaloq nastarin tugma.
+- Menyu pastda suzadi: toʻrt band, belgi va soʻz.
+- Bosish maydoni kamida 44px.
 
 ## Shrift
 
-Nunito: 900 sarlavha, 800 yorliq, 600 matn. Karta jumlasi 30px, matn 15px, izoh 13px dan kichik emas.
+Inter Tight (`@fontsource/inter-tight`, OFL): 600 sarlavha va yorliq, 500 matn, 400 izoh. Jumla 30px, sarlavha 34px, tugma 18px, matn 17px, izoh 14px. Harf oraligʻi sarlavhada biroz zich. ʻ va ʼ shu shriftda toʻgʻri chiqadi, alohida belgi shrifti kerak emas.
 
-Jumla uzun boʻlsa yoki ekran past boʻlsa, karta jumlasi 21px gacha kichrayadi va rasm qisqaradi; matn hech qachon kesilmaydi (eng uzun jumlalar 360x520 ekranda tekshirilgan).
+Jumla uzun yoki ekran past boʻlsa, jumla kichrayadi va rasm qisqaradi; matn kesilmaydi. Tekshirilgan oʻlchamlar: 390x844, 390x700, 360x640, 768x900.
 
-**ʻ va ʼ belgilari.** Nunito da ʻ (U+02BB) va ʼ (U+02BC) harf kengligida chizilgan, «boʻlyapti» kabi soʻzlarda oraliq ochilib qoladi. Shuning uchun bu ikki belgi «Polapon Tutuq» shriftidan olinadi: `dizayn/shrift/tutuq-*.woff2`, Nunito ning oʻz ‘ ’ shakllari, toʻrt qalinlikda, har biri 1 KB dan kichik. Qayta yasash: `python3 skriptlar/shrift.py`. Matnda belgilar oʻzgarmaydi (U+02BB, U+02BC), faqat koʻrinishi torayadi. Nunito litsenziyasi (OFL) `dizayn/shrift/OFL.txt` da.
+## Rasmlar
 
-## Qahramonlar
+| Tur | Joyi | Nima |
+|---|---|---|
+| Bosh rasmlar | `dizayn/rasmlar/` (9 ta) | Quchoq (ona va bola), bagʻrida, bola yuzi, uxlayotgan chaqaloq, polaponning besh holati |
+| Oʻyin qadamlari | `dizayn/oyinlar/` | Harakatli, 330x290 (pastda) |
+| Narsa | `dizayn/belgilar/narsa-<kalit>.svg` | 100x100, tekis rang, kontursiz |
 
-- Polapon: sariq joʻja, boshida tuxum poʻchogʻi. Bu yerdagi SVG vaqtinchalik.
-- Besh soha qahramoni: `dizayn/belgilar/qahramon-*.svg`. Oddiy shakl, ikki koʻz, tabassum, 2px kontur.
-- Rasmlar shu qismlardan yigʻiladi: polapon, bitta narsa, bir-ikki uchqun, ostida soya.
+- Bosh rasmlar generatordan: `python3 -m skriptlar.bosh_rasm`. Qoʻlda tahrirlanmaydi.
+- «Bugun»ning qaysi jumlasida qaysi rasm chiqishi: `kontent/bosh-rasmlar.json`. Rasm jumlaga zid boʻlmasin.
+- Ortida ikki och doira (`--halqa`). Yuzlar varaq ostiga kirmasin: past ekranda ham tekshiriladi.
+- Polapon: sariq joʻja, vaqtinchalik oʻrinbosar, rasmiy maskot emas. Bosh qahramon ona va bola; polapon yosh kartasida, «Oʻsish» yoʻlida va natijada.
 
 ### Oʻyin qadamlari: odam qahramonlar (2026-12-12)
 
 «Oʻynaymiz» rejimida har qadamning oʻz harakatli rasmi bor: ona (yoki ota) bola bilan shu qadamni qanday qilayotgani. Egasi toʻplamni va onaning sochini (turmak, yon tomonda pecha) tasdiqlagan.
 
 - **Qahramonlar.** Ona: tizzada, tik turgan, qorinda yotgan. Ota. Bola yoshiga qarab: yoʻrgʻakdagi chaqaloq, chaqaloq (yotgan, qorinda, oʻtirgan, emaklayotgan, orqadan), kichkintoy, oʻgʻil, qiz. Yuz: ikki koʻz, qosh, ogʻiz, yonoqda pushti; ifodalar (kulgi, yumuq koʻz, «o», xafa) qatlam bilan almashadi.
-- **Rang.** Faqat tokenlar. Teri uchun bitta qoʻshimcha token: `rasm.teri` (`dizayn/tokens.json`), faqat shu rasmlarda. Kontur 2,5px Siyoh, rang tekis, ostida soya.
+- **Rang.** Faqat tokenlar: `dizayn/tokens.json`, `rasm`. Qora kontur yoʻq: har shakl oʻz rangining toʻqroq soyasi bilan ajraladi, soch va qosh jigarrang (`skriptlar/oyin_rasm/uslub.py`). Matnda rang aytilgan narsa shu rangda qoladi: «qizil kubik» qizil.
 - **Oʻlcham.** 330x290, yer chizigʻi 262. Ekranda 290px gacha kattalashadi, past ekranda qisqaradi.
 - **Harakat.** SVG ichidagi CSS animatsiya, 3–9 soniyalik takrorlanuvchi sikl. Har boʻgʻin (yelka, tirsak, son, tizza) burchak bilan aylanadi; qoʻl kaftni yoʻl boʻylab olib boradi, qoʻldagi narsa kaft bilan birga yuradi.
 - **Harakatsiz kadr.** Har element joyida asosiy holatda chizilgan, animatsiya faqat undan ogʻadi. Shuning uchun `<style>` olib tashlansa ham rasm maʼnoli qoladi. Kam harakat sozlamasida («Reduce motion») ilova SVG ni oʻqib, uslubini olib tashlab, shu kadrni koʻrsatadi: `<img>` ichidagi SVG brauzer sozlamasiga oʻzi ergashmaydi.
@@ -89,25 +82,22 @@ Jumla uzun boʻlsa yoki ekran past boʻlsa, karta jumlasi 21px gacha kichrayadi 
 
 ## Belgilar
 
-Hammasi `dizayn/belgilar/` da, SVG, faqat tokendagi ranglar bilan. Roʻyxat: `kontent/belgilar.json`.
+| Tur | Fayl | Uslub |
+|---|---|---|
+| «Savol» belgisi | `dizayn/belgilar/savol-<kalit>.svg` (24 ta) | 24x24, chiziq, rangli doira ichida |
+| Menyu, tugma va yoʻnalish belgilari | `ilova/src/qismlar/Belgilar.tsx` | 24x24, 2px chiziq, rangi matn rangidan |
 
-| Tur | Fayl | Oʻlcham | Uslub |
-|---|---|---|---|
-| Narsa (karta rasmi) | `narsa-<kalit>.svg` (33 ta), eski `ayiqcha.svg`, `bulut-jahl.svg` | 100x100 | Tekis rang, 2,5px Siyoh kontur, soya yoʻq |
-| «Savol» belgisi | `savol-<kalit>.svg` (24 ta) | 24x24 | Faqat 2px Siyoh chiziq, rang yoʻq |
-| Menyu va tugma belgilari | `ilova/src/qismlar/Belgilar.tsx` | 24x24 | 2px chiziq, rangi matn rangidan |
-
-Narsa va «Savol» belgilari vaqtinchalik: rassom chizgan toʻplam kelsa, shu nomlar bilan almashtiriladi (TZ 12.7).
+Narsa va «Savol» belgilari vaqtinchalik: rassom chizgan toʻplam kelsa, shu nomlar bilan almashtiriladi (TZ 12.7). Roʻyxat: `kontent/belgilar.json`. Emoji ishlatilmaydi.
 
 ## Oynalar
 
-- «Batafsil», profil, xato haqida xabar: toʻliq ekranli oyna, pastdan koʻtariladi, oʻng yuqorida dumaloq «Yopish». Telegram «Orqaga» tugmasi va Esc faqat eng ustki oynani yopadi.
-- Qaytarib boʻlmaydigan amal (maʼlumotni oʻchirish, javoblarni tozalash): ekran pastida kichik karta, «Bekor qilish» va sariq tasdiq tugmasi. Brauzerning `confirm` oynasi ishlatilmaydi.
+- «Batafsil», javob, profil, xato haqida xabar: toʻliq ekranli oyna, pastdan koʻtariladi. Tepada oq yorliq: nom, oʻngda dumaloq «Yopish». Telegram «Orqaga» tugmasi va Esc faqat eng ustki oynani yopadi.
+- Qaytarib boʻlmaydigan amal (maʼlumotni oʻchirish, javoblarni tozalash): ekran pastida kichik karta, «Bekor qilish» va tasdiq tugmasi. Brauzerning `confirm` oynasi ishlatilmaydi.
 - Qisqa xabar: menyu ustida 2,6 soniya turadigan qora yorliq.
 
 ## Ilhom manbai
 
-Egasi koʻrsatgan shablonlardan tamoyillar olingan: maskotli bosh ekran, pastel kartalar, ingichka kontur, pastki menyu. Ulardagi tayyor personaj va ekranlar koʻchirilmagan va koʻchirilmasin.
+Egasi koʻrsatgan namunalardan faqat tamoyillar olingan: och fon, bitta nastarin rang, oq yumaloq kartalar, suzuvchi menyu, iliq ona-bola rasmi. Ulardagi rasm, personaj va ekranlar koʻchirilmagan va koʻchirilmasin.
 
 ## Logo va nom
 
@@ -120,10 +110,10 @@ Egasi koʻrsatgan shablonlardan tamoyillar olingan: maskotli bosh ekran, pastel 
 | `polaponim-logo-tun.svg` | Shuning oʻzi, qorongʻi fon uchun (harflar #F4EFE7) |
 | `polaponim-logo-tik.svg` | Tik logo: belgi yozuv ustida |
 | `polaponim-yozuv.svg` | Faqat yozuv |
-| `polaponim-avatar.svg`, `.png` | Telegram avatari, 640x640, Quyosh-och fonda; doira qilib kesilganda belgi toʻliq sigʻadi |
+| `polaponim-avatar.svg`, `.png` | Telegram avatari, 640x640, och sariq fonda; doira qilib kesilganda belgi toʻliq sigʻadi |
 | `prototiplar/` | Tanlanmagan belgilar (qoralama, ishlatilmaydi) |
 
-- Harflar Nunito 900 dan konturga aylantirilgan (shrift kerak emas). Qayta yasash: `python3 skriptlar/logo.py`.
+- Harflar Nunito 900 dan konturga aylantirilgan (dizayn almashganda logo oʻzgarmadi) (shrift kerak emas). Qayta yasash: `python3 skriptlar/logo.py`.
 - Logo qoʻlda qayta chizilmaydi va shrift bilan terilmaydi: faqat shu fayllar ishlatiladi.
 - Matn ichida nom bosh harf bilan yoziladi: «Polaponim». Kichik harf faqat logoda.
 - Ilovada: kirish ekranida yozuv (34px), profil pastida yotiq logo (40px). Harflar rangi mavzuga ergashadi, belgi va sariq nuqta oʻzgarmaydi (`ilova/src/qismlar/Logo.tsx`).
@@ -133,7 +123,7 @@ Egasi koʻrsatgan shablonlardan tamoyillar olingan: maskotli bosh ekran, pastel 
 
 Koʻrib chiqilgan variantlar (hammasi qoralama):
 
-**1-tur (2026-12-10), hozirgi uslubda.** Rasmlar: `dizayn/ekranlar/logo-prototiplar.png`, `dizayn/ekranlar/nom-prototiplar.png`. Belgilar fayli: `dizayn/logo/prototiplar/` (200x200, 5px Siyoh kontur, faqat tokendagi ranglar).
+**1-tur (2026-12-10), oʻsha paytdagi konturli uslubda.** Rasmlar: `dizayn/ekranlar/logo-prototiplar.png`, `dizayn/ekranlar/nom-prototiplar.png`. Belgilar fayli: `dizayn/logo/prototiplar/` (200x200, 5px Siyoh kontur, faqat oʻsha paytdagi tokenlar).
 
 - Logo belgisi (Telegram avatari va ilova belgisi uchun): A · Yuz (tavsiya), B · Tong, C · Bagʻir, D · Suhbat, E · Qadamlar, F · Gul.
 - Nom: Polapon Olami (hozirgi, tavsiya), Polapon Bugun, Polapon Qadam, Polaponim, Tetapoya, Oyijon.

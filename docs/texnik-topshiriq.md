@@ -63,7 +63,7 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 - **F1.** Til: birinchi ochilishda soʻraladi («Tilni tanlang / Выберите язык», ikki teng tugma; egasi, 2026-12-10). Sabab: oʻzbekzabon ona Telegramni ruscha yoki inglizcha ishlatishi mumkin. Tanlovgacha va eski profillarda: Telegram tili `ru` boʻlsa rus, aks holda oʻzbek. Profilda almashtiriladi. Bot ham Telegram tilidan boshlaydi, `/til` bilan almashtiriladi.
 - **F2.** Ogohlantirish ekrani, bir marta, «Tushundim» tugmasi bilan: ilova shifokor oʻrnini bosmaydi; matnlar mutaxassis tekshiruvida; tashvish boʻlsa shifokorga murojaat qiling. Matni yuridik koʻrikdan oʻtadi (12-boʻlim).
 - **F3.** Bola: ism (ixtiyoriy, 30 belgigacha) va tugʻilgan sana. Sana kelajakda boʻlmaydi; bola 6 yoshga toʻlmagan boʻladi (71 oygacha; egasi, 2026-12-24). Ilovada oʻsib 6 yoshdan oshgan bola chiqarib yuborilmaydi: unga 72–96 oylik kontent chiqadi, sanasi oʻzgarmasa ismini tuzatish mumkin. Sana uch gʻildirakda (kun, oy, yil) barmoq bilan aylantirib tanlanadi; yangi bola uchun bugundan boshlanadi, ostida yosh yoki xato darhol chiqadi (egasi, 2026-12-10). Gʻildirak ochiq turganda Telegramning pastga surib yopishi oʻchiriladi (`disableVerticalSwipes`, Bot API 7.7+).
-- **F4.** Profil oynasi bola chipini bosganda ochiladi (menyu bandlari oʻzgarmaydi). Ichida: ism, sana, til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
+- **F4.** Profil oynasi «Bugun» va «Oʻsish» tepasidagi yorliqdan ochiladi, qoʻngʻiroqcha toʻgʻridan-toʻgʻri eslatmaga olib boradi (menyu bandlari oʻzgarmaydi). Ichida: ism, sana, til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
 - **F5.** «Maʼlumotlarimni oʻchirish»: profil va javoblar oʻchadi, chat bot roʻyxatidan chiqariladi.
 
 ### 5.2 Yosh hisoblash
@@ -71,12 +71,12 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 - **Y1.** Bugungi sana Toshkent vaqti (UTC+5) bilan olinadi.
 - **Y2.** Yosh oyda: toʻliq oylar soni. Tugʻilgan kun shu oyda boʻlmasa (masalan 31-sana), oyning oxirgi kuni olinadi.
 - **Y3.** Yosh nuqtasi: `kontent/yoshlar.json` dagi 16 nuqtadan bola yoshidan kichik yoki teng eng kattasi. 72, 84 va 96 nuqtalari faqat ilovada oʻsib 6 yoshdan oshgan bolaga; «Oʻsish» yoʻli boshqalarda 60 oyda (5 yosh) tugaydi.
-- **Y4.** Chipda haqiqiy yosh: 1 yoshgacha «N oy», 1–3 yosh «N yosh M oy», 3 yoshdan «N yosh». Ism boʻlsa oldida: «Asal · 2 yosh».
+- **Y4.** Tepadagi yorliqda haqiqiy yosh: 1 yoshgacha «N oy M kunlik», 1–3 yosh «N yosh M oy», 3 yoshdan «N yosh». Ism boʻlsa oldida: «Asal, 2 yosh».
 - **Y5.** Yangi nuqtaga oʻtganda «Bugun» va «Oʻsish» yangi nuqta kontentiga oʻtadi; «Oʻsish»da yangi bosqich belgisi chiqadi.
 
 ### 5.3 Bugun
 
-Prototip tayyor (`ilova/`): uch varaq, surish, sariq tugma, klaviatura, pastki menyu.
+Dizayn «Hikoya» (`docs/qarorlar.md`, 48): butun ekranli rasm va oq varaq, uch varaq hikoya kabi almashadi, pastda bugungi oʻyin, yosh hisobi, bosqich kartasi va toʻrt yoʻnalish.
 
 - **B1. Kunlik karta tanlash.** Server kerak emas, ilova oʻzi hisoblaydi:
   - `d`: bola tugʻilganidan beri oʻtgan kunlar.
@@ -90,8 +90,9 @@ Prototip tayyor (`ilova/`): uch varaq, surish, sariq tugma, klaviatura, pastki m
   - afsona: afsona, haqiqat, dalil darajasi.
 
   Har birida manbalar roʻyxati (nomi va havolasi) bor. Telegramda «Orqaga» tugmasi bilan yopiladi.
-- **B4. Rasm.** SVG qismlardan yigʻiladi (`ilova/src/rasmlar.ts`). Mashgʻulot va afsona kontentida `rasm` maydoni boʻladi (narsa belgisi). Maydon boʻlmasa, polapon yolgʻiz chiziladi.
-- **B5.** Varaqlash: surish, sariq tugma, klaviatura strelkalari (bor).
+- **B4. Rasm.** Har jumlaning rasmi `kontent/bosh-rasmlar.json` da: oʻyin qadami, bosh rasm yoki polapon va narsa. Oʻyinda oʻrta qadam rasmi olinadi. Tekshiruv: 0–60 oylik har koʻnikma, afsona va mashgʻulotning rasmi bor, fayli mavjud.
+- **B5.** Varaqlash: surish, «keyingi» tugmasi, klaviatura strelkalari.
+- **B5a. Pastki qism.** Bugungi oʻyin (qadamma-qadam rejimni ochadi); hayotining nechanchi kuni va keyingi oyigacha (3 yoshdan keyin tugʻilgan kunigacha) qolgan kun; bosqich nomi va jumlasi (`kontent/<til>/bosqichlar.json`); toʻrt yoʻnalish (`kontent/yonalishlar.json`), bosilganda shu yosh koʻnikmalari roʻyxati.
 - **B6. Kundalik odat** (2026-12-17, `docs/qarorlar.md`, 38). «Bugun sinab koʻring» varagʻining «Batafsil» qismida, manbalardan oldin, kuniga bitta odat: nomi, bogʻlangan mashgʻulotning qisqa jumlasi va «Qanday qilinadi» tugmasi (mashgʻulotning toʻliq matnini ochadi; yopilganda oldingi «Batafsil»ga qaytadi).
   - Roʻyxat: `kontent/odatlar.json` (9 odat, tadqiqot hisobotining 6-boʻlimi). Har odat bazadagi bir yoki bir nechta mashgʻulotga bogʻlanadi; nuqta yoshiga mos birinchisi olinadi. Odat uchun yangi matn yozilmaydi, faqat nomi (`kontent/uz|ru/odatlar.json`).
   - Tanlash: yoshga mos odatlardan `d mod n`-chisi; bugungi mashgʻulot bilan bir xil boʻlsa, keyingisi (`ilova/src/tanlash.ts`, `bugungiOdat`).
@@ -118,9 +119,9 @@ Prototip tayyor (`ilova/`): uch varaq, surish, sariq tugma, klaviatura, pastki m
 
 ### 5.5 Oʻsish
 
-- **O1. Yoʻl.** 16 nuqta. Hozirgisi katta sariq doirada, oʻtgan va kelgusilari xira. Boshqa nuqtani bosib koʻrish mumkin, savollar esa faqat hozirgi nuqtada.
+- **O1. Yoʻl.** Yosh nuqtalari oʻsib boradigan ustunlar, hozirgisida polapon turadi. Boshqa nuqtani bosib koʻrish mumkin, savollar esa faqat hozirgi nuqtada.
 - **O2. Savollar.** Hozirgi nuqtaning tana, aql, qalb va jamiyat koʻnikmalari (nuqtaga qarab 10–19 ta). Muhit bandlari koʻnikma emas, tavsiya (uyqu, ekran, skrining): ular savol boʻlmaydi, «Shu yoshda tavsiyalar» roʻyxatida chiqadi.
-- **O3.** Har savolda: soha qahramoni, qisqa koʻnikma (oʻz soʻzimiz bilan), «Ha» va «Hali yoʻq» tugmalari, «Batafsil». Javoblar saqlanadi va oʻzgartirilishi mumkin.
+- **O3.** Savollar bittadan chiqadi (egasi tanlagan dizayn, 2026-12-24): qisqa koʻnikma (oʻz soʻzimiz bilan), «Ha» va «Hali yoʻq» tugmalari, «Batafsil», «Oldingi savol». «Hamma savollar» roʻyxati ham bor. Javoblar saqlanadi va oʻzgartirilishi mumkin.
 - **O4.** Natija faqat hamma savolga javob berilgach chiqadi. Undan oldin «19 tadan 7 tasiga javob berildi» kabi holat koʻrinadi.
 - **O5. Natija qoidasi, 0–60 oy.** Bazadagi `svetofor` matnidan olingan, mutaxassis tasdiqlaydi:
   - qizil: «Avval qila olgan narsasini qila olmay qoldimi?» degan qoʻshimcha savolga «Ha» javobi; yoki «Hali yoʻq» boʻlgan sohada oldingi nuqta koʻnikmalaridan ham «Hali yoʻq» bor (bu holda oldingi nuqtaning shu soha savollari qoʻshimcha soʻraladi);
@@ -148,7 +149,7 @@ Prototip tayyor (`ilova/`): uch varaq, surish, sariq tugma, klaviatura, pastki m
 - **T2.** Kontent tilga qarab ajratiladi: `kontent/uz/`, `kontent/ru/`. Ikkala tilda id va `manba_maydon` bir xil.
 - **T3.** Oʻzbekcha: lotin, ʻ (U+02BB), ʼ (U+02BC), « ». Ruscha: « ».
 - **T4.** Rus kontenti 100% boʻlmaguncha rus tili yoqilmaydi; tekshiruv skripti buni nazorat qiladi. Bir ekranda ikki til aralashmaydi.
-- **T5.** Nunito shriftining kirill toʻplami ham ulanadi: toʻliq vazn fayllari `unicode-range` bilan, brauzer faqat kerakli toʻplamni yuklaydi.
+- **T5.** Inter Tight shriftining kirill toʻplami ham ulanadi: toʻliq vazn fayllari `unicode-range` bilan, brauzer faqat kerakli toʻplamni yuklaydi.
 
 ### 5.8 Qoralama va xavfsizlik
 
@@ -165,9 +166,9 @@ Egasi qarori 2026-12-11 (`docs/qarorlar.md`, 24). Rasm: `dizayn/ekranlar/4-oyin.
 - **OY1. Roʻyxat.** `kontent/oyinlar.json`: bazadagi `kutubxona/mashgulotlar.json` dan tanlangan oʻyinlar (175 ta; 65 tasi tadqiqotdan qoʻshilgan: 9 tasi 0–3 oylik, 2026-12-14; 6 tasi 3–6 oylik, 6 tasi 6–9 oylik, 4 tasi 9–12 oylik, 6 tasi 12–18 oylik, 6 tasi 18–24 oylik va 6 tasi 2–3 yoshli, 2026-12-15; 7 tasi 3–4 yoshli, 7 tasi 4–5 yoshli, 5 tasi 5–6 yoshli va 3 tasi 6–8 yoshli, 2026-12-16). Parvarish, xavfsizlik va tarbiya maslahatlari kirmaydi. Chiqarilganlar sababi bilan: `q_termometr` (svetofor ranglari), `t_oq_terak` (ikki guruh kerak); `q_kun_eslash`, `j_dasturxon_suhbat`, `q_mening_hissim` kundalik odat (B6). `t_lanka` ilovada umuman koʻrsatilmaydi (`kontent/yashirilgan.json`, `docs/qarorlar.md`, 25). Tekshiruv: har id bazada, takror yoʻq, 0–96 oyning har oyida kamida 5 oʻyin.
 - **OY2. Matn.** Qisqa jumla `kontent/<til>/mashgulotlar.json` dan, nomi, maqsad, materiallar, qadamlar, xavfsizlik, «osonroq / qiyinroq» bazadan (rus tilida `kontent/ru/baza/mashgulotlar.json`). Yangi matn yozilmaydi.
 - **OY3. Kunlik tanlov.** Server kerak emas. Bolaning toʻliq oyiga mos oʻyinlar (`yosh[0] ≤ oy ≤ yosh[1]`; 96 oydan katta bolaga 96 oy) sohalar boʻyicha navbatma-navbat teriladi: tana, aql, qalb, jamiyat, yana tana… Bugungi oʻyin `navbat[d mod n]`, `d` tugʻilgandan beri oʻtgan kunlar. Shu kuni «Bugun» 2-varagʻida chiqqan mashgʻulot navbat oxiriga suriladi. Kod: `ilova/src/tanlash.ts`, `kunlikOyinlar`.
-- **OY4. Ekran.** Rasm, «Bugungi oʻyin» yorligʻi, nom, jumla, daqiqa (va «Milliy oʻyin»). «Batafsil», «Boshqasi» va sariq «Oʻynaymiz». Fon oʻyin sohasining och rangi.
-- **OY5. Qadamma-qadam rejim.** Tayyorlanish (daqiqa, kerakli narsalar, xavfsizlik), har qadam alohida, oxirida «osonroq / qiyinroq» (boʻlsa). «Orqaga», sariq «Keyingi», oxirida «Yopish». Telegram «Orqaga» va Esc bilan yopiladi.
-- **OY5a. Qadam rasmlari.** Har qadamda harakatli rasm: `dizayn/oyinlar/<id>-<qadam>.svg`, roʻyxati `royxat.json` (`docs/qarorlar.md`, 26). Ilova ularni nusxalamasdan oʻqiydi (`ilova/src/rasmlar.ts`, `oyinQadamRasmi`). Kam harakat sozlamasida harakatsiz kadr chiqadi. Rasmi hali yoʻq oʻyinda karta rasmi qoladi.
+- **OY4. Ekran.** Katta rasm, nom, daqiqa (va «Milliy oʻyin»), kerakli narsalar, qadamlar roʻyxati. «Batafsil», «Boshqasi» va asosiy tugma «Oʻynaymiz».
+- **OY5. Qadamma-qadam rejim.** Tayyorlanish (daqiqa, kerakli narsalar, xavfsizlik), har qadam alohida, oxirida «osonroq / qiyinroq» (boʻlsa). «Orqaga», «Keyingi», oxirida «Yopish». Telegram «Orqaga» va Esc bilan yopiladi.
+- **OY5a. Qadam rasmlari.** Har qadamda harakatli rasm: `dizayn/oyinlar/<id>-<qadam>.svg`, roʻyxati `royxat.json` (`docs/qarorlar.md`, 26). Ilova ularni nusxalamasdan oʻqiydi (`ilova/src/rasmlar.ts`, `qadamKaliti`). Kam harakat sozlamasida harakatsiz kadr chiqadi. Rasmi hali yoʻq oʻyinda karta rasmi qoladi.
 - **OY6. Oʻyin mexanikasi yoʻq.** Hech narsa saqlanmaydi va hisoblanmaydi: ball, seriya, «bajardim», «Oʻynadik!» yoʻq.
 - **OY7. Keyin.** Tadqiqotdagi yangi oʻyinlar (`docs/tadqiqot/reports/`) bazaga egasi va mutaxassis tasdiqlagandan keyin qoʻshiladi; 28 kunlik reja va qiyinlik darajalari shundan keyin.
 

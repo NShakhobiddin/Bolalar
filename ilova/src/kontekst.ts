@@ -3,6 +3,10 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { Jins } from './kontent'
 import type { Profil } from './saqlash'
+import type { Marra } from './yosh'
+
+/** Profil shu blokda ochiladi (qoʻngʻiroq tugmasi eslatmaga olib boradi). */
+export type ProfilJoyi = 'eslatma'
 
 export interface IlovaHolati {
   profil: Profil
@@ -12,14 +16,16 @@ export interface IlovaHolati {
   nuqta: number
   /** Tugʻilgandan beri oʻtgan kunlar. */
   kun: number
-  /** Chipdagi yozuv: «Asal · 2 yosh». */
-  chip: string
+  /** «Ali, 15 oy 12 kunlik»; ismsiz faqat yosh. */
+  ismYosh: string
+  /** Navbatdagi oy yoki tugʻilgan kun. */
+  marra: Marra
   /** Profildagi jins: faqat oʻlchamlar jadvali uchun. */
   jinsniYoz(jins: Jins): void
   xabarBer(matn: string): void
   /** Qaytarib boʻlmaydigan amal oldidan soʻrov; `ha` — tasdiqlash tugmasidagi yozuv. */
   tasdiq(matn: string, ha: string): Promise<boolean>
-  profilniOch(): void
+  profilniOch(joy?: ProfilJoyi): void
   /** «Xato haqida xabar» oynasi; `joy` qaysi matn haqida ekanini bildiradi. */
   xatoHaqida(joy: string): void
 }

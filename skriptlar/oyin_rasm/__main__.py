@@ -11,6 +11,7 @@ import sys
 from . import oyinlar
 from .asos import ILDIZ
 from .royxat import QADAMLAR, SAHNALAR
+from .uslub import yumshat
 
 for m in pkgutil.iter_modules(oyinlar.__path__):
     importlib.import_module(f'{oyinlar.__name__}.{m.name}')
@@ -22,7 +23,7 @@ soni = 0
 for nom, f in SAHNALAR.items():
     if faqat and nom.rsplit('-', 1)[0] not in faqat:
         continue
-    (PAPKA / f'{nom}.svg').write_text(f(), encoding='utf-8')
+    (PAPKA / f'{nom}.svg').write_text(yumshat(f()), encoding='utf-8')
     soni += 1
 
 if not faqat:

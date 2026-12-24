@@ -66,6 +66,41 @@ export function toliqOylar(tugilgan: Sana, bugun: Sana): number {
   return oylar
 }
 
+/** Tugʻilgan sanadan `n` oy keyingi kun; bunday sana boʻlmasa, oyning oxirgi kuni (Y2 bilan bir xil). */
+function oyQosh(s: Sana, n: number): Sana {
+  const jami = s.y * 12 + (s.m - 1) + n
+  const y = Math.floor(jami / 12)
+  const m = (jami % 12) + 1
+  return { y, m, d: Math.min(s.d, oydagiKunlar(y, m)) }
+}
+
+export interface Marra {
+  /** Navbatdagi marra, oyda: 2 yoshgacha har oy, keyin har tugʻilgan kun. */
+  oy: number
+  /** Marragacha qolgan kunlar. */
+  qoldi: number
+  /** Oldingi marradan beri oʻtgan ulush, 0–1. */
+  ulush: number
+}
+
+/** Bosh ekrandagi «16 oylik boʻlishiga 18 kun qoldi». */
+export function keyingiMarra(tugilgan: Sana, bugun: Sana): Marra {
+  const oylar = Math.max(0, toliqOylar(tugilgan, bugun))
+  const qadam = oylar < 24 ? 1 : 12
+  const oldingi = Math.floor(oylar / qadam) * qadam
+  const boshi = kunRaqami(oyQosh(tugilgan, oldingi))
+  const oxiri = kunRaqami(oyQosh(tugilgan, oldingi + qadam))
+  const hozir = kunRaqami(bugun)
+  return { oy: oldingi + qadam, qoldi: oxiri - hozir, ulush: (hozir - boshi) / (oxiri - boshi) }
+}
+
+/** Kun qismi Toshkent vaqti bilan: salomlashish uchun. */
+export function kunQismi(hozir: Date = new Date()): 'tong' | 'kun' | 'kech' {
+  const soat = new Date(hozir.getTime() + TOSHKENT_SILJISHI_MS).getUTCHours()
+  if (soat >= 5 && soat < 11) return 'tong'
+  return soat >= 11 && soat < 18 ? 'kun' : 'kech'
+}
+
 /** Y3: bola yoshidan kichik yoki teng eng katta yosh nuqtasi. */
 export function yoshNuqtasi(oylar: number, nuqtalar: readonly number[]): number {
   let tanlangan = nuqtalar[0]
@@ -83,7 +118,16 @@ export function tugilganSanaXatosi(s: Sana, bugun: Sana): SanaXatosi | null {
   return null
 }
 
-/** Y4: chipdagi yosh. 1 yoshgacha «N oy», 1–3 yosh «N yosh M oy», 3 yoshdan «N yosh». */
+/** Bosh ekrandagi yosh: 1 oygacha «12 kunlik», 2 yoshgacha «15 oy 12 kunlik», keyin Y4 boʻyicha. */
+export function yoshToliq(tugilgan: Sana, bugun: Sana, t: Tarjima): string {
+  const o = Math.max(0, toliqOylar(tugilgan, bugun))
+  if (o >= 24) return yoshYozuvi(o, t)
+  const k = kunRaqami(bugun) - kunRaqami(oyQosh(tugilgan, o))
+  if (o === 0) return k > 0 ? t('yosh.kunlik', { n: k }) : t('yosh.yangi')
+  return k > 0 ? t('yosh.oy_kun', { o, k }) : t('yosh.oylik', { n: o })
+}
+
+/** Y4: qisqa yosh. 1 yoshgacha «N oy», 1–3 yosh «N yosh M oy», 3 yoshdan «N yosh». */
 export function yoshYozuvi(oylar: number, t: Tarjima): string {
   if (oylar < 1) return t('yosh.yangi')
   if (oylar < 12) return t('yosh.oy', { n: oylar })

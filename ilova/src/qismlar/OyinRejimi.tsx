@@ -1,13 +1,12 @@
 import { useRef, useState, type ReactNode } from 'react'
-import type { Oyin } from '../kontent'
-import { narsaliSahna, oyinQadamRasmi } from '../rasmlar'
+import type { Mashgulot } from '../kontent'
+import { qadamKaliti } from '../rasmlar'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { Bolak } from './Batafsil'
 import { YopishBelgisi } from './Belgilar'
-import { HarakatliRasm } from './HarakatliRasm'
+import { Doiralar, KattaRasm } from './KattaRasm'
 import { useOyna } from './oyna'
-import { Rasm } from './Rasm'
 
 interface Sahifa {
   kalit: string
@@ -22,7 +21,7 @@ interface Sahifa {
  * Avval kerakli narsalar va xavfsizlik, keyin har qadam alohida, oxirida «osonroq /
  * qiyinroq» (bazada boʻlsa). Hech narsa saqlanmaydi va hisoblanmaydi.
  */
-export function OyinRejimi({ oyin, yopish }: { oyin: Oyin; yopish(): void }) {
+export function OyinRejimi({ oyin, yopish }: { oyin: Mashgulot & { id: string }; yopish(): void }) {
   const { t } = useTil()
   const oyna = useRef<HTMLDivElement>(null)
   useOyna(yopish, oyna)
@@ -49,30 +48,27 @@ export function OyinRejimi({ oyin, yopish }: { oyin: Oyin; yopish(): void }) {
             )}
           </Bolak>
           {oyin.xavfsizlik && (
-            <section className="bolak ogoh-quti">
-              <h3 className="bolak-nom">{t('bat.xavfsizlik')}</h3>
+            <Bolak nom={t('bat.xavfsizlik')}>
               <p>{oyin.xavfsizlik}</p>
-            </section>
+            </Bolak>
           )}
         </>
       ),
     },
-    ...oyin.qadamlar.map((qadam, n) => {
-      const rasm = oyinQadamRasmi(oyin.id, n)
-      return {
-        kalit: `qadam-${n}`,
-        sarlavha: t('oyin.qadam', { n: n + 1 }),
-        nom: t('oyin.qadam_jami', { n: n + 1, jami }),
-        ichi: (
-          <>
-            <p className="rejim-qadam">{qadam}</p>
-            <div className={rasm ? 'rejim-rasm odamli' : 'rejim-rasm'}>
-              <div className="sahna">{rasm ? <HarakatliRasm src={rasm} /> : <Rasm sahna={narsaliSahna(oyin.rasm)} />}</div>
-            </div>
-          </>
-        ),
-      }
-    }),
+    ...oyin.qadamlar.map((qadam, n) => ({
+      kalit: `qadam-${n}`,
+      sarlavha: t('oyin.qadam', { n: n + 1 }),
+      nom: t('oyin.qadam_jami', { n: n + 1, jami }),
+      ichi: (
+        <>
+          <div className="rejim-rasm">
+            <Doiralar />
+            <KattaRasm kalit={qadamKaliti(oyin.id, n) ?? (oyin.rasm ? `narsa:${oyin.rasm}` : undefined)} />
+          </div>
+          <p className="rejim-qadam">{qadam}</p>
+        </>
+      ),
+    })),
   ]
   if (oyin.osonroq || oyin.qiyinroq) {
     sahifalar.push({
@@ -107,18 +103,18 @@ export function OyinRejimi({ oyin, yopish }: { oyin: Oyin; yopish(): void }) {
   return (
     <div className="varaqa-parda">
       <div className="varaqa" role="dialog" aria-modal="true" aria-label={oyin.nomi} tabIndex={-1} ref={oyna}>
-        <header className="varaqa-tepa">
-          <div className="varaqa-nom">
-            <p className="varaqa-ust">{oyin.nomi}</p>
+        <header className="kapsula-tepa varaqa-tepa">
+          <div className="kapsula-nom ikki-qator">
             <h2>{sahifa.sarlavha}</h2>
+            <p>{oyin.nomi}</p>
           </div>
-          <button type="button" className="dumaloq" onClick={yopish} aria-label={t('umumiy.yopish')}>
+          <button type="button" className="doira-tugma" onClick={yopish} aria-label={t('umumiy.yopish')}>
             <YopishBelgisi />
           </button>
         </header>
 
         <div
-          className="chiziqlar rejim-chiziqlar"
+          className="rejim-chiziqlar"
           style={{ gridTemplateColumns: `repeat(${sahifalar.length}, minmax(0, 1fr))` }}
           aria-hidden="true"
         >
@@ -136,9 +132,7 @@ export function OyinRejimi({ oyin, yopish }: { oyin: Oyin; yopish(): void }) {
             <button type="button" className="oddiy-tugma" onClick={() => bor(i - 1)}>
               {t('oyin.orqaga')}
             </button>
-          ) : (
-            <span />
-          )}
+          ) : null}
           <button type="button" className="asosiy-tugma" onClick={oxirgi ? yopish : () => bor(i + 1)}>
             {oxirgi ? t('umumiy.yopish') : t('oyin.keyingi')}
           </button>

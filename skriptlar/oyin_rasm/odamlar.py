@@ -1,6 +1,6 @@
 """Odam qahramonlar: ona, ota, chaqaloq, kichkintoy, qiz, oʻgʻil. Hammasi bitta uslubda:
-katta bosh, yumshoq shakl, bir xil yuz, 2,5px kontur. Bola har yoshda sariq (Quyosh) kiyimda,
-ona yashil-moviy (Muhit) libosda: sahnada kim kimligi darhol bilinadi.
+katta bosh, yumshoq shakl, bir xil yuz. Bola har yoshda shaftoli kiyimda, ona nastarin libosda:
+sahnada kim kimligi darhol bilinadi.
 
 Har qahramon `Odam` vorisi. Koordinata: (0, 0) yerdagi oʻrta nuqta, y yuqoriga manfiy.
 Qoʻl va oyoq ikki boʻlakli; kaft/tovon nuqtasi beriladi, burchaklar hisoblanadi (asos.kaft_yoli).
@@ -8,9 +8,7 @@ Qoʻl va oyoq ikki boʻlakli; kaft/tovon nuqtasi beriladi, burchaklar hisoblanad
 import math
 
 from .asos import (ANOR, AQL, JAMIYAT, KONTUR, KUBIK, KULRANG, KULRANG_OCH, MUHIT, OQ, PUSHTI, QUYOSH, QUYOSH_OCH,
-                   SIYOH, TERI, TOPCHA, YER, YURAKCHA, O, T, boglam_style, kaft_yoli, kapsula, n, uch)
-
-SOCH = SIYOH
+                   BOLA_LIBOSI, ONA_LIBOSI, SIYOH, SOCH, TERI, TOPCHA, YER, YURAKCHA, O, T, boglam_style, kaft_yoli, kapsula, n, uch)
 
 # Muqobil yuz qatlami -> u yashiradigan asosiy qatlam
 MUQOBIL = {
@@ -367,7 +365,7 @@ class Ona(Odam):
     TIK_DY = -58
     KONTUR_D = 'M-23 -138 Q-24.5 -111 0 -107.5 Q24.5 -111 23 -138 Q22 -159 0 -159 Q-22 -159 -23 -138 Z'
 
-    def __init__(self, sahna, x, y=YER, k=1.0, holat='tizza', libos=MUHIT, ochiq_yoqa=False, **kw):
+    def __init__(self, sahna, x, y=YER, k=1.0, holat='tizza', libos=ONA_LIBOSI, ochiq_yoqa=False, **kw):
         super().__init__(sahna, x, y, k, dy=self.TIK_DY if holat == 'tik' else 0, **kw)
         self.holat, self.libos, self.ochiq_yoqa = holat, libos, ochiq_yoqa
         if holat == 'qorinda':
@@ -530,7 +528,7 @@ class Bola(Odam):
     KOZ_DX = 10.5
     BOSH = (0, -95, 27, 25.5)   # cx, cy, rx, ry
     KAFT = 6
-    libos = QUYOSH
+    libos = BOLA_LIBOSI
     yeng_uzun = False
 
     def _qol(self, yon):
@@ -569,7 +567,7 @@ class Chaqaloq(Bola):
     KAFT = 6.2
     yeng_uzun = True
 
-    def __init__(self, sahna, x, y=YER, k=1.0, holat='otirgan', kiyim='kombinezon', soch='kokil', orqadan=False, libos=QUYOSH,
+    def __init__(self, sahna, x, y=YER, k=1.0, holat='otirgan', kiyim='kombinezon', soch='kokil', orqadan=False, libos=BOLA_LIBOSI,
                  orqa_tana=False, **kw):
         super().__init__(sahna, x, y, k, **kw)
         self.holat, self.kiyim, self.soch, self.orqadan, self.libos = holat, kiyim, soch, orqadan, libos
@@ -789,11 +787,11 @@ class Kichkintoy(_Tik):
 
 
 class Dugona(Kichkintoy):
-    """Bolaning tengdosh oʻrtogʻi (qiz, 1–3 yosh): ikki kichik kokil, qizil bant, binafsha (Jamiyat) koʻylak.
-    Asosiy bola doim sariq kiyimda, oʻrtogʻi undan rangi va sochi bilan farq qiladi."""
+    """Bolaning tengdosh oʻrtogʻi (qiz, 1–3 yosh): ikki kichik kokil, qizil bant, yashil koʻylak.
+    Asosiy bola doim shaftoli kiyimda, oʻrtogʻi undan rangi va sochi bilan farq qiladi."""
 
     KIYIM = 'koylak'
-    libos = JAMIYAT
+    libos = MUHIT
 
     def _sochlar(self):
         kokil = ''.join(
