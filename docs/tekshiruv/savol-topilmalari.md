@@ -1,6 +1,6 @@
-# «Savol» boʻlimi: pediatrga jadval uchun topilmalar (2026-12-22)
+# «Savol» boʻlimi: pediatrga jadval uchun topilmalar (2026-12-22, yangilangan 2026-12-24)
 
-Holat: **toʻxtatib turilgan**. Egasi «Savol»dagi 48 javob uchun pediatr jadvalini tasdiqladi, keyin dizaynni tubdan qayta koʻrishni birinchi oʻringa qoʻydi. Hech bir karta hali oʻzgartirilmagan. Quyidagilar kartalarni AAP sahifalari va ilova kodi bilan solishtirib topildi.
+Holat: **jadval tayyor** (2026-12-24): `docs/tekshiruv/savol-javoblari.xlsx`, `python3 skriptlar/savol_jadval.py` yasaydi. Mutaxassis javobi kutilmoqda, hech bir karta hali oʻzgartirilmagan. Quyidagilar kartalarni AAP sahifalari va ilova kodi bilan solishtirib topildi; AAP raqamlari 2026-12-24 da qayta tekshirildi, hammasi toʻgʻri chiqdi.
 
 ## Xavfsizlikka oid (avval shular)
 
@@ -14,13 +14,15 @@ Holat: **toʻxtatib turilgan**. Egasi «Savol»dagi 48 javob uchun pediatr jadva
 | `p_tish` | Tish uchun chegara ikki AAP sahifasida har xil: 38°C (S28) va 38,3°C; isitma kartasida 6 oydan keyin 39,4°C | S28, [AAP, 2024](https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-4-to-7-Months.aspx) |
 | `p_bogilish`, `p_chokish`, `p_yol` | «Darhol tez yordam» oldini olish haqida oʻqiyotgan onaga ham chiqadi; birinchi yordam yozilmagan. Tepada «Kutmasdan shifokorga», pastda «Xavfli, darhol tez yordam» birga chiqadi | kod: `Savol.tsx` |
 | `p_autizm` | Karta 9 oydan sariq chiqadi, barmoq bilan koʻrsatish esa 15–18 oylik koʻnikma | S01 |
+| `p_vazn` | Yashil «Dastlabki kunlarda odatiy» 2 oygacha chiqadi, 6 haftalik bolada ham: ilovada yosh oldingi yosh nuqtasiga yaxlitlanadi (0, 2, 4 oy) | kod: `yosh.ts` |
 | `p_tungi`, `p_hushyor`, `p_xurrak` | Tortishish, uygʻotish qiyinligi, uyquda nafas toʻxtashi sariq «kuzating» ostida turibdi | baza |
 
 ## Umumiy
 
 - Qidiruv bola yoshiga qaramaydi: «vazni kamaydi» va «koʻzi qiyshiq» har yoshda yashil karta beradi.
+- «Isitma» deb qidirilsa, chaqaloq uchun ham avval sariq «Isitma», keyin qizil «3 oygacha isitma» chiqadi. Natijalar yoshga qarab tartiblanmaydi (`qidiruv.ts`); buni mutaxassissiz ham tuzatsa boʻladi, egasi qaror qiladi.
 - Qidiruvda topilmaydigan mavzular: ich ketishi, qusish, toshma, allergiya, yiqilish va bosh jarohati, kuyish, zaharlanish, tutqanoq, yoʻtal, emlash, emizish.
 - Tez yordam raqami har xil: boʻgʻilishda «103», boshqalarda «103 yoki 112».
 - `p_refleks` «Reflekslar jadvali»ga havola qiladi, ilovada bunday jadval yoʻq.
-- Eshitish kartalari 2–9 oy va 4–8 yosh uchun; 1–3 yosh oraligʻi boʻsh.
-- 3–4 yoshda ikkita jahl kartasi birga chiqadi, biri yashil, biri sariq.
+- Eshitish kartalari 2–12 oyda va 4 yoshdan chiqadi, 1 yoshdan 4 yoshgacha oraliq boʻsh. Koʻrish: 4 oydan 3 yoshgacha boʻsh.
+- 3 yoshdan 5 yoshgacha ikkita jahl kartasi birga chiqadi, biri yashil, biri sariq. Ekran kartalari ham ikkita.

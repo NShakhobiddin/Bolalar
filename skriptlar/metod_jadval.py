@@ -89,8 +89,10 @@ def yosh(oylar):
 
 
 SHRIFT = 'Arial'
-TUN, SIYOH_OQ, SUT, QAYMOQ, SARIQ, KULRANG = '141B34', 'FFFFFF', 'FFFAF4', 'F6EDE4', 'FFF0BF', '4A5270'
-chiziq = Side(style='thin', color='C9C3BA')
+# Ranglar dizayn/tokens.json dan. Mutaxassis toʻldiradigan kataklar sariq: qolganidan darhol ajralsin.
+TUN, SIYOH_OQ, SUT, QAYMOQ, SARIQ, KULRANG = '17131F', 'FFFFFF', 'F7F5FA', 'EEE4FE', 'FCEFC4', '635C70'
+MATN, SARIQ_TOQ = '3A3346', 'F8C758'
+chiziq = Side(style='thin', color='CFC8DB')
 RAMKA = Border(left=chiziq, right=chiziq, top=chiziq, bottom=chiziq)
 
 
@@ -120,6 +122,55 @@ def satrlar(matn, eni, belgi_eni=1.08):
     return sum(max(1, math.ceil(len(q) / sigim)) for q in str(matn or '').split('\n'))
 
 
+SARLAVHA = f(size=13, bold=True, color=TUN)
+
+
+class Boshlash:
+    """Birinchi varaq: tanishtiruv, qadamlar, ism kataklari. savol_jadval.py ham ishlatadi."""
+
+    def __init__(self, ws, nom, nima, qadamlar):
+        self.ws, self.q = ws, 1
+        ws.sheet_view.showGridLines = False
+        for h, eni in zip('ABCDEF', [3, 26, 24, 24, 22, 50]):
+            ws.column_dimensions[h].width = eni
+        ws.page_setup.orientation, ws.page_setup.paperSize = 'landscape', 9
+        ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 1
+        ws.sheet_properties.pageSetUpPr.fitToPage = True
+        self.qator(nom, f(size=18, bold=True, color=TUN), 34)
+        self.qator(f'Polaponim — 0–6 yoshli bolalar onalari uchun Telegram ilova. {nima} '
+                   'Bu matnlarni sunʼiy intellekt yordamida tadqiqotlar asosida tayyorladik. Hali birorta mutaxassis tekshirmagan, ilovada esa «qoralama» deb turibdi.')
+        self.q += 1
+        self.qator('Sizdan nima kerak', SARLAVHA, 22)
+        for n, s in enumerate(qadamlar, 1):
+            self.qator(f'{n}. {s}')
+        self.q += 1
+        self.ism()
+
+    def qator(self, matn, shrift=None, balandlik=None, rang=None):
+        self.ws.merge_cells(f'B{self.q}:F{self.q}')
+        yoz(self.ws, f'B{self.q}', matn, shrift or f(size=11), rang, tik='center')
+        self.ws.row_dimensions[self.q].height = balandlik or 15 * satrlar(matn, 146, 1.12) + 5
+        self.q += 1
+
+    def ism(self):
+        ws = self.ws
+        for nom in ['Ism va familiya', 'Mutaxassislik', 'Sana']:
+            q = self.q
+            yoz(ws, f'B{q}', nom, f(size=11, bold=True), QAYMOQ, True, 'center')
+            ws.merge_cells(f'C{q}:D{q}')
+            yoz(ws, f'C{q}', None, f(size=11), SARIQ, True, 'center')
+            ws[f'D{q}'].border = RAMKA
+            if nom == 'Mutaxassislik':
+                dv = DataValidation(type='list', formula1='"Pediatr,Bolalar psixologi,Logoped,Boshqa"', allow_blank=True, showErrorMessage=False)
+                ws.add_data_validation(dv)
+                dv.add(f'C{q}')
+            if nom == 'Sana':
+                ws[f'C{q}'].number_format = 'DD.MM.YYYY'
+            ws.row_dimensions[q].height = 22
+            self.q += 1
+        self.q += 1
+
+
 def main():
     r = subprocess.run(['node', '--input-type=module', '-e', JS], cwd=ILDIZ, capture_output=True, text=True, check=True)
     d = json.loads(r.stdout.replace('\u2060', ''))
@@ -146,7 +197,7 @@ def main():
         h = get_column_letter(n)
         ws.column_dimensions[h].width = eni
         sariq = n >= TOLDIR
-        yoz(ws, f'{h}3', nom, f(bold=True, color=TUN if sariq else SIYOH_OQ), 'FFC21A' if sariq else TUN, True, 'center')
+        yoz(ws, f'{h}3', nom, f(bold=True, color=TUN if sariq else SIYOH_OQ), SARIQ_TOQ if sariq else TUN, True, 'center')
     ws.row_dimensions[3].height = 34
     ws.merge_cells('A1:E1')
     yoz(ws, 'A1', 'Metod hukmlari tekshiruvi', f(size=16, bold=True, color=TUN), tik='center')
@@ -170,7 +221,7 @@ def main():
         for k, v in enumerate(qiymat, 1):
             sariq = k >= TOLDIR
             qalin = k in (2, 4, 7)
-            yoz(ws, f'{get_column_letter(k)}{q}', v, f(bold=qalin, color=TUN if qalin else '2B3050'), SARIQ if sariq else None, True, yon='center' if k in (1, 11) else 'left')
+            yoz(ws, f'{get_column_letter(k)}{q}', v, f(bold=qalin, color=TUN if qalin else MATN), SARIQ if sariq else None, True, yon='center' if k in (1, 11) else 'left')
         ws.row_dimensions[q].height = max(60, 12.75 * max(satrlar(v, ustunlar[k][1], 1.12 if k in (1, 6) else 1.03) for k, v in enumerate(qiymat)) + 4)
 
     ws.freeze_panes = 'C4'
@@ -202,10 +253,10 @@ def main():
         oq = oqilgani(x.get('holat') or '')
         qayerda = ', '.join(metod[i]['yorliq'] for i in tartib if s in metod[i]['m'])
         for h, v in zip('ABCDEF', [s, x['nomi'], x['nima'], oq, qayerda, x.get('url')]):
-            yoz(mb, f'{h}{q}', v, f(bold=h == 'A', color='2B3050'), QAYMOQ if h == 'D' and oq.startswith('Oʻqilmagan') else None, True)
+            yoz(mb, f'{h}{q}', v, f(bold=h == 'A', color=MATN), QAYMOQ if h == 'D' and oq.startswith('Oʻqilmagan') else None, True)
         if x.get('url'):
             mb[f'F{q}'].hyperlink = x['url']
-            mb[f'F{q}'].font = f(color='1F4FA3', underline='single')
+            mb[f'F{q}'].font = f(color='6F38C4', underline='single')
         mb.row_dimensions[q].height = 12.75 * max(satrlar(x['nomi'], 48), satrlar(x['nima'], 60), satrlar(oq, 30), satrlar(qayerda, 30), satrlar(x.get('url'), 62)) + 4
     mb.freeze_panes = 'B2'
     mb.auto_filter.ref = f'A1:F{len(idlar) + 1}'
@@ -215,80 +266,45 @@ def main():
     mb.print_title_rows = '1:1'
 
     # ---------- Boshlash ----------
-    yq.sheet_view.showGridLines = False
-    for h, eni in zip('ABCDEF', [3, 26, 24, 24, 22, 50]):
-        yq.column_dimensions[h].width = eni
-    q = 1
-
-    def qator(matn, shrift=None, balandlik=None, rang=None):
-        nonlocal q
-        yq.merge_cells(f'B{q}:F{q}')
-        yoz(yq, f'B{q}', matn, shrift or f(size=11), rang, tik='center')
-        yq.row_dimensions[q].height = balandlik or 15 * satrlar(matn, 146, 1.12) + 5
-        q += 1
-
-    sarlavha = f(size=13, bold=True, color=TUN)
-    qator('Polaponim: mashhur metodlar hukmini tekshirish', f(size=18, bold=True, color=TUN), 34)
-    qator('Polaponim — 0–6 yoshli bolalar onalari uchun Telegram ilova. Ona «Savol» boʻlimida metod nomini yozsa, unga hukm, bitta jumla va maslahat chiqadi. '
-          'Bu matnlarni sunʼiy intellekt yordamida tadqiqotlar asosida tayyorladik. Hali birorta mutaxassis tekshirmagan, ilovada esa «qoralama» deb turibdi.')
-    q += 1
-    qator('Sizdan nima kerak', sarlavha, 22)
-    for n, s in enumerate([
+    v = Boshlash(yq, 'Polaponim: mashhur metodlar hukmini tekshirish',
+                 'Ona «Savol» boʻlimida metod nomini yozsa, unga hukm, bitta jumla va maslahat chiqadi.', [
         'Pastdagi sariq kataklarga ismingiz, mutaxassisligingiz va sanani yozing.',
         '«Tekshiruv» varagʻini oching. Faqat sariq ustunlarni toʻldiring (N–Q), boshqa kataklarni oʻzgartirmang.',
         'Vaqtingiz kam boʻlsa, birinchi 7 qatordan boshlang: ular eng nozik joylar. Sohangizga kirmasa, «Sohamga kirmaydi» ni tanlang.',
         'Jumlani tuzatsangiz, toʻgʻri matnni oxirgi ustunga yozing. Manba bilsangiz, havolasini ham qoʻshing.',
         'Faylni saqlab, sizga yuborgan odamga qaytaring.',
-    ], 1):
-        qator(f'{n}. {s}')
-    q += 1
-    for nom in ['Ism va familiya', 'Mutaxassislik', 'Sana']:
-        yoz(yq, f'B{q}', nom, f(size=11, bold=True), QAYMOQ, True, 'center')
-        yq.merge_cells(f'C{q}:D{q}')
-        yoz(yq, f'C{q}', None, f(size=11), SARIQ, True, 'center')
-        yq[f'D{q}'].border = RAMKA
-        if nom == 'Mutaxassislik':
-            dv = DataValidation(type='list', formula1='"Pediatr,Bolalar psixologi,Logoped,Boshqa"', allow_blank=True, showErrorMessage=False)
-            yq.add_data_validation(dv)
-            dv.add(f'C{q}')
-        if nom == 'Sana':
-            yq[f'C{q}'].number_format = 'DD.MM.YYYY'
-        yq.row_dimensions[q].height = 22
-        q += 1
-    q += 1
-    qator('Hukmlar', sarlavha, 22)
+    ])
+    qator = v.qator
+    qator('Hukmlar', SARLAVHA, 22)
     izoh = {
         'tavsiya_etilmaydi': 'Vaʼdasi tasdiqlanmagan. Kartada oʻrniga nima qilish yozilgan.',
         'ehtiyotkorlik': 'Foydali tomoni bor, lekin kam sinalgan, vaʼdasi oshirilgan yoki xavfsizlik sharti bor.',
         'tavsiya_etiladi': 'Rasmiy tavsiya yoki tadqiqotlarga mos.',
     }
     for k, nom in HUKM.items():
-        yoz(yq, f'B{q}', nom, f(size=11, bold=True), QAYMOQ, True, 'center')
-        yoz(yq, f'C{q}', f'=COUNTIF(Tekshiruv!D{birinchi}:D{oxirgi},B{q})', f(size=11), None, True, 'center')
-        yq[f'C{q}'].number_format = '0" ta metod"'
-        yq.merge_cells(f'D{q}:F{q}')
-        yoz(yq, f'D{q}', izoh[k], f(size=11), None, True, 'center')
+        yoz(yq, f'B{v.q}', nom, f(size=11, bold=True), QAYMOQ, True, 'center')
+        yoz(yq, f'C{v.q}', f'=COUNTIF(Tekshiruv!D{birinchi}:D{oxirgi},B{v.q})', f(size=11), None, True, 'center')
+        yq[f'C{v.q}'].number_format = '0" ta metod"'
+        yq.merge_cells(f'D{v.q}:F{v.q}')
+        yoz(yq, f'D{v.q}', izoh[k], f(size=11), None, True, 'center')
         for h in 'EF':
-            yq[f'{h}{q}'].border = RAMKA
-        yq.row_dimensions[q].height = 22
-        q += 1
-    q += 1
-    qator('«Dalil» ustuni', sarlavha, 22)
+            yq[f'{h}{v.q}'].border = RAMKA
+        yq.row_dimensions[v.q].height = 22
+        v.q += 1
+    v.q += 1
+    qator('«Dalil» ustuni', SARLAVHA, 22)
     qator('A — rasmiy tavsiya yoki tadqiqotlar tahlili; B — alohida tadqiqot yoki aralash natijalar; C — kitob yoki ekspert fikri. '
           'Harf metod yaxshiligini emas, xulosa tayangan dalil kuchini bildiradi: Domandagi «A» uning vaʼdasini rad etgan dalil kuchli degani.')
     qator('«Manbalar» varagʻida har manba qay darajada oʻqilgani ochiq yozilgan. Baʼzilarining faqat annotatsiyasi yoki qidiruv natijasi koʻrilgan.')
-    q += 1
-    qator('Namuna (toʻldirish koʻrinishi, haqiqiy fikr emas)', sarlavha, 22)
+    v.q += 1
+    qator('Namuna (toʻldirish koʻrinishi, haqiqiy fikr emas)', SARLAVHA, 22)
     for h, nom in zip('BCDEF', ['Metod', *[u[0] for u in ustunlar[TOLDIR - 1:]]]):
-        yoz(yq, f'{h}{q}', nom, f(bold=True, color=TUN), 'FFC21A' if h != 'B' else QAYMOQ, True, 'center')
-    yq.row_dimensions[q].height = 32
-    q += 1
-    for h, v in zip('BCDEF', ['Namuna metodi', 'Yoʻq', 'Ehtiyotkorlik bilan', 'Tuzatish kerak', '«Tuzatilgan jumla shu yerga yoziladi.» Sababi: … Manba: havola']):
-        yoz(yq, f'{h}{q}', v, f(italic=True, color=KULRANG), SUT, True, 'center')
-    yq.row_dimensions[q].height = 32
-    yq.page_setup.orientation, yq.page_setup.paperSize = 'landscape', 9
-    yq.page_setup.fitToWidth, yq.page_setup.fitToHeight = 1, 1
-    yq.sheet_properties.pageSetUpPr.fitToPage = True
+        yoz(yq, f'{h}{v.q}', nom, f(bold=True, color=TUN), SARIQ_TOQ if h != 'B' else QAYMOQ, True, 'center')
+    yq.row_dimensions[v.q].height = 32
+    v.q += 1
+    for h, x in zip('BCDEF', ['Namuna metodi', 'Yoʻq', 'Ehtiyotkorlik bilan', 'Tuzatish kerak', '«Tuzatilgan jumla shu yerga yoziladi.» Sababi: … Manba: havola']):
+        yoz(yq, f'{h}{v.q}', x, f(italic=True, color=KULRANG), SUT, True, 'center')
+    yq.row_dimensions[v.q].height = 32
 
     wb.properties.creator, wb.properties.title = 'Polaponim', 'Metod hukmlari tekshiruvi'
     wb.calculation.fullCalcOnLoad = True
