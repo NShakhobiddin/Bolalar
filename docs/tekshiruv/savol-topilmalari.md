@@ -19,8 +19,8 @@ Holat: **jadval tayyor** (2026-12-24): `docs/tekshiruv/savol-javoblari.xlsx`, `p
 
 ## Umumiy
 
-- Qidiruv bola yoshiga qaramaydi: «vazni kamaydi» va «koʻzi qiyshiq» har yoshda yashil karta beradi.
-- «Isitma» deb qidirilsa, chaqaloq uchun ham avval sariq «Isitma», keyin qizil «3 oygacha isitma» chiqadi. Natijalar yoshga qarab tartiblanmaydi (`qidiruv.ts`); buni mutaxassissiz ham tuzatsa boʻladi, egasi qaror qiladi.
+- Yoshga mos karta topilmasa, qidiruv boshqa yoshdagisini beradi: «ozib ketdi» va «koʻzi qiyshiq» har yoshda yashil karta.
+- Tuzatildi (2026-12-24, egasi): «isitma» deb qidirilsa, chaqaloqqa avval qizil «3 oygacha isitma» chiqadi. Natijada yoshga mos kartalar oldinda (`qidiruv.ts`, sinovi `ilova/sinov/qidiruv.test.mjs`).
 - Qidiruvda topilmaydigan mavzular: ich ketishi, qusish, toshma, allergiya, yiqilish va bosh jarohati, kuyish, zaharlanish, tutqanoq, yoʻtal, emlash, emizish.
 - Tez yordam raqami har xil: boʻgʻilishda «103», boshqalarda «103 yoki 112».
 - `p_refleks` «Reflekslar jadvali»ga havola qiladi, ilovada bunday jadval yoʻq.

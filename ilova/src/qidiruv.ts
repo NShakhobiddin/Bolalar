@@ -27,6 +27,15 @@ export function yoshgaMos(tashvishlar: Tashvish[], oy: number): Tashvish[] {
   return tashvishlar.filter((t) => t.yosh[0] <= oy && oy <= t.yosh[1])
 }
 
+/**
+ * Qidiruv natijasida bola yoshiga mos tashvishlar oldinda, har guruh ichida tartib oʻzgarmaydi.
+ * «Isitma» deb yozgan chaqaloq onasi avval qizil «3 oygacha isitma»ni koʻrsin (S5).
+ */
+export function yoshiOldin(topilgan: Tashvish[], oy: number): Tashvish[] {
+  const mos = yoshgaMos(topilgan, oy)
+  return [...mos, ...topilgan.filter((t) => !mos.includes(t))]
+}
+
 /** Ruscha soʻz oxirlari, uzunidan qisqasiga. */
 const RUS_OXIRLARI = [
   'иями', 'ями', 'ами', 'ого', 'его', 'ому', 'ему', 'ыми', 'ими', 'ешь', 'ишь', 'ет', 'ит', 'ут', 'ют', 'ат', 'ят',
@@ -63,7 +72,11 @@ interface Qidiriladigan {
 export function qidir<T extends Qidiriladigan>(yozuvlar: T[], sorov: string, sozBoshidan = false): T[] {
   const sozlar = tenglashtir(sorov).split(' ').filter(Boolean).map(ruschaOzak)
   if (sozlar.length === 0) return []
-  const bor = (matn: string, soz: string) => (sozBoshidan ? ` ${matn}`.includes(` ${soz}`) : matn.includes(soz))
+  const bor = (matn: string, soz: string) => {
+    // «не говорит» soʻrovi «говорит неправду» ga tushmasin: «не» faqat alohida soʻz.
+    if (soz === 'не') return ` ${matn} `.includes(' не ')
+    return sozBoshidan ? ` ${matn}`.includes(` ${soz}`) : matn.includes(soz)
+  }
   const natija: { t: T; ball: number }[] = []
   for (const t of yozuvlar) {
     const yorliq = tenglashtir(t.yorliq)

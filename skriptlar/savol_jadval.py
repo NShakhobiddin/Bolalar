@@ -109,7 +109,7 @@ UMUMIY = [
     ('Qaysi raqamni yozaylik: 103, 112 yoki ikkalasini?',
      'Kartalarda har xil: boʻgʻilishda 103, choʻkish va yoʻlda 103 yoki 112.'),
     ('Bola yoshi kartadagidan katta yoki kichik boʻlsa, nima koʻrsataylik? Rang chiqmasin, faqat «shifokor bilan gaplashing» desak boʻladimi?',
-     'Qidiruv bola yoshiga qaramaydi. Masalan, 2 yoshli bola uchun «ozib ketdi» deb yozilsa, yangi tugʻilgan chaqaloq kartasi chiqadi: yashil, «Dastlabki kunlarda odatiy».'),
+     'Yoshga mos karta topilmasa, qidiruv boshqa yoshdagisini beradi. Masalan, 2 yoshli bola uchun «ozib ketdi» deb yozilsa, yangi tugʻilgan chaqaloq kartasi chiqadi: yashil, «Dastlabki kunlarda odatiy».'),
     ('«Kuzating, kerak boʻlsa shifokorga» degan yozuv onaga yetarlicha aniqmi? Oʻrniga muddat yozaylikmi: bugun, shu hafta, keyingi koʻrikda?',
      '48 javobdan {n} tasida shu yozuv turibdi.'),
     ('Muddatidan oldin tugʻilgan bolaning yoshini qanday hisoblaylik va necha yoshgacha?',

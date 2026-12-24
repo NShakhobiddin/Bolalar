@@ -110,7 +110,7 @@ Dizayn «Hikoya» (`docs/qarorlar.md`, 48): butun ekranli rasm va oq varaq, uch 
   - «Nima qilay?»: 3 tagacha qisqa band;
   - «Shifokorga qachon?»: bazadagi `qachon_shifokorga`, maʼnosi toʻliq saqlanadi.
 - **S4.** Bazada holat rangi va «Nima qilay?» maydoni yoʻq (6.4). Ular kontentda manba bilan yoziladi. Holat rangi eng xavfli joy: pediatr birinchi navbatda shuni tekshiradi.
-- **S5. Qidiruv** qurilmaning oʻzida ishlaydi. Yorliq, sinonimlar (uz va ru) va bazadagi nom boʻyicha qidiradi. Apostrof turlari (oʻ, o', o‘) va harf katta-kichikligi farq qilmaydi. Topilmasa: «Topilmadi», «Tashvish boʻlsa, shifokorga murojaat qiling» va tashvishlar roʻyxati chiqadi. AI ishlatilmaydi.
+- **S5. Qidiruv** qurilmaning oʻzida ishlaydi. Yorliq, sinonimlar (uz va ru) va bazadagi nom boʻyicha qidiradi. Apostrof turlari (oʻ, o', o‘) va harf katta-kichikligi farq qilmaydi. Natijada bola yoshiga mos tashvishlar oldinda turadi, qolganlari keyin (egasi, 2026-12-24): chaqaloqda «isitma» avval qizil «3 oygacha isitma»ni beradi. Topilmasa: «Topilmadi», «Tashvish boʻlsa, shifokorga murojaat qiling» va tashvishlar roʻyxati chiqadi. AI ishlatilmaydi.
 - **S6.** Qizil holatda javob kartasi tepasida «Kutmasdan shifokorga» yozuvi turadi.
 - **S7. Mashhur metodlar** (egasi, 2026-12-22). Bazada `hukm` maydoni bor 22 metod («Doman», «Montessori», «Zaysev kubiklari» va boshqalar) qidiruvda va «Hammasi» oxirida, tashvishlardan keyin, «Mashhur metodlar» sarlavhasi ostida chiqadi. Boshlangʻich 6 ta tashvish orasiga kirmaydi.
   - Karta: hukm (belgi va soʻz: tavsiya etiladi, ehtiyotkorlik bilan, tavsiya etilmaydi), yosh oraligʻi, bitta jumla, «Nima qilay?» (bazadagi `qadamlar` va `ehtiyot`), «Batafsil» (gʻoyasi, nima maʼlum, ehtiyot, dalil darajasi, manbalar).

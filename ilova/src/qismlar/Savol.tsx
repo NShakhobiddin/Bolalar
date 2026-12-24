@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { savolPaketiniYukla, yoshNomi, type SavolPaketi, type Soha, type Tashvish } from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
-import { qidir, yoshdaKorinishi, yoshgaMos } from '../qidiruv'
+import { qidir, yoshdaKorinishi, yoshgaMos, yoshiOldin } from '../qidiruv'
 import { savolBelgisi } from '../rasmlar'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
@@ -30,7 +30,7 @@ export function Savol() {
   const [hammasi, setHammasi] = useState(false)
 
   const mos = useMemo(() => (paket ? yoshgaMos(paket.yozuvlar, nuqta) : []), [paket, nuqta])
-  const topilgan = useMemo(() => (paket && sorov.trim() ? qidir(paket.yozuvlar, sorov) : null), [paket, sorov])
+  const topilgan = useMemo(() => (paket && sorov.trim() ? yoshiOldin(qidir(paket.yozuvlar, sorov), nuqta) : null), [paket, sorov, nuqta])
   const topilganMetod = useMemo(() => (paket && sorov.trim() ? qidir(paket.metodlar, sorov, true) : []), [paket, sorov])
 
   if (xato) return <main className="sahifa"><YuklashXatosi qayta={qayta} /></main>
