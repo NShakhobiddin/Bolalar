@@ -33,7 +33,7 @@ import {
 } from './yigish.mjs'
 
 const HOLATLAR = ['qoralama', 'mutaxassis_tekshiruvida', 'tasdiqlangan']
-const CHEGARA = { matn: 15, savol: 5, yorliq: 3, holat_matni: 4, javob: 15, band: 10 }
+const CHEGARA = { matn: 15, savol: 7, yorliq: 3, holat_matni: 4, javob: 15, band: 10 }
 const HUKMLAR = ['tavsiya_etiladi', 'ehtiyotkorlik', 'tavsiya_etilmaydi']
 /** Ilova 6 yoshgacha (72 oy): undan katta yoshga katta rasm va bosqich nomi shart emas. */
 const ILOVA_OXIRI = 72

@@ -54,12 +54,12 @@ Oʻzbekcha tovush va qofiya oʻyinlari ruschada ishlamaydi, shuning uchun misol 
 
 ## Qisqartirilgan joylar
 
-15 soʻz (savolda 5) chegarasiga sigʻish uchun telegraf uslubi ishlatilgan. Maʼno va raqamlar saqlangan, uslubni mutaxassis koʻrsin:
+15 soʻz (savolda 5, koʻpi bilan 7) chegarasiga sigʻish uchun telegraf uslubi ishlatilgan. Maʼno va raqamlar saqlangan, uslubni mutaxassis koʻrsin:
 
 - Holat matni «Kuzating, kerak boʻlsa shifokorga» → «Наблюдайте, при необходимости — врач».
 - «3 oygacha isitma» → «Температура ≤3 месяцев» (yorliq 3 soʻzdan oshmasligi kerak).
 - `p_ajralish`, `p_autizm`, `48oy_muhit`, `60oy_muhit` javoblari.
-- Savollar: «Подносит ручки к лицу» (koʻzi va ogʻziga), «Пьёт из чашки, которую держите» (qopqoqsiz soʻzi matnda), «Новая ситуация: смотрит на вас».
+- Savollar: «Подносит ручки к лицу» (koʻzi va ogʻziga), «Пьёт из чашки, которую держите» (qopqoqsiz soʻzi matnda), «Новая ситуация: смотрит на вас», «Без помощи лазает на диван» (stul va tushish matnda).
 
 ## Ochiq qolgan
 

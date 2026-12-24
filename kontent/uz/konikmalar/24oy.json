@@ -16,7 +16,7 @@
    {
     "manba_maydon": "24oy_tana.normal_holat[2]",
     "matn": "Bola bir necha zinaga emaklamay, yurib chiqadi, yordam bilan boʻlsa ham.",
-    "savol": "Bir necha zinaga yurib chiqadi"
+    "savol": "Yordam bilan boʻlsa ham, zinaga yurib chiqadi"
    }
   ],
   "24oy_aql": [
@@ -43,7 +43,7 @@
    {
     "manba_maydon": "24oy_aql.normal_holat[4]",
     "matn": "Bola ikki qoʻlini birga ishlatadi: masalan, biri idishni ushlaydi, ikkinchisi qopqogʻini ochadi.",
-    "savol": "Idishni ushlab, qopqogʻini ochadi"
+    "savol": "Bir qoʻlida ushlab, ikkinchisi bilan ish qiladi"
    },
    {
     "manba_maydon": "24oy_aql.normal_holat[5]",

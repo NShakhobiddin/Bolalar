@@ -58,13 +58,8 @@ OQILDI = {
     'S31': 'Savolga oid qismi qayta oʻqilgan (2026-12-24)',
 }
 
-# (yosh, soha, tartib) → alohida savol. Tartib: manbadan torayganlar, eshitish, xavfsizlik, sharoit va til.
+# (yosh, soha, tartib) → alohida savol. Tartib: eshitish, xavfsizlik, sharoit va til.
 ALOHIDA = {
-    (18, 'aql', 0): 'Manbada «uch va undan koʻp soʻz aytishga urinadi», savolda «uchta soʻz aytadi»: qattiqroq. «Uchta soʻz aytishga urinadi» deb oʻzgartiraylikmi? Chala aytilgan soʻz va «av-av» kabi tovush ham sanaladimi?',
-    (24, 'tana', 2): 'Manbada «yordam bilan yoki yordamsiz», savolda bu yoʻq. Ona bolasi ushlab chiqsa, «Hali yoʻq» deyishi mumkin. «Zinaga yurib chiqadi, ushlab tursangiz ham» boʻlsinmi?',
-    (24, 'aql', 4): 'Manbada: bir qoʻlida ushlab, ikkinchisi bilan ish qilish, idish qopqogʻi esa misol. Savol faqat misolni soʻraydi. «Bir qoʻlida ushlab, ikkinchisi bilan ish qiladi» boʻlsinmi?',
-    (60, 'jamiyat', 0): 'Manbada «qoidaga amal qiladi yoki navbat kutadi»: biri yetarli. Savolda faqat qoida. «Oʻyinda qoidaga amal qiladi yoki navbat kutadi» boʻlsinmi?',
-    (48, 'tana', 1): 'Manbada «ovqat suzadi yoki suv quyadi»: biri yetarli. Savolda vergul turibdi, ona ikkalasi ham kerak deb oʻylashi mumkin. «Yoki» deb yozaylikmi?',
     (0, 'aql', 4): 'Shu narsa ikki marta soʻraladi: bu yerda «Hali yoʻq» sariq va «keyingi koʻrikda», qizil belgilar orasidagi «Baland tovushga umuman javob bermaydi» esa qizil. Bittasi qolsinmi, qaysi rang bilan?',
     (2, 'aql', 1): '«Hali yoʻq» deyilsa, sariq chiqadi, eshitish tekshiruvi aytilmaydi. Shu javobning oʻzi eshitishni tekshirtirish uchun yetarlimi?',
     (4, 'aql', 2): '«Hali yoʻq» deyilsa, sariq chiqadi, eshitish tekshiruvi aytilmaydi. Shu javobning oʻzi eshitishni tekshirtirish uchun yetarlimi?',
@@ -80,6 +75,7 @@ ALOHIDA = {
     (36, 'qalb', 0): 'Bogʻchaga bormaydigan, onasidan ajralmagan bolada buni qanday bilish mumkin? Buvisiga qoldirish ham sanaladimi?',
     (36, 'jamiyat', 2): 'Uyda sanchqi berilmasa, ona «Hali yoʻq» deydi va sariq chiqadi. «Qoshiq yoki sanchqi» boʻlsinmi?',
     (12, 'aql', 1): 'Uyda «oyi», «ada», «aya» deyilsa ham hisob. Savolda shularni misol qilaylikmi?',
+    (18, 'aql', 0): 'Qaysi urinish soʻz hisoblanadi: chala aytilgan soʻz va «av-av» kabi tovush ham sanaladimi? Onaga buni qanday tushuntiraylik?',
     (30, 'aql', 0): 'Ikki tilda gapiradigan bolada ikkala tildagi soʻzlar birga sanaladimi? Ona 50 tani qanday sanasin: roʻyxat tuzsinmi yoki taxminan aytsinmi?',
     (30, 'aql', 3): 'Oʻzbekchada «men» koʻpincha tushib qoladi: bola «boraman» desa, kimligi feʼl oxiridan bilinadi. Shu ham sanaladimi? Savolni qanday yozaylik?',
     (36, 'aql', 4): '«Boshqalar» kim: begona odammi yoki kam koʻradigan qarindosh ham? Ona buni oʻzi toʻgʻri baholay oladimi?',

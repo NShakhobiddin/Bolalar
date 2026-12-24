@@ -63,7 +63,7 @@ Har kartadagi yozuvlar bazadagi `normal_holat` bilan bir xil tartibda va sonda.
 ```
 
 - `matn`: «Bugun»dagi jumla, 15 soʻzgacha.
-- `savol`: «Oʻsish»dagi qisqa koʻnikma, 5 soʻzgacha, «Ha / Hali yoʻq» deb javob beriladigan shaklda. Muhit kartalarida `savol` yoʻq: ular koʻnikma emas, tavsiya. Ona uyda kuzatib «Ha» yoki «Hali yoʻq» deya olmaydigan bandlarda ham `savol` yozilmaydi (masalan refleks, oʻrtacha boʻy, «oʻzini tanishi»): bunday band «Bugun»da chiqadi, «Oʻsish» roʻyxatiga kirmaydi.
+- `savol`: «Oʻsish»dagi qisqa koʻnikma, odatda 5 soʻzgacha, manbadagi «yoki», «yordam bilan», «urinadi» kabi shart tushib qolsa, 7 tagacha, «Ha / Hali yoʻq» deb javob beriladigan shaklda. Muhit kartalarida `savol` yoʻq: ular koʻnikma emas, tavsiya. Ona uyda kuzatib «Ha» yoki «Hali yoʻq» deya olmaydigan bandlarda ham `savol` yozilmaydi (masalan refleks, oʻrtacha boʻy, «oʻzini tanishi»): bunday band «Bugun»da chiqadi, «Oʻsish» roʻyxatiga kirmaydi.
 
 ### Mashgʻulotlar: `uz/mashgulotlar.json`
 
