@@ -4,11 +4,13 @@ sahnada kim kimligi darhol bilinadi.
 
 Har qahramon `Odam` vorisi. Koordinata: (0, 0) yerdagi oʻrta nuqta, y yuqoriga manfiy.
 Qoʻl va oyoq ikki boʻlakli; kaft/tovon nuqtasi beriladi, burchaklar hisoblanadi (asos.kaft_yoli).
+Shakllar shakl.py da, ranglar koʻrinish sinflarida (korinish.py): ilova ona sochi, koʻylagi, bola jinsi va
+kiyimini almashtira oladi. Qahramon turgan joyida ham nafas oladi, koʻz qisadi (Sahna.tirik).
 """
 import math
 
-from .asos import (ANOR, AQL, JAMIYAT, KONTUR, KUBIK, KULRANG, KULRANG_OCH, MUHIT, OQ, PUSHTI, QUYOSH, QUYOSH_OCH,
-                   BOLA_LIBOSI, ONA_LIBOSI, SIYOH, SOCH, TERI, TOPCHA, YER, YURAKCHA, O, T, boglam_style, kaft_yoli, kapsula, n, uch)
+from .asos import ANOR, AQL, BOLA_LIBOSI, KONTUR, KUBIK, MUHIT, ONA_LIBOSI, OQ, QUYOSH_OCH, TERI, YER, T, kaft_yoli, kapsula, n, uch
+from .shakl import ONA_YUZI, azo, bolak, bosh_d, boya, kaft, kalta_soch, kokil_soch, ona_soch, yol, yuz
 
 # Muqobil yuz qatlami -> u yashiradigan asosiy qatlam
 MUQOBIL = {
@@ -227,7 +229,7 @@ class Odam:
             if nom not in self._q:
                 return 'style="opacity:0"'
             oraliq, kalit = self._q[nom]
-            return self.s.korin(*oraliq, kalit=kalit) if oraliq else ''
+            return self.s.almash(oraliq, True, kalit) if oraliq else ''
         yashir, doim, kalit = [], False, False
         for m, asosiy in MUQOBIL.items():
             if asosiy == nom and m in self._q:
@@ -237,66 +239,35 @@ class Odam:
                 kalit = kalit or k
         if doim:
             return 'style="opacity:0"'
-        return self.s.yashirin(*_birlashma(yashir), kalit=kalit) if yashir else ''
+        return self.s.almash(_birlashma(yashir), False, not kalit) if yashir else ''
 
     def _yuz(self):
-        """Yuz qatlamlari: yonoq, qosh, koʻz, ogʻiz. Koordinata bosh ichida (masshtabdan oldin)."""
+        """Yuz qatlamlari: yonoq, burun, qosh, koʻz, ogʻiz (shakl.yuz)."""
         fx, fy = self.YUZ
-        e = self.KOZ_DX
-        tur = self.YUZ_TURI
-        kk = self.sk * self.BOSH_K
-        ing = (1.9 if tur != 'ota' else 2.5) / kk
-        qal = 2.7 / kk
-        st = self._qatlam_style
-        ona = tur == 'ona'
-        rx, ry = {'ona': (3.4, 4.6), 'ota': (3.3, 4.4)}.get(tur, (3.7, 5.0))
-        ycx, yrx, yry = {'ona': (15.5, 5, 3.3), 'ota': (15.5, 4.6, 3)}.get(tur, (17, 5.4, 3.6))
-        my = {'ona': 0, 'ota': 0.5}.get(tur, -1.5)
-        chiziq = f'fill="none" stroke="{SIYOH}" stroke-linecap="round" stroke-linejoin="round"'
-        qosh = f'M{-e - 4.5} -10 Q{-e} -13 {-e + 4.5} -10.5 M{e - 4.5} -10.5 Q{e} -13 {e + 4.5} -10'
-        qosh_xafa = f'M{-e - 4.5} -9 Q{-e} -11 {-e + 4.5} -14 M{e - 4.5} -14 Q{e} -11 {e + 4.5} -9'
-        kiprik = (f'<path d="M{-e - 4.1} -2.2 L{-e - 7.1} -4.4 M{e + 4.1} -2.2 L{e + 7.1} -4.4" {chiziq} stroke-width="{ing:.2f}"/>') if ona else ''
-        kiprik_yumuq = (f'<path d="M{-e - 4.5} -0.5 L{-e - 7.2} 1.6 M{e + 4.5} -0.5 L{e + 7.2} 1.6" {chiziq} stroke-width="{ing:.2f}"/>') if ona else ''
-        if ona:
-            ogiz = f'<path d="M-6.5 11.5 Q0 13.2 6.5 11.5 Q0 19.5 -6.5 11.5 Z" fill="{YURAKCHA}" stroke="{SIYOH}" stroke-width="{ing:.2f}" stroke-linejoin="round"/>'
-        else:
-            ogiz = f'<path d="M-5.5 {11.5 + my} Q0 {17.5 + my} 5.5 {11.5 + my}" {chiziq} stroke-width="{2.4 / kk:.2f}"/>'
-        qis = self._qis or ''
-        mmm = ''
-        if 'ogiz_mmm' in self._q:
-            # yumuq lablar («mmm» deb gʻoʻngʻillash): faqat ishlatilgan rasmda chiziladi
-            lab = (f'<path d="M-5.5 {13 + my} Q-2.7 {10.6 + my} 0 {12.2 + my} Q2.7 {10.6 + my} 5.5 {13 + my} Q0 {17 + my} -5.5 {13 + my} Z" '
-                   f'fill="{YURAKCHA}" stroke="{SIYOH}" stroke-width="{ing:.2f}" stroke-linejoin="round"/>') if ona else ''
-            mmm = (f'<g {st("ogiz_mmm")}>{lab}<path d="M-5.5 {13 + my} Q0 {14.4 + my} 5.5 {13 + my}" {chiziq} stroke-width="{2.2 / kk:.2f}"/></g>')
-        return f'''<g transform="translate({n(float(fx + self._qara[0]))} {n(float(fy + self._qara[1]))})"><g {self._qara_st}>
-<ellipse cx="{-ycx}" cy="9.5" rx="{yrx}" ry="{yry}" fill="{PUSHTI}"/><ellipse cx="{ycx}" cy="9.5" rx="{yrx}" ry="{yry}" fill="{PUSHTI}"/>
-<g {st('qosh')}><path d="{qosh}" {chiziq} stroke-width="{ing:.2f}"/></g>
-<g {st('qosh_baland')}><path d="{qosh}" {chiziq} stroke-width="{ing:.2f}" transform="translate(0 -3.5)"/></g>
-<g {st('qosh_xafa')}><path d="{qosh_xafa}" {chiziq} stroke-width="{ing:.2f}"/></g>
-<g {st('koz_ochiq')}><g {qis}><ellipse cx="{-e}" cy="0" rx="{rx}" ry="{ry}" fill="{SIYOH}"/><ellipse cx="{e}" cy="0" rx="{rx}" ry="{ry}" fill="{SIYOH}"/>
-<circle cx="{-e + 1.2}" cy="-1.8" r="1.3" fill="{OQ}"/><circle cx="{e + 1.2}" cy="-1.8" r="1.3" fill="{OQ}"/>{kiprik}</g></g>
-<g {st('koz_kulgi')}><path d="M{-e - 4.5} 1.5 Q{-e} -4.5 {-e + 4.5} 1.5 M{e - 4.5} 1.5 Q{e} -4.5 {e + 4.5} 1.5" {chiziq} stroke-width="{qal:.2f}"/></g>
-<g {st('koz_yumuq')}><path d="M{-e - 4.5} -0.5 Q{-e} 4 {-e + 4.5} -0.5 M{e - 4.5} -0.5 Q{e} 4 {e + 4.5} -0.5" {chiziq} stroke-width="{qal:.2f}"/>{kiprik_yumuq}</g>
-<g {st('ogiz')}>{ogiz}</g>
-<g {st('ogiz_ochiq')}><path d="M-7 {10.5 + my} Q0 {9.8 + my} 7 {10.5 + my} Q6.5 {20.5 + my} 0 {20.5 + my} Q-6.5 {20.5 + my} -7 {10.5 + my} Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="{ing:.2f}" stroke-linejoin="round"/></g>
-<g {st('ogiz_o')}><ellipse cx="0" cy="{15 + my}" rx="3.6" ry="4.2" fill="{ANOR}" stroke="{SIYOH}" stroke-width="{ing:.2f}"/></g>
-<g {st('ogiz_xafa')}><path d="M-5.5 {17 + my} Q0 {12 + my} 5.5 {17 + my}" {chiziq} stroke-width="{2.4 / kk:.2f}"/></g>
-<g {st('ogiz_til')}><path d="M-6.5 {11.5 + my} Q0 {16 + my} 6.5 {11.5 + my}" {chiziq} stroke-width="{2.4 / kk:.2f}"/><path d="M-3.4 {14 + my} Q-3.8 {21.5 + my} 0 {21.5 + my} Q3.8 {21.5 + my} 3.4 {14 + my} Z" fill="{YURAKCHA}" stroke="{SIYOH}" stroke-width="{ing:.2f}" stroke-linejoin="round"/></g>{mmm}
-</g></g>'''
+        return (f'<g transform="translate({n(float(fx + self._qara[0]))} {n(float(fy + self._qara[1]))})"><g {self._qara_st}>'
+                f'{yuz(self, self._qatlam_style)}</g></g>')
+
+    def _nafas(self, bosh=False):
+        """Nafas: koʻkrak sekin koʻtariladi, bosh u bilan birga bir oz koʻtariladi."""
+        self._ritm = getattr(self, '_ritm', None) or round(3 + (self.x * 7 % 10) / 14, 2)
+        kech = -((self.x * 0.137) % 1) * self._ritm
+        if bosh:
+            return self.s.tirik({0: T('none'), 50: T('translateY(-1px) rotate(.7deg)'), 100: T('none')}, self._ritm, nuqta=self.BOYIN, kech=kech)
+        return self.s.tirik({0: T('none'), 50: T('scale(1.012,1.018)'), 100: T('none')}, self._ritm, nuqta=self.BEL, kech=kech)
 
     def _bosh_guruh(self, orqa, kontur_d, old):
-        """Bosh: orqa soch, yuz konturi, old soch, yuz qatlamlari (kontur ichida qirqilgan)."""
+        """Bosh: orqa soch, yuz, old soch, yuz qatlamlari (yuz ichida qirqilgan)."""
         kid = self.s.yangi_id('q')
-        sw = KONTUR / (self.sk * self.BOSH_K)
+        sw = 1.1 / (self.sk * self.BOSH_K)
         ochish = ''
         yopish = ''
         if self.BOSH_K != 1:
             ochish = f'<g transform="translate(0 {self.BOYIN[1] * (1 - self.BOSH_K):.2f}) scale({self.BOSH_K})">'
             yopish = '</g>'
-        return (f'<g {self.p.get("bosh", "")}>{ochish}{orqa}'
-                f'<path d="{kontur_d}" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+        return (f'<g {self.p.get("bosh", "")}><g {self._nafas(True)}>{ochish}{orqa}'
+                f'<path d="{kontur_d}" class="tc" stroke-width="{2 * sw:.2f}"/><path d="{kontur_d}" class="t"/>'
                 f'<clipPath id="{kid}"><path d="{kontur_d}"/></clipPath>'
-                f'<g clip-path="url(#{kid})">{self._yuz()}</g>{old}{getattr(self, "_ust", "")}{yopish}</g>')
+                f'<g clip-path="url(#{kid})">{self._yuz()}</g>{old}{getattr(self, "_ust", "")}{yopish}</g></g>')
 
     def _boglam(self, S, L1, L2, w, st, rang1, rang2, uchi, w2=None):
         """Ikki boʻlakli qoʻl/oyoq, osilgan holatda chiziladi. uchi: kaft/tovon SVG (oxirgi nuqtada)."""
@@ -383,70 +354,69 @@ class Ona(Odam):
         return self
 
     def _qol(self, yon):
-        sw = KONTUR / self.sk
         sx, sy = self.yelka(yon)
         hy = sy + self.L1 + self.L2
         w = self.QOL_ENI
-        uchi = (f'<circle cx="{n(float(sx))}" cy="{n(float(hy))}" r="8" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
-                f'<rect x="{sx - w / 2 - 1.3:g}" y="{hy - 13.5:g}" width="{w + 2.6:g}" height="6.5" rx="2.6" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>')
-        st = self._qol_st(yon)
-        return (f'<g {st[0]}>' + kapsula(sx, sy, sx, sy + self.L1, w, self.libos, sw)
-                + f'<g {st[1]}>' + kapsula(sx, sy + self.L1, sx, hy - 9, w, self.libos, sw) + uchi + '</g></g>')
+        u = 1 if yon == 'ch' else -1
+        manjet = f'<path d="M{sx - 5.2:g} {hy - 11:g}Q{sx:g} {hy - 9.4:g} {sx + 5.2:g} {hy - 11:g}" class="ohc" stroke-width="2.600"/>'
+        uchi = kaft(sx, hy, 8, u, self.sk) + manjet
+        return azo((sx, sy), self.L1, self.L2, (w + 2.6, w + .4, w - 1.8), self._qol_st(yon), self.libos, self.libos, uchi, self.sk, qisqa=12)
 
     def _bosh(self):
-        orqa = f'<circle cx="2" cy="-166" r="10" fill="{SOCH}"/><ellipse cx="0" cy="-135" rx="27.5" ry="27" fill="{SOCH}"/>'
-        sw = KONTUR / (self.sk * self.BOSH_K)
-        orqa += ''.join(
-            f'<circle cx="{z * 23.5}" cy="-130" r="4.2" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
-            f'<circle cx="{z * 24.5}" cy="-123.5" r="2.3" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="{1.4 / self.sk:.2f}"/>' for z in (-1, 1))
-        old = (f'<path d="M-24.5 -132 Q-27 -160 0 -161 Q27 -160 24.5 -132 Q23.5 -147 8 -153 Q-11 -150.5 -24.5 -132 Z" fill="{SOCH}"/>'
-               f'<path d="M8 -153 Q5 -157.5 4.5 -160.5" fill="none" stroke="{KULRANG}" stroke-width="1.2" stroke-linecap="round"/>')
-        return self._bosh_guruh(orqa, self.KONTUR_D, old)
+        self._soch_ort, orqa, old = ona_soch(self.s, yotgan=self.holat == 'qorinda')
+        return self._bosh_guruh(orqa, ONA_YUZI, old)
+
+    def _orqa_soch(self):
+        """Uzun soch: tana ortida, lekin bosh bilan birga ogʻadi."""
+        ich = getattr(self, '_soch_ort', '')
+        if not ich:
+            return ''
+        return (f'<g {self.p.get("bosh", "")}><g transform="translate(0 {self.BOYIN[1] * (1 - self.BOSH_K):.2f}) scale({self.BOSH_K})">{ich}</g></g>')
+
+    def _soyali(self, d, soya='os'):
+        """Mato: naqsh, ustidan yumshoq soya, yupqa toʻq chet."""
+        nat = yol(d, self.libos, 0.95 / self.sk)
+        return nat + (f'<path d="{d}" class="{soya}"/>' if self.libos == ONA_LIBOSI else '')
 
     def _tana(self, qollar):
         g = lambda q: self.p.get(q, '')
-        sw = KONTUR / self.sk
-        ing = 1.9 / self.sk
-        L = self.libos
         if self.holat == 'qorinda':
             return self._qorinda(qollar)
+        burma = lambda d, op='.42': f'<path d="{d}" {boya(self.libos)[1]} stroke-width="1.700" opacity="{op}"/>'
+        hoshiya = lambda d, w=2.800: f'<path d="{d}" class="ohc" stroke-width="{w}"/>'
         if self.holat == 'tik':
-            # oyoq qismi berilsa (qism('oyoq_ong', ...)), oyoq son (±10, -30) atrofida harakatlanadi: tepish
             def oyoq_svg(z, yon):
-                ich = (kapsula(z * 10, -30, z * 10, -9, 8, TERI, sw)
-                       + f'<path d="M{z * 4} -9.5 Q{z * 3} 0 {z * 8} 0 L{z * 20} 0 Q{z * 24} -0.5 {z * 22.5} -5 Q{z * 19} -9.5 {z * 16} -9.5 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+                ich = (yol(bolak(z * 10, -32, -9, 9.500, 7), TERI, 0.9 / self.sk)
+                       + yol(f'M{z * 5} -7.500C{z * 4.500} -1.500 {z * 7} 0 {z * 11} 0L{z * 18} 0C{z * 23} 0 {z * 22.500} -4.500 {z * 18.500} -5.800C{z * 15.500} -6.800 {z * 14.500} -7 {z * 13.500} -8.500Q{z * 9} -3.500 {z * 5} -7.500Z', '#E07F66', 0.9 / self.sk))
                 return f'<g {self.p[f"oyoq_{yon}"]}>{ich}</g>' if f'oyoq_{yon}' in self.p else ich
-            oyoq = oyoq_svg(-1, 'ch') + oyoq_svg(1, 'ong')
-            etak = (oyoq + f'<path d="M-20.5 -115 Q-26 -84 -37 -26 Q0 -17 37 -26 Q26 -84 20.5 -115 Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-                    f'<path d="M-35.3 -35 Q0 -26.5 35.3 -35 L37 -26 Q0 -17 -37 -26 Z" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-                    f'<path d="M-13 -92 Q-17 -66 -19 -46 M13 -92 Q17 -66 19 -46" fill="none" stroke="{SIYOH}" stroke-width="{ing:.2f}" stroke-linecap="round" opacity="0.45"/>')
+            d = 'M-20.500 -116C-25 -90 -32 -56 -38.500 -27C-24 -19.500 24 -19.500 38.500 -27C32 -56 25 -90 20.500 -116Z'
+            shabada = self.s.tirik({0: T('skewX(-.9deg)'), 50: T('skewX(.9deg)'), 100: T('skewX(-.9deg)')}, 3.8, nuqta=(0, -110))
+            etak = (oyoq_svg(-1, 'ch') + oyoq_svg(1, 'ong') + f'<g {shabada}>' + self._soyali(d) + f'<path d="{d}" class="oe"/>'
+                    + burma('M-12 -92C-16 -70 -20 -50 -22 -34M13 -92C17 -70 21 -50 23 -34M1 -84C0 -66 1 -50 0 -36') + hoshiya('M-36.800 -32.500C-22 -25.500 22 -25.500 36.800 -32.500') + '</g>')
         else:
-            etak = (f'<path d="M-20.5 -57 Q-30 -45 -47 -24 Q-58 -9 -53 0 L53 0 Q58 -9 47 -24 Q30 -45 20.5 -57 Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-                    f'<path d="M-54.6 -9 Q0 -1 54.6 -9 Q56 -4 53 0 L-53 0 Q-56 -4 -54.6 -9 Z" fill="{QUYOSH_OCH}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-                    f'<path d="M-22 -30 Q-24 -20 -22 -11 M22 -30 Q24 -20 22 -11" fill="none" stroke="{SIYOH}" stroke-width="{ing:.2f}" stroke-linecap="round" opacity="0.45"/>')
-        tana = (f'<path d="M-7 -102 Q-18 -101 -24 -95 Q-27 -78 -21 -58 L-23 -49 L23 -49 L21 -58 Q27 -78 24 -95 Q18 -101 7 -102 Z" fill="{L}"/>'
-                f'<path d="M-7 -102 Q-18 -101 -24 -95 Q-27 -78 -21 -58 M7 -102 Q18 -101 24 -95 Q27 -78 21 -58" fill="none" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linecap="round" stroke-linejoin="round"/>')
-        boyin = f'<path d="M-5.5 -112 L-5.5 -100 Q0 -94 5.5 -100 L5.5 -112 Z" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            d = 'M-20 -58C-27 -49 -41 -38 -51 -22C-59.500 -9 -57 0 -48 0C-30 1.200 -12 -1 0 -2.600C12 -1 30 1.200 48 0C57 0 59.500 -9 51 -22C41 -38 27 -49 20 -58Z'
+            etak = (self._soyali(d) + f'<path d="{d}" class="oe"/>'
+                    + burma('M-16 -50C-24 -38 -32 -27 -33 -14M16 -50C24 -38 32 -27 33 -14M-5 -47C-9 -34 -10 -24 -8 -14M7 -44C10 -33 11 -24 9 -15')
+                    + hoshiya('M-54 -6.500C-32 -4.500 -12 -6.500 0 -8.200C12 -6.500 32 -4.500 54 -6.500'))
+        d = 'M-7 -102.500C-15 -102 -22 -100 -25 -94C-28 -80 -23.500 -68 -21 -58L-22.500 -49C-10 -45.500 10 -45.500 22.500 -49L21 -58C23.500 -68 28 -80 25 -94C22 -100 15 -102 7 -102.500Z'
+        tana = f'<g {self._nafas()}>' + self._soyali(d) + burma('M-12 -76C-10 -68 -11 -60 -13 -54', '.3') + '</g>'
+        boyin = '<path d="M-6 -114V-101C-4 -95 4 -95 6 -101V-114Z" class="t2"/>'
         if self.ochiq_yoqa:
-            # koʻkrak ochiq (teri-teriga): keng oʻyiq
-            yoqa = f'<path d="M-9 -103 Q-17 -84 0 -68 Q17 -84 9 -103 Q0 -98 -9 -103 Z" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-            tugma = ''
+            yoqa = '<path d="M-9.500 -102.500C-15 -86 -8 -73 0 -69C8 -73 15 -86 9.500 -102.500C4 -98 -4 -98 -9.500 -102.500Z" class="t"/>' + hoshiya('M-9.500 -102.500C-15 -86 -8 -73 0 -69C8 -73 15 -86 9.500 -102.500', 2)
         else:
-            yoqa = f'<path d="M-6.5 -103 Q-15 -102 -14 -93.5 Q-6 -92.5 0 -98.5 Q6 -92.5 14 -93.5 Q15 -102 6.5 -103 Q0 -96.5 -6.5 -103 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-            tugma = ''.join(f'<circle cx="0" cy="{cy}" r="1.6" fill="{SIYOH}" opacity="0.55"/>' for cy in (-86, -77))
+            yoqa = '<path d="M-9 -102.600C-7 -93 7 -93 9 -102.600C6 -105 -6 -105 -9 -102.600Z" class="t2"/>' + hoshiya('M-9.500 -102.300C-7 -92.500 7 -92.500 9.500 -102.300') + hoshiya('M0 -94.500V-84', 1.500)
         kotar = f' transform="translate(0 {self.dy})"' if self.dy else ''
-        return (f'<g {g("butun")}>{etak}<g{kotar}><g {g("tana")}>{tana}{boyin}{yoqa}{tugma}'
-                f'{self._bosh()}{qollar}</g></g></g>')
+        bosh = self._bosh()
+        ort = f'<g{kotar}><g {g("tana")}>{self._orqa_soch()}</g></g>'
+        return (f'<g {g("butun")}>{ort}{etak}<g{kotar}><g {g("tana")}>{tana}{boyin}{yoqa}{bosh}{qollar}</g></g></g>')
 
     def _qorinda(self, qollar):
         """Qorni bilan yotgan: orqada tana doʻngligi, oldinda bosh va bilaklar."""
         g = lambda q: self.p.get(q, '')
-        sw = KONTUR / self.sk
-        L = self.libos
-        tana = (f'<path d="M-60 0 Q-66 -40 -30 -47 L30 -47 Q66 -40 60 0 Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
-        yoqa = f'<path d="M-15 -6 Q0 3 15 -6 L13 0 L-13 0 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-        return (f'<g {g("butun")}>{tana}<g transform="translate(0 {self.dy})"><g {g("tana")}>'
-                f'{self._bosh()}{qollar}</g></g></g>')
+        tana = self._soyali('M-60 0C-68 -36 -46 -48 -28 -48L28 -48C46 -48 68 -36 60 0Z')
+        bosh = self._bosh()
+        return (f'<g {g("butun")}>{tana}<g transform="translate(0 {self.dy})"><g {g("tana")}>{self._orqa_soch()}'
+                f'{bosh}{qollar}</g></g></g>')
 
 
 # ---------------- Ota ----------------
@@ -470,56 +440,33 @@ class Ota(Odam):
         self.libos = libos
 
     def _qol(self, yon):
-        sw = KONTUR / self.sk
         sx, sy = self.yelka(yon)
         hy = sy + self.L1 + self.L2
-        uchi = f'<circle cx="{n(float(sx))}" cy="{n(float(hy))}" r="8.6" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
-        st = self._qol_st(yon)
-        return (f'<g {st[0]}>' + kapsula(sx, sy, sx, sy + self.L1, self.QOL_ENI, self.libos, sw)
-                + f'<g {st[1]}>' + kapsula(sx, sy + self.L1, sx, hy - 9, self.QOL_ENI, self.libos, sw) + uchi + '</g></g>')
+        w = self.QOL_ENI
+        uchi = kaft(sx, hy, 8.8, 1 if yon == 'ch' else -1, self.sk) + f'<path d="M{sx - 6:g} {hy - 11:g}Q{sx:g} {hy - 9.4:g} {sx + 6:g} {hy - 11:g}" class="ohc" stroke-width="2.400"/>'
+        return azo((sx, sy), self.L1, self.L2, (w + 2.6, w + .4, w - 1.6), self._qol_st(yon), self.libos, self.libos, uchi, self.sk, qisqa=12)
 
     def _tana(self, qollar):
         g = lambda q: self.p.get(q, '')
-        sw = KONTUR / self.sk
-        ing = 1.9 / self.sk
-        L = self.libos
+        ink = 0.95 / self.sk
         oyoq = ''.join(
-            f'<g {g("oyoq_ch" if z < 0 else "oyoq_ong")}>' + kapsula(z * 11, -112, z * 11, -12, 16, KULRANG, sw)
-            + f'<path d="M{z * 3} -10 Q{z * 2} 0 {z * 7} 0 L{z * 23} 0 Q{z * 27.5} -0.5 {z * 26} -5.5 Q{z * 22} -10.5 {z * 17} -10.5 Z" fill="{TOPCHA}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/></g>'
+            f'<g {g("oyoq_ch" if z < 0 else "oyoq_ong")}>' + yol(bolak(z * 11, -112, -11, 19, 14.500), '#5B5470', ink)
+            + yol(f'M{z * 3.500} -9C{z * 3} -2 {z * 5} 0 {z * 9} 0L{z * 22} 0C{z * 28.500} 0 {z * 27.500} -5.500 {z * 22.500} -7.200Q{z * 18} -8.500 {z * 17} -10.500Z', '#8A5A44', ink) + '</g>'
             for z in (-1, 1))
-        tana = (f'<path d="M-8 -103 Q-21 -102 -27.5 -95 Q-29 -75 -24 -48 Q0 -43 24 -48 Q29 -75 27.5 -95 Q21 -102 8 -103 Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-                f'<path d="M0 -97 L0 -47" stroke="{SIYOH}" stroke-width="{ing:.2f}" opacity="0.5"/>'
-                + ''.join(f'<circle cx="0" cy="{cy}" r="1.5" fill="{SIYOH}" opacity="0.6"/>' for cy in (-86, -74, -62)))
-        boyin = f'<path d="M-6.5 -112 L-6.5 -100 Q0 -94 6.5 -100 L6.5 -112 Z" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-        yoqa = f'<path d="M-7.5 -104 L-15 -100.5 L-8 -91.5 L0 -98 L8 -91.5 L15 -100.5 L7.5 -104 Q0 -97.5 -7.5 -104 Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-        swb = KONTUR / (self.sk * self.BOSH_K)
-        orqa = ''.join(f'<circle cx="{z * 23.5}" cy="-130" r="4.4" fill="{TERI}" stroke="{SIYOH}" stroke-width="{swb:.2f}"/>' for z in (-1, 1))
-        old = f'<path d="M-24.5 -133 Q-28 -161.5 0 -162 Q28 -161.5 24.5 -133 Q23.5 -143 20 -148 Q6 -151 -10 -152.5 Q-21 -146 -24.5 -133 Z" fill="{SOCH}"/>'
+        d = 'M-8 -103.500C-18 -103 -26 -101 -28.500 -94C-31 -78 -27 -62 -25 -47C-10 -42.500 10 -42.500 25 -47C27 -62 31 -78 28.500 -94C26 -101 18 -103 8 -103.500Z'
+        tana = (f'<g {self._nafas()}>' + yol(d, self.libos, ink) + f'<path d="{d}" fill="url(#sy)"/>'
+                f'<path d="M0 -95V-46" {boya(self.libos)[1]} stroke-width="1.600" opacity=".7"/>'
+                + ''.join(f'<circle cx="0" cy="{cy}" r="1.400" fill="#fff" opacity=".9"/>' for cy in (-86, -74, -62)) + '</g>')
+        boyin = '<path d="M-7 -114V-101C-4 -94 4 -94 7 -101V-114Z" class="t2"/>'
+        yoqa = yol('M-8 -104.500L-15.500 -101L-8.500 -91.500L0 -98.500L8.500 -91.500L15.500 -101L8 -104.500Q0 -97.500 -8 -104.500Z', self.libos, ink)
+        orqa = ''.join(f'<ellipse cx="{z * 23.5}" cy="-130.500" rx="4.200" ry="5.400" class="tt"/><path d="M{z * 24.8} -133Q{z * 22.6} -130.500 {z * 24.4} -128" class="tc" stroke-width="1.100"/>' for z in (-1, 1))
+        old = ('<path d="M-24.800 -131C-29.500 -160 -15 -166.500 1 -166.500C19 -166.500 29 -158 24.800 -131C24 -141 22.500 -146 19.500 -150C7 -149 -8 -151 -16 -155.500C-21 -149 -24 -141 -24.800 -131Z" class="s"/>'
+               '<path d="M-19 -152C-14 -159 -6 -162 2 -162M12 -160.500C18 -157.500 21.500 -152 22.800 -146" class="sc" stroke-width="1.500" opacity=".75"/>')
         return (f'<g {g("butun")}>{oyoq}<g transform="translate(0 {self.dy})"><g {g("tana")}>{tana}{boyin}{yoqa}'
                 f'{self._bosh_guruh(orqa, self.KONTUR_D, old)}{qollar}</g></g></g>')
 
 
 # ---------------- Bolalar ----------------
-
-def _ellips_d(cx, cy, rx, ry):
-    return f'M{cx - rx} {cy} A{rx} {ry} 0 1 0 {cx + rx} {cy} A{rx} {ry} 0 1 0 {cx - rx} {cy} Z'
-
-
-KOKIL = 'M-7 {a} Q-7 {b} 3 {c} Q-1 {d} 5.5 {e} Q10 {f} 8.5 {g} Q0 {h} -7 {a} Z'
-
-
-def _kokil(tepa):
-    """Chaqaloq kokili: bosh tepasidagi jingalak. tepa: bosh ellipsining yuqori nuqtasi (y)."""
-    t = tepa
-    return f'<path d="M-7 {t + 2} Q-7 {t - 9.5} 3 {t - 11} Q-1 {t - 6} 5.5 {t - 4.5} Q10 {t - 2.5} 8.5 {t + 3} Q0 {t - 1} -7 {t + 2} Z" fill="{SOCH}"/>'
-
-
-def _kalta_soch(cy):
-    """Kichkintoy sochi: yonga taralgan kalta soch. cy: bosh markazi (y)."""
-    d = cy + 95
-    return (f'<g transform="translate(0 {d})"><path d="M-25.5 -97 Q-29 -122.5 0 -123 Q29 -122.5 25.5 -97 Q23 -109 10 -113.5 Q-6 -105 -25.5 -97 Z" fill="{SOCH}"/>'
-            f'<path d="M-3 -122 Q-2 -130 5 -129 Q2 -126.5 4 -122 Z" fill="{SOCH}"/></g>')
-
 
 class Bola(Odam):
     """Bolalar uchun umumiy: qoʻl (yeng + bilak), yumaloq bosh."""
@@ -532,24 +479,23 @@ class Bola(Odam):
     yeng_uzun = False
 
     def _qol(self, yon):
-        sw = KONTUR / self.sk
         sx, sy = self.yelka(yon)
         hy = sy + self.L1 + self.L2
-        uchi = f'<circle cx="{n(float(sx))}" cy="{n(float(hy))}" r="{self.KAFT}" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
         bilak = self.libos if self.yeng_uzun else TERI
         w = self.QOL_ENI
-        st = self._qol_st(yon)
-        return (f'<g {st[0]}>' + kapsula(sx, sy, sx, sy + self.L1, w, self.yeng_rang(), sw)
-                + f'<g {st[1]}>' + kapsula(sx, sy + self.L1, sx, hy - 2, w * (1 if self.yeng_uzun else 0.86), bilak, sw) + uchi + '</g></g>')
+        uchi = kaft(sx, hy, self.KAFT, 1 if yon == 'ch' else -1, self.sk)
+        if self.yeng_uzun:
+            uchi += f'<path d="M{sx - w * .42:.1f} {hy - 6.5:g}Q{sx:g} {hy - 5.2:g} {sx + w * .42:.1f} {hy - 6.5:g}" style="fill:none;stroke:var(--bh)" stroke-width="1.900" stroke-linecap="round"/>'
+        return azo((sx, sy), self.L1, self.L2, (w + 1.6, w + .4 if self.yeng_uzun else w * .86, w * (.9 if self.yeng_uzun else .74)), self._qol_st(yon),
+                   self.yeng_rang(), bilak, uchi, self.sk, qisqa=6, yeng=None if self.yeng_uzun or self.yeng_rang() == TERI else .74)
 
     def yeng_rang(self):
         return self.libos
 
     def _bosh_shakl(self, orqa='', old=''):
         cx, cy, rx, ry = self.BOSH
-        sw = KONTUR / self.sk
-        quloq = ''.join(f'<circle cx="{cx + z * (rx - 0.5)}" cy="{cy + 2}" r="4.6" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>' for z in (-1, 1))
-        return self._bosh_guruh(orqa + quloq, _ellips_d(cx, cy, rx, ry), old)
+        quloq = ''.join(f'<ellipse cx="{cx + z * (rx + .4)}" cy="{cy + 4}" rx="4.700" ry="5.600" class="t2"/><ellipse cx="{cx + z * (rx - .2)}" cy="{cy + 4}" rx="3.700" ry="4.600" class="tt"/>' for z in (-1, 1))
+        return self._bosh_guruh(orqa + getattr(self, '_soch_orqa', '') + quloq, bosh_d(cx, cy, rx, ry), old)
 
 
 class Chaqaloq(Bola):
@@ -626,71 +572,85 @@ class Chaqaloq(Bola):
         return super()._qol(yon)
 
     def _oyoq(self, yon):
-        sw = KONTUR / self.sk
         sx, sy = self.son(yon)
         hy = sy + self.O1 + self.O2
         z = -1 if yon == 'ch' else 1
         rang = TERI if self.kiyim == 'tagliq' else self.libos
-        tovon = (f'<ellipse cx="{n(float(sx + z * 1.5))}" cy="{n(float(hy))}" rx="6.8" ry="7.6" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>')
-        st = self._oyoq_st(yon)
-        return (f'<g {st[0]}>' + kapsula(sx, sy, sx, sy + self.O1, 13, rang, sw)
-                + f'<g {st[1]}>' + kapsula(sx, sy + self.O1, sx, hy - 3, 12, rang, sw) + tovon + '</g></g>')
+        ink = 0.95 / self.sk
+        x, y = sx + z * 1.5, hy
+        tovon = (yol(f'M{x - 6.2:g} {y - 5.500:g}C{x - 8:g} {y + 1:g} {x - 6.5:g} {y + 8:g} {x:g} {y + 8:g}C{x + 6.5:g} {y + 8:g} {x + 8:g} {y + 1:g} {x + 6.2:g} {y - 5.500:g}Z', TERI, ink)
+                 + f'<path d="M{x - 3:g} {y + 7:g}V{y + 4.800:g}M{x:g} {y + 7.300:g}V{y + 5:g}M{x + 3:g} {y + 7:g}V{y + 4.800:g}" class="tc" stroke-width="1.100"/>')
+        return azo((sx, sy), self.O1, self.O2, (14.5, 13.4, 11.4), self._oyoq_st(yon), rang, rang, tovon, self.sk, qisqa=5)
 
     def _soch(self):
         cx, cy, rx, ry = self.BOSH
         if self.orqadan:
-            # orqadan: boshning yuqori qismi siyrak soch, tepada jingalak
-            return (f'<path d="M{-rx - 0.8} {cy + 3} Q{-rx - 2} {cy - ry - 3} 0 {cy - ry - 1.5} Q{rx + 2} {cy - ry - 3} {rx + 0.8} {cy + 3} '
-                    f'Q{rx * 0.55:.1f} {cy - 3} {rx * 0.2:.1f} {cy + 1} Q0 {cy - 4} {-rx * 0.2:.1f} {cy + 1} Q{-rx * 0.55:.1f} {cy - 3} {-rx - 0.8} {cy + 3} Z" fill="{SOCH}"/>'
-                    f'<path d="M3 {cy - 13} Q-3 {cy - 13} -2 {cy - 18} Q0 {cy - 22} 6 {cy - 19}" fill="none" stroke="{KULRANG}" stroke-width="1.8" stroke-linecap="round"/>')
+            # orqadan: boshning yuqori qismi soch, tepada jingalak
+            return (f'<g transform="translate({cx} {cy})"><path d="M{-rx - .8} 4C{-rx - 2.500} {-ry * 1.38:.1f} {rx + 2.500} {-ry * 1.38:.1f} {rx + .8} 4C{rx * .8:.1f} 11 {rx * .45:.1f} 15 0 15.500C{-rx * .45:.1f} 15 {-rx * .8:.1f} 11 {-rx - .8} 4Z" class="bs"/>'
+                    f'<path d="M4 -11C-3 -12 -4 -18.500 2 -20C8 -21 11 -15 7 -12M-19 -4C-17 -13 -12 -18 -6 -20.500M19 -2C18 -9 16 -13 13 -16" class="bsc" stroke-width="1.700" opacity=".8"/>{bant(0, ry)}</g>')
         if self.soch == 'kalta':
-            return _kalta_soch(cy)
-        return _kokil(cy - ry)
+            orqa, old = _ikki_jins(self.s, cy)
+            self._soch_orqa = f'<g transform="translate({cx} 0)">{orqa}</g>'
+            return f'<g transform="translate({cx} 0)">{old}</g>'
+        return f'<g transform="translate({cx} 0)">{kokil_soch(self.s, cy, ry, rx)}{bant(cy, ry)}</g>'
 
     def _yuz(self):
         return '' if self.orqadan else super()._yuz()
 
+    def _bib(self, x0, y0, en, bal):
+        """Oʻmizdagi oq yoqacha."""
+        d = f'M{-en} {y0}C{-en - 2} {y0 + bal * .9:.1f} {-en * .5:.1f} {y0 + bal} 0 {y0 + bal}C{en * .5:.1f} {y0 + bal} {en + 2} {y0 + bal * .9:.1f} {en} {y0}C{en * .5:.1f} {y0 + 4.500} {-en * .5:.1f} {y0 + 4.500} {-en} {y0}Z'
+        return (f'<path d="{d}" class="bl2" stroke-width="{1.7 / self.sk:.2f}" opacity=".7"/><path d="{d}" class="bh"/>'
+                f'<path d="M0 {y0 + bal * .82:.1f}C-3.200 {y0 + bal * .66:.1f} -3 {y0 + bal * .47:.1f} -1.300 {y0 + bal * .47:.1f}Q0 {y0 + bal * .48:.1f} 0 {y0 + bal * .58:.1f}Q0 {y0 + bal * .48:.1f} 1.300 {y0 + bal * .47:.1f}C3 {y0 + bal * .47:.1f} 3.200 {y0 + bal * .66:.1f} 0 {y0 + bal * .82:.1f}Z" class="blt"/>')
+
     def _tana(self, qollar):
         g = lambda q: self.p.get(q, '')
-        sw = KONTUR / self.sk
         L = self.libos
+        ink = 0.95 / self.sk
+        chok = lambda d: f'<path d="{d}" {boya(L)[1]} stroke-width="{1.7 / self.sk:.2f}" opacity=".7"/>'
+        oyoqcha = lambda x, y, b: (f'<g transform="rotate({b} {x} {y})">' + yol(f'M{x - 6.8:g} {y:g}C{x - 7.4:g} {y - 6:g} {x - 4:g} {y - 9:g} {x:g} {y - 9:g}C{x + 4:g} {y - 9:g} {x + 7.4:g} {y - 6:g} {x + 6.8:g} {y:g}C{x + 6.4:g} {y + 6:g} {x + 3.5:g} {y + 8.400:g} {x:g} {y + 8.400:g}C{x - 3.5:g} {y + 8.400:g} {x - 6.4:g} {y + 6:g} {x - 6.8:g} {y:g}Z', TERI, ink)
+                                   + f'<path d="M{x - 3.2:g} {y - 6.200:g}Q{x:g} {y - 3.800:g} {x + 3.2:g} {y - 6.200:g}" class="tc" stroke-width="1.200"/></g>')
         if self.holat == 'qorinda':
             # orqada tana va tovonlar, oldinda bosh va bilaklar
-            tana = (f'<ellipse cx="46" cy="-17" rx="7" ry="8" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate(28 46 -17)"/>'
-                    f'<ellipse cx="52" cy="-30" rx="7" ry="8" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate(8 52 -30)"/>'
-                    f'<path d="M-24 0 Q-30 -26 -8 -30 Q26 -44 46 -32 Q56 -20 48 -6 Q40 0 30 0 Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+            silkin = self.s.tirik({0: T('rotate(-5deg)'), 50: T('rotate(6deg)'), 100: T('rotate(-5deg)')}, 2.3, nuqta=(44, -12))
+            d = 'M-24 0C-32 -20 -24 -30 -6 -31C16 -33 28 -43 45 -34C58 -27 56 -8 44 -2C36 0 30 0 22 0Z'
+            tana = (f'<g {silkin}>{oyoqcha(47, -18, 28)}{oyoqcha(53, -31, 8)}</g>' + yol(d, L, ink) + chok('M34 -35C28 -26 28 -14 34 -4'))
             return f'<g {g("butun")}>{tana}<g {g("tana")}>{self._bosh_shakl(old=self._soch())}{qollar}</g></g>'
         if self.holat == 'emaklash':
-            # uzoq qoʻl-oyoq tana ortida, yaqinlari oldida; bosh eng ustida
-            govda = (f'<path d="M-25 -36 Q-27 -55 -8 -54 Q20 -57 35 -45 Q43 -34 33 -25 Q8 -21 -15 -25 Q-25 -28 -25 -36 Z" '
-                     f'fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+            d = 'M-25 -36C-27 -52 -18 -56 -4 -55C16 -57 28 -52 36 -44C44 -34 40 -24 28 -24C10 -21 -6 -22 -16 -25C-23 -27 -25 -30 -25 -36Z'
+            govda = yol(d, L, ink)
             if self.kiyim == 'tagliq':
-                govda += f'<path d="M20 -51 Q34 -48 38 -38 Q40 -29 33 -25 Q24 -23 18 -25 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+                govda += yol('M20 -52C32 -49 38 -42 40 -34C40 -27 34 -24 18 -24.500C24 -33 24 -43 20 -52Z', OQ, ink)
             return (f'<g {g("butun")}>{self._oyoq("ch")}{self._qol("ch")}<g {g("tana")}>{govda}</g>'
                     f'{self._oyoq("ong")}{self._qol("ong")}<g {g("tana")}>{self._bosh_shakl(old=self._soch())}</g></g>')
         if self.holat == 'tik':
             teri = self.kiyim == 'tagliq'
-            rang = TERI if teri else L
-            govda = f'<path d="M-15 -68 Q-22 -66 -22 -58 L-21 -36 Q-20 -24 0 -23 Q20 -24 21 -36 L22 -58 Q22 -66 15 -68 Q0 -72 -15 -68 Z" fill="{rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            d = 'M-14 -69C-21 -68 -23 -64 -23 -57C-23 -48 -24 -40 -22 -33C-20 -25 -10 -23 0 -23C10 -23 20 -25 22 -33C24 -40 23 -48 23 -57C23 -64 21 -68 14 -69C6 -72 -6 -72 -14 -69Z'
+            govda = yol(d, TERI if teri else L, ink)
             if teri:
-                govda += f'<path d="M-21.6 -47 Q0 -42 21.6 -47 L21 -36 Q20 -24 0 -23 Q-20 -24 -21 -36 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+                govda += (yol('M-23 -47C-10 -42 10 -42 23 -47C23.500 -41 23 -37 22 -33C20 -25 10 -23 0 -23C-10 -23 -20 -25 -22 -33C-23 -37 -23.500 -41 -23 -47Z', OQ, ink)
+                          + '<path d="M-1.800 -52Q0 -50.500 1.800 -52" class="tc" stroke-width="1.300"/>')
             elif self.orqa_tana:
-                govda += f'<path d="M0 -62 V-30" stroke="{SIYOH}" stroke-width="{1.9 / self.sk:.2f}" stroke-linecap="round" opacity="0.45"/>'
+                govda += chok('M0 -62V-30')
             elif not self.orqadan:
-                govda += f'<path d="M-12 -69 Q-13.5 -54 0 -53 Q13.5 -54 12 -69 Q0 -64 -12 -69 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+                govda += self._bib(0, -69, 11.5, 15.5)
             oyoqlar = self._oyoq('ch') + self._oyoq('ong')
-            return (f'<g {g("butun")}>{oyoqlar}<g {g("tana")}>{govda}{self._bosh_shakl(old=self._soch())}{qollar}</g></g>')
+            return (f'<g {g("butun")}>{oyoqlar}<g {g("tana")}><g {self._nafas_bola(-30)}>{govda}</g>{self._bosh_shakl(old=self._soch())}{qollar}</g></g>')
         oyoq = ''.join(
-            f'<ellipse cx="{z * 17}" cy="-8.5" rx="15.5" ry="9" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate({z * 14} {z * 17} -8.5)"/>'
-            f'<ellipse cx="{z * 31}" cy="-8" rx="7.2" ry="8.6" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate({z * 14} {z * 31} -8)"/>' for z in (-1, 1))
-        govda = f'<path d="M-25 -9 Q-29.5 -38 -15 -50 Q0 -55 15 -50 Q29.5 -38 25 -9 Q0 0 -25 -9 Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            yol(f'M{z * 3} -14C{z * 8} -21 {z * 26} -17 {z * 32} -10C{z * 35} -4 {z * 30} 1 {z * 22} 1C{z * 12} 2 {z * 2} 0 {z * 1} -5Z', L, ink)
+            + oyoqcha(z * 31, -7.5, z * 16) for z in (-1, 1))
+        d = 'M-25 -10C-29 -26 -24 -44 -14 -50C-6 -54 6 -54 14 -50C24 -44 29 -26 25 -10C20 -2 -20 -2 -25 -10Z'
+        govda = yol(d, L, ink)
         if self.orqadan:
-            # orqadan: oyoqlar tana ortida (koʻrinmaydi), koʻkrakcha oʻrniga orqa chok
+            # orqadan: oyoqlar tana ortida (koʻrinmaydi), chok
             oyoq = ''
-            govda += f'<path d="M0 -47 V-12" stroke="{SIYOH}" stroke-width="{1.9 / self.sk:.2f}" stroke-linecap="round" opacity="0.45"/>'
+            govda += chok('M0 -47V-12')
         else:
-            govda += f'<path d="M-12.5 -51 Q-14 -35.5 0 -34.5 Q14 -35.5 12.5 -51 Q0 -45 -12.5 -51 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-        return f'<g {g("butun")}>{oyoq}<g {g("tana")}>{govda}{self._bosh_shakl(old=self._soch())}{qollar}</g></g>'
+            govda += self._bib(0, -51, 12, 16.5)
+        return f'<g {g("butun")}><g {g("tana")}><g {self._nafas_bola(-6)}>{govda}</g></g>{oyoq}<g {g("tana")}>{self._bosh_shakl(old=self._soch())}{qollar}</g></g>'
+
+    def _nafas_bola(self, y):
+        return self.s.tirik({0: T('none'), 50: T('scale(1.016,1.022)'), 100: T('none')}, 2.6, nuqta=(0, y))
 
 
 class Yorgak(Bola):
@@ -719,13 +679,14 @@ class Yorgak(Bola):
 
     def chiz(self, qolsiz=()):
         g = lambda q: self.p.get(q, '')
-        sw = KONTUR / self.sk
+        ink = 0.95 / self.sk
         cx, cy, rx, ry = self.BOSH
-        orama = (f'<path d="M-15 -46 Q-23 -22 -9 -3 Q0 4 9 -3 Q23 -22 15 -46 Q0 -54 -15 -46 Z" fill="{self.rang}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-                 f'<path d="M-16 -40 Q2 -34 14.5 -14" fill="none" stroke="{SIYOH}" stroke-width="{1.9 / self.sk:.2f}" stroke-linecap="round" opacity="0.5"/>')
-        kokil = f'<path d="M-5 {cy - ry + 1.5} Q-5 {cy - ry - 7} 2 {cy - ry - 8} Q-0.5 {cy - ry - 4.5} 4 {cy - ry - 3.5} Q7 {cy - ry - 2} 6 {cy - ry + 2} Q0 {cy - ry - 1} -5 {cy - ry + 1.5} Z" fill="{SOCH}"/>'
-        quloq = ''.join(f'<circle cx="{z * (rx - 0.5)}" cy="{cy + 2}" r="3.6" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>' for z in (-1, 1))
-        bosh = self._bosh_guruh(quloq, _ellips_d(cx, cy, rx, ry), kokil)
+        d = 'M-15 -47C-24 -28 -18 -8 -8 -2C-3 2 3 2 8 -2C18 -8 24 -28 15 -47C8 -53 -8 -53 -15 -47Z'
+        c = boya(self.rang)[1]
+        nafas = self.s.tirik({0: T('none'), 50: T('scale(1.025,1.012)'), 100: T('none')}, 2.8, nuqta=(0, -20))
+        orama = (f'<g {nafas}>' + yol(d, self.rang, ink) + f'<path d="M-17 -42C-4 -36 10 -26 16 -12M-19 -30C-8 -26 2 -18 8 -4" {c} stroke-width="{1.8 / self.sk:.2f}"/></g>')
+        quloq = ''.join(f'<ellipse cx="{z * (rx + .2)}" cy="{cy + 3}" rx="3.600" ry="4.400" class="tt"/>' for z in (-1, 1))
+        bosh = self._bosh_guruh(quloq, bosh_d(cx, cy, rx, ry), kokil_soch(self.s, cy, ry, rx) + bant(cy, ry))
         return self._ochish() + f'<g {g("butun")}>{orama}{bosh}</g></g>'
 
 
@@ -737,29 +698,41 @@ class _Tik(Bola):
     DAM = (12, 14)
     yalang = False          # yalangoyoq: paypoq va poyabzalsiz (masalan, silliq polda oʻynaganda)
 
+    def _poyabzal(self, x, y, z):
+        """Tuflicha (yoki yalangoyoq kaft). z: uchi qaysi tomonda."""
+        ink = 0.95 / self.sk
+        d = f'M{x - z * 5.6:g} {y - 8.5:g}C{x - z * 7:g} {y - 3:g} {x - z * 5.500:g} {y:g} {x - z * 1:g} {y:g}L{x + z * 9.5:g} {y:g}C{x + z * 15:g} {y:g} {x + z * 14:g} {y - 5:g} {x + z * 10:g} {y - 6.300:g}Q{x + z * 6.5:g} {y - 7.200:g} {x + z * 5.6:g} {y - 9:g}Z'
+        if self.yalang:
+            return yol(d, TERI, ink) + f'<path d="M{x + z * 9.5:g} {y - 1.200:g}v-2.200M{x + z * 6.8:g} {y - .8:g}v-2.200" class="tc" stroke-width="1.100"/>'
+        return (yol(d, '#E07F66', ink) + f'<path d="M{x - z * 5:g} {y - .9:g}H{x + z * 11.5:g}" stroke="#fff" stroke-width="1.900" stroke-linecap="round" fill="none"/>')
+
     def _oyoq_tik(self, yon):
-        sw = KONTUR / self.sk
         z = -1 if yon == 'ch' else 1
         hx, hy = self.SON[0] * z, self.SON[1]
-        paypoq = '' if self.yalang else f'<rect x="{hx - 5.6:g}" y="-15.5" width="11.2" height="6" rx="2.2" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
-        return (f'<g {self.p.get("oyoq_" + yon, "")}>' + kapsula(hx, hy, hx, -9, 8.6, TERI, sw) + paypoq
-                + f'<path d="M{hx - z * 6:g} -9.5 Q{hx - z * 7:g} 0 {hx - z * 2:g} 0 L{hx + z * 10:g} 0 Q{hx + z * 14:g} -0.5 {hx + z * 12.5:g} -5 Q{hx + z * 9:g} -9.5 {hx + z * 6:g} -9.5 Z" '
-                  f'fill="{TERI if self.yalang else ANOR}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/></g>')
+        ink = 0.95 / self.sk
+        paypoq = '' if self.yalang else yol(f'M{hx - 5:g} -15.500Q{hx:g} -14 {hx + 5:g} -15.500L{hx + 4.6:g} -8.500H{hx - 4.6:g}Z', OQ, ink)
+        return (f'<g {self.p.get("oyoq_" + yon, "")}>' + yol(bolak(hx, hy, -10, 10.8, 8), TERI, ink) + paypoq + self._poyabzal(hx, 0, z) + '</g>')
 
     def _kiyim(self):
-        sw = KONTUR / self.sk
+        ink = 0.95 / self.sk
         yx, yy = self.YELKA
         by = self.BOYIN[1]
         sy = self.SON[1]
         L = self.libos
+        c = boya(L)[1]
+        nafas = self.s.tirik({0: T('none'), 50: T('scale(1.014,1.018)'), 100: T('none')}, 2.9, nuqta=(0, sy))
+        hoshiya = lambda d, w=2.200: f'<path d="{d}" style="fill:none;stroke:var(--bh)" stroke-width="{w}" stroke-linecap="round"/>'
         if self.KIYIM == 'koylak':
             bel = sy + 4
-            return (f'<path d="M-9 {by - 1} Q{-yx + 0.5} {by} {-yx - 1.5} {yy - 0.5} L{-yx - 10.5} {bel} Q0 {bel + 6.5} {yx + 10.5} {bel} L{yx + 1.5} {yy - 0.5} Q{yx - 0.5} {by} 9 {by - 1} Q0 {by + 4} -9 {by - 1} Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-                    f'<path d="M{-yx - 9.4} {bel - 6.5} Q0 {bel} {yx + 9.4} {bel - 6.5} L{yx + 10.5} {bel} Q0 {bel + 6.5} {-yx - 10.5} {bel} Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-                    f'<path d="M-6.5 {by - 1.5} Q-14 {by - 0.5} -13 {by + 7} Q-5.5 {by + 8} 0 {by + 3} Q5.5 {by + 8} 13 {by + 7} Q14 {by - 0.5} 6.5 {by - 1.5} Q0 {by + 4} -6.5 {by - 1.5} Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+            d = f'M-9 {by - 1}C{-yx + 2} {by - .5} {-yx - 1} {yy - 3} {-yx - 1.5} {yy}C{-yx - 1} {yy + 12} {-yx - 6} {bel - 12} {-yx - 11} {bel - 1}C{-yx + 2} {bel + 6} {yx - 2} {bel + 6} {yx + 11} {bel - 1}C{yx + 6} {bel - 12} {yx + 1} {yy + 12} {yx + 1.5} {yy}C{yx + 1} {yy - 3} {yx - 2} {by - .5} 9 {by - 1}Q0 {by + 4} -9 {by - 1}Z'
+            chayqal = self.s.tirik({0: T('skewX(-1.4deg)'), 50: T('skewX(1.4deg)'), 100: T('skewX(-1.4deg)')}, 3.1, nuqta=(0, yy))
+            return (f'<g {chayqal}>' + yol(d, L, ink) + f'<path d="M-6 {yy + 16}Q-9 {bel - 8} -10.500 {bel - 2}M6 {yy + 16}Q9 {bel - 8} 10.500 {bel - 2}" {c} stroke-width="1.500" opacity=".7"/>'
+                    + hoshiya(f'M{-yx - 9.3} {bel - 4.8}C{-yx + 2} {bel + 1.6} {yx - 2} {bel + 1.6} {yx + 9.3} {bel - 4.8}', 2.500) + '</g>'
+                    + hoshiya(f'M-9.500 {by - .6}Q0 {by + 6} 9.500 {by - .6}', 2.500))
         bel = sy - 8
-        return (f'<path d="M{-yx - 2} {bel - 3} L{yx + 2} {bel - 3} L{yx + 3.5} {sy + 9} Q{yx - 6} {sy + 12} 1.8 {sy + 9} L0 {sy + 3} L-1.8 {sy + 9} Q{-yx + 6} {sy + 12} {-yx - 3.5} {sy + 9} Z" fill="{self.etak}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-                f'<path d="M-9 {by - 1} Q{-yx + 0.5} {by} {-yx - 1.5} {yy - 0.5} L{-yx - 3} {bel} Q0 {bel + 4} {yx + 3} {bel} L{yx + 1.5} {yy - 0.5} Q{yx - 0.5} {by} 9 {by - 1} Q0 {by + 5} -9 {by - 1} Z" fill="{L}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+        d = f'M-9 {by - 1}C{-yx + 2} {by - .5} {-yx - 1.5} {yy - 3} {-yx - 1.5} {yy}L{-yx - 3} {bel}Q0 {bel + 5} {yx + 3} {bel}L{yx + 1.5} {yy}C{yx + 1.5} {yy - 3} {yx - 2} {by - .5} 9 {by - 1}Q0 {by + 5} -9 {by - 1}Z'
+        sh = f'M{-yx - 2} {bel - 3}H{yx + 2}L{yx + 4} {sy + 8.5}Q{yx - 6} {sy + 12} 1.500 {sy + 9.5}L0 {sy + 3}L-1.500 {sy + 9.5}Q{-yx + 6} {sy + 12} {-yx - 4} {sy + 8.5}Z'
+        return (yol(sh, self.etak, ink) + f'<path d="{sh}" fill="url(#sy)"/><g {nafas}>' + yol(d, L, ink) + '</g>' + hoshiya(f'M-9.500 {by - .6}Q0 {by + 6} 9.500 {by - .6}'))
 
     def _sochlar(self):
         return '', ''
@@ -783,7 +756,7 @@ class Kichkintoy(_Tik):
     SON = (9, -30)
 
     def _sochlar(self):
-        return '', _kalta_soch(self.BOSH[1])
+        return _ikki_jins(self.s, self.BOSH[1])
 
 
 class Dugona(Kichkintoy):
@@ -794,15 +767,38 @@ class Dugona(Kichkintoy):
     libos = MUHIT
 
     def _sochlar(self):
-        kokil = ''.join(
-            f'<path d="M{z * 21} -112 Q{z * 35} -116 {z * 35} -102 Q{z * 35} -91 {z * 28} -88 Q{z * 25.5} -97 {z * 22} -105 Z" fill="{SOCH}"/>'
-            for z in (-1, 1))
-        bant = ''.join(
-            f'<path d="M{z * 22.5} -111 Q{z * 23} -120 {z * 30} -118 Q{z * 28} -113.5 {z * 31.5} -108.5 Q{z * 25.5} -106 {z * 22.5} -111 Z" '
-            f'fill="{ANOR}" stroke="{SIYOH}" stroke-width="{1.7 / self.sk:.2f}" stroke-linejoin="round"/>' for z in (-1, 1))
-        old = (f'<path d="M-25.5 -97 Q-29 -122.5 0 -123 Q29 -122.5 25.5 -97 Q22.5 -109 12 -113 Q0 -106 -12 -113 Q-22.5 -109 -25.5 -97 Z" '
-               f'fill="{SOCH}"/>' + bant)
-        return kokil, old
+        return _ikki_kokil(self.s, self.BOSH[1], kichik=True)
+
+
+def bant(cy, ry):
+    """Chaqaloq qiz: jingalak tagida bant."""
+    y = cy - ry + 3
+    return ('<g class="j-qiz">' + yol(f'M0 {y}C-6 {y - 8} -14 {y - 5} -12 {y + 1}C-11 {y + 6} -5 {y + 5} 0 {y}C6 {y - 8} 14 {y - 5} 12 {y + 1}C11 {y + 6} 5 {y + 5} 0 {y}Z', ANOR, 0.7)
+            + f'<circle cx="0" cy="{y}" r="2.800" fill="#C24A45"/></g>')
+
+
+def _ikki_jins(s, cy, turi='kichik'):
+    """Bosh qahramon bola: oʻgʻil va qiz sochi bir rasmda, koʻrinish faqat bittasini koʻrsatadi."""
+    orqa, old = _ikki_kokil(s, cy, kichik=turi == 'kichik')
+    return f'<g class="j-qiz">{orqa}</g>', f'<g class="j-ogil">{kalta_soch(s, cy, turi)}</g><g class="j-qiz">{old}</g>'
+
+
+def _ikki_kokil(s, cy, kichik=False):
+    """Qizlar sochi: ikki kokil, qizil bant. Kokillar sekin tebranadi."""
+    orqa, bant = '', ''
+    for z in (-1, 1):
+        teb = s.tirik({0: T('rotate(-5deg)'), 50: T('rotate(6deg)'), 100: T('rotate(-5deg)')}, 2.5, nuqta=(z * 24, cy - 8))
+        kk = (f'M{z * 20} {cy - 15}C{z * 34} {cy - 22} {z * 40} {cy - 10} {z * 36.5} {cy + 1}C{z * 35} {cy + 7} {z * 31} {cy + 9} {z * 27.5} {cy + 8}C{z * 29} {cy + 1} {z * 26} {cy - 4} {z * 22} {cy - 7}Z' if kichik else
+              f'M{z * 21} {cy - 14}C{z * 38} {cy - 21} {z * 44} {cy - 4} {z * 40} {cy + 12}C{z * 38} {cy + 21} {z * 33} {cy + 26} {z * 28.5} {cy + 26}C{z * 31} {cy + 15} {z * 28} {cy + 4} {z * 23} {cy - 2}Z')
+        chiz = f'M{z * 29} {cy - 13}C{z * 35} {cy - 10} {z * 35.5} {cy - 3} {z * 33} {cy + 3}' if kichik else f'M{z * 30} {cy - 12}C{z * 37} {cy - 6} {z * 37.500} {cy + 6} {z * 34} {cy + 16}'
+        orqa += f'<g {teb}><path d="{kk}" class="bs"/><path d="{chiz}" class="bsc" stroke-width="1.600" opacity=".7"/></g>'
+        x, y = z * 24.500, cy - 11
+        bant += (yol(f'M{x} {y}C{x - 5} {y - 8} {x + z * 2 - 1} {y - 11} {x + z * 1} {y - 1}C{x + z * 9} {y - 6} {x + z * 11} {y + 1} {x + z * 1} {y + 1}Z', ANOR, 0.5)
+                 + yol(f'M{x} {y}C{x - 4 - z * 3} {y + 8} {x + z * 5} {y + 10} {x + z * 1.500} {y + 1}Z', ANOR, 0.5) + f'<circle cx="{x}" cy="{y}" r="2.400" fill="#C24A45"/>')
+    orqa += f'<ellipse cx="0" cy="{cy - 3}" rx="27.500" ry="26.500" class="bs"/>'
+    old = (f'<g transform="translate(0 {cy})"><path d="M-25.800 2C-31 -20 -18 -29.500 0 -29.500C18 -29.500 31 -20 25.800 2C24 -8 19 -14 11.500 -18C7 -13 3 -11 0 -11C-3 -11 -7 -13 -11.500 -18C-19 -14 -24 -8 -25.800 2Z" class="bs"/>'
+           f'<path d="M-20.500 -13C-17 -20 -11 -23.500 -5 -25M5 -25C12 -23.500 18 -20 21 -12.500" class="bsc" stroke-width="1.700" opacity=".8"/></g>' + bant)
+    return orqa, old
 
 
 class Ogil(_Tik):
@@ -818,8 +814,7 @@ class Ogil(_Tik):
     SON = (9, -46)
 
     def _sochlar(self):
-        return '', (f'<path d="M-25 -126 Q-28.5 -151.5 0 -152 Q28.5 -151.5 25 -126 Q24 -136 17 -139.5 L12.5 -134.5 L7 -141 '
-                    f'L1.5 -135 L-4.5 -141 L-10 -134.5 L-16 -139.5 Q-23.5 -135 -25 -126 Z" fill="{SOCH}"/>')
+        return _ikki_jins(self.s, self.BOSH[1], 'katta')
 
 
 class Qiz(Ogil):
@@ -828,10 +823,4 @@ class Qiz(Ogil):
     KIYIM = 'koylak'
 
     def _sochlar(self):
-        kokil = ''.join(
-            f'<path d="M{z * 23} -132 Q{z * 40} -135 {z * 39} -116 Q{z * 38} -102 {z * 29} -98 Q{z * 25.5} -108 {z * 23} -117 Z" fill="{SOCH}"/>' for z in (-1, 1))
-        bant = ''.join(
-            f'<path d="M{z * 24.5} -130 Q{z * 26} -141 {z * 34} -138.5 Q{z * 31} -133 {z * 35} -127.5 Q{z * 28} -124 {z * 24.5} -130 Z" fill="{ANOR}" stroke="{SIYOH}" stroke-width="{1.8 / self.sk:.2f}" stroke-linejoin="round"/>' for z in (-1, 1))
-        orqa = kokil + f'<ellipse cx="0" cy="-127" rx="27.5" ry="26.5" fill="{SOCH}"/>'
-        old = f'<path d="M-25 -127 Q-28 -151.5 0 -152 Q28 -151.5 25 -127 Q22 -138 12 -142 Q0 -134 -12 -142 Q-22 -138 -25 -127 Z" fill="{SOCH}"/>' + bant
-        return orqa, old
+        return _ikki_kokil(self.s, self.BOSH[1])

@@ -31,7 +31,7 @@ interface Props {
   hafta: number | null
 }
 
-function JinsTanlovi({ jins }: { jins: Jins | undefined }) {
+export function JinsTanlovi({ jins }: { jins: Jins | undefined }) {
   const { t } = useTil()
   const { jinsniYoz } = useIlova()
   return (

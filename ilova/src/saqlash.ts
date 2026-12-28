@@ -4,6 +4,7 @@
 
 import type { Jins, Rang, Til } from './kontent'
 import type { OsishJavoblari } from './osish-qoida'
+import type { Korinish } from './qahramon'
 import { telegram } from './telegram'
 
 export interface Profil {
@@ -12,8 +13,10 @@ export interface Profil {
   ism: string
   /** YYYY-MM-DD */
   tugilgan: string
-  /** Ixtiyoriy: «Oʻlchamlar» kartasida tanlanadi (JSST jadvali qiz va oʻgʻil uchun alohida). */
+  /** Ixtiyoriy: oʻlchamlar jadvali va oʻyin rasmlaridagi bola uchun. */
   jins?: Jins
+  /** Ixtiyoriy: oʻyin rasmlaridagi qahramonlar koʻrinishi. */
+  korinish?: Korinish
   til: Til
   /** Ogohlantirish koʻrilgan (F2). */
   ogoh: boolean

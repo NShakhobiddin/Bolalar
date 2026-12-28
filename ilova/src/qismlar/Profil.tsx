@@ -7,6 +7,7 @@ import { useTil } from '../til'
 import { BolaShakli } from './BolaShakli'
 import { QalqonBelgisi, QongiroqBelgisi, SavatBelgisi, TilBelgisi, XatBelgisi } from './Belgilar'
 import { Logo } from './Logo'
+import { Qahramonlar } from './Qahramonlar'
 import { Varaqa } from './Varaqa'
 
 interface Props {
@@ -20,7 +21,7 @@ interface Props {
 
 const VERSIYA = '0.2'
 
-/** Profil: bola, til, kunlik eslatma, xato haqida xabar, maʼlumotni oʻchirish (TZ 5.6). */
+/** Profil: bola, qahramonlar, til, kunlik eslatma, xato haqida xabar, maʼlumotni oʻchirish (TZ 5.6). */
 export function Profil({ joy, yopish, yangila, ochirildi }: Props) {
   const { til, t } = useTil()
   const { profil, xabarBer, tasdiq, xatoHaqida } = useIlova()
@@ -85,6 +86,8 @@ export function Profil({ joy, yopish, yangila, ochirildi }: Props) {
         />
         {!saqlash.bulutda() && <p className="eslatma-yozuv">{t('profil.zaxira')}</p>}
       </section>
+
+      <Qahramonlar yangila={yangila} />
 
       {TILLAR.length > 1 && (
         <section className="blok">

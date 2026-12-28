@@ -163,7 +163,7 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
   return (
     <main className="bosh">
       <section className="osmon" aria-label={t('bugun.karta')} onKeyDown={tugmaBosilganda}>
-        <Doiralar />
+        <Doiralar kalit={v.rasm} />
         <div ref={lenta} className="lenta" onScroll={aylantirilganda} tabIndex={-1} aria-hidden="true">
           {varaqlar.map((x) => (
             <div key={x.tur} className="lenta-rasm">

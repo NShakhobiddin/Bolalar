@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { YOSH_NUQTALARI, type Jins, type Til } from './kontent'
 import { IlovaKonteksti, type IlovaHolati, type ProfilJoyi } from './kontekst'
+import { KorinishKonteksti, korinishCss } from './qahramon'
 import { saqlash, type Profil as ProfilTuri } from './saqlash'
 import { telegram } from './telegram'
 import { tarjimaYarat, TilKonteksti, tilniTanla } from './til'
@@ -115,6 +116,8 @@ export function Ilova() {
     }
   }, [profil, t, yangila, xabarBer, tasdiq, profilniOch, xatoHaqida])
 
+  const korinish = korinishCss(profil?.korinish, profil?.jins, mavzu === 'tun')
+
   // «Bugun», «Oʻyin» va kirish ekrani tepasida nastarin osmon: Telegram sarlavhasi shunga ulanadi.
   const fonTokeni = !holat || bolim === 'bugun' || bolim === 'oyin' ? '--osmon-tepa' : '--sahifa'
   useFonRangi(fonTokeni, mavzu)
@@ -170,7 +173,7 @@ export function Ilova() {
   return (
     <TilKonteksti.Provider value={tilHolati}>
       <div className="ekran" style={uslub}>
-        {ichi}
+        <KorinishKonteksti.Provider value={korinish}>{ichi}</KorinishKonteksti.Provider>
         <p className={xabar ? 'xabar korinadi' : 'xabar'} role="status" aria-live="polite">
           {xabar?.matn ?? ''}
         </p>

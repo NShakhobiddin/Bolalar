@@ -66,8 +66,8 @@ def _ensa(bola):
     y = cy + 10
     x = rx * math.sqrt(1 - (10 / ry) ** 2)
     return bola.bosh_ust(
-        f'<path d="M{cx - x:.1f} {y} A{rx} {ry} 0 1 1 {cx + x:.1f} {y} Q{cx + 12} {cy + 18} {cx} {cy + 16} Q{cx - 12} {cy + 18} {cx - x:.1f} {y} Z" fill="{SIYOH}"/>'
-        f'<path d="M{cx + 3} {cy - 13} Q{cx - 3} {cy - 13} {cx - 2} {cy - 18} Q{cx} {cy - 22} {cx + 6} {cy - 19}" fill="none" stroke="{KULRANG}" stroke-width="1.8" stroke-linecap="round"/>')
+        f'<path d="M{cx - x:.1f} {y} A{rx} {ry} 0 1 1 {cx + x:.1f} {y} Q{cx + 12} {cy + 18} {cx} {cy + 16} Q{cx - 12} {cy + 18} {cx - x:.1f} {y} Z" class="bs"/>'
+        f'<path d="M{cx + 3} {cy - 13} Q{cx - 3} {cy - 13} {cx - 2} {cy - 18} Q{cx} {cy - 22} {cx + 6} {cy - 19}" class="bsc" stroke-width="1.8"/><g transform="translate({cx} 0)">{bant(cy, ry)}</g>')
 
 
 def _dv_bola(s, x):

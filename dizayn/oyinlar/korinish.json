@@ -1,0 +1,75 @@
+{
+ "izoh": "python3 -m skriptlar.oyin_rasm yozadi, qoʻlda tahrirlanmaydi. Manba: dizayn/tokens.json, «qahramon»",
+ "soch": [
+  "turmak",
+  "uzun",
+  "romol"
+ ],
+ "jins": [
+  "ogil",
+  "qiz"
+ ],
+ "koylak": {
+  "nastarin": {
+   "--ol": "#A77BEA",
+   "--ol2": "#8357CC",
+   "--on1": "#F6EDFF",
+   "--on2": "#5E35A8",
+   "--onk": 0.62,
+   "--oh": "#F6EDFF"
+  },
+  "atlas": {
+   "--ol": "#F6B93B",
+   "--ol2": "#C9761F",
+   "--on1": "#D93A57",
+   "--on2": "#14796A",
+   "--onk": 0.95,
+   "--oh": "#FFF3DC"
+  },
+  "zumrad": {
+   "--ol": "#3F9E82",
+   "--ol2": "#28705A",
+   "--on1": "#E4F6EC",
+   "--on2": "#F8C758",
+   "--onk": 0.7,
+   "--oh": "#F6EDFF"
+  },
+  "anor": {
+   "--ol": "#D9566F",
+   "--ol2": "#A83650",
+   "--on1": "#FFE6E6",
+   "--on2": "#7C1F3A",
+   "--onk": 0.62,
+   "--oh": "#F6EDFF"
+  },
+  "moviy": {
+   "--ol": "#6C97E6",
+   "--ol2": "#4570C2",
+   "--on1": "#EEF4FF",
+   "--on2": "#26478C",
+   "--onk": 0.62,
+   "--oh": "#F6EDFF"
+  }
+ },
+ "kiyim": {
+  "marjon": {
+   "--bl": "#F2A48C",
+   "--bl2": "#DB7F68"
+  },
+  "sariq": {
+   "--bl": "#F8C758",
+   "--bl2": "#DDA030"
+  },
+  "yalpiz": {
+   "--bl": "#83CDB0",
+   "--bl2": "#55A587"
+  },
+  "osmon": {
+   "--bl": "#8FB8F2",
+   "--bl2": "#648FD0"
+  }
+ },
+ "tun": {
+  "--fo": 0.1
+ }
+}

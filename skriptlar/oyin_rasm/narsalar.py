@@ -6,7 +6,8 @@ qalinligi sahnadagi 2,5px chiziqqa moslab qayta hisoblanadi.
 import re
 
 from .asos import (O, ONA_LIBOSI, ANOR, AQL, ILDIZ, JAMIYAT, TANA, KONTUR, KUBIK, KULRANG, MUHIT, OQ, PUSHTI, QALB, QUYOSH, QUYOSH_OCH,
-                   SIYOH, TERI, YER, YURAKCHA, EGIZAK, UYCHA, TOPCHA, AQL_FON, kapsula, n)
+                   SIYOH, TERI, YER, YURAKCHA, UYCHA, TOPCHA, AQL_FON, kapsula, n)
+from .shakl import bolak, kaft, yol
 
 _KESH = {}
 
@@ -125,14 +126,13 @@ def tagliq(x, y, k=1.0, style='', burchak=0):
             f'<path d="M-12 -3 H-7 M7 -3 H12" stroke="{MUHIT}" stroke-width="3" stroke-linecap="round"/></g></g>')
 
 
-def bilak(x, y, burchak=0, k=1.0, style='', uzunlik=190, rang=ONA_LIBOSI):
+def bilak(x, y, burchak=0, k=1.0, style='', uzunlik=190):
     """Kadr chetidan kirib kelgan ona qoʻli (yaqindan olingan sahnalar uchun). (x, y) — kaft markazi.
-    burchak: 0 — qoʻl pastdan keladi; musbat — soat mili boʻyicha."""
-    sw = KONTUR / k
+    burchak: 0 — qoʻl pastdan keladi; musbat — soat mili boʻyicha. Yengi ona koʻylagi rangida (korinish.py)."""
     return (f'<g {style}><g transform="translate({n(float(x))} {n(float(y))}) rotate({burchak}) scale({k})">'
-            + kapsula(0, 12, 0, uzunlik, 13, rang, sw)
-            + f'<circle cx="0" cy="0" r="8.6" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>'
-            f'<rect x="-8" y="7" width="16" height="7" rx="2.8" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/></g></g>')
+            + yol(bolak(0, 14, uzunlik, 18, 26), ONA_LIBOSI, 0.95 / k)
+            + f'<g transform="rotate(180)">{kaft(0, 0, 9.6, 1, k)}</g>'
+            + '<path d="M-7 11.5Q0 9.5 7 11.5" class="ohc" stroke-width="3.200"/></g></g>')
 
 
 def soat(x, y, olcham=40, style=''):

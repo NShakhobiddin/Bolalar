@@ -55,20 +55,23 @@ export function OyinRejimi({ oyin, yopish }: { oyin: Mashgulot & { id: string };
         </>
       ),
     },
-    ...oyin.qadamlar.map((qadam, n) => ({
-      kalit: `qadam-${n}`,
-      sarlavha: t('oyin.qadam', { n: n + 1 }),
-      nom: t('oyin.qadam_jami', { n: n + 1, jami }),
-      ichi: (
-        <>
-          <div className="rejim-rasm">
-            <Doiralar />
-            <KattaRasm kalit={qadamKaliti(oyin.id, n) ?? (oyin.rasm ? `narsa:${oyin.rasm}` : undefined)} />
-          </div>
-          <p className="rejim-qadam">{qadam}</p>
-        </>
-      ),
-    })),
+    ...oyin.qadamlar.map((qadam, n) => {
+      const rasm = qadamKaliti(oyin.id, n) ?? (oyin.rasm ? `narsa:${oyin.rasm}` : undefined)
+      return {
+        kalit: `qadam-${n}`,
+        sarlavha: t('oyin.qadam', { n: n + 1 }),
+        nom: t('oyin.qadam_jami', { n: n + 1, jami }),
+        ichi: (
+          <>
+            <div className="rejim-rasm">
+              <Doiralar kalit={rasm} />
+              <KattaRasm kalit={rasm} />
+            </div>
+            <p className="rejim-qadam">{qadam}</p>
+          </>
+        ),
+      }
+    }),
   ]
   if (oyin.osonroq || oyin.qiyinroq) {
     sahifalar.push({

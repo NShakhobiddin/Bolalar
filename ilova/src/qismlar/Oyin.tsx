@@ -65,15 +65,13 @@ export function Oyin() {
   const vaqt = [t('bugun.izoh_daqiqa', { n: oyin.daqiqa }), ...(oyin.milliy ? [t('bat.milliy')] : [])].join(' · ')
   // Boshida oʻrtadagi qadam: oʻyinning eng koʻrinarli lahzasi.
   const tanlangan = qadam ?? Math.floor(oyin.qadamlar.length / 2)
+  const rasm = qadamKaliti(oyin.id, tanlangan) ?? (oyin.rasm ? `narsa:${oyin.rasm}` : undefined)
 
   return (
     <main className="bosh oyin">
       <section className="osmon osmon-past" aria-label={t(tartib === 0 ? 'oyin.bugungi' : 'oyin.boshqa')}>
-        <Doiralar />
-        <KattaRasm
-          key={`${oyin.id}.${tanlangan}`}
-          kalit={qadamKaliti(oyin.id, tanlangan) ?? (oyin.rasm ? `narsa:${oyin.rasm}` : undefined)}
-        />
+        <Doiralar kalit={rasm} />
+        <KattaRasm key={`${oyin.id}.${tanlangan}`} kalit={rasm} />
         <header className="osmon-tepa oyin-tepa">
           <h2 className="bolim-nomi">{t(tartib === 0 ? 'oyin.bugungi' : 'oyin.boshqa')}</h2>
           {navbat.length > 1 && (

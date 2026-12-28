@@ -1,17 +1,25 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { rasmniMosla } from '../qahramon'
 
 const TINCH = '(prefers-reduced-motion: reduce)'
+
+interface Props {
+  src: string
+  /** Qahramonlar koʻrinishi (qahramon.ts, korinishCss). Boʻsh: rasm oʻz holicha. */
+  korinish: string
+}
 
 /**
  * Harakatli SVG rasm (oʻyin qadami). Bezak uchun: maʼno jumlada beriladi.
  *
- * <img> ichidagi SVG brauzerda harakatni kamaytirish sozlamasiga boʻysunmaydi, shuning uchun
- * bu rejimda rasm matn sifatida olinadi, <style> (animatsiya) olib tashlanadi va kalit poza
- * qotgan holda koʻrsatiladi. Rasm faqat oʻz faylimiz: tashqi manba yoʻq.
+ * <img> ichidagi SVG sahifa uslubini ham, harakatni kamaytirish sozlamasini ham koʻrmaydi. Shuning
+ * uchun qahramonlar tanlangan, tungi yoki kam harakat rejimida rasm matn sifatida olinadi, koʻrinishi
+ * almashtiriladi, kerak boʻlsa harakati olib tashlanadi. Rasm faqat oʻz faylimiz: tashqi manba yoʻq.
  */
-export function HarakatliRasm({ src }: { src: string }) {
+export function HarakatliRasm({ src, korinish }: Props) {
   const [tinch, setTinch] = useState(() => window.matchMedia(TINCH).matches)
-  const [qotgan, setQotgan] = useState<{ src: string; url: string }>()
+  const [olingan, setOlingan] = useState<{ src: string; matn: string | null }>()
+  const ozgaradi = tinch || korinish !== ''
 
   useEffect(() => {
     const mq = window.matchMedia(TINCH)
@@ -21,29 +29,32 @@ export function HarakatliRasm({ src }: { src: string }) {
   }, [])
 
   useEffect(() => {
-    if (!tinch) return
+    if (!ozgaradi) return
     let bekor = false
     fetch(src)
       .then((j) => (j.ok ? j.text() : Promise.reject(new Error(String(j.status)))))
-      .then((matn) => {
-        if (bekor) return
-        const ich = matn.replace(/<style>[\s\S]*?<\/style>/, '')
-        setQotgan({ src, url: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(ich)}` })
-      })
-      .catch(() => {
-        // Olinmasa harakatli rasm qoladi: maʼno baribir jumlada.
-      })
+      .then(
+        (matn) => !bekor && setOlingan({ src, matn }),
+        // Olinmasa rasm oʻz holicha chiqadi: maʼno baribir jumlada.
+        () => !bekor && setOlingan({ src, matn: null }),
+      )
     return () => {
       bekor = true
     }
-  }, [src, tinch])
+  }, [src, ozgaradi])
 
-  // Qotgan nusxa tayyor boʻlguncha hech narsa chizilmaydi: harakat bir lahza ham boshlanmasin.
-  if (tinch && qotgan?.src !== src) return <div className="rasm harakatli-rasm" aria-hidden="true" />
+  const matn = ozgaradi && olingan?.src === src ? olingan.matn : null
+  const mosi = useMemo(
+    () => (matn === null ? src : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(rasmniMosla(matn, korinish, tinch))}`),
+    [src, matn, korinish, tinch],
+  )
+
+  // Matn kelguncha hech narsa chizilmaydi: boshqa qahramon yoki harakat bir lahza ham koʻrinmasin.
+  if (ozgaradi && olingan?.src !== src) return <div className="rasm harakatli-rasm" aria-hidden="true" />
   return (
     <img
       className="rasm harakatli-rasm"
-      src={tinch && qotgan ? qotgan.url : src}
+      src={mosi}
       alt=""
       aria-hidden="true"
       draggable={false}

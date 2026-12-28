@@ -11,6 +11,7 @@ import sys
 import math
 from pathlib import Path
 
+
 ILDIZ = Path(__file__).resolve().parents[2]
 _T = json.loads((ILDIZ / 'dizayn' / 'tokens.json').read_text(encoding='utf-8'))
 
@@ -33,6 +34,9 @@ TANA_FON, AQL_FON, QALB_FON, JAMIYAT_FON, MUHIT_FON = (_R[k]['fon'] for k in ('t
 TOPCHA, KUBIK, YURAKCHA, EGIZAK, UYCHA = (_R[k]['qahramon'] for k in ('tana', 'aql', 'qalb', 'jamiyat', 'muhit'))
 
 ENI, BOYI, YER = 330, 290, 262
+FON_TURI = None
+# Birinchi kadr siklning shu foizidan boshlanadi (__main__ sahnaga qarab oʻzgartiradi)
+BOSHI = 3
 KONTUR = 2.5
 UCHQUN = 'M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z'
 
@@ -55,6 +59,7 @@ class Sahna:
 
     def __init__(self, davom=3.6):
         self.davom = davom
+        self._urug = 0          # tasodifga oʻxshash, lekin har yasashda bir xil siljish
         self._kadrlar = {}
         self._nomlar = {}
         self._id = 0
@@ -63,7 +68,7 @@ class Sahna:
         self._id += 1
         return f'{old}{self._id}'
 
-    def harakat(self, asos, kadrlar=None, origin='center', ease='ease-in-out', davom=None, kech=0, nuqta=None):
+    def harakat(self, asos, kadrlar=None, origin='center', ease='ease-in-out', davom=None, kech=0, nuqta=None, erkin=False):
         """asos: kalit poza (CSS deklaratsiya). kadrlar: {foiz: CSS deklaratsiya}.
         nuqta=(x, y): aylanish markazi elementning oʻz koordinatalarida (boʻgʻin uchun)."""
         if nuqta:
@@ -76,7 +81,9 @@ class Sahna:
             if nom is None:
                 nom = self._nomlar[matn] = f'h{len(self._nomlar) + 1}'
                 self._kadrlar[nom] = matn
-            st += f';animation:{nom} {n(float(davom or self.davom))}s {ease} {n(float(kech))}s infinite'
+            # Sikl boshida qahramonlar endi paydo boʻladi: harakat boʻsh kadrdan boshlanmasin
+            siljish = 0 if erkin else BOSHI * self.davom / 100
+            st += f';animation:{nom} {n(float(davom or self.davom))}s {ease} {n(round(float(kech - siljish), 2))}s infinite'
         return f'style="{st}"'
 
     # --- tez-tez uchraydigan harakatlar ---
@@ -94,6 +101,37 @@ class Sahna:
         for a, b in oraliq:
             k[a], k[a + 0.01], k[b], k[b + 0.01] = O(1), O(0), O(0), O(1)
         return self.harakat(O(0 if kalit else 1), k, ease='step-end')
+
+    def almash(self, oraliq, korin, kalit, qis=0.2, ms=110):
+        """Yuz qatlami birdan emas, ~0,1 soniyada almashadi: eskisi qisilib yoʻqoladi, yangisi ochilib chiqadi.
+        oraliq ichida `korin` boʻlsa koʻrinadi, boʻlmasa yashirinadi."""
+        e = ms / 10 / self.davom
+        bor, yoq = 'opacity:1;transform:none', f'opacity:0;transform:scaleY({qis})'
+        ich, tash = (bor, yoq) if korin else (yoq, bor)
+        jam = []
+        for a, b in sorted(oraliq):
+            if jam and a - jam[-1][1] < e * 1.05:
+                jam[-1][1] = max(b, jam[-1][1])
+            else:
+                jam.append([a, b])
+        k = {}
+        for a, b in jam:
+            d = min(e, (b - a) / 2.2)
+            if a > d / 2:
+                k[round(a - d / 2, 2)], k[round(a + d / 2, 2)] = tash, ich
+            if b < 100 - d / 2:
+                k[round(b - d / 2, 2)], k[round(b + d / 2, 2)] = ich, tash
+        bosh = ich if jam and jam[0][0] <= e / 2 else tash
+        oxir = ich if jam and jam[-1][1] >= 100 - e / 2 else tash
+        k.setdefault(0, bosh)
+        k.setdefault(100, oxir)
+        return self.harakat(bor if kalit else yoq, k, ease='linear')
+
+    def tirik(self, kadr, davom, nuqta=None, origin='center', kech=None):
+        """Asosiy sikldan mustaqil sokin harakat (nafas, soch, koʻz qisish): qahramon qotib turmaydi."""
+        self._urug += 1
+        kech = -((self._urug * 0.618) % 1) * davom if kech is None else kech
+        return self.harakat(T('none'), kadr, davom=davom, nuqta=nuqta, origin=origin, kech=round(kech, 2), erkin=True)
 
     def mayin(self, *oraliq, kalit=True, otish=5):
         """Oraliqlarda asta paydo boʻlib, asta yoʻqoladi."""
@@ -158,11 +196,15 @@ class Sahna:
         return self.harakat(f(kalit), kadr, origin='0 0', ease='linear')
 
     def svg(self, *qismlar):
-        kf = ''.join(f'@keyframes {k}{{{v}}}' for k, v in self._kadrlar.items())
-        css = kf + '@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
+        from .fon import fon_tanla
+        from .korinish import uslub
         ich = ''.join(qismlar)
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ENI} {BOYI}">'
-                f'<style>{css}</style>{ich}</svg>\n')
+        ich = fon_tanla(ich) + ich
+        kf = ''.join(f'@keyframes {k}{{{v}}}' for k, v in self._kadrlar.items())
+        korinish, defs = uslub(ich)
+        # class="h": harakat. Kam harakat rejimida ilova faqat shu uslubni olib tashlaydi (HarakatliRasm.tsx).
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ENI} {BOYI}">{korinish}'
+                f'<style class="h">{kf}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{defs}{ich}</svg>\n')
 
 
 # ---------------- Boʻgʻinlar: ikki boʻlakli qoʻl va oyoq ----------------
@@ -205,6 +247,7 @@ def uch(S, L1, L2, a1, a2):
 
 
 def silliq(t):
+    t = 1 - (1 - t) ** 1.28
     return t * t * (3 - 2 * t)
 
 
@@ -225,7 +268,7 @@ def _yoy(kadrlar):
     return yangi
 
 
-def boglam_style(sahna, S, L1, kalit, kadrlar=None, ease='linear'):
+def boglam_style(sahna, S, L1, kalit, kadrlar=None, ease='linear', L2=0):
     """(yelka_style, tirsak_style): kalit va kadrlar (yelka, tirsak) burchaklarida."""
     k1 = k2 = None
     if kadrlar:
@@ -235,8 +278,28 @@ def boglam_style(sahna, S, L1, kalit, kadrlar=None, ease='linear'):
         # bir xil qiymatli ketma-ket kadrlar animatsiyasiz qoladi
         if len(set(k1.values())) == 1 and len(set(k2.values())) == 1:
             k1 = k2 = None
+    k3 = _bilak(sahna, kadrlar) if k1 and L2 else None
     return (sahna.harakat(T(f'rotate({kalit[0]:.1f}deg)'), k1, nuqta=S, ease=ease),
-            sahna.harakat(T(f'rotate({kalit[1]:.1f}deg)'), k2, nuqta=(S[0], S[1] + L1), ease=ease))
+            sahna.harakat(T(f'rotate({kalit[1]:.1f}deg)'), k2, nuqta=(S[0], S[1] + L1), ease=ease),
+            sahna.harakat(T('none'), k3, nuqta=(S[0], S[1] + L1 + L2 - 7), ease=ease) if k3 else '')
+
+
+def _bilak(sahna, kadrlar, kuch=0.055, chek=20):
+    """Kaft bilakdan bir oz kechikadi: harakat boshida orqada qoladi, toʻxtaganda yumshoq yetib oladi."""
+    tartib = sorted(kadrlar)
+    tez = {tartib[0]: 0}
+    for a, b in zip(tartib, tartib[1:]):
+        ms = (b - a) * sahna.davom / 100
+        w = ((kadrlar[b][0] + kadrlar[b][1]) - (kadrlar[a][0] + kadrlar[a][1])) / max(ms, 0.02)
+        tez[b] = max(-chek, min(chek, -w * kuch))
+    k, old = {}, 0
+    for p in tartib:
+        old = old * 0.45 + tez[p] * 0.55
+        k[p] = round(old, 1)
+    k[tartib[0]] = k[tartib[-1]] = 0
+    if max(abs(v) for v in k.values()) < 1.5:
+        return None
+    return {p: T(f'rotate({v:g}deg)') for p, v in k.items()}
 
 
 def kaft_yoli(sahna, S, L1, L2, kalit, nuqtalar, tomon='tashqi', boluv=6):
@@ -263,7 +326,7 @@ def kaft_yoli(sahna, S, L1, L2, kalit, nuqtalar, tomon='tashqi', boluv=6):
             Hn = A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k
             kadr[round(a + (b - a) * t, 2)] = ik_tanla(S, Hn, L1, L2, tomon)
     kadr[tartib[-1]] = ik_tanla(S, nuqtalar[tartib[-1]], L1, L2, tomon)
-    return boglam_style(sahna, S, L1, ik_tanla(S, kalit, L1, L2, tomon), kadr)
+    return boglam_style(sahna, S, L1, ik_tanla(S, kalit, L1, L2, tomon), kadr, L2=L2)
 
 
 # ---------------- Oddiy shakllar ----------------
@@ -287,9 +350,9 @@ def uchqun(x, y, k=1.0, style=''):
 def ovoz(x, y, yon=1, style='', k=1.0, burchak=0):
     """Ovoz chiziqlari (matnsiz gap): uchta yoy. yon: +1 oʻngga, -1 chapga."""
     d = ''.join(
-        f'<path d="M{yon * r * 0.2:.1f} {-r} Q{yon * r * 1.1:.1f} 0 {yon * r * 0.2:.1f} {r}" '
-        f'fill="none" stroke="{BELGI}" stroke-width="{2.4 / k:.2f}" stroke-linecap="round"/>'
-        for r in (5, 9.5, 14))
+        f'<path d="M{yon * r * 0.8:.1f} {-r * 0.6:.1f}A{r} {r} 0 0 {1 if yon > 0 else 0} {yon * r * 0.8:.1f} {r * 0.6:.1f}" '
+        f'fill="none" stroke="{BELGI}" stroke-width="{2.4 / k:.2f}" stroke-linecap="round" opacity="{op}"/>'
+        for r, op in ((5, 1), (11, 0.75), (17, 0.5)))
     return f'<g transform="translate({n(float(x))} {n(float(y))}) rotate({burchak}) scale({k})"><g {style}>{d}</g></g>'
 
 

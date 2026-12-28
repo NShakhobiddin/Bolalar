@@ -1,3 +1,5 @@
+import { useContext } from 'react'
+import { KorinishKonteksti } from '../qahramon'
 import { kattaRasm } from '../rasmlar'
 import { HarakatliRasm } from './HarakatliRasm'
 import { Rasm } from './Rasm'
@@ -5,15 +7,17 @@ import { Rasm } from './Rasm'
 /** Nastarin osmon ustidagi katta rasm: oʻyin qadami, quchoq yoki polapon narsa bilan. Bezak: maʼno jumlada. */
 export function KattaRasm({ kalit }: { kalit: string | undefined }) {
   const r = kattaRasm(kalit)
+  const korinish = useContext(KorinishKonteksti)
   return (
     <div className={r.tur === 'bosh' ? `katta-rasm katta-${r.nom}` : `katta-rasm katta-${r.tur}`}>
-      {r.tur === 'sahna' ? <Rasm sahna={r.sahna} /> : <HarakatliRasm src={r.src} />}
+      {r.tur === 'sahna' ? <Rasm sahna={r.sahna} /> : <HarakatliRasm src={r.src} korinish={r.tur === 'qadam' ? korinish : ''} />}
     </div>
   )
 }
 
-/** Rasm ortidagi ikki och doira. */
-export function Doiralar() {
+/** Rasm ortidagi ikki och doira. Oʻyin qadami rasmining oʻz foni bor (xona yoki hovli): unga kalit berilsa, doira chizilmaydi. */
+export function Doiralar({ kalit }: { kalit?: string }) {
+  if (kalit && kattaRasm(kalit).tur === 'qadam') return null
   return (
     <svg className="doiralar" viewBox="0 0 472 472" aria-hidden="true" focusable="false">
       <circle cx="236" cy="236" r="236" />

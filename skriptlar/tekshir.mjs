@@ -15,7 +15,7 @@
 // - «Bugun»: har koʻnikma va afsonaga katta rasm, har koʻnikmaga yoʻnalish, har yoshga bosqich nomi;
 // - har til uchun paketlar yigʻiladi.
 
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { bazaniOqi, ILDIZ, json, kartaId, KONTENT, natijaManbalari, RANGLAR, SOHALAR } from './baza.mjs'
 import { raqamlar, sozlarSoni, yozuvXatolari } from './yozuv.mjs'
@@ -99,6 +99,25 @@ export function kontentniTekshir() {
       for (const nom of qadamlar ?? []) {
         if (nom && !existsSync(path.join(rasmPapka, `${nom}.svg`))) xatolar.push(`oyinlar/royxat.json: ${nom}.svg yoʻq`)
       }
+    }
+    // Qahramonlar koʻrinishi: ilova har rasmdagi `/*k*/…/**/` boʻlagini almashtiradi (ilova/src/qahramon.ts)
+    const korinish = existsSync(path.join(rasmPapka, 'korinish.json')) ? json(path.join(rasmPapka, 'korinish.json')) : null
+    if (!korinish) xatolar.push('oyinlar/korinish.json: fayl yoʻq')
+    for (const nom of Object.values(rasmlar).flat().filter(Boolean)) {
+      const fayl = path.join(rasmPapka, `${nom}.svg`)
+      if (!existsSync(fayl)) continue
+      const svg = readFileSync(fayl, 'utf8')
+      if (svg.split('/*k*/').length !== 2 || !/\/\*k\*\/[^<]*?\/\*\*\//.test(svg)) xatolar.push(`oyinlar/${nom}.svg: koʻrinish belgisi yoʻq`)
+      if (svg.split('<style class="h">@keyframes').length !== 2) xatolar.push(`oyinlar/${nom}.svg: harakat uslubi alohida emas`)
+    }
+    for (const til of korinish ? TILLAR : []) {
+      const matnlar = existsSync(path.join(KONTENT, til, 'interfeys.json')) ? json(path.join(KONTENT, til, 'interfeys.json')) : {}
+      const kalitlar = [
+        ...korinish.soch.map((x) => `soch_${x}`),
+        ...Object.keys(korinish.koylak).map((x) => `koylak_${x}`),
+        ...Object.keys(korinish.kiyim).map((x) => `kiyim_${x}`),
+      ]
+      for (const k of kalitlar) if (!matnlar[`qahramon.${k}`]) xatolar.push(`[${til}] interfeys.json: «qahramon.${k}» yoʻq`)
     }
     const rasmsiz = [...royxat].filter((id) => !rasmlar[id]).length
     if (rasmsiz) ogohlar.push(`oyinlar: ${rasmsiz} ta oʻyinning qadam rasmi hali yoʻq`)

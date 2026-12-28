@@ -20,7 +20,7 @@ export interface IlovaHolati {
   ismYosh: string
   /** Navbatdagi oy yoki tugʻilgan kun. */
   marra: Marra
-  /** Profildagi jins: faqat oʻlchamlar jadvali uchun. */
+  /** Profildagi jins: oʻlchamlar jadvali va oʻyin rasmlaridagi bola uchun. */
   jinsniYoz(jins: Jins): void
   xabarBer(matn: string): void
   /** Qaytarib boʻlmaydigan amal oldidan soʻrov; `ha` — tasdiqlash tugmasidagi yozuv. */

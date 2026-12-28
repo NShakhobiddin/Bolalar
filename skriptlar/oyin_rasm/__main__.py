@@ -4,18 +4,55 @@
     python3 -m skriptlar.oyin_rasm j_kuku     faqat shu oʻyin(lar)
 """
 import importlib
+import inspect
 import json
 import pkgutil
+import re
 import sys
 
-from . import oyinlar
+from . import asos, oyinlar
 from .asos import ILDIZ
+from .korinish import ilova_uchun
 from .royxat import QADAMLAR, SAHNALAR
 from .uslub import yumshat
 
 for m in pkgutil.iter_modules(oyinlar.__path__):
     importlib.import_module(f'{oyinlar.__name__}.{m.name}')
 
+# Fonni kod oʻzi aniqlay olmaydigan sahnalar
+FON = {
+    'hovli': 'a_sayr-1 a_sayr-2 a_sayr-3 a_sakrab_sanash-1 a_sakrab_sanash-3 t_quvlash-3 t_velosiped-3 t_tirmashish-3 j_maktab_oyini-3 t_soya-1 t_soya-3',
+    'tepa': 't_soya-2',
+    # Kechki sahna yoki devorda soat, rasm, tokcha bor: quyoshli deraza ortiqcha
+    'derazasiz': 'q_qahramon-1 q_qahramon-2 q_qahramon-3 q_qayta_hikoya-1 q_qayta_hikoya-2 q_qayta_hikoya-3 q_xato_dost-1 q_xato_dost-2 q_xato_dost-3 '
+                 'a_sevimli-1 a_sevimli-2 a_sevimli-3 a_korqil-3 a_oilakitob-3 a_juftini_top-3 a_son_yoli-4 a_bogin-2 a_harf_tovush-2 a_tajriba-2 a_tajriba-3 '
+                 'a_vaqt-1 j_oshxona-3 q_yuzcha-3 q_maxsus_vaqt-1 q_maxsus_vaqt-4 t_kokrak-3 t_qorin0-3 t_qorin2-2 t_chiz-1 t_chiz-2 t_chiz-3 t_bogbon-3',
+}
+FON = {nom: tur for tur, nomlar in FON.items() for nom in nomlar.split()}
+
+# Sekin boshlanadigan sahnalar: birinchi kadr boʻsh qolmasin (siklning foizi)
+BOSHI = {'t_quvlash-1': 5, 't_quvlash-2': 5, 't_velosiped-2': 5, 't_itar-3': 6, 'a_juftini_top-3': 14, 'j_oila_kengash-1': 62}
+
+
+def fon_turi(nom, f):
+    """Sahna qayerda: `tepa` — yaqindan, tepadan koʻrinish; `hovli`; `derazasiz` — sahnaning oʻz derazasi bor; `uy`."""
+    if nom in FON:
+        return FON[nom]
+    kod = inspect.getsource(f)
+    bor = lambda *x: any(v in kod for v in x)
+    if bor('yaqin('):
+        return 'tepa'
+    if bor('deraza(', '_deraza'):
+        return 'derazasiz'
+    return 'hovli' if bor('_hovli', '_ot(', 'maysa', 'daraxt(', '_bogʻ', '_sv_maydon', '_kt_fon') else 'uy'
+
+
+def qisqart(svg):
+    """Ortiqcha nollar: 12.500 -> 12.5."""
+    return re.sub(r'(\d)\.(\d*?)0+(?![\d])', lambda m: m[1] + ('.' + m[2] if m[2] else ''), svg)
+
+
+assert set(FON) | set(BOSHI) <= set(SAHNALAR), 'FON yoki BOSHI da yoʻq sahna'
 PAPKA = ILDIZ / 'dizayn' / 'oyinlar'
 PAPKA.mkdir(exist_ok=True)
 faqat = sys.argv[1:]
@@ -23,7 +60,8 @@ soni = 0
 for nom, f in SAHNALAR.items():
     if faqat and nom.rsplit('-', 1)[0] not in faqat:
         continue
-    (PAPKA / f'{nom}.svg').write_text(yumshat(f()), encoding='utf-8')
+    asos.FON_TURI, asos.BOSHI = fon_turi(nom, f), BOSHI.get(nom, 3)
+    (PAPKA / f'{nom}.svg').write_text(qisqart(yumshat(f())), encoding='utf-8')
     soni += 1
 
 if not faqat:
@@ -35,4 +73,5 @@ if not faqat:
 
 royxat = {oyin: [q.get(i) for i in range(1, max(q) + 1)] for oyin, q in sorted(QADAMLAR.items())}
 (PAPKA / 'royxat.json').write_text(json.dumps(royxat, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+(PAPKA / 'korinish.json').write_text(json.dumps(ilova_uchun(), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 print(f'{soni} ta rasm, {len(royxat)} ta oʻyin, {sum(len(v) for v in royxat.values())} qadam')

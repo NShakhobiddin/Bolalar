@@ -39,22 +39,17 @@ export function narsaRasmi(kalit: string | undefined): string | undefined {
 }
 
 // Oʻyin qadamlarining harakatli rasmlari: dizayn/oyinlar/<oʻyin>-<qadam>.svg.
-// `python3 -m skriptlar.oyin_rasm` yasaydi; royxat.json qaysi qadamga qaysi fayl tushishini aytadi.
+// `python3 -m skriptlar.oyin_rasm` yasaydi; toʻliqligini skriptlar/tekshir.mjs royxat.json boʻyicha tekshiradi.
 const oyinFayllari = import.meta.glob('../../dizayn/oyinlar/*.svg', {
   eager: true,
   query: '?url',
   import: 'default',
 }) as Record<string, string>
 
-const oyinRoyxati = import.meta.glob('../../dizayn/oyinlar/royxat.json', { eager: true, import: 'default' }) as Record<
-  string,
-  Record<string, (string | null)[]>
->
-const ROYXAT = Object.values(oyinRoyxati)[0] ?? {}
-
 /** Oʻyin qadamining rasm kaliti (n — 0 dan): «a_burun-2». Qadam rasmi yoʻq kundalik ishda undefined. */
 export function qadamKaliti(oyin: string, n: number): string | undefined {
-  return ROYXAT[oyin]?.[n] ?? undefined
+  const nom = `${oyin}-${n + 1}`
+  return `../../dizayn/oyinlar/${nom}.svg` in oyinFayllari ? nom : undefined
 }
 
 export type KattaRasmTuri = { tur: 'bosh' | 'qadam'; nom: string; src: string } | { tur: 'sahna'; sahna: Sahna }

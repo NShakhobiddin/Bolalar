@@ -1,6 +1,6 @@
 # Maxfiylik siyosati (qoralama)
 
-> **Qoralama.** Yurist hali koʻrmagan. Matn ilovaning hozirgi kodiga qarab yozilgan (2026-12-10, jins qatori 2026-12-22):
+> **Qoralama.** Yurist hali koʻrmagan. Matn ilovaning hozirgi kodiga qarab yozilgan (2026-12-10, jins qatori 2026-12-22, qahramonlar koʻrinishi 2026-12-28):
 > `ilova/src/saqlash.ts`, `ilova/tgcloud/`. Kod oʻzgarsa, bu matn ham yangilanadi.
 > Pastda: yurist uchun savollar. Ilovaga va BotFather ga faqat yurist koʻrgandan keyin qoʻyiladi.
 
@@ -21,9 +21,9 @@ Biz imkon qadar kam maʼlumot olamiz va bola haqidagi maʼlumotni oʻz serverimi
 | Maʼlumot | Qayerda | Kim koʻradi |
 |---|---|---|
 | Bola ismi (ixtiyoriy), tugʻilgan sanasi | Telegram CloudStorage — Telegram serverlarida, sizning Telegram hisobingizga bogʻlangan; nusxasi telefoningiz xotirasida | Faqat ilova, sizning telefoningizda. Bizning serverimizga yuborilmaydi |
-| Bola qizmi yoki oʻgʻilmi (ixtiyoriy, faqat «Oʻlchamlar» jadvali uchun) | Xuddi shunday | Xuddi shunday |
+| Bola qizmi yoki oʻgʻilmi (ixtiyoriy, «Oʻlchamlar» jadvali va oʻyin rasmlaridagi bola koʻrinishi uchun) | Xuddi shunday | Xuddi shunday |
 | «Oʻsish» javoblari («Ha / Hali yoʻq»), tekshirilgan sana | Xuddi shunday | Xuddi shunday |
-| Ilova tili, ogohlantirish koʻrilganmi | Xuddi shunday | Xuddi shunday |
+| Ilova tili, ogohlantirish koʻrilganmi, oʻyin rasmlaridagi qahramonlar koʻrinishi | Xuddi shunday | Xuddi shunday |
 
 Ilova Telegramdan tashqarida (brauzerda, sayt orqali) ochilsa, bu maʼlumot faqat shu qurilma brauzerida saqlanadi.
 
@@ -94,9 +94,9 @@ Polaponim — приложение и бот в Telegram с ежедневным
 | Данные | Где | Кто видит |
 |---|---|---|
 | Имя ребёнка (необязательно), дата рождения | Telegram CloudStorage — на серверах Telegram, привязано к вашему аккаунту; копия в памяти телефона | Только приложение на вашем телефоне. На наш сервер не отправляется |
-| Девочка или мальчик (необязательно, только для таблицы «Вес и рост») | Там же | Так же |
+| Девочка или мальчик (необязательно, для таблицы «Вес и рост» и вида ребёнка на картинках игр) | Там же | Так же |
 | Ответы в разделе «Рост» («Да / Пока нет»), дата проверки | Там же | Так же |
-| Язык приложения, просмотрено ли предупреждение | Там же | Так же |
+| Язык приложения, просмотрено ли предупреждение, вид героев на картинках игр | Там же | Так же |
 
 Если приложение открыто вне Telegram (в браузере, через сайт), эти данные хранятся только в браузере этого устройства.
 

@@ -1,6 +1,6 @@
 """Koʻp takrorlanadigan joylashuvlar: ona chaqaloqni quchoqlagan, polda yotgan chaqaloq yonida,
 yaqindan (tepadan) koʻrinish. Har biri qahramonlarni qaytaradi; sahna harakatni oʻzi qoʻshadi."""
-from .asos import KONTUR, QALB, SIYOH, YER, soya
+from .asos import QALB, YER, soya
 from .narsalar import gilam
 from .odamlar import Chaqaloq, Ona, Yorgak
 
@@ -206,14 +206,8 @@ def qolda_tik(s, x, k=0.95, bk=0.68, y=YER):
 
 
 def qolda_tik_chiz(ona, bola, qolsiz=(), ustida=''):
-    from .asos import MUHIT, OQ, TERI
-    sw = KONTUR / ona.sk
-    bilak_old = (kapsula_(-38, -45, -9, -40, 12.5, ona.libos, sw)
-                 + f'<rect x="-15" y="-47" width="6.5" height="15" rx="2.6" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw:.2f}" transform="rotate(10 -11.75 -39.5)"/>'
-                 + f'<circle cx="-3" cy="-39" r="8" fill="{TERI}" stroke="{SIYOH}" stroke-width="{sw:.2f}"/>')
+    from .shakl import bolak, kaft, yol
+    # Bola ostidagi bilak: yengi koʻylak rangida, kaft oldinda
+    bilak_old = (f'<g transform="translate(-38 -45) rotate(-80)">{yol(bolak(0, 0, 25, 13, 11.5), ona.libos, 0.95 / ona.sk)}'
+                 f'{kaft(0, 35, 8, 1, ona.sk)}<path d="M-5.2 25Q0 26.6 5.2 25" class="ohc" stroke-width="2.600"/></g>')
     return soya(ona.x, 40 * ona.k) + ona.chiz(quchoq=bola.chiz() + bilak_old, orqa_qol=('ch',), qolsiz=qolsiz) + ustida
-
-
-def kapsula_(*a, **kw):
-    from .asos import kapsula
-    return kapsula(*a, **kw)

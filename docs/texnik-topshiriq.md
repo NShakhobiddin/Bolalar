@@ -63,8 +63,9 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 - **F1.** Til: birinchi ochilishda soʻraladi («Tilni tanlang / Выберите язык», ikki teng tugma; egasi, 2026-12-10). Sabab: oʻzbekzabon ona Telegramni ruscha yoki inglizcha ishlatishi mumkin. Tanlovgacha va eski profillarda: Telegram tili `ru` boʻlsa rus, aks holda oʻzbek. Profilda almashtiriladi. Bot ham Telegram tilidan boshlaydi, `/til` bilan almashtiriladi.
 - **F2.** Ogohlantirish ekrani, bir marta, «Tushundim» tugmasi bilan: ilova shifokor oʻrnini bosmaydi; matnlar mutaxassis tekshiruvida; tashvish boʻlsa shifokorga murojaat qiling. Matni yuridik koʻrikdan oʻtadi (12-boʻlim).
 - **F3.** Bola: ism (ixtiyoriy, 30 belgigacha) va tugʻilgan sana. Sana kelajakda boʻlmaydi; bola 6 yoshga toʻlmagan boʻladi (71 oygacha; egasi, 2026-12-24). Ilovada oʻsib 6 yoshdan oshgan bola chiqarib yuborilmaydi: unga 72–96 oylik kontent chiqadi, sanasi oʻzgarmasa ismini tuzatish mumkin. Sana uch gʻildirakda (kun, oy, yil) barmoq bilan aylantirib tanlanadi; yangi bola uchun bugundan boshlanadi, ostida yosh yoki xato darhol chiqadi (egasi, 2026-12-10). Gʻildirak ochiq turganda Telegramning pastga surib yopishi oʻchiriladi (`disableVerticalSwipes`, Bot API 7.7+).
-- **F4.** Profil oynasi «Bugun» va «Oʻsish» tepasidagi yorliqdan ochiladi, qoʻngʻiroqcha toʻgʻridan-toʻgʻri eslatmaga olib boradi (menyu bandlari oʻzgarmaydi). Ichida: ism, sana, til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
+- **F4.** Profil oynasi «Bugun» va «Oʻsish» tepasidagi yorliqdan ochiladi, qoʻngʻiroqcha toʻgʻridan-toʻgʻri eslatmaga olib boradi (menyu bandlari oʻzgarmaydi). Ichida: ism, sana, «Qahramonlar» (F6), til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
 - **F5.** «Maʼlumotlarimni oʻchirish»: profil va javoblar oʻchadi, chat bot roʻyxatidan chiqariladi.
+- **F6. Qahramonlar** (egasi, 2026-12-28). Oʻyin rasmlaridagi ona va bola koʻrinishi: ona sochi (turmak, uzun, roʻmol), koʻylagi (5 xil), bola (oʻgʻil yoki qiz: profildagi `jins`), kiyimi (4 rang). Tepada jonli namuna, tanlov darhol saqlanadi va barcha 532 rasmga tegishli. Hammasi boshidan ochiq. Roʻyxat va ranglar: `dizayn/oyinlar/korinish.json` (generatordan).
 
 ### 5.2 Yosh hisoblash
 
@@ -259,7 +260,7 @@ Ona (Telegram)
 | Maʼlumot | Qayerda | Izoh |
 |---|---|---|
 | Bola ismi, tugʻilgan sana, jinsi (ixtiyoriy) | Telegram CloudStorage | Bizning bazaga bormaydi |
-| «Oʻsish» javoblari, til, ogohlantirish koʻrilgani | Telegram CloudStorage | |
+| «Oʻsish» javoblari, til, ogohlantirish koʻrilgani, qahramonlar koʻrinishi | Telegram CloudStorage | |
 | tg_id, til, eslatma holati, qoʻshilgan sana | Serverless bazasi, `obunachilar` jadvali | Faqat eslatma uchun |
 | Admin chat id, kunlik hisoblagichlar | Serverless `kv` | |
 | Xato xabarlari | Egasining admin chatida | Bazada saqlanmaydi |
@@ -337,7 +338,7 @@ Batafsil: `ilova/README.md`, «Joylash».
 
 ## 8. Nofunksional talablar
 
-- **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir 97 KB). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari.
+- **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir 117 KB). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari.
 - **N2. Qurilmalar.** Telegram iOS va Android asosiy, Telegram Desktop qoʻshimcha. Ekran kengligi 360–480px.
 - **N3. Qulaylik.** Bosish maydoni kamida 44px. Matn kontrasti kamida 4,5:1. Svetofor shakl va soʻz bilan. Ekran oʻquvchi uchun yorliqlar. «Harakatni kamaytirish» sozlamasi hurmat qilinadi.
 - **N4. Dizayn.** Faqat `dizayn/tokens.*` ishlatiladi, `docs/dizayn.md` qoidalari amal qiladi. Chizilmagan ekran avval maket qilinadi va egasi tasdiqlaydi: kirish, profil, «Batafsil», javob kartasi holatlari, «Oʻsish» natijasi, boʻsh va xato holatlari, tungi rejim.
