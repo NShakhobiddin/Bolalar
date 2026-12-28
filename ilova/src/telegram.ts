@@ -111,6 +111,22 @@ export const telegram = {
     return () => sorov.removeEventListener('change', ishlovchi)
   },
 
+  /**
+   * Ona ilovaga qaytganda: Telegram uni yopmay yigʻib qoʻyadi (`activated`, Bot API 8.0),
+   * telefon ekrani oʻchib yonganda esa sahifa qayta koʻrinadi.
+   */
+  qaytganda(ishlovchi: () => void): () => void {
+    const korindi = () => document.visibilityState === 'visible' && ishlovchi()
+    document.addEventListener('visibilitychange', korindi)
+    window.addEventListener('pageshow', korindi)
+    if (ichida) tg!.onEvent('activated', ishlovchi)
+    return () => {
+      document.removeEventListener('visibilitychange', korindi)
+      window.removeEventListener('pageshow', korindi)
+      if (ichida) tg!.offEvent('activated', ishlovchi)
+    }
+  },
+
   /** Telegram sarlavhasi va pastki paneli ekran foniga mos boʻlsin. */
   fonRangi(rang: string): void {
     if (!kamida('6.1') || !/^#[0-9a-f]{6}$/i.test(rang)) return

@@ -28,6 +28,7 @@ import { bugunToshkent, ENG_KATTA_OY, olchamHaftasi, sanaMatni } from '../yosh'
 import { Bolak, KonikmaBatafsil } from './Batafsil'
 import { ChapStrelka, OdamBelgisi } from './Belgilar'
 import { KattaHolat } from './Holat'
+import { IsmYosh } from './IsmYosh'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
 import { KattaRasm } from './KattaRasm'
 import { Olchamlar } from './Olchamlar'
@@ -38,7 +39,7 @@ import { Olchamlar } from './Olchamlar'
  */
 export function Osish() {
   const { til, t } = useTil()
-  const { nuqta, oylar, kun, ismYosh, profilniOch } = useIlova()
+  const { nuqta, oylar, kun, profilniOch } = useIlova()
   const [korilayotgan, setKorilayotgan] = useState(nuqta)
   const { qiymat, xato, qayta } = useYuklash(
     () => Promise.all([yoshPaketiniYukla(til, korilayotgan), olchamPaketiniYukla(til)]),
@@ -60,7 +61,9 @@ export function Osish() {
   return (
     <main className="sahifa osish">
       <header className="kapsula-tepa">
-        <h1 className="kapsula-nom">{ismYosh}</h1>
+        <h1 className="kapsula-nom">
+          <IsmYosh />
+        </h1>
         <button type="button" className="doira-tugma" onClick={() => profilniOch()} aria-label={t('yosh.profil')}>
           <OdamBelgisi />
         </button>

@@ -65,11 +65,13 @@ export function Profil({ joy, yopish, yangila, ochirildi }: Props) {
   async function ochir() {
     if (!(await tasdiq(t('profil.ochirish_savol'), t('profil.ochirish_ha')))) return
     try {
-      if (serverBor) await telegram.server('ochirish').catch(() => undefined)
       await saqlash.hammasiniOchir()
-    } finally {
-      ochirildi()
+    } catch {
+      xabarBer(t('profil.ochirish_xato'))
+      return
     }
+    if (serverBor) await telegram.server('ochirish').catch(() => xabarBer(t('profil.eslatma_xato')))
+    ochirildi()
   }
 
   return (

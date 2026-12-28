@@ -5,7 +5,7 @@ import { KorinishKonteksti, korinishCss } from './qahramon'
 import { saqlash, type Profil as ProfilTuri } from './saqlash'
 import { telegram } from './telegram'
 import { tarjimaYarat, TilKonteksti, tilniTanla } from './til'
-import { bugunToshkent, keyingiMarra, otganKunlar, sanaOqi, toliqOylar, yoshNuqtasi, yoshToliq } from './yosh'
+import { bugunToshkent, keyingiMarra, kunQismi, otganKunlar, sanaMatni, sanaOqi, toliqOylar, yoshNuqtasi, yoshToliq } from './yosh'
 import { Bugun } from './qismlar/Bugun'
 import { Yuklanmoqda } from './qismlar/Holatlar'
 import { Kirish } from './qismlar/Kirish'
@@ -38,8 +38,18 @@ function useFonRangi(token: string, mavzu: string) {
   }, [token, mavzu])
 }
 
+const hozir = () => `${sanaMatni(bugunToshkent())} ${kunQismi()}`
+
+/** Bugungi sana va kun qismi. Ilova ertasiga yopilmagan holda ochilsa ham, yangi kunning kartasi chiqadi. */
+function useHozir(): string {
+  const [vaqt, setVaqt] = useState(hozir)
+  useEffect(() => telegram.qaytganda(() => setVaqt(hozir())), [])
+  return vaqt
+}
+
 export function Ilova() {
   const mavzu = useMavzu()
+  const vaqt = useHozir()
   const [profil, setProfil] = useState<ProfilTuri | null>(() => saqlash.profilTez())
   const [tekshirildi, setTekshirildi] = useState(() => saqlash.profilTez() !== null)
   const [bolim, setBolim] = useState<Bolim>('bugun')
@@ -100,13 +110,12 @@ export function Ilova() {
     if (!profil || !tugilgan) return null
     const bugun = bugunToshkent()
     const oylar = Math.max(0, toliqOylar(tugilgan, bugun))
-    const yosh = yoshToliq(tugilgan, bugun, t)
     return {
       profil,
       oylar,
       nuqta: yoshNuqtasi(oylar, YOSH_NUQTALARI),
       kun: Math.max(0, otganKunlar(tugilgan, bugun)),
-      ismYosh: profil.ism ? t('yosh.ismli', { ism: profil.ism, yosh }) : yosh,
+      yosh: yoshToliq(tugilgan, bugun, t),
       marra: keyingiMarra(tugilgan, bugun),
       jinsniYoz: (jins: Jins) => yangila({ ...profil, jins }),
       xabarBer,
@@ -114,7 +123,8 @@ export function Ilova() {
       profilniOch,
       xatoHaqida,
     }
-  }, [profil, t, yangila, xabarBer, tasdiq, profilniOch, xatoHaqida])
+    // `vaqt`: kun almashsa, yosh va kunlik karta qayta hisoblanadi.
+  }, [profil, vaqt, t, yangila, xabarBer, tasdiq, profilniOch, xatoHaqida])
 
   const korinish = korinishCss(profil?.korinish, profil?.jins, mavzu === 'tun')
 
@@ -135,8 +145,8 @@ export function Ilova() {
   } else {
     ichi = (
       <IlovaKonteksti.Provider value={holat}>
-        {bolim === 'bugun' && <Bugun oyingaOt={() => bolimgaOt('oyin')} />}
-        {bolim === 'oyin' && <Oyin />}
+        {bolim === 'bugun' && <Bugun key={holat.kun} oyingaOt={() => bolimgaOt('oyin')} />}
+        {bolim === 'oyin' && <Oyin key={holat.kun} />}
         {bolim === 'savol' && <Savol />}
         {bolim === 'osish' && <Osish />}
         <PastkiMenyu

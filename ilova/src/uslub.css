@@ -487,8 +487,8 @@ strong {
 /* Osmon balandligi ekranga moslashadi: ostidagi jumla va asosiy tugma birinchi koʻrinishda
    menyu ustida qoladi. */
 .osmon {
-  --boyi: clamp(300px, calc(100vh - var(--tepa) - var(--past) - 316px), 560px);
-  --boyi: clamp(300px, calc(100dvh - var(--tepa) - var(--past) - 316px), 560px);
+  --boyi: clamp(272px, calc(100vh - var(--tepa) - var(--past) - 316px), 560px);
+  --boyi: clamp(272px, calc(100dvh - var(--tepa) - var(--past) - 316px), 560px);
   position: sticky;
   top: 0;
   height: var(--boyi);
@@ -614,6 +614,22 @@ strong {
   letter-spacing: -0.02em;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Uzun ism qisqaradi, yosh doim toʻliq koʻrinadi. */
+.ism-yosh {
+  display: flex;
+  white-space: pre;
+}
+
+.ism-yosh > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ism-yosh > :last-child {
+  flex: none;
 }
 
 .boliklar {
@@ -1521,16 +1537,28 @@ strong {
 }
 
 .savol-rasm {
-  height: 158px;
+  height: min(158px, calc(100vh - var(--tepa) - var(--past) - 668px));
+  height: min(158px, calc(100dvh - var(--tepa) - var(--past) - 668px));
   overflow: hidden;
   border-radius: 22px;
   background: linear-gradient(var(--osmon-tepa), var(--osmon-past));
 }
 
-/* Past ekranda «Ha / Hali yoʻq» menyu ustida qolsin. */
-@media (max-height: 790px) {
+/* Past ekranda «Ha / Hali yoʻq» menyu ustida qolsin: avval rasm kichrayadi, keyin yashirinadi, oxirida ustunlar pasayadi. */
+@media (max-height: 780px) {
   .savol-rasm {
     display: none;
+  }
+}
+
+@media (max-height: 650px) {
+  .ustunlar {
+    height: 150px;
+  }
+
+  .ustun-tana {
+    height: calc(44px + (var(--boyi) - 60px) * 0.5);
+    padding-bottom: 6px;
   }
 }
 
@@ -2221,11 +2249,16 @@ strong {
 }
 
 .manbalar {
-  display: grid;
-  gap: 12px;
+  margin: -8px 0;
   color: var(--matn);
   font-size: 15px;
   line-height: 21px;
+}
+
+/* Har havola barmoq uchun yetarli baland. */
+.manbalar li > * {
+  display: block;
+  padding: 12px 0;
 }
 
 .manbalar a {

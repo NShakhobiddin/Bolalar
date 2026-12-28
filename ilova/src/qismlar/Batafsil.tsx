@@ -38,7 +38,7 @@ export function Manbalar({ manbalar, idlar }: { manbalar: Record<string, Manba>;
                 {m.nomi}
               </a>
             ) : (
-              m.nomi
+              <span>{m.nomi}</span>
             )}
           </li>
         ))}

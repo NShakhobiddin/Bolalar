@@ -19,6 +19,7 @@ import { kunQismi } from '../yosh'
 import { AfsonaBatafsil, KonikmaBatafsil, MashgulotBatafsil, OdatBolagi, YonalishVaraqasi } from './Batafsil'
 import { OngStrelka, PleyBelgisi, QongiroqBelgisi, YonalishBelgisi } from './Belgilar'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
+import { IsmYosh } from './IsmYosh'
 import { BolaYuzi, Doiralar, KattaRasm } from './KattaRasm'
 import { OyinRejimi } from './OyinRejimi'
 
@@ -63,7 +64,7 @@ function bosqichniTop(paket: YoshPaketi): { soha: Soha; indeks: number; k: Konik
  */
 export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
   const { til, t } = useTil()
-  const { nuqta, oylar, kun, marra, ismYosh, xabarBer, profilniOch } = useIlova()
+  const { nuqta, oylar, kun, marra, xabarBer, profilniOch } = useIlova()
   const { qiymat: paket, xato, qayta } = useYuklash(() => yoshPaketiniYukla(til, nuqta), `${til}/${nuqta}`)
   const oyinlar = useYuklash(() => oyinPaketiniYukla(til), `oyin/${til}`)
   const tanlov = useMemo(() => (paket ? bugungiTanlov(paket, kun) : null), [paket, kun])
@@ -180,7 +181,9 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
               </span>
               <span className="kim-matn">
                 <span className="kim-salom">{t(`salom.${kunQismi()}`)}</span>
-                <span className="kim-ism">{ismYosh}</span>
+                <span className="kim-ism">
+                  <IsmYosh />
+                </span>
               </span>
               <span className="yashirin">. {t('yosh.profil')}</span>
             </button>

@@ -149,21 +149,20 @@ export const saqlash = {
   osishniYoz: (oy: number, y: Omit<OsishYozuvi, 'v' | 'yangilangan'>): Promise<void> =>
     yoz(osishKaliti(oy), { ...y, v: 1, yangilangan: new Date().toISOString() }),
 
-  /** F5: profil va barcha javoblar oʻchadi (bulutdan ham, qurilmadan ham). */
+  /**
+   * F5: profil va barcha javoblar oʻchadi. Avval bulutdan: u yerda qolsa, keyingi ochilishda
+   * maʼlumot qaytib kelardi. Bulut javob bermasa xato qaytadi va qurilmadagi nusxa ham joyida turadi.
+   */
   async hammasiniOchir(): Promise<void> {
-    for (const k of mahalliyKalitlar()) mahalliyYoz(k, null)
     const bulut = telegram.bulut()
-    if (!bulut) return
-    try {
+    if (bulut) {
       const kalitlar = await vaqtBilan<string[]>((hal, rad) =>
         bulut.getKeys((xato, royxat) => (xato ? rad(xato) : hal(royxat ?? []))),
       )
       if (kalitlar.length > 0) {
         await vaqtBilan<void>((hal, rad) => bulut.removeItems(kalitlar, (xato) => (xato ? rad(xato) : hal())))
       }
-    } catch (xato) {
-      if (import.meta.env.DEV) console.warn('CloudStorage:', xato)
-      throw xato
     }
+    for (const k of mahalliyKalitlar()) mahalliyYoz(k, null)
   },
 }

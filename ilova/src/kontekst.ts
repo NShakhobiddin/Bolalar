@@ -16,8 +16,8 @@ export interface IlovaHolati {
   nuqta: number
   /** Tugʻilgandan beri oʻtgan kunlar. */
   kun: number
-  /** «Ali, 15 oy 12 kunlik»; ismsiz faqat yosh. */
-  ismYosh: string
+  /** «15 oy 12 kunlik» */
+  yosh: string
   /** Navbatdagi oy yoki tugʻilgan kun. */
   marra: Marra
   /** Profildagi jins: oʻlchamlar jadvali va oʻyin rasmlaridagi bola uchun. */
@@ -44,7 +44,11 @@ export interface Yuklash<T> {
   qayta(): void
 }
 
-/** Kontent boʻlagini yuklaydi; uzilsa «Qayta urinish» uchun `qayta` beradi. */
+/**
+ * Kontent boʻlagini yuklaydi; uzilsa «Qayta urinish» uchun `qayta` beradi. Baʼzi brauzerlar (Safari)
+ * yuklanmagan modulni eslab qoladi, ilova yangilanganda esa eski fayl nomi yoʻqoladi: ikkala holda
+ * qayta urinish foyda bermaydi. Shuning uchun ikkinchi urinish ham oʻxshamasa va aloqa bor boʻlsa, sahifa yangilanadi.
+ */
 export function useYuklash<T>(yukla: () => Promise<T>, kalit: string): Yuklash<T> {
   const [holat, setHolat] = useState<{ kalit: string; qiymat: T | null; xato: boolean }>({
     kalit,
@@ -64,7 +68,14 @@ export function useYuklash<T>(yukla: () => Promise<T>, kalit: string): Yuklash<T
       },
       (sabab) => {
         if (import.meta.env.DEV) console.error(sabab)
-        if (!bekor) setHolat({ kalit, qiymat: null, xato: true })
+        if (bekor) return
+        setHolat({ kalit, qiymat: null, xato: true })
+        if (urinish > 0) {
+          fetch('./', { cache: 'no-store' }).then(
+            (j) => j.ok && !bekor && window.location.reload(),
+            () => undefined,
+          )
+        }
       },
     )
     return () => {

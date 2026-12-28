@@ -64,15 +64,15 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 - **F2.** Ogohlantirish ekrani, bir marta, «Tushundim» tugmasi bilan: ilova shifokor oʻrnini bosmaydi; matnlar mutaxassis tekshiruvida; tashvish boʻlsa shifokorga murojaat qiling. Matni yuridik koʻrikdan oʻtadi (12-boʻlim).
 - **F3.** Bola: ism (ixtiyoriy, 30 belgigacha) va tugʻilgan sana. Sana kelajakda boʻlmaydi; bola 6 yoshga toʻlmagan boʻladi (71 oygacha; egasi, 2026-12-24). Ilovada oʻsib 6 yoshdan oshgan bola chiqarib yuborilmaydi: unga 72–96 oylik kontent chiqadi, sanasi oʻzgarmasa ismini tuzatish mumkin. Sana uch gʻildirakda (kun, oy, yil) barmoq bilan aylantirib tanlanadi; yangi bola uchun bugundan boshlanadi, ostida yosh yoki xato darhol chiqadi (egasi, 2026-12-10). Gʻildirak ochiq turganda Telegramning pastga surib yopishi oʻchiriladi (`disableVerticalSwipes`, Bot API 7.7+).
 - **F4.** Profil oynasi «Bugun» va «Oʻsish» tepasidagi yorliqdan ochiladi, qoʻngʻiroqcha toʻgʻridan-toʻgʻri eslatmaga olib boradi (menyu bandlari oʻzgarmaydi). Ichida: ism, sana, «Qahramonlar» (F6), til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
-- **F5.** «Maʼlumotlarimni oʻchirish»: profil va javoblar oʻchadi, chat bot roʻyxatidan chiqariladi.
+- **F5.** «Maʼlumotlarimni oʻchirish»: profil va javoblar oʻchadi, chat bot roʻyxatidan chiqariladi. Avval Telegram bulutidan oʻchiriladi; aloqa uzilsa hech narsa oʻchmaydi va «Oʻchirib boʻlmadi» deb aytiladi.
 - **F6. Qahramonlar** (egasi, 2026-12-28). Rasmlardagi oila koʻrinishi, besh varaq: ona (sochi: turmak, uzun, roʻmol; koʻylagi 5 xil), bola (oʻgʻil yoki qiz: profildagi `jins`; kiyimi 4 rang), ota (soqolsiz, soqolli, doʻppili; koʻylagi 4 rang), buvi (roʻmoli va koʻylagi 4 xildan), opa (kokil, oʻrim, kalta; koʻylagi 4 rang). Tepada tanlangan qahramon qatnashgan jonli namuna, tanlov darhol saqlanadi; barcha 532 oʻyin rasmiga, «Bugun»dagi bosh rasmlarga va sarlavhadagi bola yuziga tegishli. Hammasi boshidan ochiq. Roʻyxat va ranglar: `dizayn/oyinlar/korinish.json` (generatordan).
 
 ### 5.2 Yosh hisoblash
 
-- **Y1.** Bugungi sana Toshkent vaqti (UTC+5) bilan olinadi.
+- **Y1.** Bugungi sana Toshkent vaqti (UTC+5) bilan olinadi. Ona yigʻib qoʻygan ilovaga qaytganda sana qayta oʻqiladi: kun almashgan boʻlsa, yosh, karta va oʻyin yangilanadi.
 - **Y2.** Yosh oyda: toʻliq oylar soni. Tugʻilgan kun shu oyda boʻlmasa (masalan 31-sana), oyning oxirgi kuni olinadi.
 - **Y3.** Yosh nuqtasi: `kontent/yoshlar.json` dagi 16 nuqtadan bola yoshidan kichik yoki teng eng kattasi. 72, 84 va 96 nuqtalari faqat ilovada oʻsib 6 yoshdan oshgan bolaga; «Oʻsish» yoʻli boshqalarda 60 oyda (5 yosh) tugaydi.
-- **Y4.** Tepadagi yorliqda haqiqiy yosh: 1 yoshgacha «N oy M kunlik», 1–3 yosh «N yosh M oy», 3 yoshdan «N yosh». Ism boʻlsa oldida: «Asal, 2 yosh».
+- **Y4.** Tepadagi yorliqda haqiqiy yosh: 1 yoshgacha «N oy M kunlik», 1–3 yosh «N yosh M oy», 3 yoshdan «N yosh». Ism boʻlsa oldida: «Asal, 2 yosh». Joy yetmasa ism qisqaradi, yosh toʻliq qoladi.
 - **Y5.** Yangi nuqtaga oʻtganda «Bugun» va «Oʻsish» yangi nuqta kontentiga oʻtadi; «Oʻsish»da yangi bosqich belgisi chiqadi.
 
 ### 5.3 Bugun
@@ -295,6 +295,7 @@ Sinov: `ilova/sinov/` (bot soxta `sdk` bilan, ilova qoidalari haqiqiy kontent bi
 | SDK | `<head>` da birinchi skript: `https://telegram.org/js/telegram-web-app.js` |
 | Tayyorlik | `Telegram.WebApp.ready()` interfeys chizilgach, `expand()` |
 | Mavzu | `colorScheme` (`light` / `dark`) va `themeChanged` hodisasi; tungi rejim shunga ergashadi |
+| Ilovaga qaytish | `activated` hodisasi (8.0+) va `visibilitychange`: kun almashsa, karta yangilanadi |
 | Sarlavha va fon rangi | `setHeaderColor`, `setBackgroundColor`, `setBottomBarColor` ekran foniga mos |
 | Xavfsiz hudud | CSS: `--tg-safe-area-inset-*`, `--tg-content-safe-area-inset-*` (Bot API 8.0+) |
 | «Orqaga» | `BackButton.show()`, `onClick`: «Batafsil» va oynalarni yopadi (6.1+) |
@@ -338,16 +339,16 @@ Batafsil: `ilova/README.md`, «Joylash».
 
 ## 8. Nofunksional talablar
 
-- **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir 117 KB). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari.
-- **N2. Qurilmalar.** Telegram iOS va Android asosiy, Telegram Desktop qoʻshimcha. Ekran kengligi 360–480px.
+- **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir 119 KB). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari.
+- **N2. Qurilmalar.** Telegram iOS va Android asosiy, Telegram Desktop qoʻshimcha. Ekran kengligi 360–480px, balandligi (Telegram sarlavhasidan tashqari) 590px dan: asosiy tugma birinchi koʻrinishda menyu ustida turadi.
 - **N3. Qulaylik.** Bosish maydoni kamida 44px. Matn kontrasti kamida 4,5:1. Svetofor shakl va soʻz bilan. Ekran oʻquvchi uchun yorliqlar. «Harakatni kamaytirish» sozlamasi hurmat qilinadi.
 - **N4. Dizayn.** Faqat `dizayn/tokens.*` ishlatiladi, `docs/dizayn.md` qoidalari amal qiladi. Chizilmagan ekran avval maket qilinadi va egasi tasdiqlaydi: kirish, profil, «Batafsil», javob kartasi holatlari, «Oʻsish» natijasi, boʻsh va xato holatlari, tungi rejim.
 - **N5. Maxfiylik.** Faqat kerakli maʼlumot yigʻiladi (7.2). Maxfiylik siyosati oʻzbek va rus tilida boʻladi.
-- **N6. Ishonchlilik.** Kontent xatosi oq ekran emas, tushunarli xabar chiqaradi (prototipda bor).
+- **N6. Ishonchlilik.** Kontent xatosi oq ekran emas, tushunarli xabar chiqaradi. «Qayta urinish» ikkinchi marta ham yordam bermasa va aloqa bor boʻlsa, ilova oʻzini yangilaydi (Safari yuklanmagan faylni eslab qoladi, yangi versiyada eski fayl yoʻqoladi).
 
 ## 9. Test va qabul
 
-- Unit testlar (`npm run sinov:server`, har push da): yosh hisoblash (oy oxiri, kabisa yil), kunlik karta tanlash (B1), oʻyin navbati, svetofor qoidasi (O4–O6): `ilova/sinov/qoidalar.test.mjs`; qidiruv (S5): `ilova/sinov/qidiruv.test.mjs`.
+- Unit testlar (`npm run sinov:server`, har push da): yosh hisoblash (oy oxiri, kabisa yil), kunlik karta tanlash (B1), oʻyin navbati, svetofor qoidasi (O4–O6): `ilova/sinov/qoidalar.test.mjs`; qidiruv (S5): `ilova/sinov/qidiruv.test.mjs`; saqlash, oʻchirish (F5) va ilovaga qaytish: `ilova/sinov/saqlash.test.mjs`.
 - Kontent tekshiruvi (6.3) har commit da ishlaydi.
 - Ekranlar 360, 390 va 430px da rasmga olinadi va dizayn bilan solishtiriladi.
 - Telegram ichida: iOS, Android, Desktop; yorugʻ va qorongʻi mavzu.
@@ -379,7 +380,7 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 | 2 | Shaxsiy maʼlumotlar qonuni: maʼlumot Telegram serverlarida turadi (CloudStorage va Serverless bazasi) | Minimal maʼlumot (7.2); yurist bilan tekshirish |
 | 3 | 3–8 yoshda kunlik karta tez-tez takrorlanadi | Chastota qarori (12-boʻlim, 5-savol), keyin kontentni koʻpaytirish |
 | 4 | Telegram Serverless yangi platforma: narxi va chegaralari hujjatda aniq emas, shartlari oʻzgarishi mumkin | Server kodi kichik va oddiy (7.3); kerak boʻlsa boshqa hostingga koʻchirish oson: frontend oddiy statik sayt, maʼlumot kam |
-| 7 | Joylash haqiqiy botda hali sinalmagan (CLI tokeni egasida) | 7.7 qadamlari; birinchi joylashdan keyin Telegram ichida tekshiruv (9-boʻlim) |
+| 7 | Joylangan ilova haqiqiy telefonda toʻliq sinalmagan (2026-12-10 da Telegramda ochilgan) | Telegram ichida tekshiruv (9-boʻlim): iOS, Android, eslatma, xato haqida xabar, admin buyruqlari |
 | 5 | Rus tibbiy matnining aniqligi | Rusiyzabon mutaxassis tekshiruvi (T4) |
 | 6 | Rasmiy logo va maskot yoʻq | Vaqtinchalik oʻrinbosar; chiqarishdan oldin kerak |
 
