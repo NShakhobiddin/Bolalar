@@ -242,8 +242,8 @@ def a_sol_2():
     ona, bola = _sol_sahna(s)
     taklif = ona.mahalliy(128, 222)
     # 6–30: kaft bilan bolaga «navbat» beradi; 66–90: qarsak chaladi
-    for yon, z in (('ch', -1), ('ong', 1)):
-        och, birga = (z * 20, -74), (z * 5, -70)
+    for yon in ('ch', 'ong'):
+        och, birga = ona.chapak_nuqta(yon, -74)
         yol = {0: 'dam', 62: 'dam', 66: och, 70: birga, 74: och, 78: birga, 82: och, 86: birga, 90: och, 96: 'dam', 100: 'dam'}
         if yon == 'ong':
             yol |= {6: 'dam', 14: taklif, 24: taklif, 32: 'dam'}
@@ -627,7 +627,7 @@ def t_dumalat_2():
     bola.kul(34, 99).ogiz(36, 60)
     joy = [(-4, 8), (-22, -40), (-38, -100), (-52, -160)]
     minora = _minora(s, MN_X, O_, yiqil=(30, joy), kalit_yiqil=True, oraliq=(0, 96, 3))
-    chapak(ona, 44, 74, marta=3, y=-84, keng=22, kalit_birga=True)
+    chapak(ona, 44, 74, marta=3, y=-84, kalit_birga=True)
     ona.kul(36, 99)
     harakat_ = ''.join(f'<path d="M{MN_X - 22 - i * 6} {YER - 4 * O_ + i * 14} q-8 -4 -14 -2" fill="none" stroke="{SIYOH}" stroke-width="2.4" stroke-linecap="round" opacity="0.5" {s.mayin((30, 44), kalit=True)}/>' for i in range(3))
     return s.svg(soya(62, 52) + ona.chiz() + soya(244, 24) + f'<g {s.sakra(40, 54, dy=-6)}>{bola.chiz()}</g>' + soya(MN_X, 20, 5) + minora + harakat_
@@ -640,9 +640,9 @@ def t_dumalat_3():
     s = Sahna(8)
     ona = Ona(s, 60, k=1.0).qara(4, 2)
     # qoʻllarini bolaga ochib kutadi, u yetib kelgach qarsak chaladi
-    for yon, z, och in (('ch', -1, (-40, -58)), ('ong', 1, (58, -54))):
-        yol = {0: och, 78: och, 82: (z * 22, -88), 85: (z * 5, -84), 88: (z * 22, -88), 91: (z * 5, -84), 94: (z * 22, -88), 100: och}
-        ona.qol(yon, och, yol)
+    for yon, quchoq_ in (('ch', (-58, -58)), ('ong', (84, -72))):
+        och, birga = ona.chapak_nuqta(yon, -82)
+        ona.qol(yon, quchoq_, {0: quchoq_, 78: quchoq_, 82: och, 85: birga, 88: och, 91: birga, 94: och, 100: quchoq_})
     ona.kul(0, 99)
     X0 = 236
     bola = Kichkintoy(s, X0, k=1.0).qara(-4, 1).kul(30, 99)
@@ -732,8 +732,8 @@ def a_minora_2():
     ust = f'<g {s.harakat(O(1), {0: O(0), 4: O(1), 94: O(1), 99: O(0), 100: O(0)}, ease="linear")}>{ust}</g>'
     past = _kubik_yol(s, {0: (MI_X, YER), 51: (MI_X, YER), 60: (MI_X - 16, YER), 100: (MI_X - 16, YER)}, (MI_X, YER), burilish={0: 0, 51: 0, 60: -24, 100: -24})
     past = f'<g {s.harakat(O(1), {0: O(0), 4: O(1), 94: O(1), 99: O(0), 100: O(0)}, ease="linear")}>{past}</g>'
-    for yon, z in (('ch', -1), ('ong', 1)):
-        och, birga = (z * 22, -88), (z * 5, -84)
+    for yon in ('ch', 'ong'):
+        och, birga = ona.chapak_nuqta(yon, -82)
         ona.qol(yon, 'dam', {0: 'dam', 56: 'dam', 62: och, 66: birga, 70: och, 74: birga, 78: och, 84: 'dam', 100: 'dam'})
     ona.kul(30, 99)
     return s.svg(soya(80, 52) + ona.chiz() + soya(238, 34) + f'<g {s.sakra(56, 70, dy=-5)}>{bola.chiz(qolsiz=("ch",))}</g>' + soya(MI_X, 18, 5)
@@ -1021,7 +1021,7 @@ def j_yigishtir_3():
     s = Sahna(8)
     SX = 168
     ona = Ona(s, 74, k=1.0).qara(4, 2).kul(36, 99).gapir(40, 72, qadam=9)
-    chapak(ona, 38, 70, marta=4, y=-84, keng=22, kalit_birga=True)
+    chapak(ona, 38, 70, marta=4, y=-84, kalit_birga=True)
     bola = Kichkintoy(s, 232, k=1.05).qara(-4, 3, {0: (-4, 3), 30: (-4, 3), 36: (-4, 0), 100: (-4, 0)}).kul(36, 99)
     tep = bola.mahalliy(SX + 12, 196)
     bola.qol('ch', 'dam', {0: tep, 16: tep, 26: 'dam', 88: 'dam', 98: tep, 100: tep})
@@ -1205,7 +1205,7 @@ def q_mehr_3():
     """Bola ayiqchaning boshini silaydi; ona quvonib qarsak chaladi va maqtaydi: pufakda ayiqcha va yurak."""
     s = Sahna(8)
     ona = Ona(s, 66, k=1.0).qara(4, 2).kul(0, 99).gapir(44, 70, qadam=9, kalit=False)
-    chapak(ona, 40, 66, marta=3, y=-84, keng=22)
+    chapak(ona, 40, 66, marta=3, y=-84)
     AX, OL = 246, 56
     bola = Kichkintoy(s, 200, k=1.04).qara(3, 4, {0: (3, 4), 40: (3, 4), 46: (-4, 0), 100: (-4, 0)}).kul(46, 99).qis(24)
     tepa = (AX, YER - 98 * OL / 100 + 2)

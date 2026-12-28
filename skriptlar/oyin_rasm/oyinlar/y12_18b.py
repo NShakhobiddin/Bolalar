@@ -183,7 +183,7 @@ def a_kosacha_3():
     tut = (X, yc - hc + 4)
     oy = {0: (150, 160), 8: (150, 160), 16: tut, 22: tut, 30: 'dam', 56: 'dam'}
     oy = {p: (v if v == 'dam' else ona.mahalliy(*v)) for p, v in oy.items()}
-    chapak(ona, 60, 84, marta=3, y=-70, keng=18)
+    chapak(ona, 60, 84, marta=3, y=-70)
     # qarsak oʻng qoʻl yoʻlini almashtirib yuborgan: kosani qoʻyish + qarsak
     oy.update({p: v for p, v in ona._kaft['ong'][1].items() if p >= 54})
     ona.qol('ong', 'dam', oy, tomon='past')
@@ -489,7 +489,7 @@ def t_zina_3():
     ona = Ona(s, *O_, k=ZN_ONA_K, holat='tik').qara(4, 2)
     M = (T_[0] + ZN_QOL[0] * ZN_BOLA_K, T_[1] + ZN_QOL[1] * ZN_BOLA_K)
     Mo = ona.mahalliy(*M)
-    chapak(ona, 12, 36, marta=3, y=-62, keng=14, kalit_birga=True)
+    chapak(ona, 12, 36, marta=3, y=-62, kalit_birga=True)
     oy = {p: v for p, v in ona._kaft['ong'][1].items() if 6 <= p <= 42}
     oy.update({0: Mo, 6: Mo, 46: 'dam', 84: 'dam', 92: Mo, 100: Mo})
     ona.qol('ong', ona._kaft['ong'][0], {p: (ona.kaft_dam('ong') if v == 'dam' else v) for p, v in oy.items()}, tomon='past')
@@ -853,10 +853,10 @@ def _qm_bola(s, bola, shapil=True):
     # oʻng qoʻl: qoshiq
     dam = sq(*bola.kaft_dam('ong'))
     kaft, burchak, qum_ko = {0: dam, 2: dam}, {0: 60, 2: 60}, []
-    for a in (4, 23):
+    for a in (4, 24):
         for dt, uch, b in ((0, (298, QM_QUM - 14), 70), (4, (300, QM_QUM - 2), 74), (8, (292, QM_QUM - 34), 120),
                            (12, (QM_G0[0] + QM_GP[0] + 2, QM_G0[1] + QM_GP[1] - QM_PH - 12), 180),
-                           (15, (QM_G0[0] + QM_GP[0] + 2, QM_G0[1] + QM_GP[1] - QM_PH - 8), 148), (18, (226, 206), 170)):
+                           (15, (QM_G0[0] + QM_GP[0] + 2, QM_G0[1] + QM_GP[1] - QM_PH - 8), 148), (17, (226, 206), 170)):
             kaft[a + dt], burchak[a + dt] = _kaft_uchun(uch, b, QM_Q), b
         qum_ko.append((a + 4, a + 16))
     QY = (290, 242)                                                 # qoshiq qumga qoʻyiladi
@@ -876,7 +876,7 @@ def _qm_bola(s, bola, shapil=True):
         for t_ in (80, 88):
             ch.update({t_ - 3: joy, t_: pat, t_ + 2: pat, t_ + 4: joy})
     bola.qol('ch', bola.mahalliy(*tok), {p: bola.mahalliy(*v) for p, v in ch.items()})
-    pyl = lambda: _qm_piyola(s.korin((19, 60), kalit=False), s.korin((38, 60), kalit=False))
+    pyl = lambda: _qm_piyola(s.korin((19, 60), kalit=False), s.korin((39, 60), kalit=False))
     ayl = s.bur(-120, {0: 0, 56: 0, 61: -120, 66: -120, 71: 0, 100: 0}, nuqta=(0, 0))
     qolda = _qolda(s, bola, 'ch', f'<g {ayl}><g transform="translate({QM_GP[0]} {QM_GP[1]})">{pyl()}</g></g>')
     piyola = (f'<g {s.korin((0, 72))}>{qolda}</g>'

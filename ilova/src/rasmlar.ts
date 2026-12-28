@@ -52,14 +52,15 @@ export function qadamKaliti(oyin: string, n: number): string | undefined {
   return `../../dizayn/oyinlar/${nom}.svg` in oyinFayllari ? nom : undefined
 }
 
-export type KattaRasmTuri = { tur: 'bosh' | 'qadam'; nom: string; src: string } | { tur: 'sahna'; sahna: Sahna }
+/** odamli: rasmda ona yoki bola bor, ular profilda tanlangan koʻrinishda chiqadi (qahramon.ts). */
+export type KattaRasmTuri = { tur: 'bosh' | 'qadam'; nom: string; src: string; odamli: boolean } | { tur: 'sahna'; sahna: Sahna }
 
 /** kontent/bosh-rasmlar.json kaliti → rasm. Kalit yoʻq yoki topilmasa polapon yolgʻiz chiqadi. */
 export function kattaRasm(kalit: string | undefined): KattaRasmTuri {
   const [, tur, nom] = kalit?.match(/^(?:(bosh|narsa):)?(.+)$/) ?? []
-  if (nom && tur === 'bosh') return { tur: 'bosh', nom, src: boshFayli(nom) }
+  if (nom && tur === 'bosh') return { tur: 'bosh', nom, src: boshFayli(nom), odamli: !nom.startsWith('polapon') }
   const src = nom && !tur ? oyinFayllari[`../../dizayn/oyinlar/${nom}.svg`] : undefined
-  if (nom && src) return { tur: 'qadam', nom, src }
+  if (nom && src) return { tur: 'qadam', nom, src, odamli: true }
   return { tur: 'sahna', sahna: narsaliSahna(tur === 'narsa' ? nom : undefined) }
 }
 

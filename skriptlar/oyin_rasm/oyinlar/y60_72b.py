@@ -272,7 +272,7 @@ def t_olib_yur_3():
     uzoq = f'<g transform="translate({OY_GOL - 8} {OY_Y - 22})">{_poyabzal(0.8, -1)}</g>'
     yaqin = f'<g transform="translate({OY_GOL + 8} {OY_Y + 20})">{_poyabzal(1.0, -1)}</g>'
     ona = Ona(s, 52, y=YER - 40, k=0.56, holat='tik').qara(5, 4).kul(0, 99)
-    chapak(ona, 62, 92, marta=4, y=-84, keng=24, kalit_birga=True)
+    chapak(ona, 62, 92, marta=4, y=-84, kalit_birga=True)
     odam = f'<g transform="translate(0 {OY_Y + 4})"><g {yur}><g {sakra}>{soya(0, 18, 4, 0)}<g transform="translate(0 {-YER})">{bola.chiz()}</g></g></g></g>'
     tezlik = ''.join(f'<path d="M{x} {Y + dy} h-14" stroke="{SIYOH}" stroke-width="2.2" stroke-linecap="round" opacity="0.4" {s.mayin((48, 62), kalit=False, otish=3)}/>'
                      for x, dy in ((222, -6), (230, 2), (218, 8)))

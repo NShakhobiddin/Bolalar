@@ -303,7 +303,7 @@ def t_akaopa_1():
     ona._egil = 0
     ona.kul(64, 100).qis(84)
     bola.bosh(0, {0: 4, 60: 4, 74: -4, 100: -4}).kul(76, 98).qis(30)
-    chapak(opa, 66, 94, marta=3, y=-72, keng=14)
+    chapak(opa, 66, 94, marta=3, y=-72)
     opa.kul(68, 96)
     return s.svg(soya(100, 58) + soya(298, 26, 6) + toshak(210, 170) + opa.chiz() + ona.chiz(qolsiz=('ong',)) + bola.chiz() + ona.qol_svg('ong'))
 

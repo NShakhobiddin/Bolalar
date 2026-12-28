@@ -256,7 +256,7 @@ def t_top_3():
     """Hovlida: bola toʻpni tepadi, ortidan yugurib boradi, yana tepadi va qaytadi. Ona daraxt yonida quvonadi."""
     s = Sahna(10)
     ona = Ona(s, 100, k=0.86, holat='tik').qara(4, 3).kul(0, 99)
-    chapak(ona, 54, 70, marta=3, y=-70, keng=20)
+    chapak(ona, 54, 70, marta=3, y=-70)
     BX = 168
     bola = Kichkintoy(s, BX, k=1.04).qara(4, 2).kul(0, 99)
     tep = {4: 0, 7: 12, 9: -30, 13: 0, 44: 0, 47: 12, 49: -30, 53: 0}
@@ -543,7 +543,7 @@ def a_boshqotirma_1():
     b2 = (216, YER - 38)
     hb = lambda v: _yetkaz(bola, 'ch', bola.mahalliy(v[0] + of2[0], v[1] + of2[1]))
     yol2 = {0: b2, 44: b2, 52: (br[0] + 4, br[1] - 32), 60: br, 100: br}
-    chapak(bola, 70, 94, marta=3, y=-46, keng=20)
+    chapak(bola, 70, 94, marta=3, y=-46)
     bola.qol('ong', 'dam', bola._kaft['ong'][1])
     och, birga = (-20, -50), (-5, -46)
     bola.qol('ch', hb(br), {0: hb(b2), 44: hb(b2), 52: hb(yol2[52]), 60: hb(br), 64: hb(br), 70: och,
@@ -1040,7 +1040,7 @@ def j_dasturxon_3():
     bola = Kichkintoy(s, 178, k=1.0).qara(-1, 3).kul(20, 99).qis(12)
     bola.bosh(0, {0: 0, 22: 0, 28: 8, 70: 8, 76: 0, 100: 0})
     ota = Ota(s, 282, k=0.82).qara(-4, 2).kul(0, 99)
-    chapak(ota, 30, 62, marta=4, y=-78, keng=26, kalit_birga=True)
+    chapak(ota, 30, 62, marta=4, y=-78, kalit_birga=True)
     korsat = _yetkaz(ona, 'ong', ona.mahalliy(150, 186))
     ona.qol('ong', korsat, {0: 'dam', 4: korsat, 30: korsat, 36: 'dam', 100: 'dam'})
     stol = (_dasturxon(TX, eni=180) + _non(TX - 4, DX_STOL - 6) + _piyola(TX - 52, DX_STOL) + _piyola(TX + 46, DX_STOL)
@@ -1133,7 +1133,7 @@ def a_ikkiqadam_2():
     s = Sahna(9)
     OX, BX, QX = 62, 200, 196
     ona = Ona(s, OX, k=0.9).qara(5, 3).kul(0, 99).gapir(44, 60, qadam=7, kalit=False)
-    chapak(ona, 40, 70, marta=4, y=-80, keng=24, kalit_birga=True)
+    chapak(ona, 40, 70, marta=4, y=-80, kalit_birga=True)
     bola = Kichkintoy(s, BX, k=1.0).qara(-4, 3).kul(0, 99).qis(20)
     yur = _yur_yol(s, bola, [(4, 32, 52, 0)], kalit=(0, 0))
     sakra = s.sakra(46, 62, 78, dy=-12, eni=6)
@@ -1395,7 +1395,7 @@ def a_sana_3():
     s = Sahna(9)
     OX, BOX = 70, 284
     ona = Ona(s, OX, k=1.0).qara(4, 3).kul(0, 99).gapir(4, 18, qadam=7, kalit=False)
-    chapak(ona, 62, 86, marta=3, y=-84, keng=24)
+    chapak(ona, 62, 86, marta=3, y=-84)
     bola = Kichkintoy(s, BOX, k=1.0).qara(-6, 5, yol={0: (-6, 5), 24: (-6, 5), 30: (-9, 6), 36: (-6, 6), 42: (-3, 6), 48: (-4, 2), 100: (-4, 2)})
     bola.gapir(50, 60, qadam=5, kalit=True).kul(62, 99)
     Y = BQ_STOL_Y

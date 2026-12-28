@@ -103,11 +103,16 @@ export function kontentniTekshir() {
     // Qahramonlar koʻrinishi: ilova har rasmdagi `/*k*/…/**/` boʻlagini almashtiradi (ilova/src/qahramon.ts)
     const korinish = existsSync(path.join(rasmPapka, 'korinish.json')) ? json(path.join(rasmPapka, 'korinish.json')) : null
     if (!korinish) xatolar.push('oyinlar/korinish.json: fayl yoʻq')
+    const belgisiz = (svg) => svg.split('/*k*/').length !== 2 || !/\/\*k\*\/[^<]*?\/\*\*\//.test(svg)
+    for (const nom of ['quchoq', 'bagrida', 'bola', 'uyqu']) {
+      const fayl = path.join(ILDIZ, 'dizayn', 'rasmlar', `${nom}.svg`)
+      if (!existsSync(fayl) || belgisiz(readFileSync(fayl, 'utf8'))) xatolar.push(`rasmlar/${nom}.svg: rasm yoki koʻrinish belgisi yoʻq`)
+    }
     for (const nom of Object.values(rasmlar).flat().filter(Boolean)) {
       const fayl = path.join(rasmPapka, `${nom}.svg`)
       if (!existsSync(fayl)) continue
       const svg = readFileSync(fayl, 'utf8')
-      if (svg.split('/*k*/').length !== 2 || !/\/\*k\*\/[^<]*?\/\*\*\//.test(svg)) xatolar.push(`oyinlar/${nom}.svg: koʻrinish belgisi yoʻq`)
+      if (belgisiz(svg)) xatolar.push(`oyinlar/${nom}.svg: koʻrinish belgisi yoʻq`)
       if (svg.split('<style class="h">@keyframes').length !== 2) xatolar.push(`oyinlar/${nom}.svg: harakat uslubi alohida emas`)
     }
     for (const til of korinish ? TILLAR : []) {

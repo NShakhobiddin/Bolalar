@@ -12,7 +12,7 @@ from .y12_24 import _sorov_belgi, _chizish, _mum, _qalam_yoli, _ochir, MUM_UCH, 
 from .y24_36 import _gap, _yetkaz, _hovli, _quyosh
 from .y12_18b import _qolda
 from .y18_24b import _korin_sikl, _halqa
-from .y36_48 import _koz_ostida, _sy_stol, _raqam, _lavha, _mini_odamcha, _bola_yuz, _almash_belgi, _TizzaliOgil, _belgi_tasdiq, _qh_xona
+from .y36_48 import _chizgi_vaqti, _qalam_orasi, _koz_ostida, _sy_stol, _raqam, _lavha, _mini_odamcha, _bola_yuz, _almash_belgi, _TizzaliOgil, _belgi_tasdiq, _qh_xona
 from .y36_48b import _st_odamlar, _yol, _tash, ST_DAM, _his, _skotch
 from .y48_60 import _bola, _quyon_yuz, _oylash
 
@@ -367,12 +367,12 @@ def a_avval_keyin_1():
         svg += f'<g transform="translate({cx} {cy})">{_ak_varaq()}</g>'
         qism = _ak_chiziqlar(tur, cx, cy)
         a = 4 + i * 30
-        dt = 22 / len(qism)
-        for j, (nuq, yopiq) in enumerate(qism):
-            t0 = a + j * dt
-            chiz, vaqt = _chizish(s, nuq, t0, t0 + dt * 0.8, rang=SIYOH, eni=2, yopiq=yopiq)
+        chizgilar = [_chizish(s, nuq, t0, t1, rang=SIYOH, eni=2, yopiq=yopiq) for (nuq, yopiq), (t0, t1) in zip(qism, _chizgi_vaqti(qism, a, a + 22))]
+        vaqtlar = [v for _, v in chizgilar]
+        for (chiz, vaqt), (oldin, _) in zip(chizgilar, _qalam_orasi(vaqtlar)):
+            p0 = vaqt[0][1]
             svg += chiz
-            yol.update(_qalam_yoli(vaqt, [(t0 - 1, (nuq[0][0] - MUM_UCH[0], nuq[0][1] - MUM_UCH[1] - 6))], []))
+            yol.update(_qalam_yoli(vaqt, [(oldin, (p0[0] - MUM_UCH[0], p0[1] - MUM_UCH[1] - 6))], []))
         svg += f'<g transform="translate({cx} {cy})"><g {s.mayin((a + 23, 99), otish=3)}>{_ak_rasm(tur)}</g></g>'
         yol[a + 25] = (cx + 14, cy - 26)
     yol[96], yol[100] = 'dam', 'dam'
@@ -823,7 +823,7 @@ def a_son_sakra_2():
     _sakrash_qollar(bola, vaqt)
     yur = s.yur((nuq[-1], 0), _sakrash(s, nuq, vaqt))
     ona = Ona(s, SS_OX, k=0.8, holat='tik').qara(-5, 2).kul(0, 99)
-    chapak(ona, 74, 94, marta=3, y=-84, keng=26, kalit_birga=True)
+    chapak(ona, 74, 94, marta=3, y=-84, kalit_birga=True)
     yorit = {1: s.mayin((2, 99))}
     yorit.update({i + 2: s.mayin((b, 99)) for i, (a, b) in enumerate(vaqt)})
     sonlar = f'<g {s.korin((2, 10), kalit=False)}>{_raqam(1, 0, 0, 22, eni=3)}</g>' + ''.join(
@@ -854,7 +854,7 @@ def a_son_sakra_3():
     yur = s.yur((nuq[2], 0), yol)
     ona = Ona(s, SS_OX, k=0.8, holat='tik').qara(-5, 2).kul(0, 99)
     ona.gapir(4, 16, qadam=4, kalit=False).gapir(54, 62, qadam=4, kalit=False)
-    chapak(ona, 80, 96, marta=3, y=-84, keng=26, kalit_birga=True)
+    chapak(ona, 80, 96, marta=3, y=-84, kalit_birga=True)
     ikki = _gap(_yoy_belgi(1.1), _yoy_belgi(1.1), oraliq=22)
     olti = _gap(_raqam(6, 0, 0, 22, eni=3), _yoy_belgi(1.0), oraliq=24)
     ona_puf = (pufak(246, 52, 66, 44, dum=(26, 40), ich=ikki, style=s.mayin((2, 46)))
@@ -1008,7 +1008,7 @@ def t_katak_3():
     otish = ((BX1 + 4 * KT_BK, gy - 104 * KT_BK + 4))
     uchar = f'<g {s.korin((56, 99.98), kalit=False)}><g {s.yur(T2, {0: otish, 56: otish, 60: ((otish[0] + T2[0]) / 2, otish[1] - 26), 66: T2, 100: T2})}>{_tosh(1.2)}</g></g>'
     ona = Ona(s, 300, y=KT_US - 6, k=0.7, holat='tik').qara(-6, 2).kul(0, 99)
-    chapak(ona, 70, 92, marta=3, y=-84, keng=26, kalit_birga=True)
+    chapak(ona, 70, 92, marta=3, y=-84, kalit_birga=True)
     yorit = {1: s.mayin((10, 26)), 2: s.mayin((64, 99), kalit=False)}
     return s.svg(_kt_fon(s) + soya(300, 22, 5, KT_US - 6) + ona.chiz() + _kt_kataklar(yorit) + yerda + uchar
                  + f'<g transform="translate(0 {dy:.1f})"><g {yur}>{soya(0, 16, 4)}{bola.chiz()}</g></g>' + qolda

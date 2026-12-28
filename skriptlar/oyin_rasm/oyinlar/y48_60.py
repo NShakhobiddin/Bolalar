@@ -12,7 +12,7 @@ from ..royxat import sahna
 from .y12_24 import _strelka, _sorov_belgi, _nigoh, _chizish, _mum, _doira_nuqtalar, _egik, _toy_yol
 from .y24_36 import _yetkaz, _gap, _olma, _quyosh, _plyus, _sabzi, _mushuk_belgi
 from .y36_48 import (QC_STOL, _qc_odamlar, _qc_stol, _bola_yuz, _ota_yuz, _buvi_yuz, _surat, _barmoqlar, _lavha, _belgi_tasdiq, _almash_belgi,
-                     _qol_yoli, _koz_ostida, _yulduz, _RAQAM_YOL, _raqam, _tanga, _siyrak, _mini_odamcha, _choynak, _tezlik, _tor)
+                     _qol_yoli, _koz_ostida, _yulduz, _RAQAM_YOL, _raqam, _tanga, _siyrak, _chizgi_vaqti, _qalam_orasi, _mini_odamcha, _choynak, _tezlik, _tor)
 
 BK = 1.0                      # 4–5 yoshli bola (Ogil) oʻlchami
 
@@ -72,8 +72,8 @@ def a_bogin_1():
     ona = Ona(s, OX, k=1.0).qara(5, 1).kul(0, 99)
     bola = _bola(s, BX).qara(-5, 1).kul(0, 6, 86, 100)
     vo, vb = _chapak_vaqt(10, 40, 3), _chapak_vaqt(54, 84, 3)
-    chapak(ona, 10, 40, marta=3, y=-78, keng=26, kalit_birga=True)
-    chapak(bola, 54, 84, marta=3, y=-80, keng=20, kalit_birga=True)
+    chapak(ona, 10, 40, marta=3, y=-78, kalit_birga=True)
+    chapak(bola, 54, 84, marta=3, y=-80, kalit_birga=True)
     _bogin_gapir(ona, vo)
     _bogin_gapir(bola, vb)
     bola.qara(-5, 1, yol={0: (-5, 1), 6: (-6, 4), 44: (-6, 4), 48: (-5, 1), 100: (-5, 1)}).qis(46)
@@ -86,11 +86,11 @@ def a_bogin_1():
                  + chaqna(s, [(130, 120, 0.7), (270, 104, 0.7)], 86, 98))
 
 
-def _chapaklar(odam, seanslar, y=-80, keng=20, kalit='birga', ust=None):
+def _chapaklar(odam, seanslar, y=-80, kalit='birga', ust=None):
     """Bir necha chapak seansi: seanslar [(a, b, marta)]. ust: {'ch': {foiz: nuqta}, 'ong': {...}} — seanslar
     orasidagi boshqa harakatlar. kalit: 'birga' (qoʻllar birga), 'dam' yoki {'ch': nuqta, 'ong': nuqta}."""
-    for yon, z in (('ch', -1), ('ong', 1)):
-        och, birga = (z * keng, y - 4), (z * 5, y)
+    for yon in ('ch', 'ong'):
+        och, birga = odam.chapak_nuqta(yon, y)
         yol = {0: 'dam', 100: 'dam'}
         for a, b, marta in seanslar:
             d = (b - a) / marta
@@ -165,7 +165,7 @@ def a_bogin_3():
     SO, SB = (10, 26, 2), (46, 66, 3)
     vo, vb = _chapak_vaqt(*SO), _chapak_vaqt(*SB)
     ona = Ona(s, OX, k=1.0).qara(5, 1).kul(0, 99)
-    _chapaklar(ona, (SO, (76, 94, 4)), y=-78, keng=26)
+    _chapaklar(ona, (SO, (76, 94, 4)), y=-78)
     _bogin_gapir(ona, vo)
     iyak = (-5, -101)
     bola = _bola(s, BX).kul(0, 6, 72, 100).qis(8, 60)
@@ -231,7 +231,7 @@ def a_birinchi_tovush_1():
     ona = Ona(s, OX, k=1.0).kul(0, 4, 40, 100).gapir(6, 18, qadam=5, kalit=False)
     ona.qatlam('ogiz_mmm', (19, 32), kalit=False)
     ona.qara(6, 1, yol={0: (6, 1), 40: (6, 1), 46: (8, 5), 84: (8, 5), 88: (6, 1), 100: (6, 1)})
-    chapak(ona, 86, 98, marta=2, y=-80, keng=24, kalit_birga=True)
+    chapak(ona, 86, 98, marta=2, y=-80, kalit_birga=True)
     bola = _bola(s, BX).qis(8, 40)
     bola.qara(6, 4, yol={0: (-5, 1), 34: (-5, 1), 38: (-6, 6), 41: (6, 6), 44: (8, 8), 64: (8, 8), 67: (8, 2), 86: (8, 2), 90: (-5, 1), 100: (-5, 1)})
     bola.kul(0, 4, 56, 62, 76, 100, kalit=True).gapir(48, 56, qadam=4, kalit=False).gapir(68, 76, qadam=4, kalit=False)
@@ -477,7 +477,7 @@ def a_dokon_1():
         yb.update({a - 2: 'dam', a + 3: tepa, b - 3: tepa, b + 2: 'dam'})
     yb[100] = 'dam'
     yb = {t_: v for t_, v in sorted(yb.items()) if t_ <= 100}
-    bola.qol('ch', tepa, yb, tomon='tashqi')
+    bola.qol('ch', tepa, yb)
     barmoq = ''.join(bola.kaftda('ch', f'<g {s.korin((a + 2, b - 2), kalit=(m == "mashina"))}>{_barmoqlar(DK_NARX[m], bola.k * 0.9, kaft=False)}</g>', siljish=(0, -4))
                      for m, (a, b) in korsat.items())
     bola.qara(-8, 6).kul(0, 4, 20, 30, 48, 58, 78, 100).gapir(20, 26, qadam=3, kalit=False).gapir(48, 54, qadam=3, kalit=False).gapir(78, 84, qadam=3, kalit=False)
@@ -570,12 +570,12 @@ def a_dokon_3():
         p_ = eo((X[m] - 2, DK_Y + 19))
         yo[a], yo[b - 2] = p_, p_
     yo[68] = 'dam'
-    _chapaklar(ona, ((76, 94, 3),), y=-82, keng=12, kalit='dam', ust={'ong': yo})   # yaqin kadr: kaftlar yelkadan ichkarida, tirsak pastga tushadi va kadrda qoladi
+    _chapaklar(ona, ((76, 94, 3),), y=-82, kalit='dam', ust={'ong': yo})   # yaqin kadr: kaftlar yelkadan ichkarida, tirsak pastga tushadi va kadrda qoladi
     o_orqa, o_old = _ikki_qatlam(s, ona, 'ong', ((28, 66),))
     ona.qara(8, 4).kul(0, 4, 70, 100).gapir(4, 22, qadam=4, kalit=False).gapir(30, 34, qadam=3, kalit=False).gapir(41, 45, qadam=3, kalit=False)
     # bola: barmoq bilan sanaydi (1, 2, 3, 4) va javob beradi
     tepa = (-50, -110)
-    bola.qol('ch', tepa, {0: 'dam', 26: 'dam', 31: tepa, 96: tepa, 99: 'dam', 100: 'dam'}, tomon='tashqi')
+    bola.qol('ch', tepa, {0: 'dam', 26: 'dam', 31: tepa, 96: tepa, 99: 'dam', 100: 'dam'})
     sanoq = [(1, 32, 42), (2, 42, 53), (3, 53, 59), (4, 59, 98)]
     barmoq = ''.join(bola.kaftda('ch', f'<g {s.korin((a, b), kalit=(son == 4))}>{_barmoqlar(son, bola.k * 0.9, kaft=False)}</g>', siljish=(0, -4))
                      for son, a, b in sanoq)
@@ -718,8 +718,8 @@ def a_uchdi_3():
     qiz.qatlam('ogiz_o', (28, 34), kalit=False).qatlam('qosh_baland', (26, 36), kalit=False).kul(36, 42, 50, 100)
     qiz.qatlam('ogiz_ochiq', (48, 64), kalit=True).qism('butun', s.sakra(68, 76, 84, dy=-12, eni=4))
     qiz.qara(-6, 1, yol={0: (-6, 1), 46: (-6, 1), 50: (0, 2), 100: (0, 2)})
-    _chapaklar(bola, ((66, 92, 5),), y=-80, keng=20, kalit='dam')
-    _chapaklar(ona, ((66, 92, 5),), y=-80, keng=26, kalit='dam')
+    _chapaklar(bola, ((66, 92, 5),), y=-80, kalit='dam')
+    _chapaklar(ona, ((66, 92, 5),), y=-80, kalit='dam')
     ona.kul(30, 100).gapir(3, 12, qadam=4, kalit=False).gapir(36, 44, qadam=4, kalit=False)
     bola.kul(30, 100).qatlam('ogiz_ochiq', (30, 38), kalit=False).qis(10)
     sway = s.bur(0, {0: 0, 48: 0, 52: -4, 56: 4, 60: -4, 64: 0, 100: 0}, nuqta=(UC_QX, YER))
@@ -792,7 +792,7 @@ def a_topishmoq_1():
     Ona har safar chapak chaladi."""
     s = Sahna(13)
     ona = Ona(s, TP_OX, k=1.0).qara(5, 1).kul(0, 99).gapir(4, 18, qadam=4, kalit=False).gapir(52, 66, qadam=4, kalit=False)
-    _chapaklar(ona, ((38, 48, 2), (86, 96, 2)), y=-80, keng=26, kalit='dam')
+    _chapaklar(ona, ((38, 48, 2), (86, 96, 2)), y=-80, kalit='dam')
     bola = _bola(s, TP_BX).qara(-5, 1).qis(8)
     bola.qol('ch', 'dam', {0: 'dam', **_oylash(s, bola, 'ch', 22, 32), **_oylash(s, bola, 'ch', 68, 78), 100: 'dam'})
     bola.qara(-5, 1, yol={0: (-5, 1), 22: (-5, 1), 25: (-3, -8), 32: (-3, -8), 35: (-5, 1), 68: (-5, 1), 71: (-3, -8), 78: (-3, -8),
@@ -1091,29 +1091,24 @@ def _lenta(ich='', eni=64, style=''):
             f'stroke-width="2"/>{ich}</g>')
 
 
-def _chizgi_seriya(s, ch, a, b, rang=AQL, eni=2.6, tanaf=1.2):
+def _chizgi_seriya(s, ch, a, b, rang=AQL, eni=2.6):
     """Bir necha chizgʻi a..b da ketma-ket chiziladi (uzunligiga qarab). Qaytaradi: (svg, [vaqtlar])."""
-    uz = [sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(pts + ([pts[0]] if y else []), pts[1:] + ([pts[0]] if y else [])))
-          for pts, y in ch]
-    birlik = (b - a - tanaf * (len(ch) - 1)) / sum(uz)
-    svg, vaqtlar, t = '', [], a
-    for (pts, y), L in zip(ch, uz):
-        t1 = t + L * birlik
-        g, v = _chizish(s, pts, round(t, 2), round(t1, 2), rang=rang, eni=eni, yopiq=y)
+    svg, vaqtlar = '', []
+    for (pts, y), (t0, t1) in zip(ch, _chizgi_vaqti(ch, a, b)):
+        g, v = _chizish(s, pts, t0, t1, rang=rang, eni=eni, yopiq=y)
         svg += g
         vaqtlar.append(v)
-        t = t1 + tanaf
     return svg, vaqtlar
 
 
 def _qalam_kaft(vaqtlar, uch, ichida=None):
     """Qalam uchi vaqtlari -> kaft yoʻli (chizgʻilar orasida qalam biroz koʻtariladi)."""
     yol = {}
-    for v in vaqtlar:
-        (t0, p0), (t1, p1) = v[0], v[-1]
-        yol[t0 - 0.5] = (p0[0] - uch[0] + 2, p0[1] - uch[1] - 5)
+    for v, (oldin, keyin) in zip(vaqtlar, _qalam_orasi(vaqtlar)):
+        p0, p1 = v[0][1], v[-1][1]
+        yol[oldin] = (p0[0] - uch[0] + 2, p0[1] - uch[1] - 5)
         yol.update({t_: (p[0] - uch[0], p[1] - uch[1]) for t_, p in _siyrak(v)})
-        yol[t1 + 0.5] = (p1[0] - uch[0] + 2, p1[1] - uch[1] - 5)
+        yol[keyin] = (p1[0] - uch[0] + 2, p1[1] - uch[1] - 5)
     return yol
 
 
@@ -1166,7 +1161,7 @@ def a_hikoya_3():
     x, y, w, h = HK_Q
     NA, NB = 30, 44                             # ona nom yozadi
     RA, RB = 50, 88                             # bola rasm chizadi
-    nom, nv = _chizgi_seriya(s, _hk_nom_chizgi(), NA, NB, rang=MUHIT, eni=2.2, tanaf=2)
+    nom, nv = _chizgi_seriya(s, _hk_nom_chizgi(), NA, NB, rang=MUHIT, eni=2.2)
     rasm, rv = _chizgi_seriya(s, _hk_rasm_chizgi(), RA, RB, rang=AQL, eni=2.6)
     # ona: taxtachani ushlaydi, nom yozadi
     OK_ = 1.3
@@ -1372,7 +1367,7 @@ def a_tajriba_2():
     ouch = (12 * PK, -7 * PK)
     odam_ = (TJ_X - 76, 250)
     oy = {0: odam_, A1 - 7: odam_, **_qalam_kaft(v1, ouch), B1 + 6: odam_, A2 - 7: odam_, **_qalam_kaft(v2, ouch), B2 + 6: odam_, 100: odam_}
-    _qol_yoli(ona, 'ong', odam_, {round(t_, 2): p for t_, p in sorted(oy.items())}, tomon='past')
+    _qol_yoli(ona, 'ong', odam_, {round(t_, 2): p for t_, p in sorted(oy.items())}, tomon='tabiiy')
     qalam = ona.kaftda('ong', f'<g transform="scale({PK})">{_mum(KUBIK, uch=(12, -7))}</g>')
     # nigohlar
     jad = (-6, -8)
@@ -1582,7 +1577,7 @@ def q_kutish_3():
     A, B = 18, 80
     eo = lambda v: _koz_ostida(ona, 'ong', v)
     ushla = eo((QX - 16, QC_STOL - 44))
-    _chapaklar(ona, ((84, 96, 3),), y=-80, keng=15, kalit='dam', ust={'ong': {4: 'dam', 9: ushla, 16: ushla, 21: 'dam'}})
+    _chapaklar(ona, ((84, 96, 3),), y=-80, kalit='dam', ust={'ong': {4: 'dam', 9: ushla, 16: ushla, 21: 'dam'}})
     bola.qol('ch', _koz_ostida(bola, 'ch', (QK_BX - 28, 250))).qol('ong', _koz_ostida(bola, 'ong', (QK_BX + 40, 250)))
     ona.qara(8, 4, yol={0: (10, 0), 22: (10, 0), 26: (8, 6), 80: (8, 6), 84: (12, 2), 100: (12, 2)})
     ona.kul(0, 99).gapir(2, 14, qadam=4, kalit=False).gapir(84, 96, qadam=4, kalit=False)
@@ -1650,8 +1645,8 @@ def j_kozbog_1():
     e = lambda v: _koz_ostida(ona, 'ong', v)
     tug = {4: 'dam', 9: e((hx - 4, hy + 2)), 12: e((hx - 2, hy - 2)), 15: e((hx - 4, hy + 3)), 18: e((hx - 2, hy - 1)), 23: 'dam'}
     vq1, vo, vq2 = _chapak_vaqt(30, 42, 3), _chapak_vaqt(50, 62, 3), _chapak_vaqt(72, 84, 3)
-    _chapaklar(ona, ((50, 62, 3),), y=-78, keng=20, kalit='dam', ust={'ong': tug})
-    _chapaklar(qiz, ((30, 42, 3), (72, 84, 3)), y=-84, keng=15, kalit='birga')
+    _chapaklar(ona, ((50, 62, 3),), y=-78, kalit='dam', ust={'ong': tug})
+    _chapaklar(qiz, ((30, 42, 3), (72, 84, 3)), y=-84, kalit='birga')
     rom = ona.kaftda('ong', f'<g {s.korin((0, 12), kalit=False)}><rect x="-12" y="-4" width="24" height="8" rx="3" fill="{ANOR}" stroke="{SIYOH}" stroke-width="2"/></g>')
     bola.bosh_ust(_koz_boglam(bola), s.harakat(O(1), {0: O(0), 12: O(0), 13: O(1), 100: O(1)}, ease='linear'))
     bola.bosh(0, {0: 0, 28: 0, 32: 9, 44: 9, 48: 0, 50: -9, 64: -9, 68: 0, 72: 9, 86: 9, 90: 0, 100: 0}).qatlam('ogiz_o', (30, 44), (50, 64), (72, 86), kalit=False)
@@ -1707,7 +1702,7 @@ def j_kozbog_2():
     bolak = [(14, 32, 52, 4), (46, 64, 52, 4)]
     yur = _yurish_bolak(s, bola, bolak, kalit_dx=52)
     vq = _chapak_vaqt(2, 12, 3) + _chapak_vaqt(34, 44, 3)
-    _chapaklar(qiz, ((2, 12, 3), (34, 44, 3)), y=-84, keng=15, kalit='birga',
+    _chapaklar(qiz, ((2, 12, 3), (34, 44, 3)), y=-84, kalit='birga',
                ust={'ch': {72: 'dam', 100: 'dam'}})
     bola.bosh_ust(_koz_boglam(bola))
     bola.bosh(5, {0: 0, 3: 8, 14: 8, 30: 3, 35: 8, 46: 8, 64: 3, 100: 3})

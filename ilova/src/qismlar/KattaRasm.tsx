@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { KorinishKonteksti } from '../qahramon'
-import { kattaRasm } from '../rasmlar'
+import { BOLA, kattaRasm } from '../rasmlar'
 import { HarakatliRasm } from './HarakatliRasm'
 import { Rasm } from './Rasm'
 
@@ -10,9 +10,14 @@ export function KattaRasm({ kalit }: { kalit: string | undefined }) {
   const korinish = useContext(KorinishKonteksti)
   return (
     <div className={r.tur === 'bosh' ? `katta-rasm katta-${r.nom}` : `katta-rasm katta-${r.tur}`}>
-      {r.tur === 'sahna' ? <Rasm sahna={r.sahna} /> : <HarakatliRasm src={r.src} korinish={r.tur === 'qadam' ? korinish : ''} />}
+      {r.tur === 'sahna' ? <Rasm sahna={r.sahna} /> : <HarakatliRasm src={r.src} korinish={r.odamli ? korinish : ''} />}
     </div>
   )
+}
+
+/** Sarlavhadagi kichik bola yuzi: profilda tanlangan jins va kiyim rangida. */
+export function BolaYuzi() {
+  return <HarakatliRasm src={BOLA} korinish={useContext(KorinishKonteksti)} />
 }
 
 /** Rasm ortidagi ikki och doira. Oʻyin qadami rasmining oʻz foni bor (xona yoki hovli): unga kalit berilsa, doira chizilmaydi. */

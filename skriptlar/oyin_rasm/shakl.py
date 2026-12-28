@@ -50,7 +50,9 @@ def azo(S, L1, L2, w, st, rang1, rang2, uchi, sk, qisqa=3, w3=None, yeng=None):
     t1, t2 = _tekis(t1), _tekis(t2)
     b1, b2 = bolak(sx, sy, ey, w[0], w[1]), bolak(sx, ey, oy, w3 or w[1], w[2])
     r = w[1] / 2
-    uch3 = st[2] if len(st) > 2 else ''
+    uch3, uch4 = (st[2], st[3]) if len(st) > 3 else ('', '')
+    if uch4:            # bilak burilishi: bosh barmoq toʻgʻri tomonda
+        uchi = f'<g {uch4}>{uchi}</g>'
     return (f'<g {st[0]}><path d="{b1}" {c1} stroke-width="{2 * sw:.2f}"/><path d="{b1}" {t1}/>'
             f'<g {st[1]}><path d="{b2}" {c2} stroke-width="{2 * sw:.2f}"/><path d="{b2}" {t2}/>'
             f'<g {uch3}>{uchi}</g></g><circle cx="{n(float(sx))}" cy="{n(float(ey))}" r="{r:.2f}" {t1}/>{yengcha}</g>')
@@ -88,9 +90,6 @@ def ona_soch(sahna, yotgan=False):
     """Uch xil soch: turmak, uzun, roʻmol. Hammasi rasmda bor, koʻrinish faqat bittasini koʻrsatadi.
     (tana ortidagi, yuz ortidagi, yuz oldidagi) qatlamlar. yotgan: qorni bilan yotganda soch va roʻmol yerdan oʻtib ketmasin."""
     tebran = sahna.tirik({0: T('rotate(-1.6deg)'), 50: T('rotate(1.6deg)'), 100: T('rotate(-1.6deg)')}, 4.2, nuqta=(0, -128), kech=0)
-    sirga = lambda z: sahna.tirik({0: T('rotate(-9deg)'), 50: T('rotate(9deg)'), 100: T('rotate(-9deg)')}, 2.1, nuqta=(z * 24, -126), kech=0)
-    quloq = ''.join(f'<ellipse cx="{z * 23.2}" cy="-130.5" rx="3.9" ry="5.2" class="tt"/><path d="M{z * 24.4} -133Q{z * 22.4} -130.5 {z * 24} -128" class="tc" stroke-width="1.1"/>'
-                    f'<g {sirga(z)}><circle cx="{z * 24}" cy="-122.3" r="2.4" fill="#F8C758"/></g>' for z in (-1, 1))
     kalta = lambda y, k: f' transform="translate(0 {y * (1 - k):.1f}) scale(1 {k})"' if yotgan else ''
     etak = ('<path d="M-29 -136C-30.5 -170 30.5 -170 29 -136C30 -119 27 -108 21 -102C12 -97 -12 -97 -21 -102C-27 -108 -30 -119 -29 -136Z" class="rl"/>' if yotgan else
             '<path d="M-29 -136C-30.5 -170 30.5 -170 29 -136C30 -119 27 -108 22.5 -101C28 -97 31 -90 31 -82C18 -71 -18 -71 -31 -82C-31 -90 -28 -97 -22.5 -101C-27 -108 -30 -119 -29 -136Z" class="rl"/>'
@@ -101,7 +100,6 @@ def ona_soch(sahna, yotgan=False):
     orqa = ('<g class="s-turmak"><path d="M-9 -162C-12.5 -177 -4 -182.5 3.5 -182C12.5 -181.5 16.5 -172 11.5 -162Z" class="s"/>'
             '<path d="M-4 -171C-2 -177 4 -178.5 9 -175.5M-3 -165.5C1 -171 7 -171.5 10.5 -168" class="sc" stroke-width="1.4" opacity=".75"/>'
             '<path d="M-27 -138C-27.5 -169 27.5 -169 27 -138C27 -126 24 -118 19 -113L-19 -113C-24 -118 -27 -126 -27 -138Z" class="s"/></g>'
-            f'<g class="s-turmak s-uzun">{quloq}</g>'
             f'<g class="s-romol">{etak}</g>')
     old = ('<g class="s-turmak"><path d="M-24.8 -129C-29.5 -158 -14 -164 1 -164C18 -164 29.5 -157 24.8 -129C24 -143 17 -150 8.5 -153.5C0 -147.5 -17 -147 -24.8 -129Z" class="s"/>'
            '<path d="M-24.6 -131C-26.2 -124 -24.5 -118 -21.5 -114.5C-23 -121 -22.8 -127 -21.9 -132.5Z" class="s"/>'

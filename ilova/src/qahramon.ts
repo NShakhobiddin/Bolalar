@@ -1,5 +1,5 @@
-// Oʻyin rasmlaridagi qahramonlar koʻrinishi: ona sochi, koʻylagi, bola jinsi va kiyimi.
-// Har rasm (dizayn/oyinlar/*.svg) ichida `/*k*/ … /**/` boʻlagi bor: ilova faqat shuni almashtiradi,
+// Rasmlardagi qahramonlar koʻrinishi: ona sochi, koʻylagi, bola jinsi va kiyimi.
+// Har odamli rasm (dizayn/oyinlar/*.svg va dizayn/rasmlar: quchoq, bagrida, bola, uyqu) ichida `/*k*/ … /**/` boʻlagi bor: ilova faqat shuni almashtiradi,
 // chizma va harakat oʻzgarmaydi. Variant va ranglar dizayn/oyinlar/korinish.json da
 // (python3 -m skriptlar.oyin_rasm yozadi). Hammasi boshidan ochiq: yutib olinadigan narsa yoʻq.
 
@@ -55,5 +55,5 @@ export function rasmniMosla(svg: string, css: string, tinch: boolean): string {
   return tinch ? korinishli.replace(HARAKAT, '') : korinishli
 }
 
-/** Hamma oʻyin rasmi uchun bitta koʻrinish: Ilova profil va mavzudan yigʻadi. */
+/** Hamma odamli rasm uchun bitta koʻrinish: Ilova profil va mavzudan yigʻadi. */
 export const KorinishKonteksti = createContext('')

@@ -214,7 +214,7 @@ def t_yostiq_2():
     bola.qol('ch', yoy_ch, {0: yoy_ch, 76: yoy_ch, 82: tep_ch, 94: tep_ch, 100: yoy_ch})
     bola.qol('ong', yoy_ong, {0: yoy_ong, 76: yoy_ong, 82: tep_ong, 94: tep_ong, 100: yoy_ong})
     ona = Ona(s, YS_ONA, k=YS_ONA_K).qara(-4, 3).kul(0, 99)
-    chapak(ona, 76, 94, marta=3, y=-74, keng=16)
+    chapak(ona, 76, 94, marta=3, y=-74)
     return s.svg(_daryo(s, 40, 240) + soya(YS_ONA, 50) + ona.chiz() + _yostiqlar(X)
                  + f'<g {_korin_sikl(s)}><g {sur}>{bola.chiz()}</g></g>'
                  + chaqna(s, [(X[3] - 32, 112, 0.8), (X[3] + 4, 92, 0.7)], 78, 96)
@@ -343,7 +343,7 @@ def a_juft_3():
     oy = {0: H, 8: H, 18: (HO[0] - 11, HO[1]), 24: (HO[0] - 11, HO[1]),
           30: P, 42: P, 50: 'dam', 100: 'dam'}
     oy = _mh(ona, oy)
-    chapak(ona, 54, 76, marta=3, y=-70, keng=16)
+    chapak(ona, 54, 76, marta=3, y=-70)
     oy.update({p: v for p, v in ona._kaft['ong'][1].items() if p >= 50})
     ona.qol('ong', 'dam', oy, tomon='past')
     ona.qol('ch', 'dam', ona._kaft['ch'][1])
@@ -586,7 +586,7 @@ def t_qisqich_2():
     L = (194, 170)
     ona.qol('ong', ona.mahalliy(*L), _mh(ona, {0: 'dam', 8: 'dam', 14: QS_B, 24: L, 62: L, 72: QS_B, 78: 'dam', 100: 'dam'}), tomon='past')
     ona.gapir(8, 20, qadam=6).gapir(46, 58, qadam=6).kul(36, 99)
-    chapak(bola, 42, 62, marta=3, y=-38, keng=12)
+    chapak(bola, 42, 62, marta=3, y=-38)
     bola.qara(-4, 2, {0: (-4, 2), 30: (-4, 2), 36: (-4, 5), 100: (-4, 5)}).kul(36, 99)
     yol = {0: QS_B, 14: QS_B, 24: L, 62: L, 72: QS_B, 100: QS_B}
     idish = _yur_bur(s, L, yol, 180, {0: 0, 24: 0, 34: 180, 54: 180, 62: 360, 100: 360},

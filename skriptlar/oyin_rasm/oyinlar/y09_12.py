@@ -181,7 +181,7 @@ def a_imo_3():
     _silkit(bola, 'ong', 8, 46, (24, -74), (34, -68), marta=4)
     bola.kul(8, 96).ogiz(10, 44)
     ona.qara(4, 1).qatlam('ogiz_o', (12, 40)).qatlam('qosh_baland', (12, 40)).kul(46, 98).gapir(50, 80, qadam=8)
-    chapak(ona, 50, 86, marta=4, y=-84, keng=22)
+    chapak(ona, 50, 86, marta=4, y=-84)
     bx, by = bola.sahnaga(29, -72)
     return s.svg(fon + ona.chiz() + bola.chiz() + _belgi_yoy(bx, by, 12, s.mayin((8, 48)), uzun=7)
                  + gap(ona, 1, style=s.mayin((50, 82)), k=0.7)
@@ -263,7 +263,7 @@ def a_yashir_3():
     yopiq, qolda = _och(s, bola, 12, 30)
     bola.qara(-4, 3).qatlam('ogiz_o', (28, 42)).kul(42, 98).ogiz(46, 80)
     ona.qara(4, 3).gapir(34, 62, qadam=8).kul(34, 98)
-    chapak(ona, 66, 94, marta=3, y=-84, keng=22)
+    chapak(ona, 66, 94, marta=3, y=-84)
     return s.svg(fon + ona.chiz() + _ayiq(s.sakra(30, dy=-8, eni=6)) + yopiq + bola.chiz() + qolda
                  + gap(ona, 1, style=s.mayin((34, 64)), k=0.7)
                  + chaqna(s, [(YA_A - 32, 186, 0.9), (YA_A + 8, 168, 0.8)], 30, 72, kalit=True)
@@ -347,7 +347,7 @@ def _qoshiq(s):
 def a_chapak_2():
     s = Sahna(6.4)
     ona, bola, fon = _qoshiq(s)
-    chapak(ona, 8, 84, marta=6, y=-84, keng=24)
+    chapak(ona, 8, 84, marta=6, y=-84)
     ona.gapir(8, 84, qadam=6.3).kul(8, 90)
     bola.qatlam('ogiz_o', (10, 34)).qatlam('qosh_baland', (10, 40)).kul(44, 96).qis(70)
     bola.qism('butun', s.sakra(46, 58, 70, 82, dy=-4, eni=5))
@@ -360,7 +360,7 @@ def a_chapak_2():
 def a_chapak_3():
     s = Sahna(6.4)
     ona, bola, fon = _qoshiq(s)
-    chapak(bola, 8, 54, marta=4, y=-46, keng=20, kalit_birga=True)
+    chapak(bola, 8, 54, marta=4, y=-46, kalit_birga=True)
     bola.kul(8, 98).ogiz(10, 54)
     ona.qatlam('ogiz_o', (12, 40)).qatlam('qosh_baland', (12, 40)).kul(46, 98).gapir(52, 82, qadam=8)
     for yon, z in (('ch', -1), ('ong', 1)):

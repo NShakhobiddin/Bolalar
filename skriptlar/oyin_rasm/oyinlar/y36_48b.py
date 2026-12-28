@@ -92,10 +92,10 @@ def a_naqsh_1():
     OL = (NQ_STAKAN[0] + 10, NQ_STAKAN[1] - 30)
     for i, (a, b) in enumerate(vaqt):
         Q = (NQ_X[i], NQ_Y)
-        yol.update({a - 4: OL, a: OL, b: (Q[0], Q[1] - 4), b + 3: (Q[0], Q[1] - 4), b + 8: 'dam'})
+        yol.update({a - (4 if i else 2): OL, a: OL, b: (Q[0], Q[1] - 4), b + 3: (Q[0], Q[1] - 4)})
         qolda += f'<g {s.korin((a, b + 1), kalit=False)}><g {s.yur(Q, _tash(OL, Q, a, b, oxiri=b + 1))}>{_anjom(turlar[i])}</g></g>'
         stolda += f'<g transform="translate({Q[0]} {Q[1]})"><g {s.korin((b + 1, 97))}>{_anjom(turlar[i])}</g></g>'
-    yol[100] = 'dam'
+    yol[vaqt[-1][1] + 8] = yol[100] = 'dam'
     _yol(ona, 'ong', 'dam', yol)
     for a, b in vaqt:
         ona.gapir(b, b + 6, qadam=3, kalit=False)
@@ -151,6 +151,8 @@ def a_naqsh_3():
         Q = (X[i], NQ_Y)
         yollar[yon].update({a - 3: U, a: U, b: (Q[0], Q[1] - 4), b + 2: (Q[0], Q[1] - 4)})
         yangi += f'<g {s.yur(Q, _tash(U, Q, a, b))}>{_anjom(turlar[i])}</g>'
+    navbatma(yollar['ch'], vaqt[:3], kotar=2, yaqin=3)
+    navbatma(yollar['ong'], vaqt[3:], kotar=2, yaqin=3)
     yollar['ch'][34] = 'dam'
     yollar['ong'][70] = 'dam'
     for yon in ('ch', 'ong'):
@@ -776,15 +778,15 @@ def t_ombir_2():
     OCH, YOP = 12, 3
     yol, bur, shar = {0: 'dam'}, {0: OCH}, ''
     for i in range(3):
-        a = 8 + 28 * i
+        a = 8 + 30 * i
         A, B = _kosada(OM_A, i), _kosada(OM_B, i)
         Ah, Bh = (A[0], A[1] - OM_UCH - 2), (B[0], B[1] - OM_UCH - 2)
-        yol.update({a - 4: (Ah[0], Ah[1] - 16), a: Ah, a + 4: Ah, a + 8: (Ah[0] + 16, Ah[1] - 24), a + 14: (Bh[0], Bh[1] - 18), a + 16: Bh, a + 19: Bh, a + 23: (Bh[0], Bh[1] - 18)})
+        yol.update({a - 3: (Ah[0], Ah[1] - 16), a: Ah, a + 4: Ah, a + 8: (Ah[0] + 16, Ah[1] - 24), a + 14: (Bh[0], Bh[1] - 18), a + 16: Bh, a + 19: Bh, a + 21: (Bh[0], Bh[1] - 18)})
         bur.update({a: OCH, a + 3: YOP, a + 16: YOP, a + 18: OCH})
         sy = {p: (v[0], v[1] + OM_UCH + 2) for p, v in yol.items() if a + 3 <= p <= a + 16}
         sy.update({0: A, a + 3: A, a + 16: B, 100: B})
         shar += f'<g {s.yur(B, sy)}>{_sharcha(rang=OM_RANG[i])}</g>'
-    yol[96], yol[100] = 'dam', 'dam'
+    yol[95], yol[100] = 'dam', 'dam'
     _yol(bola, 'ong', 'dam', yol)
     ombir = _qolda(s, bola, 'ong', _ombir(s, OCH, bur))
     bola.qara(-6, 8).kul(0, 99).qis(30, 70).qatlam('ogiz_til', (10, 90), kalit=False)
@@ -833,7 +835,7 @@ def t_ombir_3():
         f = lambda v: _koz_ostida(bola, yon, dam[yon] if v == 'dam' else v)
         bola.qol(yon, f('dam'), {p: f(v) for p, v in sorted(yollar[yon].items())}, tomon='past')
     bola.qara(-4, 8, {0: (2, 8), 40: (2, 8), 46: (-8, 8), 100: (-4, 8)}).kul(0, 99).qis(40, 80)
-    chapak(ona, 90, 99, marta=2, y=-84, kalit_birga=True)
+    chapak(ona, 88, 96, marta=2, y=-84, kalit_birga=True)
     ona.qara(9, 7).kul(0, 99)
     stol = (f'<rect x="-4" y="{OM_STOL}" width="{ENI + 8}" height="{YER + 6 - OM_STOL}" fill="{TANA_FON}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
             f'<rect x="-4" y="{YER + 6}" width="{ENI + 8}" height="{BOYI - YER}" fill="{TANA}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>')

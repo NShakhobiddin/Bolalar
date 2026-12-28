@@ -129,7 +129,7 @@ def _yonlab(s, bola, a, b, dx, qadam=2, qollar=None, kalit_qol=None, kalit=0.0):
         qol[y].update((qollar or {}).get(y, {}))
         qol[y].setdefault(100, qol[y][max(qol[y])])
         bola.oyoq(y, 'dam', dict(sorted(oyoq[y].items())), tomon='tashqi')
-        bola.qol(y, (kalit_qol or {}).get(y, _dv_kaft(bola, y)), dict(sorted(qol[y].items())), tomon='tashqi')
+        bola.qol(y, (kalit_qol or {}).get(y, _dv_kaft(bola, y)), dict(sorted(qol[y].items())))
     yol[100], chay[100] = (dx, 0), 0
     bola.qism('tana', s.bur(0, chay, nuqta=(0, -30)))
     return s.sur((dx * kalit, 0), yol, ease='linear')
@@ -194,7 +194,7 @@ def t_divan_3():
     ONA0, ONA1 = DV_ONA, 72
     ona = _dv_ona(s, ONA0).qara(-4, 3, {0: (-4, 2), 40: (-4, 2), 46: (-2, -1), 62: (-2, -1), 68: (4, 4), 100: (4, 4)})
     ona.kul(0, 30).gapir(4, 26, qadam=7).kul(74, 99, kalit=False).gapir(76, 92, qadam=8, kalit=False)
-    chapak(ona, 4, 26, marta=3, y=-74, keng=22)
+    chapak(ona, 4, 26, marta=3, y=-74)
     # qarsakdan keyin: chap kaft bolaning qoʻlidagi toʻpni oladi, boshdan baland koʻtarib oʻtadi, qoʻyadi
     bola = _dv_bola(s, DV_B1)
     kotar = bola.mahalliy(DV_TOP1[0] - 12, DV_TOP1[1] - 22)
@@ -202,16 +202,16 @@ def t_divan_3():
     TOP2 = (70, DV_TOP_Y)                                                      # yangi joy: bolaning chap tomonida
     dxo = ONA1 - ONA0
     ol = ona.mahalliy(TOP_B[0] + 2, TOP_B[1] - DV_TOP_R)
-    baland = (-30, -150)
+    baland = (-50, -146)
     qoy = ona.mahalliy(TOP2[0] - dxo + 2, TOP2[1] - DV_TOP_R - 2)
     chap = ona._kaft.get('ch')[1]
     yol = {p: v for p, v in chap.items() if p <= 30}
-    yol.update({30: _dv_suyanch(ona, 'ch'), 36: ol, 40: ol, 46: baland, 62: baland, 70: qoy, 74: qoy,
+    yol.update({0: _dv_suyanch(ona, 'ch'), 30: _dv_suyanch(ona, 'ch'), 36: ol, 40: ol, 46: baland, 62: baland, 70: qoy, 74: qoy,
                 82: _dv_suyanch(ona, 'ch'), 100: _dv_suyanch(ona, 'ch')})
     ona.qol('ch', qoy, yol)
     ong = ona._kaft.get('ong')[1]
     ong = {p: v for p, v in ong.items() if p <= 30}
-    ong.update({32: _dv_suyanch(ona, 'ong'), 100: _dv_suyanch(ona, 'ong')})
+    ong.update({0: _dv_suyanch(ona, 'ong'), 32: _dv_suyanch(ona, 'ong'), 100: _dv_suyanch(ona, 'ong')})
     ona.qol('ong', _dv_suyanch(ona, 'ong'), ong)
     # ona divan ortida chapga siljiydi (tizzalab): yengil tebranib
     siljish = {0: (0, 0), 46: (0, 0), 50: (dxo * 0.25, -4), 54: (dxo * 0.5, 0), 58: (dxo * 0.75, -4), 62: (dxo, 0), 100: (dxo, 0)}
@@ -465,7 +465,7 @@ def a_korqil_2():
     s = Sahna(8.4)
     ona, bola, fon = _kq_sahna(s)
     qo, qb = (KQ_H[0] - 8, KQ_H[1]), (KQ_H[0] + 8, KQ_H[1])
-    chapak(ona, 74, 94, marta=3, y=-78, keng=24)
+    chapak(ona, 74, 94, marta=3, y=-78)
     qarsak = ona._kaft['ong'][1]
     yol = {0: ona.mahalliy(150, 172), 6: ona.mahalliy(150, 172), 14: ona.mahalliy(*qo), 18: ona.mahalliy(*qo), 26: 'dam', 66: 'dam'}
     yol.update({p: v for p, v in qarsak.items() if p >= 68})
@@ -598,7 +598,7 @@ def a_burun_3():
     s = Sahna(8.4)
     ona, bola, fon = _br_sahna(s)
     ona.gapir(4, 20, qadam=6).qara(4, 1).qatlam('qosh_baland', 22, 46).kul(60, 99)
-    chapak(ona, 64, 88, marta=3, y=-62, keng=16, kalit_birga=True)
+    chapak(ona, 64, 88, marta=3, y=-62, kalit_birga=True)
     nb = _burun_nuqta(bola)
     tek = (nb[0] - 3, nb[1] + 5)
     bola.qol('ch', tek, {0: 'dam', 40: 'dam', 52: tek, 80: tek, 88: 'dam', 100: 'dam'}, tomon='past')

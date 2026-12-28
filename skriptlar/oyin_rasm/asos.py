@@ -175,24 +175,14 @@ class Sahna:
         k = {0: f(0, 0), a: f(0, 0), a + d * 0.25: f(0.25, 1), a + d * 0.7: f(0.7, 1), b: f(1, 0), 100: f(1, 0)}
         return self.harakat(f(0.4, 1) if kalit else f(0, 0), k, ease='linear')
 
-    def yur(self, kalit, nuqtalar=None, boluv=6):
+    def yur(self, kalit, nuqtalar=None, boluv=6, yelka=None):
         """Narsa nuqtadan nuqtaga yuradi, `kaft_yoli` bilan bir xil qadamda: qoʻldagi narsa kaftdan
-        ajralmaydi. kalit va nuqtalar (x, y) px hisobida."""
+        ajralmaydi. kalit va nuqtalar (x, y) px hisobida. yelka: ((x, y), qoʻl uzunligi, -1 chap | +1 oʻng, yuz) — kaft
+        yelka yoki yuz yonidan aylanib oʻtsa, narsa ham shunday yuradi."""
         f = lambda v: T(f'translate({v[0]:.1f}px,{v[1]:.1f}px)')
         if not nuqtalar:
             return self.harakat(f(kalit), origin='0 0')
-        tartib = sorted(nuqtalar)
-        kadr = {}
-        for a, b in zip(tartib, tartib[1:]):
-            A, B = nuqtalar[a], nuqtalar[b]
-            if A == B:
-                kadr[a] = f(A)
-                continue
-            for i in range(boluv):
-                t = i / boluv
-                k = silliq(t)
-                kadr[round(a + (b - a) * t, 2)] = f((A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k))
-        kadr[tartib[-1]] = f(nuqtalar[tartib[-1]])
+        kadr = {p: f(v) for p, v in yol_kadrlari(nuqtalar, boluv, *(yelka or ())).items()}
         return self.harakat(f(kalit), kadr, origin='0 0', ease='linear')
 
     def svg(self, *qismlar):
@@ -225,17 +215,146 @@ def ik(S, H, L1, L2, bukish=1):
     return t1, t2
 
 
-def ik_tanla(S, H, L1, L2, tomon='tashqi'):
-    """Ikki bukilishdan birini tanlaydi. tomon: 'tashqi' (tirsak tana oʻqidan uzoqda),
-    'ichki', 'past' (tirsak pastda), 'tepa', 'ong' (tirsak oʻngda), 'chap'."""
+KAFT_UZ = 7         # bilakdan kaft markazigacha (kaft qisqarmaydi)
+
+
+def qisqarish(S, H, L1, L2):
+    """Kaft yelkaga yaqin boʻlsa, qoʻl aslida oldinga — tomoshabin tomonga — uzatilgan: ikkala boʻlak qisqaroq
+    koʻrinadi. Aks holda tirsak yonga chiqib, qoʻl qanotga oʻxshab qoladi. 1 — toʻliq uzunlik."""
+    return max(0.62, min(1.0, 0.32 + 1.15 * math.dist(S, H) / (L1 + L2)))
+
+
+def _uzunlik(S, H, L1, L2, qisqa):
+    f = qisqarish(S, H, L1, L2) if qisqa else 1.0
+    return f, L1 * f, (L2 - KAFT_UZ) * f + KAFT_UZ if f < 1 else L2
+
+
+def _tirsaklar(S, H, L1, L2, tomon, qisqa=False):
+    """Ikki bukilish: [(baho, burchaklar)]. Baho katta boʻlgani tabiiyroq. tomon: 'tabiiy' (tirsak pastda va
+    tanadan sal tashqarida, tana oʻqini kesib oʻtmaydi), 'tashqi' (tana oʻqidan uzoqda), 'ichki', 'past', 'tepa', 'ong', 'chap'."""
     nat = []
+    z = -1 if S[0] < 0 else 1
+    f, L1, L2 = _uzunlik(S, H, L1, L2, qisqa)
     for b in (1, -1):
         t1, t2 = ik(S, H, L1, L2, b)
         p1 = math.radians(t1 + 90)
         E = S[0] + L1 * math.cos(p1), S[1] + L1 * math.sin(p1)
-        baho = {'tashqi': abs(E[0]), 'ichki': -abs(E[0]), 'past': E[1], 'tepa': -E[1], 'ong': E[0], 'chap': -E[0]}[tomon]
-        nat.append((baho, (t1, t2)))
-    return max(nat)[1]
+        if tomon == 'tabiiy':
+            baho = E[1] + 0.55 * z * E[0] - max(0, z * S[0] - 0.6 * L1 - z * E[0])
+        else:
+            baho = {'tashqi': abs(E[0]), 'ichki': -abs(E[0]), 'past': E[1], 'tepa': -E[1], 'ong': E[0], 'chap': -E[0]}[tomon]
+        if tomon in ('tabiiy', 'past') and E[1] < S[1] - 0.15 * L1:     # tirsak yelkadan yuqorida: yuz va boʻyin oldidan oʻtmasin
+            baho -= 2 * max(0, z * S[0] + 0.35 * L1 - z * E[0])
+        nat.append((baho, (t1, t2, f)))
+    return nat
+
+
+def ik_tanla(S, H, L1, L2, tomon='tabiiy', qisqa=False):
+    """Bitta poza uchun bukilish: (yelka, tirsak) burchagi va qisqarish."""
+    return max(_tirsaklar(S, H, L1, L2, tomon, qisqa))[1]
+
+
+def _bukish_yoli(kadr, L1, davom):
+    """Butun harakat uchun bukilishlar: tirsak narigi tomonga sakrab oʻtmaydi. Ikki narsa tortiladi: pozaning
+    tabiiyligi va tirsakning kadrlar orasidagi tezligi; sikl boshi va oxiri bir xil.
+    kadr: {foiz: _tirsaklar natijasi} -> {foiz: 0 yoki 1}."""
+    ps = sorted(kadr)
+    vaqt = lambda i: (ps[min(i + 1, len(ps) - 1)] - ps[max(i - 1, 0)]) / 2 * davom / 100
+    narx = lambda i, b: 1.5 * (max(kadr[ps[i]])[0] - kadr[ps[i]][b][0]) / L1 * vaqt(i)
+
+    def tirsak(p, b):
+        t1, _, f = kadr[p][b][1]
+        r = math.radians(t1 + 90)
+        return L1 * f * math.cos(r), L1 * f * math.sin(r)
+
+    def otish(i, a, b):
+        d = math.dist(tirsak(ps[i - 1], a), tirsak(ps[i], b)) / L1
+        tez = d / max((ps[i] - ps[i - 1]) * davom / 100, 0.01)      # soniyada yelka uzunliklari
+        almashdi = 0.5 + min(abs(kadr[ps[i - 1]][a][1][1]), abs(kadr[ps[i]][b][1][1])) / 25 if a != b else 0
+        return max(0, tez - 5) * d * 0.9 + almashdi
+    eng = None
+    for bosh in (0, 1):
+        jam, yol = {bosh: narx(0, bosh)}, {bosh: [bosh]}
+        for i in range(1, len(ps)):
+            yangi, yy = {}, {}
+            for b in (0, 1):
+                v, a = min((jam[a] + otish(i, a, b), a) for a in jam)
+                yangi[b], yy[b] = v + narx(i, b), yol[a] + [b]
+            jam, yol = yangi, yy
+        oxir = jam[bosh] if len(ps) > 1 else min(jam.values())
+        if eng is None or oxir < eng[0]:
+            eng = oxir, yol[bosh]
+    return dict(zip(ps, eng[1]))
+
+
+def _silliq_bukish(burchak, nuqtalar, davom, oyna=0.14):
+    """Tirsak narigi tomonga bukilsa (qoʻl deyarli toʻgʻri paytda), bu bir lahzada emas, ~0,25 soniyada boʻladi:
+    oʻsha lahza yonidagi oraliq kadrlar olib tashlanadi, burchaklar ravon oʻtadi. Kalit nuqtalar qoladi."""
+    ps = sorted(burchak)
+    e = oyna * 100 / davom
+    for a, b in zip(ps, ps[1:]):
+        if a not in burchak or b not in burchak:
+            continue
+        x, y = burchak[a][1], burchak[b][1]
+        if x * y < 0 and min(abs(x), abs(y)) > 3 and max(abs(x), abs(y)) < 60:
+            m = (a + b) / 2
+            for p in ps:
+                if abs(p - m) < e and p not in nuqtalar and p in burchak:
+                    del burchak[p]
+
+
+def yol_kadrlari(nuqtalar, boluv=6, S=None, uzunlik=0, z=0, yuz=None):
+    """Kalit nuqtalar orasidagi kadrlar: {foiz: (x, y)}. Kaft toʻgʻri chiziqda yuradi; chiziq yelkaning (S)
+    yonidan oʻtsa, kaft yelkani yoy boʻylab aylanib oʻtadi (aks holda tirsak bir lahzada aylanib ketadi).
+    yuz: (x, y, radius) — kaft yuz oldidan ham oʻtmaydi, uni tashqi tomondan aylanib oʻtadi."""
+    tartib = sorted(nuqtalar)
+    kadr = {}
+    for a, b in zip(tartib, tartib[1:]):
+        A, B = nuqtalar[a], nuqtalar[b]
+        if A == B:
+            kadr[a] = A
+            continue
+        yoy = _yoy_yol(A, B, S, uzunlik, z) if S else None
+        for i in range(boluv):
+            t = i / boluv
+            k = silliq(t)
+            P = yoy(k) if yoy else (A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k)
+            kadr[round(a + (b - a) * t, 2)] = _yuzsiz(P, A, B, yuz, z) if yuz and i else P
+    kadr[tartib[-1]] = nuqtalar[tartib[-1]]
+    return kadr
+
+
+def _yuzsiz(P, A, B, yuz, z):
+    """Yuz oldidagi oraliq nuqtani yuz chetiga suradi. Harakat yuzning oʻzida boshlansa yoki tugasa (iyakka,
+    ogʻizga qoʻl tegishi), faqat shu nuqtagacha boʻlgan doira hisobga olinadi."""
+    C, r = yuz[:2], yuz[2]
+    r = min(r, math.dist(A, C) * 0.98, math.dist(B, C) * 0.98)
+    dx, dy = P[0] - C[0], P[1] - C[1]
+    if math.hypot(dx, dy) >= r:
+        return P
+    a, b = A[0] - C[0], B[0] - C[0]
+    if a * b < 0 and min(abs(a), abs(b)) > 0.4 * r:         # yuzning bir yonidan narigi yoniga: iyak ostidan
+        return P[0], C[1] + math.copysign(math.sqrt(r * r - dx * dx), 1 if A[1] + B[1] > 2 * C[1] - r else -1)
+    yon = z if (a + b) * z > -0.4 * r else -z               # pastdan tepaga: yuzning yonidan
+    return C[0] + yon * math.sqrt(r * r - dy * dy), P[1]
+
+
+def _yoy_yol(A, B, S, uzunlik, z):
+    """Yelka atrofidagi yoy, agar toʻgʻri chiziq yelkaga juda yaqin kelsa; boʻlmasa None."""
+    ra, rb = math.dist(A, S), math.dist(B, S)
+    d = math.dist(A, B)
+    t = max(0, min(1, ((S[0] - A[0]) * (B[0] - A[0]) + (S[1] - A[1]) * (B[1] - A[1])) / (d * d)))
+    yaqin = math.dist((A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t), S)
+    if yaqin > 0.5 * uzunlik or yaqin > 0.86 * min(ra, rb):
+        return None
+    fa = math.atan2(A[1] - S[1], A[0] - S[0])
+    f = (math.atan2(B[1] - S[1], B[0] - S[0]) - fa + math.pi) % (2 * math.pi) - math.pi
+    if abs(f) > math.radians(150):          # deyarli qarama-qarshi: tashqaridan (tanadan uzoqdan) aylanadi
+        if math.cos(fa + f / 2) * z < 0:
+            f -= math.copysign(2 * math.pi, f)
+    if abs(f) < math.radians(25):
+        return None
+    return lambda k: (S[0] + (ra + (rb - ra) * k) * math.cos(fa + f * k), S[1] + (ra + (rb - ra) * k) * math.sin(fa + f * k))
 
 
 def uch(S, L1, L2, a1, a2):
@@ -269,19 +388,33 @@ def _yoy(kadrlar):
 
 
 def boglam_style(sahna, S, L1, kalit, kadrlar=None, ease='linear', L2=0):
-    """(yelka_style, tirsak_style): kalit va kadrlar (yelka, tirsak) burchaklarida."""
+    """(yelka_style, tirsak_style, bilak_style): kalit va kadrlar — (yelka, tirsak) burchagi va qisqarish.
+    Qisqarish boʻlakning oʻz oʻqi boʻylab: tirsak va kaft guruhlari uni qaytarib qoʻyadi, kaft hech qachon ezilmaydi."""
+    # boshqa kadrlarda ham bir xil transform roʻyxati boʻlsin (aks holda brauzer oraliqni notoʻgʻri hisoblaydi)
+    qisqa = lambda v: len(v) > 2 and v[2] < 0.995
+    uzun = qisqa(kalit) or any(qisqa(v) for v in (kadrlar or {}).values())
+    m = lambda v, teskari=False: f'{(1 / v[2] if teskari else v[2]):.3g}'
+    y1 = lambda v: T(f'rotate({v[0]:.1f}deg)' + (f' scaleY({m(v)})' if uzun else ''))
+    y2 = lambda v: T((f'scaleY({m(v, True)}) ' if uzun else '') + f'rotate({v[1]:.1f}deg)' + (f' scaleY({m(v)})' if uzun else ''))
+    y3 = lambda v, w: T((f'scaleY({m(v, True)}) ' if uzun else '') + f'rotate({w:g}deg)')
     k1 = k2 = None
     if kadrlar:
         kadrlar = _yoy(kadrlar)
-        k1 = {p: T(f'rotate({v[0]:.1f}deg)') for p, v in kadrlar.items()}
-        k2 = {p: T(f'rotate({v[1]:.1f}deg)') for p, v in kadrlar.items()}
+        k1, k2 = {p: y1(v) for p, v in kadrlar.items()}, {p: y2(v) for p, v in kadrlar.items()}
         # bir xil qiymatli ketma-ket kadrlar animatsiyasiz qoladi
         if len(set(k1.values())) == 1 and len(set(k2.values())) == 1:
             k1 = k2 = None
-    k3 = _bilak(sahna, kadrlar) if k1 and L2 else None
-    return (sahna.harakat(T(f'rotate({kalit[0]:.1f}deg)'), k1, nuqta=S, ease=ease),
-            sahna.harakat(T(f'rotate({kalit[1]:.1f}deg)'), k2, nuqta=(S[0], S[1] + L1), ease=ease),
-            sahna.harakat(T('none'), k3, nuqta=(S[0], S[1] + L1 + L2 - 7), ease=ease) if k3 else '')
+    w = _bilak(sahna, kadrlar) if k1 and L2 else None
+    k3 = None
+    if k1 and (uzun or w):
+        k3 = {p: y3(v, w[p] if w else 0) for p, v in kadrlar.items()}
+        if len(set(k3.values())) == 1:
+            k3 = None
+    bilak = ''
+    if L2 and (uzun or k3):
+        bilak = sahna.harakat(y3(kalit, 0) if uzun else T('none'), k3, nuqta=(S[0], S[1] + L1 + L2 - KAFT_UZ), ease=ease)
+    return (sahna.harakat(y1(kalit), k1, nuqta=S, ease=ease),
+            sahna.harakat(y2(kalit), k2, nuqta=(S[0], S[1] + L1), ease=ease), bilak)
 
 
 def _bilak(sahna, kadrlar, kuch=0.055, chek=20):
@@ -297,36 +430,78 @@ def _bilak(sahna, kadrlar, kuch=0.055, chek=20):
         old = old * 0.45 + tez[p] * 0.55
         k[p] = round(old, 1)
     k[tartib[0]] = k[tartib[-1]] = 0
-    if max(abs(v) for v in k.values()) < 1.5:
-        return None
-    return {p: T(f'rotate({v:g}deg)') for p, v in k.items()}
+    return None if max(abs(v) for v in k.values()) < 1.5 else k
 
 
-def kaft_yoli(sahna, S, L1, L2, kalit, nuqtalar, tomon='tashqi', boluv=6):
+def kaft_yoli(sahna, S, L1, L2, kalit, nuqtalar, tomon='tabiiy', boluv=6, z=0, yuz=None):
     """Kaft nuqtadan nuqtaga toʻgʻri chiziqda yuradi; har oraliq kadrda burchaklar qayta
     hisoblanadi. Burchak emas, nuqta berilgani uchun qoʻl chetga aylanib ketmaydi.
-    kalit: harakatsiz rejimdagi kaft nuqtasi. nuqtalar: {foiz: (x, y)} yoki None."""
+    kalit: harakatsiz rejimdagi kaft nuqtasi. nuqtalar: {foiz: (x, y)} yoki None.
+    z: -1 chap, +1 oʻng qoʻl (kaft koʻtarilganda buriladi); 0 — oyoq."""
     if os.environ.get('QOL_YETMAYDI'):          # tekshiruv: kaft yetmaydigan nuqtalar (qoʻl choʻzilib qoladi)
         for p, v in [('kalit', kalit)] + sorted((nuqtalar or {}).items()):
             d = math.hypot(v[0] - S[0], v[1] - S[1])
             if d > (L1 + L2) * 1.03:
                 print(f'  qoʻl yetmaydi: {p}: {d:.1f} > {L1 + L2}', file=sys.stderr)
     if not nuqtalar:
-        return boglam_style(sahna, S, L1, ik_tanla(S, kalit, L1, L2, tomon))
+        b = ik_tanla(S, kalit, L1, L2, tomon, bool(z))
+        return boglam_style(sahna, S, L1, b, L2=L2 if z else 0) + (_kaft_buril(sahna, S, L1 + L2, z, b),)
+    nuqtalar = {round(p, 2): v for p, v in nuqtalar.items()}
     tartib = sorted(nuqtalar)
-    kadr = {}
-    for a, b in zip(tartib, tartib[1:]):
-        A, B = nuqtalar[a], nuqtalar[b]
-        if A == B:
-            kadr[a] = ik_tanla(S, A, L1, L2, tomon)
-            continue
-        for i in range(boluv):
-            t = i / boluv
-            k = silliq(t)
-            Hn = A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k
-            kadr[round(a + (b - a) * t, 2)] = ik_tanla(S, Hn, L1, L2, tomon)
-    kadr[tartib[-1]] = ik_tanla(S, nuqtalar[tartib[-1]], L1, L2, tomon)
-    return boglam_style(sahna, S, L1, ik_tanla(S, kalit, L1, L2, tomon), kadr, L2=L2)
+    ikki = lambda H: _tirsaklar(S, H, L1, L2, tomon, bool(z))
+    kadr = {p: ikki(v) for p, v in yol_kadrlari(nuqtalar, boluv, *((S, L1 + L2, z, yuz) if z else ())).items()}
+    tanlov = _bukish_yoli(kadr, L1, sahna.davom)
+    burchak = {p: kadr[p][b][1] for p, b in tanlov.items()}
+    _silliq_bukish(burchak, nuqtalar, sahna.davom)
+    # harakatsiz poza: harakatdagi xuddi shu nuqtaning bukilishi
+    yaqin = min(tartib, key=lambda p: math.dist(nuqtalar[p], kalit))
+    kb = ikki(kalit)[tanlov[yaqin]][1] if math.dist(nuqtalar[yaqin], kalit) < 12 else ik_tanla(S, kalit, L1, L2, tomon, bool(z))
+    return boglam_style(sahna, S, L1, kb, burchak, L2=L2) + (_kaft_buril(sahna, S, L1 + L2, z, kb, burchak),)
+
+
+def kaft_teskari(z, burchak, avval=None):
+    """Bosh barmoq teskari tomonga oʻtadimi? Qoʻl osilganda bosh barmoq tana tomonda, yonga yoki yuqoriga
+    koʻtarilganda bilak buriladi: bosh barmoq yuqorida, boshga qaragan tomonda. z: -1 chap, +1 oʻng qoʻl."""
+    teta = (-z * (burchak[0] + burchak[1]) + 180) % 360 - 180        # 0 pastga, 90 tashqariga, -90 ichkariga
+    chet = 0 if avval is None else (-14 if avval else 14)
+    return teta > 52 + chet or teta < -128 - chet
+
+
+def _kaft_buril(sahna, S, uzunlik, z, kalit, burchak=None):
+    """Kaftning bilak oʻqi atrofida burilishi (scaleX): koʻtarilganda bosh barmoq toʻgʻri tomonda boʻlsin."""
+    if not z:
+        return ''
+    f = lambda v: T(f'scaleX({v:g})')
+    asos = f(-1) if kaft_teskari(z, kalit) else T('none')
+    nuqta = (S[0], S[1] + uzunlik)
+    if not burchak:
+        return '' if asos == T('none') else sahna.harakat(asos, nuqta=nuqta)
+    ps = sorted(burchak)
+    hol = kaft_teskari(z, burchak[ps[0]])
+    holat, otish = hol, []
+    for p in ps[1:]:
+        yangi = kaft_teskari(z, burchak[p], holat)
+        if yangi != holat:
+            otish.append((p, yangi))
+            holat = yangi
+    if holat != hol:                    # sikl boshi va oxiri bir xil boʻlsin
+        otish.append((99.5, hol))
+    e = 9 / sahna.davom                 # yarim burilish 0,09 soniya
+    i = 0
+    while i < len(otish) - 1:           # juda tez ortga qaytish: burilmaydi
+        if otish[i + 1][0] - otish[i][0] < 3 * e:
+            del otish[i:i + 2]
+        else:
+            i += 1
+    if not otish:
+        asos = f(-1) if hol else T('none')
+        return '' if not hol else sahna.harakat(asos, nuqta=nuqta)
+    v = lambda h: -1 if h else 1
+    k = {0: f(v(hol)), 100: f(v(hol))}
+    for p, h in otish:
+        p = min(max(p, 1.1 * e), 100 - 1.1 * e)
+        k[round(p - e, 2)], k[round(p, 2)], k[round(p + 0.01, 2)], k[round(p + e, 2)] = f(v(not h)), f(0.35 * v(not h)), f(0.35 * v(h)), f(v(h))
+    return sahna.harakat(asos, k, nuqta=nuqta, ease='linear')
 
 
 # ---------------- Oddiy shakllar ----------------

@@ -180,12 +180,27 @@ def emakla(s, bola, a, b, sikl=2, qadam=16, kalit_sur=None, qoshimcha=None):
     return s.yur(kalit_sur or (0, 0), yur)
 
 
-def chapak(odam, a, b, marta=3, y=-76, keng=24, kalit_birga=False):
+def navbatma(yol, ishlar, kotar=3, yaqin=4):
+    """Ketma-ket ishlarda qoʻl ikki joyga birdan intilmasin. ishlar: [(olish, qoʻyish)]; yol da har ish
+    `olish - yaqin` da narsa ustiga keladi, `qoʻyish + kotar` da koʻtariladi. Ikki ish orasi bunga tor boʻlsa,
+    koʻtarilish va yaqinlashish shu oraliqqa teng boʻlinadi; juda tor boʻlsa, kaft toʻgʻri keyingisiga boradi."""
+    ishlar = sorted(ishlar)
+    for (_, b), (a, _) in zip(ishlar, ishlar[1:]):
+        if b + kotar < a - yaqin - 0.5:
+            continue
+        k1, k2 = min(yol, key=lambda t: abs(t - b - kotar)), min(yol, key=lambda t: abs(t - a + yaqin))
+        v1, v2 = yol.pop(k1), yol.pop(k2)
+        if a - b >= 3:
+            yol[b + (a - b) * 0.25], yol[a - (a - b) * 0.25] = v1, v2
+    return yol
+
+
+def chapak(odam, a, b, marta=3, y=-76, kalit_birga=False):
     """Qarsak: a..b oraligʻida qoʻllar `marta` marta uchrashadi (koʻkrak oldida, y balandlikda).
     Oraliqdan tashqarida qoʻllar dam holatida."""
     d = (b - a) / marta
-    for yon, z in (('ch', -1), ('ong', 1)):
-        och, birga = (z * keng, y - 4), (z * 5, y)
+    for yon in ('ch', 'ong'):
+        och, birga = odam.chapak_nuqta(yon, y)
         yol = {0: 'dam', max(a - 6, 0): 'dam', a: och}
         for i in range(marta):
             yol[a + d * i + d * 0.5] = birga

@@ -233,7 +233,7 @@ def t_lenta_3():
     bola.qol('ch', yoy_ch, {0: 'dam', 4: 'dam', 10: yoy_ch, 74: yoy_ch, 80: (-22, -90), 94: (-22, -90), 100: 'dam'})
     bola.qol('ong', yoy_ong, {0: 'dam', 4: 'dam', 10: yoy_ong, 74: yoy_ong, 80: (22, -90), 94: (22, -90), 100: 'dam'})
     ona = Ona(s, 282, k=0.96).qara(-4, 4).kul(0, 99).gapir(30, 40, qadam=5)
-    chapak(ona, 78, 94, marta=3, y=-74, keng=16)
+    chapak(ona, 78, 94, marta=3, y=-74)
     return s.svg(_paypoqlar(22, YER + 4) + soya(282, 50) + ona.chiz() + _lenta_chiz(X0, X1)
                  + f'<g {_korin_sikl(s)}><g {yur}>{bola.chiz()}</g></g>'
                  + chaqna(s, [(B1 - 30, 150, 0.8), (B1 + 4, 128, 0.7)], 78, 96))
@@ -320,7 +320,7 @@ def t_savat_2():
     top_uch = f'<g {s.korin((32, 56), kalit=False)}><g {s.yur(tush, uch)}>{_paypoq_top()}</g></g>'
     bola = Kichkintoy(s, 36, k=0.94).qara(5, 2, {0: (5, 2), 30: (6, 1), 40: (7, -3), 50: (7, 3), 100: (6, 3)})
     bola.kul(52, 99).qis(24)
-    chapak(bola, 56, 72, marta=3, y=-58, keng=14)
+    chapak(bola, 56, 72, marta=3, y=-58)
     return s.svg(soya(104, 50) + ona.chiz(qolsiz=('ong',)) + soya(SX, 34) + _savat_ichida(s, SX, top_uch)
                  + qolda + ona.qol_svg('ong') + soya(36, 22) + bola.chiz() + _pp_uyum(176, YER)
                  + chaqna(s, [(SX - 26, 196, 0.8), (SX + 22, 186, 0.7)], 54, 70))
@@ -350,7 +350,7 @@ def t_savat_3():
     top_uch = f'<g {s.korin((22, 42), kalit=False)}><g {s.yur(tush, uch)}>{_paypoq_top(SA_R, QALB)}</g></g>'
     ichi = ''.join(f'<g transform="translate({SX + dx} {YER - 15})">{_paypoq_top(SA_R, r)}</g>' for dx, r in ((-12, KUBIK), (12, MUHIT)))
     ona = Ona(s, 292, k=0.88).qara(-5, 4, {0: (-6, 2), 30: (-6, 2), 40: (-5, 5), 100: (-5, 5)}).kul(0, 99)
-    chapak(ona, 38, 50, marta=2, y=-74, keng=14)
+    chapak(ona, 38, 50, marta=2, y=-74)
     ol_o = ona.mahalliy(SX + 14, YER - SA_BOYI + 4)
     kor = ona.mahalliy(SX + 30, 178)
     ona.qol('ch', 'dam', {0: 'dam', 50: 'dam', 60: ol_o, 66: ol_o, 74: kor, 100: kor}, tomon='past')

@@ -73,7 +73,7 @@ def a_qarama_1():
             ch[t0], ong[t0] = 'dam', 'dam'
             ch[t0 + 5], ong[t0 + 5] = poza[0], poza[1]
             ch[t0 + 16 - kech], ong[t0 + 16 - kech] = poza[0], poza[1]
-        ch[46], ong[46] = 'dam', 'dam'
+        ch[45 + kech / 4], ong[45 + kech / 4] = 'dam', 'dam'
         y0 = 48 + kech
         ong[y0] = 'dam'
         for i in range(4):
@@ -401,7 +401,7 @@ def t_tosiq_2():
     s = Sahna(12)
     BX, OX = 52, 286                                 # ona toʻliq kadrda (oʻng chetdan kesilmaydi)
     ona = Ona(s, OX, k=0.88, holat='tik').qara(-6, 4).kul(0, 99).qis(20)
-    chapak(ona, 82, 96, marta=2, y=-72, keng=20, kalit_birga=True)
+    chapak(ona, 82, 96, marta=2, y=-72, kalit_birga=True)
     bola = _bola(s, BX).kul(0, 99).gapir(6, 26, qadam=5, kalit=False)
     bola.qara(5, 2, yol={0: (4, 2), 6: (6, 4), 14: (7, 5), 22: (6, 2), 30: (4, 2), 100: (4, 2)})
     tashqi, sakra = _tosiq_otish(s, bola, BX, 34)
@@ -429,7 +429,7 @@ def t_tosiq_3():
     ona_g = f'<g {yangila}><g {tashqi}>{soya(OX, 38)}<g {sakra}>{ona.chiz()}</g></g></g>'
     bola = _bola(s, BX).qara(-6, 2).kul(0, 99)
     bola.qatlam('ogiz_ochiq', (30, 40), (62, 72), kalit=False)
-    chapak(bola, 28, 44, marta=3, y=-84, keng=18, kalit_birga=True)
+    chapak(bola, 28, 44, marta=3, y=-84, kalit_birga=True)
     bola.qism('butun', s.sakra(64, 76, dy=-8, eni=4))
     return s.svg(_lenta(*TS_LENTA) + _pol_yostiq(TS_YOSTIQ) + _stul(TS_STUL) + ona_g + soya(BX, 24) + bola.chiz()
                  + chaqna(s, [(TS_YOSTIQ, 150, 0.8)], 24, 38) + yurak(BX - 34, 120, 1.0, s.suz(64, 90, dy=-16, kalit=False)))
@@ -710,7 +710,7 @@ def t_qaychi_3():
     ona, bola = _qc_odamlar(s)
     ona.qara(8, 6).kul(0, 99).qis(40).gapir(76, 90, qadam=4, kalit=False)
     bola.qara(-2, 7).kul(0, 99).qis(70)
-    chapak(ona, 74, 94, marta=3, y=-84, keng=22, kalit_birga=True)
+    chapak(ona, 74, 94, marta=3, y=-84, kalit_birga=True)
     VX0, VX1, VY0, VY1 = 142, 250, 190, 250
     bola.qol('ch', _koz_ostida(bola, 'ch', (VX0 + 2, 224)))
     UX, UY, UE, UB = 204, 236, 38, 24                       # uy devori: oʻrta x, pastki y, eni, boʻyi
@@ -813,7 +813,7 @@ def t_velosiped_1():
     s = Sahna(12)
     BX, OX = 46, 288
     ona = Ona(s, OX, k=0.86, holat='tik').qara(-7, 4).kul(0, 99).qis(30).gapir(84, 92, qadam=4, kalit=False)
-    chapak(ona, 82, 96, marta=2, y=-72, keng=20, kalit_birga=True)
+    chapak(ona, 82, 96, marta=2, y=-72, kalit_birga=True)
     bola = _DubulgaliOgil(s, BX, k=VL_K).kul(0, 99).qara(4, 1)
     for yon in ('ch', 'ong'):
         bola.qol(yon, _yetkaz(bola, yon, (VL_RUL[0] - 2 if yon == 'ch' else VL_RUL[0] + 4, VL_RUL[1])))
@@ -1185,8 +1185,9 @@ def _raqs(s, odam, oraliqlar, qollar, qotish=None, zarb=12, bola=True, qot_chay=
     odam.qism('butun', s.harakat(sakra[0] if kalit_qot else T('none'), sakra))
 
 
-RQ_BOLA_Q = (((-34, -126), (36, -96)), ((-36, -96), (34, -126)))
-RQ_ONA_Q = (((-36, -160), (66, -110)), ((-66, -110), (36, -160)))
+# raqs: bir qoʻl baland, ikkinchisi yelka boʻyida; tirsaklar doim pastda va tashqarida, bilak yuz oldidan oʻtmaydi
+RQ_BOLA_Q = (((-38, -122), (37, -103)), ((-37, -103), (38, -122)))
+RQ_ONA_Q = (((-60, -174), (72, -130)), ((-72, -130), (60, -174)))
 
 
 @sahna('t_raqs', 1)
@@ -1773,7 +1774,7 @@ def a_qofiya_3():
     bola.qara(-5, 1, yol={0: (-5, 1), 36: (-5, 1), 40: (-2, -6), 46: (-2, -6), 50: (-5, 1), 100: (-5, 1)})
     # ona: ritmda qarsak (sheʼr), soʻng qoʻli bilan navbat beradi, oxirida quvonib qarsak
     d = 4
-    och_ch, och_ong, birga_ch, birga_ong = (-22, -88), (22, -88), (-5, -84), (5, -84)
+    (och_ch, birga_ch), (och_ong, birga_ong) = (ona.chapak_nuqta(yon, -82) for yon in ('ch', 'ong'))
     ych, yong = {0: 'dam', 2: och_ch}, {0: 'dam', 2: och_ong}
     for i in range(8):
         t_ = 4 + i * d
@@ -2188,6 +2189,8 @@ def a_juftini_top_1():
         q[p - 4], q[p] = (d[0], d[1] - 6), (d[0], d[1] - 6)
         q[p + 8], q[p + 11] = (joy[0], joy[1] - 6), (joy[0] + (6 if kim == 'ona' else -6), joy[1] - 14)
     o_dam, b_dam = (98, 212), (240, 210)
+    for kim in qyol:
+        navbatma(qyol[kim], [(p, p + 8) for _, k, p in navbat if k == kim], kotar=3, yaqin=4)
     oy = {0: o_dam, 100: o_dam, 64: o_dam}
     oy.update(qyol['ona'])
     by = {0: b_dam, 100: b_dam, 44: b_dam}
@@ -2754,17 +2757,36 @@ def _reja_rasm(s, a=None, b=None):
     ch = _reja_chizgilar()
     if a is None:
         return ''.join(_chizish(s, p, 0, 0.5, rang=RR_RANG, eni=2.6, yopiq=y)[0] for p, y in ch), []
-    uz = [sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(pts + ([pts[0]] if y else []), pts[1:] + ([pts[0]] if y else []))) for pts, y in ch]
-    TANAF = 1.2                                     # chizgʻilar orasida qalamni koʻchirish
-    birlik = (b - a - TANAF * (len(ch) - 1)) / sum(uz)
-    svg, vaqtlar, t = '', [], a
-    for (pts, y), L in zip(ch, uz):
-        t1 = t + L * birlik
-        g, v = _chizish(s, pts, round(t, 2), round(t1, 2), rang=RR_RANG, eni=2.6, yopiq=y)
+    svg, vaqtlar = '', []
+    for (pts, y), (t0, t1) in zip(ch, _chizgi_vaqti(ch, a, b)):
+        g, v = _chizish(s, pts, t0, t1, rang=RR_RANG, eni=2.6, yopiq=y)
         svg += g
         vaqtlar.append(v)
-        t = t1 + TANAF
     return svg, vaqtlar
+
+
+def _chizgi_vaqti(ch, a, b, tanaf=9):
+    """Chizgʻilar vaqti: qalam har birini uzunligiga, oraliqni esa masofasiga qarab bosib oʻtadi (qoʻl bir
+    chizgʻidan ikkinchisiga sakramaydi). ch: [(nuqtalar, yopiqmi)]. Qaytaradi: [(boshi, oxiri)]."""
+    uz = [sum(math.dist(p, q) for p, q in zip(pts, pts[1:] + ([pts[0]] if y else []))) for pts, y in ch]
+    oxir = [pts[0] if y else pts[-1] for pts, y in ch]
+    ora = [tanaf + 0.8 * math.dist(p, pts[0]) for p, (pts, _) in zip(oxir, ch[1:])] + [0]
+    birlik = (b - a) / (sum(uz) + sum(ora))
+    nat, t = [], a
+    for L, o in zip(uz, ora):
+        nat.append((round(t, 2), round(t + L * birlik, 2)))
+        t += (L + o) * birlik
+    return nat
+
+
+def _qalam_orasi(vaqtlar):
+    """Chizgʻilar orasida qalam koʻtarilib-tushadigan vaqtlar: [(boshlanishdan oldin, tugagandan keyin)]."""
+    nat = []
+    for i, v in enumerate(vaqtlar):
+        old = v[0][0] - vaqtlar[i - 1][-1][0] if i else 2.5
+        key = vaqtlar[i + 1][0][0] - v[-1][0] if i + 1 < len(vaqtlar) else 2.5
+        nat.append((v[0][0] - old * 0.2, v[-1][0] + key * 0.2))
+    return nat
 
 
 def _siyrak(vaqtlar, oraliq=0.7):
@@ -2806,11 +2828,11 @@ def j_rolli_reja_1():
     uch = (-16 * MK, -6 * MK)
     dam = bola.sahnaga(-7, -101)                       # mum qalamli qoʻl iyagida: oʻylaydi / tayyor
     yol = {0: dam, A - 6: dam}
-    for v in vaqtlar:
-        (t0, p0), (t1, p1) = v[0], v[-1]
-        yol[t0 - 0.5] = (p0[0] - uch[0] + 2, p0[1] - uch[1] - 5)
+    for v, (oldin, keyin) in zip(vaqtlar, _qalam_orasi(vaqtlar)):
+        p0, p1 = v[0][1], v[-1][1]
+        yol[oldin] = (p0[0] - uch[0] + 2, p0[1] - uch[1] - 5)
         yol.update({t_: (p[0] - uch[0], p[1] - uch[1]) for t_, p in _siyrak(v)})
-        yol[t1 + 0.5] = (p1[0] - uch[0] + 2, p1[1] - uch[1] - 5)
+        yol[keyin] = (p1[0] - uch[0] + 2, p1[1] - uch[1] - 5)
     yol[B + 4], yol[100] = dam, dam
     yol = {round(t_, 2): p for t_, p in sorted(yol.items())}
     _qol_yoli(bola, 'ch', dam, yol, tomon='past')
@@ -3170,7 +3192,7 @@ def j_bekinmachoq_3():
     ona.qara(-8, 0, yol={0: (4, 2), 6: (-9, -1), 24: (-9, -1), 28: (9, 0), 46: (9, 0), 50: (6, -6), 100: (6, -6)})
     dam_ch, dam_ong = ona.sahnaga(*ona.kaft_dam('ch')), ona.sahnaga(*ona.kaft_dam('ong'))
     PARDA_K = (74, 140)
-    _qol_yoli(ona, 'ch', dam_ch, {0: dam_ch, 6: dam_ch, 12: PARDA_K, 24: PARDA_K, 30: dam_ch, 100: dam_ch}, tomon='tashqi')
+    _qol_yoli(ona, 'ch', dam_ch, {0: dam_ch, 6: dam_ch, 12: PARDA_K, 24: PARDA_K, 30: dam_ch, 100: dam_ch})
     ona_barmoq = ona.kaftda('ch', f'<g {s.korin((11, 25), kalit=False)}>{_barmoqlar(1, 1.0)}</g>', siljish=(0, -6))
     ona.bosh(0, {0: 0, 72: 0, 74: -6, 77: 6, 80: -6, 83: 6, 86: 0, 100: 0})
     bola = _bola(s, BX).qis(20, 60).kul(86, 99, kalit=True).gapir(32, 42, qadam=4, kalit=False)
@@ -3273,7 +3295,7 @@ def j_mehmon_1():
     # bola: salom (34..46: qoʻl koʻksida, taʼzim), «marhamat» (50..72: kaft ochiq, joyni koʻrsatadi)
     bola = _bola(s, BX).qara(-8, 4).kul(46, 99, kalit=True).gapir(34, 42, qadam=4, kalit=False).gapir(52, 62, qadam=4, kalit=False)
     kok = _qol_koksida(bola)
-    bola.qol('ong', 'dam', {0: 'dam', 32: 'dam', 36: kok, 46: kok, 50: 'dam', 100: 'dam'}, tomon='tashqi')
+    bola.qol('ong', 'dam', {0: 'dam', 32: 'dam', 36: kok, 46: kok, 50: 'dam', 100: 'dam'})
     MARH = (164, 204)
     _qol_yoli(bola, 'ch', MARH, {0: bola.sahnaga(*bola.kaft_dam('ch')), 48: bola.sahnaga(*bola.kaft_dam('ch')), 54: MARH, 72: MARH,
                                  78: bola.sahnaga(*bola.kaft_dam('ch')), 100: bola.sahnaga(*bola.kaft_dam('ch'))}, tomon='past')

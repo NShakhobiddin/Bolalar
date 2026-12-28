@@ -42,14 +42,15 @@ def t_agdar_2():
     # 1-urinish (10–30): oyoqlar yonga, tana qiyshayadi va qaytadi; 2-urinish (34–44): agʻdariladi
     markaz = (165, 160)
     yot = s.harakat(T('rotate(10deg)'), {0: T('none'), 10: T('none'), 20: T('rotate(10deg)'), 28: T('none'), 34: T('none'), 40: T('rotate(14deg)'),
-                                          44: T('translate(16px,0) scaleX(0.45)'), 100: T('translate(16px,0) scaleX(0.45)')}, nuqta=markaz)
-    yot_kor = s.harakat(O(1), {0: O(1), 44: O(1), 44.01: O(0), 92: O(0), 100: O(1)}, ease='linear')
+                                          44: T('translate(16px,0) scaleX(0.45)'), 60: T('translate(16px,0) scaleX(0.45)'), 60.01: T('none'), 100: T('none')}, nuqta=markaz)
+    # sikl oxirida biri yoʻqolib, keyin ikkinchisi chiqadi (ikki bola ustma-ust koʻrinmaydi)
+    yot_kor = s.harakat(O(1), {0: O(1), 44: O(1), 44.01: O(0), 96: O(0), 99.5: O(1), 100: O(1)}, ease='linear')
     for yon, z in (('ch', -1), ('ong', 1)):
         d = bola.tovon_dam(yon)
         sur = (z * 4 + 18, -14)
-        bola.oyoq(yon, sur, {0: d, 10: d, 20: sur, 28: d, 34: d, 41: sur, 100: sur})
-    bola.qol('ong', (38, -68), {0: 'dam', 4: (38, -68), 100: (38, -68)})
-    bola.qol('ch', (14, -54), {0: 'dam', 10: 'dam', 20: (14, -54), 28: 'dam', 34: 'dam', 41: (16, -56), 100: (16, -56)})
+        bola.oyoq(yon, sur, {0: d, 10: d, 20: sur, 28: d, 34: d, 41: sur, 60: sur, 66: d, 100: d})
+    bola.qol('ong', (38, -68), {0: 'dam', 4: (38, -68), 60: (38, -68), 66: 'dam', 100: 'dam'})
+    bola.qol('ch', (14, -54), {0: 'dam', 10: 'dam', 20: (14, -54), 28: 'dam', 34: 'dam', 41: (16, -56), 60: (16, -56), 66: 'dam', 100: 'dam'})
     bola.qara(4, -1).qatlam('qosh_baland', (34, 44))
     # qorni bilan (tepadan: tananing orqasi, boshini koʻtarib yuqoriga qaraydi)
     qx = 200
@@ -58,7 +59,7 @@ def t_agdar_2():
     dam = (27, -80)
     qor.qol('ong', dam, {0: dam, 56: dam, 70: yet, 86: yet, 92: dam, 100: dam}).qol('ch', (-27, -80), tomon='past')
     qor_st = s.harakat(T('none'), {0: T('scaleX(0.45)'), 44: T('scaleX(0.45)'), 54: T('none'), 100: T('none')}, nuqta=(qx, 160))
-    qor_kor = s.harakat(O(0), {0: O(0), 44: O(0), 44.01: O(1), 92: O(1), 100: O(0)}, ease='linear')
+    qor_kor = s.harakat(O(0), {0: O(0), 44: O(0), 44.01: O(1), 92.5: O(1), 96: O(0), 100: O(0)}, ease='linear')
     silkin = s.harakat(T('none'), {0: T('none'), 70: T('none'), 75: T('rotate(-8deg)'), 80: T('rotate(7deg)'), 85: T('none'), 100: T('none')})
     oy = _shiqildoq(*AG_OYIN, style=silkin)
     return s.svg(fon + oy + f'<g {yot_kor}><g {yot}>{bola.chiz()}</g></g>' + f'<g {qor_kor}><g {qor_st}>{qor.chiz()}</g></g>'
@@ -70,7 +71,7 @@ def t_agdar_3():
     s = Sahna(5)
     ona, bola = qorinda(s, ona_x=82, bola_x=228, k=1.05, bk=1.3)
     ona.qara(4, 2).kul(14, 96).gapir(20, 84, qadam=10)
-    chapak(ona, 16, 70, marta=4, y=-80, keng=22)
+    chapak(ona, 16, 70, marta=4, y=-80)
     tep, past = (24, -40), (20, -30)
     bola.qol('ong', tep, {0: past, 10: tep, 20: past, 30: tep, 40: past, 50: tep, 60: past, 70: tep, 100: tep})
     bola.qara(-3, -1).kul(10, 96).ogiz(30, 80)
@@ -407,7 +408,7 @@ def q_kayfiyat_3():
     ona.egil(0, {0: 0, 14: -4, 34: 4, 54: -4, 74: 4, 94: 0, 100: 0})
     ona.qol('ong', (8, -36), tomon='past')
     bola.kul(6, 96).ogiz(10, 92)
-    chapak(bola, 10, 90, marta=5, y=-44, keng=20)
+    chapak(bola, 10, 90, marta=5, y=-44)
     return s.svg(tizzada_chiz(ona, bola) + chaqna(s, [(70, 120, 0.9), (240, 110, 0.9), (262, 180, 0.7)], 10, 90, kalit=True)
                  + nota(56, 80, 1.1, s.suz(10, 60, dx=-6, dy=-24), rang=QUYOSH) + nota(262, 70, 1.0, s.suz(46, 96, dx=6, dy=-24, kalit=False), juft=True))
 

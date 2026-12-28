@@ -10,7 +10,7 @@ interface Props {
 }
 
 /**
- * Harakatli SVG rasm (oʻyin qadami). Bezak uchun: maʼno jumlada beriladi.
+ * SVG rasm: oʻyin qadami, bosh rasm yoki bola belgisi. Bezak uchun: maʼno jumlada beriladi.
  *
  * <img> ichidagi SVG sahifa uslubini ham, harakatni kamaytirish sozlamasini ham koʻrmaydi. Shuning
  * uchun qahramonlar tanlangan, tungi yoki kam harakat rejimida rasm matn sifatida olinadi, koʻrinishi

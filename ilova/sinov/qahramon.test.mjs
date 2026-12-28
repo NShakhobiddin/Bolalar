@@ -20,6 +20,7 @@ before(async () => {
 })
 after(() => vite.close())
 
+const boshRasm = (nom) => readFileSync(new URL(`../../dizayn/rasmlar/${nom}.svg`, import.meta.url), 'utf8')
 const rasm = (nom) => readFileSync(new URL(`../../dizayn/oyinlar/${nom}.svg`, import.meta.url), 'utf8')
 
 test('Tanlanmagan yoki notanish qiymat oʻrnida asosiy koʻrinish', () => {
@@ -64,7 +65,17 @@ test('Rasm: faqat koʻrinish boʻlagi almashadi; tinch rejimda harakat olinadi, 
   const tinch = q.rasmniMosla(svg, css, true)
   assert.doesNotMatch(tinch, /@keyframes/)
   assert.ok(tinch.includes(`/*k*/${css}/**/`))
-  // Bosh rasmda belgi yoʻq: faqat harakat olinadi
-  const bosh = readFileSync(new URL('../../dizayn/rasmlar/uyqu.svg', import.meta.url), 'utf8')
-  assert.doesNotMatch(q.rasmniMosla(bosh, '', true), /@keyframes/)
+})
+
+test('Bosh rasmlar: ona va bola tanlangan koʻrinishda, polapon rasmi oʻzgarmaydi', () => {
+  const css = q.korinishCss({ soch: 'romol', koylak: 'atlas', kiyim: 'osmon' }, 'qiz', false)
+  for (const nom of ['quchoq', 'bagrida', 'bola', 'uyqu']) {
+    const yangi = q.rasmniMosla(boshRasm(nom), css, true)
+    assert.equal(yangi.split(`/*k*/${css}/**/`).length, 2, nom)
+    assert.doesNotMatch(yangi, /@keyframes/)
+  }
+  for (const soch of q.VARIANTLAR.soch) assert.ok(boshRasm('quchoq').includes(`class="s-${soch}"`), soch)
+  // Uxlayotgan chaqaloqda bant yoʻq: beshikda ortiqcha narsa boʻlmaydi
+  assert.ok(!boshRasm('uyqu').includes('class="j-qiz"'))
+  assert.equal(q.rasmniMosla(boshRasm('polapon'), css, true), boshRasm('polapon'))
 })

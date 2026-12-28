@@ -402,7 +402,7 @@ def a_ogiz_1():
     halqa_m = bola.sahnaga(tut[0], tut[1] + 1)      # halqa markazi (ona koordinatasida)
     berish = (halqa_m[0] + 12, halqa_m[1] + 2)
     tepa = (berish[0] + 34, berish[1] - 14)
-    ona.qol('ong', 'dam', {0: tepa, 6: tepa, 24: berish, 30: berish, 42: 'dam', 100: 'dam'}, tomon='past')
+    ona.qol('ong', 'dam', {0: tepa, 6: tepa, 24: berish, 30: berish, 42: 'dam', 100: 'dam'}, tomon='tabiiy')
     for yon, z in (('ch', -1), ('ong', 1)):
         d = bola.kaft_dam(yon)
         bola.qol(yon, (z * 9, ogiz[1]), {0: d, 20: d, 28: (z * 9, tut[1]), 40: (z * 9, tut[1]), 54: (z * 9, ogiz[1]), 76: (z * 9, ogiz[1]), 90: (z * 9, tut[1]), 100: d})

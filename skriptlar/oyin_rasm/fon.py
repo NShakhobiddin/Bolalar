@@ -29,9 +29,10 @@ def tepa():
 
 
 def fon_tanla(ich):
-    """Quyosh tepada tursa hovli; yaqindan (tepadan) koʻrinishda doira; oʻz derazasi bor sahnada derazasiz xona; qolganida xona."""
+    """Quyosh tepada tursa hovli; yaqindan (tepadan) koʻrinishda doira; oʻz derazasi bor sahnada derazasiz xona;
+    'yoq' — fonsiz (bosh rasm: fonni ekran beradi); qolganida xona."""
     from . import asos
     tur = asos.FON_TURI
     if tur in (None, 'uy') and re.search(r'<circle cx="30\d" cy="[34]\d" r="1[3-6]" fill="#F8C758"', ich):
         tur = 'hovli'
-    return {'hovli': hovli, 'derazasiz': lambda: uy(False), 'tepa': tepa}.get(tur, uy)()
+    return {'yoq': str, 'hovli': hovli, 'derazasiz': lambda: uy(False), 'tepa': tepa}.get(tur, uy)()

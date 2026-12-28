@@ -101,20 +101,20 @@ def a_xarita_1():
     chizadi. Lupada xarita yuqoridan koʻrinadi; oxirida ikkalasi bir-biriga qarab kuladi."""
     s = Sahna(14)
     ona, bola = _sy_odamlar(s, BX=240, OX=56)
-    vaqt = {'devor_ona': (4, 24), 'devor_bola': (6, 26), 'karavot': (32, 44), 'gul': (48, 54), 'stol': (32, 42), 'divan': (46, 56)}
+    vaqt = {'devor_ona': (6, 24), 'devor_bola': (7, 26), 'karavot': (32, 43), 'gul': (48, 54), 'stol': (32, 42), 'divan': (46, 56)}
     ona_ish = [(XR_DEVOR_ONA, vaqt['devor_ona']), (XR_KARAVOT, vaqt['karavot']), (XR_GUL, vaqt['gul'])]
     bola_ish = [(XR_DEVOR_BOLA, vaqt['devor_bola']), (XR_STOL, vaqt['stol']), (XR_DIVAN, vaqt['divan'])]
 
     def qol_yoli(ishlar, dam):
         yol = {0: dam}
-        for nuq, (a, b) in ishlar:
+        for i, (nuq, (a, b)) in enumerate(ishlar):
             p = _xr_sahnada(nuq[0])
-            yol[a - 3] = (p[0] - 3, p[1] - 12)
+            yol[a - (0.3 * (a - ishlar[i - 1][1][1]) if i else 2)] = (p[0] - 3, p[1] - 12)
             for t, q in _yol_nuqtalari(nuq, a, b, bolak=max(4, int(_uzunlik(nuq) / 12))).items():
                 qs = _xr_sahnada(q)
                 yol[t] = (qs[0] - 3, qs[1] - 6)
             p = _xr_sahnada(nuq[-1])
-            yol[b + 2] = (p[0] - 3, p[1] - 12)
+            yol[b + (0.3 * (ishlar[i + 1][1][0] - b) if i + 1 < len(ishlar) else 2)] = (p[0] - 3, p[1] - 12)
         yol[max(yol) + 4] = dam
         yol[100] = dam
         return yol
@@ -181,7 +181,7 @@ def a_xarita_2():
     yashir = (GX - 6, UST)                    # sandiqcha tagi (tuvak ortida)
     ona = Ona(s, OX, k=0.86, holat='tik')
     ko = lambda v: _koz_ostida(ona, 'ch', v)
-    _chapaklar(ona, [(76, 92, 3)], y=-74, keng=18, kalit='birga',
+    _chapaklar(ona, [(76, 92, 3)], y=-74, kalit='birga',
                ust={'ch': {0: ko((yashir[0] + 4, yashir[1] - 30)), 3: ko((yashir[0] + 4, yashir[1] - 30)),
                            9: ko((yashir[0] + 2, yashir[1] - 12)), 12: ko((yashir[0] + 2, yashir[1] - 12)), 17: 'dam'}})
     ona_sandiq = f'<g {s.korin((0, 11), kalit=False)}>' + ona.kaftda('ch', f'<g transform="translate(0 {14 / ona.k:.1f})">{_sandiq(1 / ona.k)}</g>') + '</g>'
@@ -254,7 +254,7 @@ def a_xarita_3():
     bola = _bola(s, CX)
     yur_b = _yurish_bolak(s, bola, [(16, 28, CDX, 3)], kalit_dx=CDX)
     bk = lambda v: _koz_ostida(bola, 'ch', v)
-    _chapaklar(bola, [(76, 94, 4)], y=-80, keng=16, kalit='birga',
+    _chapaklar(bola, [(76, 94, 4)], y=-80, kalit='birga',
                ust={'ch': {0: bk((yashir[0] + 2, SILL - 34)), 3: bk((yashir[0] + 2, SILL - 34)), 9: bk((yashir[0] + 2, SILL - 14)),
                            12: bk((yashir[0] + 2, SILL - 14)), 16: 'dam'}})
     bola.qara(-6, 2, yol={0: (-6, 4), 14: (-6, 4), 18: (-8, 0), 100: (-8, 0)}).kul(0, 99).qatlam('ogiz_ochiq', (20, 40), kalit=False)
@@ -327,14 +327,14 @@ def _kd_qalam_yoli(ishlar, dam):
     """Bola qalami: ishlar [(nuqtalar, a, b)] — bet ichidagi chiziqlar. Qaytaradi: {t: sahna nuqtasi}."""
     sahna_ = lambda p: (KD_D[0] + KD_BET[0] + p[0], KD_D[1] + (KD_BET[1] + p[1]) * 0.5)
     yol = {0: dam}
-    for nuq, a, b in ishlar:
+    for i, (nuq, a, b) in enumerate(ishlar):
         p = sahna_(nuq[0])
-        yol[a - 2] = (p[0] - 3, p[1] - 10)
+        yol[a - (0.3 * (a - ishlar[i - 1][2]) if i else 2)] = (p[0] - 3, p[1] - 10)
         for t, q in _yol_nuqtalari(nuq, a, b, bolak=6).items():
             qs = sahna_(q)
             yol[t] = (qs[0] - 3, qs[1] - 6)
         p = sahna_(nuq[-1])
-        yol[b + 1.5] = (p[0] - 3, p[1] - 10)
+        yol[b + (0.3 * (ishlar[i + 1][1] - b) if i + 1 < len(ishlar) else 1.5)] = (p[0] - 3, p[1] - 10)
     yol[max(yol) + 4] = dam
     yol[100] = dam
     return yol
@@ -356,7 +356,7 @@ def a_kundalik_1():
     chiziladi. Chap betda kechagi rasm (yomgʻir, soyabon). Ona yonida kuzatib, oxirida maqtaydi."""
     s = Sahna(15)
     ona, bola = _sy_odamlar(s, BX=262, OX=56)
-    vaqt = {'yer': (22, 28), 'tana': (30, 34), 'toj': (35, 46), 'quyosh': (50, 58), 'top': (62, 70)}
+    vaqt = {'yer': (22, 28), 'tana': (30, 34), 'toj': (36, 46), 'quyosh': (50, 58), 'top': (62, 70)}
     ishlar = [(KD_YER, *vaqt['yer']), (KD_TANA, *vaqt['tana']), (KD_TOJ, *vaqt['toj']), (KD_QUYOSH, *vaqt['quyosh']), (KD_TOP, *vaqt['top'])]
     dam_b = (240, 254)
     _qol_yoli(bola, 'ch', dam_b, _kd_qalam_yoli(ishlar, dam_b), tomon='tashqi')
@@ -390,7 +390,7 @@ def a_kundalik_2():
     tuzatmaydi — pufakida qizil ruchka ustidan chiziq va yurak: imlo xatosiga hozircha qaralmaydi, maqtaladi."""
     s = Sahna(14)
     ona, bola = _sy_odamlar(s, BX=262, OX=56)
-    yozuv = ((8, 30), (33, 42))
+    yozuv = ((8, 29), (33.5, 42))
     ishlar = [(KD_QATOR1, *yozuv[0]), (KD_QATOR2, *yozuv[1])]
     dam_b = (240, 254)
     _qol_yoli(bola, 'ch', dam_b, _kd_qalam_yoli(ishlar, dam_b), tomon='tashqi')
@@ -563,8 +563,8 @@ def a_navbat_oqish_1():
     s = Sahna(16)
     ona, bola = _qc_odamlar(s, BX=NQ_BX, OX=50)
     sahna_ = lambda p: (NQ_X + p[0], NQ_Y + p[1])
-    ona_q = [(q, 6 + q * 10, 14 + q * 10) for q in range(4)]
-    bola_q = [(q, 54 + q * 10, 62 + q * 10) for q in range(4)]
+    ona_q = [(q, 6 + q * 10, 13 + q * 10) for q in range(4)]
+    bola_q = [(q, 54 + q * 10, 61 + q * 10) for q in range(4)]
     dam_o, dam_b = (NQ_X - NQ_W + 8, NQ_Y + 32), (NQ_X + NQ_W - 8, NQ_Y + 32)
 
     def yol(chap, qatorlar, dam):
@@ -578,7 +578,7 @@ def a_navbat_oqish_1():
         return y
     _qol_yoli(ona, 'ong', dam_o, yol(True, ona_q, dam_o))
     kalit_b = sahna_(((_soz_x(False, 1)[0][0] + _soz_x(False, 1)[-1][1]) / 2, NQ_QATOR[1] + 5))
-    _qol_yoli(bola, 'ch', kalit_b, yol(False, bola_q, dam_b), tomon='tashqi')
+    _qol_yoli(bola, 'ch', kalit_b, yol(False, bola_q, dam_b))
     bola.qol('ong', _koz_ostida(bola, 'ong', (288, 262)), tomon='past')
     ona.qara(8, 8, yol={0: (8, 8), 46: (8, 8), 50: (10, 6), 100: (10, 6)}).kul(0, 99).gapir(6, 46, qadam=4, kalit=False)
     bola.qara(-6, 8).kul(0, 99).gapir(54, 94, qadam=4)
@@ -605,7 +605,7 @@ def a_navbat_oqish_2():
     dam_b = (NQ_X + NQ_W - 8, NQ_Y + 32)
     bq = {0: dam_b, 4: sahna_((sozlar[0][0], y + 5)), 10: sahna_((sozlar[0][1] + 2, y + 5)), 14: sahna_((qx0 + 1, y + 5)),
           86: sahna_((qx0 + 1, y + 5)), 90: sahna_((qx1, y + 5)), 95: sahna_((sozlar[-1][1], y + 5)), 99: dam_b, 100: dam_b}
-    _qol_yoli(bola, 'ch', bq[14], bq, tomon='tashqi')
+    _qol_yoli(bola, 'ch', bq[14], bq)
     bola.qol('ong', _koz_ostida(bola, 'ong', (288, 262)), tomon='past')
     bola.qara(-6, 8, yol={0: (-6, 8), 72: (-6, 8), 74: (-6, 2), 86: (-6, 2), 88: (-6, 8), 100: (-6, 8)})
     bola.qatlam('qosh_xafa', (14, 48)).qatlam('ogiz_mmm', (16, 46)).kul(50, 99).gapir(4, 12, qadam=3, kalit=False)
@@ -666,7 +666,7 @@ def a_navbat_oqish_3():
     bola.qara(-8, 2, yol={0: (-8, 2), 22: (-8, 2), 25: (-3, -7), 33: (-3, -7), 36: (-8, 2), 100: (-8, 2)}).kul(0, 99)
     bola.qatlam('ogiz_mmm', (24, 33), kalit=False).gapir(36, 60, qadam=4)
     imo = (206, 214)
-    _qol_yoli(bola, 'ch', imo, {0: (222, 262), 34: (222, 262), 38: imo, 46: (212, 206), 54: imo, 58: (222, 262), 100: (222, 262)}, tomon='tashqi')
+    _qol_yoli(bola, 'ch', imo, {0: (222, 262), 34: (222, 262), 38: imo, 46: (212, 206), 54: imo, 58: (222, 262), 100: (222, 262)})
     bola.qol('ong', _koz_ostida(bola, 'ong', (288, 258)), tomon='past')
     savol = f'<g transform="translate(-12 6)">{ayiq(0, 12, 26)}</g>' + _sorov_belgi(16, 1, 1.05, KUBIK)
     ona_puf = pufak(112, 52, 66, 48, dum=(-16, 40), ich=savol, style=s.mayin((4, 30), kalit=False, otish=3))
@@ -867,7 +867,7 @@ def a_zar_hisob_3():
     ona.qara(7, 7, yol={0: (6, 5), 17: (6, 5), 23: (6, 8), 28: (6, 8), 31: (9, 2), 100: (9, 2)}).kul(0, 4, 72, 99)
     ona.gapir(31, 47, qadam=4, kalit=False)
     o_dam = {'ch': _koz_ostida(ona, 'ch', (40, 224)), 'ong': _koz_ostida(ona, 'ong', (102, 228))}
-    _chapaklar(ona, ((76, 92, 3),), y=-88, keng=22, kalit=o_dam,
+    _chapaklar(ona, ((76, 92, 3),), y=-88, kalit=o_dam,
                ust={yon: {0: v, 71: v, 97: v, 100: v} for yon, v in o_dam.items()})
     zar1 = _zar_uchir(s, zy, 25, L1, 6, 3, siljish=S1, ora=(2, 5))
     zar2 = _zar_uchir(s, zy, 27, L2, 2, 5, siljish=S2, burchak=-360, ora=(4, 1))
@@ -937,7 +937,7 @@ def _sakrash_sahna(s, BX0, dx, sonlar, boshi=None, kalit_oxir=True):
     ona = Ona(s, SS_OX, k=SS_OK, holat='tik').qara(5, -2, yol={0: (5, 1), 100: (5, 1)}).kul(0, 4, 70, 100)
     for a, b in vaqt:
         ona.gapir(b, b + 5, qadam=5, kalit=False)
-    chapak(ona, 74, 90, marta=3, y=-82, keng=22)
+    chapak(ona, 74, 90, marta=3, y=-82)
     yon = 1 if dx > 0 else -1
     bola = _bola(s, BX0, k=SS_BK).qara(5 * yon, -1).kul(70, 99)
     for a, b in vaqt:
@@ -973,8 +973,8 @@ def a_sakrab_sanash_2():
     OX, BX = 92, 236
     ona = Ona(s, OX, k=SS_OK, holat='tik').qara(5, 0).kul(0, 4, 72, 100)
     bola = _bola(s, BX, k=SS_BK).qara(-5, -1).kul(72, 100)
-    chapak(ona, 8, 72, marta=4, y=-82, keng=22)
-    chapak(bola, 8, 72, marta=4, y=-74, keng=20)
+    chapak(ona, 8, 72, marta=4, y=-82)
+    chapak(bola, 8, 72, marta=4, y=-74)
     vaqt = [16, 32, 48, 64]
     for t_ in vaqt:
         ona.gapir(t_, t_ + 6, qadam=6, kalit=False)
@@ -1480,14 +1480,14 @@ def j_oila_kengash_3():
                           f'<g transform="translate(9 6) scale(1.25)">{_kichik_soat(1.0, mil)}</g></g>', style=s.mayin((a, a + 11), kalit=False, otish=2))
     V = (170, 236)                                     # stoldagi varaq (yotgan)
     VY = 0.5
-    chizish = [(56, 60), (61, 65), (66, 70)]
+    chizish = [(56, 59), (61.5, 64.5), (67, 70)]
     yotgan_ich = _qoida_varaq(s, chizish)
     kor_yot = s.harakat('opacity:0', {0: 'opacity:0', 50: 'opacity:0', 52: 'opacity:1', 74: 'opacity:1', 77: 'opacity:0', 100: 'opacity:0'}, ease='linear')
     yotgan = f'<g {kor_yot}><g transform="translate({V[0]} {V[1]}) scale(1 {VY})">{yotgan_ich}</g></g>'
     sahna_nuqta = lambda p: (V[0] + p[0], V[1] + (p[1] - 6) * VY)
     qalam = {0: (112, 246), 50: (112, 246), 54: sahna_nuqta((-16, 2))}
     for (a, b), q in zip(chizish, OK_QATOR):
-        qalam[a - 0.5] = sahna_nuqta(q[0])
+        qalam[a] = sahna_nuqta(q[0])
         qalam[b] = sahna_nuqta(q[1])
     qalam.update({73: (112, 246), 100: (112, 246)})
     _qol_yoli(ona, 'ong', (112, 246), {t_: (p[0] + 3, p[1] - 4) if 52 <= t_ <= 72 else p for t_, p in qalam.items()}, tomon='past')

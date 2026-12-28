@@ -9,7 +9,7 @@ kiyimini almashtira oladi. Qahramon turgan joyida ham nafas oladi, koʻz qisadi 
 """
 import math
 
-from .asos import ANOR, AQL, BOLA_LIBOSI, KONTUR, KUBIK, MUHIT, ONA_LIBOSI, OQ, QUYOSH_OCH, TERI, YER, T, kaft_yoli, kapsula, n, uch
+from .asos import ANOR, AQL, BOLA_LIBOSI, KONTUR, KUBIK, MUHIT, ONA_LIBOSI, OQ, QUYOSH_OCH, TERI, YER, T, ik_tanla, kaft_yoli, kapsula, n, uch
 from .shakl import ONA_YUZI, azo, bolak, bosh_d, boya, kaft, kalta_soch, kokil_soch, ona_soch, yol, yuz
 
 # Muqobil yuz qatlami -> u yashiradigan asosiy qatlam
@@ -18,6 +18,10 @@ MUQOBIL = {
     'ogiz_ochiq': 'ogiz', 'ogiz_o': 'ogiz', 'ogiz_xafa': 'ogiz', 'ogiz_til': 'ogiz', 'ogiz_mmm': 'ogiz',
     'qosh_baland': 'qosh', 'qosh_xafa': 'qosh',
 }
+
+
+# Bir vaqtga toʻgʻri kelsa, qaysi qatlam qoladi: aniq ifoda umumiysidan ustun (yuzda bitta ogʻiz, bir juft koʻz)
+USTUN = ('ogiz_til', 'ogiz_mmm', 'ogiz_o', 'ogiz_xafa', 'ogiz_ochiq', 'koz_yumuq', 'koz_kulgi', 'qosh_xafa', 'qosh_baland')
 
 
 def _aylan(x, y, markaz, burchak):
@@ -38,6 +42,14 @@ def _birlashma(oraliqlar):
     return [tuple(x) for x in nat]
 
 
+def _ayirma(oraliqlar, chiq):
+    """Oraliqlardan `chiq` oraliqlari olib tashlanadi; 1% dan qisqa parchalar tushib qoladi."""
+    nat = list(oraliqlar)
+    for c, d in chiq:
+        nat = [q for a, b in nat for q in ((a, min(b, c)), (max(a, d), b)) if q[1] - q[0] > 1]
+    return nat
+
+
 class Odam:
     """Umumiy qahramon. Vorislar YELKA, L1, L2, DAM, BOYIN, YUZ va `_tana()` ni beradi."""
 
@@ -47,6 +59,7 @@ class Odam:
     DAM = (14, 20)          # dam holati: yelka va tirsak burchagi (tashqariga, ichkariga)
     BOYIN = (0, -100)
     YUZ = (0, -130)         # koʻzlar chizigʻining oʻrtasi (qoʻl koordinatasida)
+    YUZ_R = 25              # shu doira ichidan kaft oʻtib ketmaydi (yuzni toʻsmaydi)
     KOZ_DX = 9.5
     BOSH_K = 1.0            # bosh boʻyin atrofida shuncha kattalashtirilgan
     YUZ_TURI = 'bola'
@@ -134,12 +147,70 @@ class Odam:
             return self.tovon_dam(yon) if oyoq else self.kaft_dam(yon)
         return self.mahalliy(*v) if sahnada else v
 
-    def qol(self, yon, kalit='dam', yol=None, tomon='tashqi', sahnada=False):
+    TEZLIK = 380            # kaftning oʻrtacha eng katta tezligi, px/s (sahna oʻlchamida)
+
+    def _ritmla(self, yol, yon):
+        """Harakat vaqtini tuzatadi. Sikl oxirida qoʻl boshlangʻich joyiga oʻzi qaytadi (sakrab oʻtmaydi);
+        juda tez harakat yonidagi toʻxtashdan vaqt oladi: ertaroq boshlanadi, kerak boʻlsa kechroq tugaydi."""
+        if any(p < 0 for p in yol):
+            yol = {p: v for p, v in yol.items() if p >= 0}
+        ps = sorted(yol)
+        if len(ps) < 3 or ps[0] > 0.01 or ps[-1] < 99.99:
+            return yol
+        teng = lambda a, b: math.dist(a, b) < 1
+        f = 100 / self.s.davom
+        S = self.yelka(yon)
+        burchak = lambda v: math.radians(ik_tanla(S, v, self.L1, self.L2, qisqa=True)[0])
+
+        def kerak(a, b):                # kaft va tirsak yoʻliga qarab kamida shuncha vaqt (foiz)
+            d = abs((burchak(a) - burchak(b) + math.pi) % (2 * math.pi) - math.pi)
+            return max(0.18, math.dist(a, b) * self.sk / self.TEZLIK, d * self.L1 * self.sk / 300) * f
+        # toʻxtashlar: [boshlanishi, tugashi, nuqta]
+        tur = []
+        for p in ps:
+            if tur and teng(tur[-1][2], yol[p]):
+                tur[-1][1] = p
+            else:
+                tur.append([p, p, yol[p]])
+        if not teng(tur[0][2], tur[-1][2]):
+            bosh, oxir = tur[0], tur[-1]
+            if math.dist(bosh[2], oxir[2]) <= 2 or oxir[1] - oxir[0] < 0.3 * f:
+                if len(tur) < 2 or oxir[1] > oxir[0]:
+                    return yol
+                # oxirgi harakat boshqa joyda tugaydi: sikl boshidagi joyida tugasin
+                tur[-1][2] = bosh[2]
+            else:
+                k = min(kerak(oxir[2], bosh[2]), (oxir[1] - oxir[0]) * 0.6)
+                oxir[1] = 100 - k
+                tur.append([100, 100, bosh[2]])
+        for a, b in zip(tur, tur[1:]):
+            yetmaydi = kerak(a[2], b[2]) - (b[0] - a[1])
+            if yetmaydi > 0.02 * f:
+                oldin = min(yetmaydi, (a[1] - a[0]) * 0.55)
+                a[1] -= oldin
+                b[0] += min(yetmaydi - oldin, (b[1] - b[0]) * 0.4)
+        nat = {}
+        for a, b, v in tur:
+            nat[round(a, 2)] = nat[round(b, 2)] = v
+        return nat
+
+    def chapak_nuqta(self, yon, y=-80):
+        """Qarsakda kaftning ikki joyi: (ochiq, birga). Tirsaklar biqinda qoladi, faqat bilaklar ochilib-yopiladi:
+        ochiq kaft yelkadan ichkarida va deyarli yelka balandligida turadi (aks holda tirsaklar qanotdek yoyiladi)."""
+        z = -1 if yon == 'ch' else 1
+        sx, sy = abs(self.YELKA[0]), self.YELKA[1]
+        birga = max(y, sy + 0.24 * self.L1)
+        och = sy + 0.06 * self.L1 if birga < sy + 0.5 * self.L1 else birga - 0.3 * self.L1
+        return (z * (sx - 0.24 * self.L1), och), (z * 0.13 * self.L1, birga)
+
+    def qol(self, yon, kalit='dam', yol=None, tomon='tabiiy', sahnada=False):
         """Qoʻl: kalit — harakatsiz holatdagi kaft nuqtasi; yol — {foiz: nuqta}. 'dam' = dam holati."""
         kalit = self._nuqta(kalit, yon, sahnada)
         yol = {p: self._nuqta(v, yon, sahnada) for p, v in yol.items()} if yol else None
+        yol = self._ritmla(yol, yon) if yol else None
         self._kaft[yon] = (kalit, yol)
-        self.p[f'qol_{yon}'] = kaft_yoli(self.s, self.yelka(yon), self.L1, self.L2, kalit, yol, tomon)
+        self.p[f'qol_{yon}'] = kaft_yoli(self.s, self.yelka(yon), self.L1, self.L2, kalit, yol, tomon, z=-1 if yon == 'ch' else 1,
+                                          yuz=(*self.YUZ, self.YUZ_R))
         return self
 
     def kaftda(self, yon, ich, ichki=False, siljish=(0, 0)):
@@ -149,7 +220,10 @@ class Odam:
         siljish: kaftdan narsa markazigacha (qoʻl koordinatasida)."""
         kalit, yol = self._kaft.get(yon) or (self.kaft_dam(yon), None)
         f = (lambda v: (v[0] + siljish[0], v[1] + siljish[1])) if ichki else (lambda v: self.sahnaga(v[0] + siljish[0], v[1] + siljish[1]))
-        st = self.s.yur(f(kalit), {p: f(v) for p, v in yol.items()} if yol else None)
+        # yelka narsa koordinatasida: kaft yelkani yoy boʻylab aylanib oʻtsa, narsa ham
+        yelka = (f(self.yelka(yon)), (self.L1 + self.L2) * (1 if ichki else self.k), -1 if yon == 'ch' else 1,
+                 (*f(self.YUZ), self.YUZ_R * (1 if ichki else self.k)))
+        st = self.s.yur(f(kalit), {p: f(v) for p, v in yol.items()} if yol else None, yelka=yelka)
         return f'<g {st}>{ich}</g>'
 
     def oyoq(self, yon, kalit='dam', yol=None, tomon='tashqi', sahnada=False):
@@ -193,14 +267,22 @@ class Odam:
 
     def gapir(self, a, b, qadam=5, kalit=True):
         """a..b oraligʻida gapiradi: ogʻiz ochilib-yopiladi."""
+        qisqa = 17 / self.s.davom                   # 0,17 soniyadan qisqa ochilish — lip etib koʻringan xato
+        qadam = max(qadam, qisqa / 0.6)
         oraliq, t = [], a
-        while t < b - 0.01:
-            oraliq.append((t, min(t + qadam * 0.6, b)))
+        while t < b - qisqa:
+            oraliq.append((round(t, 2), round(min(t + qadam * 0.6, b), 2)))
             t += qadam
         return self.qatlam('ogiz_ochiq', *oraliq, kalit=kalit)
 
     def uxla(self):
         return self.qatlam('koz_yumuq')
+
+    def _bant(self, cy, ry):
+        """Chaqaloq qizning banti. Uxlab yotganda taqilmaydi: beshikda ortiqcha narsa boʻlmaydi."""
+        yumuq = self._q.get('koz_yumuq')
+        doim = yumuq and (not yumuq[0] or sum(b - a for a, b in yumuq[0]) > 90)
+        return '' if doim else bant(cy, ry)
 
     def qis(self, *vaqtlar):
         """Koʻz qisish (tirik koʻrinishi uchun)."""
@@ -223,20 +305,46 @@ class Odam:
     def _ochish(self):
         return f'<g transform="translate({n(float(self.x))} {n(float(self.y))}) rotate({n(float(self.burilish))}) scale({n(float(self.k))})">'
 
+    def _choksiz(self, nom):
+        """Qatlam oraliqlari. Shu joydagi (koʻz, ogʻiz, qosh) ifodalar sikl boshida ham, oxirida ham boʻlsa, ular
+        sikl chetigacha choʻziladi: aks holda har aylanishda asosiy koʻz yoki ogʻiz bir lahza ustma-ust chiqadi."""
+        hamma = [o for m in self._q if MUQOBIL.get(m) == MUQOBIL[nom] for o in self._q[m][0]]
+        if not hamma or min(a for a, _ in hamma) > 2 or max(b for _, b in hamma) < 98:
+            return self._q[nom][0]
+        return [(0 if a <= 2 else a, 100 if b >= 98 else b) for a, b in self._q[nom][0]]
+
+    def _oraliq(self, nom):
+        """Qatlam koʻrinadigan oraliqlar: shu joydagi ustunroq qatlam vaqti ayirib tashlanadi."""
+        ustun = [o for m in USTUN[:USTUN.index(nom)] if MUQOBIL[m] == MUQOBIL[nom] and m in self._q for o in self._choksiz(m)]
+        return _ayirma(self._choksiz(nom), ustun)
+
+    def _kalit_yuz(self):
+        """Harakatsiz pozadagi yuz: har joyda bitta qatlam, ifodalar bir-biriga zid emas (kulgan koʻz bilan
+        xafa ogʻiz yoki qosh birga chiqmaydi)."""
+        bor = [m for m, (_, k) in self._q.items() if k]
+        oxirgi = lambda *nomlar: next((m for m in reversed(bor) if m in nomlar), None)
+        koz = oxirgi('koz_kulgi', 'koz_yumuq')
+        if koz == 'koz_kulgi':
+            bor = [m for m in bor if not m.endswith('_xafa')]
+        ogiz = 'ogiz_ochiq' if koz == 'koz_kulgi' and 'ogiz_ochiq' in bor else oxirgi(*(m for m in MUQOBIL if MUQOBIL[m] == 'ogiz'))
+        return {koz, ogiz, oxirgi('qosh_baland', 'qosh_xafa')} - {None}
+
     def _qatlam_style(self, nom):
         """Qatlamning opacity uslubi (asosiy qatlamlar muqobillari koʻringanda yashirinadi)."""
         if nom in MUQOBIL:
             if nom not in self._q:
                 return 'style="opacity:0"'
-            oraliq, kalit = self._q[nom]
-            return self.s.almash(oraliq, True, kalit) if oraliq else ''
+            oraliq, kalit = self._oraliq(nom), nom in self._kalit_yuz()
+            if not self._q[nom][0]:
+                return ''
+            return self.s.almash(oraliq, True, kalit) if oraliq else 'style="opacity:0"'
         yashir, doim, kalit = [], False, False
         for m, asosiy in MUQOBIL.items():
             if asosiy == nom and m in self._q:
-                oraliq, k = self._q[m]
+                oraliq = self._choksiz(m)
                 doim = doim or not oraliq
                 yashir += oraliq
-                kalit = kalit or k
+                kalit = kalit or m in self._kalit_yuz()
         if doim:
             return 'style="opacity:0"'
         return self.s.almash(_birlashma(yashir), False, not kalit) if yashir else ''
@@ -473,6 +581,7 @@ class Bola(Odam):
 
     YUZ_TURI = 'bola'
     KOZ_DX = 10.5
+    YUZ_R = 31
     BOSH = (0, -95, 27, 25.5)   # cx, cy, rx, ry
     KAFT = 6
     libos = BOLA_LIBOSI
@@ -587,12 +696,12 @@ class Chaqaloq(Bola):
         if self.orqadan:
             # orqadan: boshning yuqori qismi soch, tepada jingalak
             return (f'<g transform="translate({cx} {cy})"><path d="M{-rx - .8} 4C{-rx - 2.500} {-ry * 1.38:.1f} {rx + 2.500} {-ry * 1.38:.1f} {rx + .8} 4C{rx * .8:.1f} 11 {rx * .45:.1f} 15 0 15.500C{-rx * .45:.1f} 15 {-rx * .8:.1f} 11 {-rx - .8} 4Z" class="bs"/>'
-                    f'<path d="M4 -11C-3 -12 -4 -18.500 2 -20C8 -21 11 -15 7 -12M-19 -4C-17 -13 -12 -18 -6 -20.500M19 -2C18 -9 16 -13 13 -16" class="bsc" stroke-width="1.700" opacity=".8"/>{bant(0, ry)}</g>')
+                    f'<path d="M4 -11C-3 -12 -4 -18.500 2 -20C8 -21 11 -15 7 -12M-19 -4C-17 -13 -12 -18 -6 -20.500M19 -2C18 -9 16 -13 13 -16" class="bsc" stroke-width="1.700" opacity=".8"/>{self._bant(0, ry)}</g>')
         if self.soch == 'kalta':
             orqa, old = _ikki_jins(self.s, cy)
             self._soch_orqa = f'<g transform="translate({cx} 0)">{orqa}</g>'
             return f'<g transform="translate({cx} 0)">{old}</g>'
-        return f'<g transform="translate({cx} 0)">{kokil_soch(self.s, cy, ry, rx)}{bant(cy, ry)}</g>'
+        return f'<g transform="translate({cx} 0)">{kokil_soch(self.s, cy, ry, rx)}{self._bant(cy, ry)}</g>'
 
     def _yuz(self):
         return '' if self.orqadan else super()._yuz()
@@ -686,7 +795,7 @@ class Yorgak(Bola):
         nafas = self.s.tirik({0: T('none'), 50: T('scale(1.025,1.012)'), 100: T('none')}, 2.8, nuqta=(0, -20))
         orama = (f'<g {nafas}>' + yol(d, self.rang, ink) + f'<path d="M-17 -42C-4 -36 10 -26 16 -12M-19 -30C-8 -26 2 -18 8 -4" {c} stroke-width="{1.8 / self.sk:.2f}"/></g>')
         quloq = ''.join(f'<ellipse cx="{z * (rx + .2)}" cy="{cy + 3}" rx="3.600" ry="4.400" class="tt"/>' for z in (-1, 1))
-        bosh = self._bosh_guruh(quloq, bosh_d(cx, cy, rx, ry), kokil_soch(self.s, cy, ry, rx) + bant(cy, ry))
+        bosh = self._bosh_guruh(quloq, bosh_d(cx, cy, rx, ry), kokil_soch(self.s, cy, ry, rx) + self._bant(cy, ry))
         return self._ochish() + f'<g {g("butun")}>{orama}{bosh}</g></g>'
 
 

@@ -123,7 +123,7 @@ def t_arqon_1():
         q = {p: (v if v else (z * 34, -72)) for p, v in qol.items()}
         bola.qol(yon, (z * 34, -72), q)
     chap = [a + 10 for a, _ in sakrash]
-    _chapaklar(ona, [(c - 4, c + 2, 1) for c in chap], y=-82, keng=18, kalit='dam')
+    _chapaklar(ona, [(c - 4, c + 2, 1) for c in chap], y=-82, kalit='dam')
     old_or = [(0, 11), (35, 59), (83, 99.98)]               # bola arqon ortida: arqon uning oyogʻi ustidan
     arqon = _yerdagi_arqon(130, 286, AY)
     return s.svg(soya(58, 46) + ona.chiz() + arqon
@@ -657,10 +657,10 @@ def t_arqon_tortish_3():
     # bola va qiz arqonni qoʻyib yuboradi
     for yon, z in (('ch', -1), ('ong', 1)):
         k, _ = bola._kaft[yon]
-        bola.qol(yon, k, {0: k, 58: k, 63: (z * 30, -118), 70: (z * 34, -110), 76: (z * 30, -118), 99: (z * 30, -118), 100: k}, tomon='tashqi')
+        bola.qol(yon, k, {0: k, 58: k, 63: (z * 30, -118), 70: (z * 34, -110), 76: (z * 30, -118), 99: (z * 30, -118), 100: k})
     bola.qism('butun', s.sakra(64, 76, dy=-12, eni=4)).qatlam('ogiz_ochiq', (60, 96), kalit=True)
     kq = qiz._kaft
-    _chapaklar(qiz, [(64, 90, 4)], y=-84, keng=14, kalit='birga', ust={'ch': {0: kq['ch'][0], 58: kq['ch'][0]}, 'ong': {0: kq['ong'][0], 58: kq['ong'][0]}})
+    _chapaklar(qiz, [(64, 90, 4)], y=-84, kalit='birga', ust={'ch': {0: kq['ch'][0], 58: kq['ch'][0]}, 'ong': {0: kq['ong'][0], 58: kq['ong'][0]}})
     ona.gapir(60, 72, qadam=3, kalit=False)
     hammasi = s.sur((DX, 0), {t: (v, 0) for t, v in sil.items()})
     ich = _maysa() + _orta_chiziq(AT_O - 8) + f'<g {hammasi}>' + _at_chiz(s, ona, bola, qiz, ota, '') + _qarsak(s, qiz, _chapak_vaqt(64, 90, 4), y=-84) + '</g>'
@@ -923,13 +923,14 @@ def a_harf_tovush_3():
                              b: (qx, S - HT_H + 2), b + 3: (qx, S - HT_H - 8)})
     dam = {ona: (92, 246), bola: (230, 252)}
     for odam, yon in ((ona, 'ong'), (bola, 'ch')):
-        y = yollar[odam]
+        y = navbatma(yollar[odam], [(a, b) for k, a, b in rej if k is odam])
         y[0] = dam[odam]
         y[min(t for t in y if t) - 6] = dam[odam]
-        y[max(y) + 4] = dam[odam]
-        y[100] = dam[odam]
         if odam is bola:
-            y.update({68: (160, 160), 86: (160, 160), 92: dam[bola]})
+            y.update({70: (166, 196), 86: (166, 196), 92: dam[bola]})
+        else:
+            y[max(y) + 4] = dam[odam]
+        y[100] = dam[odam]
         _qol_yoli(odam, yon, dam[odam], {t: v for t, v in y.items() if v is not None})
     bola.qol('ong', _koz_ostida(bola, 'ong', (290, 252)), tomon='past')
     for i, ((h, r), (odam, a, b_)) in enumerate(zip(harflar, rej)):
@@ -1047,7 +1048,7 @@ def _tg_qurish(s, shakl, uy_joy, boshlar, vaqtlar, kalit_t=99):
         nat += f'<g {_tg_harakat(s, kal, kadr)}>{_tg_shakl(d, rang)}</g>'
         yol.update({a - 4: (b0[0], b0[1] - 4), a: b0[:2], (a + b) / 2: ((b0[0] + oxir[0]) / 2, (b0[1] + oxir[1]) / 2 - 6),
                     b: oxir[:2], b + 3: (oxir[0], oxir[1] - 4)})
-    return nat, yol
+    return nat, navbatma(yol, vaqtlar)
 
 
 @sahna('a_tangram', 1)
@@ -1182,7 +1183,7 @@ def a_tangram_3():
     orta = [(1, 1), (2, 1)]
     uyum = [(40, 22, 30), (52, 8, -40), (34, 34, 80), (58, 30, 10), (46, 40, -70), (62, 16, 55), (38, 10, -15),
             (54, 44, 120), (30, 26, -100), (64, 40, 35), (44, 30, 170), (56, 22, -140)]
-    vaqt = [(6 + i * 5.4, 6 + i * 5.4 + 4) for i in range(len(chet))] + [(70, 76), (80, 86)]
+    vaqt = [(6 + i * 5.4, 6 + i * 5.4 + 3.2) for i in range(len(chet))] + [(70, 76), (80, 86)]
     tartib = chet + orta
     rejalar = []
     yol = {}
@@ -1190,6 +1191,7 @@ def a_tangram_3():
         p1 = (*joy(u, q), 0)
         rejalar.append((u, q, p1, {0: b0, a: b0, b: p1, 100: p1}))
         yol.update({a - 1.2: (b0[0], b0[1] - 3), a: b0[:2], b: p1[:2], b + 0.8: (p1[0], p1[1] - 3)})
+    navbatma(yol, vaqt, kotar=0.8, yaqin=1.2)
 
     def ich():
         nat = ''.join(_jb_bolak(s, u, q, p1, k) for u, q, p1, k in rejalar)
@@ -1568,6 +1570,7 @@ def a_vaqt_1():
                   b: (qx, S - KT_H + 4), b + 3: (qx, S - KT_H - 8)})
     dam = {(ona, 'ong'): (92, 266), (bola, 'ch'): (252, 262), (bola, 'ong'): (292, 258)}
     for (odam, yon), y in yollar.items():
+        navbatma(y, [(a, b) for _, k, yn, a, b in rej if (k, yn) == (odam, yon)])
         d = dam[(odam, yon)]
         y[0] = y[min(y) - 5] = d
         y[max(y) + 4] = d
@@ -1834,9 +1837,9 @@ def q_dim_dim_3():
     bola.qara(-7, 1, yol={0: (-7, 1), 60: (-7, 1), 64: (-4, 4), 100: (-4, 4)}).qatlam('ogiz_mmm', (0, 60)).kul(62, 99.98)
     bola.qatlam('ogiz_ochiq', (62, 99.98))
     ota.qara(6, 2).kul(0, 99.98)
-    _chapaklar(ona, [(64, 92, 5)], y=-84, keng=18, kalit='dam')
-    _chapaklar(ota, [(64, 92, 5)], y=-84, keng=18, kalit='dam')
-    _chapaklar(qiz, [(66, 92, 4)], y=-62, keng=14, kalit='dam')
+    _chapaklar(ona, [(64, 92, 5)], y=-84, kalit='dam')
+    _chapaklar(ota, [(64, 92, 5)], y=-84, kalit='dam')
+    _chapaklar(qiz, [(66, 92, 4)], y=-62, kalit='dam')
     bola.qol('ch', 'dam', {0: 'dam', 62: 'dam', 66: (-26, -120), 96: (-26, -120), 100: 'dam'})
     bola.qol('ong', 'dam', {0: 'dam', 62: 'dam', 66: (26, -120), 96: (26, -120), 100: 'dam'})
     sakra = s.sakra(70, 80, 90, dy=-10)
@@ -1906,16 +1909,16 @@ def _yd_yozish(s, ona, vaqtlar, kalit_t=None):
     dam = (98, 252)
     sahna_ = lambda lx, ly: (YD_D[0] + lx * YD_DK, YD_D[1] + ly * YD_DK * YD_YASSI)
     yol = {0: dam}
-    for a, b, qy in vaqtlar:
+    for i, (a, b, qy) in enumerate(vaqtlar):
         x0, x1 = 4, 30
         p0 = sahna_(x0, qy)
-        yol[a - 2] = (p0[0] - 3, p0[1] - 8)
+        yol[a - (0.25 * (a - vaqtlar[i - 1][1]) if i else 2)] = (p0[0] - 3, p0[1] - 8)
         n_ = 6
-        for i in range(n_ + 1):
-            t = a + (b - a) * i / n_
-            p = sahna_(x0 + (x1 - x0) * i / n_, qy)
-            yol[round(t, 2)] = (p[0] - 3, p[1] - 6 - (2 if i % 2 else 0))
-        yol[b + 1.5] = (sahna_(x1, qy)[0] - 3, sahna_(x1, qy)[1] - 10)
+        for j in range(n_ + 1):
+            t = a + (b - a) * j / n_
+            p = sahna_(x0 + (x1 - x0) * j / n_, qy)
+            yol[round(t, 2)] = (p[0] - 3, p[1] - 6 - (2 if j % 2 else 0))
+        yol[b + (0.25 * (vaqtlar[i + 1][0] - b) if i + 1 < len(vaqtlar) else 1.5)] = (sahna_(x1, qy)[0] - 3, sahna_(x1, qy)[1] - 10)
     yol[max(yol) + 4] = dam
     yol[100] = dam
     kalit = dam if kalit_t is None else min(yol.items(), key=lambda kv: abs(kv[0] - kalit_t))[1]
@@ -2412,6 +2415,7 @@ def j_yordam_qilish_1():
                   b: (qx, cy - MI_H / 2 + 6), b + 3: (qx, cy - MI_H / 2 - 8)})
     dam = {(ona, 'ong'): (92, 266), (bola, 'ch'): (270, 262), (bola, 'ong'): (310, 258)}
     for (odam, yon), y in yollar.items():
+        navbatma(y, [(a, b) for _, k, yn, a, b in rej if (k, yn) == (odam, yon)])
         d = dam[(odam, yon)]
         if y:
             y[0] = y[min(y) - 5] = d

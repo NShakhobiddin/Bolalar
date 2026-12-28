@@ -11,7 +11,7 @@ import {
   type YoshPaketi,
 } from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
-import { BAGRIDA, BOLA, POLAPON, qadamKaliti, QUCHOQ } from '../rasmlar'
+import { BAGRIDA, POLAPON, qadamKaliti, QUCHOQ } from '../rasmlar'
 import { bugungiOdat, bugungiTanlov, kunlikOyinlar } from '../tanlash'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
@@ -19,7 +19,7 @@ import { kunQismi } from '../yosh'
 import { AfsonaBatafsil, KonikmaBatafsil, MashgulotBatafsil, OdatBolagi, YonalishVaraqasi } from './Batafsil'
 import { OngStrelka, PleyBelgisi, QongiroqBelgisi, YonalishBelgisi } from './Belgilar'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
-import { Doiralar, KattaRasm } from './KattaRasm'
+import { BolaYuzi, Doiralar, KattaRasm } from './KattaRasm'
 import { OyinRejimi } from './OyinRejimi'
 
 type VaraqTuri = 'nima' | 'sinab' | 'xavotir'
@@ -176,7 +176,7 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
           <div className="kapsula-tepa">
             <button type="button" className="kim" onClick={() => profilniOch()}>
               <span className="kim-yuz">
-                <img src={BOLA} alt="" />
+                <BolaYuzi />
               </span>
               <span className="kim-matn">
                 <span className="kim-salom">{t(`salom.${kunQismi()}`)}</span>
