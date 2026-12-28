@@ -3,6 +3,7 @@
 import { api } from 'sdk'
 import { m, YOQILGAN_TILLAR } from '../lib/matnlar.js'
 import { obunachiniOl, eslatmaniQoy, tilniQoy } from '../lib/obunachi.js'
+import { menyuTili } from '../lib/sozlama.js'
 
 export default async function (sorov) {
   const tgId = sorov.from.id
@@ -17,6 +18,7 @@ export default async function (sorov) {
     javob = m(til, yoq ? 'eslatma_yoqildi' : 'eslatma_ochirildi')
   } else if (tur === 'til' && YOQILGAN_TILLAR.includes(qiymat)) {
     til = await tilniQoy(tgId, qiymat)
+    await menyuTili(tgId, til)
     javob = m(til, 'til_tanlandi')
   }
 

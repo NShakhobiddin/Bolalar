@@ -60,7 +60,7 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 
 ### 5.1 Birinchi kirish va profil
 
-- **F1.** Til: birinchi ochilishda soʻraladi («Tilni tanlang / Выберите язык», ikki teng tugma; egasi, 2026-12-10). Sabab: oʻzbekzabon ona Telegramni ruscha yoki inglizcha ishlatishi mumkin. Tanlovgacha va eski profillarda: Telegram tili `ru` boʻlsa rus, aks holda oʻzbek. Profilda almashtiriladi. Bot ham Telegram tilidan boshlaydi, `/til` bilan almashtiriladi.
+- **F1.** Til: birinchi ochilishda soʻraladi («Tilni tanlang / Выберите язык», ikki teng tugma; egasi, 2026-12-10). Sabab: oʻzbekzabon ona Telegramni ruscha yoki inglizcha ishlatishi mumkin. Tanlovgacha va eski profillarda: Telegram tili `ru` boʻlsa rus, aks holda oʻzbek. Profilda almashtiriladi. Bot ham Telegram tilidan boshlaydi, `/til` bilan almashtiriladi; ilovada tanlangan til botga ham oʻtadi (eslatma va menyu tugmasi shu tilda).
 - **F2.** Ogohlantirish ekrani, bir marta, «Tushundim» tugmasi bilan: ilova shifokor oʻrnini bosmaydi; matnlar mutaxassis tekshiruvida; tashvish boʻlsa shifokorga murojaat qiling. Matni yuridik koʻrikdan oʻtadi (12-boʻlim).
 - **F3.** Bola: ism (ixtiyoriy, 30 belgigacha) va tugʻilgan sana. Sana kelajakda boʻlmaydi; bola 6 yoshga toʻlmagan boʻladi (71 oygacha; egasi, 2026-12-24). Ilovada oʻsib 6 yoshdan oshgan bola chiqarib yuborilmaydi: unga 72–96 oylik kontent chiqadi, sanasi oʻzgarmasa ismini tuzatish mumkin. Sana uch gʻildirakda (kun, oy, yil) barmoq bilan aylantirib tanlanadi; yangi bola uchun bugundan boshlanadi, ostida yosh yoki xato darhol chiqadi (egasi, 2026-12-10). Gʻildirak ochiq turganda Telegramning pastga surib yopishi oʻchiriladi (`disableVerticalSwipes`, Bot API 7.7+).
 - **F4.** Profil oynasi «Bugun» va «Oʻsish» tepasidagi yorliqdan ochiladi, qoʻngʻiroqcha toʻgʻridan-toʻgʻri eslatmaga olib boradi (menyu bandlari oʻzgarmaydi). Ichida: ism, sana, «Qahramonlar» (F6), til, eslatma yoqish yoki oʻchirish, «Xato haqida xabar», «Maʼlumotlarimni oʻchirish», ilova haqida (versiya, manbalar, qoralama izohi).
@@ -277,6 +277,7 @@ CloudStorage (Bot API 6.9+): har foydalanuvchiga 1024 kalit, kalit 1–128 belgi
 | `handlers/callback_query.js` | Tugmalar: eslatma «Ha / Yoʻq», til tanlash |
 | `handlers/my_chat_member.js` | Botni bloklagan foydalanuvchini roʻyxatdan chiqarish (K4) |
 | `endpoints/holat.js`, `endpoints/eslatma.js` | Profil oynasi: eslatma holatini oʻqish va oʻzgartirish, tilni saqlash |
+| `endpoints/til.js` | Ilovada tanlangan til botga oʻtadi; bot roʻyxatida yoʻq odam yozilmaydi |
 | `endpoints/xato.js` | «Xato haqida xabar»ni admin chatiga yuborish (K5) |
 | `endpoints/ochirish.js` | «Maʼlumotlarimni oʻchirish» (F5) |
 | `tasks/eslatma.js` | Kunlik eslatma: 25 tadan yuboradi, davomini oʻzi navbatga qoʻyadi, `retry_after` ga amal qiladi |
@@ -284,7 +285,7 @@ CloudStorage (Bot API 6.9+): har foydalanuvchiga 1024 kalit, kalit 1–128 belgi
 
 Jadval `tgcloud.jsonc` da: `"kunlik-eslatma": { "task": "eslatma", "cron": "0 4 * * *" }`. Cron doim UTC, foydalanuvchiga alohida jadval yoʻq.
 
-Admin: `/admin` buyrugʻini birinchi yuborgan foydalanuvchi admin boʻladi (kv da saqlanadi). Egasi botni ochgach darhol shuni yuboradi. `/url <manzil>` Mini App manzilini saqlaydi (eslatma tugmasi va menyu tugmasi uchun): kod bu manzilni platformadan ololmaydi.
+Admin: `/admin` buyrugʻini birinchi yuborgan foydalanuvchi admin boʻladi (kv da saqlanadi). Egasi botni ochgach darhol shuni yuboradi. `/url <manzil>` Mini App manzilini saqlaydi (eslatma tugmasi va menyu tugmasi uchun; umumiy menyu tugmasi oʻzbekcha, ruschani tanlagan chatda ruscha): kod bu manzilni platformadan ololmaydi.
 
 Sinov: `ilova/sinov/` (bot soxta `sdk` bilan, ilova qoidalari haqiqiy kontent bilan, `npm run sinov:server`); GitHub Actions: `.github/workflows/joylash.yml` (har push da tekshiruv; `TGCLOUD_TOKEN` boʻlsa asosiy tarmoqdan joylash).
 
@@ -370,7 +371,7 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 | 6 | Telegram ichida | SDK, mavzu va tungi rejim, «Orqaga», Telegram Serverless ga joylash | iOS va Androidda Telegram ichida ishlaydi |
 | 7 | Bot | K1–K6, Telegram Serverless | Eslatma kelib, tugma ilovani ochadi; `/stop` ishlaydi |
 | 8 | Rus tili | Tarjima, kirill shrift, T1–T5 | Rus qamrovi 100%; mutaxassis koʻrgan |
-| 9 | Chiqarish | Yopiq sinov, keyin hammaga | Sinovchilardan kelgan xatolar tuzatilgan |
+| 9 | Chiqarish | Yopiq sinov (`docs/yopiq-sinov.md`), keyin hammaga | Sinovchilardan kelgan xatolar tuzatilgan |
 
 ## 11. Xavflar
 

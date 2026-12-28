@@ -1,0 +1,76 @@
+# Yopiq sinov (TZ 10, 9-bosqich)
+
+Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib koʻradi, topilgan xatolar tuzatiladi. Quyidagi sonlar (nechta ona, necha kun) taklif, egasi oʻzgartirishi mumkin.
+
+## Kimlarni chaqirish
+
+6–8 ona, 7 kun. Har qatordan kamida bittasi boʻlsin, bitta ona bir necha qatorga toʻgʻri kelishi mumkin:
+
+| Nima | Nega |
+|---|---|
+| iPhone | Safari dvigateli Androiddan farq qiladi |
+| Android (arzonroq, kichik ekranli telefon ham) | Rasmlar tezligi va past ekran |
+| Rus tilida ishlatadigan ona | Rus matnlari hali muharrirdan oʻtmagan |
+| Telegrami ruscha, oʻzi oʻzbekcha oʻqiydigan ona | Bot va ilova tili bir xil chiqishi |
+| Bolasi 6 oygacha | Yosh nuqtasi har 2 oyda almashadi (0, 2, 4, 6 oy) |
+| Bolasi 6 oydan 1 yoshgacha | Yosh nuqtasi har 3 oyda almashadi (6, 9, 12 oy) |
+| Bolasi 1–3 yosh | Asosiy yosh |
+| Bolasi 3–6 yosh | Kartalar tezroq takrorlanadi |
+
+## Taklif xabari
+
+> Assalomu alaykum, [ism]!
+>
+> Onalar uchun «Polaponim» degan Telegram ilova qildim: har kuni bolangiz yoshiga mos bitta karta va bitta oʻyin. Hammaga ochishdan oldin bir hafta ishlatib, fikringizni aytsangiz.
+>
+> Boshlash: @polaponim_bot, keyin /start.
+>
+> Kuniga bir marta ochib koʻrsangiz yetadi. Xato yoki tushunarsiz joy boʻlsa, ilovadagi «Xato haqida xabar»ni bosing yoki menga ekran rasmini yuboring.
+>
+> Muhim: matnlarni shifokor hali tekshirmagan, ilova shifokor oʻrnini bosmaydi. Tashvish boʻlsa, shifokorga murojaat qiling.
+
+> Здравствуйте, [имя]!
+>
+> Я делаю для мам приложение в Telegram «Polaponim»: каждый день одна карточка и одна игра по возрасту вашего ребёнка. Прежде чем открыть его для всех, прошу вас попользоваться им неделю и сказать, что думаете.
+>
+> Начать: @polaponim_bot, затем /start.
+>
+> Достаточно открывать раз в день. Если заметите ошибку или что-то непонятно, нажмите в приложении «Сообщить об ошибке» или пришлите мне снимок экрана.
+>
+> Важно: врачи тексты ещё не проверяли, приложение не заменяет врача. Если что-то беспокоит, обратитесь к врачу.
+
+## Bir hafta davomida
+
+| Kun | Onadan soʻraladi | Biz nimani bilamiz |
+|---|---|---|
+| 1 | Ochsin, tilni va bola sanasini kiritsin, eslatmani yoqsin | Kirish tushunarlimi, qayerda toʻxtab qoladi |
+| 2 | Hech narsa soʻralmaydi | Eslatma 9:00 da keldimi, oʻzi ochdimi |
+| 3 | «Oʻyin»dan bittasini bola bilan oʻynab koʻrsin | Qadamlar va rasmlar tushunarlimi |
+| 4 | «Savol»dan oʻzini qiziqtirgan narsani qidirsin | Nimani topa olmadi |
+| 5 | «Oʻsish» savollariga javob bersin | Savollar tushunarlimi, natija choʻchitmadimi |
+| 7 | Pastdagi savollarga javob bersin | Umumiy taassurot |
+
+## Oxirida beriladigan savollar
+
+1. Qayerda toʻxtab qoldingiz yoki nima qilishni bilmadingiz?
+2. Qaysi jumla tushunarsiz yoki gʻalati eshitildi?
+3. Bola bilan biror oʻyinni oʻynab koʻrdingizmi? Nima qiyin boʻldi?
+4. Nimani qidirib, topa olmadingiz?
+5. Eslatma soat 9:00 da keldi. Sizga qaysi vaqt qulay?
+6. Biror narsa sizni xavotirga soldimi?
+
+5-savol TZ 12-boʻlimdagi 2-savolga (eslatma vaqti), 6-savol natija va ranglar matniga javob beradi.
+
+## Natijani yigʻish
+
+Har xabar uchun bitta qator. Ona va bola ismi yozilmaydi: repozitoriy ochiq.
+
+| Sana | Telefon | Til | Bola yoshi | Qayerda | Nima boʻldi | Holati |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+## Hammaga ochish sharti
+
+- iPhone va Androidda: ilova ochiladi, eslatma keladi va tugmasi ilovani ochadi, `/stop` ishlaydi, «Maʼlumotlarimni oʻchirish» dan keyin ilova boshidan boshlanadi.
+- Ilovani ishlatishga xalaqit beradigan xatolarning hammasi tuzatilgan.
+- Tibbiy matnga oid har bir eʼtiroz mutaxassisga berilgan yoki shu joy ilovadan vaqtincha olingan.

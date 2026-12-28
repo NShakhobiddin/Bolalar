@@ -86,6 +86,26 @@ test('Ikki qurilma: yangiroq nusxa olinadi, aloqa boʻlmasa qurilmadagisi', asyn
   assert.equal(saqlash.profilTez().ism, 'Vali')
 })
 
+test('Bot tili: bir marta aytiladi, roʻyxatda yoʻq boʻlsa yoki aloqa uzilsa keyingi ochilishda qayta', async () => {
+  const chaqiruv = []
+  let bor = false
+  WebApp.Serverless = { call: (nom, kirish, f) => { chaqiruv.push([nom, kirish.til]); javob(f, { bor }) } }
+  await saqlash.botgaTil('uz')
+  uzuq = true
+  await saqlash.botgaTil('uz')
+  uzuq = false
+  bor = true
+  await saqlash.botgaTil('uz')
+  await saqlash.botgaTil('uz')
+  assert.equal(chaqiruv.length, 3)
+  await saqlash.botgaTil('ru')
+  assert.deepEqual(chaqiruv.at(-1), ['til', 'ru'])
+  assert.equal(chaqiruv.length, 4)
+  delete WebApp.Serverless
+  await saqlash.botgaTil('uz')
+  assert.equal(chaqiruv.length, 4)
+})
+
 test('Ilovaga qaytganda xabar keladi: telefon ekrani yonganda va Telegramda qayta ochilganda', () => {
   let soni = 0
   const toxtat = telegram.qaytganda(() => soni++)

@@ -12,6 +12,7 @@ import holatEp from '../tgcloud/endpoints/holat.js'
 import eslatmaEp from '../tgcloud/endpoints/eslatma.js'
 import xatoEp from '../tgcloud/endpoints/xato.js'
 import ochirishEp from '../tgcloud/endpoints/ochirish.js'
+import tilEp from '../tgcloud/endpoints/til.js'
 import eslatmaVazifa from '../tgcloud/tasks/eslatma.js'
 import { obunachiniOl } from '../tgcloud/lib/obunachi.js'
 import { toshkentSanasi } from '../tgcloud/lib/sozlama.js'
@@ -169,6 +170,47 @@ test('endpoint holat va eslatma: yoqish, tasdiq bir marta, oʻchirish', async ()
   assert.equal(holat.yuborilgan().length, 1, 'bir soat ichida tasdiq qayta yuborilmaydi')
   await eslatmaEp({ yoq: false }, ctx(20))
   assert.deepEqual(await holatEp({}, ctx(20)), { eslatma: false })
+})
+
+const menyular = () => holat.chaqiruvlar.filter((c) => c.usul === 'setChatMenuButton').map((c) => c.params)
+const rusTugma = { type: 'web_app', text: 'Открыть приложение', web_app: { url: 'https://app1.tgcloud.ai/' } }
+
+test('endpoint til: ilovadagi til eslatma va menyu tugmasiga oʻtadi; roʻyxatda yoʻq odam yozilmaydi', async () => {
+  await kv.set('sozlama:ilova_url', 'https://app1.tgcloud.ai/')
+  await rad(tilEp({ til: 'en' }, ctx(23)), 'NOTOGRI_KIRISH')
+  assert.deepEqual(await tilEp({ til: 'ru' }, ctx(23)), { bor: false })
+  assert.equal(await obunachiniOl(23), null)
+
+  // Telegrami ruscha ona: bot ruscha boshlaydi, ilovada oʻzbekcha tanlangach bot ham oʻzbekcha.
+  await xabar(shaxsiy(23, '/start', { language_code: 'ru' }))
+  assert.deepEqual(menyular(), [{ chat_id: 23, menu_button: rusTugma }])
+  await tugma({ id: 'cb', from: { id: 23 }, data: 'eslatma:ha', message: { chat: { id: 23 }, message_id: 5 } })
+  assert.deepEqual(await tilEp({ til: 'uz' }, ctx(23)), { bor: true })
+  assert.deepEqual(menyular().at(-1), { chat_id: 23, menu_button: { type: 'default' } })
+  assert.equal((await obunachiniOl(23)).eslatma, true, 'eslatma yoqilganicha qoladi')
+  await eslatmaVazifa({}, { task: { name: 'eslatma' } })
+  assert.equal(oxirgiMatn(), 'Bugungi karta tayyor.')
+
+  const soni = holat.chaqiruvlar.length
+  await tilEp({ til: 'uz' }, ctx(23))
+  assert.equal(holat.chaqiruvlar.length, soni, 'til oʻzgarmasa Telegramga murojaat yoʻq')
+})
+
+test('menyu tugmasi: umumiysi oʻzbekcha, ruschani tanlagan chatda ruscha; xato botni toʻxtatmaydi', async () => {
+  await xabar(shaxsiy(1, '/admin', { language_code: 'ru' }))
+  await xabar(shaxsiy(1, '/url https://app1.tgcloud.ai/', { language_code: 'ru' }))
+  assert.deepEqual(menyular(), [
+    { menu_button: { ...rusTugma, text: 'Ilovani ochish' } },
+    { chat_id: 1, menu_button: rusTugma },
+  ])
+  await tugma({ id: 'cb', from: { id: 24 }, data: 'til:ru', message: { chat: { id: 24 }, message_id: 5 } })
+  assert.deepEqual(menyular().at(-1), { chat_id: 24, menu_button: rusTugma })
+  await eslatmaEp({ yoq: false, til: 'ru' }, ctx(25))
+  assert.deepEqual(menyular().at(-1), { chat_id: 25, menu_button: rusTugma })
+
+  holat.xatolar = (u) => (u === 'setChatMenuButton' ? new BotApiError(400, 'chat not found') : undefined)
+  await xabar(shaxsiy(26, '/start', { language_code: 'ru' }))
+  assert.match(holat.yuborilgan().at(-1).text, /9:00/)
 })
 
 test('endpoint eslatma: bot yoza olmasa yoqilmaydi', async () => {

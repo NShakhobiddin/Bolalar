@@ -5,6 +5,9 @@
 /** Ishlayotgan tillar. Rus kontenti tayyor boʻlganda 'ru' qoʻshiladi (TZ T4). */
 export const YOQILGAN_TILLAR = ['uz', 'ru']
 
+/** Til aniqlanmaganda va botning umumiy menyu tugmasida. */
+export const ASOSIY_TIL = 'uz'
+
 const MATNLAR = {
   uz: {
     salom:
@@ -66,7 +69,7 @@ export const TIL_NOMLARI = { uz: 'Oʻzbekcha', ru: 'Русский' }
 /** Ishlayotgan tilni qaytaradi; notanish yoki oʻchiq til oʻzbekchaga tushadi. */
 export function tilniTanla(kod) {
   const qisqa = String(kod ?? '').slice(0, 2).toLowerCase()
-  return YOQILGAN_TILLAR.includes(qisqa) ? qisqa : 'uz'
+  return YOQILGAN_TILLAR.includes(qisqa) ? qisqa : ASOSIY_TIL
 }
 
 /** Matn: `m('ru', 'stat', { jami: 3 })`. */

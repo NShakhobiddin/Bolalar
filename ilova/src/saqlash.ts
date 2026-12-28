@@ -144,6 +144,20 @@ export const saqlash = {
     return yoz('profil', toliq).then(() => toliq)
   },
 
+  /**
+   * Bot tili (eslatma, menyu tugmasi) ilovada tanlangani bilan bir xil boʻlsin. Aytilgan til eslab
+   * qolinadi: keyin botda /til bilan boshqasi tanlansa, ilova uni bosib ketmaydi.
+   */
+  async botgaTil(til: Til): Promise<void> {
+    if (!telegram.serverBor() || mahalliyOqi('bot_til') === til) return
+    try {
+      const { bor } = await telegram.server<{ bor: boolean }>('til', { til })
+      if (bor) mahalliyYoz('bot_til', til)
+    } catch {
+      // Keyingi ochilishda qayta aytiladi.
+    }
+  },
+
   osishTez: (oy: number): OsishYozuvi | null => jsonOqi<OsishYozuvi>(mahalliyOqi(osishKaliti(oy))),
   osish: (oy: number): Promise<OsishYozuvi | null> => oqi<OsishYozuvi>(osishKaliti(oy)),
   osishniYoz: (oy: number, y: Omit<OsishYozuvi, 'v' | 'yangilangan'>): Promise<void> =>

@@ -1,15 +1,16 @@
 // Shaxsiy chatdagi xabarlar: /start, /stop, /til, /stat, /admin, /url.
 // Guruhlarda bot jim turadi.
 
-import { api, db } from 'sdk'
+import { db } from 'sdk'
 import { eq } from 'sdk/db'
 import { obunachilar } from '../schema.js'
-import { m, tilniTanla, YOQILGAN_TILLAR, TIL_NOMLARI } from '../lib/matnlar.js'
+import { ASOSIY_TIL, m, tilniTanla, YOQILGAN_TILLAR, TIL_NOMLARI } from '../lib/matnlar.js'
 import { obunachiniOl, obunachiniQosh, eslatmaniQoy } from '../lib/obunachi.js'
 import {
   adminBolish,
   adminmi,
   ilovaManziliniQoy,
+  menyuTili,
   ochishTugmasi,
   toshkentSanasi,
   yuborildi,
@@ -48,6 +49,7 @@ export default async function (xabar) {
 async function boshlash(tgId, tilKodi) {
   const qator = await obunachiniQosh(tgId, tilKodi)
   const til = qator?.til ?? tilniTanla(tilKodi)
+  if (til !== ASOSIY_TIL) await menyuTili(tgId, til)
   await yubor(tgId, m(til, 'salom'), [[await ochishTugmasi(til)]])
   if (qator?.eslatma) return yubor(tgId, m(til, 'eslatma_holat_yoqiq'))
   return yubor(tgId, m(til, 'eslatma_savol'), [
@@ -98,12 +100,7 @@ async function manzil(tgId, til, url) {
   }
   if (toza.protocol !== 'https:') return yubor(tgId, m(til, 'url_xato'))
   await ilovaManziliniQoy(toza.href)
-  try {
-    await api.setChatMenuButton({
-      menu_button: { type: 'web_app', text: m(til, 'ochish'), web_app: { url: toza.href } },
-    })
-  } catch (xato) {
-    console.warn('setChatMenuButton', xato?.description ?? xato)
-  }
+  await menyuTili()
+  if (til !== ASOSIY_TIL) await menyuTili(tgId, til)
   return yubor(tgId, m(til, 'url_saqlandi', { url: toza.href }))
 }

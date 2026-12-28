@@ -1,7 +1,7 @@
 // Doimiy sozlamalar (kv): admin, ilova manzili, kunlik hisoblagich.
 
 import { api, cache, kv } from 'sdk'
-import { m } from './matnlar.js'
+import { ASOSIY_TIL, m } from './matnlar.js'
 
 const ADMIN = 'sozlama:admin'
 const ILOVA_URL = 'sozlama:ilova_url'
@@ -27,6 +27,25 @@ export async function ilovaManzili() {
 
 export async function ilovaManziliniQoy(url) {
   await kv.set(ILOVA_URL, url)
+}
+
+/**
+ * Chatdagi menyu tugmasi. Umumiysi oʻzbekcha (`chatId` berilmaydi). Boshqa tildagi odamning chatiga
+ * alohida qoʻyiladi, oʻzbekchaga qaytsa yana umumiysi chiqadi. Tugma qoʻyilmasa ham bot ishlayveradi.
+ */
+export async function menyuTili(chatId, til = ASOSIY_TIL) {
+  const url = await ilovaManzili()
+  if (!url) return
+  const umumiy = chatId === undefined
+  const tugma =
+    umumiy || til !== ASOSIY_TIL
+      ? { type: 'web_app', text: m(til, 'ochish'), web_app: { url } }
+      : { type: 'default' }
+  try {
+    await api.setChatMenuButton(umumiy ? { menu_button: tugma } : { chat_id: chatId, menu_button: tugma })
+  } catch (xato) {
+    console.warn('setChatMenuButton', xato?.description ?? xato)
+  }
 }
 
 /** Toshkent sanasi (UTC+5, yozgi vaqt yoʻq): «2026-12-10». */

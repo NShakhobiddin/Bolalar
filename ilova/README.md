@@ -78,6 +78,7 @@ Telegram Serverless da ishlaydi. Faqat `tgcloud/` ichidagi `.js` fayllar serverg
 | `tgcloud/handlers/callback_query.js` | Tugmalar: eslatma «Ha / Kerak emas», til |
 | `tgcloud/handlers/my_chat_member.js` | Botni bloklagan odam roʻyxatdan chiqadi |
 | `tgcloud/endpoints/holat.js`, `eslatma.js` | Profil: eslatma holati, yoqish va oʻchirish |
+| `tgcloud/endpoints/til.js` | Ilovada tanlangan til botga oʻtadi (eslatma, menyu tugmasi) |
 | `tgcloud/endpoints/xato.js` | «Xato haqida xabar» admin chatiga (kim yozgani yuborilmaydi, soatiga 5 ta) |
 | `tgcloud/endpoints/ochirish.js` | «Maʼlumotlarimni oʻchirish»: bazadagi qator |
 | `tgcloud/tasks/eslatma.js` | Kunlik eslatma: 25 tadan, davomini oʻzi navbatga qoʻyadi |
@@ -85,7 +86,7 @@ Telegram Serverless da ishlaydi. Faqat `tgcloud/` ichidagi `.js` fayllar serverg
 | `tgcloud.jsonc` | Mini App papkasi (`dist`) va jadval: har kuni 04:00 UTC (09:00 Toshkent) |
 | `sinov/` | Mahalliy sinovlar; `sdk` oʻrniga xotiradagi soxta modul |
 
-Bot matnlari `tgcloud/lib/matnlar.js` da, chunki server `kontent/` papkasini oʻqiy olmaydi. Unda tibbiy gap yoʻq. `YOQILGAN_TILLAR`: `uz` va `ru`; yangi foydalanuvchining tili Telegram tilidan olinadi, `/til` bilan almashtiriladi.
+Bot matnlari `tgcloud/lib/matnlar.js` da, chunki server `kontent/` papkasini oʻqiy olmaydi. Unda tibbiy gap yoʻq. `YOQILGAN_TILLAR`: `uz` va `ru`; yangi foydalanuvchining tili Telegram tilidan olinadi, `/til` bilan yoki ilova profilida almashtiriladi.
 
 ### Sayt (GitHub Pages)
 

@@ -68,6 +68,11 @@ export function Ilova() {
     document.documentElement.lang = til
   }, [til])
 
+  const profilTili = profil?.til
+  useEffect(() => {
+    if (profilTili) void saqlash.botgaTil(profilTili)
+  }, [profilTili])
+
   // Telegram bulutidagi profil qurilmadagidan yangiroq boʻlishi mumkin.
   useEffect(() => {
     let bekor = false
