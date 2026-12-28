@@ -331,7 +331,7 @@ Hali tekshirilmagan: Mini App uchun maxfiylik siyosati talabi (BotFather sozlama
 2. Bot sozlamalarida **Serverless** ni yoqish, **CLI Access** dan token olish.
 3. Joylash, ikki yoʻldan biri. Kompyutersiz: GitHub sirlariga `TGCLOUD_TOKEN` qoʻshish, keyin Actions → «Tekshirish va joylash» → Run workflow; ilova manzili ish natijasi sahifasida chiqadi. Kompyuterda: `cd ilova && npm install && npx tgcloud login` (token soʻraladi), keyin `npm run deploy` va `npx tgcloud migrate`.
 4. Botga darhol `/admin` yuborish. Bajarildi: admin egasi (2026-12-28).
-5. Botga `/url https://app<id>.tgcloud.ai/` yuborish (`deploy` chiqargan manzil) va shu manzilni BotFather da **Main Mini App** qilib qoʻyish.
+5. Botga `/url https://app<id>.tgcloud.ai/` yuborish (`deploy` chiqargan manzil) va shu manzilni BotFather da **Main Mini App** qilib qoʻyish. Bajarildi (2026-12-28).
 6. Tekshirish: `/start`, «Ha», profildagi eslatma, «Xato haqida xabar», `/stat`; eslatmani darhol: `npx tgcloud run tasks/eslatma '{ majburiy: true }'`.
 7. `TGCLOUD_TOKEN` GitHub sirlarida boʻlsa, asosiy tarmoqqa har push da avtomatik joylanadi. Bot tokeni hech qayerga qoʻyilmaydi.
 
