@@ -307,7 +307,9 @@ Sinov: `ilova/sinov/` (bot soxta `sdk` bilan, ilova qoidalari haqiqiy kontent bi
 | Xabar ruxsati | `initDataUnsafe.user.allows_write_to_pm`, kerak boʻlsa `requestWriteAccess()` (6.9+) |
 | Ochish | Asosiy Mini App: `https://t.me/<bot>?startapp`; chatdagi menyu tugmasi BotFather da |
 
-Hali tekshirilmagan: Mini App uchun maxfiylik siyosati talabi (BotFather sozlamasi) va Telegram Serverless narxi hamda chegaralari (hujjatda aniq raqam yoʻq).
+Maxfiylik siyosati (2026-12-28, telegram.org): oʻz siyosatimiz boʻlmasa, Telegramning standart siyosati avtomatik amal qiladi va ilova sozlamalarida tugmasi chiqadi, demak ochishga toʻsiq emas. Hammaga ochishdan oldin javob yozsa boʻladigan aloqa manzili kerak: `docs/maxfiylik-siyosati.md`, oxirgi jadval.
+
+Hali tekshirilmagan: Telegram Serverless narxi va chegaralari (hujjatda aniq raqam yoʻq).
 
 ### 7.5 Xavfsizlik
 

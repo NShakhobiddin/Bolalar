@@ -73,4 +73,5 @@ Har xabar uchun bitta qator. Ona va bola ismi yozilmaydi: repozitoriy ochiq.
 
 - iPhone va Androidda: ilova ochiladi, eslatma keladi va tugmasi ilovani ochadi, `/stop` ishlaydi, «Maʼlumotlarimni oʻchirish» dan keyin ilova boshidan boshlanadi.
 - Ilovani ishlatishga xalaqit beradigan xatolarning hammasi tuzatilgan.
+- Onalar yozib, javob oladigan aloqa manzili bor (`docs/maxfiylik-siyosati.md`, oxirgi jadval).
 - Tibbiy matnga oid har bir eʼtiroz mutaxassisga berilgan yoki shu joy ilovadan vaqtincha olingan.
