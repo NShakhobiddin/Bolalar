@@ -9,11 +9,12 @@ from ..joylashuv import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
+from ..yuzcha import buvi_yuz
 from .y12_24 import _strelka, _sorov_belgi, tokcha
 from .y24_36 import _gap, _quyosh, _stol, _bolak_yoli, _bayroqcha
-from .y36_48 import (QC_STOL, _qc_odamlar, _qc_stol, _bola_yuz, _ota_yuz, _buvi_yuz, _lavha, _belgi_tasdiq,
+from .y36_48 import (QC_STOL, _qc_odamlar, _qc_stol, _lavha, _belgi_tasdiq,
                      _qol_yoli, _koz_ostida, _raqam, _yulduz, SY_ORQA, SY_OLD, _sy_odamlar, _sy_stol, _zar, _figura)
-from .y48_60 import _bola, _ortoq, _chapak_vaqt, _chapaklar, _qarsak, _ikki_qatlam, _ovoz, _ona_yuz, _yurish_bolak, _chiroq, _mashinacha
+from .y48_60 import _bola, _ortoq, _chapak_vaqt, _chapaklar, _qarsak, _ikki_qatlam, _ovoz, _yurish_bolak, _chiroq, _mashinacha
 
 BK = 1.0
 
@@ -2364,7 +2365,7 @@ def _mehr_karta(tur, w=MI_W, h=MI_H):
     fon = {'qongiroq': AQL_FON, 'qoshni': QUYOSH_OCH, 'rasm': QALB_FON}[tur]
     nat = f'<rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" rx="5" fill="{fon}" stroke="{SIYOH}" stroke-width="2"/>'
     if tur == 'qongiroq':
-        nat += f'<g transform="translate(0 -5)">{_buvi_yuz(0.5)}</g><g transform="translate(5 10)">{_telefon(0.62)}</g>'
+        nat += f'<g transform="translate(0 -5)">{buvi_yuz(0.5)}</g><g transform="translate(5 10)">{_telefon(0.62)}</g>'
     elif tur == 'qoshni':
         nat += _uycha(-4, 2, 0.78) + f'<g transform="translate(6 11)">{_sumka(0.72)}</g>'
     else:
@@ -2457,9 +2458,9 @@ def j_yordam_qilish_2():
     bola.qatlam('ogiz_mmm', (22, 32), kalit=False).gapir(36, 58, qadam=4)
     _qol_yoli(bola, 'ch', (222, 262), {0: (222, 262), 34: (222, 262), 38: (206, 226), 56: (206, 226), 60: (222, 262), 100: (222, 262)}, tomon='tashqi')
     bola.qol('ong', _koz_ostida(bola, 'ong', (288, 258)), tomon='past')
-    savol = f'<g transform="translate(-9 0)">{_buvi_yuz(0.82)}</g>' + _sorov_belgi(16, 1, 1.05, KUBIK)
+    savol = f'<g transform="translate(-9 0)">{buvi_yuz(0.82)}</g>' + _sorov_belgi(16, 1, 1.05, KUBIK)
     ona_puf = pufak(118, 52, 64, 46, dum=(-14, 40), ich=savol, style=s.mayin((4, 30), kalit=False, otish=3))
     yurak_ = ''.join(f'<g {s.pop(a, 99.98)}>' + yurak(x, y, 0.62) + '</g>' for a, x, y in ((44, -24, -8), (50, 24, -10), (56, 20, 12)))
-    bola_puf = pufak(206, 50, 74, 54, dum=(16, 44), ich=f'{_buvi_yuz(1.05)}{yurak_}', style=s.mayin((34, 99.98), otish=3))
+    bola_puf = pufak(206, 50, 74, 54, dum=(16, 44), ich=f'{buvi_yuz(1.05)}{yurak_}', style=s.mayin((34, 99.98), otish=3))
     return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + _smartfon(160, S + 18, 1.1)
                  + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong') + ona_puf + bola_puf)

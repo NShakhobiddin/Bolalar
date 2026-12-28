@@ -6,33 +6,15 @@ from ..asos import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
+from ..yuzcha import buvi_yuz
 from .y12_24 import _sorov_belgi
 from .y24_36 import _gap, _non, _piyola
-from .y36_48 import _qh_xona, _sy_stol, _raqam, _mini_odamcha, _buvi_yuz
+from .y36_48 import _qh_xona, _sy_stol, _raqam, _mini_odamcha
 from .y36_48b import _st_odamlar, _yol
 from .y48_60 import _bola
 from .y48_60b import _oyla, _koptok
 from .y60_72 import _tovush_blok, _almash_belgi
 from .y60_72b import _ih_odamlar, IH_OX, IH_BX
-
-
-# ---------------- Buvi ----------------
-
-class Buvi(Ona):
-    """Buvi: onaning qomati, boshida gulli roʻmol (Qalb rangida, oq nuqtali), peshonasida oq soch."""
-
-    def __init__(self, sahna, x, y=YER, k=1.0, libos=TANA, **kw):
-        super().__init__(sahna, x, y, k, libos=libos, **kw)
-
-    def _bosh(self):
-        sw = KONTUR / (self.sk * self.BOSH_K)
-        nuqta = ''.join(f'<circle cx="{x}" cy="{y}" r="2" fill="{OQ}"/>' for x, y in ((-24, -120), (24, -118), (-18, -104), (18, -104), (0, -100)))
-        orqa = (f'<path d="M-29 -132 Q-31 -166 0 -167 Q31 -166 29 -132 Q31 -112 24 -98 Q0 -92 -24 -98 Q-31 -112 -29 -132 Z" '
-                f'fill="{QALB}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>' + nuqta)
-        old = (f'<path d="M-22 -136 Q-20 -151 0 -152 Q20 -151 22 -136 Q14 -145 0 -145.5 Q-14 -145 -22 -136 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{sw * 0.7:.2f}"/>'
-               f'<path d="M-26.5 -133 Q-27 -163 0 -164 Q27 -163 26.5 -133 Q24 -150 0 -151.5 Q-24 -150 -26.5 -133 Z" fill="{QALB}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-               + ''.join(f'<circle cx="{x}" cy="{y}" r="2" fill="{OQ}"/>' for x, y in ((-14, -156), (0, -159), (14, -156))))
-        return self._bosh_guruh(orqa, self.KONTUR_D, old)
 
 
 # ---------------- a_tovush_almash: Bitta tovushni almashtir ----------------
@@ -216,7 +198,7 @@ def j_buvim_1():
         bosh.update({t + 2: 0, t + 5: 5, t + 8: 0})
     bosh[100] = 0
     ona.bosh(0, bosh)
-    ich = (f'<g transform="translate(-48 0)"><g {s.pop(6, 97)}>{_buvi_yuz(0.95)}</g></g>'
+    ich = (f'<g transform="translate(-48 0)"><g {s.pop(6, 97)}>{buvi_yuz(0.95)}</g></g>'
            + ''.join(f'<g transform="translate({-8 + i * 26} 0)"><g {s.pop(t, 97)}>{_sorov_belgi(0, 0, 1.1)}</g></g>' for i, t in enumerate(savol)))
     puf = pufak(158, 50, 138, 52, dum=(-40, 40), ich=ich, style=s.mayin((2, 98)))
     return s.svg(ona.chiz() + bola.chiz() + _sy_stol() + puf

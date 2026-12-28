@@ -1,19 +1,18 @@
 """Qahramon shakllari: toraygan qoʻl-oyoq, barmoqli kaft, yuz, soch. Ranglar korinish.py sinflaridan."""
-from .asos import BOLA_LIBOSI, ONA_LIBOSI, TERI, T, n
+from .asos import _T, ANOR, BOLA_LIBOSI, BUVI_LIBOSI, ONA_LIBOSI, OPA_LIBOSI, OTA_LIBOSI, TERI, T, n
 from .uslub import soya_rangi
 
 KOZ = '#38222A'
 CHIZIQ = '#43241D'
+_Q = _T['qahramon']
+# Koʻrinish (skin) bilan almashadigan ranglar -> (toʻldirish, soya chizigʻi) sinflari
+SINF = {ONA_LIBOSI: ('ol', 'ol2'), BOLA_LIBOSI: ('bl', 'bl2'), OTA_LIBOSI: ('dl', 'dl2'), BUVI_LIBOSI: ('vl', 'vl2'), OPA_LIBOSI: ('pl', 'pl2'), TERI: ('tt', 'tc')}
 
 
 def boya(rang):
-    """Rang -> (toʻldirish, soya chizigʻi). Ona va bola libosi koʻrinish (skin) bilan almashadi, qolgani oʻz rangida."""
-    if rang == ONA_LIBOSI:
-        return 'class="ol"', 'class="ol2"'
-    if rang == BOLA_LIBOSI:
-        return 'class="bl"', 'class="bl2"'
-    if rang == TERI:
-        return 'class="tt"', 'class="tc"'
+    """Rang -> (toʻldirish, soya chizigʻi). Qahramonlar libosi koʻrinish (skin) bilan almashadi, qolgani oʻz rangida."""
+    if rang in SINF:
+        return tuple(f'class="{x}"' for x in SINF[rang])
     return f'fill="{rang}"', f'fill="none" stroke="{soya_rangi(rang, 0.84)}" stroke-linecap="round" stroke-linejoin="round"'
 
 
@@ -114,6 +113,83 @@ def ona_soch(sahna, yotgan=False):
     return ort, orqa, old
 
 
+OTA_YUZI = 'M-23.5 -138 Q-25 -110.5 0 -107 Q25 -110.5 23.5 -138 Q22 -159 0 -159 Q-22 -159 -23.5 -138 Z'
+
+
+def ota_soch():
+    """Ota: kalta soch, soqolli, doʻppili. Koʻrinish bittasini koʻrsatadi. (yuz ortidagi, koʻz-ogʻiz ostidagi, yuz oldidagi) qatlamlar;
+    oʻrtadagisi koʻzlar oʻrtasiga nisbatan: soqol ogʻiz bilan birga siljiydi."""
+    quloq = ''.join(f'<ellipse cx="{z * 23.5}" cy="-130.500" rx="4.200" ry="5.400" class="tt"/><path d="M{z * 24.8} -133Q{z * 22.6} -130.500 {z * 24.4} -128" class="tc" stroke-width="1.100"/>' for z in (-1, 1))
+    orqa = quloq + '<path d="M-24.4 -128C-25 -106 -13 -100.5 0 -100.5C13 -100.5 25 -106 24.4 -128Z" class="s d-soqol"/>'
+    osti = ('<g class="d-soqol"><path d="M-36 -30L-23 -3C-22.500 4 -20 9.500 -14.500 11.500C-10.500 12.700 -6.500 8.800 0 9.300C6.500 8.800 10.500 12.700 14.500 11.500C20 9.500 22.500 4 23 -3L36 -30V38H-36Z" class="s"/>'
+            '<path d="M-8.200 13.200C-4 11 4 11 8.200 13.200C7.800 18.500 4 20.300 0 20.300C-4 20.300 -7.800 18.500 -8.200 13.200Z" class="tt"/></g>')
+    soch = ('<path d="M-24.800 -131C-29.500 -160 -15 -166.500 1 -166.500C19 -166.500 29 -158 24.800 -131C24 -141 22.500 -146 19.500 -150C7 -149 -8 -151 -16 -155.500C-21 -149 -24 -141 -24.800 -131Z" class="s"/>'
+            '<path d="M-19 -152C-14 -159 -6 -162 2 -162M12 -160.500C18 -157.500 21.500 -152 22.800 -146" class="sc" stroke-width="1.500" opacity=".75"/>')
+    d = _Q['dopi']
+    bodom = ''.join(f'<path transform="translate({x} {y}) rotate({a})" d="M.8 -5.2C4.6 -3.400 5 2.600 .6 4.600C-3.800 5 -5 .600 -2.600 -1.800C-1.200 -3.200 1.200 -3 .8 -5.200Z" fill="{d["naqsh"]}"/><circle cx="{x}" cy="{y + 1.4}" r="1.100" fill="{d["asosiy"]}"/>'
+                    for x, y, a in ((-14.5, -161, -16), (0, -164.500, 0), (14.5, -161, 16)))
+    dopi = ('<path d="M-24.800 -129C-26.800 -140 -26.500 -149 -24 -154L24 -154C26.500 -149 26.800 -140 24.800 -129C24 -138 23 -143 20.500 -146.500C10 -150.500 -10 -150.500 -20.500 -146.500C-23 -143 -24 -138 -24.800 -129Z" class="s"/>'
+            f'<path d="M-26 -147.500C-27.500 -160 -22.500 -171 -15.500 -174.500C-6 -178 6 -178 15.500 -174.500C22.500 -171 27.500 -160 26 -147.500C14 -153.500 -14 -153.500 -26 -147.500Z" fill="{d["asosiy"]}"/>'
+            f'<path d="M-25.600 -151.200C-14 -157 14 -157 25.600 -151.200" fill="none" stroke="{d["naqsh"]}" stroke-width="1.300" stroke-dasharray="2.600 1.500"/>{bodom}')
+    return orqa, osti, f'<g class="d-soch">{soch}</g><g class="d-soqol"><path d="M-23.700 -127C-22.500 -112 -13 -107 0 -107C13 -107 22.500 -112 23.700 -127" style="fill:none;stroke:var(--s2)" stroke-width="3" stroke-linecap="round"/>{soch}</g><g class="d-doppi">{dopi}</g>'
+
+
+def buvi_soch(kalta=False):
+    """Buvi: gulli roʻmol, peshonada oppoq soch. kalta: roʻmol etagi yelkaga tushmaydi (kichik yuz)."""
+    h = _Q['buvi_sochi']
+    etak = ('<path d="M-29 -136C-30.5 -170 30.5 -170 29 -136C30 -119 27 -108 21 -102C12 -97 -12 -97 -21 -102C-27 -108 -30 -119 -29 -136Z" class="br"/>' if kalta else
+            '<path d="M-29 -136C-30.5 -170 30.5 -170 29 -136C30 -119 27.5 -108 24 -101C31 -96 35 -88 35.500 -79C20 -67.500 -20 -67.500 -35.500 -79C-35 -88 -31 -96 -24 -101C-27.5 -108 -30 -119 -29 -136Z" class="br"/>'
+            '<path d="M-35.500 -79C-20 -67.500 20 -67.500 35.500 -79" class="brc" stroke-width="2.200"/>'
+            '<path d="M-22 -101C-10 -92 10 -92 22 -101M-27 -91C-12 -82 8 -81 21 -87" class="brc" stroke-width="1.500" opacity=".8"/>')
+    old = (f'<path d="M-23.200 -130C-23.500 -150 -12 -158 0 -158C12 -158 23.500 -150 23.200 -130C20.500 -140 11 -146.500 0 -151C-11 -146.500 -20.500 -140 -23.200 -130Z" fill="{h["asosiy"]}"/>'
+           f'<path d="M-3 -152.500C-11 -149.500 -18 -144.500 -21.500 -137.500M3 -152.500C11 -149.500 18 -144.500 21.500 -137.500M0 -156V-151" fill="none" stroke="{h["soya"]}" stroke-width="1.200" stroke-linecap="round"/>'
+           '<path d="M-23.200 -131C-28.5 -161 -14 -167.500 0 -167.500C14 -167.500 28.5 -161 23.200 -131C22.500 -146 13 -155 0 -155C-13 -155 -22.500 -146 -23.200 -131Z" class="br"/>'
+           '<path d="M-23 -133C-22 -147 -13 -155 0 -155C13 -155 22 -147 23 -133" class="brc" stroke-width="1.700"/>')
+    d = etak.split('"')[1]          # oq roʻmol oq pufakda ham koʻrinsin: yupqa chet
+    return f'<path d="{d}" class="brc" stroke-width="2"/>' + etak, old
+
+
+def buvi_kozoynak(e=9.5):
+    """Koʻzlar oʻrtasiga nisbatan: yupqa koʻzoynak va koʻz chetidagi mayin ajin."""
+    s = 'fill="none" stroke="#B48A4A" stroke-linecap="round"'
+    return (''.join(f'<circle cx="{z * e}" cy=".4" r="7.300" fill="#fff" fill-opacity=".16" stroke="#B48A4A" stroke-width="1.250"/>'
+                    f'<path d="M{z * (e + 7.200)} -1L{z * 24} -3.400" {s} stroke-width="1.250"/>'
+                    f'<path d="M{z * (e - 3.5)} 10.200Q{z * e} 11.600 {z * (e + 3.500)} 10" class="tc" stroke-width="1" opacity=".8"/>' for z in (-1, 1))
+            + f'<path d="M{7.300 - e} -.8Q0 -3 {e - 7.300} -.8" {s} stroke-width="1.250"/>')
+
+
+def _boglagich(x, y, k=1):
+    """Soch bogʻichi: kichik qizil bant."""
+    return (f'<g transform="translate({n(float(x))} {n(float(y))}) scale({k})">' + yol('M0 0C-4 -5.500 -9.500 -4 -8.500 0C-8 3.500 -3.500 3.500 0 0C4 -5.500 9.500 -4 8.500 0C8 3.500 3.500 3.500 0 0Z', ANOR, .5)
+            + '<circle r="2.100" fill="#C24A45"/></g>')
+
+
+def opa_orim(sahna, cy, soni=5):
+    """Opa: bitta uzun oʻrim, uchida bant. soni: oʻrim boʻgʻinlari (yotganda yoki kichkintoyda kam)."""
+    teb = sahna.tirik({0: T('rotate(-3deg)'), 50: T('rotate(3.500deg)'), 100: T('rotate(-3deg)')}, 2.8, nuqta=(24, cy + 6))
+    ich = ''
+    for i in range(soni):
+        x, y, k = 26 + i * .5, 10 + i * 7.6, 1.08 - i * .075
+        ich += (f'<g transform="translate({n(x)} {n(y)}) scale({n(k)})"><path d="M0 -6C-7.500 -6 -8 2 -1 6.500C1.500 3 2 -2 0 -6Z" class="bs"/><path d="M0 -6C7.500 -6 8 2 1 6.500C-1.500 3 -2 -2 0 -6Z" class="bs"/>'
+                '<path d="M-4.800 -3C-5 .5 -3.500 3 -1 5M4.800 -3C5 .5 3.500 3 1 5" class="bsc" stroke-width="1.100" opacity=".75"/></g>')
+    x, y = 26 + soni * .5, 10 + (soni - 1) * 7.6 + 7
+    tola = f'<path d="M{x - 2.6} {y}C{x - 6} {y + 6} {x - 3.500} {y + 11} {x} {y + 13}C{x + 3.500} {y + 11} {x + 6} {y + 6} {x + 2.6} {y}Z" class="bs"/>'
+    orqa = f'<ellipse cx="0" cy="{cy - 3}" rx="27.500" ry="26.500" class="bs"/><g {teb}><g transform="translate(0 {cy})">{ich}{tola}{_boglagich(x, y + .5, .8)}</g></g>'
+    old = (f'<g transform="translate(0 {cy})"><path d="M-25.800 5C-31 -20 -18 -29.500 0 -29.500C18 -29.500 31 -20 25.800 5C25.300 -5 22 -12 15.500 -17C5 -11 -12 -8.500 -21.300 -11.500C-24 -6.500 -25.300 -1 -25.800 5Z" class="bs"/>'
+           '<path d="M-20.500 -15C-15 -21.500 -4 -21.500 8 -26M15.500 -23C20 -20 22.800 -15.500 23.800 -10" class="bsc" stroke-width="1.700" opacity=".8"/></g>')
+    return orqa, old
+
+
+def opa_kalta(cy):
+    """Opa: iyakkacha kalta soch, qizil soch tasmasi."""
+    orqa = f'<path transform="translate(0 {cy})" d="M-27.500 -4C-31 -33 31 -33 27.500 -4C30 8 31 18 28 26C18 30.500 -18 30.500 -28 26C-31 18 -30 8 -27.500 -4Z" class="bs"/>'
+    yon = ''.join(f'<path d="M{z * 25.500} -13C{z * 30.500} 0 {z * 31.500} 17 {z * 28} 26C{z * 25} 28 {z * 22.500} 26.500 {z * 22} 24C{z * 24.500} 12 {z * 24.500} 0 {z * 21} -11Z" class="bs"/>' for z in (-1, 1))
+    old = (f'<g transform="translate(0 {cy})">{yon}<path d="M-25.800 2C-31 -20 -18 -29.500 0 -29.500C18 -29.500 31 -20 25.800 2C24.800 -3 23.800 -6.500 22 -9.500C9 -6.500 -9 -6.500 -22 -9.500C-23.800 -6.500 -24.800 -3 -25.800 2Z" class="bs"/>'
+           '<path d="M-10 -9C-10.500 -13 -9.500 -16 -8 -18.500M2 -8.500C1.500 -12 2 -15 3 -18M13 -9.500C13.500 -13 13 -16 12 -18.500" class="bsc" stroke-width="1.500" opacity=".7"/>'
+           + yol('M-27.200 -11C-22 -26 22 -26 27.200 -11L26 -15.500C20.500 -29.500 -20.500 -29.500 -26 -15.500Z', ANOR, .4) + _boglagich(16.5, -24, .95) + '</g>')
+    return orqa, old
+
+
 def kokil_soch(sahna, cy, ry, rx=27, k=1):
     """0–1 yosh: mayin soch va tepada jingalak."""
     t = cy - ry
@@ -137,14 +213,15 @@ def yuz(o, st):
     """Yuz qatlamlari (kelib chiqishi: koʻzlar oʻrtasi). st(nom) — qatlam uslubi."""
     e = o.KOZ_DX
     tur = o.YUZ_TURI
-    ona, ota = tur == 'ona', tur == 'ota'
+    ona, buvi = tur == 'ona', tur == 'buvi'
+    ota = tur == 'ota' or buvi      # katta odam yuzi: oʻlchamlar bir xil
     kk = o.sk * o.BOSH_K
     q = max(0.8, min(1.15, 1 / kk ** 0.35))         # kichik qahramonda chiziq juda ingichka boʻlib qolmasin
     my = 0 if ona else (0.5 if ota else -1.5)
     c = f'fill="none" stroke="{CHIZIQ}" stroke-linecap="round" stroke-linejoin="round"'
     rx, ry = (3.4, 4.7) if ona else (3.2, 4.3) if ota else (4, 5.2)
     ycx = 14.8 if ona else 15.5 if ota else 17.5
-    qs = 'class="sc" style="stroke:var(--s)"' if (ona or ota) else 'class="bsc" style="stroke:var(--bs)"'
+    qs = f'class="sc" style="stroke:{_Q["buvi_sochi"]["soya"]}"' if buvi else 'class="sc" style="stroke:var(--s)"' if (ona or ota) else 'class="bsc" style="stroke:var(--bs)"'
     qe = (2.5 if ota else 1.8) * q
     qosh = lambda f: ''.join(f(z) for z in (-1, 1))
     q1 = qosh(lambda z: f'M{z * (e - 4.4):.1f} -10.8Q{z * (e + .6):.1f} -14 {z * (e + 4.8):.1f} -10')

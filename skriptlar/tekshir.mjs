@@ -118,9 +118,8 @@ export function kontentniTekshir() {
     for (const til of korinish ? TILLAR : []) {
       const matnlar = existsSync(path.join(KONTENT, til, 'interfeys.json')) ? json(path.join(KONTENT, til, 'interfeys.json')) : {}
       const kalitlar = [
-        ...korinish.soch.map((x) => `soch_${x}`),
-        ...Object.keys(korinish.koylak).map((x) => `koylak_${x}`),
-        ...Object.keys(korinish.kiyim).map((x) => `kiyim_${x}`),
+        ...Object.entries(korinish.qatlam).flatMap(([b, q]) => [b, ...(b === 'jins' ? [] : q.turlar.map((x) => `${b}_${x}`))]),
+        ...Object.entries(korinish.rang).flatMap(([b, r]) => [b, ...Object.keys(r).map((x) => `${b}_${x}`)]),
       ]
       for (const k of kalitlar) if (!matnlar[`qahramon.${k}`]) xatolar.push(`[${til}] interfeys.json: «qahramon.${k}» yoʻq`)
     }

@@ -6,6 +6,7 @@ from ..asos import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
+from ..yuzcha import chaqaloq_yuz
 from ..joylashuv import *
 from .y24_36 import _quyosh
 
@@ -336,15 +337,6 @@ def t_tunnel_1():
 QT_BK = 0.62                          # emaklayotgan bola
 
 
-def _bola_yuzcha(r=14):
-    """Gap pufagi ichidagi chaqaloq yuzchasi (ismini aytib chaqirish belgisi)."""
-    return (f'<circle r="{r}" fill="{TERI}" stroke="{SIYOH}" stroke-width="2.2"/>'
-            f'<path d="M-2 {-r + 1} Q-4 {-r - 6} 2 {-r - 6} Q6 {-r - 5} 4 {-r - 1}" fill="none" stroke="{SIYOH}" stroke-width="2.2" stroke-linecap="round"/>'
-            f'<circle cx="{-r * 0.38:.1f}" cy="-1.5" r="1.9" fill="{SIYOH}"/><circle cx="{r * 0.38:.1f}" cy="-1.5" r="1.9" fill="{SIYOH}"/>'
-            f'<path d="M-4.5 4.5 Q0 8.5 4.5 4.5" fill="none" stroke="{SIYOH}" stroke-width="2" stroke-linecap="round"/>'
-            f'<ellipse cx="{-r * 0.62:.1f}" cy="3.5" rx="2.6" ry="1.8" fill="{PUSHTI}"/><ellipse cx="{r * 0.62:.1f}" cy="3.5" rx="2.6" ry="1.8" fill="{PUSHTI}"/>')
-
-
 def _qt_bola(s, x):
     return Chaqaloq(s, x, YER - 2, k=QT_BK, holat='emaklash')
 
@@ -360,7 +352,7 @@ def t_tunnel_2():
     return s.svg(_qt_sahna_ost() + f'<g {yur}>{bola.chiz()}</g>' + _qt_sahna_ust()
                  + soya(52, 48) + ona.chiz()
                  + gap(ona, 1, style=s.mayin((4, 30), (52, 74), kalit=True), k=0.8)
-                 + pufak(100, 150, 50, 44, dum=(-28, 48), ich=_bola_yuzcha(), style=s.mayin((4, 30), (52, 74), kalit=True))
+                 + pufak(100, 150, 50, 44, dum=(-28, 48), ich=chaqaloq_yuz(1.05), style=s.mayin((4, 30), (52, 74), kalit=True))
                  + nuqtali(QT_B + 30, YER - 50, QT_B - 14, YER - 50, strelka='bir', style=s.mayin((22, 50), kalit=False)))
 
 

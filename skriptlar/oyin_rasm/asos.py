@@ -29,6 +29,7 @@ PUSHTI = _R['pushti']
 TERI = _R['teri']
 ONA_LIBOSI = _R['ona_libosi']
 BOLA_LIBOSI = _R['bola_libosi']
+OTA_LIBOSI, BUVI_LIBOSI, OPA_LIBOSI = 'ota_libosi', 'buvi_libosi', 'opa_libosi'   # rang emas, belgi: shakl.boya koʻrinish sinfiga aylantiradi
 TANA, AQL, QALB, JAMIYAT, MUHIT = (_R[k]['asosiy'] for k in ('tana', 'aql', 'qalb', 'jamiyat', 'muhit'))
 TANA_FON, AQL_FON, QALB_FON, JAMIYAT_FON, MUHIT_FON = (_R[k]['fon'] for k in ('tana', 'aql', 'qalb', 'jamiyat', 'muhit'))
 TOPCHA, KUBIK, YURAKCHA, EGIZAK, UYCHA = (_R[k]['qahramon'] for k in ('tana', 'aql', 'qalb', 'jamiyat', 'muhit'))

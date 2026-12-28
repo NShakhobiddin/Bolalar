@@ -2492,6 +2492,61 @@ strong {
   fill: var(--bl);
 }
 
+.bezak-ota_koylak circle {
+  fill: var(--dl);
+  stroke: var(--dl2);
+  stroke-width: 2;
+}
+
+.bezak-opa_koylak circle {
+  fill: var(--pl);
+}
+
+.bezak-buvi_romol circle {
+  fill: var(--br);
+  stroke: var(--br2);
+  stroke-width: 2;
+}
+
+.bezak-buvi_romol path {
+  fill: var(--br3);
+}
+
+.bezak-buvi_koylak circle {
+  fill: var(--vl);
+}
+
+.bezak-buvi_koylak path {
+  fill: var(--vl3);
+}
+
+/* Qahramon tanlash: bitta yoʻlakda besh nom, tanlangani oq. Pastdagi tanlovlar qora boʻlgani uchun bu yerda qora yoʻq. */
+.kim-tanlov {
+  display: flex;
+  padding: 4px;
+  border-radius: 26px;
+  background: var(--sahifa);
+}
+
+.kim-tanlov button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--kulrang);
+  font-size: clamp(14px, 3.85vw, 15px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.kim-tanlov button[aria-pressed='true'] {
+  background: var(--karta);
+  box-shadow: var(--soya);
+  color: var(--siyoh);
+}
+
 .ulagich {
   position: relative;
   flex: none;

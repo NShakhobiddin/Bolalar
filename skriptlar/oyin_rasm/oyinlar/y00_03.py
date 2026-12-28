@@ -252,9 +252,10 @@ class _OpaQorinda(Qiz):
     """Opasi qorni bilan yotibdi (oldidan): orqada tana doʻngligi, oldinda bosh va tirsaklar
     (`Ona._qorinda` kabi). Oyoqlari tana ortida, koʻrinmaydi."""
 
+    ORIM = 3
+
     def __init__(self, sahna, x, y=YER, k=1.0, **kw):
         super().__init__(sahna, x, y, k, **kw)
-        self.libos = JAMIYAT
         self.dy = 80
         self.YELKA = (23, -100)
         self.L1, self.L2 = 13, 17
@@ -262,8 +263,7 @@ class _OpaQorinda(Qiz):
 
     def _tana(self, qollar):
         g = lambda q: self.p.get(q, '')
-        sw = KONTUR / self.sk
-        tana = (f'<path d="M-46 0 Q-52 -30 -24 -38 Q0 -44 24 -38 Q52 -30 46 0 Z" fill="{self.libos}" stroke="{SIYOH}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+        tana = (yol('M-46 0C-52 -30 -36 -39 -20 -40L20 -40C36 -39 52 -30 46 0Z', self.libos, 0.95 / self.sk) +
                 f'<path d="M-34 -10 Q0 -2 34 -10" fill="none" stroke="{OQ}" stroke-width="3" stroke-linecap="round" opacity="0.6"/>')
         orqa, old = self._sochlar()
         return (f'<g {g("butun")}>{tana}<g transform="translate(0 {self.dy})"><g {g("tana")}>'
@@ -291,7 +291,6 @@ def t_akaopa_1():
     ona = Ona(s, 100, k=1.08).qara(4, 3)
     bola = Chaqaloq(s, 190, YER - 9, k=1.15, holat='qorinda').qara(-3, 0)
     opa = Qiz(s, 298, k=0.74).qara(-3, 3)
-    opa.libos = JAMIYAT
     tep = 26
     bola.qism('butun', s.sur((0, 0), {0: (0, -tep), 10: (0, -tep), 40: (0, 0), 100: (0, 0)}))
     eg = 26

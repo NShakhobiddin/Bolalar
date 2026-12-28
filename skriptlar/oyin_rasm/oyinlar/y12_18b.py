@@ -6,10 +6,11 @@ from ..asos import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
+from ..yuzcha import buvi_yuz
 from ..joylashuv import *
 from .y12_24 import _yurish, _qoshiq, _kaft_uchun
 from .y24_36 import _gap
-from .y36_48 import _parda, _buvi_yuz
+from .y36_48 import _parda
 
 
 def _qolda(s, odam, yon, ich, ofset=(0, 0), ko=None, kalit=True):
@@ -701,7 +702,7 @@ def j_alo_1():
     ona.kul(0, 99).gapir(16, 76, qadam=5).qara(3, -3, yol={0: (5, 2), 10: (3, -3), 80: (3, -3), 88: (5, 2), 100: (5, 2)})
     bola.qara(-6, 0).qatlam('qosh_baland', (10, 50)).kul(52, 99, kalit=False)
     banan = _banan_tut(s, ona, 'ong', {0: 0, 6: 0, 14: 18, 86: 18, 94: 0, 100: 0}, 18)
-    pf = pufak(176, 50, 58, 52, dum=(-26, 34), ich=_buvi_yuz(1.05), style=s.mayin((18, 78)))
+    pf = pufak(176, 50, 58, 52, dum=(-26, 34), ich=buvi_yuz(1.05), style=s.mayin((18, 78)))
     return s.svg(fon + ona.chiz(qolsiz=('ong',)) + ona.qol_svg('ong') + banan + f'<g {s.sakra(54, dy=-6)}>{bola.chiz()}</g>'
                  + pf + gap(ona, -1, style=s.mayin((18, 76))))
 

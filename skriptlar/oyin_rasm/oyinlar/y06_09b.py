@@ -6,6 +6,7 @@ from ..asos import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
+from ..yuzcha import buvi_yuz, ona_yuz, ota_yuz
 from ..joylashuv import *
 from .y00_03 import _kafti
 from .y03_06 import _qoshiq, _kosa, _teshik, CT_TESHIK, _halqa_suv, _sachrash, _tomchilar
@@ -416,8 +417,6 @@ def a_qozon_3():
 
 # ---------------- a_oilakitob: Oila kitobchasi ----------------
 
-from .y36_48 import _ota_yuz, _buvi_yuz
-from .y48_60 import _ona_yuz
 from .y24_36 import _quyosh
 
 
@@ -436,9 +435,9 @@ def _lenta_ust(eni, boyi):
 
 
 OK_FOTO = dict(
-    ona=_foto(_ona_yuz(0.78), fon=QALB_FON),
-    ota=_foto(_ota_yuz(0.78), fon=AQL_FON),
-    buvi=_foto(_buvi_yuz(0.6)),
+    ona=_foto(ona_yuz(0.78), fon=QALB_FON),
+    ota=_foto(ota_yuz(0.78), fon=AQL_FON),
+    buvi=_foto(buvi_yuz(0.6)),
 )
 
 
@@ -895,7 +894,7 @@ def j_video_1():
               + ''.join(f'<circle r="15" fill="none" stroke="{AQL_FON}" stroke-width="2.4" '
                         f'{s.harakat(T("scale(1)"), {0: T("scale(1)") + ";opacity:0", t: T("scale(1)") + ";opacity:1", t + 12: T("scale(2)") + ";opacity:0", 100: T("scale(2)") + ";opacity:0"}, nuqta=(0, 0))}/>'
                         for t in (2, 14, 24))
-              + f'<g transform="translate(0 0)">{_ota_yuz(1.0)}</g>'
+              + f'<g transform="translate(0 0)">{ota_yuz(1.0)}</g>'
               + f'<circle cx="0" cy="30" r="7" fill="{UYCHA}" stroke="{OQ}" stroke-width="1.6"/></g>')
     tel = ona.kaftda('ong', _telefon(s, chaqir + video, 0, -TL_H / 2 + 4))
     bola.qara(4, 0, {0: (2, 2), 10: (4, 0), 100: (4, 0)}).qatlam('qosh_baland', (36, 52), kalit=False).kul(52, 96).qis(70)

@@ -9,9 +9,10 @@ from ..joylashuv import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
+from ..yuzcha import bola_yuz, buvi_yuz, ona_yuz, ota_yuz
 from .y12_24 import _strelka, _sorov_belgi, _nigoh, _chizish, _mum, _doira_nuqtalar, _egik, _toy_yol
 from .y24_36 import _yetkaz, _gap, _olma, _quyosh, _plyus, _sabzi, _mushuk_belgi
-from .y36_48 import (QC_STOL, _qc_odamlar, _qc_stol, _bola_yuz, _ota_yuz, _buvi_yuz, _surat, _barmoqlar, _lavha, _belgi_tasdiq, _almash_belgi,
+from .y36_48 import (QC_STOL, _qc_odamlar, _qc_stol, _surat, _barmoqlar, _lavha, _belgi_tasdiq, _almash_belgi,
                      _qol_yoli, _koz_ostida, _yulduz, _RAQAM_YOL, _raqam, _tanga, _siyrak, _chizgi_vaqti, _qalam_orasi, _mini_odamcha, _choynak, _tezlik, _tor)
 
 BK = 1.0                      # 4–5 yoshli bola (Ogil) oʻlchami
@@ -23,10 +24,8 @@ def _bola(s, x, k=BK, **kw):
 
 
 def _ortoq(s, x, k=BK, **kw):
-    """Oʻrtogʻi yoki opasi: qiz, binafsha (Jamiyat) koʻylakda."""
-    q = Qiz(s, x, k=k, **kw)
-    q.libos = JAMIYAT
-    return q
+    """Oʻrtogʻi yoki opasi: qiz (koʻylagi va sochi koʻrinishdan)."""
+    return Qiz(s, x, k=k, **kw)
 
 
 # ---------------- a_bogin: Boʻgʻin chapagi ----------------
@@ -129,11 +128,11 @@ def a_bogin_2():
     bola.gapir(4, 10, qadam=3, kalit=False)
     puf = lambda ich, o, kalit=False: pufak(274, 50, 78, 64, dum=(-26, 58), ich=ich, style=s.mayin(o, kalit=kalit))
     yuz = lambda f: f'<g transform="translate(0 -2)">{f}</g>'
-    return s.svg(_surat(*OTA_S, _ota_yuz(1.05), eni=44, boyi=50) + _surat(*BUVI_S, _buvi_yuz(0.95), eni=44, boyi=50)
+    return s.svg(_surat(*OTA_S, ota_yuz(1.05), eni=44, boyi=50) + _surat(*BUVI_S, buvi_yuz(0.95), eni=44, boyi=50)
                  + soya(OX, 52) + ona.chiz() + soya(BX, 26) + bola.chiz()
-                 + puf(_boginli(yuz(_bola_yuz(1.1)), _boginlar(s, v1, kalit=False)), (3, 38))
-                 + puf(_boginli(yuz(_ota_yuz(1.1)), _boginlar(s, v2, kalit=False)), (40, 66))
-                 + puf(_boginli(yuz(_buvi_yuz(0.95)), _boginlar(s, v3)), (68, 99), kalit=True)
+                 + puf(_boginli(yuz(bola_yuz(1.1)), _boginlar(s, v1, kalit=False)), (3, 38))
+                 + puf(_boginli(yuz(ota_yuz(1.1)), _boginlar(s, v2, kalit=False)), (40, 66))
+                 + puf(_boginli(yuz(buvi_yuz(0.95)), _boginlar(s, v3)), (68, 99), kalit=True)
                  + _qarsak(s, bola, v1 + v2 + v3, y=-80, kalit=True)
                  + chaqna(s, [(OTA_S[0] + 24, OTA_S[1] - 26, 0.6)], 40, 56) + chaqna(s, [(BUVI_S[0] + 24, BUVI_S[1] - 26, 0.6)], 68, 84))
 
@@ -1939,16 +1938,6 @@ def j_qoshilish_3():
 # ---------------- m_ism_raqam: Ism, telefon va favqulodda raqamlar ----------------
 # Telefon raqami haqiqiy raqam bilan emas, nuqtalar bilan koʻrsatiladi. 103 va 112 — chiziq bilan chizilgan raqamlar.
 
-def _ona_yuz(k=1.0):
-    """Pufak uchun: onaning yuzi (tugilgan soch, sirgʻa)."""
-    return (f'<g transform="scale({k})"><circle cx="1" cy="-17" r="5.5" fill="{SIYOH}"/>'
-            f'<circle r="13" fill="{TERI}" stroke="{SIYOH}" stroke-width="2"/>'
-            f'<path d="M-13 0 Q-15 -16 0 -16 Q15 -16 13 0 Q12 -9 4 -11 Q-6 -10 -13 0 Z" fill="{SIYOH}"/>'
-            + ''.join(f'<circle cx="{z * 13}" cy="5" r="2" fill="{QUYOSH}" stroke="{SIYOH}" stroke-width="1.2"/>' for z in (-1, 1))
-            + f'<circle cx="-4.5" cy="1" r="1.6" fill="{SIYOH}"/><circle cx="4.5" cy="1" r="1.6" fill="{SIYOH}"/>'
-            f'<path d="M-4 6 Q0 9.5 4 6" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/></g>')
-
-
 def _telefon_belgi(k=1.0):
     """Mobil telefon (shakl): (0, 0) — markazi."""
     return (f'<g transform="scale({k})"><rect x="-8" y="-13" width="16" height="26" rx="3.5" fill="{KULRANG}" stroke="{SIYOH}" stroke-width="2"/>'
@@ -1981,10 +1970,10 @@ def m_ism_raqam_1():
     ushla = _koz_ostida(ona, 'ong', (134, 172))
     ona.qol('ong', ushla, tomon='past')
     karta = ona.kaftda('ong', f'<g transform="translate(6 -10)">{_kartochka(1.3)}</g>')
-    ich1 = _nota_bilan(_bola_yuz(1.2))
-    ich2 = _nota_bilan(_gap(_ona_yuz(1.1), _ota_yuz(1.1), oraliq=30))
+    ich1 = _nota_bilan(bola_yuz(1.2))
+    ich2 = _nota_bilan(_gap(ona_yuz(1.1), ota_yuz(1.1), oraliq=30))
     ich3 = _nota_bilan(_gap(_telefon_belgi(1.1), _kartochka(1.0), oraliq=34))
-    hammasi = _gap(_bola_yuz(0.95), _gap(_ona_yuz(0.85), _ota_yuz(0.85), oraliq=24), _telefon_belgi(0.95), oraliq=42)
+    hammasi = _gap(bola_yuz(0.95), _gap(ona_yuz(0.85), ota_yuz(0.85), oraliq=24), _telefon_belgi(0.95), oraliq=42)
     yashir = s.harakat(O(1), {0: O(0), 100: O(0)})
     p = lambda ich, w, st: pufak(166, 46, w, 58, dum=(-50, 50), ich=ich, style=st)
     puflar = (p(ich1, 72, s.mayin((3, 34), kalit=False)) + p(ich2, 104, s.mayin((34, 66), kalit=False))
@@ -2018,7 +2007,7 @@ def _kassa_belgi(k=1.0):
 
 def _ona_bola_belgi(k=1.0):
     """Pufak uchun: bolasi bor ona (katta va kichik yuz yonma-yon)."""
-    return f'<g transform="scale({k})"><g transform="translate(-7 0)">{_ona_yuz(1.0)}</g><g transform="translate(12 6)">{_bola_yuz(0.7, soch="qiz")}</g></g>'
+    return f'<g transform="scale({k})"><g transform="translate(-7 0)">{ona_yuz(1.0)}</g><g transform="translate(12 6)">{bola_yuz(0.7, soch="qiz")}</g></g>'
 
 
 @sahna('m_ism_raqam', 2)
@@ -2046,7 +2035,7 @@ def m_ism_raqam_2():
     oylash = pufak(X0 + 34, 64, 100, 54, dum=(-26, 44), ich=_gap(_kassa_belgi(0.9), _ona_bola_belgi(0.9), oraliq=44),
                    style=s.mayin((13, 26), kalit=False))
     bx = X0 + DX
-    gap = pufak(bx + 22, 70, 76, 50, dum=(-18, 40), ich=_gap(_ona_yuz(0.95), _sorov_belgi(0, 0, 1.2), oraliq=30),
+    gap = pufak(bx + 22, 70, 76, 50, dum=(-18, 40), ich=_gap(ona_yuz(0.95), _sorov_belgi(0, 0, 1.2), oraliq=30),
                 style=s.mayin((46, 62), kalit=False))
     sorov = f'<g {s.pop(2, 13, kalit=False)}>{_sorov_belgi(X0 + 2, 96, 1.6)}</g>'
     yurak_ = f'<g {s.pop(88, 99, kalit=True)}>{yurak(196, 104, 1.3)}</g>'

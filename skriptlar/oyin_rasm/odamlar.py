@@ -1,16 +1,17 @@
-"""Odam qahramonlar: ona, ota, chaqaloq, kichkintoy, qiz, oʻgʻil. Hammasi bitta uslubda:
+"""Odam qahramonlar: ona, ota, buvi, chaqaloq, kichkintoy, qiz, oʻgʻil. Hammasi bitta uslubda:
 katta bosh, yumshoq shakl, bir xil yuz. Bola har yoshda shaftoli kiyimda, ona nastarin libosda:
 sahnada kim kimligi darhol bilinadi.
 
 Har qahramon `Odam` vorisi. Koordinata: (0, 0) yerdagi oʻrta nuqta, y yuqoriga manfiy.
 Qoʻl va oyoq ikki boʻlakli; kaft/tovon nuqtasi beriladi, burchaklar hisoblanadi (asos.kaft_yoli).
-Shakllar shakl.py da, ranglar koʻrinish sinflarida (korinish.py): ilova ona sochi, koʻylagi, bola jinsi va
-kiyimini almashtira oladi. Qahramon turgan joyida ham nafas oladi, koʻz qisadi (Sahna.tirik).
+Shakllar shakl.py da, ranglar koʻrinish sinflarida (korinish.py): ilova har birining sochi va libosini,
+bolaning jinsini almashtira oladi. Qahramon turgan joyida ham nafas oladi, koʻz qisadi (Sahna.tirik).
 """
 import math
 
-from .asos import ANOR, AQL, BOLA_LIBOSI, KONTUR, KUBIK, MUHIT, ONA_LIBOSI, OQ, QUYOSH_OCH, TERI, YER, T, ik_tanla, kaft_yoli, kapsula, n, uch
-from .shakl import ONA_YUZI, azo, bolak, bosh_d, boya, kaft, kalta_soch, kokil_soch, ona_soch, yol, yuz
+from .asos import ANOR, BOLA_LIBOSI, BUVI_LIBOSI, KONTUR, KUBIK, ONA_LIBOSI, OPA_LIBOSI, OQ, OTA_LIBOSI, QUYOSH_OCH, TERI, YER, T, ik_tanla, kaft_yoli, kapsula, n, uch
+from .shakl import (ONA_YUZI, OTA_YUZI, azo, bolak, bosh_d, boya, buvi_kozoynak, buvi_soch, kaft, kalta_soch, kokil_soch, ona_soch, opa_kalta,
+                    opa_orim, ota_soch, yol, yuz)
 
 # Muqobil yuz qatlami -> u yashiradigan asosiy qatlam
 MUQOBIL = {
@@ -353,7 +354,7 @@ class Odam:
         """Yuz qatlamlari: yonoq, burun, qosh, koʻz, ogʻiz (shakl.yuz)."""
         fx, fy = self.YUZ
         return (f'<g transform="translate({n(float(fx + self._qara[0]))} {n(float(fy + self._qara[1]))})"><g {self._qara_st}>'
-                f'{yuz(self, self._qatlam_style)}</g></g>')
+                f'{getattr(self, "_osti", "")}{yuz(self, self._qatlam_style)}{getattr(self, "_yuz_ust", "")}</g></g>')
 
     def _nafas(self, bosh=False):
         """Nafas: koʻkrak sekin koʻtariladi, bosh u bilan birga bir oz koʻtariladi."""
@@ -442,6 +443,8 @@ class Ona(Odam):
     BOSH_K = 1.14
     YUZ_TURI = 'ona'
     TIK_DY = -58
+    SOYA = {}
+    BOSH_D = ONA_YUZI
     KONTUR_D = 'M-23 -138 Q-24.5 -111 0 -107.5 Q24.5 -111 23 -138 Q22 -159 0 -159 Q-22 -159 -23 -138 Z'
 
     def __init__(self, sahna, x, y=YER, k=1.0, holat='tizza', libos=ONA_LIBOSI, ochiq_yoqa=False, **kw):
@@ -472,7 +475,7 @@ class Ona(Odam):
 
     def _bosh(self):
         self._soch_ort, orqa, old = ona_soch(self.s, yotgan=self.holat == 'qorinda')
-        return self._bosh_guruh(orqa, ONA_YUZI, old)
+        return self._bosh_guruh(orqa, self.BOSH_D, old)
 
     def _orqa_soch(self):
         """Uzun soch: tana ortida, lekin bosh bilan birga ogʻadi."""
@@ -484,7 +487,10 @@ class Ona(Odam):
     def _soyali(self, d, soya='os'):
         """Mato: naqsh, ustidan yumshoq soya, yupqa toʻq chet."""
         nat = yol(d, self.libos, 0.95 / self.sk)
-        return nat + (f'<path d="{d}" class="{soya}"/>' if self.libos == ONA_LIBOSI else '')
+        return nat + (f'<path d="{d}" class="{self.SOYA.get(soya, soya)}"/>' if self.libos in (ONA_LIBOSI, BUVI_LIBOSI) else '')
+
+    def _etak_soya(self, d):
+        return f'<path d="{d}" class="oe"/>'
 
     def _tana(self, qollar):
         g = lambda q: self.p.get(q, '')
@@ -499,11 +505,11 @@ class Ona(Odam):
                 return f'<g {self.p[f"oyoq_{yon}"]}>{ich}</g>' if f'oyoq_{yon}' in self.p else ich
             d = 'M-20.500 -116C-25 -90 -32 -56 -38.500 -27C-24 -19.500 24 -19.500 38.500 -27C32 -56 25 -90 20.500 -116Z'
             shabada = self.s.tirik({0: T('skewX(-.9deg)'), 50: T('skewX(.9deg)'), 100: T('skewX(-.9deg)')}, 3.8, nuqta=(0, -110))
-            etak = (oyoq_svg(-1, 'ch') + oyoq_svg(1, 'ong') + f'<g {shabada}>' + self._soyali(d) + f'<path d="{d}" class="oe"/>'
+            etak = (oyoq_svg(-1, 'ch') + oyoq_svg(1, 'ong') + f'<g {shabada}>' + self._soyali(d) + self._etak_soya(d)
                     + burma('M-12 -92C-16 -70 -20 -50 -22 -34M13 -92C17 -70 21 -50 23 -34M1 -84C0 -66 1 -50 0 -36') + hoshiya('M-36.800 -32.500C-22 -25.500 22 -25.500 36.800 -32.500') + '</g>')
         else:
             d = 'M-20 -58C-27 -49 -41 -38 -51 -22C-59.500 -9 -57 0 -48 0C-30 1.200 -12 -1 0 -2.600C12 -1 30 1.200 48 0C57 0 59.500 -9 51 -22C41 -38 27 -49 20 -58Z'
-            etak = (self._soyali(d) + f'<path d="{d}" class="oe"/>'
+            etak = (self._soyali(d) + self._etak_soya(d)
                     + burma('M-16 -50C-24 -38 -32 -27 -33 -14M16 -50C24 -38 32 -27 33 -14M-5 -47C-9 -34 -10 -24 -8 -14M7 -44C10 -33 11 -24 9 -15')
                     + hoshiya('M-54 -6.500C-32 -4.500 -12 -6.500 0 -8.200C12 -6.500 32 -4.500 54 -6.500'))
         d = 'M-7 -102.500C-15 -102 -22 -100 -25 -94C-28 -80 -23.500 -68 -21 -58L-22.500 -49C-10 -45.500 10 -45.500 22.500 -49L21 -58C23.500 -68 28 -80 25 -94C22 -100 15 -102 7 -102.500Z'
@@ -516,7 +522,10 @@ class Ona(Odam):
         kotar = f' transform="translate(0 {self.dy})"' if self.dy else ''
         bosh = self._bosh()
         ort = f'<g{kotar}><g {g("tana")}>{self._orqa_soch()}</g></g>'
-        return (f'<g {g("butun")}>{ort}{etak}<g{kotar}><g {g("tana")}>{tana}{boyin}{yoqa}{bosh}{qollar}</g></g></g>')
+        return (f'<g {g("butun")}>{ort}{etak}<g{kotar}><g {g("tana")}>{tana}{boyin}{yoqa}{self._ustki()}{bosh}{qollar}</g></g></g>')
+
+    def _ustki(self):
+        return ''
 
     def _qorinda(self, qollar):
         """Qorni bilan yotgan: orqada tana doʻngligi, oldinda bosh va bilaklar."""
@@ -527,10 +536,36 @@ class Ona(Odam):
                 f'{bosh}{qollar}</g></g></g>')
 
 
+# ---------------- Buvi ----------------
+
+class Buvi(Ona):
+    """Buvi: onaning qomati, gulli roʻmol, oppoq soch, koʻzoynak, bargli koʻylak ustidan nimcha.
+    Roʻmoli va koʻylagi koʻrinish bilan almashadi."""
+
+    YUZ_TURI = 'buvi'
+    SOYA = {'os': 'vs'}
+
+    def __init__(self, sahna, x, y=YER, k=1.0, libos=BUVI_LIBOSI, **kw):
+        super().__init__(sahna, x, y, k, libos=libos, **kw)
+        self._yuz_ust = buvi_kozoynak(self.KOZ_DX)
+
+    def _bosh(self):
+        orqa, old = buvi_soch()
+        return self._bosh_guruh(orqa, self.BOSH_D, old)
+
+    def _etak_soya(self, d):
+        return ''
+
+    def _ustki(self):
+        d = 'M-9.500 -102C-16 -101.500 -21.500 -99.500 -24 -94.500C-26.800 -81 -22.800 -68 -20.500 -58L-22 -49.200C-16.500 -47.500 -10.500 -46.800 -5 -46.500C-3 -62 -3.500 -82 -9.500 -102Z'
+        bolak_ = f'<path d="{d}" class="vq"/><path d="M-9 -99.500C-4 -81 -3.300 -62 -5.200 -47" class="ohc" stroke-width="1.600"/>'
+        return f'<g {self._nafas()}>{bolak_}<g transform="scale(-1 1)">{bolak_}</g></g>'
+
+
 # ---------------- Ota ----------------
 
 class Ota(Odam):
-    """Ota: tik turgan, koʻk koʻylak va shimda."""
+    """Ota: tik turgan, koʻylak va shimda. Sochi, soqoli yoki doʻppisi va koʻylagi koʻrinish bilan almashadi."""
 
     YELKA = (27, -92)
     L1, L2 = 39, 35
@@ -541,9 +576,9 @@ class Ota(Odam):
     YUZ = (0, -130)
     BOSH_K = 1.14
     YUZ_TURI = 'ota'
-    KONTUR_D = 'M-23.5 -138 Q-25 -110.5 0 -107 Q25 -110.5 23.5 -138 Q22 -159 0 -159 Q-22 -159 -23.5 -138 Z'
+    KONTUR_D = OTA_YUZI
 
-    def __init__(self, sahna, x, y=YER, k=1.0, libos=AQL, **kw):
+    def __init__(self, sahna, x, y=YER, k=1.0, libos=OTA_LIBOSI, **kw):
         super().__init__(sahna, x, y, k, dy=-64, **kw)
         self.libos = libos
 
@@ -567,9 +602,7 @@ class Ota(Odam):
                 + ''.join(f'<circle cx="0" cy="{cy}" r="1.400" fill="#fff" opacity=".9"/>' for cy in (-86, -74, -62)) + '</g>')
         boyin = '<path d="M-7 -114V-101C-4 -94 4 -94 7 -101V-114Z" class="t2"/>'
         yoqa = yol('M-8 -104.500L-15.500 -101L-8.500 -91.500L0 -98.500L8.500 -91.500L15.500 -101L8 -104.500Q0 -97.500 -8 -104.500Z', self.libos, ink)
-        orqa = ''.join(f'<ellipse cx="{z * 23.5}" cy="-130.500" rx="4.200" ry="5.400" class="tt"/><path d="M{z * 24.8} -133Q{z * 22.6} -130.500 {z * 24.4} -128" class="tc" stroke-width="1.100"/>' for z in (-1, 1))
-        old = ('<path d="M-24.800 -131C-29.500 -160 -15 -166.500 1 -166.500C19 -166.500 29 -158 24.800 -131C24 -141 22.500 -146 19.500 -150C7 -149 -8 -151 -16 -155.500C-21 -149 -24 -141 -24.800 -131Z" class="s"/>'
-               '<path d="M-19 -152C-14 -159 -6 -162 2 -162M12 -160.500C18 -157.500 21.500 -152 22.800 -146" class="sc" stroke-width="1.500" opacity=".75"/>')
+        orqa, self._osti, old = ota_soch()
         return (f'<g {g("butun")}>{oyoq}<g transform="translate(0 {self.dy})"><g {g("tana")}>{tana}{boyin}{yoqa}'
                 f'{self._bosh_guruh(orqa, self.KONTUR_D, old)}{qollar}</g></g></g>')
 
@@ -869,14 +902,14 @@ class Kichkintoy(_Tik):
 
 
 class Dugona(Kichkintoy):
-    """Bolaning tengdosh oʻrtogʻi (qiz, 1–3 yosh): ikki kichik kokil, qizil bant, yashil koʻylak.
-    Asosiy bola doim shaftoli kiyimda, oʻrtogʻi undan rangi va sochi bilan farq qiladi."""
+    """Bolaning tengdosh oʻrtogʻi (qiz, 1–3 yosh): sochi va koʻylagi opaniki kabi (koʻrinish bilan almashadi).
+    Koʻylak ranglari bola kiyimi ranglarida yoʻq: ikkalasi doim ajralib turadi."""
 
     KIYIM = 'koylak'
-    libos = MUHIT
+    libos = OPA_LIBOSI
 
     def _sochlar(self):
-        return _ikki_kokil(self.s, self.BOSH[1], kichik=True)
+        return _opa_sochi(self.s, self.BOSH[1], kichik=True)
 
 
 def bant(cy, ry):
@@ -890,6 +923,12 @@ def _ikki_jins(s, cy, turi='kichik'):
     """Bosh qahramon bola: oʻgʻil va qiz sochi bir rasmda, koʻrinish faqat bittasini koʻrsatadi."""
     orqa, old = _ikki_kokil(s, cy, kichik=turi == 'kichik')
     return f'<g class="j-qiz">{orqa}</g>', f'<g class="j-ogil">{kalta_soch(s, cy, turi)}</g><g class="j-qiz">{old}</g>'
+
+
+def _opa_sochi(s, cy, kichik=False, orim=3):
+    """Opa yoki oʻrtoq qiz: uch xil soch bir rasmda, koʻrinish bittasini koʻrsatadi."""
+    turlar = {'kokil': _ikki_kokil(s, cy, kichik), 'orim': opa_orim(s, cy, orim), 'kalta': opa_kalta(cy)}
+    return tuple(''.join(f'<g class="p-{nom}">{juft[i]}</g>' for nom, juft in turlar.items()) for i in (0, 1))
 
 
 def _ikki_kokil(s, cy, kichik=False):
@@ -927,9 +966,11 @@ class Ogil(_Tik):
 
 
 class Qiz(Ogil):
-    """Qiz bola (4–8 yosh): ikki kokil, qizil bant."""
+    """Qiz bola (4–8 yosh): opa yoki oʻrtoq. Sochi (kokil, oʻrim, kalta) va koʻylagi koʻrinish bilan almashadi."""
 
     KIYIM = 'koylak'
+    libos = OPA_LIBOSI
+    ORIM = 5
 
     def _sochlar(self):
-        return _ikki_kokil(self.s, self.BOSH[1])
+        return _opa_sochi(self.s, self.BOSH[1], orim=self.ORIM)

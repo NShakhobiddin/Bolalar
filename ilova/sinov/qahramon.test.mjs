@@ -36,7 +36,7 @@ test('Asosiy koʻrinish kunduzi rasmga tegmaydi, tunda faqat fonni xiralashtirad
   assert.equal(q.korinishCss({ soch: 'turmak' }, 'ogil', false), '')
   const tun = q.korinishCss(undefined, undefined, true)
   assert.match(tun, /--fo:0\.1/)
-  assert.match(tun, /\.s-uzun,\.s-romol,\.j-qiz\{display:none\}/)
+  assert.match(tun, /\.s-uzun,\.s-romol,\.d-soqol,\.d-doppi,\.p-orim,\.p-kalta,\.j-qiz\{display:none\}/)
 })
 
 test('Har tanlov: bitta soch va bitta jins koʻrinadi, ranglar tanlangan libosniki', () => {
@@ -47,12 +47,34 @@ test('Har tanlov: bitta soch va bitta jins koʻrinadi, ranglar tanlangan libosni
           const css = q.korinishCss({ soch, koylak, kiyim }, jins, false)
           if (!css) continue
           const yashirin = css.match(/\}([^{}]*)\{display:none\}$/)[1].split(',')
-          assert.equal(yashirin.length, 3)
+          assert.equal(yashirin.length, 7)
           assert.ok(!yashirin.includes(`.s-${soch}`) && !yashirin.includes(`.j-${jins}`))
           assert.ok(css.includes(`--ol:${q.ranglari('koylak', koylak)['--ol']};`))
           assert.ok(css.includes(`--bl:${q.ranglari('kiyim', kiyim)['--bl']};`))
           assert.doesNotMatch(css, /[<>]|undefined/)
         }
+})
+
+test('Ota, buvi va opa: har tanlov oʻz rangi va qatlami bilan, opa qiz boladan farq qiladi', () => {
+  for (const bezak of ['ota_koylak', 'buvi_romol', 'buvi_koylak', 'opa_koylak'])
+    for (const nom of q.VARIANTLAR[bezak].slice(1)) {
+      const css = q.korinishCss({ [bezak]: nom }, 'ogil', false)
+      for (const [k, v] of Object.entries(q.ranglari(bezak, nom))) assert.ok(css.includes(`${k}:${v}`), `${bezak} ${nom} ${k}`)
+    }
+  for (const [bezak, harf] of [['ota_soch', 'd'], ['opa_soch', 'p']])
+    for (const nom of q.VARIANTLAR[bezak].slice(1)) {
+      const css = q.korinishCss({ [bezak]: nom }, 'ogil', false)
+      assert.ok(!css.includes(`.${harf}-${nom}`) && css.includes(`.${harf}-${q.VARIANTLAR[bezak][0]}`))
+    }
+  assert.equal(q.tanlangan(undefined, 'opa_soch', 'ogil'), 'kokil')
+  assert.equal(q.tanlangan(undefined, 'opa_soch', 'qiz'), 'orim')
+  assert.equal(q.tanlangan({ opa_soch: 'kokil' }, 'opa_soch', 'qiz'), 'kokil')
+  // Opaning koʻylagi bola kiyimi rangida emas
+  const rang = (b, k) => q.VARIANTLAR[b].map((x) => q.ranglari(b, x)[k])
+  assert.ok(rang('opa_koylak', '--pl').every((x) => !rang('kiyim', '--bl').includes(x)))
+  // Tanlangan qatlam va rang rasmda haqiqatan bor
+  for (const [nom, sinflar] of [['t_arqon-2', ['d-soch', 'd-soqol', 'd-doppi', 'dl']], ['j_buvim-2', ['br', 'vl']], ['a_uchdi-2', ['p-kokil', 'p-orim', 'p-kalta', 'pl']], ['j_ism3-2', ['d-doppi', 'br']]])
+    for (const s of sinflar) assert.match(rasm(nom), new RegExp(`class="(?:[^"]* )?${s}"`), `${nom} ${s}`)
 })
 
 test('Rasm: faqat koʻrinish boʻlagi almashadi; tinch rejimda harakat olinadi, koʻrinish qoladi', () => {

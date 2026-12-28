@@ -37,7 +37,7 @@ Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 - Nom: **Polaponim** (egasi tanlagan, 2026-12-10; avvalgi ish nomi «Polapon Olami»). Bot: @polaponim_bot (https://t.me/polaponim_bot, egasi yaratdi 2026-12-10). Tovar belgisi hali tekshirilmagan.
 - Logo: `dizayn/logo/polaponim-*.svg` (belgi «Yuz» va yozuv; `python3 skriptlar/logo.py` yasaydi). Logoni qoʻlda qayta chizma va shrift bilan terma: tayyor fayllarni ishlat.
 - Polapon rasmlari (`dizayn/rasmlar/polapon*.svg`) rasmiy maskot emas, vaqtinchalik oʻrinbosar. Bosh rasmlar generatordan: `python3 -m skriptlar.bosh_rasm`.
-- Oʻyin qadamlarining harakatli rasmlari (`dizayn/oyinlar/`) generatordan: `python3 -m skriptlar.oyin_rasm`. Qoʻlda tahrirlama. Ona va bola koʻrinishi profilda tanlanadi (egasi, 2026-12-28; hammasi boshidan ochiq). Qoidalar: `docs/dizayn.md`, «Oʻyin qadamlari».
+- Oʻyin qadamlarining harakatli rasmlari (`dizayn/oyinlar/`) generatordan: `python3 -m skriptlar.oyin_rasm`. Qoʻlda tahrirlama. Ona, bola, ota, buvi va opa koʻrinishi profilda tanlanadi (egasi, 2026-12-28; hammasi boshidan ochiq). Qoidalar: `docs/dizayn.md`, «Oʻyin qadamlari».
 
 ## Dizayn
 

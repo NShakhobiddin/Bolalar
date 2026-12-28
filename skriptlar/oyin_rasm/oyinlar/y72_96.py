@@ -9,10 +9,11 @@ from ..joylashuv import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
+from ..yuzcha import bola_yuz, buvi_yuz, ona_yuz
 from .y12_24 import _sorov_belgi
 from .y24_36 import _quyosh, _mushuk_belgi, _gap, _plyus, _non, _piyola
-from .y36_48 import _qol_yoli, _koz_ostida, _sy_odamlar, _sy_stol, _zar, _raqam, _yulduz, _qc_odamlar, _qc_stol, QC_STOL, _buvi_yuz, _bola_yuz, _tanga
-from .y48_60 import _bola, _ortoq, _chapaklar, _ovoz, _yurish_bolak, _ona_yuz, _teng, _ikki_qatlam
+from .y36_48 import _qol_yoli, _koz_ostida, _sy_odamlar, _sy_stol, _zar, _raqam, _yulduz, _qc_odamlar, _qc_stol, QC_STOL, _tanga
+from .y48_60 import _bola, _ortoq, _chapaklar, _ovoz, _yurish_bolak, _teng, _ikki_qatlam
 from .y60_72 import _lupa, _ruchka, _daftar, _yozuv, _oy_yarim, _yd_bet_tik, _maysa, _sumka
 
 BK = 1.0
@@ -421,7 +422,7 @@ def _kd_belgi(tur):
     if tur == 'mushuk':
         return _mushuk_belgi(0.36)
     if tur == 'buvi':
-        return _buvi_yuz(0.62)
+        return buvi_yuz(0.62)
     if tur == 'tort':
         return (f'<rect x="-11" y="-2" width="22" height="11" rx="2" fill="{QALB_FON}" stroke="{SIYOH}" stroke-width="1.4"/>'
                 f'<path d="M-11 2 Q-7 5 -3.5 2 Q0 5 3.5 2 Q7 5 11 2" fill="none" stroke="{OQ}" stroke-width="1.8"/>'
@@ -583,8 +584,8 @@ def a_navbat_oqish_1():
     ona.qara(8, 8, yol={0: (8, 8), 46: (8, 8), 50: (10, 6), 100: (10, 6)}).kul(0, 99).gapir(6, 46, qadam=4, kalit=False)
     bola.qara(-6, 8).kul(0, 99).gapir(54, 94, qadam=4)
     kitob = f'<g transform="translate({NQ_X} {NQ_Y})">{_nq_kitob(_yoritish(s, True, ona_q) + _yoritish(s, False, bola_q, kalit_q=1))}</g>'
-    belgi = (f'<g {s.korin((4, 48), kalit=False)}><g transform="translate({NQ_X - NQ_W / 2} {NQ_Y - NQ_H / 2 - 18})">{_ona_yuz(0.85)}</g></g>'
-             f'<g {s.korin((52, 99.98))}><g transform="translate({NQ_X + NQ_W / 2} {NQ_Y - NQ_H / 2 - 18})">{_bola_yuz(0.85)}</g></g>')
+    belgi = (f'<g {s.korin((4, 48), kalit=False)}><g transform="translate({NQ_X - NQ_W / 2} {NQ_Y - NQ_H / 2 - 18})">{ona_yuz(0.85)}</g></g>'
+             f'<g {s.korin((52, 99.98))}><g transform="translate({NQ_X + NQ_W / 2} {NQ_Y - NQ_H / 2 - 18})">{bola_yuz(0.85)}</g></g>')
     return s.svg(ona.chiz(qolsiz=('ong',)) + bola.chiz(qolsiz=('ch', 'ong')) + _qc_stol() + kitob + belgi
                  + ona.qol_svg('ong') + bola.qol_svg('ch') + bola.qol_svg('ong'))
 

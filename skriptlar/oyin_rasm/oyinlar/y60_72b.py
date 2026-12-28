@@ -8,12 +8,13 @@ from ..asos import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
+from ..yuzcha import bola_yuz
 from ..joylashuv import *
 from .y12_24 import _sorov_belgi, _ochir
 from .y24_36 import _gap, _quyosh, _yur_yol, _ot, _plyus, _yetkaz
 from .y12_18b import _qolda
 from .y18_24b import _halqa
-from .y36_48 import _qh_xona, _bola_yuz, _koz_ostida, _sy_stol, _raqam, _mini_odamcha, _belgi_tasdiq, _TizzaliOgil
+from .y36_48 import _qh_xona, _koz_ostida, _sy_stol, _raqam, _mini_odamcha, _belgi_tasdiq, _TizzaliOgil
 from .y36_48b import _st_odamlar, _yol, ST_DAM, _his
 from .y48_60 import _bola, _ovoz
 from .y48_60b import _yuz_doira, _iyak, _oyla, _tana_ichida, _sakrash, _koptok, _pl_ona
@@ -335,7 +336,7 @@ def q_ikki_his_2():
     bola.qol('ch', barmoq, {0: dam, **_oyla(bola, 'ch', 42, 66, dam), 72: barmoq, 94: barmoq, 98: dam, 100: dam})
     bola.qara(-6, 2, {0: (-6, 2), 42: (-6, 2), 45: (-2, -6), 66: (-2, -6), 70: (-6, 2), 100: (-6, 2)})
     bola.qatlam('qosh_baland', (40, 66), kalit=False).kul(70, 100).qatlam('ogiz_ochiq', (70, 82), kalit=True)
-    ich = (f'<g transform="translate(-62 0)">{_bola_yuz(0.85)}</g>' + _ikki_yuz(s, 10, 18, r=11)
+    ich = (f'<g transform="translate(-62 0)">{bola_yuz(0.85)}</g>' + _ikki_yuz(s, 10, 18, r=11)
            + f'<g transform="translate(60 0)">{_sorov_belgi(0, 0, 1.0)}</g>')
     puf = pufak(160, 50, 168, 50, dum=(-56, 40), ich=ich, style=s.mayin((4, 98)))
     return s.svg(_qh_xona() + soya(IH_OX, 52) + ona.chiz() + soya(IH_BX, 26) + bola.chiz() + puf

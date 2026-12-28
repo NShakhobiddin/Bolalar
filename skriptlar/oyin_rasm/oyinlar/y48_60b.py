@@ -7,12 +7,13 @@ from ..asos import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
+from ..yuzcha import bola_yuz
 from ..joylashuv import *
 from .y12_24 import _sorov_belgi, _chizish, _mum, _qalam_yoli, _ochir, MUM_UCH, _strelka
 from .y24_36 import _gap, _yetkaz, _hovli, _quyosh
 from .y12_18b import _qolda
 from .y18_24b import _korin_sikl, _halqa
-from .y36_48 import _chizgi_vaqti, _qalam_orasi, _koz_ostida, _sy_stol, _raqam, _lavha, _mini_odamcha, _bola_yuz, _almash_belgi, _TizzaliOgil, _belgi_tasdiq, _qh_xona
+from .y36_48 import _chizgi_vaqti, _qalam_orasi, _koz_ostida, _sy_stol, _raqam, _lavha, _mini_odamcha, _almash_belgi, _TizzaliOgil, _belgi_tasdiq, _qh_xona
 from .y36_48b import _st_odamlar, _yol, _tash, ST_DAM, _his, _skotch
 from .y48_60 import _bola, _quyon_yuz, _oylash
 
@@ -559,7 +560,7 @@ def q_qahramon_2():
     quyon_bosh = f'<g transform="translate(0 4)">{_quyon_yuz(0.8)}</g>'
     savol1 = _gap(quyon_bosh, _sorov_belgi(0, 0, 1.0, KUBIK), oraliq=30)
     javob1 = _gap(_yuz_doira('xafa', 14), f'<g transform="translate(0 14)">{_shar(ANOR, 1.05)}</g>', oraliq=32)
-    savol2 = _gap(_bola_yuz(1.0), _sorov_belgi(0, 0, 1.0, KUBIK), oraliq=30)
+    savol2 = _gap(bola_yuz(1.0), _sorov_belgi(0, 0, 1.0, KUBIK), oraliq=30)
     javob2 = _gap(quyon_bosh, yurak(0, 0, 1.2), oraliq=32)
     return s.svg(_qh_xona() + ona.chiz(qolsiz=('ong',)) + bola.chiz() + _qk_kitob2(s) + ona.qol_svg('ong')
                  + pufak(86, 48, 80, 52, dum=(0, 48), ich=savol1, style=s.mayin((2, 26), kalit=False))
@@ -591,7 +592,7 @@ def q_qahramon_3():
     yopiq = (f'<g {s.yur((QK_OX + 4, 236), {0: (x - eni / 2 + 16, y - 6), 10: (x - eni / 2 + 16, y - 6), 16: (QK_OX + 4, 236), 100: (QK_OX + 4, 236)})}><g {s.korin((10, 99.98))}>'
              f'<rect x="-30" y="-36" width="60" height="40" rx="4" fill="{KUBIK}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
              f'<g transform="translate(0 -12)">{_quyon_yuz(0.6)}</g></g></g>')
-    savol = _gap(_bola_yuz(1.0), f'<g transform="translate(0 14)">{_shar(ANOR, 0.8)}</g>', _sorov_belgi(0, 0, 1.0, KUBIK), oraliq=24)
+    savol = _gap(bola_yuz(1.0), f'<g transform="translate(0 14)">{_shar(ANOR, 0.8)}</g>', _sorov_belgi(0, 0, 1.0, KUBIK), oraliq=24)
     eslash = _lavha(f'<g transform="translate(-6 6)">{_mini_odamcha(kul=False)}</g><g transform="translate(10 -2)">{_shar(ANOR, 0.6)}</g>', w=44, h=42)
     eslash_puf = pufak(228, 50, 62, 56, dum=(-20, 48), ich=eslash, style=s.mayin((44, 70), kalit=False))
     return s.svg(_qh_xona(oy=True) + ona.chiz(qolsiz=('ch', 'ong')) + bola.chiz() + kitob_ochiq_ + ona.qol_svg('ch') + yopiq + ona.qol_svg('ong')
@@ -610,7 +611,7 @@ TS_BOSH_O = ((-30, -146), (30, -146))          # ona: qoʻllar boshda
 
 
 def _ts_bosh_belgi():
-    return _bola_yuz(1.05)
+    return bola_yuz(1.05)
 
 
 def _ts_oyoq_belgi():

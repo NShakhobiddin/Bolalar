@@ -1,4 +1,4 @@
-// Rasmlardagi qahramonlar koʻrinishi: ona sochi, koʻylagi, bola jinsi va kiyimi.
+// Rasmlardagi qahramonlar koʻrinishi: ona, bola, ota, buvi va opaning sochi hamda libosi, bola jinsi.
 // Har odamli rasm (dizayn/oyinlar/*.svg va dizayn/rasmlar: quchoq, bagrida, bola, uyqu) ichida `/*k*/ … /**/` boʻlagi bor: ilova faqat shuni almashtiradi,
 // chizma va harakat oʻzgarmaydi. Variant va ranglar dizayn/oyinlar/korinish.json da
 // (python3 -m skriptlar.oyin_rasm yozadi). Hammasi boshidan ochiq: yutib olinadigan narsa yoʻq.
@@ -7,42 +7,45 @@ import { createContext } from 'react'
 import * as KORINISH from '../../dizayn/oyinlar/korinish.json'
 import type { Jins } from './kontent'
 
-export type Bezak = 'soch' | 'koylak' | 'kiyim'
-/** Profilda saqlanadi. Tanlanmagan yoki notanish qiymat oʻrnida roʻyxatdagi birinchisi chiqadi. */
+export type SochBezagi = Exclude<keyof typeof KORINISH.qatlam, 'jins'>
+export type RangBezagi = keyof typeof KORINISH.rang
+export type Bezak = SochBezagi | RangBezagi
+/** Profilda saqlanadi. Tanlanmagan yoki notanish qiymat oʻrnida asosiysi chiqadi. */
 export type Korinish = Partial<Record<Bezak, string>>
 type Ranglar = Record<string, Record<string, string | number>>
 
-const RANGLAR: Record<'koylak' | 'kiyim', Ranglar> = { koylak: KORINISH.koylak, kiyim: KORINISH.kiyim }
+const QATLAM: Record<SochBezagi | 'jins', { harf: string; turlar: string[] }> = KORINISH.qatlam
+const RANG: Record<RangBezagi, Ranglar> = KORINISH.rang
+const SOCH_BEZAKLARI = Object.keys(QATLAM).filter((b) => b !== 'jins') as SochBezagi[]
+const RANG_BEZAKLARI = Object.keys(RANG) as RangBezagi[]
 
-export const VARIANTLAR: Record<Bezak, readonly string[]> = {
-  soch: KORINISH.soch,
-  koylak: Object.keys(KORINISH.koylak),
-  kiyim: Object.keys(KORINISH.kiyim),
-}
+export const VARIANTLAR = Object.fromEntries([
+  ...SOCH_BEZAKLARI.map((b) => [b, QATLAM[b].turlar]),
+  ...RANG_BEZAKLARI.map((b) => [b, Object.keys(RANG[b])]),
+]) as Record<Bezak, readonly string[]>
 
-export function tanlangan(k: Korinish | undefined, bezak: Bezak): string {
+export function tanlangan(k: Korinish | undefined, bezak: Bezak, jins?: Jins): string {
   const nom = k?.[bezak]
-  return nom && VARIANTLAR[bezak].includes(nom) ? nom : VARIANTLAR[bezak][0]
+  if (nom && VARIANTLAR[bezak].includes(nom)) return nom
+  // Bola qiz boʻlsa, opasi boshqa soch bilan chiqadi: ikkalasi bir xil koʻrinmasin
+  return bezak === 'opa_soch' && jins === 'qiz' ? 'orim' : VARIANTLAR[bezak][0]
 }
 
-/** Koʻylak yoki kiyim ranglari: CSS oʻzgaruvchilari. */
-export function ranglari(bezak: 'koylak' | 'kiyim', nom: string): Record<string, string | number> {
-  return RANGLAR[bezak][nom] ?? {}
+/** Libos yoki roʻmol ranglari: CSS oʻzgaruvchilari. */
+export function ranglari(bezak: RangBezagi, nom: string): Record<string, string | number> {
+  return RANG[bezak][nom] ?? {}
 }
 
 // Rasmdagi koʻrinish boʻlagi oʻrniga qoʻyiladigan CSS. Boʻsh matn: rasm oʻz holicha (asosiy koʻrinish, kunduzgi rejim).
 export function korinishCss(k: Korinish | undefined, jins: Jins | undefined, tun: boolean): string {
-  const [soch, koylak, kiyim] = (['soch', 'koylak', 'kiyim'] as const).map((b) => tanlangan(k, b))
-  const bola = jins ?? KORINISH.jins[0]
-  const asosiy =
-    soch === VARIANTLAR.soch[0] && koylak === VARIANTLAR.koylak[0] && kiyim === VARIANTLAR.kiyim[0] && bola === KORINISH.jins[0]
+  const bola = jins ?? QATLAM.jins.turlar[0]
+  const qatlamlar = [...SOCH_BEZAKLARI.map((b) => [b, tanlangan(k, b, jins)] as const), ['jins', bola] as const]
+  const ranglar = RANG_BEZAKLARI.map((b) => [b, tanlangan(k, b)] as const)
+  const asosiy = qatlamlar.every(([b, x]) => x === QATLAM[b].turlar[0]) && ranglar.every(([b, x]) => x === VARIANTLAR[b][0])
   if (asosiy && !tun) return ''
-  const ranglar = { ...ranglari('koylak', koylak), ...ranglari('kiyim', kiyim), ...(tun ? KORINISH.tun : {}) }
-  const yashirin = [
-    ...KORINISH.soch.filter((x) => x !== soch).map((x) => `.s-${x}`),
-    ...KORINISH.jins.filter((x) => x !== bola).map((x) => `.j-${x}`),
-  ]
-  const qatorlar = Object.entries(ranglar).map(([nom, qiymat]) => `${nom}:${qiymat}`)
+  const qiymatlar = Object.assign({}, ...ranglar.map(([b, x]) => ranglari(b, x)), tun ? KORINISH.tun : {})
+  const yashirin = qatlamlar.flatMap(([b, x]) => QATLAM[b].turlar.filter((y) => y !== x).map((y) => `.${QATLAM[b].harf}-${y}`))
+  const qatorlar = Object.entries(qiymatlar).map(([nom, qiymat]) => `${nom}:${qiymat}`)
   return `svg{${qatorlar.join(';')}}${yashirin.join(',')}{display:none}`
 }
 

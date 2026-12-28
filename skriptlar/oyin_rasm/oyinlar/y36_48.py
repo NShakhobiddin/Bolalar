@@ -9,6 +9,7 @@ from ..joylashuv import *
 from ..narsalar import *
 from ..odamlar import *
 from ..royxat import sahna
+from ..yuzcha import bola_yuz, buvi_yuz, ota_yuz
 from .y12_24 import _egik, _strelka, _sorov_belgi, _nigoh, _chizish, _mum, _qalam_yoli, MUM_UCH, _doira_nuqtalar
 from .y24_36 import (_yetkaz, _gap, _yur_yol, _stol, _hovli, _quyosh, _bayroqcha, _sakrat, _hafta, _besh_daqiqa,
                      _taqiqli, _xafa_yuz, _mushuk_belgi, _tomchilar, _puf, _olma, _dasturxon, _uy_belgi, DX_STOL)
@@ -22,10 +23,8 @@ def _bola(s, x, k=BK, **kw):
 
 
 def _ortoq(s, x, k=BK, **kw):
-    """Oʻrtogʻi yoki opasi: qiz, binafsha (Jamiyat) koʻylakda."""
-    q = Qiz(s, x, k=k, **kw)
-    q.libos = JAMIYAT
-    return q
+    """Oʻrtogʻi yoki opasi: qiz (koʻylagi va sochi koʻrinishdan)."""
+    return Qiz(s, x, k=k, **kw)
 
 
 def _koz_ostida(odam, yon, v):
@@ -156,16 +155,6 @@ def a_qarama_2():
 
 # ---------------- a_qarama-3, j_ism3: ism va yosh ----------------
 
-def _bola_yuz(k=1.0, soch='ogil'):
-    """Pufak uchun: bolaning kichik yuzi (oʻzi haqida gapirganda). soch: 'ogil' yoki 'qiz'."""
-    kokil = ''.join(f'<path d="M{z * 11} -9 Q{z * 20} -11 {z * 19} -1 Q{z * 18} 6 {z * 13} 7 Z" fill="{SIYOH}"/>' for z in (-1, 1)) if soch == 'qiz' else ''
-    return (f'<g transform="scale({k})">{kokil}<circle r="13" fill="{TERI}" stroke="{SIYOH}" stroke-width="2"/>'
-            f'<path d="M-13 -1 Q-15 -15 0 -15 Q15 -15 13 -1 Q12 -7 7 -9 L4 -6 L1 -10 L-2 -6 L-6 -10 L-9 -7 Q-12 -5 -13 -1 Z" fill="{SIYOH}"/>'
-            f'<circle cx="-4.6" cy="1" r="1.7" fill="{SIYOH}"/><circle cx="4.6" cy="1" r="1.7" fill="{SIYOH}"/>'
-            f'<path d="M-4 6 Q0 9.5 4 6" fill="none" stroke="{SIYOH}" stroke-width="1.8" stroke-linecap="round"/>'
-            f'<ellipse cx="-8.5" cy="5" rx="2.6" ry="1.7" fill="{PUSHTI}"/><ellipse cx="8.5" cy="5" rx="2.6" ry="1.7" fill="{PUSHTI}"/></g>')
-
-
 def _barmoqlar(soni=3, k=1.0, kaft=True):
     """Koʻtarilgan barmoqlar (yoshni koʻrsatish): kaft va `soni` ta tik barmoq, qolganlari bukilgan."""
     nat = ''
@@ -193,9 +182,9 @@ def _ism_yosh_sahna():
     sorov = lambda ich: _gap(ich, _sorov_belgi(0, 0, 1.0, KUBIK), oraliq=30)
     chapak(ona, 78, 92, marta=2, y=-84, kalit_birga=True)
     return s.svg(soya(OX, 52) + ona.chiz() + soya(BX, 24) + bola.chiz() + barmoq
-                 + pufak(140, 54, 74, 48, dum=(-30, 44), ich=sorov(_bola_yuz(1.05)), style=s.mayin((2, 22), kalit=False))
+                 + pufak(140, 54, 74, 48, dum=(-30, 44), ich=sorov(bola_yuz(1.05)), style=s.mayin((2, 22), kalit=False))
                  + pufak(140, 54, 74, 48, dum=(-30, 44), ich=sorov(_barmoqlar(3, 1.2)), style=s.mayin((44, 64), kalit=False))
-                 + pufak(262, 70, 52, 48, dum=(-12, 46), ich=_bola_yuz(1.1), style=s.mayin((20, 44), kalit=False))
+                 + pufak(262, 70, 52, 48, dum=(-12, 46), ich=bola_yuz(1.1), style=s.mayin((20, 44), kalit=False))
                  + pufak(262, 70, 52, 48, dum=(-12, 46), ich=_barmoqlar(3, 1.4), style=s.mayin((64, 96)))
                  + yurak(150, 116, 1.0, s.suz(78, 96, dy=-16, kalit=False)))
 
@@ -208,26 +197,6 @@ def a_qarama_3():
 @sahna('j_ism3', 1)
 def j_ism3_1():
     return _ism_yosh_sahna()
-
-
-def _ota_yuz(k=1.0):
-    """Pufak uchun: otaning yuzi (yonga taralgan kalta soch, koʻk yoqa)."""
-    return (f'<g transform="scale({k})"><path d="M-10 11 L-15 17 H15 L10 11 Z" fill="{AQL}" stroke="{SIYOH}" stroke-width="1.8" stroke-linejoin="round"/>'
-            f'<circle r="13" fill="{TERI}" stroke="{SIYOH}" stroke-width="2"/>'
-            f'<path d="M-13 -2 Q-15 -16 0 -16 Q15 -16 13 -2 Q12 -8 10 -10 Q2 -11 -6 -12 Q-11 -8 -13 -2 Z" fill="{SIYOH}"/>'
-            f'<circle cx="-4.6" cy="1" r="1.6" fill="{SIYOH}"/><circle cx="4.6" cy="1" r="1.6" fill="{SIYOH}"/>'
-            f'<path d="M-4 6 Q0 9 4 6" fill="none" stroke="{SIYOH}" stroke-width="1.8" stroke-linecap="round"/></g>')
-
-
-def _buvi_yuz(k=1.0):
-    """Pufak va surat uchun: buvining yuzi (boshida gulli roʻmol)."""
-    return (f'<g transform="scale({k})"><path d="M0 -19 Q-19 -19 -18 0 Q-18 14 -10 17 L10 17 Q18 14 18 0 Q19 -19 0 -19 Z" fill="{QALB}" stroke="{SIYOH}" stroke-width="2" stroke-linejoin="round"/>'
-            f'<ellipse cx="0" cy="2" rx="11.5" ry="12.5" fill="{TERI}" stroke="{SIYOH}" stroke-width="1.8"/>'
-            f'<path d="M-11 -6 Q0 -13 11 -6" fill="none" stroke="{SIYOH}" stroke-width="1.8"/>'
-            + ''.join(f'<circle cx="{x}" cy="{y}" r="1.5" fill="{OQ}"/>' for x, y in ((-14, -6), (-12, 6), (13, -4), (14, 8), (0, -16)))
-            + f'<path d="M-6.5 1.5 Q-4.5 -0.5 -2.5 1.5 M2.5 1.5 Q4.5 -0.5 6.5 1.5" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/>'
-            f'<path d="M-3.5 7 Q0 10 3.5 7" fill="none" stroke="{SIYOH}" stroke-width="1.6" stroke-linecap="round"/>'
-            f'<ellipse cx="-7" cy="5.5" rx="2.2" ry="1.4" fill="{PUSHTI}"/><ellipse cx="7" cy="5.5" rx="2.2" ry="1.4" fill="{PUSHTI}"/></g>')
 
 
 def _surat(x, y, ich, eni=52, boyi=58):
@@ -263,11 +232,11 @@ def j_ism3_2():
     silk.update({46: (-40, -128), 50: 'dam', 100: 'dam'})
     ota.qol('ch', 'dam', silk)
     sorov = lambda ich: _gap(ich, _sorov_belgi(0, 0, 1.0, KUBIK), oraliq=30)
-    return s.svg(_surat(*SUR, _buvi_yuz(1.3)) + soya(OX, 52) + ona.chiz() + soya(BX, 24) + bola.chiz() + soya(TX, 30) + ota.chiz()
-                 + pufak(92, 40, 74, 48, dum=(-12, 44), ich=sorov(_ota_yuz(1.05)), style=s.mayin((4, 26), kalit=False))
-                 + pufak(92, 40, 74, 48, dum=(-12, 44), ich=sorov(_buvi_yuz(0.95)), style=s.mayin((50, 72), kalit=False))
-                 + pufak(232, 64, 54, 48, dum=(-28, 44), ich=_ota_yuz(1.15), style=s.mayin((26, 48), kalit=False))
-                 + pufak(232, 64, 54, 48, dum=(-28, 44), ich=_buvi_yuz(1.0), style=s.mayin((72, 96)))
+    return s.svg(_surat(*SUR, buvi_yuz(1.3)) + soya(OX, 52) + ona.chiz() + soya(BX, 24) + bola.chiz() + soya(TX, 30) + ota.chiz()
+                 + pufak(92, 40, 74, 48, dum=(-12, 44), ich=sorov(ota_yuz(1.05)), style=s.mayin((4, 26), kalit=False))
+                 + pufak(92, 40, 74, 48, dum=(-12, 44), ich=sorov(buvi_yuz(0.95)), style=s.mayin((50, 72), kalit=False))
+                 + pufak(232, 64, 54, 48, dum=(-28, 44), ich=ota_yuz(1.15), style=s.mayin((26, 48), kalit=False))
+                 + pufak(232, 64, 54, 48, dum=(-28, 44), ich=buvi_yuz(1.0), style=s.mayin((72, 96)))
                  + _nigoh(bola, TX - 18, 128, s.mayin((22, 44), kalit=False), qisqa=14)
                  + _nigoh(bola, SUR[0] + 16, SUR[1] + 24, s.mayin((68, 92)), qisqa=12)
                  + chaqna(s, [(SUR[0] + 30, SUR[1] - 26, 0.7)], 76, 92))
@@ -303,8 +272,8 @@ def j_ism3_3():
     yq.update({52: 'dam', 58: qol_q, 62: silk(qol_q, 4), 66: qol_q, 70: silk(qol_q, 4), 74: qol_q, 82: qol_q, 88: 'dam', 100: 'dam'})
     qiz.qol('ch', qol_q, yq)
     return s.svg(soya(OX, 52) + ona.chiz() + soya(BX, 24) + bola.chiz() + soya(QX, 24) + qiz.chiz()
-                 + pufak(130, 66, 52, 48, dum=(26, 44), ich=_bola_yuz(1.15), style=s.mayin((4, 30), kalit=False))
-                 + pufak(300, 66, 52, 48, dum=(-26, 44), ich=_bola_yuz(1.15, soch='qiz'), style=s.mayin((26, 52), kalit=False))
+                 + pufak(130, 66, 52, 48, dum=(26, 44), ich=bola_yuz(1.15), style=s.mayin((4, 30), kalit=False))
+                 + pufak(300, 66, 52, 48, dum=(-26, 44), ich=bola_yuz(1.15, soch='qiz'), style=s.mayin((26, 52), kalit=False))
                  + chaqna(s, [(MID[0] - 12, MID[1] - 26, 0.7), (MID[0] + 14, MID[1] - 30, 0.6)], 60, 80)
                  + yurak(MID[0], 118, 1.0, s.suz(76, 96, dy=-16, kalit=False)))
 
@@ -1728,7 +1697,7 @@ def a_qofiya_1():
                            77: qorin_ch, 81: (qorin_ch[0] + 4, qorin_ch[1] - 2), 86: qorin_ch, 90: 'dam', 100: 'dam'})
     bola.qol('ong', 'dam', {0: 'dam', 64: 'dam', 69: qorin_ong, 73: (qorin_ong[0] - 4, qorin_ong[1] + 2), 77: qorin_ong,
                             81: (qorin_ong[0] - 4, qorin_ong[1] + 2), 86: qorin_ong, 90: 'dam', 100: 'dam'})
-    javob = _gap(*(f'<g {s.pop(a, 97)}>{_soz(r)}</g>' for r, a in ((_bola_yuz(0.95), 22), (_qosh_b(), 44), (_osh_b(), 66))), oraliq=36)
+    javob = _gap(*(f'<g {s.pop(a, 97)}>{_soz(r)}</g>' for r, a in ((bola_yuz(0.95), 22), (_qosh_b(), 44), (_osh_b(), 66))), oraliq=36)
     return s.svg(soya(QF_OX, 52) + ona.chiz() + soya(QF_BX, 24) + bola.chiz()
                  + pufak(*QF_ONA_P, 64, 58, dum=(-30, 50), ich=f'<g transform="translate(0 -6)">{_soz(_tosh_b())}</g>', style=s.mayin((2, 97)))
                  + pufak(*QF_BOLA_P, 120, 58, dum=(-14, 50), ich=f'<g transform="translate(0 -6)">{javob}</g>', style=s.mayin((18, 97)))
