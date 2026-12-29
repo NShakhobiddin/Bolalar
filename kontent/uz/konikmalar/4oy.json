@@ -72,7 +72,7 @@
    {
     "manba_maydon": "4oy_jamiyat.normal_holat[1]",
     "matn": "Bu yoshda chaqaloq eʼtiboringiz oʻzida boʻlishi uchun sizga qaraydi, qimirlaydi yoki tovush chiqaradi.",
-    "savol": "Eʼtiboringiz uchun qimirlaydi, tovush chiqaradi"
+    "savol": "Eʼtiboringiz uchun qaraydi, qimirlaydi yoki tovush chiqaradi"
    }
   ],
   "4oy_muhit": [
@@ -82,7 +82,7 @@
    },
    {
     "manba_maydon": "4oy_muhit.normal_holat[1]",
-    "matn": "Xavfsiz uyqu uchun chaqaloqni chalqancha, tekis joyga, yumshoq narsalarsiz yotqizing."
+    "matn": "Chaqaloqni har uyquda chalqancha, alohida, qattiq va tekis oʻringa, koʻrpa, yostiq va oʻyinchoqsiz yotqizing."
    },
    {
     "manba_maydon": "4oy_muhit.normal_holat[2]",

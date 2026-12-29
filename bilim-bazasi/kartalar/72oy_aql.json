@@ -190,7 +190,7 @@
       "maqsad": "Harfni tovush bilan bog'lash",
       "daqiqa": 10,
       "materiallar": [
-        "Harf kartalari (chop etiladigan)"
+        "Harf kartalari (qog'ozga o'zingiz chizib oling)"
       ],
       "qadamlar": [
         "Har kuni 2–3 ta harf: kartani ko'rsating va tovushini ayting",
@@ -202,7 +202,7 @@
         "S93"
       ],
       "milliy": false,
-      "qiyinroq": "Harflarni almashtirib yangi so'z: ot → to'p emas, at → ot → ol"
+      "qiyinroq": "Bitta harfni almashtirib yangi so'z tuzing: ot → ol → osh"
     },
     {
       "id": "a_tez_aytish",

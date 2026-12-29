@@ -50,17 +50,17 @@
    {
     "manba_maydon": "9oy_qalb.normal_holat[0]",
     "matn": "9 oyda chaqaloq notanish odam yonida tortinadi, qoʻrqadi yoki sizga yopishib oladi.",
-    "savol": "Begonalardan tortinadi yoki qoʻrqadi"
+    "savol": "Begonalardan tortinadi, qoʻrqadi yoki sizga yopishadi"
    },
    {
     "manba_maydon": "9oy_qalb.normal_holat[1]",
     "matn": "Bu yoshda chaqaloqning yuzida quvonch, xafalik, jahl, hayrat kabi turli ifodalar paydo boʻladi.",
-    "savol": "Yuzida turli ifodalar koʻrinadi"
+    "savol": "Yuzida quvonch, xafalik, jahl, hayrat kabilar koʻrinadi"
    },
    {
     "manba_maydon": "9oy_qalb.normal_holat[2]",
     "matn": "Siz ketayotganda chaqaloq befarq qolmaydi: qaraydi, sizga talpinadi yoki yigʻlaydi.",
-    "savol": "Siz ketsangiz, qaraydi yoki yigʻlaydi"
+    "savol": "Siz ketsangiz, qaraydi, talpinadi yoki yigʻlaydi"
    }
   ],
   "9oy_jamiyat": [
@@ -86,7 +86,7 @@
    },
    {
     "manba_maydon": "9oy_muhit.normal_holat[2]",
-    "matn": "Boʻgʻilish xavfi bor ovqat va narsalarni chaqaloqning qoʻli yetmaydigan joyda saqlang."
+    "matn": "Butun uzum, yongʻoq, qattiq konfet bermang; tanga, shar, batareyani qoʻli yetmaydigan joyda saqlang."
    },
    {
     "manba_maydon": "9oy_muhit.normal_holat[3]",

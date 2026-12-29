@@ -25,7 +25,7 @@
       ]
     },
     {
-      "matn": "Harakat: 5 yoshdan — kuniga o'rtacha kamida 60 daqiqa o'rta-yuqori faollik, haftada 3 kun kuchli o'yin va mushak-suyak mashqi",
+      "matn": "Harakat: 5 yoshdan — kuniga o'rtacha kamida 60 daqiqa o'rta-yuqori faollik, haftada kamida 3 kun kuchli o'yin va mushak-suyak mashqi",
       "asl_matn": null,
       "soha": "Tavsiya",
       "manba": [
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "matn": "Tana xavfsizligi qoidalari: shaxsiy joylar, «yo'q» deyish, ishonchli kattalar",
+      "matn": "Tana xavfsizligi qoidalari: yoqmagan teginishga «yo'q» deyish, ishonchli kattaga aytish, shaxsiy joylar",
       "asl_matn": null,
       "soha": "Tavsiya",
       "manba": [
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "matn": "Sharbat: kuniga 120–180 ml dan ko'p emas; asosiy ichimlik — suv va sut",
+      "matn": "100% meva sharbati: kuniga 120–180 ml dan ko'p emas; asosiy ichimlik — suv va sut",
       "asl_matn": null,
       "soha": "Tavsiya",
       "manba": [
@@ -114,14 +114,14 @@
     },
     {
       "id": "m_maktab_uyqu",
-      "nomi": "Maktab uyqu tartibi",
+      "nomi": "Uyqu tartibi",
       "maqsad": "Diqqat, kayfiyat, o'sish",
       "daqiqa": 5,
       "materiallar": [
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "6 yoshdan kuniga 9–12 soat uyqu",
+        "5 yoshda kuniga 10–13 soat (kunduzgi uyqu bilan), 6 yoshdan 9–12 soat uyqu",
         "Dam olish kunlari ham bir xil vaqtda yotish va turish",
         "Yotoqxonada ekran yo'q; yotishdan 1 soat oldin ekransiz"
       ],
@@ -160,7 +160,7 @@
       ],
       "qadamlar": [
         "Chanqoqqa — suv, ovqatda — sut",
-        "Sharbat: 4–6 yoshda kuniga 120–180 ml dan ko'p emas, 7 yoshdan 240 ml dan ko'p emas; butun meva afzal",
+        "Sharbat: 3 yoshda kuniga 120 ml dan, 4–6 yoshda 120–180 ml dan, 7 yoshdan 240 ml dan ko'p emas; butun meva afzal",
         "Gazli va shirin ichimliklarni uyda saqlamang"
       ],
       "manba": [
@@ -177,12 +177,13 @@
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "Har kuni kamida 1–2 soat ochiq havoda",
+        "Har kuni ochiq havoda o'ynang; issiq kunda ertalab yoki kechqurun, soyada",
         "Kitob va ekran bilan uzoq ishlaganda tanaffus",
         "Ko'rish tekshiruvini o'z vaqtida o'tkazing"
       ],
       "manba": [
-        "S47"
+        "S47",
+        "S126"
       ],
       "milliy": false
     },
@@ -202,6 +203,61 @@
       "manba": [
         "S48",
         "S37"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_avtokreslo",
+      "qitalar": [
+        "muhit"
+      ],
+      "yosh": [
+        0,
+        96
+      ],
+      "nomi": "Avtokreslo qoidasi",
+      "maqsad": "Yo'l halokatida bolani himoya qilish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Bolaning bo'yi va vazniga mos avtokreslo"
+      ],
+      "qadamlar": [
+        "Orqaga qaragan o'rindiq — ishlab chiqaruvchi ruxsat bergan eng katta bo'y yoki vaznga yetguncha. Uni havo yostig'i (airbag) yoqilgan old o'rindiqqa hech qachon qo'ymang",
+        "Keyin kamarli, oldinga qaragan o'rindiq — uning ham maksimal chegarasigacha",
+        "So'ng buster — avtomobil kamari to'g'ri tushguncha (odatda bo'y ~145 sm, 8–12 yosh)",
+        "13 yoshgacha faqat orqa o'rindiqda"
+      ],
+      "manba": [
+        "S42",
+        "S194"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_suv",
+      "qitalar": [
+        "muhit"
+      ],
+      "yosh": [
+        12,
+        96
+      ],
+      "nomi": "Suv xavfsizligi qoidalari",
+      "maqsad": "Cho'kishning oldini olish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Hech narsa kerak emas"
+      ],
+      "qadamlar": [
+        "Suvda yoki suv yonida kichik bola bo'lsa — suzishni biladigan katta odam qo'l uzatsa yetadigan masofada",
+        "Bitta «suv qo'riqchisi» tayinlang — telefonsiz, chalg'imasdan; 15–20 daqiqada almashing",
+        "Hovuz, ariq, kanal yonida doim nazorat; chelak va tog'oralardagi suvni darhol to'king",
+        "Ko'l va daryoda qutqaruv kamzuli",
+        "Hovlidagi hovuzni to'rt tomondan to'siq bilan o'rang, ariq va quduqqa yo'lni yoping; darvozani yopiq saqlang"
+      ],
+      "manba": [
+        "S43",
+        "S196"
       ],
       "milliy": false
     }
@@ -290,7 +346,7 @@
       ]
     },
     "qizil": {
-      "shart": "Isitma 40°C dan qayta-qayta oshsa yoki 3 kundan (72 soat) uzoq davom etsa; isitma tushgach ham bola juda kasal ko'rinsa; bo'yin qotishi, kuchli bosh og'rig'i, nafas qiynalishi, tushunarsiz toshma yoki tutqanoq; bo'g'ilish yoki zaharlanish belgilari",
+      "shart": "Isitma 40°C dan qayta-qayta oshsa yoki 3 kundan (72 soat) uzoq davom etsa; isitma tushgach ham bola juda kasal ko'rinsa; bo'yin qotishi, kuchli bosh og'rig'i, nafas qiynalishi, tushunarsiz toshma, odatdagidan uyquchanlik, qayta-qayta qusish yoki ich ketishi yoki tutqanoq; bo'g'ilish yoki zaharlanish belgilari",
       "harakat": "Darhol shifokorga; tutqanoq, nafas qiynalishi yoki bo'g'ilishda — tez yordam (103 yoki 112)",
       "manba": [
         "S119",
@@ -323,11 +379,13 @@
     {
       "id": "p_isitma",
       "nomi": "Isitma",
-      "izoh": "Isitma — tana infeksiyaga qarshi kurashayotganining belgisi",
-      "qachon_shifokorga": "3–6 oyda 38,3°C va undan yuqori, 6 oydan keyin 39,4°C va undan yuqori bo'lsa — shifokorga xabar bering",
+      "izoh": "Isitma odatda tana infeksiyaga qarshi kurashayotganining belgisi. Eng muhimi — bola yetarli suyuqlik ichsin (6 oygacha bu ona suti yoki aralashma) va og'ir kasallik belgilari kuzatib borilsin.",
+      "qachon_shifokorga": "3–6 oyda 38,3°C va undan yuqori, 6 oydan keyin 39,4°C va undan yuqori bo'lsa; 2 yoshgacha 24 soatdan, 2 yoshdan keyin 3 kundan uzoq davom etsa; isitma tushgandan keyin ham bola kasal ko'rinsa yoki ahvoli og'irlashsa — shifokorga",
       "manba": [
-        "S28"
-      ]
+        "S28",
+        "S119"
+      ],
+      "darhol": "Bola juda kasal ko'rinsa yoki odatdan tashqari uyquchan bo'lsa; bo'yni qotsa; nafasi qiyinlashsa; sababsiz toshma chiqsa; takror-takror qussa yoki ichi ketsa; tutqanoq tutsa; harorat qayta-qayta 40°C dan oshsa"
     },
     {
       "id": "p_vazn_bmi",
@@ -361,9 +419,10 @@
     {
       "id": "f_ekrantinch",
       "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
-      "haqiqat": "Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
+      "haqiqat": "Yig'lasa, bag'ringizga bosing, tebrating, mayin gapiring yoki kuylang. Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
       "manba": [
-        "S166"
+        "S166",
+        "S01"
       ],
       "dalil": "A"
     }
@@ -530,6 +589,21 @@
       "id": "S166",
       "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
       "url": "https://doi.org/10.1542/peds.2025-075320"
+    },
+    {
+      "id": "S126",
+      "nomi": "AAP HealthyChildren: Protecting Children from Extreme Heat",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Protecting-Children-from-Extreme-Heat-Information-for-Parents.aspx"
+    },
+    {
+      "id": "S194",
+      "nomi": "AAP HealthyChildren: avtokreslo bo'yicha ma'lumot",
+      "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seats-Information-for-Families.aspx"
+    },
+    {
+      "id": "S196",
+      "nomi": "AAP HealthyChildren: suv xavfsizligi va kichik bolalar",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Water-Safety-And-Young-Children.aspx"
     }
   ],
   "meta": {

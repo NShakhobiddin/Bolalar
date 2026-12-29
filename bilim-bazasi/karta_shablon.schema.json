@@ -338,6 +338,10 @@
           "qachon_shifokorga": {
             "type": "string"
           },
+          "darhol": {
+            "type": "string",
+            "description": "Shoshilinch holat: qachon 103 yoki 112 ga qo'ng'iroq qilinadi. Ilovada javobning eng yuqorisida chiqadi"
+          },
           "manba": {
             "$ref": "#/$defs/manba_ref"
           }

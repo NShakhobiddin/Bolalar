@@ -27,8 +27,8 @@
    },
    {
     "manba_maydon": "18oy_aql.normal_holat[1]",
-    "matn": "Imo qilmasangiz ham, bola bir bosqichli iltimosni bajaradi: «menga ber» desangiz, oʻyinchoqni beradi.",
-    "savol": "Imo-ishorasiz aytilgan iltimosni bajaradi"
+    "matn": "Qoʻl bilan koʻrsatmasangiz ham, bola oddiy iltimosni bajaradi: «menga ber» desangiz, oʻyinchoqni beradi.",
+    "savol": "Qoʻl bilan koʻrsatmasangiz ham, oddiy iltimosni bajaradi"
    },
    {
     "manba_maydon": "18oy_aql.normal_holat[2]",
@@ -38,7 +38,7 @@
    {
     "manba_maydon": "18oy_aql.normal_holat[3]",
     "matn": "Bu yoshda bola oʻyinchoqlar bilan sodda usulda oʻynaydi: masalan, mashinachani itaradi.",
-    "savol": "Oʻyinchoqlar bilan oddiy oʻynaydi"
+    "savol": "Mashinachani itarish kabi oddiy oʻyin oʻynaydi"
    }
   ],
   "18oy_qalb": [
@@ -52,7 +52,7 @@
    {
     "manba_maydon": "18oy_jamiyat.normal_holat[0]",
     "matn": "Bola qiziq narsani sizga ham koʻrsatmoqchi boʻlib, unga barmogʻi bilan ishora qiladi.",
-    "savol": "Qiziq narsani barmogʻi bilan koʻrsatadi"
+    "savol": "Qiziq narsani sizga barmogʻi bilan koʻrsatadi"
    },
    {
     "manba_maydon": "18oy_jamiyat.normal_holat[1]",
@@ -92,7 +92,7 @@
    },
    {
     "manba_maydon": "18oy_muhit.normal_holat[1]",
-    "matn": "1,5 yoshda rejali rivojlanish va autizm tekshiruvidan (skriningdan) oʻtish tavsiya etiladi."
+    "matn": "1,5 yoshda hamma bolaga rivojlanish va autizm tekshiruvi tavsiya etiladi, shifokordan soʻrang."
    },
    {
     "manba_maydon": "18oy_muhit.normal_holat[2]",
@@ -100,11 +100,11 @@
    },
    {
     "manba_maydon": "18oy_muhit.normal_holat[3]",
-    "matn": "Bolaga kuniga kamida 180 daqiqa har xil harakat tavsiya etiladi."
+    "matn": "Bola kun davomida jami kamida 180 daqiqa harakatda boʻlsin: yurish ham, oʻyin ham hisob."
    },
    {
     "manba_maydon": "18oy_muhit.normal_holat[4]",
-    "matn": "Boʻgʻilish xavfi bor ovqatlarni 4 yoshgacha bermang yoki mayda qilib toʻgʻrab bering."
+    "matn": "4 yoshgacha yongʻoq, pista, popkorn, qattiq konfet bermang; uzum va sosiskani mayda toʻgʻrang."
    }
   ]
  }

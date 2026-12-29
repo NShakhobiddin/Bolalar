@@ -38,10 +38,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 15 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 15 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -135,7 +136,7 @@
     },
     {
       "id": "a_owl",
-      "nomi": "Kut va tingla (OWL)",
+      "nomi": "Kuzating, kuting, tinglang",
       "maqsad": "Bolaga gapirish fursatini berish",
       "daqiqa": 5,
       "materiallar": [
@@ -155,7 +156,7 @@
     },
     {
       "id": "a_3t",
-      "nomi": "3T suhbati: diqqat qil, gapir, navbat ber",
+      "nomi": "Suhbat: diqqat qiling, gapiring, navbat bering",
       "maqsad": "Nutq va muloqot",
       "daqiqa": 10,
       "materiallar": [
@@ -192,7 +193,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 3 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 18 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -239,7 +240,7 @@
     {
       "id": "f_urish",
       "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
-      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. Amerika pediatrlar akademiyasi (AAP): bolani urmaslik kerak.",
       "manba": [
         "S67",
         "S68"
@@ -279,7 +280,8 @@
       "dalil": "B",
       "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
       "manba": [
-        "S85"
+        "S85",
+        "S43"
       ]
     },
     {
@@ -362,6 +364,16 @@
       "id": "S185",
       "nomi": "AAP HealthyChildren.org: bolalarda eshitish pasayishi (2026)",
       "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Hearing-Loss.aspx"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S43",
+      "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2021-052227"
     }
   ],
   "meta": {

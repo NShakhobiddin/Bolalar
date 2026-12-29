@@ -43,7 +43,7 @@ export function MetodJavobi({ metod: x, paket, yopish }: { metod: Metod; paket: 
         <p className="javob-matn">{x.javob}</p>
       </section>
       {haliErta ? (
-        <p className="karta">{t('metod.hali_erta')}</p>
+        <p className="karta">{t('metod.hali_erta', { yosh: yoshYozuvi(x.yosh[0], t) })}</p>
       ) : (
         <Bolak nom={t('savol.nima')}>
           <ul className="satrlar">

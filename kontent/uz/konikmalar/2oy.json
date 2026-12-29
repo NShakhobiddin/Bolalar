@@ -6,7 +6,7 @@
    {
     "manba_maydon": "2oy_tana.normal_holat[0]",
     "matn": "2 oyda chaqaloq qorniga yotqizilganda boshini koʻtarib turadi.",
-    "savol": "Qorniga yotqizsangiz, boshini koʻtaradi"
+    "savol": "Qorniga yotqizsangiz, boshini koʻtarib turadi"
    },
    {
     "manba_maydon": "2oy_tana.normal_holat[1]",
@@ -27,8 +27,8 @@
    },
    {
     "manba_maydon": "2oy_aql.normal_holat[1]",
-    "matn": "Baland tovush chiqqanda chaqaloq unga javob qaytaradi.",
-    "savol": "Baland tovushga javob qaytaradi"
+    "matn": "Baland tovush chiqsa, chaqaloq choʻchiydi, koʻzini pirpiratadi yoki buriladi.",
+    "savol": "Baland tovushdan choʻchiydi, pirpiraydi yoki buriladi"
    },
    {
     "manba_maydon": "2oy_aql.normal_holat[2]",
@@ -72,7 +72,7 @@
    },
    {
     "manba_maydon": "2oy_muhit.normal_holat[1]",
-    "matn": "Xavfsiz uyqu uchun chaqaloqni chalqancha, tekis joyga, yumshoq narsalarsiz yotqizing."
+    "matn": "Chaqaloqni har uyquda chalqancha, alohida, qattiq va tekis oʻringa, koʻrpa, yostiq va oʻyinchoqsiz yotqizing."
    },
    {
     "manba_maydon": "2oy_muhit.normal_holat[2]",

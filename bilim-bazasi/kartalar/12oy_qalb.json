@@ -53,9 +53,9 @@
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "Istalgan xulqni darhol maqtang: “Qoshiqni o'zing ushlading!”",
-        "Istalmagan xulqqa kamroq e'tibor bering",
-        "“Yo'q”ni ko'p aytish o'rniga e'tiborini boshqa narsaga buring"
+        "Yaxshi xulqini darhol maqtang: “Qoshiqni o'zing ushlading!”",
+        "Zararsiz, lekin yoqmagan xulqqa kamroq e'tibor bering; xavfli bo'lsa, darhol to'xtating",
+        "“Yo'q”ni xavfli harakatlar uchun saqlang; boshqa paytda o'yinchoq berib, e'tiborini burib yuboring"
       ],
       "manba": [
         "S01"
@@ -110,13 +110,13 @@
   "svetofor": {
     "yashil": {
       "shart": "9 oylik hissiy ko'nikmalar saqlanmoqda",
-      "harakat": "Mashg'ulotlarni davom ettiring, 15 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
     },
     "sariq": {
-      "shart": "Ulardan biri yo'qolgandek tuyulsa yoki xavotir bo'lsa",
+      "shart": "9 oylik hissiy ko'nikmalar bor, lekin bolaning his-tuyg'ulari bo'yicha xavotir bo'lsa",
       "harakat": "Shifokorga ayting — kutib turmang",
       "manba": [
         "S01"
@@ -155,7 +155,7 @@
     {
       "id": "f_urish",
       "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
-      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. Amerika pediatrlar akademiyasi (AAP): bolani urmaslik kerak.",
       "manba": [
         "S67",
         "S68"
@@ -165,18 +165,20 @@
     {
       "id": "f_sakrash",
       "afsona": "Har chaqaloq ma'lum haftalarda “sakrash” qiladi",
-      "haqiqat": "“Wonder Weeks” sakrashlari ilmiy tasdiqlanmagan va natijalari takrorlanmagan; har bola o'z sur'atida rivojlanadi",
+      "haqiqat": "“Wonder Weeks” kitobidagi haftalik “sakrash”lar ilmiy tasdiqlanmagan va natijalari takrorlanmagan. Rivojlanishidan xavotir bo'lsa, buni “sakrash”ga yo'ymang: shifokor bilan gaplashing",
       "manba": [
-        "S20"
+        "S20",
+        "S01"
       ],
       "dalil": "B"
     },
     {
       "id": "f_ekrantinch",
       "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
-      "haqiqat": "Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
+      "haqiqat": "Yig'lasa, bag'ringizga bosing, tebrating, mayin gapiring yoki kuylang. Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
       "manba": [
-        "S166"
+        "S166",
+        "S01"
       ],
       "dalil": "A"
     }

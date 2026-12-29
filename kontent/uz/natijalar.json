@@ -4,8 +4,8 @@
   {
    "rang": "yashil",
    "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 2 oylik ro'yxatni oldindan ko'rib qo'ying",
-   "matn": "Mashgʻulotlarni davom ettiring, 2 oylik roʻyxatni oldindan koʻrib qoʻying."
+   "manba_matn": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
+   "matn": "Bu shifokor koʻrigi oʻrnini bosmaydi. Boshqa xavotiringiz boʻlsa, kutmang, shifokor bilan gaplashing."
   },
   {
    "rang": "sariq",
@@ -38,22 +38,10 @@
    "matn": "Bittadan boshlang. Uyqu, ovqat yoki ekran boʻyicha savol boʻlsa, shifokor bilan maslahatlashing."
   },
   {
-   "rang": "qizil",
-   "manba_maydon": "svetofor.qizil.harakat",
-   "manba_matn": "Darhol shifokorga yoki tez yordam (103)",
-   "matn": "Darhol shifokorga boring yoki tez yordam chaqiring: 103."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 4 oy ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 4 oy roʻyxatini oching."
-  },
-  {
    "rang": "sariq",
    "manba_maydon": "svetofor.sariq.harakat",
    "manba_matn": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
-   "matn": "Bu tashxis emas. Kutib turmang: shifokorga ayting va rivojlanish skriningi haqida soʻrang."
+   "matn": "Bu tashxis emas. Kutib turmang: shifokorga ayting, bolaning rivojlanishini tekshirishni (skrining) soʻrang."
   },
   {
    "rang": "qizil",
@@ -68,82 +56,16 @@
    "matn": "Kutmasdan shifokorga boring. Mutaxassisga yoʻllanma va eshitish tekshiruvini soʻrang."
   },
   {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 6 oy ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 6 oy roʻyxatini oching."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 9 oy ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 9 oy roʻyxatini oching."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 12 oy ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 12 oy roʻyxatini oching."
-  },
-  {
    "rang": "qizil",
    "manba_maydon": "svetofor.qizil.harakat",
    "manba_matn": "Darhol shifokorga; tutqanoq, nafas qiynalishi yoki bo'g'ilishda — tez yordam (103 yoki 112)",
    "matn": "Darhol shifokorga. Tutqanoq, nafas qiynalishi yoki boʻgʻilishda tez yordam: 103 yoki 112."
   },
   {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 15 oy ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 15 oy roʻyxatini oching."
-  },
-  {
    "rang": "sariq",
    "manba_maydon": "svetofor.sariq.harakat",
    "manba_matn": "Shifokorga ayting — kutib turmang",
    "matn": "Shifokorga ayting, kutib turmang."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 18 oy ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 18 oy roʻyxatini oching."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 2 yosh ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 2 yosh roʻyxatini oching."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 2,5 yosh ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 2,5 yosh roʻyxatini oching."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 3 yosh ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 3 yosh roʻyxatini oching."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 4 yosh ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 4 yosh roʻyxatini oching."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 5 yosh ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 5 yosh roʻyxatini oching."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 6 yosh ro'yxatini oching",
-   "matn": "Mashgʻulotlarni davom ettiring, 6 yosh roʻyxatini oching."
   },
   {
    "rang": "yashil",

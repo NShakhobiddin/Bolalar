@@ -192,7 +192,7 @@
     },
     {
       "id": "a_dialog",
-      "nomi": "Dialogik o'qish (PEER)",
+      "nomi": "Kitob ustida suhbat",
       "maqsad": "So'z boyligi, hikoya qilish",
       "daqiqa": 10,
       "materiallar": [
@@ -237,7 +237,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 8 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 3 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -271,8 +271,8 @@
     {
       "id": "p_nutq",
       "nomi": "Nutq kechikishi",
-      "izoh": "Har yoshdagi nutq ko'nikmalari — kuzatuv varaqasida",
-      "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — shifokor bilan gaplashing va eshitish tekshiruvi so'rang; kutib turmang",
+      "izoh": "Shu yoshga kelib ko'p bolalar: 15 oyda «mama», «dada»dan tashqari 1–2 so'z aytishga urinadi; 18 oyda 3 va undan ko'p so'z; 2 yoshda ikki so'zni birga aytadi («Yana sut»); 2,5 yoshda 50 ga yaqin so'z biladi; 3 yoshda gapini boshqalar ko'pincha tushunadi; 4 yoshda 4 va undan ko'p so'zli gap tuzadi.",
+      "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — kutib turmang: shifokor bilan gaplashing va eshitish tekshiruvi so'rang",
       "manba": [
         "S01"
       ]
@@ -291,7 +291,7 @@
     {
       "id": "f_duduq",
       "afsona": "Duduqlanishni qo'rquv yoki noto'g'ri tarbiya keltirib chiqaradi",
-      "haqiqat": "Duduqlanish — neyrorivojlanish farqi; uni ota-onaning tarbiyasi, bitta qo'rqinchli voqea yoki taqlid keltirib chiqarmaydi. Asabiylik esa gapirishni qiyinlashtirishi mumkin.",
+      "haqiqat": "Duduqlanish — neyrorivojlanish farqi; uni ota-onaning tarbiyasi, bitta qo'rqinchli voqea yoki taqlid keltirib chiqarmaydi. Asabiylik esa gapirishni qiyinlashtirishi mumkin. Uzoq cho'zilsa yoki kuchaysa, logopedga ko'rsating: erta yordam yaxshi natija beradi",
       "manba": [
         "S50"
       ],
@@ -300,7 +300,7 @@
     {
       "id": "f_ikkitil",
       "afsona": "Ikki tilda gaplashsak, bola kech gapiradi",
-      "haqiqat": "Ikki tillilik nutq kechikishiga sabab bo'lmaydi. Muhimi — har bir tilda yetarli va sifatli nutq eshitishi",
+      "haqiqat": "Ikki tillilik nutq kechikishiga sabab bo'lmaydi. Muhimi — har bir tilda yetarli va sifatli nutq eshitishi. Nutqi kechiksa, buni ikki tillilikka yo'ymang, shifokorga ko'rsating",
       "manba": [
         "S17"
       ],

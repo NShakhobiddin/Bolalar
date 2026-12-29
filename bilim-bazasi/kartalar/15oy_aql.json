@@ -61,10 +61,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 15 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 15 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -107,7 +108,7 @@
       "maqsad": "Ustma-ust qo'yish, sabab-oqibat",
       "daqiqa": 10,
       "materiallar": [
-        "Yirik kubiklar yoki qopqoqsiz piyolalar"
+        "Yirik kubiklar yoki plastik idishlar (chinni va shisha emas)"
       ],
       "qadamlar": [
         "Ikki kubikni ustma-ust qo'yishni ko'rsating",
@@ -232,7 +233,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 6 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 18 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -266,8 +267,8 @@
     {
       "id": "p_nutq",
       "nomi": "Nutq kechikishi",
-      "izoh": "Har yoshdagi nutq ko'nikmalari — kuzatuv varaqasida",
-      "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — shifokor bilan gaplashing va eshitish tekshiruvi so'rang; kutib turmang",
+      "izoh": "Shu yoshga kelib ko'p bolalar: 15 oyda «mama», «dada»dan tashqari 1–2 so'z aytishga urinadi; 18 oyda 3 va undan ko'p so'z; 2 yoshda ikki so'zni birga aytadi («Yana sut»); 2,5 yoshda 50 ga yaqin so'z biladi; 3 yoshda gapini boshqalar ko'pincha tushunadi; 4 yoshda 4 va undan ko'p so'zli gap tuzadi.",
+      "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — kutib turmang: shifokor bilan gaplashing va eshitish tekshiruvi so'rang",
       "manba": [
         "S01"
       ]
@@ -315,7 +316,7 @@
     {
       "id": "f_ikkitil",
       "afsona": "Ikki tilda gaplashsak, bola kech gapiradi",
-      "haqiqat": "Ikki tillilik nutq kechikishiga sabab bo'lmaydi. Muhimi — har bir tilda yetarli va sifatli nutq eshitishi",
+      "haqiqat": "Ikki tillilik nutq kechikishiga sabab bo'lmaydi. Muhimi — har bir tilda yetarli va sifatli nutq eshitishi. Nutqi kechiksa, buni ikki tillilikka yo'ymang, shifokorga ko'rsating",
       "manba": [
         "S17"
       ],
@@ -354,7 +355,8 @@
       "dalil": "B",
       "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
       "manba": [
-        "S85"
+        "S85",
+        "S43"
       ]
     },
     {
@@ -446,6 +448,16 @@
       "id": "S115",
       "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
       "url": "https://doi.org/10.1037/0022-3514.75.1.33"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S43",
+      "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2021-052227"
     }
   ],
   "meta": {

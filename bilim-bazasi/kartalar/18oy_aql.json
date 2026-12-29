@@ -20,7 +20,7 @@
       ]
     },
     {
-      "matn": "Imosiz bir bosqichli ko'rsatmani bajaradi (“menga ber” desangiz, o'yinchoqni beradi)",
+      "matn": "Imosiz aytilgan oddiy (bir ishli) iltimosni bajaradi (“menga ber” desangiz, o'yinchoqni beradi)",
       "asl_matn": "Follows one-step directions without any gestures, like giving you the toy when you say, \"Give it to me.\"",
       "soha": "Nutq",
       "manba": [
@@ -45,10 +45,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 18 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 18 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -110,7 +111,7 @@
       "maqsad": "Ustma-ust qo'yish, sabab-oqibat",
       "daqiqa": 10,
       "materiallar": [
-        "Yirik kubiklar yoki qopqoqsiz piyolalar"
+        "Yirik kubiklar yoki plastik idishlar (chinni va shisha emas)"
       ],
       "qadamlar": [
         "Ikki kubikni ustma-ust qo'yishni ko'rsating",
@@ -209,7 +210,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 4 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 2 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -234,8 +235,8 @@
     {
       "id": "p_nutq",
       "nomi": "Nutq kechikishi",
-      "izoh": "Har yoshdagi nutq ko'nikmalari — kuzatuv varaqasida",
-      "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — shifokor bilan gaplashing va eshitish tekshiruvi so'rang; kutib turmang",
+      "izoh": "Shu yoshga kelib ko'p bolalar: 15 oyda «mama», «dada»dan tashqari 1–2 so'z aytishga urinadi; 18 oyda 3 va undan ko'p so'z; 2 yoshda ikki so'zni birga aytadi («Yana sut»); 2,5 yoshda 50 ga yaqin so'z biladi; 3 yoshda gapini boshqalar ko'pincha tushunadi; 4 yoshda 4 va undan ko'p so'zli gap tuzadi.",
+      "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — kutib turmang: shifokor bilan gaplashing va eshitish tekshiruvi so'rang",
       "manba": [
         "S01"
       ]
@@ -437,6 +438,11 @@
       "id": "S169",
       "nomi": "Harvard Center on the Developing Child: Brain Architecture",
       "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
     }
   ],
   "meta": {

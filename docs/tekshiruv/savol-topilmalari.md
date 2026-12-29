@@ -1,6 +1,6 @@
 # «Savol» boʻlimi: pediatrga jadval uchun topilmalar (2026-12-22, yangilangan 2026-12-24)
 
-Holat: **jadval tayyor** (2026-12-24): `docs/tekshiruv/savol-javoblari.xlsx`, `python3 skriptlar/savol_jadval.py` yasaydi. Mutaxassis javobi kutilmoqda, hech bir karta hali oʻzgartirilmagan. Quyidagilar kartalarni AAP sahifalari va ilova kodi bilan solishtirib topildi; AAP raqamlari 2026-12-24 da qayta tekshirildi, hammasi toʻgʻri chiqdi.
+Holat: **jadval tayyor** (2026-12-24): `docs/tekshiruv/savol-javoblari.xlsx`, `python3 skriptlar/savol_jadval.py` yasaydi. Mutaxassis javobi kutilmoqda. **2026-12-29 da rasmiy manba aniq tasdiqlagan topilmalar tuzatildi** (`docs/tekshiruv/audit-2026-12-29.md`): `p_isitma3`, `p_isitma`, `p_ona`, `p_sariq`, `p_kozqiy`, `p_tish`, `p_bogilish`, `p_chokish`, `p_yol`, `p_autizm`, `p_vazn`, `p_hushyor`, `p_refleks`, `p_eshitish`. Quyidagi jadval oldingi holatni koʻrsatadi, tarix uchun. Quyidagilar kartalarni AAP sahifalari va ilova kodi bilan solishtirib topildi; AAP raqamlari 2026-12-24 da qayta tekshirildi, hammasi toʻgʻri chiqdi.
 
 ## Xavfsizlikka oid (avval shular)
 

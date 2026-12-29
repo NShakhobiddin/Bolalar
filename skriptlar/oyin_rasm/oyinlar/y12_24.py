@@ -856,30 +856,24 @@ def t_pufak_2():
 
 @sahna('t_pufak', 3)
 def t_pufak_3():
-    """Navbat bilan: ona puflaydi, tayoqchani bolaga beradi, bola puflaydi."""
-    s = Sahna(10)
+    """Puflagich faqat onada: ona yana puflaydi, bola ikki qoʻllab chapak chalib, pufaklarni birin-ketin yoradi."""
+    s = Sahna(8)
     ona = Ona(s, 68, k=1.0).qara(4, 0)
     tut, halqa = _tayoq_tut(ona)
-    ber = (150, 206)
-    ona.qol('ong', 'dam', {0: tut, 26: tut, 36: ona.mahalliy(*ber), 44: ona.mahalliy(*ber), 54: 'dam', 88: 'dam', 98: tut, 100: tut})
-    _puflash(ona, 6, 22).kul(60, 99)
-    bola = Kichkintoy(s, 236, k=1.0).qara(-4, 0)
-    ol = bola.mahalliy(ber[0] + 10, ber[1] + 2)
-    lab = (-14, -60)                                        # bola tayoqchani labi oldida tutadi
-    bola.qol('ch', lab, {0: 'dam', 28: 'dam', 36: ol, 44: ol, 54: lab, 82: lab, 90: 'dam', 100: 'dam'})
-    _puflash(bola, 58, 76).kul(80, 99).qis(84)
-    bola.qatlam('ogiz_o', (58, 76), kalit=True)
-    tayoq_ona = f'<g {s.korin((0, 44), (94, 100), kalit=False)}>{ona.kaftda("ong", puflagich(0, 0, PF_BUR))}</g>'
-    tayoq_bola = f'<g {s.harakat(O(1), {0: O(0), 44: O(0), 44.01: O(1), 86: O(1), 92: O(0), 100: O(0)}, ease="linear")}>{bola.kaftda("ch", puflagich(0, 0, -64))}</g>'
-    a = math.radians(-64)
-    bh = bola.sahnaga(*lab)
-    bhalqa = (bh[0] + 30 * math.sin(a), bh[1] - 30 * math.cos(a))
-    pufaklar = (_pufakcha_uch(s, halqa, (170, 90), 8, 40, 11, kalit_kor=False) + _pufakcha_uch(s, halqa, (198, 130), 12, 44, 8, kalit_kor=False, toʻlqin=-8)
-                + _pufakcha_uch(s, bhalqa, (130, 80), 60, 94, 12, kalit=0.7) + _pufakcha_uch(s, bhalqa, (150, 130), 64, 96, 9, kalit=0.6, toʻlqin=-8)
-                + _pufakcha_uch(s, bhalqa, (110, 50), 68, 98, 7, kalit=0.5))
-    return s.svg(soya(68, 52) + ona.chiz(qolsiz=('ong',)) + soya(236, 24) + bola.chiz(qolsiz=('ch',)) + pufaklar
-                 + ona.qol_svg('ong') + tayoq_ona + bola.qol_svg('ch') + tayoq_bola
-                 + yurak(120, 120, 1.0, s.suz(84, 99, dy=-14, kalit=False)))
+    _puflash(ona, 6, 20).qatlam('ogiz_o', (46, 60), kalit=False).kul(66, 99)
+    bola = Kichkintoy(s, 240, k=1.0).qara(-4, -3)
+    A, B = (222, 200), (228, 196)                            # yoriladigan pufaklar (bola oldida, koʻkrak balandligida)
+    for yon, z in (('ch', -1), ('ong', 1)):
+        keng = (z * 34, -72)
+        yop = {p: bola.mahalliy(q[0] + z * 5, q[1]) for p, q in (('a', A), ('b', B))}
+        bola.qol(yon, yop['a'], {0: 'dam', 26: keng, 34: keng, 39: yop['a'], 45: yop['a'], 56: 'dam', 66: keng, 74: keng, 79: yop['b'], 85: yop['b'], 94: 'dam', 100: 'dam'})
+    bola.kul(39, 56).kul(79, 99, kalit=False)
+    tayoq = ona.kaftda('ong', puflagich(0, 0, PF_BUR))
+    pufaklar = (_pufakcha_uch(s, halqa, A, 9, 40, 13, yor=True, kalit=0.95) + _pufakcha_uch(s, halqa, (190, 66), 12, 50, 9, kalit=0.6)
+                + _pufakcha_uch(s, halqa, B, 48, 80, 13, yor=True, kalit=0.3) + _pufakcha_uch(s, halqa, (280, 90), 51, 90, 9, kalit=0.4, toʻlqin=-8))
+    return s.svg(soya(68, 52) + ona.chiz(qolsiz=('ong',)) + soya(240, 24) + bola.chiz(qolsiz=('ch', 'ong')) + pufaklar
+                 + bola.qol_svg('ch') + bola.qol_svg('ong') + ona.qol_svg('ong') + tayoq
+                 + chaqna(s, [(A[0], A[1], 1.0)], 40, 52) + chaqna(s, [(B[0], B[1], 1.0)], 80, 92, kalit=False))
 
 
 # ---------------- a_kengaytir: Soʻzni kengaytirish ----------------

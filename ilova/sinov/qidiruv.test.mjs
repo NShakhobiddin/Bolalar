@@ -2,7 +2,7 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { qidir, yoshiOldin, yoshgaMos } from '../src/qidiruv.ts'
+import { boshqaYosh, qidir, satrlar, yoshdaKorinishi, yoshiOldin, yoshgaMos } from '../src/qidiruv.ts'
 import { savollarPaketi } from '../../skriptlar/yigish.mjs'
 
 const paket = { uz: savollarPaketi('uz').yozuvlar, ru: savollarPaketi('ru').yozuvlar }
@@ -37,5 +37,38 @@ test('har sinonim va yosh: natija yoʻqolmaydi, mos karta bor boʻlsa birinchi t
         assert.deepEqual(tartib.slice(0, mos.length), mos, `«${soz}», ${oy} oy`)
       }
     }
+  }
+})
+
+const karta = (til, id) => paket[til].find((x) => x.id === id)
+
+test('vazn: 3 haftagacha odatiy, 21-kundan shifokorga', () => {
+  for (const til of ['uz', 'ru']) {
+    assert.equal(yoshdaKorinishi(karta(til, 'p_vazn'), 0, 20).rang, 'yashil')
+    assert.equal(yoshdaKorinishi(karta(til, 'p_vazn'), 0, 21).rang, 'sariq')
+  }
+})
+
+test('yosh boʻyicha rang bazadagi chegaraga mos: koʻz 2 oy, yurish 15 oy, tuvak 4 yosh, enurez 7 yosh', () => {
+  for (const [id, oy] of [['p_kozqiy', 2], ['p_yurish', 15], ['p_soz12', 15], ['p_hojat', 48], ['p_enurez', 84]]) {
+    assert.equal(yoshdaKorinishi(karta('uz', id), oy - 1).rang, 'yashil', `${id}, ${oy} oydan oldin`)
+    assert.equal(yoshdaKorinishi(karta('uz', id), oy).rang, 'sariq', `${id}, ${oy} oyda`)
+  }
+})
+
+test('yashil javob faqat oʻz yoshida yashil, sariq va qizil har yoshda koʻrinadi', () => {
+  const vazn = karta('uz', 'p_vazn')
+  assert.equal(boshqaYosh(vazn, 0), false)
+  assert.equal(boshqaYosh(vazn, 24), true)
+  assert.equal(boshqaYosh(karta('uz', 'p_isitma3'), 24), false)
+})
+
+test('xavfli belgilar alohida va ikki tilda bir xil sonda', () => {
+  for (const x of paket.uz) {
+    const ru = karta('ru', x.id)
+    assert.equal(Boolean(x.darhol), Boolean(ru.darhol), x.id)
+    if (x.darhol) assert.equal(satrlar(x.darhol).length, satrlar(ru.darhol).length, x.id)
+    assert.equal(satrlar(x.qachon_shifokorga).length, satrlar(ru.qachon_shifokorga).length, `${x.id}: «Shifokorga qachon?»`)
+    assert.ok(satrlar(x.qachon_shifokorga).every((s) => s.trim().length > 3), x.id)
   }
 })

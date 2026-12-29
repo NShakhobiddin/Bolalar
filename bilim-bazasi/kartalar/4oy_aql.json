@@ -53,10 +53,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 4 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 4 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -86,7 +87,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "Chaqaloq tovush yoki jilmayish bilan “gap boshlaganda” kattalar javob qaytarsa, miyadagi bog'lanishlar quriladi va mustahkamlanadi. Bu yoshda har bir g'o'ldirashga javob — nutqning poydevori.",
+    "matn": "Chaqaloq tovush yoki jilmayish bilan “gap boshlaganda” kattalar javob qaytarsa, miyadagi bog'lanishlar quriladi va mustahkamlanadi. Bu yoshda g'o'ldirashga javob — nutqning poydevori.",
     "manba": [
       "S13"
     ],
@@ -210,7 +211,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 5 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 6 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -235,10 +236,11 @@
     {
       "id": "p_eshitish",
       "nomi": "Tovushlarga javob bermaydi",
-      "izoh": "2 oyda baland tovushga reaksiya, 4 oyda ovozingiz tomon burilish — CDC ko'nikmalari",
+      "izoh": "2 oyda baland tovushga javob beradi, 4 oyda ovozingiz tomon buriladi. Eshitish istalgan yoshda pasayishi mumkin: til o'rganish kechikmasligi uchun uni erta aniqlash muhim.",
       "qachon_shifokorga": "Tovush va ovozga javob bermasa — shifokorga, eshitish tekshiruvini so'rang",
       "manba": [
-        "S01"
+        "S01",
+        "S185"
       ]
     }
   ],
@@ -266,9 +268,10 @@
     {
       "id": "f_sakrash",
       "afsona": "Har chaqaloq ma'lum haftalarda “sakrash” qiladi",
-      "haqiqat": "“Wonder Weeks” sakrashlari ilmiy tasdiqlanmagan va natijalari takrorlanmagan; har bola o'z sur'atida rivojlanadi",
+      "haqiqat": "“Wonder Weeks” kitobidagi haftalik “sakrash”lar ilmiy tasdiqlanmagan va natijalari takrorlanmagan. Rivojlanishidan xavotir bo'lsa, buni “sakrash”ga yo'ymang: shifokor bilan gaplashing",
       "manba": [
-        "S20"
+        "S20",
+        "S01"
       ],
       "dalil": "B"
     }
@@ -392,6 +395,16 @@
       "id": "S166",
       "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
       "url": "https://doi.org/10.1542/peds.2025-075320"
+    },
+    {
+      "id": "S185",
+      "nomi": "AAP HealthyChildren.org: bolalarda eshitish pasayishi (2026)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Hearing-Loss.aspx"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
     }
   ],
   "meta": {

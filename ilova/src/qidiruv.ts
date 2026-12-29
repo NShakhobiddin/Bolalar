@@ -16,8 +16,9 @@ export function tenglashtir(matn: string): string {
  * Tashvish shu yoshdagi bola uchun qanday koʻrinadi: `yosh_boyicha` dagi oxirgi mos
  * yozuv rang, holat va javobni almashtiradi (masalan, 12 oyda odatiy, 15 oyda shifokorga).
  */
-export function yoshdaKorinishi(t: Tashvish, oy: number): Tashvish {
-  const mos = (t.yosh_boyicha ?? []).filter((b) => b.dan <= oy).at(-1)
+export function yoshdaKorinishi(t: Tashvish, oy: number, kun = 0): Tashvish {
+  const oxirgi = (r: Tashvish['yosh_boyicha'], n: number) => r?.filter((b) => b.dan <= n).at(-1)
+  const mos = (oy <= t.yosh[1] && oxirgi(t.kun_boyicha, kun)) || oxirgi(t.yosh_boyicha, oy)
   if (!mos) return t
   return { ...t, rang: mos.rang, holat_matni: mos.holat_matni, javob: mos.javob ?? t.javob }
 }
@@ -25,6 +26,16 @@ export function yoshdaKorinishi(t: Tashvish, oy: number): Tashvish {
 /** Yoshga mos tashvishlar: yosh oraligʻi bola yosh nuqtasini qamraydi (S2). */
 export function yoshgaMos(tashvishlar: Tashvish[], oy: number): Tashvish[] {
   return tashvishlar.filter((t) => t.yosh[0] <= oy && oy <= t.yosh[1])
+}
+
+/** «Odatiy» javob faqat oʻz yoshida toʻgʻri: 2 yoshli bola onasi chaqaloq kartasidan yashil olmasin. */
+export function boshqaYosh(t: Tashvish, oy: number): boolean {
+  return yoshdaKorinishi(t, oy).rang === 'yashil' && (oy < t.yosh[0] || oy > t.yosh[1])
+}
+
+/** «a; b; c» — ona oʻqiydigan qisqa satrlar. */
+export function satrlar(matn: string): string[] {
+  return matn.split(/;\s*/).map((s) => s[0].toUpperCase() + s.slice(1))
 }
 
 /**

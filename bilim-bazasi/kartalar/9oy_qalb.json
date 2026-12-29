@@ -37,10 +37,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 9 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 9 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [],
@@ -145,7 +146,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 3 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 12 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -190,18 +191,20 @@
     {
       "id": "f_sakrash",
       "afsona": "Har chaqaloq ma'lum haftalarda “sakrash” qiladi",
-      "haqiqat": "“Wonder Weeks” sakrashlari ilmiy tasdiqlanmagan va natijalari takrorlanmagan; har bola o'z sur'atida rivojlanadi",
+      "haqiqat": "“Wonder Weeks” kitobidagi haftalik “sakrash”lar ilmiy tasdiqlanmagan va natijalari takrorlanmagan. Rivojlanishidan xavotir bo'lsa, buni “sakrash”ga yo'ymang: shifokor bilan gaplashing",
       "manba": [
-        "S20"
+        "S20",
+        "S01"
       ],
       "dalil": "B"
     },
     {
       "id": "f_ekrantinch",
       "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
-      "haqiqat": "Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
+      "haqiqat": "Yig'lasa, bag'ringizga bosing, tebrating, mayin gapiring yoki kuylang. Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
       "manba": [
-        "S166"
+        "S166",
+        "S01"
       ],
       "dalil": "A"
     }
@@ -301,6 +304,11 @@
       "id": "S166",
       "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
       "url": "https://doi.org/10.1542/peds.2025-075320"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
     }
   ],
   "meta": {

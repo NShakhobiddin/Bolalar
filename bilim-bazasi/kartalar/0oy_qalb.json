@@ -74,15 +74,17 @@
         "Yupqa adyol"
       ],
       "qadamlar": [
-        "Chaqaloqni faqat tagliqda yalang'och ko'kragingizga qorni bilan qo'ying",
-        "Ustidan adyol yoping",
+        "Chaqaloqni faqat taglikda yalang'och ko'kragingizga qorni bilan qo'ying",
+        "Ustidan adyol yoping: yuzi ochiq tursin",
         "Uxlab qolsa yoki siz charchasangiz — o'z o'rniga chalqancha yotqizing"
       ],
       "manba": [
         "S32",
-        "S06"
+        "S06",
+        "S200"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Yuzi doim ko'rinib tursin, burni va og'zi ochiq bo'lsin: adyolni boshiga emas, orqasiga yoping. Siz ham uyg'oq bo'ling"
     },
     {
       "id": "q_belgi",
@@ -150,7 +152,7 @@
       ],
       "qadamlar": [
         "Otasi ham chaqaloqni ko'tarib gaplashsin, alla aytsin",
-        "Cho'miltirish yoki tagliq almashtirishni navbatma-navbat qiling",
+        "Cho'miltirish yoki taglik almashtirishni navbatma-navbat qiling",
         "Ona dam olishi uchun tunda navbat oling"
       ],
       "manba": [
@@ -180,7 +182,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi belgilar kuzatilmoqda",
-      "harakat": "Mashg'ulotlarni davom ettiring, 2 oylik ro'yxatni oldindan ko'rib qo'ying",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S25"
       ]
@@ -214,21 +216,25 @@
     {
       "id": "p_hushyor",
       "nomi": "Ko'p uxlaydi, kam muloqot qiladi",
-      "izoh": "Dastlab chaqaloq asosan ovqatlanadi, uxlaydi va yig'laydi; birinchi oy oxiriga borib ancha hushyor va javob qaytaradigan bo'ladi",
-      "qachon_shifokorga": "Juda sust bo'lsa, uyg'otish qiyin bo'lsa yoki yaxshi emmasa — shifokorga",
+      "izoh": "Chaqaloq vaqtining ko'pini uxlab o'tkazadi. Har bir necha soatda uyg'onib, yaxshi ovqatlansa va kunning bir qismida hushyor bo'lsa, qolgan vaqt uxlashi odatiy. Birinchi oy oxiriga borib ancha hushyor va javob qaytaradigan bo'ladi.",
+      "qachon_shifokorga": "Kamdan-kam hushyor bo'lsa, ovqatga o'zi uyg'onmasa yoki emishga holi va xohishi bo'lmasa — shifokorga",
       "manba": [
         "S25",
-        "S29"
-      ]
+        "S29",
+        "S190"
+      ],
+      "darhol": "Uyg'otish qiyin bo'lsa yoki odatdagidan to'satdan juda sust bo'lib qolsa: bu og'ir kasallik belgisi bo'lishi mumkin"
     },
     {
       "id": "p_ona",
       "nomi": "Onaning kayfiyati tushishi",
-      "izoh": "Ko'pchilik onalarda dastlabki haftalarda yengil kayfiyat tushishi bo'ladi va 2 hafta ichida o'tadi",
+      "izoh": "Ko'pchilik onalarda dastlabki haftalarda yengil kayfiyat tushishi bo'ladi va 2 hafta ichida o'tadi. Taxminan 8 onadan 1 tasida jiddiyroq holat — tug'ruqdan keyingi depressiya rivojlanadi: u o'z-o'zidan kam o'tadi, lekin davolanadi.",
       "qachon_shifokorga": "2 haftadan oshsa, kuchaysa yoki bolaga g'amxo'rlik qilishga xalaqit bersa — shifokorga murojaat qiling",
       "manba": [
-        "S30"
-      ]
+        "S30",
+        "S186"
+      ],
+      "darhol": "O'zingizga yoki chaqalog'ingizga zarar yetkazish fikri kelsa: 103 yoki 112 ga qo'ng'iroq qiling. Bu fikrlar hozirning o'zida mutaxassis yordami kerakligini bildiradi"
     }
   ],
   "afsonalar": [
@@ -244,18 +250,20 @@
     {
       "id": "f_sakrash",
       "afsona": "Har chaqaloq ma'lum haftalarda “sakrash” qiladi",
-      "haqiqat": "“Wonder Weeks” sakrashlari ilmiy tasdiqlanmagan va natijalari takrorlanmagan; har bola o'z sur'atida rivojlanadi",
+      "haqiqat": "“Wonder Weeks” kitobidagi haftalik “sakrash”lar ilmiy tasdiqlanmagan va natijalari takrorlanmagan. Rivojlanishidan xavotir bo'lsa, buni “sakrash”ga yo'ymang: shifokor bilan gaplashing",
       "manba": [
-        "S20"
+        "S20",
+        "S01"
       ],
       "dalil": "B"
     },
     {
       "id": "f_ekrantinch",
       "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
-      "haqiqat": "Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
+      "haqiqat": "Yig'lasa, bag'ringizga bosing, tebrating, mayin gapiring yoki kuylang. Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
       "manba": [
-        "S166"
+        "S166",
+        "S01"
       ],
       "dalil": "A"
     }
@@ -398,6 +406,21 @@
       "id": "S166",
       "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
       "url": "https://doi.org/10.1542/peds.2025-075320"
+    },
+    {
+      "id": "S190",
+      "nomi": "AAP HealthyChildren: chaqaloqlarda ko'p uchraydigan holatlar",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Common-Conditions-in-Newborns.aspx"
+    },
+    {
+      "id": "S186",
+      "nomi": "AAP HealthyChildren: tug'ruqdan keyingi tushkunlik (2022)",
+      "url": "https://www.healthychildren.org/English/ages-stages/prenatal/delivery-beyond/Pages/Understanding-Motherhood-and-Mood-Baby-Blues-and-Beyond.aspx"
+    },
+    {
+      "id": "S200",
+      "nomi": "AAP HealthyChildren: ko'targich (slinga, ergo) va chaqaloq",
+      "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Baby-Carriers.aspx"
     }
   ],
   "meta": {

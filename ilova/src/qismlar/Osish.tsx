@@ -238,6 +238,16 @@ function Tekshiruv({ paket, children }: { paket: YoshPaketi; children: ReactNode
   const savolMatni = !band ? '' : band.qism === 'belgi' ? t('osish.belgilar') : t('osish.savol_matni', { matn: band.savol.matn })
   const oldingiYosh = paket.oldingi ? t('osish.oldingi', { yosh: yoshNomi(paket.oldingi.oy, til) }) : ''
 
+  // Belgilar savoli hech qachon yolgʻiz chiqmaydi: ona nimaga javob berayotganini koʻrib turadi.
+  const belgiRoyxati = (
+    <ul className="nuqtali">
+      {belgilar.orqaga && <li>{t('osish.orqaga')}</li>}
+      {belgilar.belgilar.map((b) => (
+        <li key={b}>{b}</li>
+      ))}
+    </ul>
+  )
+
   return (
     <>
       {band && (
@@ -269,14 +279,7 @@ function Tekshiruv({ paket, children }: { paket: YoshPaketi; children: ReactNode
             </p>
           )}
           <h2 className="savol-katta">{savolMatni}</h2>
-          {band.qism === 'belgi' && (
-            <ul className="nuqtali">
-              {belgilar.orqaga && <li>{t('osish.orqaga')}</li>}
-              {belgilar.belgilar.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          )}
+          {band.qism === 'belgi' && belgiRoyxati}
           <div className="ikki-tugma" role="group" aria-label={savolMatni}>
             {(band.qism === 'belgi' ? BELGI_JAVOBLARI : KONIKMA_JAVOBLARI).map(({ javob, matn, asosiy }) => (
               <button
@@ -343,6 +346,7 @@ function Tekshiruv({ paket, children }: { paket: YoshPaketi; children: ReactNode
                 key={b.id}
                 matn={b.qism === 'belgi' ? t('osish.belgilar') : b.savol.matn}
                 izoh={b.qism === 'oldingi' ? oldingiYosh : undefined}
+                ostida={b.qism === 'belgi' ? belgiRoyxati : undefined}
                 javoblar={b.qism === 'belgi' ? BELGI_JAVOBLARI : KONIKMA_JAVOBLARI}
                 javob={bandJavobi(b, javoblar)}
                 javobBer={(j) => javobBer(b, j, false)}
@@ -404,12 +408,14 @@ const BELGI_JAVOBLARI: JavobTugmasi[] = [
 function SavolQatori({
   matn,
   izoh,
+  ostida,
   javoblar,
   javob,
   javobBer,
 }: {
   matn: string
   izoh?: string
+  ostida?: ReactNode
   javoblar: JavobTugmasi[]
   javob: Javob | null | undefined
   javobBer(j: Javob): void
@@ -417,10 +423,11 @@ function SavolQatori({
   const { t } = useTil()
   return (
     <li className="savol-qator">
-      <span className="savol-matn">
+      <div className="savol-matn">
         {izoh && <span className="hisob-yozuv">{izoh}</span>}
         {matn}
-      </span>
+        {ostida}
+      </div>
       <span className="javoblar" role="group" aria-label={matn}>
         {javoblar.map((j) => (
           <button key={j.javob} type="button" className="javob" aria-pressed={javob === j.javob} onClick={() => javobBer(j.javob)}>

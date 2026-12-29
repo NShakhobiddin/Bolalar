@@ -129,7 +129,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "Maktabgacha boy nutq, fonologik ong va erta hisob — keyingi o'qish va matematikaning asosi. Kitob o'qib berish va son o'yinlari kabi oddiy uy mashg'ulotlari bu ko'nikmalarni sezilarli oshiradi.",
+    "matn": "Maktabgacha boy nutq, so'zdagi tovushlarni ajrata olish va ilk hisob — keyingi o'qish va matematikaning asosi. Kitob o'qib berish va son o'yinlari kabi oddiy uy mashg'ulotlari bu ko'nikmalarni sezilarli oshiradi.",
     "manba": [
       "S77",
       "S92",
@@ -144,7 +144,7 @@
       "maqsad": "Harfni tovush bilan bog'lash",
       "daqiqa": 10,
       "materiallar": [
-        "Harf kartalari (chop etiladigan)"
+        "Harf kartalari (qog'ozga o'zingiz chizib oling)"
       ],
       "qadamlar": [
         "Har kuni 2–3 ta harf: kartani ko'rsating va tovushini ayting",
@@ -156,7 +156,7 @@
         "S93"
       ],
       "milliy": false,
-      "qiyinroq": "Harflarni almashtirib yangi so'z: ot → to'p emas, at → ot → ol"
+      "qiyinroq": "Bitta harfni almashtirib yangi so'z tuzing: ot → ol → osh"
     },
     {
       "id": "a_robot",
@@ -168,7 +168,7 @@
       ],
       "qadamlar": [
         "Robotdek tovushlab gapiring: «o… sh» — bola so'zni topadi: «osh!»",
-        "Keyin uzunroq: «m-o-sh-i-n-a» emas, avval 2–3 tovushli so'zlar",
+        "Avval 2–3 tovushli so'zlar: «o… t», «b… o… sh». Uddalasa, uzunroq: «m… a… sh… i… n… a»",
         "Navbat almashing: bola tovushlab aytadi, siz topasiz"
       ],
       "manba": [
@@ -182,7 +182,7 @@
       "maqsad": "Vaqt tushunchasi",
       "daqiqa": 10,
       "materiallar": [
-        "Rasmli kun tartibi (chop etiladigan)",
+        "Rasmli kun tartibi (qog'ozga o'zingiz chizib oling)",
         "Soat"
       ],
       "qadamlar": [
@@ -301,7 +301,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 10 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 6 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]

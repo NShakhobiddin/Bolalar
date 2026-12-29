@@ -1,7 +1,7 @@
 // «Oʻsish» natija qoidasi (TZ 5.5: O4, O5, O6). Bazadagi `svetofor` shartlaridan olingan,
 // mutaxassis tasdiqlashi kerak. Sof funksiyalar.
 //
-// - qizil: «Shulardan biri bormi?» savoliga «Ha» (orqaga ketish yoki bazadagi qizil belgilar),
+// - qizil: «Quyidagi belgi bormi?» savoliga «Ha» (orqaga ketish yoki bazadagi qizil belgilar),
 //   yoki «Hali yoʻq» boʻlgan sohada oldingi nuqta koʻnikmalaridan ham «Hali yoʻq» bor;
 // - sariq: kamida bitta «Hali yoʻq»;
 // - yashil: hammasi «Ha».
@@ -17,7 +17,7 @@ export interface OsishJavoblari {
   joriy: Record<string, Javob>
   /** Oldingi nuqta savollari (faqat kerak boʻlganda soʻraladi). */
   oldingi: Record<string, Javob>
-  /** «Shulardan biri bormi?»: 1 bor, 0 yoʻq, null javob berilmagan. */
+  /** «Quyidagi belgi bormi?»: 1 bor, 0 yoʻq, null javob berilmagan. */
   belgi: Javob | null
 }
 
@@ -58,7 +58,7 @@ export function oldingiSavollar(paket: YoshPaketi, javoblar: OsishJavoblari): Os
     )
 }
 
-/** «Shulardan biri bormi?» roʻyxati: orqaga ketish va bazadagi qizil belgilar (takrorsiz). */
+/** «Quyidagi belgi bormi?» roʻyxati: orqaga ketish va bazadagi qizil belgilar (takrorsiz). */
 export function qizilBelgilar(paket: YoshPaketi): { orqaga: boolean; belgilar: string[] } {
   const belgilar: string[] = []
   let orqaga = false

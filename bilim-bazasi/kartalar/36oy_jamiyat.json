@@ -138,17 +138,19 @@
       "maqsad": "Odob, ijtimoiy rollar, nutq",
       "daqiqa": 15,
       "materiallar": [
-        "Choynak, piyola, qo'g'irchoqlar"
+        "O'yinchoq yoki plastik choynak va piyola, qo'g'irchoqlar"
       ],
       "qadamlar": [
         "Bola mezbon, qo'g'irchoqlar mehmon",
-        "Salomlashish, «marhamat», «rahmat», choy uzatish",
+        "Salomlashish, «marhamat», «rahmat», bo'sh piyolada «choy» uzatish",
         "Rollarni almashing"
       ],
       "manba": [
-        "S110"
+        "S110",
+        "S197"
       ],
-      "milliy": true
+      "milliy": true,
+      "xavfsizlik": "Choynak va piyola bo'sh bo'lsin. Issiq choy bolaning qo'li yetmaydigan joyda tursin"
     },
     {
       "id": "j_dost",
@@ -160,7 +162,7 @@
       ],
       "qadamlar": [
         "Boshqa bolalar bilan o'ynash imkonini yarating: qo'shnilar, qarindoshlar, bog'",
-        "O'yinni boshlashga yordam bering, keyin chetga chiqing",
+        "O'yinni boshlashga yordam bering, keyin aralashmang, lekin yaqindan kuzatib turing",
         "Nizo bo'lsa — so'z bilan hal qilishga yordam bering"
       ],
       "manba": [
@@ -177,7 +179,7 @@
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "Biri ko'zini yumib 10 (yoki 20) gacha sanaydi, qolganlar bekinadi",
+        "Izlovchi ko'zini yumib 10 gacha sanaydi, qolganlar bekinadi. Bola sanashni hali bilmasa, katta odam birga sanaydi",
         "Izlovchi topgach, keyingi izlovchi bo'ladi",
         "Xavfsiz joylarni oldindan kelishib oling"
       ],
@@ -215,7 +217,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 3 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 4 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -405,6 +407,11 @@
       "id": "S110",
       "nomi": "O'zbek bolalar folklori va milliy o'yinlari (Jahongirov 1975; Safarov 1983–2012; Galiyev 1998; Mustafoqulov)",
       "url": "https://kun.uz/news/2022/03/20/otma-tayoq-girboydi-dim-dim-yoqolib-borayotgan-xalq-oyinlaridan-qaysilarini-bilasiz"
+    },
+    {
+      "id": "S197",
+      "nomi": "AAP HealthyChildren: chaqaloq uchun suv xavfsizligi va kuyishning oldini olish",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"
     }
   ],
   "meta": {

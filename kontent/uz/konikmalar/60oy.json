@@ -28,7 +28,7 @@
    {
     "manba_maydon": "60oy_aql.normal_holat[2]",
     "matn": "Bu yoshda bola suhbatni uzmay, uch martadan koʻp gap almashadi.",
-    "savol": "Uch martadan koʻp gap almashadi"
+    "savol": "Suhbatda uch martadan koʻp javob qaytaradi"
    },
    {
     "manba_maydon": "60oy_aql.normal_holat[3]",
@@ -43,7 +43,7 @@
    {
     "manba_maydon": "60oy_aql.normal_holat[5]",
     "matn": "1 dan 5 gacha raqamlarni koʻrsatsangiz, bola ulardan baʼzilarining nomini aytadi.",
-    "savol": "1–5 raqamlaridan baʼzilarini aytadi"
+    "savol": "Koʻrsatsangiz, 1–5 raqamlaridan baʼzilarini aytadi"
    },
    {
     "manba_maydon": "60oy_aql.normal_holat[6]",
@@ -70,7 +70,7 @@
    {
     "manba_maydon": "60oy_qalb.normal_holat[0]",
     "matn": "5 yoshda bola sizga qoʻshiq aytib, raqsga tushib yoki rol oʻynab koʻrsatadi.",
-    "savol": "Sizga kuylaydi yoki raqsga tushadi"
+    "savol": "Sizga kuylaydi, raqsga tushadi yoki rol oʻynaydi"
    }
   ],
   "60oy_jamiyat": [
@@ -92,7 +92,7 @@
    },
    {
     "manba_maydon": "60oy_muhit.normal_holat[1]",
-    "matn": "Kuniga oʻrtacha kamida 60 daqiqa oʻrta-yuqori faollik, haftada 3 kun kuchli oʻyin, mushak-suyak mashqi kerak."
+    "matn": "Kuniga oʻrtacha kamida 60 daqiqa faol oʻyin, haftada kamida 3 kun mushak-suyakni mustahkamlaydigan mashq kerak."
    },
    {
     "manba_maydon": "60oy_muhit.normal_holat[2]",
@@ -104,7 +104,7 @@
    },
    {
     "manba_maydon": "60oy_muhit.normal_holat[4]",
-    "matn": "Bolaga tana xavfsizligi qoidalarini oʻrgating: shaxsiy joylar, «yoʻq» deyish, ishonchli kattalar."
+    "matn": "Bolaga oʻrgating: yoqmagan teginishga «yoʻq» desin va darhol ishonchli kattaga aytsin."
    },
    {
     "manba_maydon": "60oy_muhit.normal_holat[5]",
@@ -112,7 +112,7 @@
    },
    {
     "manba_maydon": "60oy_muhit.normal_holat[6]",
-    "matn": "Sharbat kuniga 120–180 ml dan koʻp boʻlmasin; asosiy ichimlik — suv va sut."
+    "matn": "100% meva sharbati kuniga 120–180 ml dan oshmasin; asosiy ichimlik — suv va sut."
    }
   ]
  }

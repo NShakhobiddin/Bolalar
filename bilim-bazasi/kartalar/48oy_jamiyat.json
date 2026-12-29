@@ -149,7 +149,7 @@
         "S110"
       ],
       "milliy": true,
-      "xavfsizlik": "O'tkir burchak va zinalar yo'q joyda"
+      "xavfsizlik": "O'tkir burchak, zina, pechka va issiq choy yo'q xonada, katta odam nazoratida. Ro'molni bo'yniga emas, ko'ziga yengil bog'lang. Bola xohlamasa, ko'zini yumib o'ynasin"
     },
     {
       "id": "j_muammo_yech",
@@ -175,7 +175,7 @@
       "maqsad": "Mas'uliyat, o'ziga ishonch",
       "daqiqa": 10,
       "materiallar": [
-        "Yumushlar jadvali (chop etiladigan)"
+        "Yumushlar jadvali (qog'ozga o'zingiz chizib oling)"
       ],
       "qadamlar": [
         "4–5 yosh: o'yinchoqni yig'ishtirish, paypoq juftlash, dasturxonga qoshiq qo'yish",
@@ -225,7 +225,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 4 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 5 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -333,7 +333,7 @@
     },
     {
       "id": "mt_kazdin",
-      "nomi": "ABC va «ijobiy qarama-qarshi»",
+      "nomi": "Yaxshi xulqni o'rgatish va maqtash",
       "muallif": "Alan Kazdin (Yel universiteti)",
       "goya": "Yomon xulqni to'xtatish uchun uning o'rnini bosadigan yaxshi xulqni o'rgatish va mashq qildirish.",
       "dalil": "A",

@@ -44,7 +44,7 @@
     "qadamlar": [
       "Ochlik belgilarini ko'rganda kutmasdan ovqatlantiring",
       "Sutkasiga taxminan 8–12 marta bo'lishi odatiy",
-      "4–5-kundan boshlab ho'l tagliqlarni sanang: sutkasiga 6 va undan ko'p bo'lishi kerak"
+      "4–5-kundan boshlab ho'l tagliklarni sanang: sutkasiga 6 va undan ko'p bo'lishi kerak"
     ],
     "manba": [
       "S27",
@@ -70,11 +70,12 @@
     "qadamlar": [
       "Kaftiga barmog'ingizni tekkizing — mahkam ushlaydi",
       "Oyog'i tagini sekin silang — barmoqlari bukiladi",
-      "Reflekslar qachon yo'qolishini “Reflekslar” jadvaliga qarab kuzatib boring"
+      "Kaft bilan ushlash odatda 5–6 oyda, oyoq barmoqlarining bukilishi 9–12 oyda yo'qoladi; har bolada biroz farq qiladi"
     ],
     "manba": [
       "S14",
-      "S24"
+      "S24",
+      "S189"
     ],
     "milliy": false
   },
@@ -100,10 +101,11 @@
     ],
     "manba": [
       "S01",
-      "S04"
+      "S04",
+      "S120"
     ],
     "milliy": false,
-    "xavfsizlik": "Doim kuzatuv ostida"
+    "xavfsizlik": "Polda, tekis va qattiq joyda, doim yonida bo'ling. Uxlab qolsa — o'z o'rniga chalqancha yotqizing"
   },
   {
     "id": "t_ushla",
@@ -122,14 +124,16 @@
       "Ushlash oson yengil o'yinchoq"
     ],
     "qadamlar": [
-      "Adyol ustida chalqancha yotqizing",
+      "Poldagi adyol ustida chalqancha yotqizing",
       "O'yinchoqni qo'li yetadigan joyda tutib turing — cho'zilib ushlasin",
       "Oyog'i tegadigan joyga yumshoq narsa qo'ying — tepib o'ynasin"
     ],
     "manba": [
-      "S01"
+      "S01",
+      "S14"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Faqat polda, karavot yoki divanda emas: ag'darilib yiqilishi mumkin. Yonida bo'ling. O'yinchoq og'ziga sig'maydigan darajada katta bo'lsin"
   },
   {
     "id": "t_gimnastika",
@@ -148,7 +152,7 @@
     ],
     "qadamlar": [
       "Qo'l va oyoqlarini sekin bukib-yozing, qo'shiq ayting",
-      "Qo'ltig'idan ushlab, oyog'ini yerga tekkizib yengil sakratib qo'ying",
+      "Qo'ltig'idan mahkam ushlab, oyog'ini tizzangizga qo'ying: oyoqlarini bukib-yozib, o'zi sakrasin",
       "Noqulaylik belgisi bo'lsa — to'xtating"
     ],
     "manba": [
@@ -172,14 +176,16 @@
       "Yoqtirgan o'yinchog'i"
     ],
     "qadamlar": [
-      "O'yinchoqni qo'li yetmaydigan joyga, yon tomonga qo'ying",
+      "Bolani poldagi gilamchaga yotqizing. O'yinchoqni yon tomonga, qo'li sal yetmaydigan joyga qo'ying",
       "Unga qarab ag'darilishga harakat qilsin, yordam bermay biroz kuting",
-      "Yetib olsa — quvonib maqtang"
+      "Biroz uringach, yetmasa ham o'yinchoqni bering va harakatini ayting: “Cho'zilding, burilding!”"
     ],
     "manba": [
-      "S01"
+      "S01",
+      "S14"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Faqat polda, karavot yoki divanda emas: ag'darilib yiqilishi mumkin"
   },
   {
     "id": "t_pol",
@@ -257,10 +263,11 @@
     ],
     "manba": [
       "S01",
-      "S14"
+      "S14",
+      "S195"
     ],
     "milliy": false,
-    "xavfsizlik": "Butun uzum, yong'oq, qattiq xom sabzavot bermang; ovqat paytida doim kuzating"
+    "xavfsizlik": "Butun uzum, yong'oq, qattiq xom sabzavot bermang; 12 oygacha asal ham bermang. Ovqat paytida doim kuzating"
   },
   {
     "id": "t_itar",
@@ -310,9 +317,11 @@
       "Ipli o'yinchoqni ortidan tortib yurishga undang"
     ],
     "manba": [
-      "S01"
+      "S01",
+      "S201"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Ipli o'yinchoq bilan faqat yoningizda o'ynasin; o'yindan keyin olib qo'ying, karavotida qoldirmang: ip bo'yniga o'ralishi mumkin"
   },
   {
     "id": "t_pufak",
@@ -332,12 +341,14 @@
     "qadamlar": [
       "Pufaklarni puflang, bola ushlab yorsin",
       "Pufaklar haqida gapiring: “katta”, “kichik”, “uchib ketdi”",
-      "Navbat bilan siz va bola puflang"
+      "Yana puflang: endi ikki qo'llab chapak chalib yorsin"
     ],
     "manba": [
-      "S01"
+      "S01",
+      "S14"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Idish va puflagichni bolaga bermang: sovunli suvni ichib qo'yishi mumkin. Polga tomgan suvni arting"
   },
   {
     "id": "t_chiz",
@@ -389,9 +400,11 @@
     ],
     "manba": [
       "S01",
-      "S04"
+      "S04",
+      "S14"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. To'p yo'lga chiqib ketsa, uni faqat katta odam oladi"
   },
   {
     "id": "t_ortimdan",
@@ -416,9 +429,11 @@
     ],
     "manba": [
       "S01",
-      "S04"
+      "S04",
+      "S14"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. Yo'l va suv yaqin bo'lmasin"
   },
   {
     "id": "t_plastilin",
@@ -439,14 +454,15 @@
     ],
     "qadamlar": [
       "Plastilindan yumaloq, “ilon”, “kulcha” yasang",
-      "Katta munchoq yoki makaronni ipga tizing",
+      "3 yoshdan: katta munchoq yoki makaronni ipga tizing",
       "Bola nima yasaganini aytib bersin"
     ],
     "manba": [
-      "S01"
+      "S01",
+      "S191"
     ],
     "milliy": false,
-    "xavfsizlik": "Faqat katta munchoq; doim kuzating — mayda narsalar bo'g'ilish xavfi"
+    "xavfsizlik": "3 yoshgacha munchoq va makaron bermang, faqat plastilin: mayda narsa bo'g'ilish xavfi. Keyin ham faqat katta munchoq, doim yonida bo'ling"
   },
   {
     "id": "a_yuz",
@@ -488,7 +504,7 @@
     "maqsad": "Ko'rishni rag'batlantirish",
     "daqiqa": 3,
     "materiallar": [
-      "Oq-qora kontrast kartalar (chop etiladi)"
+      "Oq qog'ozga qora qalam bilan chizilgan yirik shakllar: chiziqlar, doira, kvadrat"
     ],
     "qadamlar": [
       "Kartani 20–30 sm masofada ko'rsating",
@@ -918,7 +934,7 @@
     "maqsad": "Ustma-ust qo'yish, sabab-oqibat",
     "daqiqa": 10,
     "materiallar": [
-      "Yirik kubiklar yoki qopqoqsiz piyolalar"
+      "Yirik kubiklar yoki plastik idishlar (chinni va shisha emas)"
     ],
     "qadamlar": [
       "Ikki kubikni ustma-ust qo'yishni ko'rsating",
@@ -1001,12 +1017,13 @@
     "qadamlar": [
       "Boshqotirmani birga yig'ing, bo'laklarni nomlang",
       "Rang, shakl va hayvonlarni nomlang",
-      "“Qaysi biri qizil?” deb so'rang"
+      "2,5 yoshdan so'rang: “Qaysi biri qizil?”"
     ],
     "manba": [
       "S01"
     ],
-    "milliy": false
+    "milliy": false,
+    "qiyinroq": "Kattaroq bolaga bo'laklari ko'proq boshqotirma bering"
   },
   {
     "id": "a_keyin",
@@ -1096,7 +1113,7 @@
     "maqsad": "Tushunchalar, solishtirish",
     "daqiqa": 10,
     "materiallar": [
-      "Juft rasm kartalari (chop etiladi)"
+      "Juft rasm kartalari (qog'ozga o'zingiz chizib oling)"
     ],
     "qadamlar": [
       "Qarama-qarshi so'zlarni o'ynang: katta–kichik, issiq–sovuq",
@@ -1176,15 +1193,17 @@
       "Yupqa adyol"
     ],
     "qadamlar": [
-      "Chaqaloqni faqat tagliqda yalang'och ko'kragingizga qorni bilan qo'ying",
-      "Ustidan adyol yoping",
+      "Chaqaloqni faqat taglikda yalang'och ko'kragingizga qorni bilan qo'ying",
+      "Ustidan adyol yoping: yuzi ochiq tursin",
       "Uxlab qolsa yoki siz charchasangiz — o'z o'rniga chalqancha yotqizing"
     ],
     "manba": [
       "S32",
-      "S06"
+      "S06",
+      "S200"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Yuzi doim ko'rinib tursin, burni va og'zi ochiq bo'lsin: adyolni boshiga emas, orqasiga yoping. Siz ham uyg'oq bo'ling"
   },
   {
     "id": "q_jilmay",
@@ -1328,9 +1347,9 @@
       "Hech narsa kerak emas"
     ],
     "qadamlar": [
-      "Istalgan xulqni darhol maqtang: “Qoshiqni o'zing ushlading!”",
-      "Istalmagan xulqqa kamroq e'tibor bering",
-      "“Yo'q”ni ko'p aytish o'rniga e'tiborini boshqa narsaga buring"
+      "Yaxshi xulqini darhol maqtang: “Qoshiqni o'zing ushlading!”",
+      "Zararsiz, lekin yoqmagan xulqqa kamroq e'tibor bering; xavfli bo'lsa, darhol to'xtating",
+      "“Yo'q”ni xavfli harakatlar uchun saqlang; boshqa paytda o'yinchoq berib, e'tiborini burib yuboring"
     ],
     "manba": [
       "S01"
@@ -1354,8 +1373,8 @@
     ],
     "qadamlar": [
       "Xotirjam turing, bolaning xavfsizligini ta'minlang",
-      "Tinchlanishi uchun xavfsiz joy bering",
-      "Jahl orqali xohlaganini bermang; tinchlangach quchoqlang va hissiyotni nomlang"
+      "Tinchlanishi uchun xavfsiz joy bering, o'zingiz yaqinida turing; quchoqqa kelsa, quchoqlang",
+      "Ursa yoki tishlasa, darhol to'xtating. Jahl orqali xohlaganini bermang; tinchlangach hissiyotni nomlang"
     ],
     "manba": [
       "S01",
@@ -1481,7 +1500,7 @@
       "Hech narsa kerak emas"
     ],
     "qadamlar": [
-      "Tagliq almashtirganda va ovqatlantirganda nima qilayotganingizni ayting",
+      "Taglik almashtirganda va ovqatlantirganda nima qilayotganingizni ayting",
       "Ko'ziga qarab gapiring",
       "Harakat yoki tovush bilan javob bersa — kuting va javob qaytaring"
     ],
@@ -1509,7 +1528,7 @@
     ],
     "qadamlar": [
       "Otasi ham chaqaloqni ko'tarib gaplashsin, alla aytsin",
-      "Cho'miltirish yoki tagliq almashtirishni navbatma-navbat qiling",
+      "Cho'miltirish yoki taglik almashtirishni navbatma-navbat qiling",
       "Ona dam olishi uchun tunda navbat oling"
     ],
     "manba": [
@@ -1536,12 +1555,14 @@
     "qadamlar": [
       "Yuzingizni qo'l yoki ro'mol bilan yoping",
       "“Ku-ku!” deb oching",
-      "Bola kulsa — takrorlang; keyin uning yuzini yoping"
+      "Bola kulsa — takrorlang. Ro'molni faqat o'z yuzingizga tuting"
     ],
     "manba": [
       "S01"
     ],
-    "milliy": true
+    "milliy": true,
+    "xavfsizlik": "Ro'molni bolaning yuziga yopmang",
+    "qiyinroq": "9 oydan: ro'molni o'z boshingizga yoping, bola uni tortib olsin"
   },
   {
     "id": "j_navbat",
@@ -1566,7 +1587,8 @@
     "manba": [
       "S01"
     ],
-    "milliy": false
+    "milliy": false,
+    "osonroq": "6–8 oyda: o'yinchoqni uzating, ushlasa quvoning; qaytarib berishini hali kutmang"
   },
   {
     "id": "j_ism",
@@ -1738,7 +1760,7 @@
       "2–3 ta o'yinchoq"
     ],
     "qadamlar": [
-      "Boshqa bolalar bilan o'yinni kuzating",
+      "Boshqa bolalar bilan o'ynaganda yaqindan kuzating. 2 yoshda bola yonma-yon o'ynaydi, bo'lishishni hali bilmaydi: bu odatiy",
       "Bo'lishish va navbatni o'zingiz ko'rsating",
       "Nizoni so'z bilan hal qilishga yordam bering: “Sen ham o'ynamoqchimisan? So'ra”"
     ],
@@ -1763,14 +1785,16 @@
       "Hech narsa kerak emas"
     ],
     "qadamlar": [
-      "Dasturxon tuzashga jalb qiling: non, piyola, salfetka tashisin",
+      "Dasturxon tuzashga jalb qiling: non, plastik idish, salfetka tashisin",
       "Har kuni bitta doimiy vazifa bering",
       "Oila oldida maqtang"
     ],
     "manba": [
-      "S01"
+      "S01",
+      "S197"
     ],
-    "milliy": true
+    "milliy": true,
+    "xavfsizlik": "Issiq choy, sho'rva va choynakni faqat kattalar olib keladi va bolaning qo'li yetmaydigan joyga qo'yadi"
   },
   {
     "id": "j_qoida",
@@ -1814,7 +1838,7 @@
     ],
     "qadamlar": [
       "Boshqa bolalar bilan o'ynash imkonini yarating: qo'shnilar, qarindoshlar, bog'",
-      "O'yinni boshlashga yordam bering, keyin chetga chiqing",
+      "O'yinni boshlashga yordam bering, keyin aralashmang, lekin yaqindan kuzatib turing",
       "Nizo bo'lsa — so'z bilan hal qilishga yordam bering"
     ],
     "manba": [
@@ -2014,10 +2038,10 @@
       60
     ],
     "nomi": "Kun tartibi",
-    "maqsad": "Bashorat qilinadigan kun — xotirjam bola",
+    "maqsad": "Kun tartibi tanish bo'lsa, bola keyin nima bo'lishini biladi va xotirjamroq bo'ladi",
     "daqiqa": 10,
     "materiallar": [
-      "Kun tartibi jadvali (chop etiladi)"
+      "Qog'oz va qalam"
     ],
     "qadamlar": [
       "Uyqu va ovqatlanish vaqtini har kuni taxminan bir xil qiling",
@@ -2048,11 +2072,13 @@
     "qadamlar": [
       "Belanchak, aravacha, avtokreslo yoki ko'targichda bir martada 1 soatdan ko'p qoldirmang",
       "Uyg'oq vaqtining ko'pi polda o'tsin",
-      "Bu orada bola bilan gaplashing yoki kitob o'qing"
+      "Bu orada bola bilan gaplashing yoki kitob o'qing",
+      "Ularda uxlab qolsa, imkon bo'lishi bilan qattiq, tekis joyga chalqancha yotqizing"
     ],
     "manba": [
       "S01",
-      "S04"
+      "S04",
+      "S06"
     ],
     "milliy": false
   },
@@ -2069,15 +2095,17 @@
     "maqsad": "Shikast va zaharlanishning oldini olish",
     "daqiqa": 30,
     "materiallar": [
-      "Uy xavfsizligi tekshiruv ro'yxati (chop etiladi)"
+      "Hech narsa kerak emas"
     ],
     "qadamlar": [
       "Dori va maishiy kimyoni qulflangan, baland joyga olib qo'ying",
       "Rozetka, zina, o'tkir burchaklarni himoyalang",
-      "Shoshilinch raqamlar ko'rinadigan joyda bo'lsin (tez yordam — 103)"
+      "Shoshilinch raqamlar ko'rinadigan joyda bo'lsin (tez yordam — 103)",
+      "Issiq choy, sho'rva va qozonni stol chetidan uzoqqa, bolaning qo'li yetmaydigan joyga qo'ying. Bola qo'lingizda bo'lsa, issiq narsa ko'tarmang"
     ],
     "manba": [
-      "S01"
+      "S01",
+      "S197"
     ],
     "milliy": false
   },
@@ -2094,15 +2122,16 @@
     "maqsad": "Bo'g'ilish xavfini kamaytirish",
     "daqiqa": 10,
     "materiallar": [
-      "Xavfli ovqatlar ro'yxati (chop etiladi)"
+      "Hech narsa kerak emas"
     ],
     "qadamlar": [
-      "Butun uzum, yong'oq va urug'lar, popkorn, xom sabzi, qattiq konfet bermang yoki juda mayda to'g'rang",
+      "4 yoshgacha yong'oq va urug'lar, popkorn, xom sabzi, qattiq konfet bermang. Uzumni butun bermang: juda mayda to'g'rang",
       "Tanga, shar, mayda qismli o'yinchoq, qalam qopqog'ini qo'l yetmas joyga olib qo'ying",
       "Ovqat paytida bola o'tirsin va kattalar kuzatsin; birinchi yordam kursida o'qing"
     ],
     "manba": [
-      "S14"
+      "S14",
+      "S191"
     ],
     "milliy": false
   },
@@ -2130,9 +2159,11 @@
     "manba": [
       "S07",
       "S01",
-      "S14"
+      "S14",
+      "S195"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "12 oygacha asal bermang: botulizm degan og'ir zaharlanishga olib kelishi mumkin"
   },
   {
     "id": "m_skrining",
@@ -2147,10 +2178,10 @@
     "maqsad": "Muammoni erta topish",
     "daqiqa": 10,
     "materiallar": [
-      "Kuzatuv varaqasi (chop etiladi)"
+      "Qog'oz va qalam"
     ],
     "qadamlar": [
-      "Ko'rikdan oldin shu yoshning kuzatuv varaqasini to'ldiring",
+      "Ko'rikdan oldin ilovadagi «O'sish» savollariga javob bering",
       "Xavotirlaringizni yozib oling",
       "9, 18 va 30 oyda standart rivojlanish skriningini, 18 va 24 oyda autizm skriningini so'rang"
     ],
@@ -2177,7 +2208,7 @@
       "Hech narsa kerak emas"
     ],
     "qadamlar": [
-      "Chanqaganda suv yoki oddiy sut bering",
+      "Chanqaganda suv, ona suti yoki oddiy sut bering",
       "Sharbatni juda kam bering yoki umuman bermang",
       "Shirin ichimliklarni uyda saqlamang"
     ],
@@ -2225,10 +2256,10 @@
     "maqsad": "Ekran vaqtini boshqarish",
     "daqiqa": 15,
     "materiallar": [
-      "Oilaviy ekran qoidalari varag'i (chop etiladi)"
+      "Bir varaq qog'oz va qalam"
     ],
     "qadamlar": [
-      "Kuniga ko'pi bilan 1 soat sifatli kontent, kattalar bilan birga",
+      "Ekran kuniga 1 soatdan oshmasin, kamroq bo'lsa yaxshi; sifatli ko'rsatuvni birga ko'ring",
       "Yotoqxonada, ovqat paytida va yotishdan 1 soat oldin ekran yo'q",
       "Ekran o'rniga: kitob, o'yin, ochiq havo"
     ],
@@ -2248,7 +2279,7 @@
       0,
       24
     ],
-    "nomi": "3T suhbati: diqqat qil, gapir, navbat ber",
+    "nomi": "Suhbat: diqqat qiling, gapiring, navbat bering",
     "maqsad": "Nutq va muloqot",
     "daqiqa": 10,
     "materiallar": [
@@ -2274,7 +2305,7 @@
       9,
       36
     ],
-    "nomi": "Kut va tingla (OWL)",
+    "nomi": "Kuzating, kuting, tinglang",
     "maqsad": "Bolaga gapirish fursatini berish",
     "daqiqa": 5,
     "materiallar": [
@@ -2301,7 +2332,7 @@
       24,
       72
     ],
-    "nomi": "Dialogik o'qish (PEER)",
+    "nomi": "Kitob ustida suhbat",
     "maqsad": "So'z boyligi, hikoya qilish",
     "daqiqa": 10,
     "materiallar": [
@@ -2329,7 +2360,7 @@
       24,
       84
     ],
-    "nomi": "5 daqiqalik «maxsus vaqt» (PRIDE)",
+    "nomi": "5 daqiqalik «maxsus vaqt»",
     "maqsad": "Iliq munosabat, yaxshi xulqni kuchaytirish",
     "daqiqa": 5,
     "materiallar": [
@@ -2369,10 +2400,12 @@
     ],
     "manba": [
       "S66",
-      "S04"
+      "S04",
+      "S14"
     ],
     "milliy": false,
-    "qiyinroq": "Bir oyoqda yoki orqaga yurish, vaqt bilan o'tish"
+    "qiyinroq": "Bir oyoqda yoki orqaga yurish, vaqt bilan o'tish",
+    "xavfsizlik": "Sirpanmaydigan polda, mebel burchaklaridan uzoqda o'ynang. Stul mustahkam tursin; sakrash faqat poldagi yostiq ustidan, stul yoki divandan emas"
   },
   {
     "id": "t_toplar",
@@ -2390,17 +2423,19 @@
       "Katta yumshoq to'p, keyin kichikroq to'p"
     ],
     "qadamlar": [
-      "1–2 metrdan katta to'pni bir-biringizga oting",
+      "Katta yumshoq to'pni 1–2 metr naridan bir-biringizga oting",
       "Uddalasa — masofani uzaytiring yoki to'pni kichiklashtiring",
       "Yerga urib ilish, devorga otib ilishni ham sinang"
     ],
     "manba": [
       "S01",
-      "S36"
+      "S36",
+      "S14"
     ],
     "milliy": false,
-    "osonroq": "To'pni yerda dumalatib bering",
-    "qiyinroq": "Tennis to'pini bir qo'l bilan ilish"
+    "osonroq": "3 yoshda to'pni ilish hali qiyin: yaqinroqdan oting yoki yerda dumalating",
+    "qiyinroq": "Tennis to'pini bir qo'l bilan ilish",
+    "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. To'p yo'lga chiqib ketsa, uni faqat katta odam oladi"
   },
   {
     "id": "t_qaychi",
@@ -2481,9 +2516,11 @@
     ],
     "manba": [
       "S39",
-      "S41"
+      "S41",
+      "S198"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Arqonni bo'yinga solmang, arg'imchoq yoki narvonchaga bog'lamang: bo'g'ilish xavfi. O'yindan keyin yig'ib qo'ying"
   },
   {
     "id": "t_bogich",
@@ -2530,11 +2567,12 @@
     ],
     "qadamlar": [
       "4 yoshdan ko'pchilik bolalar suzish darsiga tayyor: suvda turish, chiqish joyiga suzib borish",
-      "5–6 yoshda ko'plar oldinga suzishni o'rganadi",
-      "Darsda va undan keyin ham suv yonida doim katta odam nazorati"
+      "5–6 yoshda darsga qatnagan bolalarning ko'pi krol usulida suzishni o'rganadi",
+      "Darsda ham, keyin ham suv yonida doim katta odam bo'lsin: qo'li bolaga yetadigan masofada, telefonga chalg'imay"
     ],
     "manba": [
-      "S43"
+      "S43",
+      "S199"
     ],
     "milliy": false,
     "xavfsizlik": "Suzishni bilish bolani «cho'kmaydigan» qilmaydi — nazorat har doim kerak"
@@ -2561,10 +2599,11 @@
       "Kuniga 2 marta: nonushtadan keyin va yotishdan oldin",
       "Pastani katta odam qo'yadi — no'xatdek",
       "Qo'shiq tugaguncha cho'tkalang; pastani tupuring, chayqamang",
-      "Taxminan 8 yoshgacha oxirida siz «tekshirib» qo'ying"
+      "Taxminan 10 yoshgacha cho'tkalashda yordam bering yoki kuzatib turing"
     ],
     "manba": [
-      "S45"
+      "S45",
+      "S203"
     ],
     "milliy": false
   },
@@ -2585,16 +2624,17 @@
       "O'yin maydonchasi, turnik, past daraxt"
     ],
     "qadamlar": [
-      "Bola o'zi tanlagan balandlikka chiqsin; yonida turing, lekin ko'tarib qo'ymang",
+      "Bola yoshiga mos jihozga o'zi chiqsin; yonida turing, lekin ko'tarib qo'ymang",
       "«Ehtiyot bo'l!» o'rniga: «Oyog'ingni qayerga qo'yasan?»",
       "Turnikda osilib turish, arg'imchoqni o'zi uchirish"
     ],
     "manba": [
       "S111",
-      "S01"
+      "S01",
+      "S198"
     ],
     "milliy": false,
-    "xavfsizlik": "Pastda yumshoq yer; singan jihoz, yo'l yoki suv yonida emas"
+    "xavfsizlik": "Pastda yumshoq qoplama (qum yoki maxsus qoplama; beton, asfalt emas); singan jihoz, yo'l yoki suv yonida emas. Chiqishdan oldin velosiped dubulg'asini, bo'yindagi taqinchoqni va bog'ichli kiyimni yeching: ilinib, bo'g'ilish xavfi bor"
   },
   {
     "id": "t_raqs",
@@ -2648,7 +2688,8 @@
       "S110"
     ],
     "milliy": true,
-    "xavfsizlik": "3 yoshgacha kichik bolalar bor joyda o'ynamang — mayda tosh bo'g'ilish xavfi"
+    "xavfsizlik": "3 yoshgacha kichik bolalar bor joyda o'ynamang — mayda tosh bo'g'ilish xavfi",
+    "osonroq": "Avval bitta toshni pastroqqa otib, ikki qo'l bilan ilib ko'rsin; keyin yerdan tosh olishni qo'shing"
   },
   {
     "id": "t_lanka",
@@ -2700,9 +2741,11 @@
     ],
     "manba": [
       "S110",
-      "S01"
+      "S01",
+      "S14"
     ],
-    "milliy": true
+    "milliy": true,
+    "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. Yo'l va suv yaqin bo'lmasin"
   },
   {
     "id": "t_oq_terak",
@@ -2729,7 +2772,7 @@
       "S110"
     ],
     "milliy": true,
-    "xavfsizlik": "Qo'llarni bilakdan emas, kaftdan ushlash; kichiklar sekin yugursin"
+    "xavfsizlik": "Qo'llarni bilakdan emas, kaftdan ushlash. Yumshoq yerda, katta odam nazoratida o'ynang; kichiklar sekin yugursin. Zanjir uzilmasa, itarmaydi"
   },
   {
     "id": "t_arqon_tortish",
@@ -2773,8 +2816,8 @@
     "maqsad": "Mayda va yirik harakat, tabiatni kuzatish",
     "daqiqa": 15,
     "materiallar": [
-      "Tuvak yoki ariqcha, tuproq, urug' (loviya, rayhon)",
-      "Kichik suv idishi"
+      "Tuvak yoki hovlidagi kichik egat (suvli ariq yonida emas), tuproq, urug' (loviya, rayhon)",
+      "Kichkina suv idishi"
     ],
     "qadamlar": [
       "Urug' eking va sug'oring",
@@ -2788,7 +2831,7 @@
       "S43"
     ],
     "milliy": false,
-    "xavfsizlik": "Loviya urug'i 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting. Suv idishini ishdan keyin bo'shating"
+    "xavfsizlik": "Loviya urug'i 3 yoshgacha bo'lgan bolalar uchun bo'g'ilish xavfi: ularning qo'li yetmaydigan joyda turing. Ishdan keyin idishdagi suvni to'king, qo'lni yuving"
   },
   {
     "id": "a_qofiya",
@@ -2806,7 +2849,7 @@
       "Hech narsa kerak emas"
     ],
     "qadamlar": [
-      "«Tosh» — bunga o'xshash so'z ayt: bosh, qosh, osh",
+      "«Tosh» — oxiri bir xil eshitiladigan so'z ayting: bosh, qosh, osh",
       "Bema'ni so'zlar ham mumkin: «gosh» — kulgili, lekin qofiya!",
       "Qofiyali qisqa she'rlarni birga ayting va oxirgi so'zni bola topsin"
     ],
@@ -2815,7 +2858,8 @@
       "S35",
       "S01"
     ],
-    "milliy": false
+    "milliy": false,
+    "osonroq": "Avval siz ayting: «Tosh, bosh. Oxiri bir xilmi? Tosh, olma-chi?» Bola faqat eshitib topsin"
   },
   {
     "id": "a_bogin",
@@ -2887,7 +2931,7 @@
     ],
     "qadamlar": [
       "Robotdek tovushlab gapiring: «o… sh» — bola so'zni topadi: «osh!»",
-      "Keyin uzunroq: «m-o-sh-i-n-a» emas, avval 2–3 tovushli so'zlar",
+      "Avval 2–3 tovushli so'zlar: «o… t», «b… o… sh». Uddalasa, uzunroq: «m… a… sh… i… n… a»",
       "Navbat almashing: bola tovushlab aytadi, siz topasiz"
     ],
     "manba": [
@@ -2908,7 +2952,7 @@
     "maqsad": "Harfni tovush bilan bog'lash",
     "daqiqa": 10,
     "materiallar": [
-      "Harf kartalari (chop etiladigan)"
+      "Harf kartalari (qog'ozga o'zingiz chizib oling)"
     ],
     "qadamlar": [
       "Har kuni 2–3 ta harf: kartani ko'rsating va tovushini ayting",
@@ -2920,7 +2964,7 @@
       "S93"
     ],
     "milliy": false,
-    "qiyinroq": "Harflarni almashtirib yangi so'z: ot → to'p emas, at → ot → ol"
+    "qiyinroq": "Bitta harfni almashtirib yangi so'z tuzing: ot → ol → osh"
   },
   {
     "id": "a_son_yoli",
@@ -2935,15 +2979,15 @@
     "maqsad": "Son kattaligi, sanash",
     "daqiqa": 15,
     "materiallar": [
-      "1–10 raqamli taxta (chop etiladigan)",
-      "Zar yoki 1–2 strelka",
+      "1–10 raqamli taxta (qog'ozga chizing)",
+      "Tomonlarida faqat 1 va 2 bor zar (yoki «1» va «2» yozilgan ikki qog'oz)",
       "2 ta figura"
     ],
     "qadamlar": [
       "Navbat bilan zar tashlab, figurani oldinga suring",
       "Har qadamda katakdagi raqamni ovoz chiqarib ayting: «4, 5»",
       "Kim birinchi 10 ga yetsa — g'olib",
-      "Haftada 3–4 marta 15 daqiqadan; keyin 1–20 taxta"
+      "Bola xohlasa, 15 daqiqadan bir necha marta o'ynang; keyin 1–20 taxtaga o'ting"
     ],
     "manba": [
       "S89"
@@ -2994,7 +3038,7 @@
     "maqsad": "Ishchi xotira, diqqat",
     "daqiqa": 10,
     "materiallar": [
-      "Juft rasmli kartalar (chop etiladigan)"
+      "Juft rasmli kartalar (qog'ozga o'zingiz chizib oling)"
     ],
     "qadamlar": [
       "Kartalarni teskari yoying",
@@ -3004,7 +3048,8 @@
     "manba": [
       "S66"
     ],
-    "milliy": false
+    "milliy": false,
+    "osonroq": "3 yoshda kartalarni yuzini ochiq yoying: «Xuddi shunaqasini top»"
   },
   {
     "id": "a_uchdi",
@@ -3059,7 +3104,8 @@
       "S14"
     ],
     "milliy": false,
-    "xavfsizlik": "Tugma 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting"
+    "xavfsizlik": "Tugma 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting",
+    "osonroq": "3 yoshda faqat bitta qoida: rang bo'yicha. Yangi qoidada adashsa, bu odatiy: kulib, yana ko'rsating"
   },
   {
     "id": "a_topishmoq",
@@ -3160,10 +3206,11 @@
     ],
     "manba": [
       "S39",
-      "S106"
+      "S106",
+      "S43"
     ],
     "milliy": false,
-    "xavfsizlik": "Suv bilan faqat katta odam yonida"
+    "xavfsizlik": "Suv bilan faqat katta odam yonida. Tugashi bilan tog'orani bo'shating: kichik bola ozgina suvda ham cho'kishi mumkin"
   },
   {
     "id": "a_tangram",
@@ -3311,7 +3358,7 @@
     "maqsad": "Vaqt tushunchasi",
     "daqiqa": 10,
     "materiallar": [
-      "Rasmli kun tartibi (chop etiladigan)",
+      "Rasmli kun tartibi (qog'ozga o'zingiz chizib oling)",
       "Soat"
     ],
     "qadamlar": [
@@ -3390,7 +3437,7 @@
     "maqsad": "His-tuyg'u kuchini nomlash va boshqarish",
     "daqiqa": 10,
     "materiallar": [
-      "Termometr rasmi (chop etiladigan): yashil – sariq – qizil"
+      "Termometr rasmi: yashil – sariq – qizil (qog'ozga o'zingiz chizib oling)"
     ],
     "qadamlar": [
       "Har his-tuyg'uga rang: yashil — tinch, sariq — asabiy, qizil — juda jahldor",
@@ -3452,9 +3499,11 @@
     ],
     "manba": [
       "S01",
-      "S66"
+      "S66",
+      "S14"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. Yo'l va suv yaqin bo'lmasin"
   },
   {
     "id": "q_dim_dim",
@@ -3491,7 +3540,7 @@
       96
     ],
     "nomi": "Bo'lgan voqeani birga qayta aytish",
-    "maqsad": "Qo'rquv yoki og'ir voqeani hazm qilish",
+    "maqsad": "Kundalik kichik qo'rquv yoki xafagarchilikni tushunib olish",
     "daqiqa": 10,
     "materiallar": [
       "Hech narsa kerak emas"
@@ -3502,9 +3551,11 @@
       "Yaxshi yakun bilan tugating: «Keyin tizzang tuzaldi va yana o'ynading»"
     ],
     "manba": [
-      "S75"
+      "S75",
+      "S202"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Bola gapirgisi kelmasa, majburlamang. Og'ir voqeadan keyin (avariya, zo'ravonlik, yaqinining o'limi) yoki qo'rquv cho'zilsa, shifokor yoki psixologga murojaat qiling"
   },
   {
     "id": "q_qorquv_zina",
@@ -3524,14 +3575,16 @@
     "qadamlar": [
       "Qo'rquvni birga nomlang (masalan, it)",
       "Eng oson qadamdan eng qiyinigacha «zina» chizing: rasmini ko'rish → uzoqdan ko'rish → yaqinroq",
-      "Har kuni bitta qadam; uddalaganda maqtang",
+      "Shoshilmang: bir qadamni bola xotirjam bo'lguncha takrorlang; uringanini maqtang",
       "Majburlamang — bola tayyor bo'lsa keyingi qadam"
     ],
     "manba": [
       "S56",
-      "S01"
+      "S01",
+      "S202"
     ],
-    "milliy": false
+    "milliy": false,
+    "xavfsizlik": "Begona yoki bog'lanmagan itga yaqinlashtirmang. Qo'rquv cho'zilib, kundalik hayotga xalaqit bersa, bolalar psixologi yoki shifokorga murojaat qiling"
   },
   {
     "id": "q_yutuq_daftar",
@@ -3543,15 +3596,15 @@
       60,
       96
     ],
-    "nomi": "Harakat daftari",
+    "nomi": "Urinish daftari",
     "maqsad": "Mehnatni qadrlash, o'ziga ishonch",
     "daqiqa": 5,
     "materiallar": [
       "Daftar"
     ],
     "qadamlar": [
-      "Har kuni bolaning harakatini yozing: «Qiyin boshqotirmani oxirigacha yig'di»",
-      "Natijani emas, harakat va usulni yozing",
+      "Har kuni bola nimaga uringanini yozing: «Qiyin boshqotirmani oxirigacha yig'di»",
+      "Natijani emas, urinish va usulni yozing",
       "Hafta oxirida birga o'qing"
     ],
     "manba": [
@@ -3624,7 +3677,7 @@
     "maqsad": "Mas'uliyat, o'ziga ishonch",
     "daqiqa": 10,
     "materiallar": [
-      "Yumushlar jadvali (chop etiladigan)"
+      "Yumushlar jadvali (qog'ozga o'zingiz chizib oling)"
     ],
     "qadamlar": [
       "4–5 yosh: o'yinchoqni yig'ishtirish, paypoq juftlash, dasturxonga qoshiq qo'yish",
@@ -3708,7 +3761,7 @@
       "Hech narsa kerak emas"
     ],
     "qadamlar": [
-      "Biri ko'zini yumib 10 (yoki 20) gacha sanaydi, qolganlar bekinadi",
+      "Izlovchi ko'zini yumib 10 gacha sanaydi, qolganlar bekinadi. Bola sanashni hali bilmasa, katta odam birga sanaydi",
       "Izlovchi topgach, keyingi izlovchi bo'ladi",
       "Xavfsiz joylarni oldindan kelishib oling"
     ],
@@ -3744,7 +3797,7 @@
       "S110"
     ],
     "milliy": true,
-    "xavfsizlik": "O'tkir burchak va zinalar yo'q joyda"
+    "xavfsizlik": "O'tkir burchak, zina, pechka va issiq choy yo'q xonada, katta odam nazoratida. Ro'molni bo'yniga emas, ko'ziga yengil bog'lang. Bola xohlamasa, ko'zini yumib o'ynasin"
   },
   {
     "id": "j_qoshilish",
@@ -3786,17 +3839,19 @@
     "maqsad": "Odob, ijtimoiy rollar, nutq",
     "daqiqa": 15,
     "materiallar": [
-      "Choynak, piyola, qo'g'irchoqlar"
+      "O'yinchoq yoki plastik choynak va piyola, qo'g'irchoqlar"
     ],
     "qadamlar": [
       "Bola mezbon, qo'g'irchoqlar mehmon",
-      "Salomlashish, «marhamat», «rahmat», choy uzatish",
+      "Salomlashish, «marhamat», «rahmat», bo'sh piyolada «choy» uzatish",
       "Rollarni almashing"
     ],
     "manba": [
-      "S110"
+      "S110",
+      "S197"
     ],
-    "milliy": true
+    "milliy": true,
+    "xavfsizlik": "Choynak va piyola bo'sh bo'lsin. Issiq choy bolaning qo'li yetmaydigan joyda tursin"
   },
   {
     "id": "j_tejash",
@@ -3921,13 +3976,14 @@
       "Bolaning bo'yi va vazniga mos avtokreslo"
     ],
     "qadamlar": [
-      "Orqaga qaragan o'rindiq — ishlab chiqaruvchi ruxsat bergan maksimal bo'y yoki vaznga yetguncha",
+      "Orqaga qaragan o'rindiq — ishlab chiqaruvchi ruxsat bergan eng katta bo'y yoki vaznga yetguncha. Uni havo yostig'i (airbag) yoqilgan old o'rindiqqa hech qachon qo'ymang",
       "Keyin kamarli, oldinga qaragan o'rindiq — uning ham maksimal chegarasigacha",
       "So'ng buster — avtomobil kamari to'g'ri tushguncha (odatda bo'y ~145 sm, 8–12 yosh)",
       "13 yoshgacha faqat orqa o'rindiqda"
     ],
     "manba": [
-      "S42"
+      "S42",
+      "S194"
     ],
     "milliy": false
   },
@@ -3950,10 +4006,12 @@
       "Suvda yoki suv yonida kichik bola bo'lsa — suzishni biladigan katta odam qo'l uzatsa yetadigan masofada",
       "Bitta «suv qo'riqchisi» tayinlang — telefonsiz, chalg'imasdan; 15–20 daqiqada almashing",
       "Hovuz, ariq, kanal yonida doim nazorat; chelak va tog'oralardagi suvni darhol to'king",
-      "Ko'l va daryoda qutqaruv kamzuli"
+      "Ko'l va daryoda qutqaruv kamzuli",
+      "Hovlidagi hovuzni to'rt tomondan to'siq bilan o'rang, ariq va quduqqa yo'lni yoping; darvozani yopiq saqlang"
     ],
     "manba": [
-      "S43"
+      "S43",
+      "S196"
     ],
     "milliy": false
   },
@@ -4003,11 +4061,12 @@
     ],
     "qadamlar": [
       "Tana a'zolarini to'g'ri nomlari bilan o'rgating",
-      "Shaxsiy joylar qoidasi: ruxsatsiz hech kim ko'rmaydi va tegmaydi",
+      "Qoida: ichki kiyim yopadigan joylarni ruxsatsiz hech kim ko'rmaydi va tegmaydi. Cho'miltirish va siz yonida turgandagi shifokor ko'rigi bundan boshqa",
       "Noxush sirni har doim ishonchli kattaga aytish; «Senga ishonaman, seni urishmayman»"
     ],
     "manba": [
-      "S44"
+      "S44",
+      "S204"
     ],
     "milliy": false
   },
@@ -4048,14 +4107,14 @@
       60,
       96
     ],
-    "nomi": "Maktab uyqu tartibi",
+    "nomi": "Uyqu tartibi",
     "maqsad": "Diqqat, kayfiyat, o'sish",
     "daqiqa": 5,
     "materiallar": [
       "Hech narsa kerak emas"
     ],
     "qadamlar": [
-      "6 yoshdan kuniga 9–12 soat uyqu",
+      "5 yoshda kuniga 10–13 soat (kunduzgi uyqu bilan), 6 yoshdan 9–12 soat uyqu",
       "Dam olish kunlari ham bir xil vaqtda yotish va turish",
       "Yotoqxonada ekran yo'q; yotishdan 1 soat oldin ekransiz"
     ],
@@ -4108,12 +4167,13 @@
       "Hech narsa kerak emas"
     ],
     "qadamlar": [
-      "Har kuni kamida 1–2 soat ochiq havoda",
+      "Har kuni ochiq havoda o'ynang; issiq kunda ertalab yoki kechqurun, soyada",
       "Kitob va ekran bilan uzoq ishlaganda tanaffus",
       "Ko'rish tekshiruvini o'z vaqtida o'tkazing"
     ],
     "manba": [
-      "S47"
+      "S47",
+      "S126"
     ],
     "milliy": false
   },
@@ -4157,7 +4217,7 @@
     "maqsad": "Ekranni boshqarish",
     "daqiqa": 20,
     "materiallar": [
-      "Media reja varag'i (chop etiladigan)"
+      "Media reja varag'i (qog'ozga o'zingiz chizib oling)"
     ],
     "qadamlar": [
       "Ekransiz joylar: yotoqxona, dasturxon",
@@ -4216,7 +4276,7 @@
     ],
     "qadamlar": [
       "Chanqoqqa — suv, ovqatda — sut",
-      "Sharbat: 4–6 yoshda kuniga 120–180 ml dan ko'p emas, 7 yoshdan 240 ml dan ko'p emas; butun meva afzal",
+      "Sharbat: 3 yoshda kuniga 120 ml dan, 4–6 yoshda 120–180 ml dan, 7 yoshdan 240 ml dan ko'p emas; butun meva afzal",
       "Gazli va shirin ichimliklarni uyda saqlamang"
     ],
     "manba": [
@@ -4248,10 +4308,11 @@
     "manba": [
       "S120",
       "S04",
-      "S121"
+      "S121",
+      "S06"
     ],
     "milliy": false,
-    "xavfsizlik": "Faqat ikkalangiz ham to'liq uyg'oq bo'lganda. Uyqungiz kelsa — chaqaloqni chalqancha o'z beshigiga yotqizing",
+    "xavfsizlik": "Faqat ikkalangiz ham to'liq uyg'oq bo'lganda. Uyqungiz kelsa — chaqaloqni o'z o'rniga, qattiq, tekis joyga chalqancha yotqizing",
     "osonroq": "Tikroq suyanib yoting",
     "qiyinroq": "Yassiroq yoting, keyin polda qorin bilan yotqizing"
   },
@@ -4345,7 +4406,7 @@
       "S04"
     ],
     "milliy": false,
-    "xavfsizlik": "6 oygacha to'g'ridan-to'g'ri quyosh tegmasin. Issiq paytda tashqariga chiqmang: 32°C dan yuqori issiqlik indeksi xavfli",
+    "xavfsizlik": "6 oygacha to'g'ridan-to'g'ri quyosh tegmasin. Issiq paytda tashqariga chiqmang: issiqlik indeksi (harorat namlik bilan birga qanday sezilishi) 32°C va undan yuqori bo'lsa, xavfli",
     "osonroq": "Ko'proq chalqancha yotsin",
     "qiyinroq": "Ko'proq qorin bilan yotsin, bargga tegib ko'rsin"
   },
@@ -4422,15 +4483,16 @@
     "maqsad": "Harakatlanayotgan narsani ko'z bilan kuzatish",
     "daqiqa": 2,
     "materiallar": [
-      "Rangli, dastali piyola yoki o'z yuzingiz"
+      "Yengil, sinmaydigan rangli plastik krujka yoki o'z yuzingiz"
     ],
     "qadamlar": [
-      "Chaqaloq hushyor paytda piyolani ko'rsating",
+      "Chaqaloq hushyor paytda krujkani 20–30 sm masofada ko'rsating",
       "U qaraguncha kuting",
-      "Piyolani sekin u yondan bu yonga olib boring"
+      "Krujkani sekin u yondan bu yonga olib boring"
     ],
     "manba": [
-      "S12"
+      "S12",
+      "S25"
     ],
     "milliy": false,
     "xavfsizlik": "Chaqaloq ustida qarovsiz narsa osib qo'ymang. Yuzini burib olsa — to'xtating",
@@ -4524,7 +4586,7 @@
     "milliy": false,
     "xavfsizlik": "Paypoqda qo'ng'iroqcha, tugma va munchoq bo'lmasin",
     "osonroq": "Taglik almashtirayotganda nomlang",
-    "qiyinroq": "9 oydan: “Oyoqcha qani?” deb so'rang va kuting"
+    "qiyinroq": "Avval qo'lini, keyin oyog'ini nomlang; har gal kuting, o'sha tomonga qarasin"
   },
   {
     "id": "t_atrof",
@@ -4728,19 +4790,20 @@
     "daqiqa": 5,
     "materiallar": [
       "Bo'sh salfetka qutisi",
-      "Bir-biriga bog'langan 4–6 ta kalta paxta ro'molcha"
+      "4–6 ta alohida kalta paxta ro'molcha (bir-biriga bog'lanmagan)"
     ],
     "qadamlar": [
-      "Ro'molchalarni qutiga soling, bir uchini chiqarib qo'ying",
+      "Ro'molchalarni qutiga soling, bittasining uchini chiqarib qo'ying",
       "Bir marta sekin tortib ko'rsating",
       "Hammasini o'zi tortib chiqarsin. Keyin birga qaytarib soling"
     ],
     "manba": [
       "S12",
-      "S14"
+      "S14",
+      "S201"
     ],
     "milliy": false,
-    "xavfsizlik": "Faqat kalta matolar: lenta va ip ishlatmang. O'yindan keyin yig'ishtirib qo'ying",
+    "xavfsizlik": "Faqat kalta matolar: lenta va ip ishlatmang. Ro'molchalarni bir-biriga bog'lamang: uzun bo'lib qolsa, bo'yniga o'ralishi mumkin. Doim yonida bo'ling, o'yindan keyin yig'ishtirib qo'ying",
     "osonroq": "Keng teshikli quti va bitta katta mato",
     "qiyinroq": "Tor teshik; matoni qutiga o'zi qaytarib solsin"
   },
@@ -4838,10 +4901,11 @@
     "manba": [
       "S43",
       "S130",
-      "S14"
+      "S14",
+      "S191"
     ],
     "milliy": false,
-    "xavfsizlik": "Sayoz suvda ham qo'lingiz yetadigan joyda bo'ling. Suvni darhol to'king, polni arting. Suv munchoqlari (gidrogel) ishlatmang",
+    "xavfsizlik": "Sayoz suvda ham qo'lingiz yetadigan joyda bo'ling. Gubka katta va butun bo'lsin; tishlasa, olib qo'ying. Suvni darhol to'king, polni arting. Suv munchoqlari (gidrogel) ishlatmang",
     "osonroq": "Faqat qo'li bilan shapillatsin",
     "qiyinroq": "Piyoladan o'zi quyib ko'rsin"
   },
@@ -5178,7 +5242,7 @@
       "S14"
     ],
     "milliy": false,
-    "xavfsizlik": "Avval qumni tekshiring: shisha, axlat va mayda tosh bo'lmasin. Qum og'ziga va ko'ziga tushmasin. Keyin qo'lini yuving",
+    "xavfsizlik": "Avval qumni tekshiring: shisha, axlat, mayda tosh, it yoki mushuk najasi bo'lmasin. O'ynalmagan paytda ustini yopib qo'ying. Qum og'ziga va ko'ziga tushmasin. Keyin qo'lini sovunlab yuving",
     "osonroq": "Faqat qumni ushlab, shapillatsin",
     "qiyinroq": "20 oydan ikki piyolani “bir xil” to'ldirsin"
   },
@@ -5420,7 +5484,7 @@
     "milliy": false,
     "xavfsizlik": "Paypoqni yeching yoki sirpanmaydigan paypoq kiydiring. Atrof bo'sh bo'lsin",
     "osonroq": "Ikki chiziqli keng “yo'l” yasang",
-    "qiyinroq": "Tovon-barmoq qilib, orqaga yoki qo'lda piyola bilan yursin"
+    "qiyinroq": "Tovon-barmoq qilib, orqaga yoki qo'lida plastik idish bilan yursin"
   },
   {
     "id": "t_savat",
@@ -5450,8 +5514,8 @@
     ],
     "milliy": false,
     "xavfsizlik": "Deraza, televizor va odam yuziga qarab otilmaydi",
-    "osonroq": "1 metrdan katta savatga",
-    "qiyinroq": "2–3 metrdan kichik chelakka, faqat yuqoridan"
+    "osonroq": "Kattaroq savatni 1 metr nariga qo'ying",
+    "qiyinroq": "Kichik chelakni 2–3 metr nariga qo'ying, faqat yuqoridan otsin"
   },
   {
     "id": "a_qayerda",
@@ -5827,7 +5891,7 @@
     ],
     "qadamlar": [
       "Yerga bo'r bilan 8 ta katak chizing",
-      "Toshni 1-katakka tashlang. Uning ustidan bir oyoqda sakrab o'ting",
+      "Toshni 1-katakka tashlang. Uning ustidan sakrab o'ting: avval ikki oyoqlab, eplasa bir oyoqda",
       "Qaytishda toshni olib chiqing, keyin uni 2-katakka tashlang"
     ],
     "manba": [
@@ -5995,11 +6059,11 @@
     "daqiqa": 15,
     "materiallar": [
       "Futbol to'pi",
-      "Ozgina qum solingan 5 ta shisha"
+      "Ozgina qum solingan 5 ta plastik idish (shisha idish emas)"
     ],
     "qadamlar": [
-      "Shishalarni bir-biridan 1 metr oraliqda qatorlab qo'ying",
-      "Bola to'pni kichik tepishlar bilan shishalar orasidan ilon izi qilib olib o'tsin",
+      "Plastik idishlarni bir-biridan 1 metr oraliqda qatorlab qo'ying",
+      "Bola to'pni kichik tepishlar bilan idishlar orasidan ilon izi qilib olib o'tsin",
       "Oxirida ikki poyabzal orasidagi «darvoza»ga gol ursin"
     ],
     "manba": [
@@ -6080,7 +6144,7 @@
     "qadamlar": [
       "Devorga tayanib 5 marta qo'l bukish",
       "Ayiqdek yurish, keyin baqadek 5 marta sakrash",
-      "Tizzada taxtadek turib 10 gacha sanash. Hammasini yana bir marta"
+      "Kaft va tizzaga tayanib, belni taxtadek tekis tutib 10 gacha sanash. Hammasini yana bir marta"
     ],
     "manba": [
       "S41"

@@ -134,7 +134,7 @@
       "maqsad": "Ishchi xotira, diqqat",
       "daqiqa": 10,
       "materiallar": [
-        "Juft rasmli kartalar (chop etiladigan)"
+        "Juft rasmli kartalar (qog'ozga o'zingiz chizib oling)"
       ],
       "qadamlar": [
         "Kartalarni teskari yoying",
@@ -144,7 +144,8 @@
       "manba": [
         "S66"
       ],
-      "milliy": false
+      "milliy": false,
+      "osonroq": "3 yoshda kartalarni yuzini ochiq yoying: «Xuddi shunaqasini top»"
     },
     {
       "id": "a_qarama",
@@ -152,7 +153,7 @@
       "maqsad": "Tushunchalar, solishtirish",
       "daqiqa": 10,
       "materiallar": [
-        "Juft rasm kartalari (chop etiladi)"
+        "Juft rasm kartalari (qog'ozga o'zingiz chizib oling)"
       ],
       "qadamlar": [
         "Qarama-qarshi so'zlarni o'ynang: katta–kichik, issiq–sovuq",
@@ -182,7 +183,8 @@
         "S14"
       ],
       "milliy": false,
-      "xavfsizlik": "Tugma 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting"
+      "xavfsizlik": "Tugma 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting",
+      "osonroq": "3 yoshda faqat bitta qoida: rang bo'yicha. Yangi qoidada adashsa, bu odatiy: kulib, yana ko'rsating"
     },
     {
       "id": "a_keyin",
@@ -208,17 +210,19 @@
       "maqsad": "Odob, ijtimoiy rollar, nutq",
       "daqiqa": 15,
       "materiallar": [
-        "Choynak, piyola, qo'g'irchoqlar"
+        "O'yinchoq yoki plastik choynak va piyola, qo'g'irchoqlar"
       ],
       "qadamlar": [
         "Bola mezbon, qo'g'irchoqlar mehmon",
-        "Salomlashish, «marhamat», «rahmat», choy uzatish",
+        "Salomlashish, «marhamat», «rahmat», bo'sh piyolada «choy» uzatish",
         "Rollarni almashing"
       ],
       "manba": [
-        "S110"
+        "S110",
+        "S197"
       ],
-      "milliy": true
+      "milliy": true,
+      "xavfsizlik": "Choynak va piyola bo'sh bo'lsin. Issiq choy bolaning qo'li yetmaydigan joyda tursin"
     }
   ],
   "chop_etiladigan": [
@@ -253,7 +257,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 7 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 4 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -297,8 +301,8 @@
     {
       "id": "p_nutq",
       "nomi": "Nutq kechikishi",
-      "izoh": "Har yoshdagi nutq ko'nikmalari — kuzatuv varaqasida",
-      "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — shifokor bilan gaplashing va eshitish tekshiruvi so'rang; kutib turmang",
+      "izoh": "Shu yoshga kelib ko'p bolalar: 15 oyda «mama», «dada»dan tashqari 1–2 so'z aytishga urinadi; 18 oyda 3 va undan ko'p so'z; 2 yoshda ikki so'zni birga aytadi («Yana sut»); 2,5 yoshda 50 ga yaqin so'z biladi; 3 yoshda gapini boshqalar ko'pincha tushunadi; 4 yoshda 4 va undan ko'p so'zli gap tuzadi.",
+      "qachon_shifokorga": "Yoshidagi nutq ko'nikmasi yo'q bo'lsa — kutib turmang: shifokor bilan gaplashing va eshitish tekshiruvi so'rang",
       "manba": [
         "S01"
       ]
@@ -336,7 +340,7 @@
     {
       "id": "f_duduq",
       "afsona": "Duduqlanishni qo'rquv yoki noto'g'ri tarbiya keltirib chiqaradi",
-      "haqiqat": "Duduqlanish — neyrorivojlanish farqi; uni ota-onaning tarbiyasi, bitta qo'rqinchli voqea yoki taqlid keltirib chiqarmaydi. Asabiylik esa gapirishni qiyinlashtirishi mumkin.",
+      "haqiqat": "Duduqlanish — neyrorivojlanish farqi; uni ota-onaning tarbiyasi, bitta qo'rqinchli voqea yoki taqlid keltirib chiqarmaydi. Asabiylik esa gapirishni qiyinlashtirishi mumkin. Uzoq cho'zilsa yoki kuchaysa, logopedga ko'rsating: erta yordam yaxshi natija beradi",
       "manba": [
         "S50"
       ],
@@ -511,6 +515,11 @@
       "id": "S169",
       "nomi": "Harvard Center on the Developing Child: Brain Architecture",
       "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
+    },
+    {
+      "id": "S197",
+      "nomi": "AAP HealthyChildren: chaqaloq uchun suv xavfsizligi va kuyishning oldini olish",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"
     }
   ],
   "meta": {

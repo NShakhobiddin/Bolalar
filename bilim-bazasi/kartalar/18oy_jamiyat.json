@@ -69,10 +69,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 18 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 18 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -210,7 +211,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 7 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 2 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -277,7 +278,7 @@
     {
       "id": "f_urish",
       "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
-      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. Amerika pediatrlar akademiyasi (AAP): bolani urmaslik kerak.",
       "manba": [
         "S67",
         "S68"
@@ -328,7 +329,8 @@
       "dalil": "B",
       "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
       "manba": [
-        "S85"
+        "S85",
+        "S43"
       ]
     }
   ],
@@ -384,6 +386,16 @@
       "id": "S85",
       "nomi": "Montessori: Lillard va Else-Quest 2006; Lillard va hamk. 2017; Lillard va hamk. 2025 (milliy RCT)",
       "url": "https://doi.org/10.3389/fpsyg.2017.01783"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S43",
+      "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2021-052227"
     }
   ],
   "meta": {

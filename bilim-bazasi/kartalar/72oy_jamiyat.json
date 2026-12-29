@@ -200,7 +200,7 @@
         "S110"
       ],
       "milliy": true,
-      "xavfsizlik": "O'tkir burchak va zinalar yo'q joyda"
+      "xavfsizlik": "O'tkir burchak, zina, pechka va issiq choy yo'q xonada, katta odam nazoratida. Ro'molni bo'yniga emas, ko'ziga yengil bog'lang. Bola xohlamasa, ko'zini yumib o'ynasin"
     }
   ],
   "chop_etiladigan": [
@@ -328,7 +328,7 @@
     {
       "id": "f_urish",
       "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
-      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. Amerika pediatrlar akademiyasi (AAP): bolani urmaslik kerak.",
       "manba": [
         "S67",
         "S68"

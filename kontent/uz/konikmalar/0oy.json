@@ -19,7 +19,7 @@
       },
       {
         "manba_maydon": "0oy_tana.normal_holat[3]",
-        "matn": "Tayanch boʻlmasa, chaqaloqning boshi orqaga osilib tushadi."
+        "matn": "Chaqaloq boshini hali oʻzi tuta olmaydi: koʻtarganda boshini qoʻlingiz bilan tutib turing."
       },
       {
         "manba_maydon": "0oy_tana.normal_holat[4]",
@@ -50,12 +50,12 @@
       },
       {
         "manba_maydon": "0oy_aql.normal_holat[3]",
-        "matn": "Yangi tugʻilgan chaqaloqning eshitishi toʻliq rivojlangan."
+        "matn": "Chaqaloqning eshitishi tugʻilganda toʻliq rivojlangan boʻladi, lekin uni tekshirtirish ham kerak."
       },
       {
         "manba_maydon": "0oy_aql.normal_holat[4]",
-        "matn": "Chaqaloq baland tovushni taniydi va unga javob qaytaradi.",
-        "savol": "Baland tovushga javob qaytaradi"
+        "matn": "Chaqaloq baland tovushni sezadi: choʻchiydi, koʻzini pirpiratadi yoki buriladi.",
+        "savol": "Baland tovushdan choʻchiydi, pirpiraydi yoki buriladi"
       },
       {
         "manba_maydon": "0oy_aql.normal_holat[5]",
@@ -100,11 +100,11 @@
       },
       {
         "manba_maydon": "0oy_muhit.normal_holat[1]",
-        "matn": "Chaqaloqni har uyquda chalqancha, qattiq va tekis joyga, ota-ona xonasidagi alohida oʻringa yotqizing."
+        "matn": "Chaqaloqni har uyquda chalqancha, xonangizdagi alohida, qattiq va tekis oʻringa, koʻrpa-yostiqsiz yotqizing."
       },
       {
         "manba_maydon": "0oy_muhit.normal_holat[2]",
-        "matn": "Chaqaloqni talabiga koʻra ovqatlantiring: sutkasiga taxminan 8–12 marta."
+        "matn": "Chaqaloqni talabiga koʻra, sutkasiga taxminan 8–12 marta ovqatlantiring; kerak boʻlsa, uygʻoting."
       },
       {
         "manba_maydon": "0oy_muhit.normal_holat[3]",

@@ -29,10 +29,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 9 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 9 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -92,7 +93,8 @@
       "manba": [
         "S01"
       ],
-      "milliy": false
+      "milliy": false,
+      "osonroq": "6–8 oyda: o'yinchoqni uzating, ushlasa quvoning; qaytarib berishini hali kutmang"
     },
     {
       "id": "j_kuku",
@@ -105,12 +107,14 @@
       "qadamlar": [
         "Yuzingizni qo'l yoki ro'mol bilan yoping",
         "“Ku-ku!” deb oching",
-        "Bola kulsa — takrorlang; keyin uning yuzini yoping"
+        "Bola kulsa — takrorlang. Ro'molni faqat o'z yuzingizga tuting"
       ],
       "manba": [
         "S01"
       ],
-      "milliy": true
+      "milliy": true,
+      "xavfsizlik": "Ro'molni bolaning yuziga yopmang",
+      "qiyinroq": "9 oydan: ro'molni o'z boshingizga yoping, bola uni tortib olsin"
     },
     {
       "id": "a_chapak",
@@ -133,7 +137,7 @@
     },
     {
       "id": "a_owl",
-      "nomi": "Kut va tingla (OWL)",
+      "nomi": "Kuzating, kuting, tinglang",
       "maqsad": "Bolaga gapirish fursatini berish",
       "daqiqa": 5,
       "materiallar": [
@@ -172,7 +176,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 2 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 12 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -194,16 +198,6 @@
     }
   },
   "muammolar": [
-    {
-      "id": "p_autizm",
-      "nomi": "Autizm belgilarini kuzatish",
-      "izoh": "9 oyda ismiga qaraydi; 15 oyda so'rash uchun, 18 oyda qiziq narsani ko'rsatish uchun barmog'ini ishlatadi",
-      "qachon_shifokorga": "Bu ko'nikmalar yo'q bo'lsa yoki xavotiringiz bo'lsa — skrining so'rang (18 va 24 oyda rejali)",
-      "manba": [
-        "S01",
-        "S09"
-      ]
-    },
     {
       "id": "p_ism",
       "nomi": "Ismiga qaramaydi",
@@ -343,6 +337,11 @@
       "id": "S185",
       "nomi": "AAP HealthyChildren.org: bolalarda eshitish pasayishi (2026)",
       "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Hearing-Loss.aspx"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
     }
   ],
   "meta": {

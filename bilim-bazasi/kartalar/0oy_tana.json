@@ -38,7 +38,7 @@
       ]
     },
     {
-      "matn": "Tayanch bo'lmasa, boshi orqaga osilib tushadi",
+      "matn": "Boshini hali o'zi tuta olmaydi: tayanch bo'lmasa, boshi orqaga osilib tushadi",
       "asl_matn": "Head flops backward if unsupported",
       "soha": "Harakat",
       "manba": [
@@ -54,11 +54,12 @@
       ]
     },
     {
-      "matn": "Reflekslari kuchli (“Reflekslar” varag'iga qarang)",
+      "matn": "Tug'ma reflekslari kuchli: masalan, kaftiga barmoq tekkizsangiz, mahkam ushlaydi",
       "asl_matn": "Strong reflex movements",
       "soha": "Refleks",
       "manba": [
-        "S25"
+        "S25",
+        "S24"
       ]
     },
     {
@@ -116,7 +117,7 @@
       "qadamlar": [
         "Ochlik belgilarini ko'rganda kutmasdan ovqatlantiring",
         "Sutkasiga taxminan 8–12 marta bo'lishi odatiy",
-        "4–5-kundan boshlab ho'l tagliqlarni sanang: sutkasiga 6 va undan ko'p bo'lishi kerak"
+        "4–5-kundan boshlab ho'l tagliklarni sanang: sutkasiga 6 va undan ko'p bo'lishi kerak"
       ],
       "manba": [
         "S27",
@@ -155,11 +156,12 @@
       "qadamlar": [
         "Kaftiga barmog'ingizni tekkizing — mahkam ushlaydi",
         "Oyog'i tagini sekin silang — barmoqlari bukiladi",
-        "Reflekslar qachon yo'qolishini “Reflekslar” jadvaliga qarab kuzatib boring"
+        "Kaft bilan ushlash odatda 5–6 oyda, oyoq barmoqlarining bukilishi 9–12 oyda yo'qoladi; har bolada biroz farq qiladi"
       ],
       "manba": [
         "S14",
-        "S24"
+        "S24",
+        "S189"
       ],
       "milliy": false
     }
@@ -182,9 +184,9 @@
     },
     {
       "id": "0oy_tana_p3",
-      "nomi": "Ovqatlantirish va tagliq kundaligi",
+      "nomi": "Ovqatlantirish va taglik kundaligi",
       "turi": "kundalik",
-      "tavsif": "Har ovqatlantirish va ho'l tagliqni yozib borish — shifokor uchun",
+      "tavsif": "Har ovqatlantirish va ho'l taglikni yozib borish — shifokor uchun",
       "manba": [
         "S27",
         "S33"
@@ -194,7 +196,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi belgilar kuzatilmoqda",
-      "harakat": "Mashg'ulotlarni davom ettiring, 2 oylik ro'yxatni oldindan ko'rib qo'ying",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S25"
       ]
@@ -219,11 +221,12 @@
     {
       "id": "p_sariq",
       "nomi": "Sariqlik",
-      "izoh": "Ko'p chaqaloqlarda yengil sarg'ayish bo'ladi va zararsiz o'tadi",
-      "qachon_shifokorga": "Sarg'ayish kuchaysa, qorin yoki qo'l-oyoqqa tarqalsa, ko'z oqi sarg'aysa yoki chaqaloq uyquchan bo'lib yaxshi emmasa — shifokorga",
+      "izoh": "Ko'p chaqaloqlarda yengil sarg'ayish bo'ladi va zararsiz o'tadi. Dastlabki kunlarda kuniga kamida 8–12 marta emizish yordam beradi. Quyoshga tutish — davolashning xavfsiz usuli emas.",
+      "qachon_shifokorga": "Sarg'ayish kuchaysa; qorin yoki qo'l-oyoqqa tarqalsa; ko'z oqi sarg'aysa; chaqaloqni uyg'otish qiyin bo'lsa, injiq bo'lsa yoki yaxshi emmasa; sun'iy ovqatda 2 haftadan, ona sutida 4 haftadan uzoq davom etsa — shifokorga",
       "manba": [
         "S29"
-      ]
+      ],
+      "darhol": "Sarg'ayish tug'ilgandan keyingi birinchi 24 soatda paydo bo'lsa: bilirubin darhol o'lchanishi kerak"
     },
     {
       "id": "p_vazn",
@@ -396,6 +399,11 @@
       "id": "S122",
       "nomi": "Bennett va hamk., Cochrane 2013: 6 oygacha chaqaloq massaji",
       "url": "https://doi.org/10.1002/14651858.CD005038.pub3"
+    },
+    {
+      "id": "S189",
+      "nomi": "AAP HealthyChildren: chaqaloq reflekslari jadvali",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Newborn-Reflexes.aspx"
     }
   ],
   "meta": {

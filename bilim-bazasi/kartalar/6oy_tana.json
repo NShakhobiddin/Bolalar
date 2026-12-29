@@ -36,11 +36,12 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 6 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi. Mustaqil o'tirish 3,8–9,2 oy oralig'ida me'yor (WHO).",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 6 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi. Mustaqil o'tirish 3,8–9,2 oy oralig'ida me'yor (WHO).",
     "manba": [
       "S01",
       "S02",
-      "S03"
+      "S03",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -87,14 +88,16 @@
         "Yoqtirgan o'yinchog'i"
       ],
       "qadamlar": [
-        "O'yinchoqni qo'li yetmaydigan joyga, yon tomonga qo'ying",
+        "Bolani poldagi gilamchaga yotqizing. O'yinchoqni yon tomonga, qo'li sal yetmaydigan joyga qo'ying",
         "Unga qarab ag'darilishga harakat qilsin, yordam bermay biroz kuting",
-        "Yetib olsa — quvonib maqtang"
+        "Biroz uringach, yetmasa ham o'yinchoqni bering va harakatini ayting: “Cho'zilding, burilding!”"
       ],
       "manba": [
-        "S01"
+        "S01",
+        "S14"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Faqat polda, karavot yoki divanda emas: ag'darilib yiqilishi mumkin"
     },
     {
       "id": "t_pol",
@@ -132,9 +135,11 @@
       "manba": [
         "S07",
         "S01",
-        "S14"
+        "S14",
+        "S195"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "12 oygacha asal bermang: botulizm degan og'ir zaharlanishga olib kelishi mumkin"
     },
     {
       "id": "t_ushla",
@@ -146,14 +151,16 @@
         "Ushlash oson yengil o'yinchoq"
       ],
       "qadamlar": [
-        "Adyol ustida chalqancha yotqizing",
+        "Poldagi adyol ustida chalqancha yotqizing",
         "O'yinchoqni qo'li yetadigan joyda tutib turing — cho'zilib ushlasin",
         "Oyog'i tegadigan joyga yumshoq narsa qo'ying — tepib o'ynasin"
       ],
       "manba": [
-        "S01"
+        "S01",
+        "S14"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Faqat polda, karavot yoki divanda emas: ag'darilib yiqilishi mumkin. Yonida bo'ling. O'yinchoq og'ziga sig'maydigan darajada katta bo'lsin"
     }
   ],
   "chop_etiladigan": [
@@ -176,7 +183,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 3 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 9 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -201,30 +208,33 @@
     {
       "id": "p_emakla",
       "nomi": "Emaklamaydi",
-      "izoh": "Ayrim sog'lom bolalar umuman emaklamaydi — bu me'yor",
-      "qachon_shifokorga": "9 oyda tayanchsiz o'tirmasa yoki boshqa harakat ko'nikmalari ham yo'q bo'lsa — shifokor bilan gaplashing",
+      "izoh": "Ayrim sog'lom bolalar to'rt oyoqlab emaklamaydi: o'tirib yoki qornida siljiydi. Muhimi, ikkala qo'l-oyog'ini teng ishlatsin",
+      "qachon_shifokorga": "Umuman siljimasa, tanasining bir tomonini kam ishlatsa, 9 oyda tayanchsiz o'tirmasa yoki boshqa harakat ko'nikmalari ham yo'q bo'lsa — shifokor bilan gaplashing",
       "manba": [
         "S03",
-        "S01"
+        "S01",
+        "S205"
       ]
     },
     {
       "id": "p_tish",
       "nomi": "Tish chiqishi",
-      "izoh": "Yengil injiqlik, ko'p so'lak, qattiq narsani tishlash istagi, milk shishishi",
-      "qachon_shifokorga": "38,3°C dan yuqori isitma — bu tish emas, boshqa sabab; shifokorga",
+      "izoh": "Yengil injiqlik, ko'p so'lak, qattiq narsani tishlash istagi, milk shishishi. Milkni barmoq bilan sekin silash yoki qattiq rezina tishlagich berish mumkin (muzlatilgani zarar qilishi mumkin). Og'riqsizlantiruvchi gel va kahrabo marjon xavfli.",
+      "qachon_shifokorga": "38,3°C dan yuqori isitma — bu tish emas, boshqa sabab: shifokorga ko'rsating",
       "manba": [
-        "S14"
+        "S14",
+        "S188"
       ]
     },
     {
       "id": "p_refleks",
       "nomi": "Saqlanib qolgan reflekslar",
-      "izoh": "Har bir refleks ma'lum yoshda yo'qoladi (“Reflekslar” jadvali)",
-      "qachon_shifokorga": "Refleks odatdagi yoshdan keyin ham saqlanib qolsa — shifokorga ko'rsating",
+      "izoh": "Har bir refleks ma'lum yoshda yo'qoladi: cho'chiganda qo'llarini yoyishi (Moro) taxminan 2 oydan keyin, og'zi bilan qidirishi 4 oyda, kafti bilan ushlab olishi 5–6 oyda. Muddat har bolada biroz farq qiladi.",
+      "qachon_shifokorga": "Refleks odatdagi yoshdan keyin ham saqlanib qolsa yoki tananing bir tomonida boshqacha bo'lsa — shifokorga ko'rsating",
       "manba": [
         "S24",
-        "S14"
+        "S14",
+        "S189"
       ]
     },
     {
@@ -241,16 +251,17 @@
     {
       "id": "f_emakla",
       "afsona": "Emaklamagan bola keyin orqada qoladi",
-      "haqiqat": "WHO tadqiqotida sog'lom bolalarning 4,3% i umuman emaklamagan — bu ham me'yor",
+      "haqiqat": "WHO tadqiqotida sog'lom bolalarning 4,3% i to'rt oyoqlab emaklamagan. Ular o'tirib yoki qornida siljishi mumkin. Umuman siljimasa yoki tanasining bir tomonini kam ishlatsa, shifokorga ko'rsating",
       "manba": [
-        "S03"
+        "S03",
+        "S205"
       ],
       "dalil": "A"
     },
     {
       "id": "f_tishisitma",
       "afsona": "Tish chiqqanda yuqori isitma bo'ladi",
-      "haqiqat": "Tish chiqishi 38,3°C dan yuqori isitma bermaydi — yuqori isitma boshqa sababdan",
+      "haqiqat": "Tish chiqishi 38,3°C dan yuqori isitma bermaydi: yuqori isitma boshqa sababdan, shifokorga murojaat qiling",
       "manba": [
         "S14"
       ],
@@ -259,9 +270,10 @@
     {
       "id": "f_kahrabo",
       "afsona": "Kahrabo marjon tish og'rig'iga yordam beradi",
-      "haqiqat": "Foydasi isbotlanmagan va bo'g'ilish xavfi bor",
+      "haqiqat": "Marjon taqmang: foydasi isbotlanmagan. Xavf ikkita: marjon bo'ynini siqib qo'yishi yoki uzilib, munchog'i nafas yo'liga tiqilib qolishi mumkin",
       "manba": [
-        "S14"
+        "S14",
+        "S207"
       ],
       "dalil": "A"
     }
@@ -370,6 +382,36 @@
       "id": "S84",
       "nomi": "BLISS: Fangupo va hamk., Pediatrics 2016; Taylor va hamk., JAMA Pediatr 2017",
       "url": "https://doi.org/10.1542/peds.2016-0772"
+    },
+    {
+      "id": "S188",
+      "nomi": "AAP HealthyChildren: tish chiqishi (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-4-to-7-Months.aspx"
+    },
+    {
+      "id": "S189",
+      "nomi": "AAP HealthyChildren: chaqaloq reflekslari jadvali",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Newborn-Reflexes.aspx"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S195",
+      "nomi": "AAP HealthyChildren: botulizm",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/infections/Pages/Botulism.aspx"
+    },
+    {
+      "id": "S205",
+      "nomi": "AAP HealthyChildren: 8–12 oylik bola harakati",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-8-to-12-Months.aspx"
+    },
+    {
+      "id": "S207",
+      "nomi": "AAP HealthyChildren: kahrabo marjon xavfi",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Amber-Teething-Necklaces.aspx"
     }
   ],
   "meta": {

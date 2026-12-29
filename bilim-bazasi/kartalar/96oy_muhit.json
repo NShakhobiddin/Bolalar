@@ -123,14 +123,14 @@
     },
     {
       "id": "m_maktab_uyqu",
-      "nomi": "Maktab uyqu tartibi",
+      "nomi": "Uyqu tartibi",
       "maqsad": "Diqqat, kayfiyat, o'sish",
       "daqiqa": 5,
       "materiallar": [
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "6 yoshdan kuniga 9–12 soat uyqu",
+        "5 yoshda kuniga 10–13 soat (kunduzgi uyqu bilan), 6 yoshdan 9–12 soat uyqu",
         "Dam olish kunlari ham bir xil vaqtda yotish va turish",
         "Yotoqxonada ekran yo'q; yotishdan 1 soat oldin ekransiz"
       ],
@@ -150,7 +150,7 @@
       ],
       "qadamlar": [
         "Chanqoqqa — suv, ovqatda — sut",
-        "Sharbat: 4–6 yoshda kuniga 120–180 ml dan ko'p emas, 7 yoshdan 240 ml dan ko'p emas; butun meva afzal",
+        "Sharbat: 3 yoshda kuniga 120 ml dan, 4–6 yoshda 120–180 ml dan, 7 yoshdan 240 ml dan ko'p emas; butun meva afzal",
         "Gazli va shirin ichimliklarni uyda saqlamang"
       ],
       "manba": [
@@ -167,12 +167,13 @@
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "Har kuni kamida 1–2 soat ochiq havoda",
+        "Har kuni ochiq havoda o'ynang; issiq kunda ertalab yoki kechqurun, soyada",
         "Kitob va ekran bilan uzoq ishlaganda tanaffus",
         "Ko'rish tekshiruvini o'z vaqtida o'tkazing"
       ],
       "manba": [
-        "S47"
+        "S47",
+        "S126"
       ],
       "milliy": false
     },
@@ -271,7 +272,7 @@
       ]
     },
     "qizil": {
-      "shart": "Isitma 40°C dan qayta-qayta oshsa yoki 3 kundan (72 soat) uzoq davom etsa; isitma tushgach ham bola juda kasal ko'rinsa; bo'yin qotishi, kuchli bosh og'rig'i, nafas qiynalishi, tushunarsiz toshma yoki tutqanoq; bo'g'ilish yoki zaharlanish belgilari",
+      "shart": "Isitma 40°C dan qayta-qayta oshsa yoki 3 kundan (72 soat) uzoq davom etsa; isitma tushgach ham bola juda kasal ko'rinsa; bo'yin qotishi, kuchli bosh og'rig'i, nafas qiynalishi, tushunarsiz toshma, odatdagidan uyquchanlik, qayta-qayta qusish yoki ich ketishi yoki tutqanoq; bo'g'ilish yoki zaharlanish belgilari",
       "harakat": "Darhol shifokorga; tutqanoq, nafas qiynalishi yoki bo'g'ilishda — tez yordam (103 yoki 112)",
       "manba": [
         "S119",
@@ -324,9 +325,10 @@
     {
       "id": "f_ekrantinch",
       "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
-      "haqiqat": "Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
+      "haqiqat": "Yig'lasa, bag'ringizga bosing, tebrating, mayin gapiring yoki kuylang. Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
       "manba": [
-        "S166"
+        "S166",
+        "S01"
       ],
       "dalil": "A"
     },
@@ -520,6 +522,16 @@
       "id": "S166",
       "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
       "url": "https://doi.org/10.1542/peds.2025-075320"
+    },
+    {
+      "id": "S126",
+      "nomi": "AAP HealthyChildren: Protecting Children from Extreme Heat",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Protecting-Children-from-Extreme-Heat-Information-for-Parents.aspx"
+    },
+    {
+      "id": "S01",
+      "nomi": "CDC “Learn the Signs. Act Early.” ko'nikma ro'yxatlari (2022)",
+      "url": "https://www.cdc.gov/act-early/milestones"
     }
   ],
   "meta": {

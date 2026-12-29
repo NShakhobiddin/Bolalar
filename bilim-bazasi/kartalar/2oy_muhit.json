@@ -22,7 +22,7 @@
       ]
     },
     {
-      "matn": "Xavfsiz uyqu: chalqancha, tekis joy, yumshoq narsalarsiz",
+      "matn": "Xavfsiz uyqu: chalqancha; alohida, qattiq va tekis o'rinda; ko'rpa, yostiq va o'yinchoqsiz",
       "asl_matn": null,
       "soha": "Tavsiya",
       "manba": [
@@ -83,11 +83,13 @@
       "qadamlar": [
         "Belanchak, aravacha, avtokreslo yoki ko'targichda bir martada 1 soatdan ko'p qoldirmang",
         "Uyg'oq vaqtining ko'pi polda o'tsin",
-        "Bu orada bola bilan gaplashing yoki kitob o'qing"
+        "Bu orada bola bilan gaplashing yoki kitob o'qing",
+        "Ularda uxlab qolsa, imkon bo'lishi bilan qattiq, tekis joyga chalqancha yotqizing"
       ],
       "manba": [
         "S01",
-        "S04"
+        "S04",
+        "S06"
       ],
       "milliy": false
     },
@@ -166,6 +168,33 @@
         "S01"
       ],
       "milliy": false
+    },
+    {
+      "id": "m_avtokreslo",
+      "qitalar": [
+        "muhit"
+      ],
+      "yosh": [
+        0,
+        96
+      ],
+      "nomi": "Avtokreslo qoidasi",
+      "maqsad": "Yo'l halokatida bolani himoya qilish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Bolaning bo'yi va vazniga mos avtokreslo"
+      ],
+      "qadamlar": [
+        "Orqaga qaragan o'rindiq — ishlab chiqaruvchi ruxsat bergan eng katta bo'y yoki vaznga yetguncha. Uni havo yostig'i (airbag) yoqilgan old o'rindiqqa hech qachon qo'ymang",
+        "Keyin kamarli, oldinga qaragan o'rindiq — uning ham maksimal chegarasigacha",
+        "So'ng buster — avtomobil kamari to'g'ri tushguncha (odatda bo'y ~145 sm, 8–12 yosh)",
+        "13 yoshgacha faqat orqa o'rindiqda"
+      ],
+      "manba": [
+        "S42",
+        "S194"
+      ],
+      "milliy": false
     }
   ],
   "chop_etiladigan": [
@@ -195,8 +224,8 @@
       ]
     },
     "qizil": {
-      "shart": "3 oygacha 38°C va undan yuqori isitma, kuchayib borayotgan sariqlik yoki nafas olish qiyinlashishi",
-      "harakat": "Darhol shifokorga yoki tez yordam (103)",
+      "shart": "Isitma (3 oygacha 38°C va undan yuqori, 3–6 oyda 38,3°C va undan yuqori), kuchayib borayotgan sariqlik yoki nafas olish qiyinlashishi",
+      "harakat": "Darhol shifokorga; tutqanoq, nafas qiynalishi yoki bo'g'ilishda — tez yordam (103 yoki 112)",
       "manba": [
         "S28",
         "S29"
@@ -208,7 +237,7 @@
       "id": "p_isitma3",
       "nomi": "3 oygacha isitma",
       "izoh": "Bu yoshda isitma jiddiy infeksiya belgisi bo'lishi mumkin",
-      "qachon_shifokorga": "38°C va undan yuqori — kutmasdan shifokorga",
+      "qachon_shifokorga": "To'g'ri ichakda o'lchanganda 38°C va undan yuqori bo'lsa — boshqa belgi bo'lmasa ham kutmasdan shifokorga; qo'ltiqda o'lchaganda chegara pastroq bo'lishi mumkin, shubha bo'lsa ham shifokorga",
       "manba": [
         "S28"
       ]
@@ -216,11 +245,13 @@
     {
       "id": "p_ona",
       "nomi": "Onaning kayfiyati tushishi",
-      "izoh": "Ko'pchilik onalarda dastlabki haftalarda yengil kayfiyat tushishi bo'ladi va 2 hafta ichida o'tadi",
+      "izoh": "Ko'pchilik onalarda dastlabki haftalarda yengil kayfiyat tushishi bo'ladi va 2 hafta ichida o'tadi. Taxminan 8 onadan 1 tasida jiddiyroq holat — tug'ruqdan keyingi depressiya rivojlanadi: u o'z-o'zidan kam o'tadi, lekin davolanadi.",
       "qachon_shifokorga": "2 haftadan oshsa, kuchaysa yoki bolaga g'amxo'rlik qilishga xalaqit bersa — shifokorga murojaat qiling",
       "manba": [
-        "S30"
-      ]
+        "S30",
+        "S186"
+      ],
+      "darhol": "O'zingizga yoki chaqalog'ingizga zarar yetkazish fikri kelsa: 103 yoki 112 ga qo'ng'iroq qiling. Bu fikrlar hozirning o'zida mutaxassis yordami kerakligini bildiradi"
     },
     {
       "id": "p_ekran",
@@ -376,6 +407,21 @@
       "id": "S166",
       "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
       "url": "https://doi.org/10.1542/peds.2025-075320"
+    },
+    {
+      "id": "S186",
+      "nomi": "AAP HealthyChildren: tug'ruqdan keyingi tushkunlik (2022)",
+      "url": "https://www.healthychildren.org/English/ages-stages/prenatal/delivery-beyond/Pages/Understanding-Motherhood-and-Mood-Baby-Blues-and-Beyond.aspx"
+    },
+    {
+      "id": "S42",
+      "nomi": "AAP: Child Passenger Safety (2018)",
+      "url": "https://doi.org/10.1542/peds.2018-2460"
+    },
+    {
+      "id": "S194",
+      "nomi": "AAP HealthyChildren: avtokreslo bo'yicha ma'lumot",
+      "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seats-Information-for-Families.aspx"
     }
   ],
   "meta": {

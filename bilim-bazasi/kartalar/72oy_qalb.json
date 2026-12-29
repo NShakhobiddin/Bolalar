@@ -110,15 +110,15 @@
     },
     {
       "id": "q_yutuq_daftar",
-      "nomi": "Harakat daftari",
+      "nomi": "Urinish daftari",
       "maqsad": "Mehnatni qadrlash, o'ziga ishonch",
       "daqiqa": 5,
       "materiallar": [
         "Daftar"
       ],
       "qadamlar": [
-        "Har kuni bolaning harakatini yozing: «Qiyin boshqotirmani oxirigacha yig'di»",
-        "Natijani emas, harakat va usulni yozing",
+        "Har kuni bola nimaga uringanini yozing: «Qiyin boshqotirmani oxirigacha yig'di»",
+        "Natijani emas, urinish va usulni yozing",
         "Hafta oxirida birga o'qing"
       ],
       "manba": [
@@ -161,9 +161,11 @@
       ],
       "manba": [
         "S01",
-        "S66"
+        "S66",
+        "S14"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. Yo'l va suv yaqin bo'lmasin"
     },
     {
       "id": "q_qorquv_zina",
@@ -176,14 +178,16 @@
       "qadamlar": [
         "Qo'rquvni birga nomlang (masalan, it)",
         "Eng oson qadamdan eng qiyinigacha «zina» chizing: rasmini ko'rish → uzoqdan ko'rish → yaqinroq",
-        "Har kuni bitta qadam; uddalaganda maqtang",
+        "Shoshilmang: bir qadamni bola xotirjam bo'lguncha takrorlang; uringanini maqtang",
         "Majburlamang — bola tayyor bo'lsa keyingi qadam"
       ],
       "manba": [
         "S56",
-        "S01"
+        "S01",
+        "S202"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Begona yoki bog'lanmagan itga yaqinlashtirmang. Qo'rquv cho'zilib, kundalik hayotga xalaqit bersa, bolalar psixologi yoki shifokorga murojaat qiling"
     }
   ],
   "chop_etiladigan": [
@@ -306,7 +310,7 @@
     {
       "id": "f_tik",
       "afsona": "Tikka tanbeh bersangiz, to'xtaydi",
-      "haqiqat": "Tiklar ixtiyorsiz; ularga e'tibor qaratish va tanbeh ko'pincha kuchaytiradi. Ko'pchilik vaqtinchalik tiklar o'zi o'tadi.",
+      "haqiqat": "Tik bolaning ixtiyorida emas, stress uni kuchaytirishi mumkin. Ko'p bolada vaqt o'tib yengillashadi, lekin har doim ham butunlay yo'qolmaydi",
       "manba": [
         "S57"
       ],
@@ -360,7 +364,7 @@
     },
     {
       "id": "mt_kazdin",
-      "nomi": "ABC va «ijobiy qarama-qarshi»",
+      "nomi": "Yaxshi xulqni o'rgatish va maqtash",
       "muallif": "Alan Kazdin (Yel universiteti)",
       "goya": "Yomon xulqni to'xtatish uchun uning o'rnini bosadigan yaxshi xulqni o'rgatish va mashq qildirish.",
       "dalil": "A",
@@ -502,6 +506,16 @@
       "id": "S116",
       "nomi": "Dadds va Tully, Am Psychol 2019: time-out qayta tahlili",
       "url": "https://doi.org/10.1037/amp0000449"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S202",
+      "nomi": "AAP HealthyChildren: bolalar qo'rquvi va xavotiri",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Understanding-Childhood-Fears-and-Anxieties.aspx"
     }
   ],
   "meta": {

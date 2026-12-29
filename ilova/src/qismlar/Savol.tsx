@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { savolPaketiniYukla, yoshNomi, type SavolPaketi, type Soha, type Tashvish } from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
-import { qidir, yoshdaKorinishi, yoshgaMos, yoshiOldin } from '../qidiruv'
+import { boshqaYosh, qidir, satrlar, yoshdaKorinishi, yoshgaMos, yoshiOldin } from '../qidiruv'
 import { savolBelgisi } from '../rasmlar'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
@@ -23,7 +23,7 @@ const KOP_SORALADI = 6
  */
 export function Savol() {
   const { til, t } = useTil()
-  const { nuqta } = useIlova()
+  const { nuqta, kun } = useIlova()
   const { qiymat: paket, xato, qayta } = useYuklash(() => savolPaketiniYukla(til), `savol/${til}`)
   const [sorov, setSorov] = useState('')
   const [tanlangan, setTanlangan] = useState<string | null>(null)
@@ -41,7 +41,7 @@ export function Savol() {
   const royxat = qidirilmoqda && !topilmadi ? topilgan : hammasi ? paket.yozuvlar : mos.slice(0, KOP_SORALADI)
   const metodlar = qidirilmoqda ? topilganMetod : hammasi ? paket.metodlar : []
   const tanlanganTashvish = tanlangan ? paket.yozuvlar.find((x) => x.id === tanlangan) : undefined
-  const javob = tanlanganTashvish ? yoshdaKorinishi(tanlanganTashvish, nuqta) : null
+  const javob = tanlanganTashvish ? yoshdaKorinishi(tanlanganTashvish, nuqta, kun) : null
   const metod = paket.metodlar.find((x) => x.id === tanlangan)
   const tanla = (id: string) => {
     telegram.titra('tanlov')
@@ -99,7 +99,7 @@ export function Savol() {
           <ul className="tashvishlar">
             {royxat.map((x) => (
               <Tanlov key={x.id} yozuv={x} tanla={tanla} belgi={<TashvishBelgisi kalit={x.belgi} />}>
-                <HolatYozuvi tashvish={yoshdaKorinishi(x, nuqta)} />
+                <HolatYozuvi tashvish={yoshdaKorinishi(x, nuqta, kun)} boshqa={boshqaYosh(x, nuqta)} />
               </Tanlov>
             ))}
           </ul>
@@ -123,7 +123,7 @@ export function Savol() {
 
       {paket.holat === 'qoralama' && <p className="eslatma-yozuv">{t('qoralama.izoh')}.</p>}
 
-      {javob && <Javob tashvish={javob} paket={paket} yosh={yoshNomi(nuqta, til)} yopish={() => setTanlangan(null)} />}
+      {javob && <Javob tashvish={javob} paket={paket} yosh={yoshNomi(nuqta, til)} boshqa={boshqaYosh(tanlanganTashvish!, nuqta)} yopish={() => setTanlangan(null)} />}
       {metod && <MetodJavobi metod={metod} paket={paket} yopish={() => setTanlangan(null)} />}
     </main>
   )
@@ -154,8 +154,9 @@ function Tanlov({
   )
 }
 
-function HolatYozuvi({ tashvish: x }: { tashvish: Tashvish }) {
+function HolatYozuvi({ tashvish: x, boshqa }: { tashvish: Tashvish; boshqa: boolean }) {
   const { t } = useTil()
+  if (boshqa) return <span className="holat-yozuv">{t('savol.boshqa_yosh')}</span>
   return (
     <span className="holat-yozuv">
       <Shakl rang={x.rang} size={14} />
@@ -170,38 +171,55 @@ function TashvishBelgisi({ kalit }: { kalit: string }) {
   return src ? <img src={src} alt="" width={25} height={25} /> : <SavolBelgisi size={25} />
 }
 
-/** Javob oynasi: katta svetofor shakli, bitta jumla, nima qilish va qachon shifokorga. */
+/** «a; b; c» matni bitta uzun abzas emas, qisqa satrlar boʻlib chiqadi. */
+function Satrlar({ matnlar }: { matnlar: string[] }) {
+  return (
+    <ul className="satrlar">
+      {matnlar.map((s) => (
+        <li key={s}>{s}</li>
+      ))}
+    </ul>
+  )
+}
+
+/** Javob oynasi: katta svetofor shakli, bitta jumla, xavfli belgilar, nima qilish va qachon shifokorga. */
 function Javob({
   tashvish: x,
   paket,
   yosh,
+  boshqa,
   yopish,
 }: {
   tashvish: Tashvish
   paket: SavolPaketi
   yosh: string
+  boshqa: boolean
   yopish(): void
 }) {
   const { t } = useTil()
   const [batafsil, setBatafsil] = useState(false)
   return (
-    <Varaqa sarlavha={x.yorliq} ustYozuv={yosh} yopish={yopish} tus={x.rang}>
-      <KattaHolat rang={x.rang} matn={x.holat_matni} />
+    <Varaqa sarlavha={x.yorliq} ustYozuv={yosh} yopish={yopish} tus={boshqa ? undefined : x.rang}>
+      {boshqa ? <p className="boshqa-yosh">{t('savol.boshqa_yosh_izoh')}</p> : <KattaHolat rang={x.rang} matn={x.holat_matni} />}
       <section className="karta">
-        {x.rang === 'qizil' && <p className="shoshilinch">{t('savol.kutmasdan')}</p>}
         <p className="javob-matn">{x.javob}</p>
       </section>
+      {x.darhol && (
+        <section className="karta darhol">
+          <h3 className="kichik-nom">
+            <Shakl rang="qizil" size={18} />
+            {t('savol.kutmasdan')}
+          </h3>
+          <Satrlar matnlar={satrlar(x.darhol)} />
+        </section>
+      )}
       {x.nima_qilay.length > 0 && (
         <Bolak nom={t('savol.nima')}>
-          <ul className="satrlar">
-            {x.nima_qilay.map((b) => (
-              <li key={b}>{b}</li>
-            ))}
-          </ul>
+          <Satrlar matnlar={x.nima_qilay} />
         </Bolak>
       )}
       <Bolak nom={t('savol.shifokor')}>
-        <p>{x.qachon_shifokorga}</p>
+        <Satrlar matnlar={satrlar(x.qachon_shifokorga)} />
       </Bolak>
       {batafsil ? (
         <>

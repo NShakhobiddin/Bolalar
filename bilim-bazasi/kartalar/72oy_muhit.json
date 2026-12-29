@@ -132,14 +132,14 @@
     },
     {
       "id": "m_maktab_uyqu",
-      "nomi": "Maktab uyqu tartibi",
+      "nomi": "Uyqu tartibi",
       "maqsad": "Diqqat, kayfiyat, o'sish",
       "daqiqa": 5,
       "materiallar": [
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "6 yoshdan kuniga 9–12 soat uyqu",
+        "5 yoshda kuniga 10–13 soat (kunduzgi uyqu bilan), 6 yoshdan 9–12 soat uyqu",
         "Dam olish kunlari ham bir xil vaqtda yotish va turish",
         "Yotoqxonada ekran yo'q; yotishdan 1 soat oldin ekransiz"
       ],
@@ -199,10 +199,12 @@
         "Suvda yoki suv yonida kichik bola bo'lsa — suzishni biladigan katta odam qo'l uzatsa yetadigan masofada",
         "Bitta «suv qo'riqchisi» tayinlang — telefonsiz, chalg'imasdan; 15–20 daqiqada almashing",
         "Hovuz, ariq, kanal yonida doim nazorat; chelak va tog'oralardagi suvni darhol to'king",
-        "Ko'l va daryoda qutqaruv kamzuli"
+        "Ko'l va daryoda qutqaruv kamzuli",
+        "Hovlidagi hovuzni to'rt tomondan to'siq bilan o'rang, ariq va quduqqa yo'lni yoping; darvozani yopiq saqlang"
       ],
       "manba": [
-        "S43"
+        "S43",
+        "S196"
       ],
       "milliy": false
     }
@@ -291,7 +293,7 @@
       ]
     },
     "qizil": {
-      "shart": "Isitma 40°C dan qayta-qayta oshsa yoki 3 kundan (72 soat) uzoq davom etsa; isitma tushgach ham bola juda kasal ko'rinsa; bo'yin qotishi, kuchli bosh og'rig'i, nafas qiynalishi, tushunarsiz toshma yoki tutqanoq; bo'g'ilish yoki zaharlanish belgilari",
+      "shart": "Isitma 40°C dan qayta-qayta oshsa yoki 3 kundan (72 soat) uzoq davom etsa; isitma tushgach ham bola juda kasal ko'rinsa; bo'yin qotishi, kuchli bosh og'rig'i, nafas qiynalishi, tushunarsiz toshma, odatdagidan uyquchanlik, qayta-qayta qusish yoki ich ketishi yoki tutqanoq; bo'g'ilish yoki zaharlanish belgilari",
       "harakat": "Darhol shifokorga; tutqanoq, nafas qiynalishi yoki bo'g'ilishda — tez yordam (103 yoki 112)",
       "manba": [
         "S119",
@@ -550,6 +552,11 @@
       "id": "S166",
       "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
       "url": "https://doi.org/10.1542/peds.2025-075320"
+    },
+    {
+      "id": "S196",
+      "nomi": "AAP HealthyChildren: suv xavfsizligi va kichik bolalar",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Water-Safety-And-Young-Children.aspx"
     }
   ],
   "meta": {

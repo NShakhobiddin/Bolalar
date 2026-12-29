@@ -9,9 +9,9 @@ from ..joylashuv import *
 # ---------------- q_teri: Teri-teriga ----------------
 
 def _kokrakda(s):
-    """Ona koʻkragida tagliqdagi chaqaloq (orqadan koʻrinadi)."""
+    """Ona koʻkragida taglikdagi chaqaloq (orqadan koʻrinadi)."""
     ona = Ona(s, 165, k=1.3, ochiq_yoqa=True).qara(0, 3)
-    bola = Chaqaloq(s, 0, -7, k=0.76, holat='tik', orqadan=True, kiyim='tagliq', tashqi_k=1.3).bosh(10)
+    bola = Chaqaloq(s, 0, -7, k=0.76, holat='tik', orqadan=True, kiyim='taglik', tashqi_k=1.3).bosh(10)
     bola.qol('ch', (-21, -74), tomon='tashqi').qol('ong', (21, -74), tomon='tashqi')
     bola.oyoq('ch', (-21, -17), tomon='tashqi').oyoq('ong', (21, -17), tomon='tashqi')
     ona.qol('ch', (4, -27))
@@ -213,12 +213,12 @@ def a_alla_3():
 @sahna('j_parvarish', 1)
 def j_parvarish_1():
     s = Sahna(4.8)
-    ona, bola = polda(s, kiyim='tagliq', bosh='ong', egil=22, bola_x=128)
+    ona, bola = polda(s, kiyim='taglik', bosh='ong', egil=22, bola_x=128)
     ona.qara(4, 3.5).gapir(6, 84, qadam=12).qis(90)
     son = bola.sahnaga(0, -28)
     tepa = (son[0] - 12, son[1] - 40)
     ona.qol('ong', son, {0: tepa, 16: tepa, 42: son, 70: son, 92: tepa, 100: tepa}, tomon='past', sahnada=True)
-    toza = f'<g {s.korin((0, 42), kalit=False)}>{ona.kaftda("ong", tagliq(0, 12, 1.1))}</g>'
+    toza = f'<g {s.korin((0, 42), kalit=False)}>{ona.kaftda("ong", taglik(0, 12, 1.1))}</g>'
     bola.qara(0, 0).qis(60).kul(50, 96, kalit=False)
     bola.qol('ch', 'dam', {0: 'dam', 50: 'dam', 62: (-25, -80), 76: (-25, -80), 88: 'dam', 100: 'dam'})
     ov = gap(ona, 1, style=s.mayin((6, 86)))

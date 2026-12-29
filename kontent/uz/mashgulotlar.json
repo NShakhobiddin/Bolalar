@@ -19,7 +19,7 @@
     },
     "t_ushla": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_ushla",
-      "matn": "Chaqaloqni adyolga chalqancha yotqizib, oʻyinchoqni qoʻli yetadigan joyda tuting: choʻzilib ushlasin.",
+      "matn": "Chaqaloqni poldagi adyolga chalqancha yotqizib, oʻyinchoqni qoʻli yetadigan joyda tuting: choʻzilib ushlasin.",
       "rasm": "adyol"
     },
     "t_gimnastika": {
@@ -28,7 +28,7 @@
     },
     "t_agdar": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_agdar",
-      "matn": "Oʻyinchoqni yon tomonga, qoʻli yetmaydigan joyga qoʻying; agʻdarilishga urinsin, yordam bermay biroz kuting."
+      "matn": "Polda oʻyinchoqni yon tomonga, qoʻli yetmaydigan joyga qoʻying; agʻdarilishga urinsin, yordam bermay biroz kuting."
     },
     "t_pol": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_pol",
@@ -55,7 +55,7 @@
     },
     "t_pufak": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_pufak",
-      "matn": "Pufak puflang, bola ushlab yorsin; navbat bilan u ham puflasin.",
+      "matn": "Pufakni siz puflang, bola ushlab yorsin; «katta», «kichik», «uchib ketdi» deb ayting.",
       "rasm": "pufak"
     },
     "t_chiz": {
@@ -168,7 +168,7 @@
     },
     "a_boshqotirma": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_boshqotirma",
-      "matn": "Boshqotirmani birga yigʻing, boʻlaklarni nomlang va «Qaysi biri qizil?» deb soʻrang."
+      "matn": "Boshqotirmani birga yigʻing; bola boʻlakni qoʻyganda nomi va rangini ayting."
     },
     "a_keyin": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_keyin",
@@ -198,7 +198,7 @@
     },
     "q_teri": {
       "manba_maydon": "kutubxona/mashgulotlar.json: q_teri",
-      "matn": "Faqat tagliqdagi chaqaloqni yalangʻoch koʻkragingizga qoʻyib, adyol yoping; uxlab qolsa, oʻz oʻrniga chalqancha yotqizing.",
+      "matn": "Taglikdagi chaqaloqni yalangʻoch koʻkragingizga qoʻying, yuzi ochiq tursin; uxlasa, oʻz oʻrniga chalqancha yotqizing.",
       "rasm": "adyol"
     },
     "q_jilmay": {
@@ -228,7 +228,7 @@
     },
     "q_jahl": {
       "manba_maydon": "kutubxona/mashgulotlar.json: q_jahl",
-      "matn": "Bolaning jahli chiqsa, xotirjam turing, tinchlanishi uchun xavfsiz joy bering; tinchlangach quchoqlang.",
+      "matn": "Bolaning jahli chiqsa, xotirjam yonida turing; quchoqqa kelsa, quchoqlang, tinchlangach hissini nomlang.",
       "rasm": "bulut-jahl"
     },
     "q_mehr": {
@@ -250,11 +250,11 @@
     },
     "j_parvarish": {
       "manba_maydon": "kutubxona/mashgulotlar.json: j_parvarish",
-      "matn": "Tagliq almashtirganda va ovqatlantirganda chaqaloqning koʻziga qarab, nima qilayotganingizni ayting."
+      "matn": "Taglik almashtirganda va ovqatlantirganda chaqaloqning koʻziga qarab, nima qilayotganingizni ayting."
     },
     "j_ota": {
       "manba_maydon": "kutubxona/mashgulotlar.json: j_ota",
-      "matn": "Otasi ham chaqaloqni koʻtarib gaplashsin, alla aytsin; tagliq almashtirishni navbatma-navbat qiling."
+      "matn": "Otasi ham chaqaloqni koʻtarib gaplashsin, alla aytsin; taglik almashtirishni navbatma-navbat qiling."
     },
     "j_kuku": {
       "manba_maydon": "kutubxona/mashgulotlar.json: j_kuku",
@@ -297,7 +297,7 @@
     },
     "j_dasturxon": {
       "manba_maydon": "kutubxona/mashgulotlar.json: j_dasturxon",
-      "matn": "Bolani dasturxon tuzashga jalb qiling: non, piyola, salfetka tashisin.",
+      "matn": "Bolani dasturxon tuzashga jalb qiling: non, plastik idish, salfetka tashisin.",
       "rasm": "piyola"
     },
     "j_qoida": {
@@ -306,7 +306,7 @@
     },
     "j_dost": {
       "manba_maydon": "kutubxona/mashgulotlar.json: j_dost",
-      "matn": "Qoʻshni yoki qarindosh bolalar bilan oʻyinni boshlashga yordam bering, keyin chetga chiqing."
+      "matn": "Qoʻshni yoki qarindosh bolalar bilan oʻyinni boshlashga yordam bering, keyin yaqindan kuzatib turing."
     },
     "j_oshxona": {
       "manba_maydon": "kutubxona/mashgulotlar.json: j_oshxona",
@@ -346,7 +346,7 @@
     },
     "m_belanchak": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_belanchak",
-      "matn": "Bolani belanchak, aravacha, avtokreslo yoki koʻtargichda bir martada 1 soatdan koʻp qoldirmang."
+      "matn": "Belanchak, aravacha, avtokresloda uzogʻi bilan 1 soat; uxlab qolsa, qattiq, tekis joyga chalqancha yotqizing."
     },
     "m_xavfsizuy": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_xavfsizuy",
@@ -354,7 +354,7 @@
     },
     "m_bogilish": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_bogilish",
-      "matn": "Bolaga butun uzum, yongʻoq, xom sabzi bermang yoki juda mayda toʻgʻrang.",
+      "matn": "4 yoshgacha yongʻoq, popkorn, xom sabzi, qattiq konfet bermang; uzumni juda mayda toʻgʻrang.",
       "rasm": "ovqat"
     },
     "m_qoshimcha": {
@@ -364,11 +364,11 @@
     },
     "m_skrining": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_skrining",
-      "matn": "Koʻrikdan oldin shu yoshning kuzatuv varaqasini toʻldiring va xavotirlaringizni yozib oling."
+      "matn": "Koʻrikdan oldin «Oʻsish» savollariga javob bering va xavotirlaringizni yozib oling."
     },
     "m_sharbat": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_sharbat",
-      "matn": "Bola chanqaganda sharbat oʻrniga suv yoki oddiy sut bering.",
+      "matn": "Bola chanqaganda sharbat oʻrniga suv bering; koʻkrak suti yoki oddiy sut ham boʻladi.",
       "rasm": "suv"
     },
     "m_faol": {
@@ -377,7 +377,7 @@
     },
     "m_ekranreja": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_ekranreja",
-      "matn": "Bola kuniga koʻpi bilan 1 soat sifatli kontentni kattalar bilan birga koʻrsin.",
+      "matn": "Ekran kuniga 1 soatdan oshmasin, kamroq boʻlsa yaxshi; sifatli koʻrsatuvni birga koʻring.",
       "rasm": "ekran"
     },
     "a_3t": {
@@ -429,17 +429,17 @@
     },
     "t_suzish": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_suzish",
-      "matn": "Bola murabbiy bilan basseynda suzishni oʻrgansin; suv yonida uni doim nazorat qiling.",
+      "matn": "Bola murabbiy bilan suzishni oʻrgansin; suvda doim qoʻlingiz yetadigan masofada boʻling.",
       "rasm": "suv"
     },
     "t_tish2": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_tish2",
-      "matn": "Pastani oʻzingiz noʻxatdek qoʻying; bola qoʻshiq tugaguncha choʻtkalasin, oxirida siz tekshiring.",
+      "matn": "Pastani oʻzingiz noʻxatdek qoʻying; bola choʻtkalayotganda yonida turing, yordam bering.",
       "rasm": "tish-chotka"
     },
     "t_tirmashish": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_tirmashish",
-      "matn": "Pasti yumshoq joyda bola oʻzi tanlagan balandlikka chiqsin; yonida turing, koʻtarib qoʻymang."
+      "matn": "Yoshiga mos, pasti yumshoq jihozga bola oʻzi chiqsin; yonida turing, koʻtarib qoʻymang."
     },
     "t_raqs": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_raqs",
@@ -474,7 +474,7 @@
     },
     "a_qofiya": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_qofiya",
-      "matn": "Bolaga «tosh» deng — u oʻxshash soʻz topsin: bosh, qosh, osh."
+      "matn": "«Tosh» deng: bola oxiri bir xil eshitiladigan soʻz topsin: bosh, qosh, osh."
     },
     "a_bogin": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_bogin",
@@ -592,7 +592,7 @@
     },
     "q_yutuq_daftar": {
       "manba_maydon": "kutubxona/mashgulotlar.json: q_yutuq_daftar",
-      "matn": "Bugun bolaning harakatini daftarga yozing: natijani emas, harakat va usulni.",
+      "matn": "Bugun bola nimaga urinib koʻrganini daftarga yozing: natijani emas, qanday uringanini.",
       "rasm": "daftar"
     },
     "q_xato_dost": {
@@ -632,7 +632,7 @@
     },
     "j_mehmon": {
       "manba_maydon": "kutubxona/mashgulotlar.json: j_mehmon",
-      "matn": "Bola mezbon, qoʻgʻirchoqlar mehmon boʻlsin: salomlashib, «marhamat» deb choy uzatsin.",
+      "matn": "Bola mezbon, qoʻgʻirchoqlar mehmon boʻlsin: salomlashib, «marhamat» deb boʻsh piyola uzatsin.",
       "rasm": "piyola"
     },
     "j_tejash": {
@@ -655,12 +655,12 @@
     },
     "m_avtokreslo": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_avtokreslo",
-      "matn": "Bolani boʻyi va vazniga mos avtokresloda olib yuring; 13 yoshgacha faqat orqa oʻrindiqda.",
+      "matn": "Boʻyi va vazni sigʻguncha avtokreslo orqaga qarab tursin; 13 yoshgacha bola faqat orqa oʻrindiqda.",
       "rasm": "mashina"
     },
     "m_suv": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_suv",
-      "matn": "Hovuz, ariq, kanal yonida bolani doim nazorat qiling; chelak va togʻoradagi suvni darhol toʻking.",
+      "matn": "Hovuz, ariq, kanal yonida bolaga qoʻlingiz yetib tursin; chelak va togʻoradagi suvni darhol toʻking.",
       "rasm": "suv"
     },
     "m_yol": {
@@ -669,7 +669,7 @@
     },
     "m_tana_xavfsiz": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_tana_xavfsiz",
-      "matn": "Bolaga shaxsiy joylar qoidasini ayting: ruxsatsiz hech kim koʻrmaydi va tegmaydi."
+      "matn": "Bolaga ayting: ichki kiyim yopadigan joylarini ruxsatsiz hech kim koʻrmaydi va tegmaydi."
     },
     "m_ism_raqam": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_ism_raqam",
@@ -677,7 +677,7 @@
     },
     "m_maktab_uyqu": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_maktab_uyqu",
-      "matn": "6 yoshdan bola kuniga 9–12 soat uxlasin; dam olish kunlari ham bir xil vaqtda yotsin.",
+      "matn": "5 yoshda bola 10–13 soat, 6 yoshdan 9–12 soat uxlasin; har kuni bir vaqtda yotsin.",
       "rasm": "oy"
     },
     "m_faol60": {
@@ -686,7 +686,7 @@
     },
     "m_ochiq_havo": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_ochiq_havo",
-      "matn": "Bola har kuni kamida 1–2 soat ochiq havoda oʻynasin."
+      "matn": "Bola har kuni ochiq havoda oʻynasin; issiq kunda ertalab yoki kechqurun, soyada."
     },
     "m_skrining2": {
       "manba_maydon": "kutubxona/mashgulotlar.json: m_skrining2",
@@ -709,7 +709,7 @@
     },
     "t_kokrak": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_kokrak",
-      "matn": "Yarim suyanib yoting, chaqaloqni koʻkragingizga yuzma-yuz yotqizib gaplashing."
+      "matn": "Uygʻoq paytda yarim suyanib yoting, chaqaloqni koʻkragingizga yotqizib gaplashing; uyqungiz kelsa, toʻxtating."
     },
     "t_ikki_tomon": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_ikki_tomon",
@@ -718,11 +718,11 @@
     },
     "t_akaopa": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_akaopa",
-      "matn": "Chaqaloq qorni bilan yotadi, akasi yoki opasi yuzma-yuz qoʻshiq aytadi."
+      "matn": "Chaqaloq qorni bilan yotadi, akasi yoki opasi qoʻshiq aytadi; siz doim yonida boʻling."
     },
     "t_soya": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_soya",
-      "matn": "Hovlida toʻliq soyada chalqancha va qorin bilan yotishni almashtiring.",
+      "matn": "Hovlida, toʻliq soyada chaqaloqni gilamchaga goh chalqancha, goh qorni bilan yotqizing.",
       "rasm": "gul"
     },
     "t_erkin": {
@@ -737,7 +737,7 @@
     },
     "a_kuzat": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_kuzat",
-      "matn": "Rangli piyolani koʻrsating, qaraguncha kuting, sekin u yondan bu yonga olib boring.",
+      "matn": "Rangli plastik krujkani 20–30 sm dan koʻrsating, qaraguncha kuting, sekin yon tomonga olib boring.",
       "rasm": "piyola"
     },
     "q_qoshiq": {
@@ -811,7 +811,7 @@
     },
     "t_divan": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_divan",
-      "matn": "Divanni ushlab turganda oʻyinchoqni sal nariroqqa qoʻying — yonlab yurib yetsin.",
+      "matn": "Bola divanni ushlab turganda oʻyinchoqni sal nariroqqa qoʻying: yonlab yurib yetsin.",
       "rasm": "top"
     },
     "t_tunnel": {
@@ -836,7 +836,7 @@
     },
     "q_kitobyuz": {
       "manba_maydon": "kutubxona/mashgulotlar.json: q_kitobyuz",
-      "matn": "Kitobdagi yuzni koʻrsating: «U xafa, toʻpi ketdi». Keyin boladan soʻrang.",
+      "matn": "Kitobdagi yuzni koʻrsating: «U xafa, toʻpi ketdi». 18 oydan soʻrang: «U qanday?»",
       "rasm": "kitob"
     },
     "t_zina": {
@@ -884,7 +884,7 @@
     },
     "a_yarim": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_yarim",
-      "matn": "Rasmni ikki boʻlakka kesing. Bola «mushukni yana butun qilsin»."
+      "matn": "Mushuk rasmini ikki boʻlakka kesing, soʻng soʻrang: «Mushukni yana butun qilamizmi?»"
     },
     "a_sevimli": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_sevimli",
@@ -961,7 +961,7 @@
     },
     "t_katak": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_katak",
-      "matn": "Boʻr bilan 8 katak chizing. Toshni tashlab, bir oyoqda sakrab oʻting."
+      "matn": "Boʻr bilan 8 katak chizing. Toshni tashlab, avval ikki, keyin bir oyoqda sakrang."
     },
     "a_son_sakra": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_son_sakra",
@@ -986,7 +986,7 @@
     },
     "t_olib_yur": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_olib_yur",
-      "matn": "Bola toʻpni kichik tepishlar bilan shishalar orasidan olib oʻtadi va gol uradi.",
+      "matn": "Bola toʻpni kichik tepishlar bilan plastik idishlar orasidan olib oʻtadi va gol uradi.",
       "rasm": "top"
     },
     "q_ikki_his": {
@@ -999,7 +999,7 @@
     },
     "t_kuch": {
       "manba_maydon": "kutubxona/mashgulotlar.json: t_kuch",
-      "matn": "Devorga qoʻl bukish, ayiq yurishi, baqa sakrashi va taxta: har biri qisqa."
+      "matn": "Devorga tayanib qoʻl bukish, ayiqdek yurish, baqadek sakrash, belni tekis tutib turish: hammasi qisqa."
     },
     "a_tovush_almash": {
       "manba_maydon": "kutubxona/mashgulotlar.json: a_tovush_almash",

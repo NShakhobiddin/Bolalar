@@ -642,7 +642,7 @@ class Bola(Odam):
 
 class Chaqaloq(Bola):
     """Chaqaloq. holat: 'otirgan', 'tik' (toʻliq tana: koʻtarib turilgan; `burilish` bilan chalqancha
-    yotgan), 'qorinda' (qorni bilan, boshini koʻtargan). kiyim: 'kombinezon' yoki 'tagliq'.
+    yotgan), 'qorinda' (qorni bilan, boshini koʻtargan). kiyim: 'kombinezon' yoki 'taglik'.
     soch: 'kokil' (chaqaloq) yoki 'kalta' (1 yoshdan katta)."""
 
     YELKA = (17, -45)
@@ -706,10 +706,10 @@ class Chaqaloq(Bola):
         return super()._oyoq_st(yon)
 
     def yeng_rang(self):
-        return TERI if self.kiyim == 'tagliq' else self.libos
+        return TERI if self.kiyim == 'taglik' else self.libos
 
     def _qol(self, yon):
-        if self.kiyim == 'tagliq':
+        if self.kiyim == 'taglik':
             self.yeng_uzun = False
         return super()._qol(yon)
 
@@ -717,7 +717,7 @@ class Chaqaloq(Bola):
         sx, sy = self.son(yon)
         hy = sy + self.O1 + self.O2
         z = -1 if yon == 'ch' else 1
-        rang = TERI if self.kiyim == 'tagliq' else self.libos
+        rang = TERI if self.kiyim == 'taglik' else self.libos
         ink = 0.95 / self.sk
         x, y = sx + z * 1.5, hy
         tovon = (yol(f'M{x - 6.2:g} {y - 5.500:g}C{x - 8:g} {y + 1:g} {x - 6.5:g} {y + 8:g} {x:g} {y + 8:g}C{x + 6.5:g} {y + 8:g} {x + 8:g} {y + 1:g} {x + 6.2:g} {y - 5.500:g}Z', TERI, ink)
@@ -761,12 +761,12 @@ class Chaqaloq(Bola):
         if self.holat == 'emaklash':
             d = 'M-25 -36C-27 -52 -18 -56 -4 -55C16 -57 28 -52 36 -44C44 -34 40 -24 28 -24C10 -21 -6 -22 -16 -25C-23 -27 -25 -30 -25 -36Z'
             govda = yol(d, L, ink)
-            if self.kiyim == 'tagliq':
+            if self.kiyim == 'taglik':
                 govda += yol('M20 -52C32 -49 38 -42 40 -34C40 -27 34 -24 18 -24.500C24 -33 24 -43 20 -52Z', OQ, ink)
             return (f'<g {g("butun")}>{self._oyoq("ch")}{self._qol("ch")}<g {g("tana")}>{govda}</g>'
                     f'{self._oyoq("ong")}{self._qol("ong")}<g {g("tana")}>{self._bosh_shakl(old=self._soch())}</g></g>')
         if self.holat == 'tik':
-            teri = self.kiyim == 'tagliq'
+            teri = self.kiyim == 'taglik'
             d = 'M-14 -69C-21 -68 -23 -64 -23 -57C-23 -48 -24 -40 -22 -33C-20 -25 -10 -23 0 -23C10 -23 20 -25 22 -33C24 -40 23 -48 23 -57C23 -64 21 -68 14 -69C6 -72 -6 -72 -14 -69Z'
             govda = yol(d, TERI if teri else L, ink)
             if teri:

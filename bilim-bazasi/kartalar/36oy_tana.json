@@ -53,7 +53,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "WHO 1–4 yoshli bolalarga kuniga kamida 180 daqiqa harakatni tavsiya qiladi; 3 yoshdan shundan kamida 60 daqiqasi jadal bo'lishi kerak.",
+    "matn": "WHO 1–4 yoshli bolalarga kuniga kamida 180 daqiqa harakatni tavsiya qiladi; 3 yoshdan shundan kamida 60 daqiqasi o'rta yoki yuqori jadallikda bo'lishi kerak.",
     "manba": [
       "S04"
     ],
@@ -96,10 +96,12 @@
       ],
       "manba": [
         "S66",
-        "S04"
+        "S04",
+        "S14"
       ],
       "milliy": false,
-      "qiyinroq": "Bir oyoqda yoki orqaga yurish, vaqt bilan o'tish"
+      "qiyinroq": "Bir oyoqda yoki orqaga yurish, vaqt bilan o'tish",
+      "xavfsizlik": "Sirpanmaydigan polda, mebel burchaklaridan uzoqda o'ynang. Stul mustahkam tursin; sakrash faqat poldagi yostiq ustidan, stul yoki divandan emas"
     },
     {
       "id": "t_plastilin",
@@ -113,14 +115,15 @@
       ],
       "qadamlar": [
         "Plastilindan yumaloq, “ilon”, “kulcha” yasang",
-        "Katta munchoq yoki makaronni ipga tizing",
+        "3 yoshdan: katta munchoq yoki makaronni ipga tizing",
         "Bola nima yasaganini aytib bersin"
       ],
       "manba": [
-        "S01"
+        "S01",
+        "S191"
       ],
       "milliy": false,
-      "xavfsizlik": "Faqat katta munchoq; doim kuzating — mayda narsalar bo'g'ilish xavfi"
+      "xavfsizlik": "3 yoshgacha munchoq va makaron bermang, faqat plastilin: mayda narsa bo'g'ilish xavfi. Keyin ham faqat katta munchoq, doim yonida bo'ling"
     },
     {
       "id": "t_raqs",
@@ -149,17 +152,19 @@
         "Katta yumshoq to'p, keyin kichikroq to'p"
       ],
       "qadamlar": [
-        "1–2 metrdan katta to'pni bir-biringizga oting",
+        "Katta yumshoq to'pni 1–2 metr naridan bir-biringizga oting",
         "Uddalasa — masofani uzaytiring yoki to'pni kichiklashtiring",
         "Yerga urib ilish, devorga otib ilishni ham sinang"
       ],
       "manba": [
         "S01",
-        "S36"
+        "S36",
+        "S14"
       ],
       "milliy": false,
-      "osonroq": "To'pni yerda dumalatib bering",
-      "qiyinroq": "Tennis to'pini bir qo'l bilan ilish"
+      "osonroq": "3 yoshda to'pni ilish hali qiyin: yaqinroqdan oting yoki yerda dumalating",
+      "qiyinroq": "Tennis to'pini bir qo'l bilan ilish",
+      "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. To'p yo'lga chiqib ketsa, uni faqat katta odam oladi"
     },
     {
       "id": "t_quvlash",
@@ -176,9 +181,11 @@
       ],
       "manba": [
         "S110",
-        "S01"
+        "S01",
+        "S14"
       ],
-      "milliy": true
+      "milliy": true,
+      "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. Yo'l va suv yaqin bo'lmasin"
     }
   ],
   "chop_etiladigan": [
@@ -201,7 +208,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 1 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 4 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -451,6 +458,16 @@
       "id": "S170",
       "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
       "url": "https://doi.org/10.1017/s0305000900010485"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S191",
+      "nomi": "AAP HealthyChildren: bo'g'ilishning oldini olish",
+      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx"
     }
   ],
   "meta": {

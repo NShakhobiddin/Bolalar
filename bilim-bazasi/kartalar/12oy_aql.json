@@ -53,10 +53,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 12 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 12 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -86,7 +87,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "Bola tovush, imo yoki yig'i bilan “gap boshlaganda” kattalar nigoh, so'z yoki quchoq bilan javob qaytarsa, miyadagi bog'lanishlar quriladi va mustahkamlanadi. Bu yoshda har bir “xayr”, ko'rsatish va g'o'ldirashga javob berish — nutq va fikrlashning poydevori.",
+    "matn": "Bola tovush, imo yoki yig'i bilan “gap boshlaganda” kattalar nigoh, so'z yoki quchoq bilan javob qaytarsa, miyadagi bog'lanishlar quriladi va mustahkamlanadi. Bu yoshda “xayr”, ko'rsatish va g'o'ldirashga javob berish — nutq va fikrlashning poydevori.",
     "manba": [
       "S13"
     ],
@@ -225,7 +226,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 5 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 15 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -274,16 +275,6 @@
       "manba": [
         "S17"
       ]
-    },
-    {
-      "id": "p_autizm",
-      "nomi": "Autizm belgilarini kuzatish",
-      "izoh": "9 oyda ismiga qaraydi; 15 oyda so'rash uchun, 18 oyda qiziq narsani ko'rsatish uchun barmog'ini ishlatadi",
-      "qachon_shifokorga": "Bu ko'nikmalar yo'q bo'lsa yoki xavotiringiz bo'lsa — skrining so'rang (18 va 24 oyda rejali)",
-      "manba": [
-        "S01",
-        "S09"
-      ]
     }
   ],
   "afsonalar": [
@@ -300,7 +291,7 @@
     {
       "id": "f_ikkitil",
       "afsona": "Ikki tilda gaplashsak, bola kech gapiradi",
-      "haqiqat": "Ikki tillilik nutq kechikishiga sabab bo'lmaydi. Muhimi — har bir tilda yetarli va sifatli nutq eshitishi",
+      "haqiqat": "Ikki tillilik nutq kechikishiga sabab bo'lmaydi. Muhimi — har bir tilda yetarli va sifatli nutq eshitishi. Nutqi kechiksa, buni ikki tillilikka yo'ymang, shifokorga ko'rsating",
       "manba": [
         "S17"
       ],
@@ -361,7 +352,8 @@
       "dalil": "B",
       "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
       "manba": [
-        "S85"
+        "S85",
+        "S43"
       ]
     },
     {
@@ -457,6 +449,16 @@
       "id": "S185",
       "nomi": "AAP HealthyChildren.org: bolalarda eshitish pasayishi (2026)",
       "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Hearing-Loss.aspx"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S43",
+      "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2021-052227"
     }
   ],
   "meta": {

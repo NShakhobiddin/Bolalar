@@ -111,15 +111,15 @@
     },
     {
       "id": "q_yutuq_daftar",
-      "nomi": "Harakat daftari",
+      "nomi": "Urinish daftari",
       "maqsad": "Mehnatni qadrlash, o'ziga ishonch",
       "daqiqa": 5,
       "materiallar": [
         "Daftar"
       ],
       "qadamlar": [
-        "Har kuni bolaning harakatini yozing: «Qiyin boshqotirmani oxirigacha yig'di»",
-        "Natijani emas, harakat va usulni yozing",
+        "Har kuni bola nimaga uringanini yozing: «Qiyin boshqotirmani oxirigacha yig'di»",
+        "Natijani emas, urinish va usulni yozing",
         "Hafta oxirida birga o'qing"
       ],
       "manba": [
@@ -134,7 +134,7 @@
       "maqsad": "His-tuyg'u kuchini nomlash va boshqarish",
       "daqiqa": 10,
       "materiallar": [
-        "Termometr rasmi (chop etiladigan): yashil – sariq – qizil"
+        "Termometr rasmi: yashil – sariq – qizil (qog'ozga o'zingiz chizib oling)"
       ],
       "qadamlar": [
         "Har his-tuyg'uga rang: yashil — tinch, sariq — asabiy, qizil — juda jahldor",
@@ -150,7 +150,7 @@
     {
       "id": "q_qayta_hikoya",
       "nomi": "Bo'lgan voqeani birga qayta aytish",
-      "maqsad": "Qo'rquv yoki og'ir voqeani hazm qilish",
+      "maqsad": "Kundalik kichik qo'rquv yoki xafagarchilikni tushunib olish",
       "daqiqa": 10,
       "materiallar": [
         "Hech narsa kerak emas"
@@ -161,9 +161,11 @@
         "Yaxshi yakun bilan tugating: «Keyin tizzang tuzaldi va yana o'ynading»"
       ],
       "manba": [
-        "S75"
+        "S75",
+        "S202"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Bola gapirgisi kelmasa, majburlamang. Og'ir voqeadan keyin (avariya, zo'ravonlik, yaqinining o'limi) yoki qo'rquv cho'zilsa, shifokor yoki psixologga murojaat qiling"
     },
     {
       "id": "a_hikoya",
@@ -259,7 +261,7 @@
     {
       "id": "p_tik",
       "nomi": "Tiklar (ko'z qisish, yelka qisish, tovush chiqarish)",
-      "izoh": "Vaqtinchalik tiklar maktab yoshining boshida juda ko'p uchraydi va ko'pincha haftalar–oylar ichida o'tadi. Charchoq, stress va hayajon kuchaytiradi. Tikka e'tibor qaratmang va tanbeh bermang.",
+      "izoh": "Vaqtinchalik tiklar maktab yoshining boshida juda ko'p uchraydi. Ko'p bolada vaqt o'tib yengillashadi, lekin har doim ham butunlay yo'qolmaydi. Charchoq, stress va hayajon kuchaytiradi. Tikka e'tibor qaratmang va tanbeh bermang.",
       "qachon_shifokorga": "Tik 1 yildan uzoq davom etsa, o'qish, do'stlik yoki kundalik hayotga xalaqit bersa, og'riq bersa yoki diqqat/obsessiv belgilar bilan birga bo'lsa — shifokorga",
       "manba": [
         "S57"
@@ -306,7 +308,7 @@
     {
       "id": "f_tik",
       "afsona": "Tikka tanbeh bersangiz, to'xtaydi",
-      "haqiqat": "Tiklar ixtiyorsiz; ularga e'tibor qaratish va tanbeh ko'pincha kuchaytiradi. Ko'pchilik vaqtinchalik tiklar o'zi o'tadi.",
+      "haqiqat": "Tik bolaning ixtiyorida emas, stress uni kuchaytirishi mumkin. Ko'p bolada vaqt o'tib yengillashadi, lekin har doim ham butunlay yo'qolmaydi",
       "manba": [
         "S57"
       ],
@@ -338,7 +340,7 @@
     },
     {
       "id": "mt_siegel",
-      "nomi": "Bog'lan va yo'naltir; Nomla — tinchlantir",
+      "nomi": "Avval tinchlantiring, keyin gaplashing",
       "muallif": "Daniel Siegel (psixiatr), Tina Payne Bryson",
       "goya": "Kuchli his-tuyg'u paytida bola mantiqni eshitmaydi: avval hissiy bog'lanish, keyin tushuntirish.",
       "dalil": "C",
@@ -488,6 +490,11 @@
       "id": "S116",
       "nomi": "Dadds va Tully, Am Psychol 2019: time-out qayta tahlili",
       "url": "https://doi.org/10.1037/amp0000449"
+    },
+    {
+      "id": "S202",
+      "nomi": "AAP HealthyChildren: bolalar qo'rquvi va xavotiri",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Understanding-Childhood-Fears-and-Anxieties.aspx"
     }
   ],
   "meta": {

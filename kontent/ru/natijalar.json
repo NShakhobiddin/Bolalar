@@ -4,8 +4,8 @@
   {
    "rang": "yashil",
    "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 2 oylik ro'yxatni oldindan ko'rib qo'ying",
-   "matn": "Продолжайте занятия и заранее посмотрите список «2 месяца»."
+   "manba_matn": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
+   "matn": "Это не заменяет осмотр врача. Если что-то ещё беспокоит, не ждите: поговорите с врачом."
   },
   {
    "rang": "sariq",
@@ -38,22 +38,10 @@
    "matn": "Начните с чего-то одного. Если есть вопросы о сне, питании или экранах, посоветуйтесь с врачом."
   },
   {
-   "rang": "qizil",
-   "manba_maydon": "svetofor.qizil.harakat",
-   "manba_matn": "Darhol shifokorga yoki tez yordam (103)",
-   "matn": "Сразу обратитесь к врачу или вызовите скорую: 103."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 4 oy ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «4 месяца»."
-  },
-  {
    "rang": "sariq",
    "manba_maydon": "svetofor.sariq.harakat",
    "manba_matn": "Bu tashxis emas. Shifokorga ayting va rivojlanish skriningi haqida so'rang — kutib turmang. Shu sohadagi mashg'ulotlarni ko'paytiring",
-   "matn": "Это не диагноз. Не ждите: скажите врачу и спросите о скрининге развития."
+   "matn": "Это не диагноз. Не ждите: скажите врачу и попросите проверить развитие ребёнка (скрининг)."
   },
   {
    "rang": "qizil",
@@ -68,82 +56,16 @@
    "matn": "Не откладывая, обратитесь к врачу. Попросите направление к специалисту и проверку слуха."
   },
   {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 6 oy ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «6 месяцев»."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 9 oy ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «9 месяцев»."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 12 oy ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «12 месяцев»."
-  },
-  {
    "rang": "qizil",
    "manba_maydon": "svetofor.qizil.harakat",
    "manba_matn": "Darhol shifokorga; tutqanoq, nafas qiynalishi yoki bo'g'ilishda — tez yordam (103 yoki 112)",
    "matn": "Сразу к врачу. При судорогах, затруднённом дыхании или удушье вызывайте скорую: 103 или 112."
   },
   {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 15 oy ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «15 месяцев»."
-  },
-  {
    "rang": "sariq",
    "manba_maydon": "svetofor.sariq.harakat",
    "manba_matn": "Shifokorga ayting — kutib turmang",
    "matn": "Скажите врачу, не ждите."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 18 oy ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «18 месяцев»."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 2 yosh ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «2 года»."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 2,5 yosh ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «2,5 года»."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 3 yosh ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «3 года»."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 4 yosh ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «4 года»."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 5 yosh ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «5 лет»."
-  },
-  {
-   "rang": "yashil",
-   "manba_maydon": "svetofor.yashil.harakat",
-   "manba_matn": "Mashg'ulotlarni davom ettiring, 6 yosh ro'yxatini oching",
-   "matn": "Продолжайте занятия, откройте список «6 лет»."
   },
   {
    "rang": "yashil",

@@ -111,10 +111,12 @@
       ],
       "manba": [
         "S66",
-        "S04"
+        "S04",
+        "S14"
       ],
       "milliy": false,
-      "qiyinroq": "Bir oyoqda yoki orqaga yurish, vaqt bilan o'tish"
+      "qiyinroq": "Bir oyoqda yoki orqaga yurish, vaqt bilan o'tish",
+      "xavfsizlik": "Sirpanmaydigan polda, mebel burchaklaridan uzoqda o'ynang. Stul mustahkam tursin; sakrash faqat poldagi yostiq ustidan, stul yoki divandan emas"
     },
     {
       "id": "t_suzish",
@@ -126,11 +128,12 @@
       ],
       "qadamlar": [
         "4 yoshdan ko'pchilik bolalar suzish darsiga tayyor: suvda turish, chiqish joyiga suzib borish",
-        "5–6 yoshda ko'plar oldinga suzishni o'rganadi",
-        "Darsda va undan keyin ham suv yonida doim katta odam nazorati"
+        "5–6 yoshda darsga qatnagan bolalarning ko'pi krol usulida suzishni o'rganadi",
+        "Darsda ham, keyin ham suv yonida doim katta odam bo'lsin: qo'li bolaga yetadigan masofada, telefonga chalg'imay"
       ],
       "manba": [
-        "S43"
+        "S43",
+        "S199"
       ],
       "milliy": false,
       "xavfsizlik": "Suzishni bilish bolani «cho'kmaydigan» qilmaydi — nazorat har doim kerak"
@@ -141,8 +144,8 @@
       "maqsad": "Mayda va yirik harakat, tabiatni kuzatish",
       "daqiqa": 15,
       "materiallar": [
-        "Tuvak yoki ariqcha, tuproq, urug' (loviya, rayhon)",
-        "Kichik suv idishi"
+        "Tuvak yoki hovlidagi kichik egat (suvli ariq yonida emas), tuproq, urug' (loviya, rayhon)",
+        "Kichkina suv idishi"
       ],
       "qadamlar": [
         "Urug' eking va sug'oring",
@@ -156,7 +159,7 @@
         "S43"
       ],
       "milliy": false,
-      "xavfsizlik": "Loviya urug'i 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting. Suv idishini ishdan keyin bo'shating"
+      "xavfsizlik": "Loviya urug'i 3 yoshgacha bo'lgan bolalar uchun bo'g'ilish xavfi: ularning qo'li yetmaydigan joyda turing. Ishdan keyin idishdagi suvni to'king, qo'lni yuving"
     },
     {
       "id": "t_velosiped",
@@ -194,9 +197,11 @@
       ],
       "manba": [
         "S110",
-        "S01"
+        "S01",
+        "S14"
       ],
-      "milliy": true
+      "milliy": true,
+      "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. Yo'l va suv yaqin bo'lmasin"
     }
   ],
   "chop_etiladigan": [
@@ -219,7 +224,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 4 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 5 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -262,7 +267,7 @@
     {
       "id": "p_tik",
       "nomi": "Tiklar (ko'z qisish, yelka qisish, tovush chiqarish)",
-      "izoh": "Vaqtinchalik tiklar maktab yoshining boshida juda ko'p uchraydi va ko'pincha haftalar–oylar ichida o'tadi. Charchoq, stress va hayajon kuchaytiradi. Tikka e'tibor qaratmang va tanbeh bermang.",
+      "izoh": "Vaqtinchalik tiklar maktab yoshining boshida juda ko'p uchraydi. Ko'p bolada vaqt o'tib yengillashadi, lekin har doim ham butunlay yo'qolmaydi. Charchoq, stress va hayajon kuchaytiradi. Tikka e'tibor qaratmang va tanbeh bermang.",
       "qachon_shifokorga": "Tik 1 yildan uzoq davom etsa, o'qish, do'stlik yoki kundalik hayotga xalaqit bersa, og'riq bersa yoki diqqat/obsessiv belgilar bilan birga bo'lsa — shifokorga",
       "manba": [
         "S57"
@@ -504,6 +509,11 @@
       "id": "S170",
       "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
       "url": "https://doi.org/10.1017/s0305000900010485"
+    },
+    {
+      "id": "S199",
+      "nomi": "AAP HealthyChildren: suzish darslari",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Swim-Lessons.aspx"
     }
   ],
   "meta": {

@@ -23,7 +23,7 @@
       ]
     },
     {
-      "matn": "Xavfsiz uyqu: chalqancha, tekis joy, yumshoq narsalarsiz",
+      "matn": "Xavfsiz uyqu: chalqancha; alohida, qattiq va tekis o'rinda; ko'rpa, yostiq va o'yinchoqsiz",
       "asl_matn": null,
       "soha": "Tavsiya",
       "manba": [
@@ -85,11 +85,13 @@
       "qadamlar": [
         "Belanchak, aravacha, avtokreslo yoki ko'targichda bir martada 1 soatdan ko'p qoldirmang",
         "Uyg'oq vaqtining ko'pi polda o'tsin",
-        "Bu orada bola bilan gaplashing yoki kitob o'qing"
+        "Bu orada bola bilan gaplashing yoki kitob o'qing",
+        "Ularda uxlab qolsa, imkon bo'lishi bilan qattiq, tekis joyga chalqancha yotqizing"
       ],
       "manba": [
         "S01",
-        "S04"
+        "S04",
+        "S06"
       ],
       "milliy": false
     },
@@ -153,10 +155,10 @@
     {
       "id": "m_tartib",
       "nomi": "Kun tartibi",
-      "maqsad": "Bashorat qilinadigan kun — xotirjam bola",
+      "maqsad": "Kun tartibi tanish bo'lsa, bola keyin nima bo'lishini biladi va xotirjamroq bo'ladi",
       "daqiqa": 10,
       "materiallar": [
-        "Kun tartibi jadvali (chop etiladi)"
+        "Qog'oz va qalam"
       ],
       "qadamlar": [
         "Uyqu va ovqatlanish vaqtini har kuni taxminan bir xil qiling",
@@ -166,6 +168,33 @@
       "manba": [
         "S01",
         "S04"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_avtokreslo",
+      "qitalar": [
+        "muhit"
+      ],
+      "yosh": [
+        0,
+        96
+      ],
+      "nomi": "Avtokreslo qoidasi",
+      "maqsad": "Yo'l halokatida bolani himoya qilish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Bolaning bo'yi va vazniga mos avtokreslo"
+      ],
+      "qadamlar": [
+        "Orqaga qaragan o'rindiq — ishlab chiqaruvchi ruxsat bergan eng katta bo'y yoki vaznga yetguncha. Uni havo yostig'i (airbag) yoqilgan old o'rindiqqa hech qachon qo'ymang",
+        "Keyin kamarli, oldinga qaragan o'rindiq — uning ham maksimal chegarasigacha",
+        "So'ng buster — avtomobil kamari to'g'ri tushguncha (odatda bo'y ~145 sm, 8–12 yosh)",
+        "13 yoshgacha faqat orqa o'rindiqda"
+      ],
+      "manba": [
+        "S42",
+        "S194"
       ],
       "milliy": false
     }
@@ -197,11 +226,12 @@
       ]
     },
     "qizil": {
-      "shart": "38,3°C va undan yuqori isitma yoki bo'g'ilish belgilari",
-      "harakat": "Darhol shifokorga yoki tez yordam (103)",
+      "shart": "38,3°C va undan yuqori yoki 24 soatdan uzoq davom etgan isitma yoki bo'g'ilish belgilari",
+      "harakat": "Darhol shifokorga; tutqanoq, nafas qiynalishi yoki bo'g'ilishda — tez yordam (103 yoki 112)",
       "manba": [
         "S28",
-        "S14"
+        "S14",
+        "S119"
       ]
     }
   },
@@ -209,11 +239,13 @@
     {
       "id": "p_isitma",
       "nomi": "Isitma",
-      "izoh": "Isitma — tana infeksiyaga qarshi kurashayotganining belgisi",
-      "qachon_shifokorga": "3–6 oyda 38,3°C va undan yuqori, 6 oydan keyin 39,4°C va undan yuqori bo'lsa — shifokorga xabar bering",
+      "izoh": "Isitma odatda tana infeksiyaga qarshi kurashayotganining belgisi. Eng muhimi — bola yetarli suyuqlik ichsin (6 oygacha bu ona suti yoki aralashma) va og'ir kasallik belgilari kuzatib borilsin.",
+      "qachon_shifokorga": "3–6 oyda 38,3°C va undan yuqori, 6 oydan keyin 39,4°C va undan yuqori bo'lsa; 2 yoshgacha 24 soatdan, 2 yoshdan keyin 3 kundan uzoq davom etsa; isitma tushgandan keyin ham bola kasal ko'rinsa yoki ahvoli og'irlashsa — shifokorga",
       "manba": [
-        "S28"
-      ]
+        "S28",
+        "S119"
+      ],
+      "darhol": "Bola juda kasal ko'rinsa yoki odatdan tashqari uyquchan bo'lsa; bo'yni qotsa; nafasi qiyinlashsa; sababsiz toshma chiqsa; takror-takror qussa yoki ichi ketsa; tutqanoq tutsa; harorat qayta-qayta 40°C dan oshsa"
     },
     {
       "id": "p_ekran",
@@ -228,11 +260,13 @@
     {
       "id": "p_ona",
       "nomi": "Onaning kayfiyati tushishi",
-      "izoh": "Ko'pchilik onalarda dastlabki haftalarda yengil kayfiyat tushishi bo'ladi va 2 hafta ichida o'tadi",
+      "izoh": "Ko'pchilik onalarda dastlabki haftalarda yengil kayfiyat tushishi bo'ladi va 2 hafta ichida o'tadi. Taxminan 8 onadan 1 tasida jiddiyroq holat — tug'ruqdan keyingi depressiya rivojlanadi: u o'z-o'zidan kam o'tadi, lekin davolanadi.",
       "qachon_shifokorga": "2 haftadan oshsa, kuchaysa yoki bolaga g'amxo'rlik qilishga xalaqit bersa — shifokorga murojaat qiling",
       "manba": [
-        "S30"
-      ]
+        "S30",
+        "S186"
+      ],
+      "darhol": "O'zingizga yoki chaqalog'ingizga zarar yetkazish fikri kelsa: 103 yoki 112 ga qo'ng'iroq qiling. Bu fikrlar hozirning o'zida mutaxassis yordami kerakligini bildiradi"
     },
     {
       "id": "p_kolika",
@@ -248,9 +282,10 @@
     {
       "id": "f_kahrabo",
       "afsona": "Kahrabo marjon tish og'rig'iga yordam beradi",
-      "haqiqat": "Foydasi isbotlanmagan va bo'g'ilish xavfi bor",
+      "haqiqat": "Marjon taqmang: foydasi isbotlanmagan. Xavf ikkita: marjon bo'ynini siqib qo'yishi yoki uzilib, munchog'i nafas yo'liga tiqilib qolishi mumkin",
       "manba": [
-        "S14"
+        "S14",
+        "S207"
       ],
       "dalil": "A"
     },
@@ -378,6 +413,31 @@
       "id": "S166",
       "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
       "url": "https://doi.org/10.1542/peds.2025-075320"
+    },
+    {
+      "id": "S119",
+      "nomi": "AAP HealthyChildren: Fever — When to Call the Pediatrician (2022)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx"
+    },
+    {
+      "id": "S186",
+      "nomi": "AAP HealthyChildren: tug'ruqdan keyingi tushkunlik (2022)",
+      "url": "https://www.healthychildren.org/English/ages-stages/prenatal/delivery-beyond/Pages/Understanding-Motherhood-and-Mood-Baby-Blues-and-Beyond.aspx"
+    },
+    {
+      "id": "S42",
+      "nomi": "AAP: Child Passenger Safety (2018)",
+      "url": "https://doi.org/10.1542/peds.2018-2460"
+    },
+    {
+      "id": "S194",
+      "nomi": "AAP HealthyChildren: avtokreslo bo'yicha ma'lumot",
+      "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seats-Information-for-Families.aspx"
+    },
+    {
+      "id": "S207",
+      "nomi": "AAP HealthyChildren: kahrabo marjon xavfi",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Amber-Teething-Necklaces.aspx"
     }
   ],
   "meta": {

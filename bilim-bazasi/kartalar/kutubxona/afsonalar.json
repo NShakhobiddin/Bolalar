@@ -61,9 +61,10 @@
       18
     ],
     "afsona": "Har chaqaloq ma'lum haftalarda “sakrash” qiladi",
-    "haqiqat": "“Wonder Weeks” sakrashlari ilmiy tasdiqlanmagan va natijalari takrorlanmagan; har bola o'z sur'atida rivojlanadi",
+    "haqiqat": "“Wonder Weeks” kitobidagi haftalik “sakrash”lar ilmiy tasdiqlanmagan va natijalari takrorlanmagan. Rivojlanishidan xavotir bo'lsa, buni “sakrash”ga yo'ymang: shifokor bilan gaplashing",
     "manba": [
-      "S20"
+      "S20",
+      "S01"
     ],
     "dalil": "B"
   },
@@ -97,9 +98,10 @@
       96
     ],
     "afsona": "Yig'layotgan bolani telefon bilan tinchlantirish yaxshi",
-    "haqiqat": "Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
+    "haqiqat": "Yig'lasa, bag'ringizga bosing, tebrating, mayin gapiring yoki kuylang. Ekran bilan tinchlantirilgan bola hislarini o'zi boshqarishni kamroq mashq qilishi mumkin. AAP tinchlanishning boshqa usullarini topishni tavsiya qiladi",
     "manba": [
-      "S166"
+      "S166",
+      "S01"
     ],
     "dalil": "A"
   },
@@ -113,7 +115,7 @@
       18
     ],
     "afsona": "Tish chiqqanda yuqori isitma bo'ladi",
-    "haqiqat": "Tish chiqishi 38,3°C dan yuqori isitma bermaydi — yuqori isitma boshqa sababdan",
+    "haqiqat": "Tish chiqishi 38,3°C dan yuqori isitma bermaydi: yuqori isitma boshqa sababdan, shifokorga murojaat qiling",
     "manba": [
       "S14"
     ],
@@ -130,9 +132,10 @@
       18
     ],
     "afsona": "Kahrabo marjon tish og'rig'iga yordam beradi",
-    "haqiqat": "Foydasi isbotlanmagan va bo'g'ilish xavfi bor",
+    "haqiqat": "Marjon taqmang: foydasi isbotlanmagan. Xavf ikkita: marjon bo'ynini siqib qo'yishi yoki uzilib, munchog'i nafas yo'liga tiqilib qolishi mumkin",
     "manba": [
-      "S14"
+      "S14",
+      "S207"
     ],
     "dalil": "A"
   },
@@ -146,9 +149,10 @@
       12
     ],
     "afsona": "Emaklamagan bola keyin orqada qoladi",
-    "haqiqat": "WHO tadqiqotida sog'lom bolalarning 4,3% i umuman emaklamagan — bu ham me'yor",
+    "haqiqat": "WHO tadqiqotida sog'lom bolalarning 4,3% i to'rt oyoqlab emaklamagan. Ular o'tirib yoki qornida siljishi mumkin. Umuman siljimasa yoki tanasining bir tomonini kam ishlatsa, shifokorga ko'rsating",
     "manba": [
-      "S03"
+      "S03",
+      "S205"
     ],
     "dalil": "A"
   },
@@ -162,9 +166,10 @@
       15
     ],
     "afsona": "Yurgich (xodunok) yurishni tezlashtiradi",
-    "haqiqat": "CDC yurgich ishlatmaslikni maslahat beradi; yurishni itariladigan o'yinchoq bilan xavfsiz mashq qilish yaxshiroq",
+    "haqiqat": "Yurgich yurishni tezlashtirmaydi, hatto kechiktirishi mumkin. Unda bola zinadan yiqilishi yoki kuyishi mumkin, ko'pincha katta odam qarab turganda ham. CDC ham ishlatmaslikni maslahat beradi",
     "manba": [
-      "S01"
+      "S01",
+      "S206"
     ],
     "dalil": "A"
   },
@@ -178,7 +183,7 @@
       96
     ],
     "afsona": "Ikki tilda gaplashsak, bola kech gapiradi",
-    "haqiqat": "Ikki tillilik nutq kechikishiga sabab bo'lmaydi. Muhimi — har bir tilda yetarli va sifatli nutq eshitishi",
+    "haqiqat": "Ikki tillilik nutq kechikishiga sabab bo'lmaydi. Muhimi — har bir tilda yetarli va sifatli nutq eshitishi. Nutqi kechiksa, buni ikki tillilikka yo'ymang, shifokorga ko'rsating",
     "manba": [
       "S17"
     ],
@@ -348,7 +353,7 @@
       96
     ],
     "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
-    "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+    "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. Amerika pediatrlar akademiyasi (AAP): bolani urmaslik kerak.",
     "manba": [
       "S67",
       "S68"
@@ -464,7 +469,7 @@
       72
     ],
     "afsona": "Duduqlanishni qo'rquv yoki noto'g'ri tarbiya keltirib chiqaradi",
-    "haqiqat": "Duduqlanish — neyrorivojlanish farqi; uni ota-onaning tarbiyasi, bitta qo'rqinchli voqea yoki taqlid keltirib chiqarmaydi. Asabiylik esa gapirishni qiyinlashtirishi mumkin.",
+    "haqiqat": "Duduqlanish — neyrorivojlanish farqi; uni ota-onaning tarbiyasi, bitta qo'rqinchli voqea yoki taqlid keltirib chiqarmaydi. Asabiylik esa gapirishni qiyinlashtirishi mumkin. Uzoq cho'zilsa yoki kuchaysa, logopedga ko'rsating: erta yordam yaxshi natija beradi",
     "manba": [
       "S50"
     ],
@@ -498,7 +503,7 @@
       96
     ],
     "afsona": "Siyib qo'ygan bolani uyaltirish yoki jazolash kerak — ataylab qiladi",
-    "haqiqat": "Kechasi siyib qo'yish ataylab emas; 5 yoshda har 6 boladan biri va 7 yoshda har 10 boladan biri shunday. Jazo yordam bermaydi, aksincha stressni oshiradi.",
+    "haqiqat": "Kechasi siyib qo'yish ataylab emas; 5 yoshda har 6 boladan biri va 7 yoshda har 10 boladan biri shunday. Jazo yordam bermaydi, aksincha stressni oshiradi. 6 oy quruq bo'lgandan keyin qayta boshlansa — shifokorga",
     "manba": [
       "S49"
     ],
@@ -514,7 +519,7 @@
       96
     ],
     "afsona": "Tikka tanbeh bersangiz, to'xtaydi",
-    "haqiqat": "Tiklar ixtiyorsiz; ularga e'tibor qaratish va tanbeh ko'pincha kuchaytiradi. Ko'pchilik vaqtinchalik tiklar o'zi o'tadi.",
+    "haqiqat": "Tik bolaning ixtiyorida emas, stress uni kuchaytirishi mumkin. Ko'p bolada vaqt o'tib yengillashadi, lekin har doim ham butunlay yo'qolmaydi",
     "manba": [
       "S57"
     ],

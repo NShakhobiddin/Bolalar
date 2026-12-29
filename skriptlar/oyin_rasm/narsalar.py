@@ -119,8 +119,8 @@ def paypoq(x, y, k=1.0, rang=ANOR, style='', burchak=0):
             f'<rect x="-7.5" y="-17" width="15" height="6.5" rx="2.5" fill="{OQ}" stroke="{SIYOH}" stroke-width="{KONTUR / k:.2f}"/></g></g>')
 
 
-def tagliq(x, y, k=1.0, style='', burchak=0):
-    """Toza tagliq (buklangan)."""
+def taglik(x, y, k=1.0, style='', burchak=0):
+    """Toza taglik (buklangan)."""
     return (f'<g transform="translate({n(float(x))} {n(float(y))}) rotate({burchak}) scale({k})"><g {style}>'
             f'<path d="M-17 -10 Q0 -5 17 -10 L15 6 Q0 13 -15 6 Z" fill="{OQ}" stroke="{SIYOH}" stroke-width="{KONTUR / k:.2f}" stroke-linejoin="round"/>'
             f'<path d="M-12 -3 H-7 M7 -3 H12" stroke="{MUHIT}" stroke-width="3" stroke-linecap="round"/></g></g>')

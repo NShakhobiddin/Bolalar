@@ -41,7 +41,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "3 yoshga kelib bola siz ketgach 10 daqiqada tinchlana oladi va boshqalarning xafa bo'lganini sezadi. CDC bu yoshda tinchlanish usullarini (chuqur nafas, o'yinchoqni quchoqlash) o'rgatishni maslahat beradi.",
+    "matn": "2 yoshga kelib bola boshqalarning xafa bo'lganini sezadi, 3 yoshga kelib siz ketgach 10 daqiqa ichida tinchlana oladi. CDC 3 yoshda tinchlanish usullarini (chuqur nafas, o'yinchoqni quchoqlash) o'rgatishni maslahat beradi.",
     "manba": [
       "S01"
     ],
@@ -69,7 +69,7 @@
     {
       "id": "q_qayta_hikoya",
       "nomi": "Bo'lgan voqeani birga qayta aytish",
-      "maqsad": "Qo'rquv yoki og'ir voqeani hazm qilish",
+      "maqsad": "Kundalik kichik qo'rquv yoki xafagarchilikni tushunib olish",
       "daqiqa": 10,
       "materiallar": [
         "Hech narsa kerak emas"
@@ -80,9 +80,11 @@
         "Yaxshi yakun bilan tugating: «Keyin tizzang tuzaldi va yana o'ynading»"
       ],
       "manba": [
-        "S75"
+        "S75",
+        "S202"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Bola gapirgisi kelmasa, majburlamang. Og'ir voqeadan keyin (avariya, zo'ravonlik, yaqinining o'limi) yoki qo'rquv cho'zilsa, shifokor yoki psixologga murojaat qiling"
     },
     {
       "id": "q_yangijoy",
@@ -147,16 +149,17 @@
         "O'yin maydonchasi, turnik, past daraxt"
       ],
       "qadamlar": [
-        "Bola o'zi tanlagan balandlikka chiqsin; yonida turing, lekin ko'tarib qo'ymang",
+        "Bola yoshiga mos jihozga o'zi chiqsin; yonida turing, lekin ko'tarib qo'ymang",
         "«Ehtiyot bo'l!» o'rniga: «Oyog'ingni qayerga qo'yasan?»",
         "Turnikda osilib turish, arg'imchoqni o'zi uchirish"
       ],
       "manba": [
         "S111",
-        "S01"
+        "S01",
+        "S198"
       ],
       "milliy": false,
-      "xavfsizlik": "Pastda yumshoq yer; singan jihoz, yo'l yoki suv yonida emas"
+      "xavfsizlik": "Pastda yumshoq qoplama (qum yoki maxsus qoplama; beton, asfalt emas); singan jihoz, yo'l yoki suv yonida emas. Chiqishdan oldin velosiped dubulg'asini, bo'yindagi taqinchoqni va bog'ichli kiyimni yeching: ilinib, bo'g'ilish xavfi bor"
     }
   ],
   "chop_etiladigan": [
@@ -185,7 +188,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 1 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 4 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -199,7 +202,7 @@
       ]
     },
     "qizil": {
-      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (2,5 yosh) ko'nikmalari ham yo'q; jahl chiqishida o'ziga zarar yetkazadi, doimiy zo'ravonlik qiladi yoki 25 daqiqadan uzoq tinchlana olmaydi",
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (2,5 yosh) ko'nikmalari ham yo'q; jahl paytida o'ziga zarar yetkazadi, ko'p jahllarida zo'ravonlik qiladi yoki jahli odatda 25 daqiqadan uzoq davom etadi",
       "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang",
       "manba": [
         "S01",
@@ -314,7 +317,7 @@
     },
     {
       "id": "mt_siegel",
-      "nomi": "Bog'lan va yo'naltir; Nomla — tinchlantir",
+      "nomi": "Avval tinchlantiring, keyin gaplashing",
       "muallif": "Daniel Siegel (psixiatr), Tina Payne Bryson",
       "goya": "Kuchli his-tuyg'u paytida bola mantiqni eshitmaydi: avval hissiy bog'lanish, keyin tushuntirish.",
       "dalil": "C",
@@ -426,6 +429,16 @@
       "id": "S166",
       "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
       "url": "https://doi.org/10.1542/peds.2025-075320"
+    },
+    {
+      "id": "S202",
+      "nomi": "AAP HealthyChildren: bolalar qo'rquvi va xavotiri",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Understanding-Childhood-Fears-and-Anxieties.aspx"
+    },
+    {
+      "id": "S198",
+      "nomi": "AAP HealthyChildren: o'yin maydonchasidagi xavfsizlik",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Safety-on-the-Playground.aspx"
     }
   ],
   "meta": {

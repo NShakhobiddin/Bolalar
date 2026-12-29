@@ -11,7 +11,7 @@
   ],
   "normal_holat": [
     {
-      "matn": "Qorni bilan yotganda boshini ko'taradi",
+      "matn": "Qorni bilan yotganda boshini ko'tarib turadi",
       "asl_matn": "Holds head up when on tummy",
       "soha": "Harakat",
       "manba": [
@@ -36,10 +36,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -69,10 +70,12 @@
     }
   ],
   "nega_muhim": {
-    "matn": "Harakat rivojlanishi boshdan boshlanadi: avval boshni ushlash, keyin qo'l bilan ushlash, keyin o'tirish va yurish. WHO yura olmaydigan chaqaloqqa kuniga kamida 30 daqiqa qorin bilan yotishni tavsiya qiladi.",
+    "matn": "Harakat rivojlanishi boshdan boshlanadi: avval boshni ushlash, keyin qo'l bilan ushlash, keyin o'tirish va yurish. WHO hali yura olmaydigan chaqaloqqa uyg'oq paytida, kun davomida bo'lib-bo'lib, jami kamida 30 daqiqa qorin bilan yotishni tavsiya qiladi. Bunda doim yonida bo'ling, uyquga esa chalqancha yotqizing.",
     "manba": [
       "S34",
-      "S04"
+      "S04",
+      "S06",
+      "S120"
     ],
     "dalil": "A"
   },
@@ -92,10 +95,11 @@
       ],
       "manba": [
         "S01",
-        "S04"
+        "S04",
+        "S120"
       ],
       "milliy": false,
-      "xavfsizlik": "Doim kuzatuv ostida"
+      "xavfsizlik": "Polda, tekis va qattiq joyda, doim yonida bo'ling. Uxlab qolsa — o'z o'rniga chalqancha yotqizing"
     },
     {
       "id": "t_ushla",
@@ -107,14 +111,16 @@
         "Ushlash oson yengil o'yinchoq"
       ],
       "qadamlar": [
-        "Adyol ustida chalqancha yotqizing",
+        "Poldagi adyol ustida chalqancha yotqizing",
         "O'yinchoqni qo'li yetadigan joyda tutib turing — cho'zilib ushlasin",
         "Oyog'i tegadigan joyga yumshoq narsa qo'ying — tepib o'ynasin"
       ],
       "manba": [
-        "S01"
+        "S01",
+        "S14"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Faqat polda, karavot yoki divanda emas: ag'darilib yiqilishi mumkin. Yonida bo'ling. O'yinchoq og'ziga sig'maydigan darajada katta bo'lsin"
     },
     {
       "id": "t_qorin0",
@@ -147,11 +153,12 @@
       "qadamlar": [
         "Kaftiga barmog'ingizni tekkizing — mahkam ushlaydi",
         "Oyog'i tagini sekin silang — barmoqlari bukiladi",
-        "Reflekslar qachon yo'qolishini “Reflekslar” jadvaliga qarab kuzatib boring"
+        "Kaft bilan ushlash odatda 5–6 oyda, oyoq barmoqlarining bukilishi 9–12 oyda yo'qoladi; har bolada biroz farq qiladi"
       ],
       "manba": [
         "S14",
-        "S24"
+        "S24",
+        "S189"
       ],
       "milliy": false
     }
@@ -176,7 +183,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 3 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 4 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -201,11 +208,12 @@
     {
       "id": "p_refleks",
       "nomi": "Saqlanib qolgan reflekslar",
-      "izoh": "Har bir refleks ma'lum yoshda yo'qoladi (“Reflekslar” jadvali)",
-      "qachon_shifokorga": "Refleks odatdagi yoshdan keyin ham saqlanib qolsa — shifokorga ko'rsating",
+      "izoh": "Har bir refleks ma'lum yoshda yo'qoladi: cho'chiganda qo'llarini yoyishi (Moro) taxminan 2 oydan keyin, og'zi bilan qidirishi 4 oyda, kafti bilan ushlab olishi 5–6 oyda. Muddat har bolada biroz farq qiladi.",
+      "qachon_shifokorga": "Refleks odatdagi yoshdan keyin ham saqlanib qolsa yoki tananing bir tomonida boshqacha bo'lsa — shifokorga ko'rsating",
       "manba": [
         "S24",
-        "S14"
+        "S14",
+        "S189"
       ]
     }
   ],
@@ -359,6 +367,21 @@
       "id": "S122",
       "nomi": "Bennett va hamk., Cochrane 2013: 6 oygacha chaqaloq massaji",
       "url": "https://doi.org/10.1002/14651858.CD005038.pub3"
+    },
+    {
+      "id": "S189",
+      "nomi": "AAP HealthyChildren: chaqaloq reflekslari jadvali",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Newborn-Reflexes.aspx"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S120",
+      "nomi": "AAP HealthyChildren: Back to Sleep, Tummy to Play",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Back-to-Sleep-Tummy-to-Play.aspx"
     }
   ],
   "meta": {

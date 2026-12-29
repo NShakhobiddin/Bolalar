@@ -37,10 +37,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 15 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 15 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -70,9 +71,9 @@
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "Istalgan xulqni darhol maqtang: “Qoshiqni o'zing ushlading!”",
-        "Istalmagan xulqqa kamroq e'tibor bering",
-        "“Yo'q”ni ko'p aytish o'rniga e'tiborini boshqa narsaga buring"
+        "Yaxshi xulqini darhol maqtang: “Qoshiqni o'zing ushlading!”",
+        "Zararsiz, lekin yoqmagan xulqqa kamroq e'tibor bering; xavfli bo'lsa, darhol to'xtating",
+        "“Yo'q”ni xavfli harakatlar uchun saqlang; boshqa paytda o'yinchoq berib, e'tiborini burib yuboring"
       ],
       "manba": [
         "S01"
@@ -107,8 +108,8 @@
       ],
       "qadamlar": [
         "Xotirjam turing, bolaning xavfsizligini ta'minlang",
-        "Tinchlanishi uchun xavfsiz joy bering",
-        "Jahl orqali xohlaganini bermang; tinchlangach quchoqlang va hissiyotni nomlang"
+        "Tinchlanishi uchun xavfsiz joy bering, o'zingiz yaqinida turing; quchoqqa kelsa, quchoqlang",
+        "Ursa yoki tishlasa, darhol to'xtating. Jahl orqali xohlaganini bermang; tinchlangach hissiyotni nomlang"
       ],
       "manba": [
         "S01",
@@ -162,7 +163,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 3 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 18 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -218,7 +219,7 @@
     {
       "id": "f_urish",
       "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
-      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. Amerika pediatrlar akademiyasi (AAP): bolani urmaslik kerak.",
       "manba": [
         "S67",
         "S68"
@@ -228,9 +229,10 @@
     {
       "id": "f_sakrash",
       "afsona": "Har chaqaloq ma'lum haftalarda “sakrash” qiladi",
-      "haqiqat": "“Wonder Weeks” sakrashlari ilmiy tasdiqlanmagan va natijalari takrorlanmagan; har bola o'z sur'atida rivojlanadi",
+      "haqiqat": "“Wonder Weeks” kitobidagi haftalik “sakrash”lar ilmiy tasdiqlanmagan va natijalari takrorlanmagan. Rivojlanishidan xavotir bo'lsa, buni “sakrash”ga yo'ymang: shifokor bilan gaplashing",
       "manba": [
-        "S20"
+        "S20",
+        "S01"
       ],
       "dalil": "B"
     }
@@ -347,6 +349,11 @@
       "id": "S118",
       "nomi": "WHO guidelines on parenting interventions to prevent maltreatment and enhance parent–child relationships (2022)",
       "url": "https://www.who.int/publications/i/item/9789240065505"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
     }
   ],
   "meta": {

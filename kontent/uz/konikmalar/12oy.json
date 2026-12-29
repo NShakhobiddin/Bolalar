@@ -16,7 +16,7 @@
    {
     "manba_maydon": "12oy_tana.normal_holat[2]",
     "matn": "Bola ovqat boʻlagi kabi mayda narsalarni bosh va koʻrsatkich barmogʻi orasida ushlab oladi.",
-    "savol": "Mayda narsani chimdib oladi"
+    "savol": "Ovqat boʻlagini bosh va koʻrsatkich barmogʻida oladi"
    }
   ],
   "12oy_aql": [
@@ -27,7 +27,7 @@
    },
    {
     "manba_maydon": "12oy_aql.normal_holat[1]",
-    "matn": "«Mama», «dada» yoki boshqa maxsus nom — bola endi ota-onasini shunday chaqiradi.",
+    "matn": "1 yoshda bola ota-onasini «oyi», «dada» yoki oʻziga xos boshqa nom bilan chaqiradi.",
     "savol": "Ota-onasini «mama», «dada» kabi chaqiradi"
    },
    {
@@ -66,7 +66,7 @@
    },
    {
     "manba_maydon": "12oy_muhit.normal_holat[1]",
-    "matn": "Ichishga suv yoki oddiy sut bering; sharbat iloji boricha kam boʻlsin."
+    "matn": "Ichishga ona suti, suv yoki oddiy sut bering; sharbat iloji boricha kam boʻlsin."
    },
    {
     "manba_maydon": "12oy_muhit.normal_holat[2]",

@@ -37,8 +37,8 @@
    },
    {
     "manba_maydon": "24oy_aql.normal_holat[3]",
-    "matn": "Bolaning imolari koʻpayadi: qoʻl silkitish va koʻrsatishga oʻpich yuborish, bosh irgʻash kabilar qoʻshiladi.",
-    "savol": "Bosh irgʻash kabi imolar qiladi"
+    "matn": "Bola qoʻl silkitish va barmogʻi bilan koʻrsatishdan tashqari, oʻpich yuboradi yoki bosh irgʻaydi.",
+    "savol": "Bosh irgʻash, oʻpich yuborish kabi imolar qiladi"
    },
    {
     "manba_maydon": "24oy_aql.normal_holat[4]",
@@ -82,7 +82,7 @@
    },
    {
     "manba_maydon": "24oy_muhit.normal_holat[1]",
-    "matn": "24 oyda bolani rejali autizm skriningidan oʻtkazish tavsiya etiladi."
+    "matn": "2 yoshda hamma bolaga autizm tekshiruvi tavsiya etiladi, shifokordan soʻrang."
    },
    {
     "manba_maydon": "24oy_muhit.normal_holat[2]",
@@ -90,11 +90,11 @@
    },
    {
     "manba_maydon": "24oy_muhit.normal_holat[3]",
-    "matn": "Bola kuniga kamida 180 daqiqa har xil harakat qilishi tavsiya etiladi."
+    "matn": "Bola kun davomida jami kamida 180 daqiqa harakatda boʻlsin: yurish ham, oʻyin ham hisob."
    },
    {
     "manba_maydon": "24oy_muhit.normal_holat[4]",
-    "matn": "Boʻgʻilish xavfi bor ovqatlarni 4 yoshgacha bermang yoki mayda toʻgʻrab bering."
+    "matn": "4 yoshgacha yongʻoq, pista, popkorn, qattiq konfet bermang; uzum va sosiskani mayda toʻgʻrang."
    }
   ]
  }

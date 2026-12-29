@@ -29,7 +29,7 @@ def a_qolcha_1():
     """Yaqindan: ona qoʻllari chaqaloq kaftlarini yuzi oldida birlashtiradi; chaqaloq qoʻllariga qaraydi.
     Keyin bir qoʻl oyogʻini sekin koʻtarib koʻrsatadi; chaqaloq oyogʻiga qaraydi."""
     s = Sahna(7.2)
-    bola, fon = yaqin(s, kiyim='tagliq')
+    bola, fon = yaqin(s, kiyim='taglik')
     birga = {'ch': (-6.5, -58), 'ong': (6.5, -58)}
     for yon in ('ch', 'ong'):
         d = bola.kaft_dam(yon)
@@ -57,7 +57,7 @@ QO_EGIL = 22
 
 def _qolcha_polda(s):
     """Ona tizzada, chaqaloq yonida chalqancha (oyoqlari onaga yaqin)."""
-    ona, bola = polda(s, kiyim='tagliq', bosh='ong', egil=QO_EGIL, bola_x=134, bk=1.05)
+    ona, bola = polda(s, kiyim='taglik', bosh='ong', egil=QO_EGIL, bola_x=134, bk=1.05)
     return ona, bola
 
 
@@ -101,7 +101,7 @@ def a_qolcha_3():
     """Ona toʻxtab kutadi (uch nuqta); chaqaloq oyogʻini koʻtarib unga qaraydi, ikki qoʻli bilan ushlaydi —
     ona kuladi."""
     s = Sahna(7.2)
-    ona, bola = polda(s, kiyim='tagliq', bola_x=266, bk=1.15)
+    ona, bola = polda(s, kiyim='taglik', bola_x=266, bk=1.15)
     ona.egil(6).qara(4, 3.5).qis(20).kul(62, 96)
     tepish(bola, sekin=True)
     tov = bola.tovon_dam('ong')
@@ -419,7 +419,7 @@ def a_mato_1():
     """Yaqindan: ona qoʻli atlas boʻlagini chaqaloq koʻkragi ustiga tutadi — chaqaloq qoʻllari bilan unga tegadi,
     silaydi; keyin mato oyoqlari ostiga qoʻyiladi — oyoqlari bilan tegadi."""
     s = Sahna(7.2)
-    bola, fon = yaqin(s, kiyim='tagliq')
+    bola, fon = yaqin(s, kiyim='taglik')
     B = -40
     kok, oyoq = bola.sahnaga(0, -42), bola.sahnaga(0, -4)
     mato = _mato('atlas', 78, 64)
@@ -453,7 +453,7 @@ def a_mato_2():
     """Ona yonida egilib, jun boʻlagini chaqaloq koʻkragi ustiga tutadi va «Yumshoq» deydi; chaqaloq qoʻllari
     bilan tegadi. Keyin atlasni olib «Silliq» deydi. Yonida taxlangan matolar."""
     s = Sahna(7.6)
-    ona, bola = polda(s, kiyim='tagliq', ona_x=112, bola_x=268, bk=1.05, egil=18)
+    ona, bola = polda(s, kiyim='taglik', ona_x=112, bola_x=268, bk=1.05, egil=18)
     kok = bola.sahnaga(0, -44)
     burchak = (kok[0] - 24, kok[1] - 16)
     tepa = (kok[0] - 44, kok[1] - 84)          # matolar shu yerda almashtiriladi (chaqaloq ustida emas)
@@ -480,7 +480,7 @@ def a_mato_3():
     ikki qoʻli bilan ushlaydi. Ona qoʻli matoni biroz tortadi — chaqaloq qoʻyib yubormaydi; ona qoʻyib yuboradi,
     mato chaqaloqda qoladi. Mato yuziga yopilmaydi."""
     s = Sahna(7.6)
-    bola, fon = yaqin(s, kiyim='tagliq')
+    bola, fon = yaqin(s, kiyim='taglik')
     B = -40
     kok = bola.sahnaga(0, -40)
     mato = _mato('sochiq', 74, 58)
@@ -595,7 +595,7 @@ CH_SUV = 188                     # suv chizigʻi: koʻkrakdan past
 
 def _chomil_bola(s):
     x, y, k = CH_BOLA
-    bola = Chaqaloq(s, x, y, k=k, holat='tik', kiyim='tagliq').qara(-2, -2)
+    bola = Chaqaloq(s, x, y, k=k, holat='tik', kiyim='taglik').qara(-2, -2)
     for yon, z in (('ch', -1), ('ong', 1)):
         bola.qol(yon, (z * 38, -48))
     return bola

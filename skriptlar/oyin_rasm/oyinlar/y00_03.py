@@ -550,7 +550,7 @@ def q_silash_1():
 def q_silash_2():
     """Ona chaqaloq oyogʻini sondan tovongacha sekin silaydi va xirgoyi qiladi (yumuq lablar, notalar)."""
     s = Sahna(6.4)
-    ona, bola = polda(s, kiyim='tagliq', bosh='ong', egil=22, bola_x=128)
+    ona, bola = polda(s, kiyim='taglik', bosh='ong', egil=22, bola_x=128)
     son, tovon = bola.sahnaga(-10, -30), bola.sahnaga(*bola.tovon_dam('ch'))
     tepa = lambda p: (p[0] + 2, p[1] - 12)
     yol = {0: son}
@@ -571,7 +571,7 @@ def q_silash_3():
     """Yaqindan: qoʻl chaqaloq qoʻlini yelkadan kaftigacha silaydi. Chaqaloq yuzini burib, qovogʻini soladi —
     qoʻl darhol toʻxtaydi va olinadi; chaqaloq tinchlanadi. Kalit — qoʻl olingan, chaqaloq yuzini burgan."""
     s = Sahna(6.4)
-    bola, fon = yaqin(s, kiyim='tagliq')
+    bola, fon = yaqin(s, kiyim='taglik')
     yelka = bola.sahnaga(-17, -58)
     kaft = bola.sahnaga(*bola.kaft_dam('ch'))
     chet = (40, 330, 30)

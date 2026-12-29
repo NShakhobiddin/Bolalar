@@ -136,10 +136,14 @@ export interface Tashvish {
   javob: string
   /** Yoshga qarab boshqa holat: bola `dan` oyga yetganda rang, holat va javob almashadi. */
   yosh_boyicha?: { dan: number; rang: Rang; holat_matni: string; javob?: string }[]
+  /** Xuddi shunday, lekin `dan` tugʻilgandan beri oʻtgan kunlarda. */
+  kun_boyicha?: Tashvish['yosh_boyicha']
   nima_qilay: string[]
   nomi: string
   izoh: string
   qachon_shifokorga: string
+  /** Xavfli belgilar: alohida qizil blokda chiqadi. */
+  darhol?: string
   m: string[]
 }
 

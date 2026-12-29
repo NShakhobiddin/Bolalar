@@ -170,7 +170,7 @@
       "maqsad": "Mas'uliyat, o'ziga ishonch",
       "daqiqa": 10,
       "materiallar": [
-        "Yumushlar jadvali (chop etiladigan)"
+        "Yumushlar jadvali (qog'ozga o'zingiz chizib oling)"
       ],
       "qadamlar": [
         "4–5 yosh: o'yinchoqni yig'ishtirish, paypoq juftlash, dasturxonga qoshiq qo'yish",
@@ -192,7 +192,7 @@
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "Biri ko'zini yumib 10 (yoki 20) gacha sanaydi, qolganlar bekinadi",
+        "Izlovchi ko'zini yumib 10 gacha sanaydi, qolganlar bekinadi. Bola sanashni hali bilmasa, katta odam birga sanaydi",
         "Izlovchi topgach, keyingi izlovchi bo'ladi",
         "Xavfsiz joylarni oldindan kelishib oling"
       ],
@@ -332,7 +332,7 @@
     {
       "id": "f_urish",
       "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
-      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. Amerika pediatrlar akademiyasi (AAP): bolani urmaslik kerak.",
       "manba": [
         "S67",
         "S68"
@@ -365,7 +365,7 @@
     },
     {
       "id": "mt_kazdin",
-      "nomi": "ABC va «ijobiy qarama-qarshi»",
+      "nomi": "Yaxshi xulqni o'rgatish va maqtash",
       "muallif": "Alan Kazdin (Yel universiteti)",
       "goya": "Yomon xulqni to'xtatish uchun uning o'rnini bosadigan yaxshi xulqni o'rgatish va mashq qildirish.",
       "dalil": "A",

@@ -29,10 +29,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 12 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 12 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -56,7 +57,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "Uy ishlariga taqlid, kiyinishga yordam, qoshiq bilan yeyish — mustaqillikning boshlanishi. CDC bolani kundalik ishlarga jalb qilishni maslahat beradi.",
+    "matn": "1 yoshda bola siz bilan “chapak-chapak” kabi o'yinlar o'ynaydi. Qoshiq ishlatishga urinish, kiyinishga yordam berish va uy ishlariga taqlid keyinroq — 18 oy atrofida kutiladi.",
     "manba": [
       "S01"
     ],
@@ -116,11 +117,12 @@
       "manba": [
         "S01"
       ],
-      "milliy": false
+      "milliy": false,
+      "osonroq": "6–8 oyda: o'yinchoqni uzating, ushlasa quvoning; qaytarib berishini hali kutmang"
     },
     {
       "id": "a_owl",
-      "nomi": "Kut va tingla (OWL)",
+      "nomi": "Kuzating, kuting, tinglang",
       "maqsad": "Bolaga gapirish fursatini berish",
       "daqiqa": 5,
       "materiallar": [
@@ -178,7 +180,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 2 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 15 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -200,16 +202,6 @@
     }
   },
   "muammolar": [
-    {
-      "id": "p_autizm",
-      "nomi": "Autizm belgilarini kuzatish",
-      "izoh": "9 oyda ismiga qaraydi; 15 oyda so'rash uchun, 18 oyda qiziq narsani ko'rsatish uchun barmog'ini ishlatadi",
-      "qachon_shifokorga": "Bu ko'nikmalar yo'q bo'lsa yoki xavotiringiz bo'lsa — skrining so'rang (18 va 24 oyda rejali)",
-      "manba": [
-        "S01",
-        "S09"
-      ]
-    },
     {
       "id": "p_ism",
       "nomi": "Ismiga qaramaydi",
@@ -235,7 +227,7 @@
     {
       "id": "f_urish",
       "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
-      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. Amerika pediatrlar akademiyasi (AAP): bolani urmaslik kerak.",
       "manba": [
         "S67",
         "S68"
@@ -275,7 +267,8 @@
       "dalil": "B",
       "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
       "manba": [
-        "S85"
+        "S85",
+        "S43"
       ]
     },
     {
@@ -359,6 +352,16 @@
       "id": "S185",
       "nomi": "AAP HealthyChildren.org: bolalarda eshitish pasayishi (2026)",
       "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Hearing-Loss.aspx"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S43",
+      "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2021-052227"
     }
   ],
   "meta": {

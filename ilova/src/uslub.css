@@ -1390,11 +1390,24 @@ strong {
   text-wrap: pretty;
 }
 
-.shoshilinch {
-  margin-bottom: 8px;
+.boshqa-yosh {
+  margin: 0 4px 16px;
+  color: var(--matn);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* Xavfli belgilar: kvadrat shakl, soʻz va qizil tus birga. */
+.darhol {
+  background: color-mix(in srgb, var(--qizil) 16%, var(--karta));
+}
+
+.darhol .kichik-nom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
   color: var(--siyoh);
-  font-size: 16px;
-  font-weight: 600;
 }
 
 .hukm-qator {

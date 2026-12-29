@@ -36,19 +36,21 @@
       ]
     },
     {
-      "matn": "Eshitishi to'liq rivojlangan",
+      "matn": "Eshitishi to'liq rivojlangan; shunday bo'lsa ham, eshitish tekshiruvi kerak",
       "asl_matn": "Hearing is fully mature",
       "soha": "Eshitish",
       "manba": [
-        "S25"
+        "S25",
+        "S192"
       ]
     },
     {
-      "matn": "Baland tovushni taniydi va unga javob qaytaradi",
+      "matn": "Baland tovushni sezadi va reaksiya qiladi (cho'chiydi, ko'zini pirpiratadi yoki buriladi)",
       "asl_matn": "Recognizes and reacts to loud sounds",
       "soha": "Eshitish",
       "manba": [
-        "S25"
+        "S25",
+        "S192"
       ]
     },
     {
@@ -107,7 +109,7 @@
       "maqsad": "Ko'rishni rag'batlantirish",
       "daqiqa": 3,
       "materiallar": [
-        "Oq-qora kontrast kartalar (chop etiladi)"
+        "Oq qog'ozga qora qalam bilan chizilgan yirik shakllar: chiziqlar, doira, kvadrat"
       ],
       "qadamlar": [
         "Kartani 20–30 sm masofada ko'rsating",
@@ -160,7 +162,7 @@
     },
     {
       "id": "a_3t",
-      "nomi": "3T suhbati: diqqat qil, gapir, navbat ber",
+      "nomi": "Suhbat: diqqat qiling, gapiring, navbat bering",
       "maqsad": "Nutq va muloqot",
       "daqiqa": 10,
       "materiallar": [
@@ -206,7 +208,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi belgilar kuzatilmoqda",
-      "harakat": "Mashg'ulotlarni davom ettiring, 2 oylik ro'yxatni oldindan ko'rib qo'ying",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S25"
       ]
@@ -230,11 +232,12 @@
     {
       "id": "p_kozqiy",
       "nomi": "Ko'zning qiyshayishi",
-      "izoh": "Dastlabki 2 oyda ko'zlar ba'zan qiyshayishi yoki chetga surilishi me'yor",
-      "qachon_shifokorga": "2 oydan keyin ham davom etsa — ko'rikda shifokorga ayting",
+      "izoh": "Dastlabki 2 oyda ko'zlar ba'zan qiyshayishi yoki chetga surilishi me'yor; 2–3 oyda ikkala ko'z birga qaray boshlaydi. 4 oydan keyin tez-tez qiyshayishi odatda me'yor emas.",
+      "qachon_shifokorga": "2–3 oydan keyin ham ko'zlar birga qaramasa; 3 oyda ko'zi bilan narsani kuzatmasa; 4 oydan keyin tez-tez qiyshaysa; qorachiqda oq yoki kulrang dog' ko'rinsa; ko'z tez-tez titrasa — shifokorga ayting",
       "manba": [
         "S25",
-        "S31"
+        "S31",
+        "S187"
       ]
     }
   ],
@@ -242,9 +245,10 @@
     {
       "id": "f_sakrash",
       "afsona": "Har chaqaloq ma'lum haftalarda “sakrash” qiladi",
-      "haqiqat": "“Wonder Weeks” sakrashlari ilmiy tasdiqlanmagan va natijalari takrorlanmagan; har bola o'z sur'atida rivojlanadi",
+      "haqiqat": "“Wonder Weeks” kitobidagi haftalik “sakrash”lar ilmiy tasdiqlanmagan va natijalari takrorlanmagan. Rivojlanishidan xavotir bo'lsa, buni “sakrash”ga yo'ymang: shifokor bilan gaplashing",
       "manba": [
-        "S20"
+        "S20",
+        "S01"
       ],
       "dalil": "B"
     },
@@ -380,6 +384,16 @@
       "id": "S166",
       "nomi": "AAP 2026: Digital Ecosystems, Children, and Adolescents (Munzer va hamk., Pediatrics)",
       "url": "https://doi.org/10.1542/peds.2025-075320"
+    },
+    {
+      "id": "S187",
+      "nomi": "AAP HealthyChildren: ko'rish muammosi belgilari (2024)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/eyes/Pages/Warning-Signs-of-Vison-Problems-in-Children.aspx"
+    },
+    {
+      "id": "S192",
+      "nomi": "AAP HealthyChildren: chaqaloqlarda eshitish tekshiruvi",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Purpose-of-Newborn-Hearing-Screening.aspx"
     }
   ],
   "meta": {

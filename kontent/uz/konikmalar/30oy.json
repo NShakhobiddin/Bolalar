@@ -43,7 +43,7 @@
    {
     "manba_maydon": "30oy_aql.normal_holat[4]",
     "matn": "Oʻyinda bola bir narsani boshqasi oʻrnida ishlatadi: kubikni ovqat qilib qoʻgʻirchoqqa yediradi.",
-    "savol": "Narsani boshqa narsa deb oʻynaydi"
+    "savol": "Oʻyinda bir narsani boshqasi oʻrnida ishlatadi"
    },
    {
     "manba_maydon": "30oy_aql.normal_holat[5]",
@@ -53,7 +53,7 @@
    {
     "manba_maydon": "30oy_aql.normal_holat[6]",
     "matn": "«Oʻyinchoqni qoʻy va eshikni yop» desangiz, bola ikkala ishni ham bajaradi.",
-    "savol": "Ikki qadamli topshiriqni bajaradi"
+    "savol": "Bir gapda aytilgan ikki ishni bajaradi"
    },
    {
     "manba_maydon": "30oy_aql.normal_holat[7]",
@@ -72,7 +72,7 @@
    {
     "manba_maydon": "30oy_jamiyat.normal_holat[0]",
     "matn": "Bu yoshda bola boshqa bolalar bilan yonma-yon oʻynaydi, goho ularning oʻyiniga qoʻshiladi.",
-    "savol": "Boshqa bolalar yonida oʻynaydi"
+    "savol": "Bolalar yonida, baʼzan ular bilan birga oʻynaydi"
    },
    {
     "manba_maydon": "30oy_jamiyat.normal_holat[1]",
@@ -92,7 +92,7 @@
    },
    {
     "manba_maydon": "30oy_muhit.normal_holat[1]",
-    "matn": "30 oyda bolani rejali rivojlanish skriningidan oʻtkazish tavsiya etiladi."
+    "matn": "2,5 yoshda hamma bolaga rivojlanish tekshiruvi tavsiya etiladi, shifokordan soʻrang."
    },
    {
     "manba_maydon": "30oy_muhit.normal_holat[2]",
@@ -100,11 +100,11 @@
    },
    {
     "manba_maydon": "30oy_muhit.normal_holat[3]",
-    "matn": "Bolaga kuniga kamida 180 daqiqa har xil harakat tavsiya etiladi."
+    "matn": "Bola kun davomida jami kamida 180 daqiqa harakatda boʻlsin: yurish ham, oʻyin ham hisob."
    },
    {
     "manba_maydon": "30oy_muhit.normal_holat[4]",
-    "matn": "Boʻgʻilish xavfi bor ovqatlarni 4 yoshgacha bermang yoki mayda toʻgʻrab bering."
+    "matn": "4 yoshgacha yongʻoq, pista, popkorn, qattiq konfet bermang; uzum va sosiskani mayda toʻgʻrang."
    }
   ]
  }

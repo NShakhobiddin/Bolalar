@@ -20,11 +20,12 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 15 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi. Mustaqil yurish 8,2–17,6 oy oralig'ida me'yor (WHO).",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 15 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi. Mustaqil yurish 8,2–17,6 oy oralig'ida me'yor (WHO).",
     "manba": [
       "S01",
       "S02",
-      "S03"
+      "S03",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -72,9 +73,11 @@
         "Ipli o'yinchoqni ortidan tortib yurishga undang"
       ],
       "manba": [
-        "S01"
+        "S01",
+        "S201"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Ipli o'yinchoq bilan faqat yoningizda o'ynasin; o'yindan keyin olib qo'ying, karavotida qoldirmang: ip bo'yniga o'ralishi mumkin"
     },
     {
       "id": "t_pufak",
@@ -87,12 +90,14 @@
       "qadamlar": [
         "Pufaklarni puflang, bola ushlab yorsin",
         "Pufaklar haqida gapiring: “katta”, “kichik”, “uchib ketdi”",
-        "Navbat bilan siz va bola puflang"
+        "Yana puflang: endi ikki qo'llab chapak chalib yorsin"
       ],
       "manba": [
-        "S01"
+        "S01",
+        "S14"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Idish va puflagichni bolaga bermang: sovunli suvni ichib qo'yishi mumkin. Polga tomgan suvni arting"
     },
     {
       "id": "t_itar",
@@ -140,7 +145,7 @@
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "Chanqaganda suv yoki oddiy sut bering",
+        "Chanqaganda suv, ona suti yoki oddiy sut bering",
         "Sharbatni juda kam bering yoki umuman bermang",
         "Shirin ichimliklarni uyda saqlamang"
       ],
@@ -170,7 +175,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 1 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 18 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -195,8 +200,8 @@
     {
       "id": "p_yurish",
       "nomi": "Hali yurmaydi",
-      "izoh": "Mustaqil yurish 8,2–17,6 oy oralig'ida me'yor",
-      "qachon_shifokorga": "18 oyda hech narsani ushlamay yurmasa — shifokor bilan gaplashing",
+      "izoh": "Mustaqil yurish 8,2–17,6 oy oralig'ida me'yor. 15 oyga kelib ko'p bolalar o'zi bir necha qadam tashlaydi.",
+      "qachon_shifokorga": "15 oyda ham o'zi qadam tashlamasa — shifokorga aytib qo'ying; 18 oyda hech narsani ushlamay yurmasa — shifokorga ko'rsating",
       "manba": [
         "S03",
         "S01"
@@ -205,10 +210,11 @@
     {
       "id": "p_tish",
       "nomi": "Tish chiqishi",
-      "izoh": "Yengil injiqlik, ko'p so'lak, qattiq narsani tishlash istagi, milk shishishi",
-      "qachon_shifokorga": "38,3°C dan yuqori isitma — bu tish emas, boshqa sabab; shifokorga",
+      "izoh": "Yengil injiqlik, ko'p so'lak, qattiq narsani tishlash istagi, milk shishishi. Milkni barmoq bilan sekin silash yoki qattiq rezina tishlagich berish mumkin (muzlatilgani zarar qilishi mumkin). Og'riqsizlantiruvchi gel va kahrabo marjon xavfli.",
+      "qachon_shifokorga": "38,3°C dan yuqori isitma — bu tish emas, boshqa sabab: shifokorga ko'rsating",
       "manba": [
-        "S14"
+        "S14",
+        "S188"
       ]
     },
     {
@@ -225,16 +231,17 @@
     {
       "id": "f_yurgich",
       "afsona": "Yurgich (xodunok) yurishni tezlashtiradi",
-      "haqiqat": "CDC yurgich ishlatmaslikni maslahat beradi; yurishni itariladigan o'yinchoq bilan xavfsiz mashq qilish yaxshiroq",
+      "haqiqat": "Yurgich yurishni tezlashtirmaydi, hatto kechiktirishi mumkin. Unda bola zinadan yiqilishi yoki kuyishi mumkin, ko'pincha katta odam qarab turganda ham. CDC ham ishlatmaslikni maslahat beradi",
       "manba": [
-        "S01"
+        "S01",
+        "S206"
       ],
       "dalil": "A"
     },
     {
       "id": "f_tishisitma",
       "afsona": "Tish chiqqanda yuqori isitma bo'ladi",
-      "haqiqat": "Tish chiqishi 38,3°C dan yuqori isitma bermaydi — yuqori isitma boshqa sababdan",
+      "haqiqat": "Tish chiqishi 38,3°C dan yuqori isitma bermaydi: yuqori isitma boshqa sababdan, shifokorga murojaat qiling",
       "manba": [
         "S14"
       ],
@@ -269,7 +276,8 @@
       "dalil": "B",
       "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
       "manba": [
-        "S85"
+        "S85",
+        "S43"
       ]
     },
     {
@@ -365,6 +373,31 @@
       "id": "S170",
       "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
       "url": "https://doi.org/10.1017/s0305000900010485"
+    },
+    {
+      "id": "S188",
+      "nomi": "AAP HealthyChildren: tish chiqishi (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-4-to-7-Months.aspx"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S201",
+      "nomi": "AAP HealthyChildren: xavfsiz o'yinchoq tanlash",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/How-to-Buy-Safe-Toys.aspx"
+    },
+    {
+      "id": "S206",
+      "nomi": "AAP HealthyChildren: yurgich (xodunok) xavfi",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Baby-Walkers-A-Dangerous-Choice.aspx"
+    },
+    {
+      "id": "S43",
+      "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2021-052227"
     }
   ],
   "meta": {

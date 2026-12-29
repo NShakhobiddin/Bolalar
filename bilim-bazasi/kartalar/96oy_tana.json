@@ -98,7 +98,7 @@
         "S110"
       ],
       "milliy": true,
-      "xavfsizlik": "Qo'llarni bilakdan emas, kaftdan ushlash; kichiklar sekin yugursin"
+      "xavfsizlik": "Qo'llarni bilakdan emas, kaftdan ushlash. Yumshoq yerda, katta odam nazoratida o'ynang; kichiklar sekin yugursin. Zanjir uzilmasa, itarmaydi"
     },
     {
       "id": "t_bogbon",
@@ -106,8 +106,8 @@
       "maqsad": "Mayda va yirik harakat, tabiatni kuzatish",
       "daqiqa": 15,
       "materiallar": [
-        "Tuvak yoki ariqcha, tuproq, urug' (loviya, rayhon)",
-        "Kichik suv idishi"
+        "Tuvak yoki hovlidagi kichik egat (suvli ariq yonida emas), tuproq, urug' (loviya, rayhon)",
+        "Kichkina suv idishi"
       ],
       "qadamlar": [
         "Urug' eking va sug'oring",
@@ -121,7 +121,7 @@
         "S43"
       ],
       "milliy": false,
-      "xavfsizlik": "Loviya urug'i 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting. Suv idishini ishdan keyin bo'shating"
+      "xavfsizlik": "Loviya urug'i 3 yoshgacha bo'lgan bolalar uchun bo'g'ilish xavfi: ularning qo'li yetmaydigan joyda turing. Ishdan keyin idishdagi suvni to'king, qo'lni yuving"
     },
     {
       "id": "t_tirmashish",
@@ -132,16 +132,17 @@
         "O'yin maydonchasi, turnik, past daraxt"
       ],
       "qadamlar": [
-        "Bola o'zi tanlagan balandlikka chiqsin; yonida turing, lekin ko'tarib qo'ymang",
+        "Bola yoshiga mos jihozga o'zi chiqsin; yonida turing, lekin ko'tarib qo'ymang",
         "«Ehtiyot bo'l!» o'rniga: «Oyog'ingni qayerga qo'yasan?»",
         "Turnikda osilib turish, arg'imchoqni o'zi uchirish"
       ],
       "manba": [
         "S111",
-        "S01"
+        "S01",
+        "S198"
       ],
       "milliy": false,
-      "xavfsizlik": "Pastda yumshoq yer; singan jihoz, yo'l yoki suv yonida emas"
+      "xavfsizlik": "Pastda yumshoq qoplama (qum yoki maxsus qoplama; beton, asfalt emas); singan jihoz, yo'l yoki suv yonida emas. Chiqishdan oldin velosiped dubulg'asini, bo'yindagi taqinchoqni va bog'ichli kiyimni yeching: ilinib, bo'g'ilish xavfi bor"
     },
     {
       "id": "t_tish2",
@@ -157,10 +158,11 @@
         "Kuniga 2 marta: nonushtadan keyin va yotishdan oldin",
         "Pastani katta odam qo'yadi — no'xatdek",
         "Qo'shiq tugaguncha cho'tkalang; pastani tupuring, chayqamang",
-        "Taxminan 8 yoshgacha oxirida siz «tekshirib» qo'ying"
+        "Taxminan 10 yoshgacha cho'tkalashda yordam bering yoki kuzatib turing"
       ],
       "manba": [
-        "S45"
+        "S45",
+        "S203"
       ],
       "milliy": false
     },
@@ -281,7 +283,7 @@
     {
       "id": "f_enurez",
       "afsona": "Siyib qo'ygan bolani uyaltirish yoki jazolash kerak — ataylab qiladi",
-      "haqiqat": "Kechasi siyib qo'yish ataylab emas; 5 yoshda har 6 boladan biri va 7 yoshda har 10 boladan biri shunday. Jazo yordam bermaydi, aksincha stressni oshiradi.",
+      "haqiqat": "Kechasi siyib qo'yish ataylab emas; 5 yoshda har 6 boladan biri va 7 yoshda har 10 boladan biri shunday. Jazo yordam bermaydi, aksincha stressni oshiradi. 6 oy quruq bo'lgandan keyin qayta boshlansa — shifokorga",
       "manba": [
         "S49"
       ],
@@ -468,6 +470,16 @@
       "id": "S167",
       "nomi": "CDC: About Childhood Lead Poisoning Prevention",
       "url": "https://www.cdc.gov/lead-prevention/about/index.html"
+    },
+    {
+      "id": "S198",
+      "nomi": "AAP HealthyChildren: o'yin maydonchasidagi xavfsizlik",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Safety-on-the-Playground.aspx"
+    },
+    {
+      "id": "S203",
+      "nomi": "AAP HealthyChildren: tish parvarishi",
+      "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Brushing-Up-on-Oral-Health-Never-Too-Early-to-Start.aspx"
     }
   ],
   "meta": {

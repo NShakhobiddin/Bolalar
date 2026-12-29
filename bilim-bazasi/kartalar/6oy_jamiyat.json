@@ -20,10 +20,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 6 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 6 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -41,7 +42,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "Ismini aytganda qarash va navbatma-navbat o'yin — 9 oy atrofidagi muhim ko'nikmalar. Ular keyingi muloqot uchun zamin bo'ladi.",
+    "matn": "Chaqaloq yaqinlarini taniydi va ularga nigoh, tovush bilan murojaat qiladi. Siz javob qaytarsangiz, miyadagi bog'lanishlar mustahkamlanadi — bu keyingi muloqot uchun zamin.",
     "manba": [
       "S01",
       "S13"
@@ -83,7 +84,8 @@
       "manba": [
         "S01"
       ],
-      "milliy": false
+      "milliy": false,
+      "osonroq": "6–8 oyda: o'yinchoqni uzating, ushlasa quvoning; qaytarib berishini hali kutmang"
     },
     {
       "id": "j_kuku",
@@ -96,12 +98,14 @@
       "qadamlar": [
         "Yuzingizni qo'l yoki ro'mol bilan yoping",
         "“Ku-ku!” deb oching",
-        "Bola kulsa — takrorlang; keyin uning yuzini yoping"
+        "Bola kulsa — takrorlang. Ro'molni faqat o'z yuzingizga tuting"
       ],
       "manba": [
         "S01"
       ],
-      "milliy": true
+      "milliy": true,
+      "xavfsizlik": "Ro'molni bolaning yuziga yopmang",
+      "qiyinroq": "9 oydan: ro'molni o'z boshingizga yoping, bola uni tortib olsin"
     },
     {
       "id": "j_ota",
@@ -113,7 +117,7 @@
       ],
       "qadamlar": [
         "Otasi ham chaqaloqni ko'tarib gaplashsin, alla aytsin",
-        "Cho'miltirish yoki tagliq almashtirishni navbatma-navbat qiling",
+        "Cho'miltirish yoki taglik almashtirishni navbatma-navbat qiling",
         "Ona dam olishi uchun tunda navbat oling"
       ],
       "manba": [
@@ -162,7 +166,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 1 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 9 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -327,6 +331,11 @@
       "id": "S185",
       "nomi": "AAP HealthyChildren.org: bolalarda eshitish pasayishi (2026)",
       "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Hearing-Loss.aspx"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
     }
   ],
   "meta": {

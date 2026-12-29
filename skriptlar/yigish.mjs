@@ -349,8 +349,10 @@ export function savollarPaketi(til) {
             })),
           }
         : {}),
+      // Kunlar bilan oʻlchanadigan chegara: «3 haftada ham vazniga qaytmasa» (oy nuqtasi buni bilmaydi).
+      ...(q.kun_boyicha ? { kun_boyicha: q.kun_boyicha.map((b) => ({ dan: b.dan_kun, rang: b.holat_rangi, holat_matni: b.holat_matni, javob: b.javob })) } : {}),
       nima_qilay: (q.nima_qilay ?? []).map((b) => b.matn),
-      ...bazaMatni(til, 'muammolar.json', p.id, ['nomi', 'izoh', 'qachon_shifokorga'], p),
+      ...bazaMatni(til, 'muammolar.json', p.id, ['nomi', 'izoh', 'qachon_shifokorga', 'darhol'], p),
       m: p.manba ?? [],
     }
   })

@@ -173,20 +173,16 @@ def _quti(s, x, y=YER, k=1.0):
     return orqa, old, (tx, ty), cid, kes
 
 
-def _zanjir(soni, k=0.75, boshi=0):
-    """Bir-biriga bogʻlangan roʻmolchalar: kaftdan (0, 0) pastga osilib turadi."""
-    nat = ''
-    for i in range(soni):
-        y = (8 + i * 26) * k
-        nat += f'<g transform="translate({(-2 if i % 2 else 2) * k:.1f} {y:.1f})">{_romolcha(RM_RANG[(boshi + i) % 4], k, 8 if i % 2 else -8)}</g>'
-        nat += f'<circle cx="0" cy="{y + 13 * k:.1f}" r="{3.2 * k:.1f}" fill="{OQ}" stroke="{SIYOH}" stroke-width="1.6"/>'
-    return nat
+def _bitta(i, k=0.9):
+    """Bitta alohida roʻmolcha: kaftdan (0, 0) pastga osilib turadi. Roʻmolchalar bir-biriga bogʻlanmaydi
+    (uzun arqon boʻlsa, boʻgʻilish xavfi: baza, t_romol, «Xavfsizlik»)."""
+    return f'<g transform="translate(0 {12 * k:.1f})">{_romolcha(RM_RANG[i], k, 6)}</g>'
 
 
 @sahna('t_romol', 1)
 def t_romol_1():
     """Yaqindan: ona roʻmolchalarni birma-bir qutining tirqishiga tiqadi; oxirgisining uchini chiqarib
-    qoʻyadi. Bogʻlangan roʻmolchalar zanjiri qisqaradi."""
+    qoʻyadi. Roʻmolchalar alohida-alohida."""
     s = Sahna(7.2)
     orqa, old, (tx, ty), cid, kes = _quti(s, 138, 252, k=2.5)
     stol = (f'<rect x="-10" y="226" width="350" height="80" fill="{TANA}" stroke="{SIYOH}" stroke-width="{KONTUR}"/>'
@@ -224,25 +220,26 @@ def _romol_sahna(s, bola_x=218):
 
 
 def _uyum(s, soni, x, y=YER - 2, oraliq=()):
-    """Polda yotgan, tortib chiqarilgan roʻmolchalar uyumi: i-roʻmolcha oraliq[i] da koʻrinadi."""
+    """Polda yotgan, tortib chiqarilgan roʻmolchalar uyumi: i-roʻmolcha oraliq[i] da koʻrinadi
+    (None — boshidan bor)."""
     nat = ''
     for i in range(soni):
         dx, dy, g = ((0, 0, -10), (16, -4, 14), (-12, -6, 6), (8, -12, -20))[i]
-        st = s.pop(*oraliq[i]) if i < len(oraliq) else ''
+        st = s.pop(*oraliq[i]) if i < len(oraliq) and oraliq[i] else ''
         nat += f'<g transform="translate({x + dx} {y + dy})"><g {st}>{_romolcha(RM_RANG[i], 0.75, g)}</g></g>'
     return nat
 
 
 @sahna('t_romol', 2)
 def t_romol_2():
-    """Ona qutidagi roʻmolchaning uchidan ushlab, sekin yuqoriga tortadi: bogʻlangan roʻmolchalar birin-ketin
-    chiqadi. Chaqaloq hayron boʻlib qaraydi, keyin kuladi. Ona roʻmolchalarni qaytarib tiqadi."""
+    """Ona qutidagi roʻmolchaning uchidan ushlab, sekin yuqoriga tortadi: bitta roʻmolcha
+    chiqadi. Chaqaloq hayron boʻlib qaraydi, keyin kuladi. Ona roʻmolchani qaytarib tiqadi."""
     s = Sahna(6.4)
     ona, bola, fon = _romol_sahna(s)
     orqa, old, (tx, ty), cid, kes = _quti(s, RM_X, k=RM_K)
     ust, tep = ona.mahalliy(tx + 4, ty - 4), ona.mahalliy(tx + 4, ty - 66)
     ona.qol('ong', tep, {0: 'dam', 10: 'dam', 18: ust, 24: ust, 56: tep, 74: tep, 88: ust, 94: ust, 100: 'dam'}, tomon='past')
-    zan = ona.kaftda('ong', _zanjir(4, 0.75), siljish=(-3, 2))
+    zan = ona.kaftda('ong', _bitta(0, 1.05), siljish=(-3, 2))
     ona.qara(4, 1, {0: (4, 3), 20: (4, 3), 30: (4, 1), 100: (4, 1)}).kul(60, 90).gapir(30, 54, qadam=8)
     bola.qara(-3, -1, {0: (-3, 2), 24: (-3, 2), 40: (-3, -1), 100: (-3, -1)})
     bola.qatlam('qosh_baland', (34, 58)).qatlam('ogiz_o', (34, 58), kalit=False).kul(60, 90, kalit=False)
@@ -265,11 +262,11 @@ def t_romol_3():
     yol = {0: 'dam', 6: 'dam', 12: ust, 16: ust, 26: tep, 30: tep, 36: tash, 40: tash, 46: ust, 50: ust, 60: tep, 64: tep, 70: tash,
            73: tash, 78: ol, 81: ol, 88: ust, 92: ust, 100: 'dam'}
     bola.qol('ch', tep, yol, tomon='past')
-    zan = bola.kaftda('ch', _zanjir(3, 0.75), siljish=(-2, 2))
-    zan2 = bola.kaftda('ch', _zanjir(2, 0.75, boshi=2), siljish=(-2, 2))
-    bir = bola.kaftda('ch', _romolcha(RM_RANG[3], 0.75, 0), siljish=(-2, -4))
+    zan = bola.kaftda('ch', _bitta(1), siljish=(-2, 2))
+    zan2 = bola.kaftda('ch', _bitta(2), siljish=(-2, 2))
+    bir = bola.kaftda('ch', _romolcha(RM_RANG[2], 0.75, 0), siljish=(-2, -4))
     tortish = f'<g {s.korin((12, 36))}>{zan}</g><g {s.korin((46, 70), kalit=False)}>{zan2}</g><g {s.korin((81, 92), kalit=False)}>{bir}</g>'
-    uyum = _uyum(s, 4, ux, uy, oraliq=((36, 100), (36, 100), (70, 100), (70, 81)))
+    uyum = _uyum(s, 3, ux, uy, oraliq=(None, (36, 100), (70, 81)))
     bola.qara(-2, 0, {0: (-3, 2), 10: (-3, 2), 20: (-2, -1), 40: (2, 3), 46: (-3, 2), 56: (-2, -1), 70: (2, 3), 84: (-3, 2), 100: (-3, 2)})
     bola.kul(26, 46).kul(60, 76).ogiz(28, 40)
     tut = ona.mahalliy(tx - 30, ty + 6)

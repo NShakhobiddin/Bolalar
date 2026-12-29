@@ -13,7 +13,7 @@
    {
     "manba_maydon": "15oy_aql.normal_holat[0]",
     "matn": "15 oyda bola «mama», «dada»dan boshqa bir-ikki soʻzni aytib koʻradi, masalan toʻpni «to» deydi.",
-    "savol": "Mama-dadadan tashqari soʻz aytib koʻradi"
+    "savol": "Mama-dadadan tashqari bir-ikki soʻzni, chala boʻlsa-da, aytadi"
    },
    {
     "manba_maydon": "15oy_aql.normal_holat[1]",
@@ -44,8 +44,8 @@
   "15oy_qalb": [
    {
     "manba_maydon": "15oy_qalb.normal_holat[0]",
-    "matn": "15 oyda bola hayajonlanib ketsa, qarsak chaladi.",
-    "savol": "Hayajonlansa, qarsak chaladi"
+    "matn": "15 oyda bola xursand boʻlib ketsa, chapak chaladi.",
+    "savol": "Xursand boʻlib ketsa, chapak chaladi"
    },
    {
     "manba_maydon": "15oy_qalb.normal_holat[1]",
@@ -55,7 +55,7 @@
    {
     "manba_maydon": "15oy_qalb.normal_holat[2]",
     "matn": "Bola endi sizni quchoqlab, erkalanib yoki oʻpib mehrini bildiradi.",
-    "savol": "Sizni quchoqlaydi yoki oʻpadi"
+    "savol": "Sizni quchoqlaydi, erkalanadi yoki oʻpadi"
    }
   ],
   "15oy_jamiyat": [
@@ -82,15 +82,15 @@
    },
    {
     "manba_maydon": "15oy_muhit.normal_holat[1]",
-    "matn": "Uyni xavfsiz qiling: dori, kimyo vositalari, oʻtkir va mayda narsalarni bolaning qoʻli yetmaydigan joyga qoʻying."
+    "matn": "Dori va kimyo vositalarini qulflab qoʻying; oʻtkir va mayda narsalarni bola yetmaydigan joyga oling."
    },
    {
     "manba_maydon": "15oy_muhit.normal_holat[2]",
-    "matn": "Bolaga suv yoki oddiy sut ichiring, sharbatni esa iloji boricha kam bering."
+    "matn": "Bolaga ona suti, suv yoki oddiy sut bering; sharbat shart emas, shirin ichimlik bermang."
    },
    {
     "manba_maydon": "15oy_muhit.normal_holat[3]",
-    "matn": "Kuniga kamida 180 daqiqa har xil harakat qilishi uchun bolaga imkon bering."
+    "matn": "Bola kun davomida jami kamida 180 daqiqa harakatda boʻlsin: yurish ham, oʻyin ham hisob."
    },
    {
     "manba_maydon": "15oy_muhit.normal_holat[4]",

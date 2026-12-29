@@ -35,7 +35,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "3 yoshga kelib bola siz ketgach 10 daqiqada tinchlana oladi va boshqalarning xafa bo'lganini sezadi. CDC bu yoshda tinchlanish usullarini (chuqur nafas, o'yinchoqni quchoqlash) o'rgatishni maslahat beradi.",
+    "matn": "2 yoshga kelib bola boshqalarning xafa bo'lganini sezadi, 3 yoshga kelib siz ketgach 10 daqiqa ichida tinchlana oladi. CDC 3 yoshda tinchlanish usullarini (chuqur nafas, o'yinchoqni quchoqlash) o'rgatishni maslahat beradi.",
     "manba": [
       "S01"
     ],
@@ -98,7 +98,7 @@
     },
     {
       "id": "q_maxsus_vaqt",
-      "nomi": "5 daqiqalik «maxsus vaqt» (PRIDE)",
+      "nomi": "5 daqiqalik «maxsus vaqt»",
       "maqsad": "Iliq munosabat, yaxshi xulqni kuchaytirish",
       "daqiqa": 5,
       "materiallar": [
@@ -125,8 +125,8 @@
       ],
       "qadamlar": [
         "Xotirjam turing, bolaning xavfsizligini ta'minlang",
-        "Tinchlanishi uchun xavfsiz joy bering",
-        "Jahl orqali xohlaganini bermang; tinchlangach quchoqlang va hissiyotni nomlang"
+        "Tinchlanishi uchun xavfsiz joy bering, o'zingiz yaqinida turing; quchoqqa kelsa, quchoqlang",
+        "Ursa yoki tishlasa, darhol to'xtating. Jahl orqali xohlaganini bermang; tinchlangach hissiyotni nomlang"
       ],
       "manba": [
         "S01",
@@ -162,7 +162,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 1 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 3 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]

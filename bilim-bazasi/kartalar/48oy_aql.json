@@ -102,7 +102,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "Maktabgacha boy nutq, fonologik ong va erta hisob — keyingi o'qish va matematikaning asosi. Kitob o'qib berish va son o'yinlari kabi oddiy uy mashg'ulotlari bu ko'nikmalarni sezilarli oshiradi.",
+    "matn": "Maktabgacha boy nutq, so'zdagi tovushlarni ajrata olish va ilk hisob — keyingi o'qish va matematikaning asosi. Kitob o'qib berish va son o'yinlari kabi oddiy uy mashg'ulotlari bu ko'nikmalarni sezilarli oshiradi.",
     "manba": [
       "S77",
       "S92",
@@ -139,7 +139,7 @@
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "«Tosh» — bunga o'xshash so'z ayt: bosh, qosh, osh",
+        "«Tosh» — oxiri bir xil eshitiladigan so'z ayting: bosh, qosh, osh",
         "Bema'ni so'zlar ham mumkin: «gosh» — kulgili, lekin qofiya!",
         "Qofiyali qisqa she'rlarni birga ayting va oxirgi so'zni bola topsin"
       ],
@@ -148,7 +148,8 @@
         "S35",
         "S01"
       ],
-      "milliy": false
+      "milliy": false,
+      "osonroq": "Avval siz ayting: «Tosh, bosh. Oxiri bir xilmi? Tosh, olma-chi?» Bola faqat eshitib topsin"
     },
     {
       "id": "a_son_yoli",
@@ -156,15 +157,15 @@
       "maqsad": "Son kattaligi, sanash",
       "daqiqa": 15,
       "materiallar": [
-        "1–10 raqamli taxta (chop etiladigan)",
-        "Zar yoki 1–2 strelka",
+        "1–10 raqamli taxta (qog'ozga chizing)",
+        "Tomonlarida faqat 1 va 2 bor zar (yoki «1» va «2» yozilgan ikki qog'oz)",
         "2 ta figura"
       ],
       "qadamlar": [
         "Navbat bilan zar tashlab, figurani oldinga suring",
         "Har qadamda katakdagi raqamni ovoz chiqarib ayting: «4, 5»",
         "Kim birinchi 10 ga yetsa — g'olib",
-        "Haftada 3–4 marta 15 daqiqadan; keyin 1–20 taxta"
+        "Bola xohlasa, 15 daqiqadan bir necha marta o'ynang; keyin 1–20 taxtaga o'ting"
       ],
       "manba": [
         "S89"
@@ -276,7 +277,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 7 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 5 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -298,16 +299,6 @@
     }
   },
   "muammolar": [
-    {
-      "id": "p_disleksiya",
-      "nomi": "O'qish va yozishdagi qiyinchilik (disleksiya belgilari)",
-      "izoh": "Disleksiya — aqlga bog'liq emas, tovush va harfni bog'lashdagi qiyinchilik; ko'pincha irsiy. Erta (bog'cha va 1-sinfda) yordam berilsa, natija ancha yaxshi.",
-      "qachon_shifokorga": "Maktabgacha: qofiyani sezmaydi, tanish she'rni yodlay olmaydi, ismidagi harflarni tanimaydi, oilada o'qish qiyinchiligi bor. 1-sinfda: oddiy so'zni tovushlab o'qiy olmaydi, harf va tovushni bog'lamaydi, o'qishdan qochadi — o'qituvchi, logoped va shifokor bilan gaplashing",
-      "manba": [
-        "S53",
-        "S92"
-      ]
-    },
     {
       "id": "p_eshitish2",
       "nomi": "Eshitish pasayishi",
@@ -488,11 +479,6 @@
       "id": "S52",
       "nomi": "AAP: ADHD klinik qo'llanmasi (2019)",
       "url": "https://doi.org/10.1542/peds.2019-2528"
-    },
-    {
-      "id": "S53",
-      "nomi": "Yale Center for Dyslexia & Creativity: Signs of Dyslexia",
-      "url": "https://www.dyslexia.yale.edu/couldyoubedyslexic.html"
     },
     {
       "id": "S77",

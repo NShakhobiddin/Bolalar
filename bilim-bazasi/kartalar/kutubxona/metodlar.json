@@ -198,7 +198,7 @@
   },
   {
     "id": "mt_siegel",
-    "nomi": "Bog'lan va yo'naltir; Nomla — tinchlantir",
+    "nomi": "Avval tinchlantiring, keyin gaplashing",
     "muallif": "Daniel Siegel (psixiatr), Tina Payne Bryson",
     "asar": "«The Whole-Brain Child», 2011",
     "turkum": "Hissiyot",
@@ -213,7 +213,7 @@
     "qadamlar": [
       "Bog'laning: yoniga cho'king, muloyim ovoz, teginish, his-tuyg'uni ayting",
       "Tinchlangach yo'naltiring: nima bo'lganini va keyingi safar nima qilishni gaplashing",
-      "Nomla — tinchlantir: qo'rqinchli yoki og'ir voqeani bola o'z so'zi bilan qayta hikoya qilsin",
+      "Bola xohlasa, qo'rqinchli voqea haqida gapirib bersin, siz yordam bering. Majburlamang",
       "Jahl paytida nasihat qilmang — avval tinchlantiring, keyin gaplashing"
     ],
     "dalil": "C",
@@ -344,7 +344,7 @@
   },
   {
     "id": "mt_kazdin",
-    "nomi": "ABC va «ijobiy qarama-qarshi»",
+    "nomi": "Yaxshi xulqni o'rgatish va maqtash",
     "muallif": "Alan Kazdin (Yel universiteti)",
     "asar": "«The Kazdin Method», 2008",
     "turkum": "Xulq",
@@ -358,9 +358,9 @@
     ],
     "goya": "Yomon xulqni to'xtatish uchun uning o'rnini bosadigan yaxshi xulqni o'rgatish va mashq qildirish.",
     "qadamlar": [
-      "Oldidan (A): aniq, xotirjam iltimos, tanlov, oldindan ogohlantirish",
-      "Xulq (B): istalgan xulqni nomlang — «baqirma» o'rniga «sekin gapir»; kerak bo'lsa o'ynab mashq qiling",
-      "Oqibat (C): xulqdan keyin darhol aniq, iliq maqtov",
+      "Avval xotirjam va aniq ayting: nima qilish kerak, qanday tanlovi bor",
+      "«Baqirma» emas, «sekin gapir» deng; kerak bo'lsa, o'ynab mashq qiling",
+      "Aytganingizni qilsa, darhol va aniq maqtang",
       "Kichik qadamdan boshlang, talabni asta-sekin oshiring",
       "Jazoga emas, rag'batga tayaning"
     ],
@@ -743,9 +743,11 @@
     "dalil": "B",
     "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
     "manba": [
-      "S85"
+      "S85",
+      "S43"
     ],
-    "hukm": "ehtiyotkorlik"
+    "hukm": "ehtiyotkorlik",
+    "ehtiyot": "Suv bilan ishlaganda bolaning yonida turing, keyin idishni darhol bo'shating. Javonni devorga mahkamlang. Mayda detallar 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting"
   },
   {
     "id": "mt_pikler",
@@ -1189,7 +1191,7 @@
     "goya": "Har yoshga mos o'yin va muloqot tavsiyasi: uy buyumlari bilan, kundalik parvarish paytida.",
     "qadamlar": [
       "Bolaning qarashi, ovozi va harakatini kuzatib, javob bering",
-      "Yoshiga mos bitta o'yin tanlang: qoshiq, piyola, quti yetadi",
+      "Yoshiga mos bitta o'yin tanlang: yog'och qoshiq, plastik idish yoki quti yetadi",
       "Ovqat, yuvinish va kiyinish paytida gaplashing"
     ],
     "dalil": "A",
@@ -1198,7 +1200,8 @@
       "S12",
       "S176"
     ],
-    "hukm": "tavsiya_etiladi"
+    "hukm": "tavsiya_etiladi",
+    "ehtiyot": "Buyum toza bo'lsin, sinmasin va bola yuta olmaydigan darajada katta bo'lsin. Uzun, ingichka va o'tkir narsani og'ziga soldirmang"
   },
   {
     "id": "mt_oyinchoq_aap",
@@ -1257,9 +1260,11 @@
       "S184",
       "S181",
       "S174",
-      "S91"
+      "S91",
+      "S201"
     ],
-    "hukm": "ehtiyotkorlik"
+    "hukm": "ehtiyotkorlik",
+    "ehtiyot": "Kvadratchalarni bolaning og'ziga sig'maydigan qilib katta kesing. Mayda detallar 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting"
   },
   {
     "id": "mt_voskobovich",
@@ -1287,9 +1292,10 @@
       "S183",
       "S91",
       "S174",
-      "S14"
+      "S14",
+      "S201"
     ],
-    "ehtiyot": "Mayda detallar 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting",
+    "ehtiyot": "Ip va cho'p bilan faqat yonida o'tirib o'ynang, keyin olib qo'ying: ip bo'yniga o'ralishi, cho'p og'zi yoki ko'ziga tegishi mumkin. Mayda detallar 3 yoshgacha bolalar uchun bo'g'ilish xavfi: kichiklardan uzoq tuting",
     "hukm": "ehtiyotkorlik"
   },
   {
@@ -1328,7 +1334,7 @@
     "asar": "Tadqiqot: Gerry va hamk., 2012",
     "turkum": "O'yin",
     "yosh": [
-      6,
+      0,
       12
     ],
     "qitalar": [
@@ -1345,7 +1351,8 @@
     "dalil_izoh": "Tasodifiy sinovda 6 oylikdan 6 oy faol musiqa darsi olgan chaqaloqlarda imo-ishora bilan muloqot va ijtimoiy xulq passiv tinglaganlarnikidan yaxshiroq bo'lgan (Gerry 2012). Gymboree yoki «Baby Play»ning o'zini tekshirgan sinov topilmadi. Musiqa mashg'uloti bolani umuman aqlliroq qiladi degan va'dani sifatli tadqiqotlar tasdiqlamagan (Sala va Gobet).",
     "manba": [
       "S175",
-      "S96"
+      "S96",
+      "S01"
     ],
     "hukm": "ehtiyotkorlik"
   },
@@ -1374,9 +1381,10 @@
     "dalil": "B",
     "dalil_izoh": "16 tadqiqot tahlilida ota bilan jismoniy o'yin ijtimoiy va hissiy ko'nikma, o'zini boshqarish va tajovuz bilan kuchsizdan o'rtachagacha bog'liq chiqqan (StGeorge 2017). Ota o'yinni kamroq boshqargan oilalarda esa bunday o'yin ko'proq tajovuz bilan bog'liq bo'lgan (Flanders 2009). Bular bog'liqlik, sabab isboti emas.",
     "manba": [
-      "S149"
+      "S149",
+      "S208"
     ],
-    "ehtiyot": "O'yinni doim katta boshqaradi, yuz va boshga tegilmaydi. Bola haddan tashqari qo'zg'alsa, yig'lasa yoki og'risa — to'xtating",
+    "ehtiyot": "O'yinni doim katta boshqaradi, yuz va boshga tegilmaydi. Bola haddan tashqari qo'zg'alsa, yig'lasa yoki og'risa — to'xtating. Bolani qo'li yoki bilagidan tortmang, ko'tarmang va aylantirmang: qo'ltig'i ostidan ushlab ko'taring",
     "hukm": "ehtiyotkorlik"
   },
   {

@@ -28,10 +28,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2 oyga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -66,7 +67,7 @@
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "Tagliq almashtirganda va ovqatlantirganda nima qilayotganingizni ayting",
+        "Taglik almashtirganda va ovqatlantirganda nima qilayotganingizni ayting",
         "Ko'ziga qarab gapiring",
         "Harakat yoki tovush bilan javob bersa — kuting va javob qaytaring"
       ],
@@ -86,7 +87,7 @@
       ],
       "qadamlar": [
         "Otasi ham chaqaloqni ko'tarib gaplashsin, alla aytsin",
-        "Cho'miltirish yoki tagliq almashtirishni navbatma-navbat qiling",
+        "Cho'miltirish yoki taglik almashtirishni navbatma-navbat qiling",
         "Ona dam olishi uchun tunda navbat oling"
       ],
       "manba": [
@@ -135,7 +136,7 @@
     },
     {
       "id": "a_3t",
-      "nomi": "3T suhbati: diqqat qil, gapir, navbat ber",
+      "nomi": "Suhbat: diqqat qiling, gapiring, navbat bering",
       "maqsad": "Nutq va muloqot",
       "daqiqa": 10,
       "materiallar": [
@@ -172,7 +173,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 2 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 4 oy ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -314,6 +315,11 @@
       "id": "S107",
       "nomi": "AAP Literacy Promotion (2014; 2024 yangilangan)",
       "url": "https://doi.org/10.1542/peds.2024-069090"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
     }
   ],
   "meta": {

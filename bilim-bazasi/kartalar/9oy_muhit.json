@@ -31,11 +31,12 @@
       ]
     },
     {
-      "matn": "Bo'g'ilish xavfi bor ovqat va narsalar bola yetmas joyda",
+      "matn": "Bo'g'ilish xavfi bor ovqat (butun uzum, yong'oq, urug', qattiq konfet) berilmaydi; tanga, shar, batareya kabi mayda narsalar bola yetmas joyda",
       "asl_matn": null,
       "soha": "Tavsiya",
       "manba": [
-        "S14"
+        "S14",
+        "S191"
       ]
     },
     {
@@ -79,10 +80,10 @@
       "maqsad": "Muammoni erta topish",
       "daqiqa": 10,
       "materiallar": [
-        "Kuzatuv varaqasi (chop etiladi)"
+        "Qog'oz va qalam"
       ],
       "qadamlar": [
-        "Ko'rikdan oldin shu yoshning kuzatuv varaqasini to'ldiring",
+        "Ko'rikdan oldin ilovadagi «O'sish» savollariga javob bering",
         "Xavotirlaringizni yozib oling",
         "9, 18 va 30 oyda standart rivojlanish skriningini, 18 va 24 oyda autizm skriningini so'rang"
       ],
@@ -98,15 +99,17 @@
       "maqsad": "Shikast va zaharlanishning oldini olish",
       "daqiqa": 30,
       "materiallar": [
-        "Uy xavfsizligi tekshiruv ro'yxati (chop etiladi)"
+        "Hech narsa kerak emas"
       ],
       "qadamlar": [
         "Dori va maishiy kimyoni qulflangan, baland joyga olib qo'ying",
         "Rozetka, zina, o'tkir burchaklarni himoyalang",
-        "Shoshilinch raqamlar ko'rinadigan joyda bo'lsin (tez yordam — 103)"
+        "Shoshilinch raqamlar ko'rinadigan joyda bo'lsin (tez yordam — 103)",
+        "Issiq choy, sho'rva va qozonni stol chetidan uzoqqa, bolaning qo'li yetmaydigan joyga qo'ying. Bola qo'lingizda bo'lsa, issiq narsa ko'tarmang"
       ],
       "manba": [
-        "S01"
+        "S01",
+        "S197"
       ],
       "milliy": false
     },
@@ -116,15 +119,16 @@
       "maqsad": "Bo'g'ilish xavfini kamaytirish",
       "daqiqa": 10,
       "materiallar": [
-        "Xavfli ovqatlar ro'yxati (chop etiladi)"
+        "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "Butun uzum, yong'oq va urug'lar, popkorn, xom sabzi, qattiq konfet bermang yoki juda mayda to'g'rang",
+        "4 yoshgacha yong'oq va urug'lar, popkorn, xom sabzi, qattiq konfet bermang. Uzumni butun bermang: juda mayda to'g'rang",
         "Tanga, shar, mayda qismli o'yinchoq, qalam qopqog'ini qo'l yetmas joyga olib qo'ying",
         "Ovqat paytida bola o'tirsin va kattalar kuzatsin; birinchi yordam kursida o'qing"
       ],
       "manba": [
-        "S14"
+        "S14",
+        "S191"
       ],
       "milliy": false
     },
@@ -144,9 +148,11 @@
       "manba": [
         "S07",
         "S01",
-        "S14"
+        "S14",
+        "S195"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "12 oygacha asal bermang: botulizm degan og'ir zaharlanishga olib kelishi mumkin"
     },
     {
       "id": "m_belanchak",
@@ -159,11 +165,65 @@
       "qadamlar": [
         "Belanchak, aravacha, avtokreslo yoki ko'targichda bir martada 1 soatdan ko'p qoldirmang",
         "Uyg'oq vaqtining ko'pi polda o'tsin",
-        "Bu orada bola bilan gaplashing yoki kitob o'qing"
+        "Bu orada bola bilan gaplashing yoki kitob o'qing",
+        "Ularda uxlab qolsa, imkon bo'lishi bilan qattiq, tekis joyga chalqancha yotqizing"
       ],
       "manba": [
         "S01",
-        "S04"
+        "S04",
+        "S06"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_avtokreslo",
+      "qitalar": [
+        "muhit"
+      ],
+      "yosh": [
+        0,
+        96
+      ],
+      "nomi": "Avtokreslo qoidasi",
+      "maqsad": "Yo'l halokatida bolani himoya qilish",
+      "daqiqa": 5,
+      "materiallar": [
+        "Bolaning bo'yi va vazniga mos avtokreslo"
+      ],
+      "qadamlar": [
+        "Orqaga qaragan o'rindiq — ishlab chiqaruvchi ruxsat bergan eng katta bo'y yoki vaznga yetguncha. Uni havo yostig'i (airbag) yoqilgan old o'rindiqqa hech qachon qo'ymang",
+        "Keyin kamarli, oldinga qaragan o'rindiq — uning ham maksimal chegarasigacha",
+        "So'ng buster — avtomobil kamari to'g'ri tushguncha (odatda bo'y ~145 sm, 8–12 yosh)",
+        "13 yoshgacha faqat orqa o'rindiqda"
+      ],
+      "manba": [
+        "S42",
+        "S194"
+      ],
+      "milliy": false
+    },
+    {
+      "id": "m_uyqu",
+      "qitalar": [
+        "muhit"
+      ],
+      "yosh": [
+        0,
+        12
+      ],
+      "nomi": "Xavfsiz uyqu joyi",
+      "maqsad": "Uyqudagi xavflarni kamaytirish",
+      "daqiqa": 10,
+      "materiallar": [
+        "Qattiq, tekis matras"
+      ],
+      "qadamlar": [
+        "Chaqaloq har uyquda chalqancha yotsin",
+        "Qattiq, tekis joy; yostiq, ko'rpa, yumshoq o'yinchoqsiz",
+        "Ota-ona xonasida, lekin alohida o'rinda — kamida 6 oy"
+      ],
+      "manba": [
+        "S06"
       ],
       "milliy": false
     }
@@ -213,7 +273,7 @@
       ]
     },
     "qizil": {
-      "shart": "39,4°C va undan yuqori isitma yoki 24 soatdan uzoq davom etgan isitma; isitma bilan tutqanoq yoki nafas qiynalishi; bo'g'ilish yoki zaharlanish belgilari",
+      "shart": "39,4°C va undan yuqori isitma yoki 24 soatdan uzoq davom etgan isitma; isitma necha daraja bo'lmasin, bola juda kasal ko'rinsa, odatdagidan uyquchan yoki juda injiq bo'lsa, bo'yni qotsa, tushunarsiz toshma chiqsa, qayta-qayta qussa yoki ichi ketsa; tutqanoq yoki nafas qiynalishi; bo'g'ilish yoki zaharlanish belgilari",
       "harakat": "Darhol shifokorga; tutqanoq, nafas qiynalishi yoki bo'g'ilishda — tez yordam (103 yoki 112)",
       "manba": [
         "S28",
@@ -226,20 +286,23 @@
     {
       "id": "p_bogilish",
       "nomi": "Bo'g'ilish",
-      "izoh": "Bo'g'ilishdan o'lgan bolalarning ko'pi 5 yoshgacha, uchdan ikkisi 1 yoshgacha",
-      "qachon_shifokorga": "Nafas ololmasa, ovozi chiqmasa, ko'karsa — darhol tez yordam (103)",
+      "izoh": "Bola emaklay boshlagach va dasturxon ovqatiga o'tgach, ovqat bo'lagi yoki mayda narsa tomog'iga tiqilib qolishi mumkin. Bo'g'ilishdan o'lgan bolalarning ko'pi 5 yoshgacha, uchdan ikkisi 1 yoshgacha. Birinchi yordam kursida oldindan o'qing.",
+      "qachon_shifokorga": "Nafas ololmasa, ovozi chiqmasa, ko'karsa — darhol tez yordam (103 yoki 112)",
       "manba": [
-        "S14"
+        "S14",
+        "S191"
       ]
     },
     {
       "id": "p_isitma",
       "nomi": "Isitma",
-      "izoh": "Isitma — tana infeksiyaga qarshi kurashayotganining belgisi",
-      "qachon_shifokorga": "3–6 oyda 38,3°C va undan yuqori, 6 oydan keyin 39,4°C va undan yuqori bo'lsa — shifokorga xabar bering",
+      "izoh": "Isitma odatda tana infeksiyaga qarshi kurashayotganining belgisi. Eng muhimi — bola yetarli suyuqlik ichsin (6 oygacha bu ona suti yoki aralashma) va og'ir kasallik belgilari kuzatib borilsin.",
+      "qachon_shifokorga": "3–6 oyda 38,3°C va undan yuqori, 6 oydan keyin 39,4°C va undan yuqori bo'lsa; 2 yoshgacha 24 soatdan, 2 yoshdan keyin 3 kundan uzoq davom etsa; isitma tushgandan keyin ham bola kasal ko'rinsa yoki ahvoli og'irlashsa — shifokorga",
       "manba": [
-        "S28"
-      ]
+        "S28",
+        "S119"
+      ],
+      "darhol": "Bola juda kasal ko'rinsa yoki odatdan tashqari uyquchan bo'lsa; bo'yni qotsa; nafasi qiyinlashsa; sababsiz toshma chiqsa; takror-takror qussa yoki ichi ketsa; tutqanoq tutsa; harorat qayta-qayta 40°C dan oshsa"
     },
     {
       "id": "p_ekran",
@@ -256,9 +319,10 @@
     {
       "id": "f_kahrabo",
       "afsona": "Kahrabo marjon tish og'rig'iga yordam beradi",
-      "haqiqat": "Foydasi isbotlanmagan va bo'g'ilish xavfi bor",
+      "haqiqat": "Marjon taqmang: foydasi isbotlanmagan. Xavf ikkita: marjon bo'ynini siqib qo'yishi yoki uzilib, munchog'i nafas yo'liga tiqilib qolishi mumkin",
       "manba": [
-        "S14"
+        "S14",
+        "S207"
       ],
       "dalil": "A"
     },
@@ -420,6 +484,41 @@
       "id": "S172",
       "nomi": "AAP 2019: Selecting Appropriate Toys for Young Children in the Digital Era (Healey, Mendelsohn)",
       "url": "https://doi.org/10.1542/peds.2018-3348"
+    },
+    {
+      "id": "S191",
+      "nomi": "AAP HealthyChildren: bo'g'ilishning oldini olish",
+      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx"
+    },
+    {
+      "id": "S197",
+      "nomi": "AAP HealthyChildren: chaqaloq uchun suv xavfsizligi va kuyishning oldini olish",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"
+    },
+    {
+      "id": "S195",
+      "nomi": "AAP HealthyChildren: botulizm",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/infections/Pages/Botulism.aspx"
+    },
+    {
+      "id": "S06",
+      "nomi": "AAP xavfsiz uyqu tavsiyalari (2022)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+    },
+    {
+      "id": "S42",
+      "nomi": "AAP: Child Passenger Safety (2018)",
+      "url": "https://doi.org/10.1542/peds.2018-2460"
+    },
+    {
+      "id": "S194",
+      "nomi": "AAP HealthyChildren: avtokreslo bo'yicha ma'lumot",
+      "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seats-Information-for-Families.aspx"
+    },
+    {
+      "id": "S207",
+      "nomi": "AAP HealthyChildren: kahrabo marjon xavfi",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Amber-Teething-Necklaces.aspx"
     }
   ],
   "meta": {

@@ -41,8 +41,8 @@ const ILOVA_OXIRI = 72
 const OYIN_KAMIDA = 5
 
 const YONALTIRISH = {
-  uz: /shifokor|psixolog|tez yordam|logoped/i,
-  ru: /врач|педиатр|психолог|скор(ую|ая|ой)|логопед/i,
+  uz: /shifokor|psixolog|tez yordam|logoped|\b103\b/i,
+  ru: /врач|педиатр|психолог|скор(ую|ая|ой)|логопед|\b103\b/i,
 }
 
 export function kontentniTekshir() {
@@ -421,7 +421,7 @@ export function kontentniTekshir() {
           x(joy, 'yoʻq')
           continue
         }
-        const manbaMatni = `${p.nomi} ${p.izoh} ${p.qachon_shifokorga}`
+        const manbaMatni = `${p.nomi} ${p.izoh} ${p.qachon_shifokorga} ${p.darhol ?? ''}`
         if (q.manba_maydon !== `kutubxona/muammolar.json: ${id}`) x(joy, `manba_maydon «${q.manba_maydon}»`)
         if (!Number.isInteger(q.tartib)) x(joy, 'tartib butun son emas')
         else if (tartiblar.has(q.tartib)) x(joy, `tartib ${q.tartib} takrorlangan (${tartiblar.get(q.tartib)})`)
@@ -480,6 +480,14 @@ export function kontentniTekshir() {
           if (b.holat_rangi !== 'yashil' && !YONALTIRISH[til].test(`${b.holat_matni} ${b.javob ?? q.javob}`)) {
             x(yjoy, `«${b.holat_rangi}» holatda shifokorga yoʻnaltirish yoʻq`)
           }
+        }
+        for (const [i, b] of (q.kun_boyicha ?? []).entries()) {
+          const kjoy = `${joy}.kun_boyicha[${i}]`
+          if (!Number.isInteger(b.dan_kun) || b.dan_kun < 1) x(kjoy, `dan_kun ${b.dan_kun}`)
+          if (!RANGLAR.includes(b.holat_rangi)) x(kjoy, `holat_rangi «${b.holat_rangi}»`)
+          matnTekshir(`${kjoy}.holat_matni`, b.holat_matni, CHEGARA.holat_matni, manbaMatni)
+          matnTekshir(`${kjoy}.javob`, b.javob, CHEGARA.javob, manbaMatni)
+          if (b.holat_rangi !== 'yashil' && !YONALTIRISH[til].test(`${b.holat_matni} ${b.javob}`)) x(kjoy, 'shifokorga yoʻnaltirish yoʻq')
         }
         sanoq.tashvish++
         if (holat === 'qoralama') sanoq.qoralama++

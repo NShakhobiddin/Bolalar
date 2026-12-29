@@ -111,10 +111,11 @@ def qorinda_chiz(ona, bola, eni=170, qolsiz=(), orada='', ustida='', toshak_x=No
     return soya(ona.x, 55 * ona.k) + toshak(toshak_x or bola.x, eni) + ona.chiz(qolsiz=qolsiz) + orada + bola.chiz() + ustida
 
 
-def kotar(s, x=165, k=1.15, bk=0.85):
-    """Ona tizzada, chaqaloqni qoʻltigʻidan ushlab oldida tik turgʻizgan (oyoqlari yerda)."""
+def kotar(s, x=165, k=1.15, bk=0.85, tizza=0):
+    """Ona tizzada, chaqaloqni qoʻltigʻidan ushlab oldida tik turgʻizgan. tizza: oyoqlari yerdan shuncha baland
+    (ona tizzasida); 0 — yerda."""
     ona = Ona(s, x, k=k).qara(0, 3)
-    bola = Chaqaloq(s, x, YER, k=bk, holat='tik')
+    bola = Chaqaloq(s, x, YER - tizza, k=bk, holat='tik')
     bola.qol('ch', (-30, -46), tomon='past').qol('ong', (30, -46), tomon='past')
     return ona, bola
 

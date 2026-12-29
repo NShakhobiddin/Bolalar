@@ -18,7 +18,7 @@
   },
   "f_sakrash": {
    "manba_maydon": "kutubxona/afsonalar.json: f_sakrash",
-   "matn": "«Wonder Weeks» sakrashlari ilmiy tasdiqlanmagan. Har bola oʻz surʼatida rivojlanadi."
+   "matn": "«Rivojlanish haftalari» ilmiy tasdiqlanmagan. Rivojlanishidan xavotir boʻlsa, kutmang, shifokor bilan gaplashing."
   },
   "f_ekrannutq": {
    "manba_maydon": "kutubxona/afsonalar.json: f_ekrannutq",
@@ -27,29 +27,29 @@
   },
   "f_ekrantinch": {
    "manba_maydon": "kutubxona/afsonalar.json: f_ekrantinch",
-   "matn": "Yigʻlaganda ekran oʻrniga boshqa usul toping: bola hislarini boshqarishni mashq qiladi.",
+   "matn": "Yigʻlasa, telefon bermang: bagʻringizga bosing, tebrating, mayin gapiring yoki kuylang.",
    "rasm": "ekran"
   },
   "f_tishisitma": {
    "manba_maydon": "kutubxona/afsonalar.json: f_tishisitma",
-   "matn": "Tish chiqishi 38,3°C dan yuqori isitma bermaydi. Yuqori isitma — boshqa sababdan.",
+   "matn": "38,3°C dan yuqori isitma tish chiqishidan emas: shifokorga murojaat qiling.",
    "rasm": "termometr"
   },
   "f_kahrabo": {
    "manba_maydon": "kutubxona/afsonalar.json: f_kahrabo",
-   "matn": "Kahrabo marjonning tish ogʻrigʻiga foydasi isbotlanmagan, boʻgʻilish xavfi esa bor."
+   "matn": "Kahrabo marjon taqmang: foydasi isbotlanmagan, boʻynini siqishi yoki munchogʻi tiqilib qolishi mumkin."
   },
   "f_emakla": {
    "manba_maydon": "kutubxona/afsonalar.json: f_emakla",
-   "matn": "Emaklamaslik ham meʼyor: WHO tadqiqotida sogʻlom bolalarning 4,3% i umuman emaklamagan."
+   "matn": "Ayrim sogʻlom bolalar emaklamaydi. Muhimi, boshqacha siljisin va ikkala qoʻl-oyogʻini teng ishlatsin."
   },
   "f_yurgich": {
    "manba_maydon": "kutubxona/afsonalar.json: f_yurgich",
-   "matn": "Yurgich (xodunok) ishlatmang: yurishni itariladigan oʻyinchoq bilan xavfsiz mashq qilish yaxshiroq."
+   "matn": "Yurgich (xodunok) ishlatmang: yurishni tezlashtirmaydi, hatto kechiktirishi mumkin. Yiqilish va kuyish xavfi bor."
   },
   "f_ikkitil": {
    "manba_maydon": "kutubxona/afsonalar.json: f_ikkitil",
-   "matn": "Ikki til nutqni kechiktirmaydi. Muhimi — bola har bir tilda yetarli va sifatli nutq eshitsin."
+   "matn": "Ikki til nutqni kechiktirmaydi. Nutqi kechiksa, ikki tilga yoʻymang: shifokor bilan gaplashing."
   },
   "f_kutish": {
    "manba_maydon": "kutubxona/afsonalar.json: f_kutish",
@@ -86,7 +86,7 @@
   },
   "f_uslub": {
    "manba_maydon": "kutubxona/afsonalar.json: f_uslub",
-   "matn": "«Oʻrganish uslubi»ni tasdiqlovchi toʻgʻri tuzilgan tajriba topilmagan. Hamma bolalarga turli usullarni birga qoʻllash foydali."
+   "matn": "Bolani «vizual» yoki «audial» deb ajratmang. Hamma bolaga koʻrish, eshitish va qoʻli bilan qilish foydali."
   },
   "f_shakar": {
    "manba_maydon": "kutubxona/afsonalar.json: f_shakar",
@@ -95,7 +95,7 @@
   },
   "f_urish": {
    "manba_maydon": "kutubxona/afsonalar.json: f_urish",
-   "matn": "Tadqiqotlarda urishning foydasi topilmagan, u zararli natijalar bilan bogʻliq boʻlgan. AAP urishni tavsiya etmaydi."
+   "matn": "Bolani urmang: tadqiqotlarda foydasi topilmagan, zararli natijalar bilan bogʻliq. Pediatrlar ham urmaslikni aytadi."
   },
   "f_erta_oqish": {
    "manba_maydon": "kutubxona/afsonalar.json: f_erta_oqish",
@@ -113,7 +113,7 @@
   },
   "f_marshmallou": {
    "manba_maydon": "kutubxona/afsonalar.json: f_marshmallou",
-   "matn": "Katta tadqiqotda marshmallou testining kelajak bilan bogʻliqligi avvalgidan ancha kichik chiqqan. Oʻzini tiyish oʻrgatiladi.",
+   "matn": "Shirinlikka sabr qilolmagani bolaning kelajagini belgilamaydi. Sabr mashq bilan oʻrganiladi.",
    "rasm": "shirinlik"
   },
   "f_aqlli": {
@@ -122,11 +122,11 @@
   },
   "f_osish_tafakkuri": {
    "manba_maydon": "kutubxona/afsonalar.json: f_osish_tafakkuri",
-   "matn": "«Oʻsish tafakkuri» darslarining taʼsiri zaif, sifatli tadqiqotlarda deyarli yoʻq. Harakatni maqtash baribir foydali."
+   "matn": "«Men uddalayman» degan maxsus darslar oʻqishni deyarli yaxshilamagan. Tirishganini maqtash esa foydali."
   },
   "f_duduq": {
    "manba_maydon": "kutubxona/afsonalar.json: f_duduq",
-   "matn": "Duduqlanishni tarbiya, bitta qoʻrqinchli voqea yoki taqlid keltirib chiqarmaydi. Asabiylik esa gapirishni qiyinlashtirishi mumkin."
+   "matn": "Duduqlanishga tarbiya yoki bitta qoʻrquv sabab emas. Choʻzilsa yoki kuchaysa, logopedga koʻrsating."
   },
   "f_yolgonchi": {
    "manba_maydon": "kutubxona/afsonalar.json: f_yolgonchi",
@@ -134,11 +134,11 @@
   },
   "f_enurez": {
    "manba_maydon": "kutubxona/afsonalar.json: f_enurez",
-   "matn": "Kechasi siyib qoʻyish ataylab emas: 5 yoshda har 6 boladan biri shunday. Jazo yordam bermaydi."
+   "matn": "Kechasi siyish ataylab emas, jazolamang. 6 oy quruq boʻlib, yana boshlansa, shifokorga koʻrsating."
   },
   "f_tik": {
    "manba_maydon": "kutubxona/afsonalar.json: f_tik",
-   "matn": "Tiklar ixtiyorsiz; eʼtibor qaratish va tanbeh ularni koʻpincha kuchaytiradi. Koʻpchilik vaqtinchalik tiklar oʻzi oʻtadi."
+   "matn": "Tik bolaning ixtiyorida emas: tanbeh bermang. Uzoq choʻzilsa yoki xalaqit bersa, shifokorga koʻrsating."
   },
   "f_ikkitil_aql": {
    "manba_maydon": "kutubxona/afsonalar.json: f_ikkitil_aql",
@@ -160,7 +160,7 @@
   },
   "f_imo": {
    "manba_maydon": "kutubxona/afsonalar.json: f_imo",
-   "matn": "Tadqiqotda chaqaloq imo tili nutqni tezlashtirmagan. «Xayr» deb qoʻl silkitish kabi oddiy imolarni koʻrsating."
+   "matn": "Eshitadigan chaqaloqlarda imo tili nutqni tezlashtirmagan. «Xayr» deb qoʻl silkitish kabi oddiy imolarni koʻrsating."
   },
   "f_massaj": {
    "manba_maydon": "kutubxona/afsonalar.json: f_massaj",

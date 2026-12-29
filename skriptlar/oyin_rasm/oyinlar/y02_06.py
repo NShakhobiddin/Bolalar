@@ -343,7 +343,7 @@ def t_gimnastika_1():
 
 def _sakrat(s, toxta=None):
     """Qoʻltiqdan ushlab yengil sakratish. toxta: shu foizdan keyin sakrash toʻxtaydi."""
-    ona, bola = kotar(s)
+    ona, bola = kotar(s, tizza=13)            # oyogʻi ona tizzasida (CDC, 4 oy)
     kotarish = [10, 26, 42, 58, 74] if toxta is None else [t for t in (10, 26) if t < toxta]
     k = {0: (0, 0), 100: (0, 0)}
     for t in kotarish:
@@ -361,8 +361,7 @@ def t_gimnastika_2():
     ona, bola = _sakrat(s)
     ona.kul(10, 90).gapir(10, 80, qadam=16)
     bola.kul(16, 90).ogiz(30, 80)
-    yer = ''.join(f'<path d="M{x} {YER + 4} h14" stroke="{SIYOH}" stroke-width="2.4" stroke-linecap="round" opacity="0.35"/>' for x in (126, 190))
-    return s.svg(kotar_chiz(ona, bola) + yer + chaqna(s, [(96, 150, 0.8), (240, 144, 0.8)], 20, 80))
+    return s.svg(kotar_chiz(ona, bola) + chaqna(s, [(96, 150, 0.8), (240, 144, 0.8)], 20, 80))
 
 
 @sahna('t_gimnastika', 3)
@@ -504,15 +503,14 @@ def j_kuku_2():
 
 @sahna('j_kuku', 3)
 def j_kuku_3():
-    s = Sahna(3.8)
+    """Bola kulsa, ona yana takrorlaydi: roʻmol faqat onaning yuzida, bolaning yuzi doim ochiq."""
+    s = Sahna(4.4)
     ona, bola = _kuku(s, orqadan=False)
-    bola.qara(0, 1)
-    yop = bola.sahnaga(*bola.yuz_nuqta('koz'))     # ona koordinatasida (bola uning ichida chiziladi)
-    yop = (yop[0] + 2, yop[1] - 1)
-    ona.qol('ong', yop, {0: 'dam', 10: 'dam', 26: yop, 46: yop, 56: 'dam', 100: 'dam'}, tomon='past')
-    ona.qara(0, 4).kul(56, 88).ogiz(54, 72, kalit=False)
-    bola.kul(57, 88).ogiz(57, 88)
-    bola.qism('tana', s.harakat(T('none'), {0: T('none'), 58: T('none'), 65: T('translateY(-6px)'), 72: T('none'), 79: T('translateY(-6px)'), 86: T('none'), 100: T('none')}))
-    ov = gap(ona, 1, style=s.mayin((54, 74), kalit=False), k=0.9)
-    return s.svg(soya(KU_X, 64) + ona.chiz(quchoq=bola.chiz(), qolsiz=('ong',)) + ona.qol_svg('ong') + ov
-                 + chaqna(s, [(234, 170), (96, 150, 0.85)], 57, 90))
+    ona.qol('ong', KU_OCH, {0: KU_OCH, 8: KU_OCH, 20: KU_YUZ, 40: KU_YUZ, 50: KU_OCH, 100: KU_OCH}, tomon='past')
+    ona.kul(48, 96).ogiz(48, 76, kalit=False)
+    bola.qara(0, -4).kul(0, 14).kul(50, 99).ogiz(54, 92)
+    bola.qism('tana', s.harakat(T('none'), {0: T('none'), 54: T('none'), 61: T('translateY(-6px)'), 68: T('none'), 75: T('translateY(-6px)'), 82: T('none'), 100: T('none')}))
+    rom = _kuku_romol(ona)
+    ov = gap(ona, -1, style=s.mayin((48, 76), kalit=False), k=0.9)
+    return s.svg(soya(KU_X, 64) + ona.chiz(quchoq=bola.chiz(), qolsiz=('ong',)) + rom + ona.qol_svg('ong') + ov
+                 + chaqna(s, [(96, 104), (250, 170, 0.9)], 52, 92, kalit=True))

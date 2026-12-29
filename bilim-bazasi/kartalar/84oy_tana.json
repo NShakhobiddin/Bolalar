@@ -139,9 +139,11 @@
       ],
       "manba": [
         "S39",
-        "S41"
+        "S41",
+        "S198"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Arqonni bo'yinga solmang, arg'imchoq yoki narvonchaga bog'lamang: bo'g'ilish xavfi. O'yindan keyin yig'ib qo'ying"
     },
     {
       "id": "t_arqon_tortish",
@@ -180,7 +182,8 @@
         "S110"
       ],
       "milliy": true,
-      "xavfsizlik": "3 yoshgacha kichik bolalar bor joyda o'ynamang — mayda tosh bo'g'ilish xavfi"
+      "xavfsizlik": "3 yoshgacha kichik bolalar bor joyda o'ynamang — mayda tosh bo'g'ilish xavfi",
+      "osonroq": "Avval bitta toshni pastroqqa otib, ikki qo'l bilan ilib ko'rsin; keyin yerdan tosh olishni qo'shing"
     },
     {
       "id": "t_bogich",
@@ -296,7 +299,7 @@
     {
       "id": "f_enurez",
       "afsona": "Siyib qo'ygan bolani uyaltirish yoki jazolash kerak — ataylab qiladi",
-      "haqiqat": "Kechasi siyib qo'yish ataylab emas; 5 yoshda har 6 boladan biri va 7 yoshda har 10 boladan biri shunday. Jazo yordam bermaydi, aksincha stressni oshiradi.",
+      "haqiqat": "Kechasi siyib qo'yish ataylab emas; 5 yoshda har 6 boladan biri va 7 yoshda har 10 boladan biri shunday. Jazo yordam bermaydi, aksincha stressni oshiradi. 6 oy quruq bo'lgandan keyin qayta boshlansa — shifokorga",
       "manba": [
         "S49"
       ],
@@ -461,6 +464,11 @@
       "id": "S167",
       "nomi": "CDC: About Childhood Lead Poisoning Prevention",
       "url": "https://www.cdc.gov/lead-prevention/about/index.html"
+    },
+    {
+      "id": "S198",
+      "nomi": "AAP HealthyChildren: o'yin maydonchasidagi xavfsizlik",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Safety-on-the-Playground.aspx"
     }
   ],
   "meta": {

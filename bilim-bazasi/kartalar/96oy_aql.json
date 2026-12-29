@@ -174,10 +174,11 @@
       ],
       "manba": [
         "S39",
-        "S106"
+        "S106",
+        "S43"
       ],
       "milliy": false,
-      "xavfsizlik": "Suv bilan faqat katta odam yonida"
+      "xavfsizlik": "Suv bilan faqat katta odam yonida. Tugashi bilan tog'orani bo'shating: kichik bola ozgina suvda ham cho'kishi mumkin"
     },
     {
       "id": "a_uchdi",
@@ -515,6 +516,11 @@
       "id": "S115",
       "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
       "url": "https://doi.org/10.1037/0022-3514.75.1.33"
+    },
+    {
+      "id": "S43",
+      "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2021-052227"
     }
   ],
   "meta": {

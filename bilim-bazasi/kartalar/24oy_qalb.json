@@ -29,10 +29,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2 yoshga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2 yoshga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -44,7 +45,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "3 yoshga kelib bola siz ketgach 10 daqiqada tinchlana oladi va boshqalarning xafa bo'lganini sezadi. CDC bu yoshda tinchlanish usullarini (chuqur nafas, o'yinchoqni quchoqlash) o'rgatishni maslahat beradi.",
+    "matn": "2 yoshga kelib bola boshqalarning xafa bo'lganini sezadi, 3 yoshga kelib siz ketgach 10 daqiqa ichida tinchlana oladi. CDC 3 yoshda tinchlanish usullarini (chuqur nafas, o'yinchoqni quchoqlash) o'rgatishni maslahat beradi.",
     "manba": [
       "S01"
     ],
@@ -89,7 +90,7 @@
     },
     {
       "id": "q_maxsus_vaqt",
-      "nomi": "5 daqiqalik «maxsus vaqt» (PRIDE)",
+      "nomi": "5 daqiqalik «maxsus vaqt»",
       "maqsad": "Iliq munosabat, yaxshi xulqni kuchaytirish",
       "daqiqa": 5,
       "materiallar": [
@@ -115,9 +116,9 @@
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "Istalgan xulqni darhol maqtang: “Qoshiqni o'zing ushlading!”",
-        "Istalmagan xulqqa kamroq e'tibor bering",
-        "“Yo'q”ni ko'p aytish o'rniga e'tiborini boshqa narsaga buring"
+        "Yaxshi xulqini darhol maqtang: “Qoshiqni o'zing ushlading!”",
+        "Zararsiz, lekin yoqmagan xulqqa kamroq e'tibor bering; xavfli bo'lsa, darhol to'xtating",
+        "“Yo'q”ni xavfli harakatlar uchun saqlang; boshqa paytda o'yinchoq berib, e'tiborini burib yuboring"
       ],
       "manba": [
         "S01"
@@ -169,7 +170,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 2 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 2,5 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -275,7 +276,7 @@
     },
     {
       "id": "mt_kazdin",
-      "nomi": "ABC va «ijobiy qarama-qarshi»",
+      "nomi": "Yaxshi xulqni o'rgatish va maqtash",
       "muallif": "Alan Kazdin (Yel universiteti)",
       "goya": "Yomon xulqni to'xtatish uchun uning o'rnini bosadigan yaxshi xulqni o'rgatish va mashq qildirish.",
       "dalil": "A",
@@ -359,6 +360,11 @@
       "id": "S115",
       "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
       "url": "https://doi.org/10.1037/0022-3514.75.1.33"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
     }
   ],
   "meta": {

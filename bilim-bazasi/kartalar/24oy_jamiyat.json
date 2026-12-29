@@ -20,10 +20,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2 yoshga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2 yoshga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -63,7 +64,7 @@
         "2–3 ta o'yinchoq"
       ],
       "qadamlar": [
-        "Boshqa bolalar bilan o'yinni kuzating",
+        "Boshqa bolalar bilan o'ynaganda yaqindan kuzating. 2 yoshda bola yonma-yon o'ynaydi, bo'lishishni hali bilmaydi: bu odatiy",
         "Bo'lishish va navbatni o'zingiz ko'rsating",
         "Nizoni so'z bilan hal qilishga yordam bering: “Sen ham o'ynamoqchimisan? So'ra”"
       ],
@@ -136,14 +137,16 @@
         "Hech narsa kerak emas"
       ],
       "qadamlar": [
-        "Dasturxon tuzashga jalb qiling: non, piyola, salfetka tashisin",
+        "Dasturxon tuzashga jalb qiling: non, plastik idish, salfetka tashisin",
         "Har kuni bitta doimiy vazifa bering",
         "Oila oldida maqtang"
       ],
       "manba": [
-        "S01"
+        "S01",
+        "S197"
       ],
-      "milliy": true
+      "milliy": true,
+      "xavfsizlik": "Issiq choy, sho'rva va choynakni faqat kattalar olib keladi va bolaning qo'li yetmaydigan joyga qo'yadi"
     }
   ],
   "chop_etiladigan": [
@@ -172,7 +175,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 1 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 2,5 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -239,7 +242,7 @@
     {
       "id": "f_urish",
       "afsona": "Bir-ikki shapaloq tarbiya uchun foydali",
-      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. AAP urishni tavsiya etmaydi.",
+      "haqiqat": "75 tadqiqot, 160 mingdan ortiq bola (Gershoff 2016): tekshirilgan 17 natijadan 13 tasida urish zararli natijalar (tajovuz, xulq va ruhiy muammolar, ota-ona bilan munosabat yomonlashuvi) bilan bog'liq bo'lgan, birortasida ham foyda topilmagan. Amerika pediatrlar akademiyasi (AAP): bolani urmaslik kerak.",
       "manba": [
         "S67",
         "S68"
@@ -272,7 +275,7 @@
     },
     {
       "id": "mt_kazdin",
-      "nomi": "ABC va «ijobiy qarama-qarshi»",
+      "nomi": "Yaxshi xulqni o'rgatish va maqtash",
       "muallif": "Alan Kazdin (Yel universiteti)",
       "goya": "Yomon xulqni to'xtatish uchun uning o'rnini bosadigan yaxshi xulqni o'rgatish va mashq qildirish.",
       "dalil": "A",
@@ -356,6 +359,16 @@
       "id": "S87",
       "nomi": "Kazdin, JAACAP 1997: Parent Management Training",
       "url": "https://doi.org/10.1097/00004583-199710000-00016"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S197",
+      "nomi": "AAP HealthyChildren: chaqaloq uchun suv xavfsizligi va kuyishning oldini olish",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"
     }
   ],
   "meta": {

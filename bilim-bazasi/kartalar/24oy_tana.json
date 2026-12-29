@@ -36,10 +36,11 @@
     }
   ],
   "oraliq_izoh": {
-    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2 yoshga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Chala tug'ilgan bola uchun tuzatilgan yosh ishlatiladi.",
+    "matn": "Bu ro'yxat — bolalarning kamida 75% i 2 yoshga kelib qiladigan ko'nikmalar. Bittasi bo'lmasa, bu tashxis emas, lekin shifokor bilan gaplashish uchun yetarli sabab: kutib turish tavsiya etilmaydi. Bola muddatidan oldin tug'ilgan bo'lsa, 2 yoshgacha yoshidan necha hafta erta tug'ilgani ayriladi: masalan, 8 hafta erta tug'ilgan 4 oylik bola 2 oylik ro'yxat bilan solishtiriladi.",
     "manba": [
       "S01",
-      "S02"
+      "S02",
+      "S193"
     ]
   },
   "keyingi_bosqich": [
@@ -63,7 +64,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "WHO 1–4 yoshli bolalarga kuniga kamida 180 daqiqa harakatni tavsiya qiladi; 3 yoshdan shundan kamida 60 daqiqasi jadal bo'lishi kerak.",
+    "matn": "WHO 1–4 yoshli bolalarga kuniga kamida 180 daqiqa harakatni tavsiya qiladi; 3 yoshdan shundan kamida 60 daqiqasi o'rta yoki yuqori jadallikda bo'lishi kerak.",
     "manba": [
       "S04"
     ],
@@ -85,9 +86,11 @@
       ],
       "manba": [
         "S01",
-        "S04"
+        "S04",
+        "S14"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. Yo'l va suv yaqin bo'lmasin"
     },
     {
       "id": "t_top",
@@ -104,9 +107,11 @@
       ],
       "manba": [
         "S01",
-        "S04"
+        "S04",
+        "S14"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. To'p yo'lga chiqib ketsa, uni faqat katta odam oladi"
     },
     {
       "id": "t_pufak",
@@ -119,12 +124,14 @@
       "qadamlar": [
         "Pufaklarni puflang, bola ushlab yorsin",
         "Pufaklar haqida gapiring: “katta”, “kichik”, “uchib ketdi”",
-        "Navbat bilan siz va bola puflang"
+        "Yana puflang: endi ikki qo'llab chapak chalib yorsin"
       ],
       "manba": [
-        "S01"
+        "S01",
+        "S14"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Idish va puflagichni bolaga bermang: sovunli suvni ichib qo'yishi mumkin. Polga tomgan suvni arting"
     },
     {
       "id": "t_chiz",
@@ -186,7 +193,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 3 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 2,5 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -316,7 +323,8 @@
       "dalil": "B",
       "dalil_izoh": "Lotereya bilan qabul qilingan tadqiqot (Lillard 2017): akademik va ijtimoiy natijalar yuqoriroq; milliy RCT (Lillard 2025) — ayrim natijalarda ustunlik, ayrimlarida farq yo'q. «Montessori o'yinchoqlari» sotib olishning o'zi dastur emas.",
       "manba": [
-        "S85"
+        "S85",
+        "S43"
       ]
     },
     {
@@ -403,6 +411,21 @@
       "id": "S170",
       "nomi": "Bryant va hamk., J Child Lang 1989: bolalar she'rlari, tovush sezgirligi va o'qish",
       "url": "https://doi.org/10.1017/s0305000900010485"
+    },
+    {
+      "id": "S193",
+      "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
+    },
+    {
+      "id": "S43",
+      "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
+      "url": "https://doi.org/10.1542/peds.2021-052227"
     }
   ],
   "meta": {

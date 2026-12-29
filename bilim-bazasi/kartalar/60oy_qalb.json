@@ -47,7 +47,7 @@
     }
   ],
   "nega_muhim": {
-    "matn": "His-tuyg'uni nomlash va boshqarishni o'rganish — do'stlik, o'qish va keyingi ruhiy salomatlik poydevori. Ota-onaning hissiyot murabbiyligi bolaning o'zini boshqarishi bilan bog'liq.",
+    "matn": "His-tuyg'uni nomlash va boshqarishni o'rganish — do'stlik, o'qish va keyingi ruhiy salomatlik poydevori. Ota-ona bolaning hissini tushunib, nomlab, yo'l ko'rsatsa, bu bolaning o'zini boshqara olishi bilan bog'liq.",
     "manba": [
       "S73",
       "S69"
@@ -75,15 +75,15 @@
     },
     {
       "id": "q_yutuq_daftar",
-      "nomi": "Harakat daftari",
+      "nomi": "Urinish daftari",
       "maqsad": "Mehnatni qadrlash, o'ziga ishonch",
       "daqiqa": 5,
       "materiallar": [
         "Daftar"
       ],
       "qadamlar": [
-        "Har kuni bolaning harakatini yozing: «Qiyin boshqotirmani oxirigacha yig'di»",
-        "Natijani emas, harakat va usulni yozing",
+        "Har kuni bola nimaga uringanini yozing: «Qiyin boshqotirmani oxirigacha yig'di»",
+        "Natijani emas, urinish va usulni yozing",
         "Hafta oxirida birga o'qing"
       ],
       "manba": [
@@ -107,9 +107,11 @@
       ],
       "manba": [
         "S01",
-        "S66"
+        "S66",
+        "S14"
       ],
-      "milliy": false
+      "milliy": false,
+      "xavfsizlik": "Mashina yuradigan joydan uzoqda, hovli yoki maydonchada o'ynang. Yo'l va suv yaqin bo'lmasin"
     },
     {
       "id": "j_maktab_oyini",
@@ -211,7 +213,7 @@
   "svetofor": {
     "yashil": {
       "shart": "Yuqoridagi 1 ta ko'nikmaning hammasi bor",
-      "harakat": "Mashg'ulotlarni davom ettiring, 6 yosh ro'yxatini oching",
+      "harakat": "Bu shifokor ko'rigi o'rnini bosmaydi. Boshqa xavotiringiz bo'lsa, kutmang, shifokor bilan gaplashing",
       "manba": [
         "S01"
       ]
@@ -225,7 +227,7 @@
       ]
     },
     "qizil": {
-      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (4 yosh) ko'nikmalari ham yo'q; jahl chiqishida o'ziga zarar yetkazadi, doimiy zo'ravonlik qiladi yoki 25 daqiqadan uzoq tinchlana olmaydi",
+      "shart": "Avval qila olgan narsasini qila olmay qoldi yoki oldingi yosh (4 yosh) ko'nikmalari ham yo'q; jahl paytida o'ziga zarar yetkazadi, ko'p jahllarida zo'ravonlik qiladi yoki jahli odatda 25 daqiqadan uzoq davom etadi",
       "harakat": "Kutmasdan shifokorga boring; mutaxassisga yo'llanma so'rang",
       "manba": [
         "S01",
@@ -286,7 +288,7 @@
     {
       "id": "f_tik",
       "afsona": "Tikka tanbeh bersangiz, to'xtaydi",
-      "haqiqat": "Tiklar ixtiyorsiz; ularga e'tibor qaratish va tanbeh ko'pincha kuchaytiradi. Ko'pchilik vaqtinchalik tiklar o'zi o'tadi.",
+      "haqiqat": "Tik bolaning ixtiyorida emas, stress uni kuchaytirishi mumkin. Ko'p bolada vaqt o'tib yengillashadi, lekin har doim ham butunlay yo'qolmaydi",
       "manba": [
         "S57"
       ],
@@ -295,7 +297,7 @@
     {
       "id": "f_enurez",
       "afsona": "Siyib qo'ygan bolani uyaltirish yoki jazolash kerak — ataylab qiladi",
-      "haqiqat": "Kechasi siyib qo'yish ataylab emas; 5 yoshda har 6 boladan biri va 7 yoshda har 10 boladan biri shunday. Jazo yordam bermaydi, aksincha stressni oshiradi.",
+      "haqiqat": "Kechasi siyib qo'yish ataylab emas; 5 yoshda har 6 boladan biri va 7 yoshda har 10 boladan biri shunday. Jazo yordam bermaydi, aksincha stressni oshiradi. 6 oy quruq bo'lgandan keyin qayta boshlansa — shifokorga",
       "manba": [
         "S49"
       ],
@@ -329,7 +331,7 @@
     },
     {
       "id": "mt_siegel",
-      "nomi": "Bog'lan va yo'naltir; Nomla — tinchlantir",
+      "nomi": "Avval tinchlantiring, keyin gaplashing",
       "muallif": "Daniel Siegel (psixiatr), Tina Payne Bryson",
       "goya": "Kuchli his-tuyg'u paytida bola mantiqni eshitmaydi: avval hissiy bog'lanish, keyin tushuntirish.",
       "dalil": "C",
@@ -477,6 +479,11 @@
       "id": "S117",
       "nomi": "Ollendick, Greene va hamk., J Clin Child Adolesc Psychol 2016: CPS va PMT RCT",
       "url": "https://doi.org/10.1080/15374416.2015.1004681"
+    },
+    {
+      "id": "S14",
+      "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
+      "url": "https://www.healthychildren.org"
     }
   ],
   "meta": {
