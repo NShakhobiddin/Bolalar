@@ -169,13 +169,6 @@
     },
     {
       "id": "m_avtokreslo",
-      "qitalar": [
-        "muhit"
-      ],
-      "yosh": [
-        0,
-        96
-      ],
       "nomi": "Avtokreslo qoidasi",
       "maqsad": "Yo'l halokatida bolani himoya qilish",
       "daqiqa": 5,
@@ -196,13 +189,6 @@
     },
     {
       "id": "m_suv",
-      "qitalar": [
-        "muhit"
-      ],
-      "yosh": [
-        12,
-        96
-      ],
       "nomi": "Suv xavfsizligi qoidalari",
       "maqsad": "Cho'kishning oldini olish",
       "daqiqa": 5,

@@ -38,6 +38,22 @@ Rang, shrift, menyu, matn va imkoniyatlar bir xil, bosh ekranning tuzilishi har 
 
 Hammasida bitta bola (Ali, 15 oylik, oʻylab topilgan) va bazadagi bir xil matnlar: farq faqat dizayn va tuzilishda.
 
+## Sodda va qiziq: 5 prototip (2026-12-29)
+
+Holat: **taklif**, egasi tanlaydi. Soʻrov: «koʻrinish va tushunilishini oson va sodda, tushunarli va qiziq qilish». Bosib koʻriladigan sahifa: https://claude.ai/artifact/6EXAd8vYihjYxNf4SS2jw7. Hammasi yonma-yon: `rasmlar/19-sodda-besh.jpg`.
+
+Rang, shrift va menyu «Hikoya»dagidek. Har prototip maʼlumotni boshqacha tushuntiradi.
+
+| Prototip | Asosiy fikr | Kontent ishi | Rasm |
+|---|---|---|---|
+| 1. Bitta narsa | Ekranda bitta jumla va bitta tugma. Tugma onaning savoli: «Nima qilay?», «Keyin-chi?». Oxiri bor: «Bugunga shu» | Yoʻq, bor matnlar yetadi | `rasmlar/14-bitta.jpg` |
+| 2. Bola gapiradi | Bola birinchi shaxsda aytadi, ona savolni bosadi, yuz ifodasi oʻzgaradi | 247 koʻnikma birinchi shaxsda qayta yoziladi (0–5 yosh, uz va ru) | `rasmlar/15-bola.jpg` |
+| 3. Hozir qanday? | Ona bolaning hozirgi holatini yuziga qarab tanlaydi, javob darhol chiqadi | Har tashvishga bittadan yuz rasmi | `rasmlar/16-hozir.jpg` |
+| 4. Komiks | Oʻyin toʻrt katakli komiks: 1–3 soʻzli yozuv va pufak | Har oʻyinga katak joylashuvi va qisqa yozuv | `rasmlar/17-komiks.jpg` |
+| 5. Rostmi? | Avval taxmin, keyin javob va «Oʻrniga nima qilay?». Ball yoʻq | 38 afsona bor, har yoshga koʻproq daʼvo kerak | `rasmlar/18-rostmi.jpg` |
+
+Cheklovlar: tibbiy javob («Savol») hech bir prototipda bola nomidan yozilmagan. «Rostmi?»da notoʻgʻri daʼvo katta yozuvda turadi, shuning uchun doim «Rostmi?» soʻzi bilan chiqadi.
+
 ## Qayta yasash
 
 `manba/` dagi skriptlar yasaydi, natija `manba/chiqish/` ga tushadi (gitga kirmaydi):
@@ -48,6 +64,7 @@ cd dizayn/prototiplar/manba && for f in kun_san p1_kun p2_javob p3_kitob p4_soza
 
 - Nastarin va Iliq: `python3 p6_uslub.py`, natija `manba/chiqish2/` ga tushadi. Rasmlar: `quchoq.py` (ona va bola), `jojo.py` (polapon). Tekshirish: `CHIQ=chiqish2 node koz.mjs …`.
 - Birlashgan asosidagi 5 prototip: `python3 p7_besh.py`, natija `manba/chiqish3/` ga tushadi. Yangi rasmlar: `bolajon.py` (polaponning uch holati, polaponli bola, yoʻl manzarasi). Avval `cp support-mahalliy.js chiqish3/support.js`.
+- Sodda va qiziq 5 prototip: `python3 p9_sodda.py`, natija `manba/chiqish4/` ga tushadi. Bolaning holat yuzlari: `yuzlar.py`.
 - `rasm.py`: `dizayn/oyinlar/` dagi har qanday rasmni qora kontursiz yangi uslubga oʻtkazadi. 533 rasmni qayta chizish shart emas.
 - `yasa.py`: umumiy quruvchi va bazadan olingan matnlar. `sahifa.py`: joylashuv.
 - `koz.mjs`: rasmga olish va tekshiruv (44px, kontrast, chetdan chiqish). Avval `cp support-mahalliy.js chiqish/support.js`. Bu fayl faqat mahalliy koʻrish uchun, sahifaga yuklanmaydi.

@@ -3184,7 +3184,6 @@ def j_bekinmachoq_3():
 # Bola — mezbon, qoʻgʻirchoq va ayiqcha — mehmon. Salom (qoʻl koʻksida), choynakdan piyolaga choy, «marhamat»
 # (piyolani uzatish), «rahmat» (yurak). Soʻng rollar almashadi: ona mezbon, bola mehmon.
 
-CH_UCH = (-26, -27)                 # choynak jumragi uchi (choynak koordinatasida, k=1)
 CH_DASTA = (21, -14)                # choynak dastasi (ushlash nuqtasi)
 
 
