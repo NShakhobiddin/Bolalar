@@ -92,3 +92,47 @@ Har buyruqdan keyin BotFather botni tanlashni soʻraydi: @polaponim_bot.
 5. `/mybots` → @polaponim_bot → Edit Bot → Edit Description Picture → `polaponim-tavsif.png`.
 
 BotFather bitta (asosiy) matnni qoʻyadi. Ruscha matn Telegram tili rus boʻlgan foydalanuvchiga alohida chiqishi uchun `setMyDescription` / `setMyShortDescription` ni `language_code: "ru"` bilan chaqirish kerak; buni bot oʻzi qila oladi (`api.<method>`, `ilova/docs/tgcloud-sdk.md`).
+
+## Aloqa akkaunti (onalar yozadi)
+
+Egasi qarori (2026-12-29): onalar uchun alohida Telegram akkaunt ochiladi. Manzil ochilgach shu yerga yoziladi: `____`.
+
+Telegram qoidasi (telegram.org/faq, 2026-12-29): har akkauntga alohida mobil raqam kerak; username lotin harfi, raqam va pastki chiziqdan iborat va hammaga koʻrinadi; raqamni kim koʻrishi Settings → Privacy and Security → Phone Number da, ikki bosqichli himoya shu boʻlimda yoqiladi. Raqam, kod va parol repozitoriyga yoki chatga yozilmaydi.
+
+**Ism:** `Polaponim aloqa`. **Rasm:** `dizayn/logo/polaponim-avatar.png`.
+
+**Bio, uz** (65):
+
+```
+Savol va takliflar uchun. Shifokor emasmiz. Ilova: @polaponim_bot
+```
+
+**Bio, ru** (62):
+
+```
+Вопросы и предложения. Мы не врачи. Приложение: @polaponim_bot
+```
+
+**Birinchi javob, uz:**
+
+```
+Assalomu alaykum! Bu Polaponim ilovasining aloqa manzili. Xabaringizni oʻqib, javob yozamiz.
+
+Biz shifokor emasmiz: tashxis va davo boʻyicha maslahat bera olmaymiz. Tashvish boʻlsa, shifokorga murojaat qiling. Tutqanoq, nafas qiynalishi yoki boʻgʻilishda darhol 103 yoki 112 ga qoʻngʻiroq qiling.
+
+Iltimos, bolaning surati va tibbiy hujjatlarini yubormang.
+```
+
+**Birinchi javob, ru:**
+
+```
+Здравствуйте! Это контакт приложения Polaponim. Мы прочитаем ваше сообщение и ответим.
+
+Мы не врачи и не можем советовать по диагнозу и лечению. Если что-то беспокоит, обратитесь к врачу. При судорогах, затруднённом дыхании или удушье сразу звоните 103 или 112.
+
+Пожалуйста, не присылайте фотографии ребёнка и медицинские документы.
+```
+
+Tez yordam jumlasi `kontent/uz/natijalar.json` dagi qizil natija bilan bir xil maʼnoda. Ruscha matnni rusiyzabon mutaxassis tekshiradi.
+
+Manzil maʼlum boʻlgach qoʻyiladigan joylar: maxfiylik siyosati, 8-boʻlim (uz va ru); taklif xabari (`docs/yopiq-sinov.md`); ilovada «Xato haqida xabar» yonida koʻrsatish (egasi tasdiqlasa).
