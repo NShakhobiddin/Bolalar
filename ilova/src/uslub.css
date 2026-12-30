@@ -523,19 +523,26 @@ strong {
   height: 100%;
 }
 
+/* Ism va yosh bir qatorga sigʻmasa ikki qator boʻladi, salom esa tepadan chiqib ketadi. */
 .kim-matn {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  justify-content: flex-end;
   min-width: 0;
+  height: 42px;
+  overflow: hidden;
 }
 
 .kim-salom {
+  flex: none;
   color: var(--kulrang);
   font-size: 14px;
-  line-height: 18px;
+  line-height: 21px;
 }
 
 .kim-ism {
+  flex: none;
   overflow: hidden;
   font-size: 17px;
   font-weight: 600;
@@ -545,20 +552,17 @@ strong {
   white-space: nowrap;
 }
 
-/* Uzun ism qisqaradi, yosh doim toʻliq koʻrinadi. */
+/* Joy yetmasa yosh ikkinchi qatorga tushadi; juda uzun ism qisqaradi. */
 .ism-yosh {
   display: flex;
-  white-space: pre;
+  flex-wrap: wrap;
+  column-gap: 5px;
 }
 
-.ism-yosh > :first-child {
-  min-width: 0;
+.ism-yosh > span {
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.ism-yosh > :last-child {
-  flex: none;
 }
 
 .oq-varaq {
@@ -1852,15 +1856,15 @@ strong {
 }
 
 .savol-rasm {
-  height: min(158px, calc(100vh - var(--tepa) - var(--past) - 668px));
-  height: min(158px, calc(100dvh - var(--tepa) - var(--past) - 668px));
+  height: min(158px, calc(100vh - var(--tepa) - var(--past) - 704px));
+  height: min(158px, calc(100dvh - var(--tepa) - var(--past) - 704px));
   overflow: hidden;
   border-radius: 22px;
   background: linear-gradient(var(--osmon-tepa), var(--osmon-past));
 }
 
 /* Past ekranda «Ha / Hali yoʻq» menyu ustida qolsin: avval rasm kichrayadi, keyin yashirinadi, oxirida ustunlar pasayadi. */
-@media (max-height: 780px) {
+@media (max-height: 800px) {
   .savol-rasm {
     display: none;
   }
@@ -1884,6 +1888,11 @@ strong {
   line-height: 30px;
   letter-spacing: -0.029em;
   text-wrap: balance;
+}
+
+/* Belgilar roʻyxati savolga yaqin tursin: bir qatorli savol ostida boʻsh joy qolmaydi. */
+.savol-katta:has(+ .nuqtali) {
+  min-height: 0;
 }
 
 .savol-karta .matn-tugma {
@@ -2086,6 +2095,23 @@ strong {
 .olcham-jadval tbody td {
   font-size: 17px;
   font-weight: 600;
+}
+
+/* Ruscha ustun nomlari uzun: eng tor ekranda ham jadval kartadan chiqmasin. */
+@media (max-width: 359px) {
+  .olcham-jadval th,
+  .olcham-jadval td {
+    padding-inline: 3px;
+  }
+
+  .olcham-jadval thead th {
+    font-size: 13px;
+  }
+
+  .olcham-jadval tbody th {
+    padding-left: 14px;
+    font-size: 14px;
+  }
 }
 
 /* ---------- Kirish ---------- */
@@ -2896,8 +2922,9 @@ strong {
 
 .kim-tanlov button {
   flex: 1 1 auto;
+  min-width: 44px;
   min-height: 44px;
-  padding: 4px;
+  padding: 4px 2px;
   border: 0;
   border-radius: 22px;
   background: none;
@@ -3009,6 +3036,7 @@ strong {
 
 .holat-doira {
   display: grid;
+  flex: none;
   place-items: center;
   width: 144px;
   height: 144px;

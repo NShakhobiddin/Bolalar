@@ -1,4 +1,4 @@
-// Shaxsiy chatdagi xabarlar: /start, /stop, /til, /stat, /admin, /url.
+// Shaxsiy chatdagi xabarlar: /start, /stop, /til, /stat, /admin, /url, /profil.
 // Guruhlarda bot jim turadi.
 
 import { db } from 'sdk'
@@ -6,6 +6,7 @@ import { eq } from 'sdk/db'
 import { obunachilar } from '../schema.js'
 import { ASOSIY_TIL, m, tilniTanla, YOQILGAN_TILLAR, TIL_NOMLARI } from '../lib/matnlar.js'
 import { obunachiniOl, obunachiniQosh, eslatmaniQoy } from '../lib/obunachi.js'
+import { profilniQoy } from '../lib/profil.js'
 import {
   adminBolish,
   adminmi,
@@ -41,6 +42,9 @@ export default async function (xabar) {
     case '/url':
       if (!(await adminmi(tgId))) return yordam(tgId, til)
       return manzil(tgId, til, qolgan[0])
+    case '/profil':
+      if (!(await adminmi(tgId))) return yordam(tgId, til)
+      return profil(tgId, til)
     default:
       return yordam(tgId, til)
   }
@@ -88,6 +92,17 @@ async function statistika(tgId, til) {
     yuborildi(toshkentSanasi(bugun - 86400)),
   ])
   return yubor(tgId, m(til, 'stat', { jami, yoqilgan, bugun: bugunSoni, kecha: kechaSoni }))
+}
+
+/** /profil — bot tavsifi, qisqa tavsifi va buyruqlar roʻyxati (uz, ru) Telegramga qoʻyiladi. */
+async function profil(tgId, til) {
+  try {
+    await profilniQoy()
+  } catch (xato) {
+    console.warn('profil', xato?.description ?? xato)
+    return yubor(tgId, m(til, 'profil_xato', { sabab: xato?.description ?? '' }))
+  }
+  return yubor(tgId, m(til, 'profil_qoyildi'))
 }
 
 /** /url https://app123.tgcloud.ai/ — Mini App manzili; menyu tugmasi ham shu manzilni ochadi. */

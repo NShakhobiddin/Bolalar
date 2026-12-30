@@ -2,19 +2,20 @@ import { useEffect, useRef, type RefObject } from 'react'
 import { telegram } from '../telegram'
 
 // Ustma-ust ochilgan oynalar (masalan «Batafsil» ustida «Xato haqida xabar»):
-// Telegram «Orqaga» tugmasi va Esc faqat eng ustkisini yopadi.
-const navbat: Array<() => void> = []
+// Telegram «Orqaga» tugmasi va Esc faqat eng ustkisiga tegishli. `esc`: klaviaturadagi Esc bosildi.
+type Yopish = (esc: boolean) => void
+const navbat: Yopish[] = []
 let orqaganiOl: (() => void) | null = null
 
-const ustkisiniYop = () => navbat[navbat.length - 1]?.()
+const ustkisiniYop = (esc: boolean) => navbat[navbat.length - 1]?.(esc)
 const tugma = (e: KeyboardEvent) => {
-  if (e.key === 'Escape') ustkisiniYop()
+  if (e.key === 'Escape') ustkisiniYop(true)
 }
 
-function oynaOchildi(yopish: () => void): () => void {
+function oynaOchildi(yopish: Yopish): () => void {
   navbat.push(yopish)
   if (navbat.length === 1) {
-    orqaganiOl = telegram.orqaga(ustkisiniYop)
+    orqaganiOl = telegram.orqaga(() => ustkisiniYop(false))
     document.addEventListener('keydown', tugma)
   }
   return () => {
@@ -28,14 +29,14 @@ function oynaOchildi(yopish: () => void): () => void {
 }
 
 /** Oyna ochiq turganda: fokus `fokus` ga oʻtadi, yopilganda oldingi joyiga qaytadi. */
-export function useOyna(yopish: () => void, fokus: RefObject<HTMLElement | null>): void {
+export function useOyna(yopish: Yopish, fokus: RefObject<HTMLElement | null>): void {
   const yopishRef = useRef(yopish)
   yopishRef.current = yopish
 
   useEffect(() => {
     const oldingi = document.activeElement as HTMLElement | null
     fokus.current?.focus()
-    const ol = oynaOchildi(() => yopishRef.current())
+    const ol = oynaOchildi((esc) => yopishRef.current(esc))
     return () => {
       ol()
       oldingi?.focus?.()

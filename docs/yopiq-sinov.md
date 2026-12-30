@@ -2,6 +2,13 @@
 
 Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib koʻradi, topilgan xatolar tuzatiladi. Quyidagi sonlar (nechta ona, necha kun) taklif, egasi oʻzgartirishi mumkin.
 
+## Boshlashdan oldin (egasi)
+
+1. @polaponim_bot ga `/profil` yuboring: tavsif va buyruqlar oʻzbekcha va ruscha yangilanadi.
+2. BotFather da rasmni almashtiring (`docs/bot-profil.md`, «BotFather qadamlari»).
+3. Aloqa akkaunti @nomini Claude ga yozing: ilovaga va maxfiylik siyosatiga qoʻyiladi.
+4. Oʻzingiz bir marta boshidan oʻting: profilda «Maʼlumotlarimni oʻchirish», keyin til, sana, toʻrt boʻlim.
+
 ## Kimlarni chaqirish
 
 6–8 ona, 7 kun. Har qatordan kamida bittasi boʻlsin, bitta ona bir necha qatorga toʻgʻri kelishi mumkin:
@@ -43,10 +50,10 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 
 | Kun | Onadan soʻraladi | Biz nimani bilamiz |
 |---|---|---|
-| 1 | Ochsin, tilni va bola sanasini kiritsin, eslatmani yoqsin | Kirish tushunarlimi, qayerda toʻxtab qoladi |
+| 1 | Ochsin, tilni va bola sanasini kiritsin, eslatmani yoqsin | Kirish tushunarlimi, qayerda toʻxtab qoladi. Sana bugungi kunda turadi: gʻildirakni aylantirmasdan «Boshlash»ni bosib yubormadimi (tepada «yangi tugʻilgan» chiqadi) |
 | 2 | Hech narsa soʻralmaydi | Eslatma 9:00 da keldimi, oʻzi ochdimi |
-| 3 | «Oʻyin»dan bittasini bola bilan oʻynab koʻrsin | Qadamlar va rasmlar tushunarlimi |
-| 4 | «Savol»dan oʻzini qiziqtirgan narsani qidirsin | Nimani topa olmadi |
+| 3 | «Oʻyin»dan bittasini bola bilan oʻynab koʻrsin | Qadam kartalari va «Oʻynaymiz» farqi tushunarlimi, rasmlardan nima qilish bilinadimi |
+| 4 | «Savol»dan oʻzini qiziqtirgan narsani qidirsin | Nimani topa olmadi, yuzlar tanlashga yordam berdimi, «Hammasi»ni payqadimi |
 | 5 | «Oʻsish» savollariga javob bersin | Savollar tushunarlimi, natija choʻchitmadimi |
 | 7 | Pastdagi savollarga javob bersin | Umumiy taassurot |
 

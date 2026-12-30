@@ -72,7 +72,7 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 - **Y1.** Bugungi sana Toshkent vaqti (UTC+5) bilan olinadi. Ona yigʻib qoʻygan ilovaga qaytganda sana qayta oʻqiladi: kun almashgan boʻlsa, yosh, karta va oʻyin yangilanadi.
 - **Y2.** Yosh oyda: toʻliq oylar soni. Tugʻilgan kun shu oyda boʻlmasa (masalan 31-sana), oyning oxirgi kuni olinadi.
 - **Y3.** Yosh nuqtasi: `kontent/yoshlar.json` dagi 16 nuqtadan bola yoshidan kichik yoki teng eng kattasi. 72, 84 va 96 nuqtalari faqat ilovada oʻsib 6 yoshdan oshgan bolaga; «Oʻsish» yoʻli boshqalarda 60 oyda (5 yosh) tugaydi.
-- **Y4.** Tepadagi yorliqda haqiqiy yosh: 1 yoshgacha «N oy M kunlik», 1–3 yosh «N yosh M oy», 3 yoshdan «N yosh». Ism boʻlsa oldida: «Asal, 2 yosh». Joy yetmasa ism qisqaradi, yosh toʻliq qoladi.
+- **Y4.** Tepadagi yorliqda haqiqiy yosh: 1 oygacha «N kunlik», 2 yoshgacha «N oy M kunlik», 2–3 yosh «N yosh M oy», 3 yoshdan «N yosh». Ism boʻlsa oldida: «Asal, 2 yosh». Joy yetmasa yosh ikkinchi qatorga tushadi («Bugun»da salom oʻrniga); faqat juda uzun ism qisqaradi.
 - **Y5.** Yangi nuqtaga oʻtganda «Bugun» va «Oʻsish» yangi nuqta kontentiga oʻtadi; «Oʻsish»da yangi bosqich belgisi chiqadi.
 
 ### 5.3 Bugun
@@ -113,6 +113,7 @@ Dizayn «Birlashgan» (`docs/qarorlar.md`, 54; ranglar «Hikoya»dan, 48): tepad
   - «Nima qilay?»: 3 tagacha qisqa band;
   - «Shifokorga qachon?»: bazadagi `qachon_shifokorga`, maʼnosi toʻliq saqlanadi.
 - **S4.** Bazada holat rangi yoʻq, «Nima qilay?» uchun `birinchi_yordam` faqat shoshilinch mavzularda bor (6.4). Ular kontentda manba bilan yoziladi. Holat rangi eng xavfli joy: pediatr birinchi navbatda shuni tekshiradi.
+- **S4a. Internet uzilsa.** «Savol» javoblari ilova ochilgach 3 soniyada oldindan olinadi: keyin internetsiz ham ochiladi. Olib ulgurmagan boʻlsa, xato ekranida 103 va 112 haqidagi jumla ham chiqadi (`savol.topilmadi_izoh`).
 - **S5. Qidiruv** qurilmaning oʻzida ishlaydi. Yorliq, sinonimlar (uz va ru) va bazadagi nom boʻyicha qidiradi. Soʻrov yorliq yoki sinonimning oʻzi boʻlsa, oʻsha tashvish oldinda («упал» avval yiqilish, keyin «Упало настроение»). Apostrof turlari (oʻ, o', o‘) va harf katta-kichikligi farq qilmaydi. Natijada bola yoshiga mos tashvishlar oldinda turadi, qolganlari keyin (egasi, 2026-12-24): chaqaloqda «isitma» avval qizil «3 oygacha isitma»ni beradi. Topilmasa: «Topilmadi», «Tashvish boʻlsa, shifokorga murojaat qiling» va tashvishlar roʻyxati chiqadi. AI ishlatilmaydi.
 - **S6.** Qizil holatda javob kartasi tepasida «Kutmasdan shifokorga» yozuvi turadi.
 - **S7. Mashhur metodlar** (egasi, 2026-12-22). Bazada `hukm` maydoni bor 22 metod («Doman», «Montessori», «Zaysev kubiklari» va boshqalar) qidiruvda va «Hammasi» oxirida, tashvishlardan keyin, «Mashhur metodlar» sarlavhasi ostida chiqadi. Boshlangʻich 6 ta tashvish orasiga kirmaydi.
@@ -170,7 +171,7 @@ Egasi qarori 2026-12-11 (`docs/qarorlar.md`, 24). Rasm: `dizayn/ekranlar/4-oyin.
 - **OY2. Matn.** Qisqa jumla `kontent/<til>/mashgulotlar.json` dan, nomi, maqsad, materiallar, qadamlar, xavfsizlik, «osonroq / qiyinroq» bazadan (rus tilida `kontent/ru/baza/mashgulotlar.json`). Yangi matn yozilmaydi.
 - **OY3. Kunlik tanlov.** Server kerak emas. Bolaning toʻliq oyiga mos oʻyinlar (`yosh[0] ≤ oy ≤ yosh[1]`; 96 oydan katta bolaga 96 oy) sohalar boʻyicha navbatma-navbat teriladi: tana, aql, qalb, jamiyat, yana tana… Bugungi oʻyin `navbat[d mod n]`, `d` tugʻilgandan beri oʻtgan kunlar. Shu kuni «Bugun» 2-varagʻida chiqqan mashgʻulot navbat oxiriga suriladi. Kod: `ilova/src/tanlash.ts`, `kunlikOyinlar`.
 - **OY4. Ekran.** Tuzilishi «Birlashgan» (`docs/qarorlar.md`, 58). Nom va maqsad (oldida «Milliy oʻyin»), qadamlar kichik rasmli kartalarda. Ostida bitta karta: vaqt va kerakli narsalar (koʻpi bilan 3 qator, toʻliq roʻyxat OY5 da), tanlangan qadamning harakatli rasmi va jumlasi, asosiy tugma «Oʻynaymiz» (menyu ustida doim koʻrinadi) va «Batafsil». Tepada dumaloq «Boshqasi». Past ekranda maqsad va sarlavhalar yashirinadi: rasm, jumla va tugma sigʻsin.
-- **OY5. Qadamma-qadam rejim.** Tepada rasm, pastda oq varaqda matn va tugmalar. Tayyorlanish (daqiqa, xavfsizlik, kerakli narsalar; xavfsizlik birinchi, past ekranda ham koʻrinsin), har qadam alohida, oxirida «osonroq / qiyinroq» (boʻlsa). Dumaloq «Orqaga», «Keyingi», oxirida «Yopish». Telegram «Orqaga» va Esc bilan yopiladi.
+- **OY5. Qadamma-qadam rejim.** Tepada rasm, pastda oq varaqda matn va tugmalar. Tayyorlanish (daqiqa, xavfsizlik, kerakli narsalar; xavfsizlik birinchi, past ekranda ham koʻrinsin), har qadam alohida, oxirida «osonroq / qiyinroq» (boʻlsa). Dumaloq «Orqaga», «Keyingi», oxirida «Yopish». Telegram «Orqaga» ham oldingi qadamga qaytaradi, birinchi varaqda yopadi; «×» va Esc doim yopadi.
 - **OY5a. Qadam rasmlari.** Har qadamda harakatli rasm: `dizayn/oyinlar/<id>-<qadam>.svg`, roʻyxati `royxat.json` (`docs/qarorlar.md`, 26). Ilova ularni nusxalamasdan oʻqiydi (`ilova/src/rasmlar.ts`, `qadamKaliti`). Kam harakat sozlamasida harakatsiz kadr chiqadi. Rasmi hali yoʻq oʻyinda karta rasmi qoladi.
 - **OY6. Oʻyin mexanikasi yoʻq.** Hech narsa saqlanmaydi va hisoblanmaydi: ball, seriya, «bajardim», «Oʻynadik!» yoʻq.
 - **OY7. Keyin.** Tadqiqotdagi yangi oʻyinlar (`docs/tadqiqot/reports/`) bazaga egasi va mutaxassis tasdiqlagandan keyin qoʻshiladi; 28 kunlik reja va qiyinlik darajalari shundan keyin.
@@ -275,7 +276,7 @@ CloudStorage (Bot API 6.9+): har foydalanuvchiga 1024 kalit, kalit 1–128 belgi
 | Modul | Vazifa |
 |---|---|
 | `schema.js` | `obunachilar` jadvali |
-| `handlers/message.js` | `/start`, `/stop`, `/til`; admin uchun `/admin`, `/stat`, `/url` |
+| `handlers/message.js` | `/start`, `/stop`, `/til`; admin uchun `/admin`, `/stat`, `/url`, `/profil` (bot tavsifi va buyruqlari, uz va ru) |
 | `handlers/callback_query.js` | Tugmalar: eslatma «Ha / Yoʻq», til tanlash |
 | `handlers/my_chat_member.js` | Botni bloklagan foydalanuvchini roʻyxatdan chiqarish (K4) |
 | `endpoints/holat.js`, `endpoints/eslatma.js` | Profil oynasi: eslatma holatini oʻqish va oʻzgartirish, tilni saqlash |

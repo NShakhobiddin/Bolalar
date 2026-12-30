@@ -2,6 +2,7 @@
 
 import { test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { holat, kv, BotApiError, EndpointError } from 'sdk'
 import { ombor } from 'sdk/db'
 
@@ -15,6 +16,7 @@ import ochirishEp from '../tgcloud/endpoints/ochirish.js'
 import tilEp from '../tgcloud/endpoints/til.js'
 import eslatmaVazifa from '../tgcloud/tasks/eslatma.js'
 import { obunachiniOl } from '../tgcloud/lib/obunachi.js'
+import { PROFIL } from '../tgcloud/lib/profil.js'
 import { toshkentSanasi } from '../tgcloud/lib/sozlama.js'
 import { obunachilar } from '../tgcloud/schema.js'
 import { db } from 'sdk'
@@ -150,6 +152,28 @@ test('/admin: birinchi yuborgan admin, keyingisi emas; /stat va /url faqat admin
   await kv.incr(`hisob:yuborildi:${toshkentSanasi()}`, 4)
   await xabar(shaxsiy(1, '/stat'))
   assert.match(oxirgiMatn(), /Obunachilar: \d+\nEslatma yoqilgan: 0\nBugun yuborilgan: 4\nKecha yuborilgan: 0/)
+})
+
+test('/profil: faqat admin, tavsif va buyruqlar ikki tilda; matnlar docs/bot-profil.md bilan bir xil', async () => {
+  const profilChaqiruvlari = () => holat.chaqiruvlar.filter((c) => c.usul.startsWith('setMy'))
+  await xabar(shaxsiy(1, '/admin'))
+  await xabar(shaxsiy(2, '/profil'))
+  assert.equal(profilChaqiruvlari().length, 0)
+
+  await xabar(shaxsiy(1, '/profil'))
+  assert.match(oxirgiMatn(), /yangilandi/)
+  assert.deepEqual(
+    profilChaqiruvlari().map((c) => [c.usul, c.params.language_code]),
+    ['setMyCommands', 'setMyShortDescription', 'setMyDescription'].map((u) => [u, undefined])
+      .concat(['setMyCommands', 'setMyShortDescription', 'setMyDescription'].map((u) => [u, 'ru'])),
+  )
+  assert.deepEqual(profilChaqiruvlari()[0].params.commands.map((b) => b.command), ['start', 'stop', 'til'])
+
+  const hujjat = readFileSync(new URL('../../docs/bot-profil.md', import.meta.url), 'utf8')
+  for (const p of Object.values(PROFIL)) {
+    assert.ok(p.qisqa.length <= 120 && p.tavsif.length <= 512)
+    assert.ok(hujjat.includes(p.qisqa) && hujjat.includes(p.tavsif))
+  }
 })
 
 test('botni bloklagan foydalanuvchi roʻyxatdan chiqadi', async () => {

@@ -26,8 +26,9 @@ interface Sahifa {
 export function OyinRejimi({ oyin, yopish }: { oyin: Mashgulot & { id: string }; yopish(): void }) {
   const { t } = useTil()
   const oyna = useRef<HTMLDivElement>(null)
-  useOyna(yopish, oyna)
   const [i, setI] = useState(0)
+  // Telegram «Orqaga»si pastdagi dumaloq tugma kabi oldingi qadamga qaytaradi, birinchi varaqda va Esc bilan yopadi.
+  useOyna((esc) => (esc || i === 0 ? yopish() : bor(i - 1)), oyna)
 
   const jami = oyin.qadamlar.length
   const sahifalar: Sahifa[] = [

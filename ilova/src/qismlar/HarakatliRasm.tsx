@@ -75,6 +75,9 @@ export function HarakatliRasm({ src, korinish, yaqin, qotgan, kech = false }: Pr
       alt=""
       aria-hidden="true"
       draggable={false}
+      // Internet uzilsa, buzuq rasm belgisi oʻrniga boʻsh joy qoladi.
+      onLoad={(e) => (e.currentTarget.style.visibility = '')}
+      onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
       width={330}
       height={290}
     />

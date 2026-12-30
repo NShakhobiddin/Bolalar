@@ -18,7 +18,7 @@ const KOP_SORALADI = 6
 type Rasmlar = typeof import('../savolRasmlari')
 
 /** Matnlar va rasm manzillari birga keladi: roʻyxat yuzsiz chiqib, keyin sakramasin. */
-const yukla = async (til: Til): Promise<[SavolPaketi, Rasmlar]> => Promise.all([savolPaketiniYukla(til), import('../savolRasmlari')])
+export const savolniYukla = async (til: Til): Promise<[SavolPaketi, Rasmlar]> => Promise.all([savolPaketiniYukla(til), import('../savolRasmlari')])
 
 /**
  * «Savol» ekrani: ona tashvishini tanlaydi yoki qidiradi. Roʻyxatda har tashvish yonida shu
@@ -31,7 +31,7 @@ const yukla = async (til: Til): Promise<[SavolPaketi, Rasmlar]> => Promise.all([
 export function Savol() {
   const { til, t } = useTil()
   const { nuqta, kun } = useIlova()
-  const { qiymat, xato, qayta } = useYuklash(() => yukla(til), `savol/${til}`)
+  const { qiymat, xato, qayta } = useYuklash(() => savolniYukla(til), `savol/${til}`)
   const [paket, rasmlar] = qiymat ?? []
   const [sorov, setSorov] = useState('')
   const [tanlangan, setTanlangan] = useState<string | null>(null)
@@ -41,7 +41,7 @@ export function Savol() {
   const topilgan = useMemo(() => (paket && sorov.trim() ? yoshiOldin(qidir(paket.yozuvlar, sorov), nuqta) : null), [paket, sorov, nuqta])
   const topilganMetod = useMemo(() => (paket && sorov.trim() ? qidir(paket.metodlar, sorov, true) : []), [paket, sorov])
 
-  if (xato) return <main className="sahifa"><YuklashXatosi qayta={qayta} /></main>
+  if (xato) return <main className="sahifa"><YuklashXatosi qayta={qayta} tez /></main>
   if (!paket || !rasmlar) return <main className="sahifa"><Yuklanmoqda /></main>
 
   const qidirilmoqda = topilgan !== null

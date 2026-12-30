@@ -13,11 +13,13 @@ import { Osish } from './qismlar/Osish'
 import { Oyin } from './qismlar/Oyin'
 import { PastkiMenyu, type Bolim } from './qismlar/PastkiMenyu'
 import { Profil } from './qismlar/Profil'
-import { Savol } from './qismlar/Savol'
+import { Savol, savolniYukla } from './qismlar/Savol'
 import { Tasdiq } from './qismlar/Tasdiq'
 import { XatoXabari } from './qismlar/XatoXabari'
 
 const XABAR_VAQTI_MS = 2600
+/** «Bugun» chizilib boʻlgach «Savol» javoblari oldindan olinadi: internet uzilsa ham ochilsin. */
+const SAVOL_KUTISH_MS = 3000
 
 function useMavzu(): 'kun' | 'tun' {
   const [mavzu, setMavzu] = useState<'kun' | 'tun'>(() => (telegram.tungiMavzu() ? 'tun' : 'kun'))
@@ -70,7 +72,10 @@ export function Ilova() {
 
   const profilTili = profil?.til
   useEffect(() => {
-    if (profilTili) void saqlash.botgaTil(profilTili)
+    if (!profilTili) return
+    void saqlash.botgaTil(profilTili)
+    const taymer = window.setTimeout(() => void savolniYukla(profilTili).catch(() => {}), SAVOL_KUTISH_MS)
+    return () => window.clearTimeout(taymer)
   }, [profilTili])
 
   // Telegram bulutidagi profil qurilmadagidan yangiroq boʻlishi mumkin.

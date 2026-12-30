@@ -2,9 +2,9 @@
 
 BotFather ga qoʻyiladigan matn va rasmlar. Uzunliklar Telegram chegarasidan tekshirilgan (Bot API: `setMyDescription` 0–512, `setMyShortDescription` 0–120 belgi; core.telegram.org/bots/api, 2026-12-14).
 
-Matnlar ilovadagi ogohlantirishlar bilan bir xil maʼnoda: shifokor oʻrnini bosmaydi, mutaxassislar hali tekshirmoqda (`kontent/uz/interfeys.json`: `kirish.ogoh1`, `kirish.ogoh2`, `profil.haqida_matn`). Ruscha matnni rusiyzabon mutaxassis tekshiradi.
+Matnlar ilovadagi ogohlantirishlar bilan bir xil maʼnoda: shifokor oʻrnini bosmaydi, mutaxassislar hali tekshirmagan (`kontent/uz/interfeys.json`: `kirish.ogoh1`, `kirish.ogoh2`, `profil.haqida_matn`). Ruscha matnni rusiyzabon mutaxassis tekshiradi.
 
-Yosh 0–8 dan 0–6 ga oʻzgardi (egasi, 2026-12-24): qisqa tavsif va tavsif BotFather da qayta qoʻyiladi.
+Yosh 0–8 dan 0–6 ga oʻzgardi (egasi, 2026-12-24). Qisqa tavsif, tavsif va buyruqlarni botning oʻzi qoʻyadi: admin botga `/profil` yuboradi (oʻzbekcha hammaga, ruscha Telegrami rus tilidagilarga). Matn oʻzgarsa: `ilova/tgcloud/lib/profil.js` ham yangilanadi (sinov solishtiradi), joylangach yana `/profil`.
 
 ## Nom
 
@@ -43,7 +43,7 @@ Har kuni bolangiz yoshiga mos:
 
 Xohlasangiz, har kuni soat 9:00 da eslatma yuboramiz.
 
-Matnlar dalilga asoslangan bilim bazasidan olingan, mutaxassislar hali tekshirmoqda. Ilova shifokor oʻrnini bosmaydi.
+Matnlar dalilga asoslangan bilim bazasidan olingan, mutaxassislar hali tekshirmagan. Ilova shifokor oʻrnini bosmaydi.
 ```
 
 **ru** (488):
@@ -59,12 +59,12 @@ Polaponim — ежедневный помощник для мам о разви�
 
 По желанию напомним каждый день в 9:00.
 
-Тексты взяты из базы знаний, основанной на доказательствах, и ещё проверяются специалистами. Приложение не заменяет врача.
+Тексты взяты из базы знаний, основанной на доказательствах. Специалисты их ещё не проверили. Приложение не заменяет врача.
 ```
 
 ## Buyruqlar (/setcommands)
 
-Faqat hamma uchun ochiq buyruqlar; `/admin`, `/url`, `/stat` roʻyxatga kirmaydi.
+Faqat hamma uchun ochiq buyruqlar; `/admin`, `/url`, `/stat`, `/profil` roʻyxatga kirmaydi.
 
 ```
 start - Boshlash
@@ -79,19 +79,16 @@ til - Tilni tanlash
 | `dizayn/logo/polaponim-avatar.png` | /setuserpic (profil rasmi), 640x640, Telegram doira qilib kesadi | `skriptlar/logo.py` |
 | `dizayn/bot/polaponim-tavsif.png` | Edit Description Picture (boʻsh chatdagi rasm), 640x360 | `node skriptlar/bot_rasm.cjs` |
 
-Tavsif rasmi: chapda logo, oʻngda ilovadagi «kitob» oʻyinining sahnasi (`dizayn/oyinlar/a_kitob2-1.svg`, harakatsiz kadr). Ikkalasi ham tayyor fayldan olinadi, qoʻlda chizilmaydi.
+Tavsif rasmi: chapda logo, oʻngda til tanlash ekranidagi quchoq rasmi (`dizayn/rasmlar/quchoq.svg`). Ikkalasi ham tayyor fayldan olinadi, qoʻlda chizilmaydi.
 
 ## BotFather qadamlari (egasi)
 
 Har buyruqdan keyin BotFather botni tanlashni soʻraydi: @polaponim_bot.
 
-1. `/setabouttext` → uz qisqa tavsif.
-2. `/setdescription` → uz tavsif.
-3. `/setuserpic` → `polaponim-avatar.png`.
-4. `/setcommands` → buyruqlar roʻyxati.
-5. `/mybots` → @polaponim_bot → Edit Bot → Edit Description Picture → `polaponim-tavsif.png`.
+1. `/setuserpic` → `polaponim-avatar.png`.
+2. `/mybots` → @polaponim_bot → Edit Bot → Edit Description Picture → `polaponim-tavsif.png` (2026-12-30 da yangilandi: ona va bola ilovadagi koʻrinishda).
 
-BotFather bitta (asosiy) matnni qoʻyadi. Ruscha matn Telegram tili rus boʻlgan foydalanuvchiga alohida chiqishi uchun `setMyDescription` / `setMyShortDescription` ni `language_code: "ru"` bilan chaqirish kerak; buni bot oʻzi qila oladi (`api.<method>`, `ilova/docs/tgcloud-sdk.md`).
+Tavsif, qisqa tavsif va buyruqlar BotFather da qoʻyilmaydi: @polaponim_bot ga `/profil` yuboriladi (faqat admin, matn oʻzgarganda qayta).
 
 ## Aloqa akkaunti (onalar yozadi)
 

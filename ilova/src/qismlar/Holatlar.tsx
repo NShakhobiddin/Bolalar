@@ -14,8 +14,8 @@ export function Yuklanmoqda() {
   )
 }
 
-/** Kontent yuklanmadi: sabab va qayta urinish. */
-export function YuklashXatosi({ qayta }: { qayta(): void }) {
+/** Kontent yuklanmadi: sabab va qayta urinish. `tez`: «Savol»da tez yordam raqami ham koʻrinadi. */
+export function YuklashXatosi({ qayta, tez }: { qayta(): void; tez?: boolean }) {
   const { t } = useTil()
   return (
     <div className="holat-ekran" role="alert">
@@ -27,6 +27,7 @@ export function YuklashXatosi({ qayta }: { qayta(): void }) {
       <button type="button" className="oddiy-tugma" onClick={qayta}>
         {t('umumiy.qayta')}
       </button>
+      {tez && <p className="holat-izoh">{t('savol.topilmadi_izoh')}</p>}
     </div>
   )
 }

@@ -273,11 +273,6 @@ function Tekshiruv({ paket, children }: { paket: YoshPaketi; children: ReactNode
               <KattaRasm kalit={paket.sohalar[konikma.soha].konikmalar[konikma.indeks].bosh} />
             </div>
           )}
-          {band.qism === 'oldingi' && (
-            <p className="eslatma-yozuv">
-              {oldingiYosh}. {t('osish.oldingi_izoh')}
-            </p>
-          )}
           <h2 className="savol-katta">{savolMatni}</h2>
           {band.qism === 'belgi' && belgiRoyxati}
           <div className="ikki-tugma" role="group" aria-label={savolMatni}>
@@ -293,6 +288,12 @@ function Tekshiruv({ paket, children }: { paket: YoshPaketi; children: ReactNode
               </button>
             ))}
           </div>
+          {/* Izoh tugmalardan keyin: ular hamma savolda bir joyda tursin, menyu ostiga tushmasin. */}
+          {band.qism === 'oldingi' && (
+            <p className="eslatma-yozuv">
+              {oldingiYosh}. {t('osish.oldingi_izoh')}
+            </p>
+          )}
           {konikma && (
             <button type="button" className="matn-tugma" onClick={() => setBatafsil(konikma)}>
               {t('umumiy.batafsil')}
