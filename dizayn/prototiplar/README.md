@@ -56,6 +56,17 @@ Rang, shrift va menyu «Hikoya»dagidek. Har prototip maʼlumotni boshqacha tush
 
 Cheklovlar: tibbiy javob («Savol») hech bir prototipda bola nomidan yozilmagan. «Rostmi?»da notoʻgʻri daʼvo katta yozuvda turadi, shuning uchun doim «Rostmi?» soʻzi bilan chiqadi.
 
+## «Savol» uchun yuzlar (2026-12-30, egasi tanlovini kutadi)
+
+3-prototip («Hozir qanday?») davomi. Bosh roʻyxatga 0–6 yoshda chiqadigan 25 tashvishning har biriga rasm: bitta ifoda va bitta belgi. Matn, tartib va svetofor holati oʻzgarmagan.
+
+| Variant | Koʻrinishi | 390x844 da |
+|---|---|---|
+| A. Roʻyxat | Chapda 96px rasm, oʻngda nom va holat, qator 80px | Olti tashvish toʻliq koʻrinadi |
+| B. Katak | Ikki ustun, tepada 132px rasm, ostida nom va holat | Toʻrttasi koʻrinadi, qolganiga suriladi |
+
+Ekranlar: `rasmlar/20-savol-yuz.jpg`, hamma yuzlar: `rasmlar/21-yuzlar.jpg`.
+
 ## Qayta yasash
 
 `manba/` dagi skriptlar yasaydi, natija `manba/chiqish/` ga tushadi (gitga kirmaydi):
@@ -70,3 +81,4 @@ cd dizayn/prototiplar/manba && for f in kun_san p1_kun p2_javob p3_kitob p4_soza
 - `rasm.py`: `dizayn/oyinlar/` dagi har qanday rasmni qora kontursiz yangi uslubga oʻtkazadi. 533 rasmni qayta chizish shart emas.
 - `yasa.py`: umumiy quruvchi va bazadan olingan matnlar. `sahifa.py`: joylashuv.
 - `koz.mjs`: rasmga olish va tekshiruv (44px, kontrast, chetdan chiqish). Avval `cp support-mahalliy.js chiqish/support.js`. Bu fayl faqat mahalliy koʻrish uchun, sahifaga yuklanmaydi.
+- «Savol» yuzlari: `python3 dizayn/prototiplar/manba/savol_yuz.py <papka>`, 25 ta SVG. Bosh va libos `skriptlar/bosh_rasm/quchoq.py` dan, profildagi qahramon koʻrinishi ishlaydi.
