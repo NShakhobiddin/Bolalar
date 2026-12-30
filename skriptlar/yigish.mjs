@@ -326,7 +326,6 @@ export function savollarPaketi(til) {
       yosh: p.yosh,
       soha: p.qitalar[0],
       yorliq: q.yorliq,
-      belgi: q.belgi,
       sinonimlar: q.sinonimlar ?? [],
       rang: q.holat_rangi,
       holat_matni: q.holat_matni,

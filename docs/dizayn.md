@@ -61,7 +61,7 @@ Jumla uzun yoki ekran past boʻlsa, jumla kichrayadi va rasm qisqaradi; matn kes
 | Tur | Joyi | Nima |
 |---|---|---|
 | Bosh rasmlar | `dizayn/rasmlar/` (9 ta) | Quchoq (ona va bola), bagʻrida, bola yuzi, uxlayotgan chaqaloq, polaponning besh holati |
-| «Savol» yuzlari | `dizayn/yuzlar/` (26 ta) | Bitta ifoda va bitta belgi, 220x214; `skriptlar/bosh_rasm/savol_yuz.py` |
+| «Savol» yuzlari | `dizayn/yuzlar/` (48 ta) | Bitta ifoda va bitta belgi, 220x214, javob matniga zid kelmaydi (1 yoshgacha koʻrpasiz); `skriptlar/bosh_rasm/savol_yuz.py` |
 | Oʻyin qadamlari | `dizayn/oyinlar/` | Harakatli, 330x290 (pastda) |
 | Narsa | `dizayn/belgilar/narsa-<kalit>.svg` | 100x100, tekis rang, kontursiz |
 
@@ -93,7 +93,7 @@ Jumla uzun yoki ekran past boʻlsa, jumla kichrayadi va rasm qisqaradi; matn kes
 
 | Tur | Fayl | Uslub |
 |---|---|---|
-| «Savol» belgisi | `dizayn/belgilar/savol-<kalit>.svg` (24 ta) | 24x24, chiziq, rangli doira ichida; «Hammasi» va qidiruvda |
+| «Savol» belgisi | `dizayn/belgilar/savol-<kalit>.svg` (24 ta) | 24x24, chiziq, rangli doira ichida. Ilovada ishlatilmaydi (56-qaror: oʻrnida yuzlar) |
 | Menyu, tugma va yoʻnalish belgilari | `ilova/src/qismlar/Belgilar.tsx` | 24x24, 2px chiziq, rangi matn rangidan |
 
 Narsa va «Savol» belgilari vaqtinchalik: rassom chizgan toʻplam kelsa, shu nomlar bilan almashtiriladi (TZ 12.7). Roʻyxat: `kontent/belgilar.json`. Emoji ishlatilmaydi.

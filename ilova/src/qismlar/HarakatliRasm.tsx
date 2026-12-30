@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { rasmniMosla } from '../qahramon'
 
 const TINCH = '(prefers-reduced-motion: reduce)'
@@ -9,6 +9,8 @@ interface Props {
   korinish: string
   /** Xona fonisiz, odamlarga yaqin koʻrinish: «Bugun» kartasi. */
   yaqin?: boolean
+  /** Uzun roʻyxatda: rasm ekranga yaqinlashgandagina olinadi va chiziladi. */
+  kech?: boolean
 }
 
 /**
@@ -18,9 +20,11 @@ interface Props {
  * uchun qahramonlar tanlangan, tungi, kam harakat yoki yaqin koʻrinishda rasm matn sifatida olinadi, koʻrinishi
  * almashtiriladi, kerak boʻlsa harakati olib tashlanadi. Rasm faqat oʻz faylimiz: tashqi manba yoʻq.
  */
-export function HarakatliRasm({ src, korinish, yaqin }: Props) {
+export function HarakatliRasm({ src, korinish, yaqin, kech = false }: Props) {
   const [tinch, setTinch] = useState(() => window.matchMedia(TINCH).matches)
   const [olingan, setOlingan] = useState<{ src: string; matn: string | null }>()
+  const [uzoq, setUzoq] = useState(kech)
+  const joy = useRef<HTMLDivElement>(null)
   const ozgaradi = tinch || yaqin || korinish !== ''
 
   useEffect(() => {
@@ -31,7 +35,14 @@ export function HarakatliRasm({ src, korinish, yaqin }: Props) {
   }, [])
 
   useEffect(() => {
-    if (!ozgaradi) return
+    if (!uzoq || !joy.current) return
+    const kuzatuvchi = new IntersectionObserver((k) => k.some((x) => x.isIntersecting) && setUzoq(false), { rootMargin: '600px' })
+    kuzatuvchi.observe(joy.current)
+    return () => kuzatuvchi.disconnect()
+  }, [uzoq])
+
+  useEffect(() => {
+    if (!ozgaradi || uzoq) return
     let bekor = false
     fetch(src)
       .then((j) => (j.ok ? j.text() : Promise.reject(new Error(String(j.status)))))
@@ -43,7 +54,7 @@ export function HarakatliRasm({ src, korinish, yaqin }: Props) {
     return () => {
       bekor = true
     }
-  }, [src, ozgaradi])
+  }, [src, ozgaradi, uzoq])
 
   const matn = ozgaradi && olingan?.src === src ? olingan.matn : null
   const mosi = useMemo(
@@ -52,7 +63,7 @@ export function HarakatliRasm({ src, korinish, yaqin }: Props) {
   )
 
   // Matn kelguncha hech narsa chizilmaydi: boshqa qahramon yoki harakat bir lahza ham koʻrinmasin.
-  if (ozgaradi && olingan?.src !== src) return <div className="rasm harakatli-rasm" aria-hidden="true" />
+  if (uzoq || (ozgaradi && olingan?.src !== src)) return <div ref={joy} className="rasm harakatli-rasm" aria-hidden="true" />
   return (
     <img
       className="rasm harakatli-rasm"

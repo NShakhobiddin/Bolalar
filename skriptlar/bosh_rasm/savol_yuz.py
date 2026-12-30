@@ -1,4 +1,4 @@
-"""«Savol» bosh roʻyxatiga chiqadigan 26 tashvish uchun yuzlar: dizayn/yuzlar/<tashvish>.svg.
+"""«Savol»dagi 48 tashvishning yuzlari: dizayn/yuzlar/<tashvish>.svg.
 
 Bosh, soch va libos bola portretidan (quchoq.py), shuning uchun profilda tanlangan koʻrinish (jins, kiyim, ona
 sochi va koʻylagi) shu rasmlarda ham ishlaydi. Har rasm: bitta ifoda va bitta belgi. Rasm javobning maʼnosini
@@ -141,7 +141,7 @@ koptok_qollari = qol('M100 330Q94 348 112 352', 118, 338, -28, .8, 26) + qol('M2
 z_harfi = lambda x, y, k: gur(ch('M-9 -10H9L-9 10H9', 5.4, NASTARIN2), x, y, -8, k)
 tolqin = lambda x, y, z=1, a=0: f'<g transform="translate({x} {y}) rotate({a}) scale({z} 1)">' + ch('M0 -9Q7 0 0 9M11 -16Q22 0 11 16', 4.4, NASTARIN2) + '</g>'
 
-# ---------- 26 rasm: tashvish kaliti -> (chizma, qoʻshimcha CSS) ----------
+# ---------- 48 rasm: tashvish kaliti -> (chizma, qoʻshimcha CSS) ----------
 uch_nuqta = ''.join(f'<circle cx="{x}" r="4.200" fill="{NASTARIN2}"/>' for x in (-14, 0, 14))
 chiziqlar = lambda c: ch('M-15 -6H15M-15 6H5', 4.6, c)
 
@@ -174,14 +174,81 @@ def tarozi():
 
 
 def korpa(y=336):
-    return (sh(f'M-20 {y}Q80 {y - 40} 151 {y - 24}Q222 {y - 40} 320 {y}V{y + 84}H-20Z', KOK) + ch(f'M-20 {y}Q80 {y - 37} 151 {y - 21}Q222 {y - 37} 320 {y}', 6, OQ)
-            + ''.join(f'<circle cx="{x}" cy="{y + d}" r="4" fill="#FFF"/>' for x, d in ((92, 4), (124, -4), (178, -4), (212, 4), (150, 10))))
+    """Koʻrpa. Faqat 1 yoshdan katta bola rasmida."""
+    return ('<g class="korpa">' + sh(f'M-20 {y}Q80 {y - 40} 151 {y - 24}Q222 {y - 40} 320 {y}V{y + 84}H-20Z', KOK) + ch(f'M-20 {y}Q80 {y - 37} 151 {y - 21}Q222 {y - 37} 320 {y}', 6, OQ)
+            + ''.join(f'<circle cx="{x}" cy="{y + d}" r="4" fill="#FFF"/>' for x, d in ((92, 4), (124, -4), (178, -4), (212, 4), (150, 10))) + '</g>')
 
 
 def etak():
     """Ona koʻylagining cheti: bola shunga yopishgan."""
     return f'<defs>{ikat()}</defs>' + '<path d="M206 120C214 190 200 260 214 360H280V120Z" fill="url(#ok)"/>' + '<path d="M222 130C228 200 218 270 230 356M246 130C250 210 242 280 250 356" class="ol2" stroke-width="4" opacity=".55"/>'
 
+
+def oy(x, y, k=1):
+    """Yarim oy: tungi holatlar."""
+    return gur(sh('M4 -20A20 20 0 1 0 18 10A16 16 0 0 1 4 -20Z', SARIQ), x, y, 0, k)
+
+
+def bulut(x, y, ich):
+    """Toʻq bulut: jahl yoki yomon tush."""
+    return gur(sh('M-18 16C-30 16 -34 4 -25 -2C-28 -14 -14 -22 -6 -15C0 -26 18 -23 19 -11C30 -10 32 7 21 10C19 18 8 20 2 15C-3 20 -13 20 -18 16Z', TUMAN) + ich, x, y)
+
+
+def chizgich():
+    """Boʻy oʻlchagich va yuqoriga oʻq."""
+    return (sh('M212 150H244Q248 150 248 154V360H208V154Q208 150 212 150Z', '#FBE0A6') + ch(''.join(f'M208 {y}h{16 if n % 2 == 0 else 10}' for n, y in enumerate(range(168, 352, 15))), 3, '#D9A441')
+            + ch('M236 230V186M227 196L236 186L245 196', 4.4, NASTARIN2))
+
+
+def pol_tarozisi(x, y, k=1):
+    return gur(sh('M-40 -26Q-39 -34 -30 -34H30Q39 -34 40 -26L46 18Q47 28 36 28H-36Q-47 28 -46 18Z', OQ) + sh('M-46 16Q-46 28 -36 28H36Q46 28 46 16V24Q46 35 36 35H-36Q-46 35 -46 24Z', NASTARIN2)
+               + f'<path d="M-20 -6A20 20 0 0 1 20 -6Z" fill="#F3EEFC" stroke="{NASTARIN2}" stroke-width="2.600" stroke-linejoin="round"/>' + ch('M0 -8L8 -18', 3.2, '#D2453A')
+               + ch('M-24 6V16M24 6V16M-12 11H12', 3, KULRANG), x, y, 0, k)
+
+
+def unitaz(x, y, k=1):
+    """Hojatxona: bachkisi, oʻrindigʻi va kosasi."""
+    c = f' stroke="{KULRANG}" stroke-width="2.600" stroke-linejoin="round"'
+    return gur(f'<path d="M-28 -52H28Q33 -52 33 -47V-12H-33V-47Q-33 -52 -28 -52Z" fill="#FFF"{c}/><rect x="-7" y="-44" width="14" height="7" rx="3.500" fill="{NASTARIN2}"/>'
+               f'<path d="M-36 -4C-34 20 -18 26 -16 34V46H16V34C18 26 34 20 36 -4Z" fill="#FFF"{c}/><ellipse cy="-6" rx="40" ry="11" fill="{NASTARIN}"/><ellipse cy="-6" rx="25" ry="5.500" fill="#BFDDF2"/>', x, y, 0, k)
+
+
+def koz_jadvali(x, y):
+    """Bolalar uchun koʻrish jadvali: harf oʻrniga shakllar."""
+    b = ch('M-13 -14V-24L-5 -31L3 -24V-14ZM13 -30h12v12h-12z', 3.4, NASTARIN2)
+    b += f'<circle cx="-12" cy="0" r="5" fill="none" stroke="{NASTARIN2}" stroke-width="3"/>' + ch('M-1 4V-2L4 -6L9 -2V4ZM17 -5h8v8h-8z', 2.8, NASTARIN2)
+    b += f'<circle cx="-14" cy="19" r="3" fill="{NASTARIN2}"/><circle cx="-4" cy="19" r="3" fill="{NASTARIN2}"/><rect x="3.500" y="16.500" width="5.500" height="5.500" fill="{NASTARIN2}"/><rect x="14" y="16.500" width="5.500" height="5.500" fill="{NASTARIN2}"/>'
+    return gur(f'<rect x="-26" y="-40" width="58" height="72" rx="9" fill="#FFF" stroke="{KULRANG}" stroke-width="2.400"/>' + b, x, y, 6)
+
+
+def ryukzak(x, y, k=1):
+    return gur(ch('M-10 -36Q-10 -48 0 -48Q10 -48 10 -36', 6, '#6F9DD6') + sh('M-32 -10C-32 -30 -20 -40 0 -40C20 -40 32 -30 32 -10V26Q32 36 22 36H-22Q-32 36 -32 26Z', '#8FB8E8')
+               + sh('M-22 6Q-22 -1 -15 -1H15Q22 -1 22 6V22Q22 29 15 29H-15Q-22 29 -22 22Z', '#BFD8F4') + ch('M-22 9H22', 3, '#6F9DD6') + '<rect x="-4" y="6" width="8" height="10" rx="3" fill="#F6C667"/>' + ch('M-26 -14Q0 -22 26 -14', 3, '#6F9DD6'), x, y, 6, k)
+
+
+def togora():
+    """Suvli togʻora."""
+    return (sh('M152 316H262L250 352Q248 360 240 360H176Q167 360 165 352Z', NASTARIN2) + f'<ellipse cx="207" cy="316" rx="55" ry="13" fill="{NASTARIN}"/><ellipse cx="207" cy="317" rx="47" ry="9" fill="#6FB1E8"/>'
+            + ch('M178 317Q186 313 194 317M204 321Q212 317 220 321M222 314Q229 311 236 314', 2.4, '#DCEEFC'))
+
+
+def kreslo():
+    """Avtokreslo suyanchigʻi (bola orqasida)."""
+    return (sh('M44 214C44 172 64 146 100 146H202C238 146 258 172 258 214V368H44Z', NASTARIN2) + sh('M64 222C64 188 80 166 108 166H194C222 166 238 188 238 222V368H64Z', NASTARIN))
+
+
+def kamar():
+    """Besh nuqtali kamar va toʻqasi (bola oldida)."""
+    return (ch('M121 304L146 340M181 304L156 340', 13, '#5B536F') + ch('M121 304L146 340M181 304L156 340', 1.8, '#8E86A6') + '<rect x="134" y="326" width="34" height="26" rx="8" fill="#EDEAF4" stroke="#5B536F" stroke-width="2.600"/><rect x="144" y="334" width="14" height="10" rx="3.500" fill="#D2453A"/>')
+
+
+a_harfi = ch('M-5 6L0 -7L5 6M-3 2H3', 3, NASTARIN2)
+chaqmoq = sh('M3 -9L-9 8H-1L-5 22L9 3H1L6 -9Z', SARIQ)
+tishlar = lambda: sh('M129 272Q151 264 173 272Q175 291 151 291Q127 291 129 272Z', OGIZ) + sh('M133 274Q151 268 169 274Q170 287 151 287Q132 287 133 274Z', OQ) + ch('M133 280H169M142 272V286M151 271V287M160 272V286', 1.8, '#D8B9B4')
+buyum = (f'<circle cx="196" cy="316" r="15" fill="{YASHIL2}"/><circle cx="222" cy="306" r="15" fill="{YASHIL}"/><circle cx="191" cy="311" r="4" fill="#DDF2E6"/><circle cx="217" cy="301" r="4" fill="#EAF7EF"/>' + ch('M203 302Q208 292 216 291', 3.4, '#6FAE8A')
+         + '<circle cx="224" cy="332" r="16" fill="#F6C667" stroke="#E3A93E" stroke-width="3"/><circle cx="224" cy="332" r="8.500" fill="none" stroke="#E3A93E" stroke-width="2.400"/>' + sh('M176 336C176 326 186 322 194 326C202 322 211 328 209 337C207 346 197 350 192 346C186 350 176 345 176 336Z', '#C98B4B') + ch('M193 327Q190 336 193 345', 2.4, '#A76E34'))
+ushoq = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#C98B4B"/>' for x, y, r in ((131, 279, 2.4), (136, 287, 1.8), (169, 281, 2.4), (163, 289, 2), (150, 292, 1.6)))
+pechenye = lambda x, y: gur(sh('M-22 0A22 22 0 1 1 8 20.500Q4 14 -2 14Q-4 6 -11 7Q-14 0 -22 0Z', '#DDA45E') + ''.join(f'<circle cx="{a}" cy="{b}" r="3.200" fill="#8A5A34"/>' for a, b in ((-8, -10), (6, -12), (12, 0), (2, -1), (10, 11))), x, y, 160)
 
 RASM = {
     'p_kolika': TANA + bosh(yonoq() + qis() + qosh(232, 226, 236, 3.2) + BUR + baqir(False) + tomchi(107, 262) + tomchi(196, 262), 'chaqaloq', 7)
@@ -190,7 +257,9 @@ RASM = {
     'p_sariq': TANA + bosh(kozlar(0, 1) + qosh(231, 226, 229) + BUR + TABASSUM, 'chaqaloq'),
     'p_ona': ona(),
     'p_vazn': kichik(TANA + bosh(kozlar(1, -2) + qosh(229, 223, 227) + BUR + f'<ellipse cx="151" cy="277" rx="5.500" ry="6" fill="{OGIZ}"/>', 'chaqaloq'), .8, 150, 306) + tarozi(),
-    'p_hushyor': kichik(TANA + bosh(uxla() + qosh(231, 226, 230) + BUR + ch('M144 276Q151 282 158 276', 3, LAB), 'chaqaloq', -9) + korpa(), .9, 130) + z_harfi(216, 196, .8) + z_harfi(238, 168, 1.15),
+    # koʻrpasiz: bazada 1 yoshgacha chaqaloq koʻrpa va yostiqsiz yotqiziladi (skriptlar/tekshir.mjs tekshiradi)
+    'p_hushyor': kichik(TANA + bosh(uxla() + qosh(231, 226, 230) + BUR + ch('M144 276Q151 282 158 276', 3, LAB), 'chaqaloq', -9) + yeng('M92 352Q80 342 78 326') + musht(76, 312, 1, .95) + yeng('M210 352Q222 342 224 326') + musht(226, 312, -1, .95), .9, 130)
+        + z_harfi(216, 196, .8) + z_harfi(238, 168, 1.15),
     'p_ekran': TANA + bosh('<defs><linearGradient id="nur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC6FF" stop-opacity="0"/><stop offset="1" stop-color="#8FC6FF" stop-opacity=".75"/></linearGradient></defs><path d="M93 246H209C206 280 184 300 151 300C118 300 96 280 93 246Z" fill="url(#nur)"/>' + kozlar(0, 4, 1.08) + qosh(226, 220, 225) + BUR + f'<ellipse cx="151" cy="277" rx="4.500" ry="4" fill="{OGIZ}"/>', 'bola', 0)
         + gur(telefon(0, 0, 90, .95), 150, 334) + panja(108, 338, 0, .74) + panja(192, 338, 180, .74),
     'p_ikkitil': kichik(TANA + bosh(kozlar(0, -1) + qosh(227, 220, 226) + BUR + sh('M134 271Q151 276 168 271Q165 291 151 291Q137 291 134 271Z', OGIZ) + sh('M141 286Q151 278 161 286Q157 291 151 291Q145 291 141 286Z', TIL)), .84)
@@ -218,8 +287,42 @@ RASM = {
     'p_disleksiya': kichik(TANA + bosh(kozlar(0, 4) + qosh(233, 226, 224) + BUR + ch('M139 278Q145 273 151 278Q157 283 163 278', 3, LAB), 'katta', 0), .92, 130) + kitob(322) + panja(88, 340, 0, .74) + panja(214, 340, 180, .74)
         + gur(ch('M-10 12L0 -12L10 12M-6 4H6', 5, NASTARIN2), 214, 178, 18) + gur(f'<ellipse rx="8.500" ry="10.500" fill="none" stroke="{YASHIL2}" stroke-width="5"/>', 240, 208, -12),
     'p_tungi': kichik(TANA + bosh(uxla() + qosh(235, 227, 222, 3.4) + BUR + sh('M141 281Q141 271 151 271Q161 271 161 281Q151 285 141 281Z', OGIZ), 'katta', -6) + korpa(), .9, 120)
-        + sh('M206 196C194 196 190 184 199 178C196 166 210 158 218 165C224 154 242 157 243 169C254 170 256 187 245 190C243 198 232 200 226 195C221 200 211 200 206 196Z', TUMAN)
-        + ch('M208 183L215 174L221 185L229 173L234 184L241 176', 3.4, '#F1EAFF') + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{TUMAN}"/>' for x, y, r in ((203, 207, 4.6), (196, 217, 3))),
+        + bulut(222, 178, ch('M-14 5L-7 -4L-1 7L7 -5L12 6L19 -2', 3.4, '#F1EAFF')) + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{TUMAN}"/>' for x, y, r in ((203, 207, 4.6), (196, 217, 3))),
+    # Quyidagilar bosh roʻyxatga kam chiqadi: «Hammasi», qidiruv va javob oynasi uchun
+    'p_refleks': yeng('M98 336Q70 326 66 296') + yeng('M204 336Q232 326 236 296') + panja(62, 268, -104, .92) + panja(240, 268, -76, .92)
+        + kichik(TANA + bosh(kozlar(0, 0, 1.12) + qosh(223, 215, 221) + BUR + f'<ellipse cx="151" cy="279" rx="8" ry="9.500" fill="{OGIZ}"/>', 'chaqaloq', 0), .9, 151),
+    'p_bogilish': kichik(TANA + bosh(kozlar(4, 4, 1.06) + qosh(225, 217, 223) + BUR + f'<ellipse cx="151" cy="278" rx="7" ry="8" fill="{OGIZ}"/>', 'bola', 5), .92, 110) + buyum,
+    'p_ism': kichik(TANA + bosh(kozlar(4.500, 3) + qosh(228, 222, 226) + BUR + ch('M140 275Q151 283 162 275', 3, LAB), 'bola', 6), .88, 180) + pufak(76, 178, 56, 44, 1, OQ, ch('M0 -12V2', 5.400, NASTARIN2) + f'<circle cy="11" r="3.400" fill="{NASTARIN2}"/>') + top(230, 326, 25),
+    'p_autizm': kichik(TANA + bosh(kozlar(-2, 2) + qosh(229, 225, 228) + BUR + TOGRI, 'bola', -3), .88, 110)
+        + pufak(222, 184, 66, 48, 1, OQ, yoy('M-2 -5H21', 11, 'var(--t2)') + yoy('M-2 -5H21', 8, 'var(--t)') + '<path d="M-20 -8Q-20 -12 -14 -12H0Q6 -12 6 -6V7Q6 13 0 13H-14Q-20 13 -20 8Z" class="tt"/><path d="M-20 -8Q-20 -12 -14 -12H0Q6 -12 6 -6V7Q6 13 0 13H-14Q-20 13 -20 8ZM-6 1H6M-6 7H5" class="tc" stroke-width="2"/>', True),
+    'p_enurez': kichik(TANA + bosh(yonoq(1.3, 1) + kozlar(-4, 3) + qosh(233, 226, 224) + BUR + ch('M141 277Q146 273 151 277Q156 281 161 277', 3, LAB), 'katta', -5) + korpa(), .92, 130) + oy(230, 180, 1.05)
+        + sh('M150 312c-9 13 -13 18 -13 24a13 13 0 0 0 26 0c0 -6 -4 -11 -13 -24z', '#5FA6E0') + ch('M145 336a6 6 0 0 0 5 6', 2.600, OQ),
+    'p_enkoprez': kichik(TANA + bosh(yonoq(1.3, 1) + kozlar(-4, 3) + qosh(233, 226, 224) + BUR + ch('M141 278Q151 273 161 278', 3, LAB), 'katta', -5), .92, 110) + unitaz(220, 318, .84),
+    'p_xurrak': kichik(TANA + bosh(uxla() + qosh(230, 225, 229) + BUR + f'<ellipse cx="151" cy="279" rx="9" ry="8" fill="{OGIZ}"/>' + sh('M145 284Q151 279 157 284Q154 287 151 287Q148 287 145 284Z', TIL), 'katta', -10) + korpa(), .9, 116)
+        + gur(ch('M0 -8Q7 0 0 8M10 -14Q21 0 10 14M20 -20Q35 0 20 20', 4.6, NASTARIN2), 208, 222, -24) + z_harfi(238, 164, 1.05),
+    'p_barmoq': TANA + bosh(kozlar(0, 2, 1, .4) + qosh(230, 225, 229) + BUR + ch('M143 277Q151 272 159 277', 3, LAB), 'katta', 0) + yeng('M208 356Q204 334 176 318', 28) + musht(158, 308, 1, 1)
+        + yoy('M147 302Q144 290 150 281', 13.500, 'var(--t2)') + yoy('M147 302Q144 290 150 281', 10.500, 'var(--t)'),
+    'p_balogat': kichik(TANA + bosh(kozlar(4, -2) + qosh(228, 221, 226) + BUR + TOGRI, 'katta', 3), .9, 90) + chizgich(),
+    'p_vazn_bmi': kichik(TANA + bosh(kozlar(4, 4) + qosh(229, 223, 227) + BUR + ch('M141 276Q151 282 161 276', 3, LAB), 'katta', 4), .92, 100) + pol_tarozisi(204, 322, .98),
+    # koʻrish tekshiruvidagi holat: bitta koʻzini kafti bilan yopib, jadvalga qaraydi
+    'p_korish': kichik(TANA + bosh(koz(176, 3, -2, 1.04) + qosh(228, 220, 225) + BUR + ch('M142 277Q151 281 160 276', 3, LAB), 'katta', 4) + yeng('M104 350Q86 326 104 294', 27) + panja(109, 268, -72, .98), .9, 100) + koz_jadvali(224, 192),
+    'p_eshitish2': kichik(TANA + bosh(kozlar(-3, 0) + qosh(226, 218, 226) + BUR + f'<ellipse cx="151" cy="278" rx="5.500" ry="6" fill="{OGIZ}"/>', 'katta', -4), .9, 200) + yeng('M112 342Q84 336 80 300', 27) + panja(80, 272, -82, .86) + tolqin(46, 236, 1, 8),
+    'p_duduq': kichik(TANA + bosh(kozlar(1, -1) + qosh(231, 224, 224) + BUR + sh('M139 273Q151 270 163 273Q162 285 151 285Q140 285 139 273Z', OGIZ)), .88, 110)
+        + pufak(218, 182, 76, 44, 1, OQ, gur(a_harfi, -24, 1) + gur(a_harfi, 0, 1) + gur(a_harfi, 24, 1) + ch('M-14 2h4M10 2h4', 3, NASTARIN2)),
+    'p_talaffuz': kichik(TANA + bosh(kozlar(1, -1) + qosh(227, 221, 226) + BUR + sh('M134 271Q151 267 168 271Q166 290 151 290Q136 290 134 271Z', OGIZ) + sh('M140 286Q142 276 151 275Q160 276 162 286Q157 290 151 290Q145 290 140 286Z', TIL), 'katta'), .88, 110)
+        + pufak(222, 182, 66, 46, 1, OQ, ch('M-22 3Q-17 -13 -12 0Q-7 13 -2 0Q3 -13 8 0Q13 13 21 -4', 4.600, NASTARIN2)),
+    'p_tantrum2': kichik(TANA + bosh(yonoq(1.6, 3) + kozlar(0, 1) + qosh(218, 226, 239, 4.600) + BUR + tishlar(), 'katta') + yeng('M92 354Q78 342 76 330') + musht(74, 312, 1, 1.05) + yeng('M210 354Q224 342 226 330') + musht(228, 312, -1, 1.05), .9, 130) + bulut(226, 166, gur(chaqmoq, 0, 14)),
+    'p_xavotir': kichik(TANA + bosh(kozlar(0, 0, 1.14) + qosh(229, 217, 213, 3.2) + BUR + ch('M136 279Q141 273 146 279Q151 285 156 279Q161 273 166 279', 3.2, LAB), 'katta', 0) + yeng('M94 352Q88 336 98 326', 27) + yeng('M208 352Q214 336 204 326', 27) + panja(104, 306, -72, .84) + panja(198, 306, -108, .84), .94, 150)
+        + ch('M66 214Q60 221 66 228Q72 235 66 242M54 220Q49 226 54 232Q59 238 54 244M236 214Q242 221 236 228Q230 235 236 242M248 220Q253 226 248 232Q243 238 248 244', 3.600, NASTARIN2),
+    'p_tik': '<path d="M78 380C78 334 100 306 134 298L170 294C196 284 222 288 228 312C234 336 232 356 232 380Z" class="blt"/><path d="M128 298Q151 316 174 294" style="stroke:var(--bh)" fill="none" stroke-linecap="round" stroke-width="7"/>'
+        + bosh(ch('M137 241L116 249L136 256', 3.4) + koz(176) + ch('M113 234Q124 232 135 237', 3, QOSH) + ch('M168 226Q178 221 188 227', 3, QOSH) + BUR + ch('M140 278Q149 281 161 275', 3, LAB), 'katta', -7) + ch('M222 268L230 257M236 276L248 267M242 292L256 288', 4.200, NASTARIN2),
+    'p_yolgon': kichik(TANA + bosh(kozlar(-5, 0) + ch('M114 229Q124 223 134 227M168 220Q178 214 188 222', 3, QOSH) + BUR + ch('M137 277Q152 286 166 272', 3.2, LAB) + ushoq, 'katta', -4), .94, 120) + pechenye(222, 304) + qol('M200 356Q206 344 210 338', 214, 326, -62, .86, 27),
+    'p_bulling': kichik(TANA + bosh(kozlar(0, 4, 1, .3) + qosh(235, 227, 223) + BUR + GAMGIN + tomchi(110, 262), 'katta', -3), .8, 150)
+        + pufak(76, 176, 60, 44, 1, TUMAN, ch('M-18 5L-9 -7L0 6L9 -7L18 5', 4.200, '#F1EAFF')) + pufak(226, 176, 60, 44, -1, TUMAN, ch('M-18 5L-9 -7L0 6L9 -7L18 5', 4.200, '#F1EAFF')),
+    'p_maktab_istamaslik': kichik(TANA + bosh(kozlar(-4, 2) + qosh(227, 227, 231, 3.2) + BUR + ch('M140 280Q151 273 162 280', 3.2, LAB), 'katta', -8), .92, 110) + ryukzak(212, 314, 1),
+    'p_chokish': f'<defs>{ikat()}</defs>' + kichik(TANA + bosh(kozlar(4, 4) + qosh(226, 220, 225) + BUR + ch('M141 275Q151 282 161 275', 3, LAB), 'bola', 4), .88, 120)
+        + yoy('M20 352Q50 352 76 341', 42, 'url(#ok)') + yoy('M71 325L84 352', 5, 'var(--oh)') + panja(96, 335, -18, 1.08) + togora(),
+    'p_yol': kreslo() + kichik(TANA + kamar() + bosh(kozlar(0, -1) + qosh(227, 221, 226) + BUR + TABASSUM, 'katta', 0), .86, 151),
 }
 # Sargʻaygan teri: faqat shu rasmda teri ranglari almashadi
 CSS = {'p_sariq': 'svg{--t:#F1D38A;--t3:#F9E5B4;--t2:#D8AF60;--y:#E8925F}'}

@@ -128,7 +128,6 @@ export interface Tashvish {
   yosh: [number, number]
   soha: Soha
   yorliq: string
-  belgi: string
   sinonimlar: string[]
   rang: Rang
   holat_matni: string

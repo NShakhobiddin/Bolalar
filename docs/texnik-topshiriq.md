@@ -102,11 +102,11 @@ Dizayn «Birlashgan» (`docs/qarorlar.md`, 54; ranglar «Hikoya»dan, 48): tepad
 ### 5.4 Savol
 
 - **S1.** Ekranda: sarlavha «Nima bezovta qilyapti?», qidiruv, shu yoshda koʻp soʻraladigan 6 ta tashvish va «Hammasi» (yoshga mos barcha tashvishlar).
-- **S1a. Yuzlar** (egasi, 2026-12-30). Bosh roʻyxatda (6 ta) chapda tashvishning yuzi, oʻngda yorliq va svetofor holati; 390x844 da oltalasi menyudan yuqorida koʻrinadi. Javob oynasida yuz tepada, holat kartasi (shakl va soʻz) uning ostida. Fayl: `dizayn/yuzlar/<tashvish id>.svg`, profildagi koʻrinishga ergashadi, kam harakat sozlamasida qimirlamaydi. Bezak uchun: maʼno yorliq va holatda. Boshqa yosh javobida yuz chiqmaydi. Tekshiruv: istalgan yoshda birinchi 6 ga chiqadigan har tashvishning yuzi bor.
+- **S1a. Yuzlar** (egasi, 2026-12-30). Hamma roʻyxatda (bosh, «Hammasi», qidiruv) chapda tashvishning yuzi, oʻngda yorliq va svetofor holati; metodda yuz oʻrnida kitob belgisi. Bosh roʻyxatning oltalasi 390x844 da menyudan yuqorida koʻrinadi. Javob oynasida yuz tepada, holat kartasi (shakl va soʻz) uning ostida. Fayl: `dizayn/yuzlar/<tashvish id>.svg`, profildagi koʻrinishga ergashadi, kam harakat sozlamasida qimirlamaydi. Bezak uchun: maʼno yorliq va holatda. Boshqa yosh javobida yuz chiqmaydi. Uzun roʻyxatda pastdagi yuzlar surilganda yuklanadi. Tekshiruv: har tashvishning yuzi bor; 1 yoshgacha uchraydigan tashvish rasmida koʻrpa yoʻq (xavfsiz uyqu).
 - **S2.** Manba: `kutubxona/muammolar.json` (48 ta). Tashvishning yosh oraligʻi bola yosh nuqtasini qamrasa, u yoshga mos hisoblanadi. 6 ta tashvish kontentdagi `tartib` maydoni boʻyicha chiqadi.
 - **S3.** Har tashvish uchun qisqa kontent:
   - yorliq: ona tilida, 1–2 soʻz («Gapirmaydi»);
-  - belgi: SVG («Hammasi» va qidiruvda); bosh roʻyxatda yuz (S1a);
+  - yuz: SVG (S1a);
   - holat: yashil, sariq yoki qizil, shakli va soʻzi bilan;
   - javob: 15 soʻzgacha;
   - «Nima qilay?»: 3 tagacha qisqa band;

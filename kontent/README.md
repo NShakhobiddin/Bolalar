@@ -143,7 +143,7 @@ Bazadagi har xil `svetofor.<rang>.harakat` matni uchun bitta yozuv. `manba_matn`
 ```
 
 - `tartib`: kichik son oldin chiqadi (shu yoshda koʻp soʻraladigan 6 tasi).
-- `belgi`: `belgilar.json` dagi `savol` roʻyxatidan. Fayli: `dizayn/belgilar/savol-<nom>.svg`.
+- `belgi`: `belgilar.json` dagi `savol` roʻyxatidan. Fayli: `dizayn/belgilar/savol-<nom>.svg`. 2026-12-30 dan ilovada koʻrinmaydi: oʻrnida `dizayn/yuzlar/<id>.svg`.
 - `yorliq`: kartadagi nom, 3 soʻzgacha. Bitta soʻz 12 harfdan uzun boʻlmasin: 360px ekranda kartaga sigʻmaydi.
 - `holat_rangi`: `yashil`, `sariq` yoki `qizil`. Bazada bu maydon yoʻq, shuning uchun ehtiyotkor qoida bilan tanlanadi:
   - `yashil`: faqat bazadagi `izoh` buni odatiy, meʼyoriy yoki zararsiz desa;

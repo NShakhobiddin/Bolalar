@@ -16,8 +16,8 @@ export function KattaRasm({ kalit, yaqin }: { kalit: string | undefined; yaqin?:
 }
 
 /** Yuz rasmi profilda tanlangan koʻrinishda: sarlavhadagi bola (asosiy) yoki «Savol»dagi tashvish yuzi. */
-export function Yuz({ src = BOLA }: { src?: string }) {
-  return <HarakatliRasm src={src} korinish={useContext(KorinishKonteksti)} />
+export function Yuz({ src = BOLA, kech }: { src?: string; kech?: boolean }) {
+  return <HarakatliRasm src={src} korinish={useContext(KorinishKonteksti)} kech={kech} />
 }
 
 /** Rasm ortidagi ikki och doira. Oʻyin qadami rasmining oʻz foni bor (xona yoki hovli): unga kalit berilsa, doira chizilmaydi. */

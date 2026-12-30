@@ -108,16 +108,15 @@ export function kontentniTekshir() {
       const fayl = path.join(ILDIZ, 'dizayn', 'rasmlar', `${nom}.svg`)
       if (!existsSync(fayl) || belgisiz(readFileSync(fayl, 'utf8'))) xatolar.push(`rasmlar/${nom}.svg: rasm yoki koʻrinish belgisi yoʻq`)
     }
-    // «Savol» yuzlari (dizayn/yuzlar): bosh roʻyxatga (birinchi 6 ta) istalgan yoshda chiqadigan har tashvishda bor
+    // «Savol» yuzlari (dizayn/yuzlar): har tashvishda bor
     const yuzPapka = path.join(ILDIZ, 'dizayn', 'yuzlar')
     const yuzlar = new Set(existsSync(yuzPapka) ? readdirSync(yuzPapka).map((f) => f.replace(/\.svg$/, '')) : [])
     const tashvishlar = savollarPaketi('uz').yozuvlar
-    const bosh = new Set()
-    for (let oy = 0; oy <= 107; oy++) for (const x of tashvishlar.filter((y) => y.yosh[0] <= oy && oy <= y.yosh[1]).slice(0, 6)) bosh.add(x.id)
-    for (const id of bosh) if (!yuzlar.has(id)) xatolar.push(`yuzlar/${id}.svg: bosh roʻyxatga chiqadigan tashvishning yuzi yoʻq`)
+    for (const { id } of tashvishlar) if (!yuzlar.has(id)) xatolar.push(`yuzlar/${id}.svg: tashvishning yuzi yoʻq`)
     for (const id of yuzlar) {
       if (!tashvishlar.some((x) => x.id === id)) xatolar.push(`yuzlar/${id}.svg: bunday tashvish yoʻq`)
       const svg = readFileSync(path.join(yuzPapka, `${id}.svg`), 'utf8')
+      if (/class="korpa"/.test(svg) && tashvishlar.some((x) => x.id === id && x.yosh[0] < 12)) xatolar.push(`yuzlar/${id}.svg: 1 yoshgacha chaqaloq koʻrpasiz chiziladi (xavfsiz uyqu)`)
       if (belgisiz(svg) || !/<style class="h">@keyframes/.test(svg)) xatolar.push(`yuzlar/${id}.svg: koʻrinish belgisi yoki harakat uslubi yoʻq`)
     }
     for (const nom of Object.values(rasmlar).flat().filter(Boolean)) {
