@@ -68,11 +68,10 @@
  "yonalish.nutq": "Речь",
  "yonalish.his": "Эмоции",
 
- "bugun.xavotir_olmang": "Не волнуйтесь",
  "bugun.q_nima": "Что нового",
  "bugun.q_muhim": "Что важно",
  "bugun.q_sinab": "Попробуйте",
- "bugun.q_xavotir": "Не волнуйтесь",
+ "bugun.q_bilib": "Важно знать",
  "bugun.hayot": "{n}-й день жизни",
  "bugun.marra_oy": "До {m} {m:месяца|месяцев|месяцев} ещё {n} {n:день|дня|дней}",
  "bugun.marra_yosh": "До {m} {m:года|лет|лет} ещё {n} {n:день|дня|дней}",

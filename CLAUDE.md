@@ -8,7 +8,7 @@ Egasi: Shakhobiddin. U bilan oʻzbekcha, qisqa va aniq gaplash. Tez iteratsiya q
 
 Bitta ekran, bitta fikr. Menyuda toʻrt band (4-band «Oʻyin» egasi qarori bilan 2026-12-11 da qoʻshildi):
 
-1. **Bugun**: kuniga bitta karta, uch varaq (nima boʻlyapti, sinab koʻring, xavotir olmang). Har varaqda rasm va bitta jumla, rasm ustida ikki kichik karta: bugungi oʻyin va yosh hisobi. Pastda bosqich va toʻrt yoʻnalish.
+1. **Bugun**: kuniga bitta karta, uch varaq (nima boʻlyapti, sinab koʻring, bilib qoʻying). Har varaqda rasm va bitta jumla, rasm ustida ikki kichik karta: bugungi oʻyin va yosh hisobi. Pastda bosqich va toʻrt yoʻnalish.
 2. **Oʻyin**: kuniga bitta oʻyin (bazadagi mashgʻulotlardan, `kontent/oyinlar.json`), «Oʻynaymiz» bilan qadamma-qadam rejim. Ball, seriya, «bajardim» yoʻq.
 3. **Savol**: ona tashvishini yuziga qarab tanlaydi (egasi, 2026-12-30), javob bitta jumla va svetofor rangi bilan chiqadi.
 4. **Oʻsish**: polapon bola bilan birga oʻsadi; bosqichda «Ha / Hali yoʻq» savollari.

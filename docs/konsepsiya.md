@@ -24,7 +24,7 @@ Rasm: `dizayn/ekranlar/1-bugun.png`, `1-bugun-past.png`. Dizayn: «Birlashgan» 
 - Varaqlar:
   1. «Nima boʻlyapti»: shu yoshdagi bitta koʻnikma. Manba: `normal_holat`.
   2. «Sinab koʻring»: bitta mashgʻulotning bitta qadami va davomiyligi. Manba: `mashgulotlar`.
-  3. «Xavotir olmang»: bitta afsonaning rad etilishi. Manba: `afsonalar`.
+  3. «Bilib qoʻying»: bitta afsonaning rad etilishi yoki ogohlantirish. Manba: `afsonalar`.
 - Pastga aylantirilsa: yosh bosqichi kartasi («Tayanchsiz oʻtirish»), «Bu yoshda nimalar rivojlanadi?»: toʻrt yoʻnalish (fikrlash, harakat, nutq, his-tuygʻular). Bular qisqa yorliq, uzun matn «Batafsil» ortida.
 - Yoʻnalish bosilsa, shu yoshdagi koʻnikmalar roʻyxati ochiladi. Bu menyu bandi emas va baho emas.
 - «Hayotining N-kuni» taqvim hisobi, seriya emas: kirgan-kirmaganga bogʻliq emas.

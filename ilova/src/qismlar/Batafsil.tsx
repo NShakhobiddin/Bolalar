@@ -234,7 +234,7 @@ export function AfsonaBatafsil({ paket, id, soha, yopish }: Umumiy & { id: strin
   const { t } = useTil()
   const a = paket.afsonalar[id]
   return (
-    <Varaqa sarlavha={a.matn} ustYozuv={t('bugun.xavotir_olmang')} yopish={yopish} rasm={a.bosh}>
+    <Varaqa sarlavha={a.matn} ustYozuv={t('bugun.q_bilib')} yopish={yopish} rasm={a.bosh}>
       <Bolak nom={t('bat.afsona')}>
         <p className="afsona-matn">{a.afsona}</p>
       </Bolak>

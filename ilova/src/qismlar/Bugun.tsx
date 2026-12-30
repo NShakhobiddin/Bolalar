@@ -103,7 +103,7 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
       },
       {
         tur: 'xavotir',
-        nom: t('bugun.q_xavotir'),
+        nom: t('bugun.q_bilib'),
         matn: afsona.matn,
         // Bir kunda ikki varaqda bitta quchoq rasmi turmasin.
         rasm: afsona.bosh === QUCHOQ && k.bosh === QUCHOQ ? BAGRIDA : afsona.bosh,
