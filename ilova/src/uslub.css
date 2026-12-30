@@ -221,7 +221,6 @@ strong {
 
 .asosiy-tugma:active:not(:disabled),
 .oddiy-tugma:active,
-.keyingi:active,
 .plita-oyin:active {
   transform: scale(0.98);
 }
@@ -467,7 +466,7 @@ strong {
   fill: var(--halqa);
 }
 
-/* ---------- Bosh ekran: osmon va oq varaq ---------- */
+/* ---------- Osmon va oq varaq («Oʻyin», kirish) ---------- */
 
 .bosh {
   flex: 1;
@@ -478,17 +477,16 @@ strong {
 }
 
 .bosh::-webkit-scrollbar,
+.bugun::-webkit-scrollbar,
+.varaq-tugmalari::-webkit-scrollbar,
 .lenta::-webkit-scrollbar,
 .ustunlar::-webkit-scrollbar,
 .gildirak::-webkit-scrollbar {
   display: none;
 }
 
-/* Osmon balandligi ekranga moslashadi: ostidagi jumla va asosiy tugma birinchi koʻrinishda
-   menyu ustida qoladi. */
+/* Osmon balandligi: `.osmon-past`. */
 .osmon {
-  --boyi: clamp(272px, calc(100vh - var(--tepa) - var(--past) - 316px), 560px);
-  --boyi: clamp(272px, calc(100dvh - var(--tepa) - var(--past) - 316px), 560px);
   position: sticky;
   top: 0;
   height: var(--boyi);
@@ -505,34 +503,12 @@ strong {
 
 .osmon .katta-rasm {
   position: absolute;
-  inset: 144px 0 42px;
   height: auto;
 }
 
 /* Odamli sahna oq varaq ustida oʻtiradi. */
 .osmon .katta-rasm > * {
   object-position: bottom;
-}
-
-/* Quchoq rasmining pasti oq varaq ostiga kiradi: yuzlar har ekranda toʻliq koʻrinadi. */
-.osmon .katta-quchoq {
-  inset: 122px -22px calc(var(--boyi) * -0.1);
-}
-
-.osmon .katta-quchoq > * {
-  object-position: bottom;
-}
-
-.osmon .katta-bagrida {
-  inset: 150px 0 44px;
-}
-
-.osmon .katta-polapon,
-.osmon .katta-polapon-burun,
-.osmon .katta-polapon-quchoq,
-.osmon .katta-polapon-yurish,
-.osmon .katta-polapon-tuxum {
-  inset: 176px 0 72px;
 }
 
 .lenta {
@@ -560,10 +536,6 @@ strong {
   right: 0;
   left: 0;
   padding: 14px 18px 0;
-}
-
-.osmon-tepa .kapsula-tepa {
-  background: color-mix(in srgb, var(--karta) 90%, transparent);
 }
 
 .kim {
@@ -632,47 +604,6 @@ strong {
   flex: none;
 }
 
-.boliklar {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 13px;
-}
-
-.bolik {
-  position: relative;
-  min-height: 48px;
-  padding: 18px 0 6px;
-  border: 0;
-  background: none;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  text-align: left;
-}
-
-.bolik::before {
-  position: absolute;
-  top: 6px;
-  right: 0;
-  left: 0;
-  height: 5px;
-  border-radius: 3px;
-  background: var(--karta);
-  opacity: 0.75;
-  content: '';
-}
-
-.bolik[aria-current='true'] {
-  font-weight: 600;
-}
-
-.bolik[aria-current='true']::before {
-  background: var(--siyoh);
-  opacity: 1;
-}
-
 .oq-varaq {
   position: relative;
   z-index: 1;
@@ -680,37 +611,6 @@ strong {
   padding: 24px 18px calc(var(--menyu-joyi) + 14px);
   border-radius: 36px 36px 0 0;
   background: var(--karta);
-}
-
-.jumlalar {
-  display: grid;
-  align-items: center;
-  padding: 0 4px;
-}
-
-.jumla {
-  grid-area: 1 / 1;
-  font-size: 30px;
-  font-weight: 600;
-  line-height: 34px;
-  letter-spacing: -0.034em;
-  text-wrap: balance;
-}
-
-.jumla-orta {
-  font-size: 25px;
-  line-height: 30px;
-  letter-spacing: -0.03em;
-}
-
-.jumla-uzun {
-  font-size: 21px;
-  line-height: 26px;
-  letter-spacing: -0.024em;
-}
-
-.jumla[aria-hidden='true'] {
-  visibility: hidden;
 }
 
 .izoh-qator {
@@ -748,37 +648,120 @@ strong {
   margin-left: auto;
 }
 
-.bosh-amallar {
+/* ---------- Bugun («Birlashgan») ---------- */
+
+.sahifa.bugun {
+  gap: 14px;
+  padding-inline: 18px;
+  scrollbar-width: none;
+}
+
+.varaq-tugmalari {
+  position: relative;
   display: flex;
-  gap: 10px;
-  margin-top: 6px;
+  gap: 8px;
+  margin: 2px -18px 0;
+  padding: 0 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.bosh-amallar .asosiy-tugma {
-  flex: 1;
-  min-height: 58px;
-  border-radius: 29px;
-}
-
-.keyingi {
-  display: grid;
+.varaq-tugma {
   flex: none;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  padding: 0;
+  min-height: 48px;
+  padding: 0 20px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 24px;
+  background: var(--chip);
+  color: var(--matn);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.varaq-tugma[aria-current='true'] {
   background: var(--nastarin);
   color: var(--ustki);
-  transition: transform 0.12s;
+}
+
+/* Bugungi karta: orqada suriladigan rasm, ustida jumla va ikki kichik karta. */
+.kun-karta {
+  --plita: 138px;
+  position: relative;
+  margin: 0 -6px;
+  overflow: hidden;
+  border-radius: 34px;
+  background: linear-gradient(var(--osmon-tepa), color-mix(in srgb, var(--osmon-past) 60%, var(--osmon-tepa)));
+}
+
+/* Bosishlar boʻsh joydan ortidagi rasmga oʻtadi: uni barmoq bilan surish mumkin. */
+.kun-ust {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(496px, calc(100vh - var(--tepa) - var(--past) - 348px));
+  min-height: min(496px, calc(100dvh - var(--tepa) - var(--past) - 348px));
+  padding: 22px 14px 18px;
+  pointer-events: none;
+}
+
+.kun-ust button,
+.jumla,
+.plita {
+  pointer-events: auto;
+}
+
+.jumlalar {
+  display: grid;
+  margin-bottom: 8px;
+  padding: 0 8px;
+}
+
+.jumla-joyi {
+  grid-area: 1 / 1;
+}
+
+.jumla-joyi[aria-hidden='true'] {
+  visibility: hidden;
+}
+
+.jumla {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+
+.jumla-orta {
+  font-size: 25px;
+  line-height: 30px;
+  letter-spacing: -0.03em;
+}
+
+.jumla-uzun {
+  font-size: 21px;
+  line-height: 26px;
+  letter-spacing: -0.024em;
+}
+
+.jumla-amallar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+
+.jumla-amallar .matn-tugma {
+  gap: 6px;
 }
 
 .plitalar {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 26px;
+  width: 154px;
+  margin-top: auto;
 }
 
 .plita {
@@ -786,37 +769,41 @@ strong {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 146px;
-  padding: 17px 17px 16px;
+  min-height: var(--plita);
+  padding: calc(var(--plita) * 0.115) 16px calc(var(--plita) * 0.108);
   border: 0;
   border-radius: 28px;
-  background: var(--sahifa);
+  background: var(--karta);
+  box-shadow: var(--soya);
   text-align: left;
+  transform: rotate(2deg);
 }
 
 .plita-oyin {
   background: linear-gradient(150deg, var(--nastarin), var(--nastarin-toq));
   color: var(--ustki);
+  transform: rotate(-2deg);
   transition: transform 0.12s;
 }
 
 .plita-son {
   min-height: 25px;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 22px;
   letter-spacing: -0.026em;
   text-wrap: balance;
 }
 
 .plita-oyin .plita-son {
-  padding-right: 50px;
+  padding-top: 4px;
+  padding-right: 46px;
 }
 
 .plita-pley {
   position: absolute;
-  top: 11px;
-  right: 11px;
+  top: 10px;
+  right: 10px;
   display: grid;
   place-items: center;
   width: 46px;
@@ -827,15 +814,15 @@ strong {
 }
 
 .plita .olchov {
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .plita-nom {
-  text-wrap: balance;
   margin-top: auto;
-  padding-top: 10px;
-  font-size: 15px;
-  line-height: 19px;
+  padding-top: 8px;
+  font-size: 14px;
+  line-height: 18px;
+  text-wrap: balance;
 }
 
 .plita-matn {
@@ -845,19 +832,65 @@ strong {
   letter-spacing: -0.02em;
 }
 
+.lenta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.lenta-rasm {
+  position: relative;
+  flex: 0 0 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Rasm kartalarning oʻng tomonida, pastga tayanadi; chap chetidagi narsa karta ortidan chiqadi. */
+.lenta .katta-rasm {
+  position: absolute;
+  right: -4px;
+  bottom: 22px;
+  left: 160px;
+  width: auto;
+  height: calc(var(--plita) * 2 + 10px);
+}
+
+.lenta .katta-rasm > * {
+  object-position: bottom;
+}
+
+.lenta .katta-quchoq {
+  right: -80px;
+  bottom: -76px;
+  left: 88px;
+  height: calc(var(--plita) * 2 + 164px);
+}
+
+.lenta .doiralar {
+  right: -34px;
+  bottom: -6px;
+  height: 296px;
+}
+
 .bosqich {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  min-height: 156px;
-  margin-top: 12px;
+  min-height: 160px;
   padding: 19px 160px 12px 19px;
   overflow: hidden;
   border: 0;
   border-radius: 28px;
-  background: var(--sahifa);
+  background: var(--karta);
+  box-shadow: var(--soya);
   text-align: left;
 }
 
@@ -916,65 +949,106 @@ strong {
   letter-spacing: -0.015em;
 }
 
-.oq-varaq .bolim-nomi {
-  margin: 28px 4px 14px;
+.bugun .bolim-nomi {
+  margin: 10px 4px -2px;
 }
 
 .yonalishlar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .yonalish {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  justify-content: space-between;
   width: 100%;
-  min-height: 100px;
-  padding: 0;
+  min-height: 112px;
+  padding: 15px 16px;
   border: 0;
-  background: none;
-  color: var(--siyoh);
-  font-size: 14px;
-  font-weight: 500;
+  border-radius: 26px;
+  font-size: 17px;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  text-align: center;
+  text-align: left;
 }
 
 .yonalish-doira {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
+  background: color-mix(in srgb, var(--qogoz) 75%, transparent);
 }
 
-.rang-fikrlash .yonalish-doira {
-  background: var(--aql-fon);
-  color: var(--aql-matn);
-}
-
-.rang-harakat .yonalish-doira {
-  background: var(--tana-fon);
-  color: var(--tana-matn);
-}
-
-.rang-nutq .yonalish-doira {
-  background: var(--nutq-fon);
-  color: var(--nutq-matn);
-}
-
-.rang-his .yonalish-doira {
-  background: var(--qalb-fon);
-  color: var(--qalb-matn);
+.yonalish-nom {
+  color: var(--ustki);
 }
 
 .bosh-eslatma {
-  margin: 24px 4px 0;
+  margin: 4px 4px 0;
   font-size: 14px;
+}
+
+/* Past ekran (360x640 kabi): ikkala kichik karta va rasm menyu ustida toʻliq koʻrinsin. */
+@media (max-height: 760px) {
+  .sahifa.bugun {
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .varaq-tugma {
+    min-height: 44px;
+  }
+
+  .kun-karta {
+    --plita: 112px;
+  }
+
+  .kun-ust {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .jumlalar {
+    margin-bottom: 2px;
+  }
+
+  .plitalar {
+    gap: 8px;
+  }
+
+  .plita-son {
+    font-size: 16px;
+    line-height: 19px;
+  }
+
+  .plita .olchov {
+    margin-top: 7px;
+  }
+
+  .plita-nom {
+    padding-top: 5px;
+    line-height: 16px;
+  }
+
+  .jumla {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .jumla-orta {
+    font-size: 23px;
+    line-height: 27px;
+  }
+
+  .jumla-uzun {
+    font-size: 20px;
+    line-height: 24px;
+  }
 }
 
 /* ---------- Oʻyin ---------- */

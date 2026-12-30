@@ -131,13 +131,6 @@ function bolinmas(qiymat, kalit) {
   return qiymat
 }
 
-/** «Manba: AAP» izohi uchun: birinchi manbaning qisqa muallifi (tashkilot nomi), boʻlsa. */
-function qisqaManba(idlar = []) {
-  const { manbalar } = bazaniOqi()
-  const muallif = manbalar.get(idlar[0])?.muallif
-  return muallif && muallif !== '—' && muallif.length <= 12 ? { manba_qisqa: muallif } : {}
-}
-
 function lotinQiymat(q) {
   return Array.isArray(q) ? q.map(lotin) : lotin(q)
 }
@@ -225,7 +218,6 @@ export function yoshPaketi(til, oy) {
         ...(q.rasm ? { rasm: q.rasm } : {}),
         dalil: a.dalil ?? null,
         ...(boshRasmlar.afsonalar[a.id] ? { bosh: boshRasmlar.afsonalar[a.id] } : {}),
-        ...qisqaManba(a.manba),
         ...bazaMatni(til, 'afsonalar.json', a.id, ['afsona', 'haqiqat'], a),
         m: manba(a.manba),
       }

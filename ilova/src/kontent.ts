@@ -90,7 +90,6 @@ export interface Afsona {
   /** Katta rasm (kontent/bosh-rasmlar.json). */
   bosh?: string
   dalil: 'A' | 'B' | 'C' | null
-  manba_qisqa?: string
   afsona: string
   haqiqat: string
   m: string[]

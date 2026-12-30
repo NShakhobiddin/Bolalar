@@ -55,13 +55,22 @@ def qisqart(svg):
 assert set(FON) | set(BOSHI) <= set(SAHNALAR), 'FON yoki BOSHI da yoʻq sahna'
 PAPKA = ILDIZ / 'dizayn' / 'oyinlar'
 PAPKA.mkdir(exist_ok=True)
+# Bosh ekrandagi yaqin koʻrinish: odamlar egallagan joy («x y eni boʻyi»), `node skriptlar/qirqim.mjs` oʻlchaydi
+QIRQIM = PAPKA / 'qirqim.json'
+QIRQIM = json.loads(QIRQIM.read_text(encoding='utf-8')) if QIRQIM.exists() else {}
+
+
+def yaqin(nom, svg):
+    return svg.replace('<svg ', f'<svg data-yaqin="{QIRQIM[nom]}" ', 1) if nom in QIRQIM else svg
+
+
 faqat = sys.argv[1:]
 soni = 0
 for nom, f in SAHNALAR.items():
     if faqat and nom.rsplit('-', 1)[0] not in faqat:
         continue
     asos.FON_TURI, asos.BOSHI = fon_turi(nom, f), BOSHI.get(nom, 3)
-    (PAPKA / f'{nom}.svg').write_text(qisqart(yumshat(f())), encoding='utf-8')
+    (PAPKA / f'{nom}.svg').write_text(yaqin(nom, qisqart(yumshat(f()))), encoding='utf-8')
     soni += 1
 
 if not faqat:

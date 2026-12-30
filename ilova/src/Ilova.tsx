@@ -133,8 +133,8 @@ export function Ilova() {
 
   const korinish = korinishCss(profil?.korinish, profil?.jins, mavzu === 'tun')
 
-  // «Bugun», «Oʻyin» va kirish ekrani tepasida nastarin osmon: Telegram sarlavhasi shunga ulanadi.
-  const fonTokeni = !holat || bolim === 'bugun' || bolim === 'oyin' ? '--osmon-tepa' : '--sahifa'
+  // «Oʻyin» va kirish ekrani tepasida nastarin osmon: Telegram sarlavhasi shunga ulanadi.
+  const fonTokeni = !holat || bolim === 'oyin' ? '--osmon-tepa' : '--sahifa'
   useFonRangi(fonTokeni, mavzu)
   const uslub = { '--fon': `var(${fonTokeni})` } as CSSProperties
 

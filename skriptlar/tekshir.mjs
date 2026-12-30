@@ -113,6 +113,7 @@ export function kontentniTekshir() {
       if (!existsSync(fayl)) continue
       const svg = readFileSync(fayl, 'utf8')
       if (belgisiz(svg)) xatolar.push(`oyinlar/${nom}.svg: koʻrinish belgisi yoʻq`)
+      if (!/ data-yaqin="\d+ -?\d+ \d+ \d+"/.test(svg)) xatolar.push(`oyinlar/${nom}.svg: yaqin koʻrinish oʻlchovi yoʻq (node skriptlar/qirqim.mjs)`)
       if (svg.split('<style class="h">@keyframes').length !== 2) xatolar.push(`oyinlar/${nom}.svg: harakat uslubi alohida emas`)
     }
     for (const til of korinish ? TILLAR : []) {

@@ -404,7 +404,7 @@ def _to_doiralar(s, faol, a=4, b=97):
 
 
 def _to_fon():
-    return f'<rect x="-4" y="-4" width="{ENI + 8}" height="{TO_TY - 40}" fill="{AQL_FON}" opacity="0.35"/>'
+    return f'<rect class="fon" x="-4" y="-4" width="{ENI + 8}" height="{TO_TY - 40}" fill="{AQL_FON}" opacity="0.35"/>'
 
 
 def _kubikcha(rang, k=TO_K):

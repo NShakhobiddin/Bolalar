@@ -2,7 +2,9 @@
 
 **«Hikoya» (egasi, 2026-12-24).** Manba: `dizayn/tokens.json`, CSS nusxasi: `dizayn/tokens.css`. Koʻrinishi: `dizayn/ekranlar/` (ilovaning oʻzidan olingan rasmlar). Qaysi prototipdan: `dizayn/prototiplar/README.md`. Avvalgi, qora konturli uslub: `dizayn/avvalgi/kontur-uslubi/`.
 
-Bir jumlada: butun ekranli iliq rasm, ustiga pastdan oq varaq chiqadi, unda bitta jumla va bitta qora tugma.
+Bir jumlada: iliq rasm, bitta jumla va oq yumaloq kartalar; «Oʻyin»da ustiga oq varaq chiqadi, unda bitta qora tugma.
+
+**«Bugun»: «Birlashgan» (egasi, 2026-12-30, `docs/qarorlar.md`, 54).** Ranglar va shrift shu, tuzilishi boshqa: varaq tugmalari (tanlangani nastarin), katta nastarin karta (34px burchak) ichida jumla, rasm va biroz qiya ikki kichik karta, ostida bosqich va toʻrt pastel yoʻnalish kartasi. Qora tugma yoʻq: «Batafsil» matnli tugma.
 
 ## Ranglar
 
@@ -44,7 +46,7 @@ Kontrast 2026-12-24 da ilovaning oʻzida oʻlchandi (uz va ru, kunduz va tun, ha
 
 - Kontur yoʻq. Karta fondan rangi va yumshoq soyasi (`--soya`) bilan ajraladi.
 - Burchak: karta 26px, varaq 36px, tugma va tepadagi yorliq toʻliq yumaloq.
-- Ekranda bitta asosiy tugma: toʻliq enli, qora (tunda oq), 56px. Yonida koʻpi bilan bitta dumaloq nastarin tugma.
+- Ekranda koʻpi bilan bitta asosiy tugma («Bugun»da yoʻq): toʻliq enli, qora (tunda oq), 56px. Yonida koʻpi bilan bitta dumaloq nastarin tugma.
 - Menyu pastda suzadi: toʻrt band, belgi va soʻz.
 - Bosish maydoni kamida 44px.
 
@@ -52,7 +54,7 @@ Kontrast 2026-12-24 da ilovaning oʻzida oʻlchandi (uz va ru, kunduz va tun, ha
 
 Inter Tight (`@fontsource/inter-tight`, OFL): 600 sarlavha va yorliq, 500 matn, 400 izoh. Jumla 30px, sarlavha 34px, tugma 18px, matn 17px, izoh 14px. Harf oraligʻi sarlavhada biroz zich. ʻ va ʼ shu shriftda toʻgʻri chiqadi, alohida belgi shrifti kerak emas.
 
-Jumla uzun yoki ekran past boʻlsa, jumla kichrayadi va rasm qisqaradi; matn kesilmaydi. Tekshirilgan oʻlchamlar: 390x844, 390x700, 360x640, 768x900.
+Jumla uzun yoki ekran past boʻlsa, jumla kichrayadi va rasm qisqaradi; matn kesilmaydi. Tekshirilgan oʻlchamlar: 390x844, 390x700, 360x640, 768x900; «Bugun» 2026-12-30 da: 320x640, 360x640, 360x740, 375x667, 390x844, 430x932.
 
 ## Rasmlar
 
@@ -67,6 +69,7 @@ Jumla uzun yoki ekran past boʻlsa, jumla kichrayadi va rasm qisqaradi; matn kes
 - `uyqu`: chaqaloq chalqancha, tekis joyda yotadi. Yostiq, oʻyinchoq va soch banti chizilmaydi.
 - «Bugun»ning qaysi jumlasida qaysi rasm chiqishi: `kontent/bosh-rasmlar.json`. Rasm jumlaga zid boʻlmasin.
 - Ortida ikki och doira (`--halqa`); oʻyin qadami rasmida doira yoʻq, uning oʻz foni bor. Yuzlar varaq ostiga kirmasin: past ekranda ham tekshiriladi.
+- «Bugun»da oʻyin rasmi yaqin koʻrinishda: xona foni yashiriladi (`class="fon"`), rasm odamlar egallagan joygacha qirqiladi (`data-yaqin`), ortida doiralar. Rasm oʻzgarsa: `python3 -m skriptlar.oyin_rasm`, keyin `node skriptlar/qirqim.mjs`.
 - Polapon: sariq joʻja, vaqtinchalik oʻrinbosar, rasmiy maskot emas. Bosh qahramon ona va bola; polapon yosh kartasida, «Oʻsish» yoʻlida va natijada.
 
 ### Oʻyin qadamlari: odam qahramonlar (2026-12-12)

@@ -52,10 +52,16 @@ export function korinishCss(k: Korinish | undefined, jins: Jins | undefined, tun
 const JOYI = /\/\*k\*\/[\s\S]*?\/\*\*\//
 const HARAKAT = /<style[^>]*>\s*@keyframes[\s\S]*?<\/style>/
 
-/** Rasm matniga koʻrinishni qoʻyadi; `tinch` boʻlsa harakatni olib tashlaydi, kalit poza qoladi. */
-export function rasmniMosla(svg: string, css: string, tinch: boolean): string {
-  const korinishli = css ? svg.replace(JOYI, () => `/*k*/${css}/**/`) : svg
-  return tinch ? korinishli.replace(HARAKAT, '') : korinishli
+const YAQIN = /data-yaqin="([^"]+)"(.*?)viewBox="[^"]+"/
+
+/**
+ * Rasm matniga koʻrinishni qoʻyadi; `tinch` boʻlsa harakatni olib tashlaydi, kalit poza qoladi.
+ * `yaqin`: xona foni yashiriladi va rasm odamlar egallagan joygacha qirqiladi (skriptlar/qirqim.mjs).
+ */
+export function rasmniMosla(svg: string, css: string, tinch: boolean, yaqin = false): string {
+  let s = css ? svg.replace(JOYI, () => `/*k*/${css}/**/`) : svg
+  if (yaqin) s = s.replace(YAQIN, '$2viewBox="$1"').replace('</style>', '.fon{display:none}</style>')
+  return tinch ? s.replace(HARAKAT, '') : s
 }
 
 /** Hamma odamli rasm uchun bitta koʻrinish: Ilova profil va mavzudan yigʻadi. */

@@ -17,15 +17,15 @@ Shuning uchun menyuda shu toʻrt band bor («Oʻyin» 2026-12-11 da qoʻshildi, 
 
 ## 1. Bugun
 
-Rasm: `dizayn/ekranlar/1-bugun.png`, `1-bugun-past.png`. Dizayn: «Hikoya» (egasi, 2026-12-24, `docs/qarorlar.md`, 48).
+Rasm: `dizayn/ekranlar/1-bugun.png`, `1-bugun-past.png`. Dizayn: «Birlashgan» (egasi, 2026-12-30, `docs/qarorlar.md`, 54).
 
-- Kuniga bitta karta, uch varaq. Instagram «stories» kabi varaqlanadi.
-- Birinchi koʻrinish: tepada salom va bolaning yoshi, uch boʻlakli chiziq, butun enli rasm, ustiga chiqqan oq varaqda bitta jumla, izoh, «Batafsil» (oʻyinda «Oʻynaymiz») va «keyingi».
+- Kuniga bitta karta, uch varaq. Tepadagi tugmalar bilan yoki barmoq bilan surib almashtiriladi.
+- Birinchi koʻrinish: tepada salom va bolaning yoshi, uch varaq tugmasi, katta kartada bitta jumla, «Batafsil» (oʻyinda «Oʻynaymiz» ham) va rasm. Rasm ustida ikki kichik karta: bugungi oʻyin; hayotining nechanchi kuni va keyingi oyigacha qolgan kun.
 - Varaqlar:
   1. «Nima boʻlyapti»: shu yoshdagi bitta koʻnikma. Manba: `normal_holat`.
   2. «Sinab koʻring»: bitta mashgʻulotning bitta qadami va davomiyligi. Manba: `mashgulotlar`.
   3. «Xavotir olmang»: bitta afsonaning rad etilishi. Manba: `afsonalar`.
-- Pastga aylantirilsa: bugungi oʻyin, hayotining nechanchi kuni va keyingi oyigacha qolgan kun, yosh bosqichi kartasi («Tayanchsiz oʻtirish»), «Bu yoshda nimalar rivojlanadi?»: toʻrt yoʻnalish (fikrlash, harakat, nutq, his-tuygʻular). Bular qisqa yorliq, uzun matn «Batafsil» ortida.
+- Pastga aylantirilsa: yosh bosqichi kartasi («Tayanchsiz oʻtirish»), «Bu yoshda nimalar rivojlanadi?»: toʻrt yoʻnalish (fikrlash, harakat, nutq, his-tuygʻular). Bular qisqa yorliq, uzun matn «Batafsil» ortida.
 - Yoʻnalish bosilsa, shu yoshdagi koʻnikmalar roʻyxati ochiladi. Bu menyu bandi emas va baho emas.
 - «Hayotining N-kuni» taqvim hisobi, seriya emas: kirgan-kirmaganga bogʻliq emas.
 

@@ -89,6 +89,21 @@ test('Rasm: faqat koʻrinish boʻlagi almashadi; tinch rejimda harakat olinadi, 
   assert.ok(tinch.includes(`/*k*/${css}/**/`))
 })
 
+test('Yaqin koʻrinish («Bugun»): fon yashirinadi, rasm qirqiladi, asosiy koʻrinish qatlamlari saqlanadi', () => {
+  const svg = rasm('t_raqs-1')
+  const joy = svg.match(/data-yaqin="([^"]+)"/)[1]
+  const yaqin = q.rasmniMosla(svg, '', false, true)
+  assert.ok(svg.includes('class="fon"'))
+  assert.ok(yaqin.includes(`viewBox="${joy}"`) && !yaqin.includes('viewBox="0 0 330 290"'))
+  assert.equal(yaqin.split('.fon{display:none}</style>').length, 2)
+  // Koʻrinish tanlanmagan boʻlsa ham boshqa soch va roʻmollar yashirin qoladi
+  assert.equal(yaqin.match(/\/\*k\*\/.*?\/\*\*\//s)[0], svg.match(/\/\*k\*\/.*?\/\*\*\//s)[0])
+  const css = q.korinishCss({ soch: 'romol' }, 'qiz', true)
+  const tinch = q.rasmniMosla(svg, css, true, true)
+  assert.ok(tinch.includes(css) && tinch.includes('.fon{display:none}') && tinch.includes(`viewBox="${joy}"`))
+  assert.doesNotMatch(tinch, /@keyframes/)
+})
+
 test('Bosh rasmlar: ona va bola tanlangan koʻrinishda, polapon rasmi oʻzgarmaydi', () => {
   const css = q.korinishCss({ soch: 'romol', koylak: 'atlas', kiyim: 'osmon' }, 'qiz', false)
   for (const nom of ['quchoq', 'bagrida', 'bola', 'uyqu']) {

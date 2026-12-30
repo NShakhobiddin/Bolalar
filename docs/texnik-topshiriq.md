@@ -77,7 +77,7 @@ Ona, 20–35 yosh. Vaqti kam, telefon bir qoʻlda, koʻpincha kechasi. Telegram 
 
 ### 5.3 Bugun
 
-Dizayn «Hikoya» (`docs/qarorlar.md`, 48): butun ekranli rasm va oq varaq, uch varaq hikoya kabi almashadi, pastda bugungi oʻyin, yosh hisobi, bosqich kartasi va toʻrt yoʻnalish.
+Dizayn «Birlashgan» (`docs/qarorlar.md`, 54; ranglar «Hikoya»dan, 48): tepada uch varaq tugmasi, ostida katta karta: jumla, rasm va ustida bugungi oʻyin bilan kun hisobi. Pastda bosqich kartasi va toʻrt yoʻnalish.
 
 - **B1. Kunlik karta tanlash.** Server kerak emas, ilova oʻzi hisoblaydi:
   - `d`: bola tugʻilganidan beri oʻtgan kunlar.
@@ -92,8 +92,8 @@ Dizayn «Hikoya» (`docs/qarorlar.md`, 48): butun ekranli rasm va oq varaq, uch 
 
   Har birida manbalar roʻyxati (nomi va havolasi) bor. Telegramda «Orqaga» tugmasi bilan yopiladi.
 - **B4. Rasm.** Har jumlaning rasmi `kontent/bosh-rasmlar.json` da: oʻyin qadami, bosh rasm yoki polapon va narsa. Oʻyinda oʻrta qadam rasmi olinadi. Tekshiruv: 0–60 oylik har koʻnikma, afsona va mashgʻulotning rasmi bor, fayli mavjud.
-- **B5.** Varaqlash: surish, «keyingi» tugmasi, klaviatura strelkalari.
-- **B5a. Pastki qism.** Bugungi oʻyin (qadamma-qadam rejimni ochadi); hayotining nechanchi kuni va keyingi oyigacha (3 yoshdan keyin tugʻilgan kunigacha) qolgan kun; bosqich nomi va jumlasi (`kontent/<til>/bosqichlar.json`); toʻrt yoʻnalish (`kontent/yonalishlar.json`), bosilganda shu yosh koʻnikmalari roʻyxati.
+- **B5.** Varaqlash: varaq tugmalari, surish (rasm, jumla va kartalar ustida), klaviatura strelkalari. Matnli tugmalar: «Batafsil» har varaqda, oʻyin boʻlsa yonida «Oʻynaymiz» (qadamma-qadam rejim).
+- **B5a. Kartalar.** Rasm ustida: bugungi oʻyin («Oʻyin» boʻlimini ochadi); hayotining nechanchi kuni va keyingi oyigacha (3 yoshdan keyin tugʻilgan kunigacha) qolgan kun. Pastda: bosqich nomi va jumlasi (`kontent/<til>/bosqichlar.json`); toʻrt yoʻnalish (`kontent/yonalishlar.json`), bosilganda shu yosh koʻnikmalari roʻyxati.
 - **B6. Kundalik odat** (2026-12-17, `docs/qarorlar.md`, 38). «Bugun sinab koʻring» varagʻining «Batafsil» qismida, manbalardan oldin, kuniga bitta odat: nomi, bogʻlangan mashgʻulotning qisqa jumlasi va «Qanday qilinadi» tugmasi (mashgʻulotning toʻliq matnini ochadi; yopilganda oldingi «Batafsil»ga qaytadi).
   - Roʻyxat: `kontent/odatlar.json` (9 odat, tadqiqot hisobotining 6-boʻlimi). Har odat bazadagi bir yoki bir nechta mashgʻulotga bogʻlanadi; nuqta yoshiga mos birinchisi olinadi. Odat uchun yangi matn yozilmaydi, faqat nomi (`kontent/uz|ru/odatlar.json`).
   - Tanlash: yoshga mos odatlardan `d mod n`-chisi; bugungi mashgʻulot bilan bir xil boʻlsa, keyingisi (`ilova/src/tanlash.ts`, `bugungiOdat`).
@@ -343,7 +343,7 @@ Batafsil: `ilova/README.md`, «Joylash».
 ## 8. Nofunksional talablar
 
 - **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir 119 KB). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari.
-- **N2. Qurilmalar.** Telegram iOS va Android asosiy, Telegram Desktop qoʻshimcha. Ekran kengligi 360–480px, balandligi (Telegram sarlavhasidan tashqari) 590px dan: asosiy tugma birinchi koʻrinishda menyu ustida turadi.
+- **N2. Qurilmalar.** Telegram iOS va Android asosiy, Telegram Desktop qoʻshimcha. Ekran kengligi 360–480px, balandligi (Telegram sarlavhasidan tashqari) 590px dan: asosiy tugma («Bugun»da jumla, «Batafsil» va bugungi oʻyin) birinchi koʻrinishda menyu ustida turadi.
 - **N3. Qulaylik.** Bosish maydoni kamida 44px. Matn kontrasti kamida 4,5:1. Svetofor shakl va soʻz bilan. Ekran oʻquvchi uchun yorliqlar. «Harakatni kamaytirish» sozlamasi hurmat qilinadi.
 - **N4. Dizayn.** Faqat `dizayn/tokens.*` ishlatiladi, `docs/dizayn.md` qoidalari amal qiladi. Chizilmagan ekran avval maket qilinadi va egasi tasdiqlaydi: kirish, profil, «Batafsil», javob kartasi holatlari, «Oʻsish» natijasi, boʻsh va xato holatlari, tungi rejim.
 - **N5. Maxfiylik.** Faqat kerakli maʼlumot yigʻiladi (7.2). Maxfiylik siyosati oʻzbek va rus tilida boʻladi.

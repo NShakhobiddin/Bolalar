@@ -8,7 +8,7 @@ Egasi: Shakhobiddin. U bilan oʻzbekcha, qisqa va aniq gaplash. Tez iteratsiya q
 
 Bitta ekran, bitta fikr. Menyuda toʻrt band (4-band «Oʻyin» egasi qarori bilan 2026-12-11 da qoʻshildi):
 
-1. **Bugun**: kuniga bitta karta, uch varaq (nima boʻlyapti, sinab koʻring, xavotir olmang). Har varaqda butun ekranli rasm va bitta jumla. Pastda qisqa kartalar: bugungi oʻyin, yosh hisobi, bosqich, toʻrt yoʻnalish.
+1. **Bugun**: kuniga bitta karta, uch varaq (nima boʻlyapti, sinab koʻring, xavotir olmang). Har varaqda rasm va bitta jumla, rasm ustida ikki kichik karta: bugungi oʻyin va yosh hisobi. Pastda bosqich va toʻrt yoʻnalish.
 2. **Oʻyin**: kuniga bitta oʻyin (bazadagi mashgʻulotlardan, `kontent/oyinlar.json`), «Oʻynaymiz» bilan qadamma-qadam rejim. Ball, seriya, «bajardim» yoʻq.
 3. **Savol**: ona tashvishini tanlaydi, javob bitta jumla va svetofor rangi bilan chiqadi.
 4. **Oʻsish**: polapon bola bilan birga oʻsadi; bosqichda «Ha / Hali yoʻq» savollari.
@@ -37,12 +37,12 @@ Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 - Nom: **Polaponim** (egasi tanlagan, 2026-12-10; avvalgi ish nomi «Polapon Olami»). Bot: @polaponim_bot (https://t.me/polaponim_bot, egasi yaratdi 2026-12-10). Tovar belgisi hali tekshirilmagan.
 - Logo: `dizayn/logo/polaponim-*.svg` (belgi «Yuz» va yozuv; `python3 skriptlar/logo.py` yasaydi). Logoni qoʻlda qayta chizma va shrift bilan terma: tayyor fayllarni ishlat.
 - Polapon rasmlari (`dizayn/rasmlar/polapon*.svg`) rasmiy maskot emas, vaqtinchalik oʻrinbosar. Bosh rasmlar generatordan: `python3 -m skriptlar.bosh_rasm`.
-- Oʻyin qadamlarining harakatli rasmlari (`dizayn/oyinlar/`) generatordan: `python3 -m skriptlar.oyin_rasm`. Qoʻlda tahrirlama. Ona, bola, ota, buvi va opa koʻrinishi profilda tanlanadi (egasi, 2026-12-28; hammasi boshidan ochiq). Qoidalar: `docs/dizayn.md`, «Oʻyin qadamlari».
+- Oʻyin qadamlarining harakatli rasmlari (`dizayn/oyinlar/`) generatordan: `python3 -m skriptlar.oyin_rasm` (keyin `node skriptlar/qirqim.mjs`). Qoʻlda tahrirlama. Ona, bola, ota, buvi va opa koʻrinishi profilda tanlanadi (egasi, 2026-12-28; hammasi boshidan ochiq). Qoidalar: `docs/dizayn.md`, «Oʻyin qadamlari».
 
 ## Dizayn
 
 - Tokenlar: `dizayn/tokens.json`, `dizayn/tokens.css`. Qoidalar: `docs/dizayn.md`.
-- «Hikoya» (egasi, 2026-12-24): och kulrang fon, bitta nastarin rang, oq yumaloq kartalar, kontur yoʻq, ekranda bitta qora asosiy tugma, shrift Inter Tight, bosh qahramon ona va bola.
+- «Hikoya» (egasi, 2026-12-24): och kulrang fon, bitta nastarin rang, oq yumaloq kartalar, kontur yoʻq, ekranda bitta qora asosiy tugma, shrift Inter Tight, bosh qahramon ona va bola. «Bugun» tuzilishi «Birlashgan» (egasi, 2026-12-30): varaq tugmalari, katta karta, qora tugmasiz.
 - Bosish maydoni kamida 44px, matn kontrasti kamida 4,5:1.
 - `dizayn/namuna-html/` faqat koʻrinish namunasi (qattiq 390x844 oʻlcham, inline uslub). Undan nusxa koʻchirma, komponentlarni qaytadan yoz.
 

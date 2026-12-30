@@ -7,19 +7,21 @@ interface Props {
   src: string
   /** Qahramonlar koʻrinishi (qahramon.ts, korinishCss). Boʻsh: rasm oʻz holicha. */
   korinish: string
+  /** Xona fonisiz, odamlarga yaqin koʻrinish: «Bugun» kartasi. */
+  yaqin?: boolean
 }
 
 /**
  * SVG rasm: oʻyin qadami, bosh rasm yoki bola belgisi. Bezak uchun: maʼno jumlada beriladi.
  *
  * <img> ichidagi SVG sahifa uslubini ham, harakatni kamaytirish sozlamasini ham koʻrmaydi. Shuning
- * uchun qahramonlar tanlangan, tungi yoki kam harakat rejimida rasm matn sifatida olinadi, koʻrinishi
+ * uchun qahramonlar tanlangan, tungi, kam harakat yoki yaqin koʻrinishda rasm matn sifatida olinadi, koʻrinishi
  * almashtiriladi, kerak boʻlsa harakati olib tashlanadi. Rasm faqat oʻz faylimiz: tashqi manba yoʻq.
  */
-export function HarakatliRasm({ src, korinish }: Props) {
+export function HarakatliRasm({ src, korinish, yaqin }: Props) {
   const [tinch, setTinch] = useState(() => window.matchMedia(TINCH).matches)
   const [olingan, setOlingan] = useState<{ src: string; matn: string | null }>()
-  const ozgaradi = tinch || korinish !== ''
+  const ozgaradi = tinch || yaqin || korinish !== ''
 
   useEffect(() => {
     const mq = window.matchMedia(TINCH)
@@ -45,8 +47,8 @@ export function HarakatliRasm({ src, korinish }: Props) {
 
   const matn = ozgaradi && olingan?.src === src ? olingan.matn : null
   const mosi = useMemo(
-    () => (matn === null ? src : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(rasmniMosla(matn, korinish, tinch))}`),
-    [src, matn, korinish, tinch],
+    () => (matn === null ? src : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(rasmniMosla(matn, korinish, tinch, yaqin))}`),
+    [src, matn, korinish, tinch, yaqin],
   )
 
   // Matn kelguncha hech narsa chizilmaydi: boshqa qahramon yoki harakat bir lahza ham koʻrinmasin.

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
 import {
   oyinPaketiniYukla,
   SOHALAR,
@@ -29,7 +29,6 @@ interface Varaq {
   tur: VaraqTuri
   nom: string
   matn: string
-  izoh: string
   rasm: string | undefined
 }
 
@@ -48,6 +47,10 @@ function jumlaOlchami(matn: string): string {
   return matn.length <= 96 ? 'jumla jumla-orta' : 'jumla jumla-uzun'
 }
 
+function siljish(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
 /** Shu yosh bosqichining nomi va ostidagi koʻnikma (kontent/<til>/bosqichlar.json). */
 function bosqichniTop(paket: YoshPaketi): { soha: Soha; indeks: number; k: Konikma } | null {
   for (const soha of SOHALAR) {
@@ -58,9 +61,9 @@ function bosqichniTop(paket: YoshPaketi): { soha: Soha; indeks: number; k: Konik
 }
 
 /**
- * «Bugun» — bosh ekran («Hikoya», docs/qarorlar.md). Tepada bugungi kartaning uch varagʻi:
- * katta rasm barmoq bilan suriladi (brauzerning oʻz aylantirishi, scroll-snap), ostidagi oq
- * varaqda bitta jumla. Pastga surilsa: bugungi oʻyin, kun hisobi, bosqich va toʻrt yoʻnalish.
+ * «Bugun» — bosh ekran («Birlashgan», docs/qarorlar.md, 54). Tepada uch varaq tugmasi, ostida katta
+ * karta: bitta jumla va rasm. Bugungi oʻyin va kun hisobi rasm ustida, aylantirmasdan koʻrinadi.
+ * Rasm barmoq bilan suriladi (brauzerning oʻz aylantirishi, scroll-snap). Pastda bosqich va toʻrt yoʻnalish.
  */
 export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
   const { til, t } = useTil()
@@ -76,6 +79,7 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
     [oyinlar.qiymat, tanlov, oylar, kun],
   )
   const lenta = useRef<HTMLDivElement>(null)
+  const tugmalar = useRef<HTMLDivElement>(null)
   const barmoq = useRef<{ x: number; y: number } | null>(null)
 
   const varaqlar = useMemo<Varaq[]>(() => {
@@ -83,22 +87,17 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
     const k = paket.sohalar[tanlov.soha].konikmalar[tanlov.konikma]
     const mashgulot = paket.mashgulotlar[tanlov.mashgulot]
     const afsona = paket.afsonalar[tanlov.afsona]
-    const tavsiya = tanlov.soha === 'muhit'
     return [
       {
         tur: 'nima',
-        nom: t(tavsiya ? 'bugun.q_muhim' : 'bugun.q_nima'),
+        nom: t(tanlov.soha === 'muhit' ? 'bugun.q_muhim' : 'bugun.q_nima'),
         matn: k.matn,
-        izoh: tavsiya
-          ? t('bugun.izoh_tavsiya')
-          : t('bugun.izoh_odatiy', { soha: t(k.yonalish ? `yonalish.${k.yonalish}` : `soha.${tanlov.soha}`) }),
         rasm: k.bosh,
       },
       {
         tur: 'sinab',
         nom: t('bugun.q_sinab'),
         matn: mashgulot.matn,
-        izoh: t('bugun.izoh_daqiqa', { n: mashgulot.daqiqa }),
         // Oʻyinda oʻrta qadam (eng koʻrinarli lahza), kundalik ishda kontent/bosh-rasmlar.json.
         rasm: qadamKaliti(tanlov.mashgulot, Math.floor(mashgulot.qadamlar.length / 2)) ?? mashgulot.bosh,
       },
@@ -106,7 +105,6 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
         tur: 'xavotir',
         nom: t('bugun.q_xavotir'),
         matn: afsona.matn,
-        izoh: afsona.manba_qisqa ? t('bugun.izoh_manba', { nom: afsona.manba_qisqa }) : t('bugun.izoh_tadqiqot'),
         // Bir kunda ikki varaqda bitta quchoq rasmi turmasin.
         rasm: afsona.bosh === QUCHOQ && k.bosh === QUCHOQ ? BAGRIDA : afsona.bosh,
       },
@@ -114,11 +112,17 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
   }, [paket, tanlov, t])
   const bosqich = useMemo(() => (paket ? bosqichniTop(paket) : null), [paket])
 
+  // Tugmalar qatori ekrandan keng boʻlsa, tanlangani toʻliq koʻrinib tursin.
+  useEffect(() => {
+    const qator = tugmalar.current
+    const b = qator?.children[faol] as HTMLElement | undefined
+    qator?.scrollTo({ left: b && b.offsetLeft - (qator.clientWidth - b.offsetWidth) / 2, behavior: siljish() })
+  }, [faol])
+
   if (xato) return <main className="sahifa"><YuklashXatosi qayta={qayta} /></main>
   if (!paket || !tanlov) return <main className="sahifa"><Yuklanmoqda /></main>
 
   const soni = varaqlar.length
-  const oxirgi = faol === soni - 1
   const qoralama = paket.sohalar[tanlov.soha].holat === 'qoralama'
   // «Termometrni tayyor tuting» kabi kundalik ish oʻyin emas: unda faqat «Batafsil».
   const oyinmi = qadamKaliti(tanlov.mashgulot, 0) != null
@@ -126,8 +130,7 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
   function borish(i: number) {
     const el = lenta.current
     if (!el || i < 0 || i >= soni) return
-    const tinch = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    el.scrollTo({ left: i * el.clientWidth, behavior: tinch ? 'auto' : 'smooth' })
+    el.scrollTo({ left: i * el.clientWidth, behavior: siljish() })
   }
 
   function aylantirilganda() {
@@ -147,7 +150,7 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
     borish(faol + qadam)
   }
 
-  /** Rasm oʻzi suriladi; jumla ustida ham xuddi shu harakat ishlasin. */
+  /** Rasm oʻzi suriladi; jumla va kartalar ustida ham xuddi shu harakat ishlasin. */
   function barmoqKotarildi(e: TouchEvent) {
     const boshi = barmoq.current
     barmoq.current = null
@@ -157,172 +160,145 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
     if (Math.abs(dx) > SURISH && Math.abs(dx) > 2 * Math.abs(dy)) borish(faol + (dx < 0 ? 1 : -1))
   }
 
-  const konikmaniOch = () => setOyna({ tur: 'konikma', soha: tanlov.soha, indeks: tanlov.konikma })
   const yopish = () => setOyna(null)
-  const v = varaqlar[faol]
+
+  function batafsil(tur: VaraqTuri) {
+    telegram.titra('yengil')
+    if (tur === 'nima') setOyna({ tur: 'konikma', soha: tanlov!.soha, indeks: tanlov!.konikma })
+    else setOyna({ tur })
+  }
 
   return (
-    <main className="bosh">
-      <section className="osmon" aria-label={t('bugun.karta')} onKeyDown={tugmaBosilganda}>
-        <Doiralar kalit={v.rasm} />
+    <main className="sahifa bugun">
+      <header className="kapsula-tepa">
+        <button type="button" className="kim" onClick={() => profilniOch()}>
+          <span className="kim-yuz">
+            <BolaYuzi />
+          </span>
+          <span className="kim-matn">
+            <span className="kim-salom">{t(`salom.${kunQismi()}`)}</span>
+            <span className="kim-ism">
+              <IsmYosh />
+            </span>
+          </span>
+          <span className="yashirin">. {t('yosh.profil')}</span>
+        </button>
+        <button type="button" className="doira-tugma" onClick={() => profilniOch('eslatma')} aria-label={t('profil.eslatma')}>
+          <QongiroqBelgisi />
+        </button>
+      </header>
+
+      <div className="varaq-tugmalari" ref={tugmalar} onKeyDown={tugmaBosilganda}>
+        {varaqlar.map((x, i) => (
+          <button
+            key={x.tur}
+            type="button"
+            className="varaq-tugma"
+            aria-current={i === faol ? 'true' : undefined}
+            onClick={() => borish(i)}
+          >
+            {x.nom}
+          </button>
+        ))}
+      </div>
+
+      <section className="kun-karta" aria-label={t('bugun.karta')}>
         <div ref={lenta} className="lenta" onScroll={aylantirilganda} tabIndex={-1} aria-hidden="true">
           {varaqlar.map((x) => (
             <div key={x.tur} className="lenta-rasm">
-              <KattaRasm kalit={x.rasm} />
+              <Doiralar />
+              <KattaRasm kalit={x.rasm} yaqin />
             </div>
           ))}
         </div>
 
-        <header className="osmon-tepa">
-          <div className="kapsula-tepa">
-            <button type="button" className="kim" onClick={() => profilniOch()}>
-              <span className="kim-yuz">
-                <BolaYuzi />
-              </span>
-              <span className="kim-matn">
-                <span className="kim-salom">{t(`salom.${kunQismi()}`)}</span>
-                <span className="kim-ism">
-                  <IsmYosh />
-                </span>
-              </span>
-              <span className="yashirin">. {t('yosh.profil')}</span>
-            </button>
-            <button
-              type="button"
-              className="doira-tugma"
-              onClick={() => profilniOch('eslatma')}
-              aria-label={t('profil.eslatma')}
-            >
-              <QongiroqBelgisi />
-            </button>
-          </div>
-          <div className="boliklar">
-            {varaqlar.map((x, i) => (
-              <button
-                key={x.tur}
-                type="button"
-                className="bolik"
-                aria-current={i === faol ? 'true' : undefined}
-                onClick={() => borish(i)}
-              >
-                {x.nom}
-              </button>
-            ))}
-          </div>
-        </header>
-      </section>
-
-      <div className="oq-varaq">
-        <section
-          aria-label={t('bugun.varaq', { n: faol + 1, jami: soni })}
+        <div
+          className="kun-ust"
           onTouchStart={(e) => (barmoq.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
           onTouchEnd={barmoqKotarildi}
         >
           {/* Uch jumla bir katakda ustma-ust: varaq almashganda ostidagi qismlar sakramaydi. */}
           <div className="jumlalar" aria-live="polite">
             {varaqlar.map((x, i) => (
-              <h1 key={x.tur} className={jumlaOlchami(x.matn)} aria-hidden={i !== faol}>
-                {x.matn}
-              </h1>
+              <div key={x.tur} className="jumla-joyi" aria-hidden={i !== faol}>
+                <h1 className={jumlaOlchami(x.matn)}>{x.matn}</h1>
+                <div className="jumla-amallar">
+                  {x.tur === 'sinab' && oyinmi && (
+                    <button type="button" className="matn-tugma" onClick={() => setOyna({ tur: 'rejim' })}>
+                      {t('oyin.boshlash')} <OngStrelka size={18} />
+                    </button>
+                  )}
+                  <button type="button" className="matn-tugma" onClick={() => batafsil(x.tur)}>
+                    {t('umumiy.batafsil')} {!(x.tur === 'sinab' && oyinmi) && <OngStrelka size={18} />}
+                  </button>
+                  {qoralama && (
+                    <button type="button" className="qoralama" onClick={() => xabarBer(t('qoralama.izoh'))}>
+                      {t('qoralama.nom')}
+                    </button>
+                  )}
+                </div>
+              </div>
             ))}
           </div>
-          <div className="izoh-qator">
-            <p className="izoh">{v.izoh}</p>
-            {qoralama && (
-              <button type="button" className="qoralama" onClick={() => xabarBer(t('qoralama.izoh'))}>
-                {t('qoralama.nom')}
-              </button>
-            )}
-            {v.tur === 'sinab' && oyinmi && (
-              <button type="button" className="matn-tugma izoh-batafsil" onClick={() => setOyna({ tur: 'sinab' })}>
-                {t('umumiy.batafsil')}
-              </button>
-            )}
-          </div>
-          <div className="bosh-amallar">
-            <button
-              type="button"
-              className="asosiy-tugma"
-              onClick={() => {
-                telegram.titra('yengil')
-                if (v.tur === 'nima') konikmaniOch()
-                else if (v.tur === 'xavotir') setOyna({ tur: 'xavotir' })
-                else setOyna({ tur: oyinmi ? 'rejim' : 'sinab' })
-              }}
-            >
-              {t(v.tur === 'sinab' && oyinmi ? 'oyin.boshlash' : 'umumiy.batafsil')}
-            </button>
-            <button
-              type="button"
-              className="keyingi"
-              aria-label={t(oxirgi ? 'bugun.boshiga' : 'bugun.keyingi')}
-              onClick={() => {
-                telegram.titra('yengil')
-                borish(oxirgi ? 0 : faol + 1)
-              }}
-            >
-              <OngStrelka />
-            </button>
-          </div>
-        </section>
 
-        <div className="plitalar">
-          <button type="button" className="plita plita-oyin" onClick={oyingaOt}>
-            <span className="plita-son">{oyin && t('bugun.izoh_daqiqa', { n: oyin.daqiqa })}</span>
-            <span className="plita-pley">
-              <PleyBelgisi />
-            </span>
-            <span className="plita-nom">{t('oyin.bugungi')}</span>
-            <span className="plita-matn">{oyin?.nomi}</span>
-          </button>
-          <div className="plita">
-            <p className="plita-son">{t('bugun.hayot', { n: kun + 1 })}</p>
-            <span className="olchov" aria-hidden="true">
-              <span style={{ width: `${Math.round(marra.ulush * 100)}%` }} />
-            </span>
-            <p className="plita-nom">
-              {marra.oy % 12 === 0
-                ? t('bugun.marra_yosh', { m: marra.oy / 12, n: marra.qoldi })
-                : t('bugun.marra_oy', { m: marra.oy, n: marra.qoldi })}
-            </p>
+          <div className="plitalar">
+            <button type="button" className="plita plita-oyin" onClick={oyingaOt}>
+              <span className="plita-son">{oyin && t('bugun.izoh_daqiqa', { n: oyin.daqiqa })}</span>
+              <span className="plita-pley">
+                <PleyBelgisi />
+              </span>
+              <span className="plita-nom">{t('oyin.bugungi')}</span>
+              <span className="plita-matn">{oyin?.nomi}</span>
+            </button>
+            <div className="plita">
+              <p className="plita-son">{t('bugun.hayot', { n: kun + 1 })}</p>
+              <span className="olchov" aria-hidden="true">
+                <span style={{ width: `${Math.round(marra.ulush * 100)}%` }} />
+              </span>
+              <p className="plita-nom">
+                {marra.oy % 12 === 0
+                  ? t('bugun.marra_yosh', { m: marra.oy / 12, n: marra.qoldi })
+                  : t('bugun.marra_oy', { m: marra.oy, n: marra.qoldi })}
+              </p>
+            </div>
           </div>
         </div>
+      </section>
 
-        {bosqich && (
-          <button
-            type="button"
-            className="bosqich"
-            onClick={() => setOyna({ tur: 'konikma', soha: bosqich.soha, indeks: bosqich.indeks })}
-          >
-            <span className="bosqich-nom">{bosqich.k.bosqich}</span>
-            <span className="bosqich-matn">{bosqich.k.matn}</span>
-            <span className="bosqich-batafsil">
-              {t('umumiy.batafsil')} <OngStrelka size={18} />
-            </span>
-            <img src={POLAPON} alt="" className="bosqich-rasm" />
-          </button>
-        )}
+      {bosqich && (
+        <button
+          type="button"
+          className="bosqich"
+          onClick={() => setOyna({ tur: 'konikma', soha: bosqich.soha, indeks: bosqich.indeks })}
+        >
+          <span className="bosqich-nom">{bosqich.k.bosqich}</span>
+          <span className="bosqich-matn">{bosqich.k.matn}</span>
+          <span className="bosqich-batafsil">
+            {t('umumiy.batafsil')} <OngStrelka size={18} />
+          </span>
+          <img src={POLAPON} alt="" className="bosqich-rasm" />
+        </button>
+      )}
 
-        <h2 className="bolim-nomi">{t('bugun.yonalishlar')}</h2>
-        <ul className="yonalishlar">
-          {YONALISHLAR.map((y) => (
-            <li key={y}>
-              <button type="button" className={`yonalish rang-${y}`} onClick={() => setOyna({ tur: 'yonalish', yonalish: y })}>
-                <span className="yonalish-doira">
-                  <YonalishBelgisi kalit={y} size={30} />
-                </span>
-                {t(`yonalish.${y}`)}
-              </button>
-            </li>
-          ))}
-        </ul>
+      <h2 className="bolim-nomi">{t('bugun.yonalishlar')}</h2>
+      <ul className="yonalishlar">
+        {YONALISHLAR.map((y) => (
+          <li key={y}>
+            <button type="button" className={`yonalish rang-${y}`} onClick={() => setOyna({ tur: 'yonalish', yonalish: y })}>
+              <span className="yonalish-doira">
+                <YonalishBelgisi kalit={y} size={26} />
+              </span>
+              <span className="yonalish-nom">{t(`yonalish.${y}`)}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
 
-        {qoralama && (
-          <p className="eslatma-yozuv bosh-eslatma">
-            {t('qoralama.izoh')}.
-          </p>
-        )}
-      </div>
+      {qoralama && (
+        <p className="eslatma-yozuv bosh-eslatma">
+          {t('qoralama.izoh')}.
+        </p>
+      )}
 
       {oyna?.tur === 'konikma' && (
         <KonikmaBatafsil
