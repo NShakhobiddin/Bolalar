@@ -7,7 +7,7 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 1. Bajarildi (2026-12-30): `/profil` yuborildi, bot tavsifi va buyruqlari oʻzbekcha va ruscha yangilandi.
 2. BotFather da rasmni almashtiring (`docs/bot-profil.md`, «BotFather qadamlari»).
 3. Aloqa akkaunti @nomini Claude ga yozing: ilovaga va maxfiylik siyosatiga qoʻyiladi.
-4. Oʻzingiz bir marta boshidan oʻting: profilda «Maʼlumotlarimni oʻchirish», keyin til, sana, toʻrt boʻlim.
+4. Bajarildi (2026-12-30): egasi ilovani oʻz telefonida koʻrib chiqdi, kamchilik topmadi. Ikkinchi turdagi telefon (iPhone yoki Android) onalar bilan sinaladi.
 
 ## Kimlarni chaqirish
 
@@ -30,7 +30,7 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 >
 > Onalar uchun «Polaponim» degan Telegram ilova qildim: har kuni bolangiz yoshiga mos bitta karta va bitta oʻyin. Hammaga ochishdan oldin bir hafta ishlatib, fikringizni aytsangiz.
 >
-> Boshlash: @polaponim_bot, keyin /start.
+> Boshlash: @polaponim_bot ga kiring, /start ni bosing, keyin «Ilovani ochish». Ilovada tilni va bolangiz tugʻilgan sanani tanlang.
 >
 > Kuniga bir marta ochib koʻrsangiz yetadi. Xato yoki tushunarsiz joy boʻlsa, ilovadagi «Xato haqida xabar»ni bosing yoki menga ekran rasmini yuboring.
 >
@@ -40,7 +40,7 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 >
 > Я делаю для мам приложение в Telegram «Polaponim»: каждый день одна карточка и одна игра по возрасту вашего ребёнка. Прежде чем открыть его для всех, прошу вас попользоваться им неделю и сказать, что думаете.
 >
-> Начать: @polaponim_bot, затем /start.
+> Начать: откройте @polaponim_bot, нажмите /start, затем «Открыть приложение». В приложении выберите язык и дату рождения ребёнка.
 >
 > Достаточно открывать раз в день. Если заметите ошибку или что-то непонятно, нажмите в приложении «Сообщить об ошибке» или пришлите мне снимок экрана.
 >
