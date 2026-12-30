@@ -4,7 +4,7 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 
 ## Boshlashdan oldin (egasi)
 
-1. @polaponim_bot ga `/profil` yuboring: tavsif va buyruqlar oʻzbekcha va ruscha yangilanadi.
+1. Bajarildi (2026-12-30): `/profil` yuborildi, bot tavsifi va buyruqlari oʻzbekcha va ruscha yangilandi.
 2. BotFather da rasmni almashtiring (`docs/bot-profil.md`, «BotFather qadamlari»).
 3. Aloqa akkaunti @nomini Claude ga yozing: ilovaga va maxfiylik siyosatiga qoʻyiladi.
 4. Oʻzingiz bir marta boshidan oʻting: profilda «Maʼlumotlarimni oʻchirish», keyin til, sana, toʻrt boʻlim.
