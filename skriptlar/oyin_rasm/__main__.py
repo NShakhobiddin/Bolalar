@@ -59,9 +59,16 @@ PAPKA.mkdir(exist_ok=True)
 QIRQIM = PAPKA / 'qirqim.json'
 QIRQIM = json.loads(QIRQIM.read_text(encoding='utf-8')) if QIRQIM.exists() else {}
 
+# Qoʻl, daraxt yoki bino rasm chetidan chiqadi: «Oʻyin» ekrani ularni kartaning chetigacha chizadi (uslub.css, .ochiq)
+OCHIQ = set('a_birinchi_tovush-2 j_maktab_oyini-3 t_agdar-1 t_chomil-1 t_chomil-2 t_ikki_tomon-1 t_ikki_tomon-2 t_ikki_tomon-3 '
+            't_soya-1 t_soya-2 t_soya-3 t_tabiat-1 t_ushla-2'.split())
+assert OCHIQ <= set(SAHNALAR), 'OCHIQ da yoʻq sahna'
+
 
 def yaqin(nom, svg):
-    return svg.replace('<svg ', f'<svg data-yaqin="{QIRQIM[nom]}" ', 1) if nom in QIRQIM else svg
+    ochiq = 'data-ochiq="1" preserveAspectRatio="xMidYMax meet" ' if nom in OCHIQ else ''
+    joy = f'data-yaqin="{QIRQIM[nom]}" ' if nom in QIRQIM else ''
+    return svg.replace('<svg ', f'<svg {joy}{ochiq}', 1)
 
 
 faqat = sys.argv[1:]

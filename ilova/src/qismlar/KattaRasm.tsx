@@ -4,13 +4,13 @@ import { BOLA, kattaRasm } from '../rasmlar'
 import { HarakatliRasm } from './HarakatliRasm'
 import { Rasm } from './Rasm'
 
-/** Nastarin osmon ustidagi katta rasm: oʻyin qadami, quchoq yoki polapon narsa bilan. `yaqin`: qadam rasmi xona fonisiz. Bezak: maʼno jumlada. */
-export function KattaRasm({ kalit, yaqin }: { kalit: string | undefined; yaqin?: boolean }) {
+/** Nastarin osmon ustidagi katta rasm: oʻyin qadami, quchoq yoki polapon narsa bilan. `yaqin`: qadam rasmi xona fonisiz, `tinch`: harakatsiz. Bezak: maʼno jumlada. */
+export function KattaRasm({ kalit, yaqin, tinch }: { kalit: string | undefined; yaqin?: boolean; tinch?: boolean }) {
   const r = kattaRasm(kalit)
   const korinish = useContext(KorinishKonteksti)
   return (
     <div className={r.tur === 'bosh' ? `katta-rasm katta-${r.nom}` : `katta-rasm katta-${r.tur}`}>
-      {r.tur === 'sahna' ? <Rasm sahna={r.sahna} /> : <HarakatliRasm src={r.src} korinish={r.odamli ? korinish : ''} yaqin={yaqin && r.tur === 'qadam'} />}
+      {r.tur === 'sahna' ? <Rasm sahna={r.sahna} /> : <HarakatliRasm src={r.src} korinish={r.odamli ? korinish : ''} yaqin={yaqin && r.tur === 'qadam'} qotgan={tinch} />}
     </div>
   )
 }

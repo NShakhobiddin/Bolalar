@@ -22,7 +22,7 @@ Egasi yuborgan namunalar (Pinterest va ChatGPT maketi) uslubida, 2026-12-23: htt
 
 **Tanlangan: 1. Hikoya (egasi, 2026-12-24).** Ilovaga koʻchirilgan, qoidalari `docs/dizayn.md` da.
 
-**«Bugun» uchun Birlashgan tanlandi (egasi, 2026-12-30).** Bosh ekranning tuzilishi shundan, ranglar va qolgan ekranlar «Hikoya»dagidek (`docs/qarorlar.md`, 54).
+**«Bugun» uchun Birlashgan tanlandi (egasi, 2026-12-30).** Bosh ekranning tuzilishi shundan, ranglar «Hikoya»dagidek (`docs/qarorlar.md`, 54). «Oʻyin» ham shu tuzilishda (58).
 
 Birlashgan dizayn asosida 5 ta bosh ekran, 2026-12-23 (egasi soʻradi): https://claude.ai/artifact/XLduNyq5ZUGxLWf96rVLxq
 

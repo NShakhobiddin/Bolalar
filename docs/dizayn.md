@@ -2,9 +2,11 @@
 
 **«Hikoya» (egasi, 2026-12-24).** Manba: `dizayn/tokens.json`, CSS nusxasi: `dizayn/tokens.css`. Koʻrinishi: `dizayn/ekranlar/` (ilovaning oʻzidan olingan rasmlar). Qaysi prototipdan: `dizayn/prototiplar/README.md`. Avvalgi, qora konturli uslub: `dizayn/avvalgi/kontur-uslubi/`.
 
-Bir jumlada: iliq rasm, bitta jumla va oq yumaloq kartalar; «Oʻyin»da ustiga oq varaq chiqadi, unda bitta qora tugma.
+Bir jumlada: iliq rasm, bitta jumla va oq yumaloq kartalar, ekranda bitta qora tugma.
 
 **«Bugun»: «Birlashgan» (egasi, 2026-12-30, `docs/qarorlar.md`, 54).** Ranglar va shrift shu, tuzilishi boshqa: varaq tugmalari (tanlangani nastarin), katta nastarin karta (34px burchak) ichida jumla, rasm va biroz qiya ikki kichik karta, ostida bosqich va toʻrt pastel yoʻnalish kartasi. Qora tugma yoʻq: «Batafsil» matnli tugma.
+
+**«Oʻyin»: shu tuzilishda (2026-12-30, `docs/qarorlar.md`, 58).** Fon och kulrang, yirik sarlavha, qadamlar kichik rasmli kartalarda (tanlangani nastarin chegara va fon bilan), ostida bitta oq karta: kulrang tasmada vaqt va kerakli narsalar, nastarin katakda harakatli rasm, jumla, qora «Oʻynaymiz». Qadamma-qadam rejim: butun fon nastarin, tepada yoʻl chiziqlari va rasm, pastda oq varaq (34px burchak), dumaloq «Orqaga» va qora «Keyingi».
 
 ## Ranglar
 
@@ -72,7 +74,7 @@ Jumla uzun yoki ekran past boʻlsa, jumla kichrayadi va rasm qisqaradi; matn kes
 - `uyqu`: chaqaloq chalqancha, tekis joyda yotadi. Yostiq, oʻyinchoq va soch banti chizilmaydi.
 - «Bugun»ning qaysi jumlasida qaysi rasm chiqishi: `kontent/bosh-rasmlar.json`. Rasm jumlaga zid boʻlmasin.
 - Ortida ikki och doira (`--halqa`); oʻyin qadami rasmida doira yoʻq, uning oʻz foni bor. Yuzlar varaq ostiga kirmasin: past ekranda ham tekshiriladi.
-- «Bugun»da oʻyin rasmi yaqin koʻrinishda: xona foni yashiriladi (`class="fon"`), rasm odamlar egallagan joygacha qirqiladi (`data-yaqin`), ortida doiralar. Rasm oʻzgarsa: `python3 -m skriptlar.oyin_rasm`, keyin `node skriptlar/qirqim.mjs`.
+- «Bugun» va «Oʻyin»da oʻyin rasmi yaqin koʻrinishda: xona foni yashiriladi (`class="fon"`), rasm odamlar egallagan joygacha qirqiladi (`data-yaqin`), ortida doiralar. Rasm oʻzgarsa: `python3 -m skriptlar.oyin_rasm`, keyin `node skriptlar/qirqim.mjs`. Qoʻl, daraxt yoki bino rasm chetidan chiqadigan 13 rasm (`skriptlar/oyin_rasm/__main__.py`, `OCHIQ`) «Oʻyin»da tekis kesilmaydi, kartaning chetigacha davom etadi.
 - Polapon: sariq joʻja, vaqtinchalik oʻrinbosar, rasmiy maskot emas. Bosh qahramon ona va bola; polapon yosh kartasida, «Oʻsish» yoʻlida va natijada.
 
 ### Oʻyin qadamlari: odam qahramonlar (2026-12-12)

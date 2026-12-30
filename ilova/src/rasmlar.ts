@@ -52,6 +52,11 @@ export function qadamKaliti(oyin: string, n: number): string | undefined {
   return `../../dizayn/oyinlar/${nom}.svg` in oyinFayllari ? nom : undefined
 }
 
+/** Oʻyin qadamining rasmi; qadam rasmi yoʻq boʻlsa polapon va oʻyinning narsasi. */
+export function qadamRasmi(oyin: { id: string; rasm?: string }, n: number): string | undefined {
+  return qadamKaliti(oyin.id, n) ?? (oyin.rasm ? `narsa:${oyin.rasm}` : undefined)
+}
+
 /** odamli: rasmda ona yoki bola bor, ular profilda tanlangan koʻrinishda chiqadi (qahramon.ts). */
 export type KattaRasmTuri = { tur: 'bosh' | 'qadam'; nom: string; src: string; odamli: boolean } | { tur: 'sahna'; sahna: Sahna }
 

@@ -410,7 +410,7 @@ def q_yuzcha_3():
     s = Sahna(12)
     ona = Ona(s, 62, k=0.96, holat='tik').qara(5, -3)
     bola = _bola(s, 268, k=0.92).qara(-4, -5)
-    devor = f'<rect x="0" y="0" width="{ENI}" height="{YER - 40}" fill="{OQ}" opacity="0.35"/>'
+    devor = f'<rect class="fon" x="0" y="0" width="{ENI}" height="{YER - 40}" fill="{OQ}" opacity="0.35"/>'
     kartalar = ''
     for i in (1, 2, 3):
         x = QD_X[i]

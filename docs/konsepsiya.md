@@ -31,10 +31,10 @@ Rasm: `dizayn/ekranlar/1-bugun.png`, `1-bugun-past.png`. Dizayn: «Birlashgan» 
 
 ## Oʻyin
 
-Rasm: `dizayn/ekranlar/4-oyin.png`, `4-oyin-rejim.png`.
+Rasm: `dizayn/ekranlar/4-oyin.png`, `4-oyin-rejim.png`, `4-oyin-qadam.png`. Dizayn: «Birlashgan» (`docs/qarorlar.md`, 58).
 
-- Kuniga bitta oʻyin: katta rasm, oʻyin nomi, daqiqa, kerakli narsalar va qadamlar roʻyxati.
-- «Oʻynaymiz» (asosiy tugma): qadamma-qadam rejim. Avval kerakli narsalar va xavfsizlik, keyin har qadam alohida katta harf bilan, oxirida «osonroq / qiyinroq» (bazada boʻlsa).
+- Kuniga bitta oʻyin: nomi, nimaga foydasi va qadamlar kichik rasmli kartalarda. Ostida bitta karta: vaqt, kerakli narsalar, tanlangan qadamning harakatli rasmi va jumlasi.
+- «Oʻynaymiz» (asosiy tugma): qadamma-qadam rejim. Avval xavfsizlik va kerakli narsalar, keyin har qadam alohida katta harf bilan, oxirida «osonroq / qiyinroq» (bazada boʻlsa).
 - «Batafsil»: maqsad, materiallar, qadamlar, xavfsizlik, manbalar. «Boshqasi»: shu kunning keyingi oʻyini (masalan, kerakli narsa uyda boʻlmasa).
 - Oʻyinlar bazadagi mashgʻulotlardan (`kontent/oyinlar.json`), bolaning aniq oyiga qarab. Sohalar navbatma-navbat almashadi; roʻyxat tugagach takrorlanadi.
 - Hech narsa hisoblanmaydi: ball, seriya, «bajardim» yoʻq.

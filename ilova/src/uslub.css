@@ -466,49 +466,14 @@ strong {
   fill: var(--halqa);
 }
 
-/* ---------- Osmon va oq varaq («Oʻyin», kirish) ---------- */
-
-.bosh {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  background: linear-gradient(var(--osmon-past) 50%, var(--karta) 50%);
-  scrollbar-width: none;
-}
-
-.bosh::-webkit-scrollbar,
+/* Aylanadigan joylar: aylantirgich koʻrinmaydi. */
 .bugun::-webkit-scrollbar,
+.oyin::-webkit-scrollbar,
 .varaq-tugmalari::-webkit-scrollbar,
 .lenta::-webkit-scrollbar,
 .ustunlar::-webkit-scrollbar,
 .gildirak::-webkit-scrollbar {
   display: none;
-}
-
-/* Osmon balandligi: `.osmon-past`. */
-.osmon {
-  position: sticky;
-  top: 0;
-  height: var(--boyi);
-  overflow: hidden;
-  background: linear-gradient(var(--osmon-tepa), var(--osmon-past));
-}
-
-.osmon .doiralar {
-  left: 50%;
-  bottom: calc(var(--boyi) * -0.1);
-  height: calc(var(--boyi) * 0.84);
-  transform: translateX(-50%);
-}
-
-.osmon .katta-rasm {
-  position: absolute;
-  height: auto;
-}
-
-/* Odamli sahna oq varaq ustida oʻtiradi. */
-.osmon .katta-rasm > * {
-  object-position: bottom;
 }
 
 .lenta {
@@ -528,14 +493,6 @@ strong {
   overflow: hidden;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-}
-
-.osmon-tepa {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  padding: 14px 18px 0;
 }
 
 .kim {
@@ -613,15 +570,6 @@ strong {
   background: var(--karta);
 }
 
-.izoh-qator {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 10px;
-  min-height: 44px;
-  padding: 0 4px;
-}
-
 /* Baza hali mutaxassis tekshiruvidan oʻtmagan: buni yashirmaymiz (CLAUDE.md). */
 .qoralama,
 .qoralama-belgi {
@@ -642,10 +590,6 @@ strong {
   position: absolute;
   inset: -9px -6px;
   content: '';
-}
-
-.izoh-batafsil {
-  margin-left: auto;
 }
 
 /* ---------- Bugun («Birlashgan») ---------- */
@@ -1051,121 +995,6 @@ strong {
   }
 }
 
-/* ---------- Oʻyin ---------- */
-
-.osmon-past {
-  --boyi: clamp(230px, calc(48vh - var(--tepa) / 2), 392px);
-  --boyi: clamp(230px, calc(48dvh - var(--tepa) / 2), 392px);
-}
-
-.osmon-past .doiralar {
-  bottom: 12px;
-  height: calc(var(--boyi) * 0.86);
-}
-
-.osmon-past .katta-rasm {
-  inset: 72px 0 42px;
-}
-
-.osmon-past .katta-polapon {
-  inset: 80px 0 60px;
-}
-
-.oyin-tepa {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 62px;
-  padding: 14px 18px 0 22px;
-}
-
-.oyin-nomi {
-  padding: 0 4px;
-  font-size: 34px;
-  font-weight: 600;
-  line-height: 38px;
-  letter-spacing: -0.038em;
-  text-wrap: balance;
-}
-
-.oyin-nomi-uzun {
-  font-size: 27px;
-  line-height: 31px;
-}
-
-.oyin-vaqt {
-  margin: 6px 4px 0;
-  color: var(--kulrang);
-  font-size: 16px;
-  line-height: 1.35;
-}
-
-.oyin-qadamlar {
-  display: grid;
-  gap: 4px;
-  margin: 4px -4px 0;
-}
-
-.oyin-qadam {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  min-height: 62px;
-  padding: 11px 16px 11px 12px;
-  border: 0;
-  border-radius: 26px;
-  background: none;
-  font-size: 16px;
-  line-height: 21px;
-  letter-spacing: -0.01em;
-  text-align: left;
-}
-
-.oyin-qadam[aria-pressed='true'] {
-  background: var(--nastarin-och);
-}
-
-.qadam-raqam {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--sahifa);
-  font-weight: 600;
-}
-
-.oyin-qadam[aria-pressed='true'] .qadam-raqam {
-  background: var(--tugma);
-  color: var(--tugma-matn);
-}
-
-/* Qadamlar uzun boʻlsa ham «Oʻynaymiz» menyu ustida koʻrinib turadi. */
-.oyin-amal {
-  position: sticky;
-  bottom: calc(var(--menyu-joyi) - 10px);
-  margin-top: 16px;
-}
-
-.oyin-amal::before {
-  position: absolute;
-  inset: -22px -18px calc(var(--menyu-joyi) * -1);
-  background: linear-gradient(transparent, var(--karta) 40%);
-  content: '';
-  pointer-events: none;
-}
-
-.oyin-amal .asosiy-tugma {
-  position: relative;
-  width: 100%;
-  min-height: 58px;
-  border-radius: 29px;
-}
-
-/* ---------- Oʻyin rejimi ---------- */
-
 .ikki-qator {
   white-space: normal;
 }
@@ -1187,17 +1016,325 @@ strong {
   white-space: nowrap;
 }
 
-.rejim-chiziqlar {
+/* ---------- Oʻyin («Birlashgan») ---------- */
+
+.sahifa.oyin {
+  gap: 14px;
+  padding-inline: 18px;
+  scrollbar-width: none;
+}
+
+.oyin-bosh {
+  padding: 6px 4px 0;
+}
+
+.oyin-nomi {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 38px;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+.oyin-nomi-uzun {
+  font-size: 27px;
+  line-height: 31px;
+}
+
+.oyin-maqsad {
+  margin-top: 5px;
+  color: var(--kulrang);
+  font-size: 16px;
+  line-height: 21px;
+  text-wrap: pretty;
+}
+
+.qadam-kartalar {
   display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 9px;
+}
+
+.qadam-karta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 4px 9px;
+  border: 2px solid transparent;
+  border-radius: 24px;
+  background: var(--karta);
+  box-shadow: var(--soya);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 19px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.qadam-karta .katta-rasm {
+  height: 72px;
+}
+
+/* Tanlangani rang bilan birga chegara bilan ham ajraladi. */
+.qadam-karta[aria-pressed='true'] {
+  border-color: var(--nastarin-toq);
+  background: var(--nastarin-och);
+}
+
+/* Karta menyugacha qolgan joyni egallaydi, ortiqcha joy rasmga tegadi: hammasi bitta ekranda. */
+.sahifa > .oyin-karta {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding: 14px;
+}
+
+.oyin-malumot {
+  display: flex;
+  padding: 12px 0;
+  border-radius: 20px;
+  background: var(--sahifa);
+  text-align: center;
+}
+
+.oyin-malumot > div {
+  flex: none;
+  min-width: 100px;
+  padding: 0 12px;
+}
+
+.oyin-malumot > div + div {
+  flex: 1;
+  min-width: 0;
+  border-left: 1px solid var(--chip);
+}
+
+.oyin-malumot dt {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+/* Uzun roʻyxat toʻliq holda «Tayyorlaning» varagʻida va «Batafsil»da. */
+.oyin-malumot dd {
+  display: -webkit-box;
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--kulrang);
+  font-size: 15px;
+  line-height: 19px;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.oyin-rasm {
+  position: relative;
+  flex: 1 0 118px;
+  max-height: 240px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(var(--osmon-tepa), var(--osmon-past));
+}
+
+.oyin-rasm .doiralar,
+.rejim-rasm .doiralar {
+  bottom: -14%;
+  left: 50%;
+  height: 112%;
+  transform: translateX(-50%);
+}
+
+.oyin-rasm .katta-rasm {
+  position: absolute;
+  inset: 10px 8px 0;
+  width: auto;
+  height: auto;
+}
+
+.oyin-rasm .katta-rasm > *,
+.rejim-rasm .katta-rasm > *,
+.qadam-karta .katta-rasm > * {
+  object-position: bottom;
+}
+
+/* Qoʻl yoki daraxt rasm chetida tekis kesilmaydi: kartaning chetigacha davom etadi. */
+.oyin-rasm .ochiq,
+.rejim-rasm .ochiq {
+  width: calc(100% + 24px);
+  height: calc(100% + 14px);
+  margin: -14px -12px 0;
+  object-fit: fill;
+}
+
+.oyin-gaplar {
+  margin: 14px 0 0;
+  padding: 0 4px;
+}
+
+.oyin-gap {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+
+.oyin-gap-uzun {
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.016em;
+}
+
+/* Jumla uzun yoki ekran past boʻlsa ham «Oʻynaymiz» menyu ustida koʻrinib turadi. */
+.oyin-amal {
+  position: sticky;
+  bottom: 0;
+  margin-top: 14px;
+}
+
+.oyin-amal::before {
+  position: absolute;
+  inset: -16px -14px -8px;
+  background: linear-gradient(transparent, var(--karta) 16px);
+  content: '';
+  pointer-events: none;
+}
+
+.oyin-amal .asosiy-tugma {
+  position: relative;
+  width: 100%;
+  min-height: 58px;
+  border-radius: 29px;
+}
+
+.oyin-batafsil {
+  position: relative;
+  justify-content: center;
+  width: 100%;
+  margin: 4px 0 -8px;
+}
+
+/* Past ekran: qadamlar, rasm va jumla tugma ustida sigʻsin. */
+@media (max-height: 760px) {
+  .sahifa.oyin {
+    gap: 10px;
+    padding-top: 10px;
+  }
+
+  .oyin-bosh {
+    padding-top: 0;
+  }
+
+  .oyin-nomi {
+    font-size: 29px;
+    line-height: 33px;
+  }
+
+  .oyin-nomi-uzun {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .oyin-maqsad {
+    display: none;
+  }
+
+  .qadam-karta {
+    padding-block: 6px;
+  }
+
+  .qadam-karta .katta-rasm {
+    height: 58px;
+  }
+
+  .oyin-karta {
+    padding-top: 10px;
+  }
+
+  .oyin-malumot {
+    padding: 8px 0;
+  }
+
+  .oyin-rasm,
+  .oyin-gaplar,
+  .oyin-amal {
+    margin-top: 10px;
+  }
+
+  .oyin-gap {
+    font-size: 18px;
+    line-height: 23px;
+  }
+
+  .oyin-gap-uzun {
+    font-size: 16px;
+    line-height: 20px;
+  }
+}
+
+/* Juda past ekran: vaqt va narsalar sarlavhasiz ham tushunarli, joy jumlaga qoladi. */
+@media (max-height: 700px) {
+  .oyin-malumot dt {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .oyin-malumot dd {
+    margin: 0;
+  }
+
+  .qadam-karta .katta-rasm {
+    height: 52px;
+  }
+
+  .oyin-rasm {
+    flex-basis: 104px;
+  }
+}
+
+/* ---------- Oʻyin rejimi: tepada rasm, pastda oq varaq ---------- */
+
+.varaqa.rejim {
+  background: linear-gradient(var(--osmon-tepa), var(--osmon-past));
+}
+
+.rejim-tepa {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px 0 24px;
+}
+
+.rejim-tepa h2 {
+  display: -webkit-box;
+  flex: 1;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.rejim-chiziqlar {
+  display: flex;
   flex: none;
   gap: 6px;
-  padding: 14px 22px 4px;
+  padding: 14px 24px 0;
 }
 
 .chiziq {
+  flex: 1;
   height: 5px;
   border-radius: 3px;
-  background: var(--chip);
+  background: color-mix(in srgb, var(--siyoh) 16%, transparent);
 }
 
 .chiziq.toliq {
@@ -1206,55 +1343,110 @@ strong {
 
 .rejim-rasm {
   position: relative;
-  flex: 1 1 300px;
-  min-height: 180px;
-  max-height: 420px;
+  flex: 1 1 0;
+  min-height: 100px;
   overflow: hidden;
-  border-radius: 32px;
-  background: linear-gradient(var(--osmon-tepa), var(--osmon-past));
-}
-
-.rejim-rasm .doiralar {
-  bottom: -8%;
-  left: 50%;
-  height: 96%;
-  transform: translateX(-50%);
 }
 
 .rejim-rasm .katta-rasm {
   position: absolute;
-  inset: 14px 4px 10px;
+  inset: 14px 12px 0;
   width: auto;
   height: auto;
 }
 
-.varaqa-ich > .rejim-qadam {
-  min-height: 90px;
-  padding: 0 6px;
+.rejim-varaq {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 34px 34px 0 0;
+  background: var(--karta);
+}
+
+.rejim-ich {
+  display: grid;
+  gap: 14px;
+  min-height: 0;
+  padding: 24px 18px 16px;
+  overflow-y: auto;
+}
+
+.rejim-nom {
+  padding: 0 4px;
+  color: var(--kulrang);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+.rejim-qadam {
+  min-height: 62px;
+  margin-top: -8px;
+  padding: 0 4px;
   font-size: 25px;
-  color: var(--siyoh);
   font-weight: 600;
   line-height: 31px;
   letter-spacing: -0.028em;
   text-wrap: pretty;
 }
 
+.rejim-qadam-uzun {
+  font-size: 21px;
+  line-height: 27px;
+  letter-spacing: -0.022em;
+}
+
+/* Oq varaq ustida kartalar och kulrang. */
+.rejim-ich .karta {
+  padding: 14px 18px;
+  background: var(--sahifa);
+  box-shadow: none;
+}
+
 .rejim-vaqt {
-  color: var(--kulrang);
-  font-size: 17px;
+  margin-top: -10px;
+  padding: 0 4px;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 31px;
+  letter-spacing: -0.028em;
+}
+
+/* Oqarib tugashi: pastda yana matn bor. */
+.rejim-amallar::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 20px;
+  background: linear-gradient(transparent, var(--karta));
+  content: '';
+  pointer-events: none;
 }
 
 .rejim-amallar {
+  position: relative;
   display: flex;
   flex: none;
   gap: 10px;
-  padding: 10px 16px calc(16px + var(--past));
+  padding: 4px 18px calc(18px + var(--past));
 }
 
 .rejim-amallar > * {
-  flex: 1;
   min-height: 58px;
   border-radius: 29px;
+}
+
+.rejim-amallar .asosiy-tugma {
+  flex: 1;
+}
+
+.rejim-orqaga {
+  width: 58px;
+  background: var(--sahifa);
+  color: var(--siyoh);
 }
 
 /* ---------- Pastki menyu ---------- */
@@ -2260,10 +2452,6 @@ strong {
 
 .varaqa-ich > * {
   flex: none;
-}
-
-.rejim-ich > .rejim-rasm {
-  flex: 1 1 300px;
 }
 
 .varaqa-rasm {

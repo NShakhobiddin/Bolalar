@@ -9,6 +9,8 @@ interface Props {
   korinish: string
   /** Xona fonisiz, odamlarga yaqin koʻrinish: «Bugun» kartasi. */
   yaqin?: boolean
+  /** Harakatsiz kadr: kichik qadam kartalari. */
+  qotgan?: boolean
   /** Uzun roʻyxatda: rasm ekranga yaqinlashgandagina olinadi va chiziladi. */
   kech?: boolean
 }
@@ -20,11 +22,12 @@ interface Props {
  * uchun qahramonlar tanlangan, tungi, kam harakat yoki yaqin koʻrinishda rasm matn sifatida olinadi, koʻrinishi
  * almashtiriladi, kerak boʻlsa harakati olib tashlanadi. Rasm faqat oʻz faylimiz: tashqi manba yoʻq.
  */
-export function HarakatliRasm({ src, korinish, yaqin, kech = false }: Props) {
-  const [tinch, setTinch] = useState(() => window.matchMedia(TINCH).matches)
+export function HarakatliRasm({ src, korinish, yaqin, qotgan, kech = false }: Props) {
+  const [kamHarakat, setTinch] = useState(() => window.matchMedia(TINCH).matches)
   const [olingan, setOlingan] = useState<{ src: string; matn: string | null }>()
   const [uzoq, setUzoq] = useState(kech)
   const joy = useRef<HTMLDivElement>(null)
+  const tinch = qotgan || kamHarakat
   const ozgaradi = tinch || yaqin || korinish !== ''
 
   useEffect(() => {
@@ -66,7 +69,8 @@ export function HarakatliRasm({ src, korinish, yaqin, kech = false }: Props) {
   if (uzoq || (ozgaradi && olingan?.src !== src)) return <div ref={joy} className="rasm harakatli-rasm" aria-hidden="true" />
   return (
     <img
-      className="rasm harakatli-rasm"
+      // Chetidan chiqadigan rasm kartaning chetigacha chiziladi (uslub.css, .ochiq).
+      className={yaqin && matn?.includes('data-ochiq') ? 'rasm harakatli-rasm ochiq' : 'rasm harakatli-rasm'}
       src={mosi}
       alt=""
       aria-hidden="true"

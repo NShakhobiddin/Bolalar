@@ -700,9 +700,9 @@ def t_patnis_2():
         (x, y), g = piy_holat(t)
         dx, dy = _burama((15 * PK, -16 * PK), g)
         return (x + dx, y + dy, 150)
-    yol_b = {0: (360, 40, 150), 30: (360, 40, 150), 36: kaft_p(36)}
+    yol_b = {0: (425, 60, 150), 30: (425, 60, 150), 36: kaft_p(36)}
     yol_b.update({t: kaft_p(t) for t in vaqt if 36 <= t <= 66})
-    yol_b.update({72: (360, 40, 150), 100: (360, 40, 150)})
+    yol_b.update({72: (425, 60, 150), 100: (425, 60, 150)})
     qol_b = _kaft_k(s, kaft_p(54), dict(sorted(yol_b.items())), '')
     lab = _burama((-12 * PK, -20 * PK), -78)
     lx, ly = P1[0] + lab[0], P1[1] + lab[1]
@@ -737,7 +737,10 @@ def t_patnis_2():
                 f'{s.harakat(O(0), {0: f"transform:translateY(0);{O(0)}", t - 0.5: f"transform:translateY(0);{O(0)}", t: f"transform:translateY(0);{O(1)}", t + 6: f"transform:translateY({PY_YUZ - y0:.0f}px);{O(1)}", t + 7: f"transform:translateY({PY_YUZ - y0:.0f}px);{O(0)}", 100: f"transform:translateY({PY_YUZ - y0:.0f}px);{O(0)}"}, ease="ease-in")}/>')
         tom += _halqa_suv(s, G1[0] + dx, PY_YUZ + 2, t + 6, t + 16, k=0.4)
     patnis = _patnis(px, py, eni=150, k=PY_K)
-    return s.svg(patnis + sachra + oqim + tom + piyola_q + gubka_q + qol_a + qol_b + qol_c)
+    # Qoʻl tepadan tushadi: rasm chetida tekis kesilmaydi, asta soʻnadi
+    niqob = ('<linearGradient id="tpg" x2="0" y2="1"><stop offset=".08" stop-color="#000"/><stop offset=".25" stop-color="#fff"/></linearGradient>'
+             '<mask id="tp" maskUnits="userSpaceOnUse" x="-60" y="-60" width="450" height="400"><rect x="-60" y="-60" width="450" height="400" fill="url(#tpg)"/></mask>')
+    return s.svg(niqob + patnis + sachra + oqim + tom + piyola_q + gubka_q + f'<g mask="url(#tp)">{qol_a + qol_b + qol_c}</g>')
 
 
 def _tomchi_b():

@@ -590,7 +590,7 @@ def j_ism_3():
     bola, fon = _ism_bola(s, x=168)
     pol = YER - 76
     joylar = [(50, YER, 0.88, (0, 30)), (288, YER, 0.88, (34, 64)), (252, pol + 6, 0.56, (68, 98))]
-    nat = f'<rect x="0" y="{pol}" width="{ENI}" height="{BOYI - pol}" fill="{SIYOH}" opacity="0.05"/>'
+    nat = f'<rect class="fon" x="0" y="{pol}" width="{ENI}" height="{BOYI - pol}" fill="{SIYOH}" opacity="0.05"/>'
     for x, y, k, (a, b) in joylar:
         ona = Ona(s, x, y, k=k, holat='tik').qara(3 if x < 168 else -3, 2).gapir(a + 6, a + 18, qadam=6)
         ona.qol('ong' if x < 168 else 'ch', (31 if x < 168 else -31, -118), tomon='tashqi')

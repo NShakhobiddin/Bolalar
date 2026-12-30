@@ -42,7 +42,7 @@ Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 ## Dizayn
 
 - Tokenlar: `dizayn/tokens.json`, `dizayn/tokens.css`. Qoidalar: `docs/dizayn.md`.
-- «Hikoya» (egasi, 2026-12-24): och kulrang fon, bitta nastarin rang, oq yumaloq kartalar, kontur yoʻq, ekranda bitta qora asosiy tugma, shrift Inter Tight, bosh qahramon ona va bola. «Bugun» tuzilishi «Birlashgan» (egasi, 2026-12-30): varaq tugmalari, katta karta, qora tugmasiz.
+- «Hikoya» (egasi, 2026-12-24): och kulrang fon, bitta nastarin rang, oq yumaloq kartalar, kontur yoʻq, ekranda bitta qora asosiy tugma, shrift Inter Tight, bosh qahramon ona va bola. «Bugun» tuzilishi «Birlashgan» (egasi, 2026-12-30): varaq tugmalari, katta karta, qora tugmasiz. «Oʻyin» ham shu tuzilishda: qadam kartalari va bitta katta karta (`docs/qarorlar.md`, 58).
 - Bosish maydoni kamida 44px, matn kontrasti kamida 4,5:1.
 - `dizayn/namuna-html/` faqat koʻrinish namunasi (qattiq 390x844 oʻlcham, inline uslub). Undan nusxa koʻchirma, komponentlarni qaytadan yoz.
 
