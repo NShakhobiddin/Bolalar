@@ -10,7 +10,7 @@ Bitta ekran, bitta fikr. Menyuda toʻrt band (4-band «Oʻyin» egasi qarori bil
 
 1. **Bugun**: kuniga bitta karta, uch varaq (nima boʻlyapti, sinab koʻring, xavotir olmang). Har varaqda rasm va bitta jumla, rasm ustida ikki kichik karta: bugungi oʻyin va yosh hisobi. Pastda bosqich va toʻrt yoʻnalish.
 2. **Oʻyin**: kuniga bitta oʻyin (bazadagi mashgʻulotlardan, `kontent/oyinlar.json`), «Oʻynaymiz» bilan qadamma-qadam rejim. Ball, seriya, «bajardim» yoʻq.
-3. **Savol**: ona tashvishini tanlaydi, javob bitta jumla va svetofor rangi bilan chiqadi.
+3. **Savol**: ona tashvishini yuziga qarab tanlaydi (egasi, 2026-12-30), javob bitta jumla va svetofor rangi bilan chiqadi.
 4. **Oʻsish**: polapon bola bilan birga oʻsadi; bosqichda «Ha / Hali yoʻq» savollari.
 
 Qoidalar:
@@ -36,7 +36,7 @@ Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 - Interfeysda emoji yoʻq. Belgilar SVG.
 - Nom: **Polaponim** (egasi tanlagan, 2026-12-10; avvalgi ish nomi «Polapon Olami»). Bot: @polaponim_bot (https://t.me/polaponim_bot, egasi yaratdi 2026-12-10). Tovar belgisi hali tekshirilmagan.
 - Logo: `dizayn/logo/polaponim-*.svg` (belgi «Yuz» va yozuv; `python3 skriptlar/logo.py` yasaydi). Logoni qoʻlda qayta chizma va shrift bilan terma: tayyor fayllarni ishlat.
-- Polapon rasmlari (`dizayn/rasmlar/polapon*.svg`) rasmiy maskot emas, vaqtinchalik oʻrinbosar. Bosh rasmlar generatordan: `python3 -m skriptlar.bosh_rasm`.
+- Polapon rasmlari (`dizayn/rasmlar/polapon*.svg`) rasmiy maskot emas, vaqtinchalik oʻrinbosar. Bosh rasmlar va «Savol» yuzlari (`dizayn/yuzlar/`) generatordan: `python3 -m skriptlar.bosh_rasm`.
 - Oʻyin qadamlarining harakatli rasmlari (`dizayn/oyinlar/`) generatordan: `python3 -m skriptlar.oyin_rasm` (keyin `node skriptlar/qirqim.mjs`). Qoʻlda tahrirlama. Ona, bola, ota, buvi va opa koʻrinishi profilda tanlanadi (egasi, 2026-12-28; hammasi boshidan ochiq). Qoidalar: `docs/dizayn.md`, «Oʻyin qadamlari».
 
 ## Dizayn
@@ -50,7 +50,7 @@ Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 
 - `bilim-bazasi/`: 80 karta (16 yosh x 5 soha, 0–8 yosh), kutubxonalar, sxema, dalillar sharhi. Ilova 0–6 yoshni qamraydi, 72–96 oylik 15 karta oʻchirilmaydi: keyin ochilishi mumkin. Oʻqish uchun; oʻzgartirish kerak boʻlsa avval soʻra.
 - `kontent/`: ilova uchun qisqa matnlar formati va uchta namuna. Qolganini yaratish kerak: `kontent/README.md`.
-- `dizayn/`: tokenlar, SVG rasmlar (`rasmlar/`, `oyinlar/`, `belgilar/`), ekran rasmlari, prototiplar, avvalgi va rad etilgan variantlar (`avvalgi/`), eski namuna HTML.
+- `dizayn/`: tokenlar, SVG rasmlar (`rasmlar/`, `yuzlar/`, `oyinlar/`, `belgilar/`), ekran rasmlari, prototiplar, avvalgi va rad etilgan variantlar (`avvalgi/`), eski namuna HTML.
 - `docs/`: konsepsiya, dizayn qoidalari, qarorlar tarixi, ochiq savollar.
 
 ## Texnik yoʻnalish
@@ -59,7 +59,7 @@ Toʻliq tavsif: `docs/konsepsiya.md`. Koʻrinishi: `dizayn/ekranlar/`.
 - Oʻz serverimiz yoʻq. Platforma: Telegram Serverless (tasdiqlangan 2026-12-10). Bot kodi va endpointlar Telegramda, kod GitHub da. Sayt GitHub Pages da: https://nshakhobiddin.github.io/Bolalar/ (egasi, 2026-12-10); Telegram ichidagi Mini App tgcloud manzilidan ochiladi, chunki endpointlar faqat shu hostda: https://app9185021642.tgcloud.ai/ (birinchi joylash 2026-12-10, GitHub Actions orqali). Server kodi `ilova/tgcloud/` da, oddiy JavaScript; qoidalari: `ilova/AGENTS.md` va `ilova/docs/tgcloud-sdk.md`.
 - Bola maʼlumoti Telegram CloudStorage da turadi, bizning bazaga bormaydi. Bazada faqat eslatma uchun: tg_id, til, eslatma holati.
 - CLI tokeni (`TGCLOUD_TOKEN`, `.tgcloud/`) hech qachon repozitoriyga yoki chatga yozilmaydi.
-- Ilova `kontent/`, `dizayn/rasmlar/`, `dizayn/oyinlar/`, `dizayn/belgilar/` va `dizayn/tokens.css` ni nusxalamasdan toʻgʻridan-toʻgʻri oʻqiydi. Rang yoki matnni kodga qattiq yozma.
+- Ilova `kontent/`, `dizayn/rasmlar/`, `dizayn/yuzlar/`, `dizayn/oyinlar/`, `dizayn/belgilar/` va `dizayn/tokens.css` ni nusxalamasdan toʻgʻridan-toʻgʻri oʻqiydi. Rang yoki matnni kodga qattiq yozma.
 - Telegram Mini Apps SDK va saqlash usulini joriy rasmiy hujjatdan tekshir, xotiradan yozma.
 - Kunlik eslatma boti 1-versiyaga kiradi (Telegram Serverless: handler, vazifa va cron jadvali).
 - Tungi rejim 1-versiyada bor, Telegram mavzusiga ergashadi (tokenlar: `dizayn/tokens.css`).

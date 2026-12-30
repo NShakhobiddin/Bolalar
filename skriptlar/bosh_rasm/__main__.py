@@ -1,8 +1,8 @@
-"""Bosh ekran va polapon rasmlarini yasaydi: dizayn/rasmlar/*.svg.
+"""Bosh ekran, polapon va «Savol» yuzlari rasmlarini yasaydi: dizayn/rasmlar/*.svg, dizayn/yuzlar/*.svg.
 
     python3 -m skriptlar.bosh_rasm
 
-Odamli rasmlarda (quchoq, bola, bagrida, uyqu) oʻyin rasmlaridagidek `/*k*/…/**/` koʻrinish boʻlagi bor:
+Odamli rasmlarda (quchoq, bola, bagrida, uyqu, yuzlar) oʻyin rasmlaridagidek `/*k*/…/**/` koʻrinish boʻlagi bor:
 ilova uni profilda tanlangan soch, koʻylak, bola jinsi va kiyimiga almashtiradi.
 """
 import re
@@ -12,10 +12,13 @@ from ..oyin_rasm.korinish import uslub
 from .bagrida import bagrida
 from .polapon import polapon, tik, tuxumda
 from .quchoq import portret, quchoq
+from .savol_yuz import RASM as YUZLAR, yuz_svg
 from .uyqu import chalqancha
 
 PAPKA = Path(__file__).resolve().parents[2] / 'dizayn' / 'rasmlar'
-PAPKA.mkdir(exist_ok=True)
+YUZ_PAPKA = PAPKA.parent / 'yuzlar'
+for papka in (PAPKA, YUZ_PAPKA):
+    papka.mkdir(exist_ok=True)
 
 
 def yoz(nom, eni, boyi, ich, x=0, y=0):
@@ -35,4 +38,8 @@ yoz('polapon-tuxum', 220, 214, tuxumda('u'))
 for holat in ('quchoq', 'burun', 'yurish'):
     yoz(f'polapon-{holat}', 220, 214, polapon(holat[0], holat))
 (PAPKA / 'uyqu.svg').write_text(chalqancha(), encoding='utf-8')
-print(f'{len(list(PAPKA.glob("*.svg")))} ta rasm: dizayn/rasmlar/')
+for eski in YUZ_PAPKA.glob('*.svg'):
+    eski.unlink()
+for tashvish in YUZLAR:
+    (YUZ_PAPKA / f'{tashvish}.svg').write_text(yuz_svg(tashvish), encoding='utf-8')
+print(f'{len(list(PAPKA.glob("*.svg")))} ta rasm: dizayn/rasmlar/, {len(YUZLAR)} ta yuz: dizayn/yuzlar/')

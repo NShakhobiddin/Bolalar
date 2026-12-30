@@ -1409,6 +1409,43 @@ strong {
   border-radius: 50%;
 }
 
+/* Bosh roʻyxat: chapda tashvishning yuzi. Olti qator 390x844 ekranga sigʻadi. */
+.yuzli {
+  gap: 8px;
+}
+
+.yuzli .tashvish {
+  min-height: 80px;
+  padding: 0 16px 0 0;
+  overflow: hidden;
+}
+
+.yuzli .tashvish-belgi {
+  position: relative;
+  align-self: stretch;
+  width: 96px;
+  height: auto;
+  border-radius: 0;
+  background: var(--nastarin-och);
+}
+
+.yuzli .tashvish-matn {
+  padding: 8px 0;
+}
+
+.yuzli .harakatli-rasm {
+  position: absolute;
+  inset: 0;
+}
+
+.yuzli .harakatli-rasm,
+.javob-yuz .harakatli-rasm {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
 .tashvish-matn {
   display: flex;
   flex-direction: column;
@@ -2295,6 +2332,28 @@ strong {
   color: var(--siyoh);
   font-size: 26px;
   line-height: 30px;
+}
+
+/* «Savol» javobi: yuz holat kartasining ustida oʻtiradi, orada tirqish yoʻq. */
+.varaqa-ich > .javob-yuz {
+  height: 168px;
+  margin: -14px 0 -18px;
+}
+
+.varaqa-ich > .holat-qatori {
+  flex-direction: row;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 28px;
+  background: var(--karta);
+  box-shadow: var(--soya);
+  font-size: 22px;
+  line-height: 26px;
+  text-align: left;
+}
+
+.holat-qatori .shakl {
+  flex: none;
 }
 
 .qadamlar {

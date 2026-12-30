@@ -9,7 +9,7 @@ Ilova maʼlumotni nusxalamaydi, repozitoriydan toʻgʻridan-toʻgʻri oʻqiydi:
 | Nima | Qayerdan |
 |---|---|
 | Matnlar | `../kontent/<til>/*.json`, yigʻishda `../bilim-bazasi/` bilan birlashtiriladi |
-| Rasmlar (SVG) | `../dizayn/rasmlar/`, `../dizayn/oyinlar/`, `../dizayn/belgilar/` |
+| Rasmlar (SVG) | `../dizayn/rasmlar/`, `../dizayn/yuzlar/`, `../dizayn/oyinlar/`, `../dizayn/belgilar/` |
 | Ranglar, soya, shrift nomi | `../dizayn/tokens.css` (tungi rejim ham shu yerda) |
 | Inter Tight shrifti | `@fontsource/inter-tight` (ilova ichida, Google Fonts siz) |
 | Logo | `../dizayn/logo/polaponim-*.svg` (`src/qismlar/Logo.tsx`) |

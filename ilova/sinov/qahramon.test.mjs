@@ -116,3 +116,17 @@ test('Bosh rasmlar: ona va bola tanlangan koʻrinishda, polapon rasmi oʻzgarmay
   assert.ok(!boshRasm('uyqu').includes('class="j-qiz"'))
   assert.equal(q.rasmniMosla(boshRasm('polapon'), css, true), boshRasm('polapon'))
 })
+
+test('«Savol» yuzlari: tanlangan koʻrinish, tinch rejimda harakatsiz; sargʻaygan teri rangi saqlanadi', () => {
+  const yuz = (nom) => readFileSync(new URL(`../../dizayn/yuzlar/${nom}.svg`, import.meta.url), 'utf8')
+  const css = q.korinishCss({ soch: 'romol', kiyim: 'osmon' }, 'qiz', true)
+  for (const nom of ['p_ona', 'p_sariq', 'p_tantrum']) {
+    const s = q.rasmniMosla(yuz(nom), css, true)
+    assert.ok(s.includes(css), nom)
+    assert.doesNotMatch(s, /@keyframes/, nom)
+    assert.match(q.rasmniMosla(yuz(nom), css, false), /@keyframes/, nom)
+  }
+  const teri = (svg) => [...svg.matchAll(/--t:(#\w+)/g)].at(-1)[1]
+  assert.equal(teri(q.rasmniMosla(yuz('p_sariq'), css, false)), teri(yuz('p_sariq')))
+  assert.notEqual(teri(yuz('p_sariq')), teri(yuz('p_tantrum')))
+})

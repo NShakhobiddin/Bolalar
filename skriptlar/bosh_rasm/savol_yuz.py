@@ -1,21 +1,17 @@
-"""«Hozir qanday?» (10-toʻplam): «Savol» bosh roʻyxatiga chiqadigan 25 tashvish uchun yuzlar.
+"""«Savol» bosh roʻyxatiga chiqadigan 26 tashvish uchun yuzlar: dizayn/yuzlar/<tashvish>.svg.
 
-    python3 dizayn/prototiplar/manba/savol_yuz.py <papka>
-
-Bosh, soch va libos ilovadagi bola portretidan (skriptlar/bosh_rasm/quchoq.py), shuning uchun profilda tanlangan
-koʻrinish (jins, kiyim, ona sochi va koʻylagi) shu rasmlarda ham ishlaydi. Har rasm: bitta ifoda va bitta belgi.
+Bosh, soch va libos bola portretidan (quchoq.py), shuning uchun profilda tanlangan koʻrinish (jins, kiyim, ona
+sochi va koʻylagi) shu rasmlarda ham ishlaydi. Har rasm: bitta ifoda va bitta belgi. Rasm javobning maʼnosini
+qaytaradi, yangi maslahat qoʻshmaydi: 6 oygacha bolada tish yoʻq, termometr raqamli (javob matnidagidek).
 """
 import re
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from skriptlar.bosh_rasm.quchoq import BANT, BANT2, _ona_boshi, _romol_etak, _soch_orqa, ikat, panja, yoy  # noqa: E402
-from skriptlar.oyin_rasm.korinish import uslub  # noqa: E402
+from ..oyin_rasm.korinish import uslub
+from .quchoq import BANT, BANT2, _ona_boshi, _romol_etak, _soch_orqa, ikat, panja, yoy
 
 QORA, QOSH, BURUN, LAB, OGIZ, TIL = '#43241D', '#94604A', '#D98F70', '#C4574F', '#8E3A3A', '#E98B86'
 OQ, NASTARIN, NASTARIN2, YASHIL, YASHIL2, KOK, SARIQ, TOQ = '#FFFFFF', '#C9B4F2', '#A98BE3', '#B7E0C8', '#8FC7A6', '#BFDDF5', '#F6C667', '#2F2A3D'
-KULRANG = '#D9D5E3'
+KULRANG, TUMAN = '#D9D5E3', '#7A6F96'
 
 
 def ch(d, w=3, rang=QORA, op=''):
@@ -86,9 +82,14 @@ def bosh(yuz_, yosh='bola', burish=4):
 TANA = '<path d="M84 380C84 320 112 292 150 292C190 292 218 320 218 380Z" class="blt"/><path d="M126 296Q151 315 176 296" style="stroke:var(--bh)" fill="none" stroke-linecap="round" stroke-width="7"/>'
 
 
-def qol(d, x, y, a, k=.92, w=30, bosh_=0):
-    """Yeng (d — yelkadan bilakkacha) va panja."""
-    return yoy(d, w + 4, 'var(--bl2)') + yoy(d, w, 'var(--bl)') + panja(x, y, a, k, bosh_)
+def yeng(d, w=30):
+    """Yeng: d — yelkadan bilakkacha."""
+    return yoy(d, w + 4, 'var(--bl2)') + yoy(d, w, 'var(--bl)')
+
+
+def qol(d, x, y, a, k=.92, w=30):
+    """Yeng va panja."""
+    return yeng(d, w) + panja(x, y, a, k)
 
 
 def musht(x, y, z=1, k=1):
@@ -140,7 +141,7 @@ koptok_qollari = qol('M100 330Q94 348 112 352', 118, 338, -28, .8, 26) + qol('M2
 z_harfi = lambda x, y, k: gur(ch('M-9 -10H9L-9 10H9', 5.4, NASTARIN2), x, y, -8, k)
 tolqin = lambda x, y, z=1, a=0: f'<g transform="translate({x} {y}) rotate({a}) scale({z} 1)">' + ch('M0 -9Q7 0 0 9M11 -16Q22 0 11 16', 4.4, NASTARIN2) + '</g>'
 
-# ---------- 25 rasm: tashvish kaliti -> (chizma, qoʻshimcha CSS) ----------
+# ---------- 26 rasm: tashvish kaliti -> (chizma, qoʻshimcha CSS) ----------
 uch_nuqta = ''.join(f'<circle cx="{x}" r="4.200" fill="{NASTARIN2}"/>' for x in (-14, 0, 14))
 chiziqlar = lambda c: ch('M-15 -6H15M-15 6H5', 4.6, c)
 
@@ -172,6 +173,11 @@ def tarozi():
             + ch('M150 348L160 335', 3.4, '#D2453A') + ch('M131 346l3 .8M135 338l2.500 2M142 332l1.500 2.800M150 329.500v3M169 346l-3 .8', 1.8, NASTARIN2))
 
 
+def korpa(y=336):
+    return (sh(f'M-20 {y}Q80 {y - 40} 151 {y - 24}Q222 {y - 40} 320 {y}V{y + 84}H-20Z', KOK) + ch(f'M-20 {y}Q80 {y - 37} 151 {y - 21}Q222 {y - 37} 320 {y}', 6, OQ)
+            + ''.join(f'<circle cx="{x}" cy="{y + d}" r="4" fill="#FFF"/>' for x, d in ((92, 4), (124, -4), (178, -4), (212, 4), (150, 10))))
+
+
 def etak():
     """Ona koʻylagining cheti: bola shunga yopishgan."""
     return f'<defs>{ikat()}</defs>' + '<path d="M206 120C214 190 200 260 214 360H280V120Z" fill="url(#ok)"/>' + '<path d="M222 130C228 200 218 270 230 356M246 130C250 210 242 280 250 356" class="ol2" stroke-width="4" opacity=".55"/>'
@@ -179,13 +185,12 @@ def etak():
 
 RASM = {
     'p_kolika': TANA + bosh(yonoq() + qis() + qosh(232, 226, 236, 3.2) + BUR + baqir(False) + tomchi(107, 262) + tomchi(196, 262), 'chaqaloq', 7)
-        + qol('M92 352Q84 340 86 332', 0, 0, 0, .001) + musht(84, 318, 1, .95) + qol('M210 352Q218 340 216 332', 0, 0, 0, .001) + musht(218, 318, -1, .95),
+        + yeng('M92 352Q84 340 86 332') + musht(84, 318, 1, .95) + yeng('M210 352Q218 340 216 332') + musht(218, 318, -1, .95),
     'p_isitma3': kichik(TANA + bosh(yonoq(1.5, 3) + kozlar(0, 3, 1, .62) + qosh(234, 227, 227) + BUR + ch('M139 278Q145 273 151 278Q157 283 163 278', 3, LAB), 'chaqaloq', -4), .92, 120) + termometr(222, 290, 20, 1.05),
     'p_sariq': TANA + bosh(kozlar(0, 1) + qosh(231, 226, 229) + BUR + TABASSUM, 'chaqaloq'),
     'p_ona': ona(),
     'p_vazn': kichik(TANA + bosh(kozlar(1, -2) + qosh(229, 223, 227) + BUR + f'<ellipse cx="151" cy="277" rx="5.500" ry="6" fill="{OGIZ}"/>', 'chaqaloq'), .8, 150, 306) + tarozi(),
-    'p_hushyor': kichik(TANA + bosh(uxla() + qosh(231, 226, 230) + BUR + ch('M144 276Q151 282 158 276', 3, LAB), 'chaqaloq', -9) + sh('M-20 336Q80 296 151 312Q222 296 320 336V420H-20Z', KOK) + ch('M-20 336Q80 299 151 315Q222 299 320 336', 6, OQ)
-        + ''.join(f'<circle cx="{x}" cy="{y}" r="4" fill="#FFF"/>' for x, y in ((92, 340), (124, 332), (178, 332), (212, 340), (150, 346))), .9, 130) + z_harfi(216, 196, .8) + z_harfi(238, 168, 1.15),
+    'p_hushyor': kichik(TANA + bosh(uxla() + qosh(231, 226, 230) + BUR + ch('M144 276Q151 282 158 276', 3, LAB), 'chaqaloq', -9) + korpa(), .9, 130) + z_harfi(216, 196, .8) + z_harfi(238, 168, 1.15),
     'p_ekran': TANA + bosh('<defs><linearGradient id="nur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC6FF" stop-opacity="0"/><stop offset="1" stop-color="#8FC6FF" stop-opacity=".75"/></linearGradient></defs><path d="M93 246H209C206 280 184 300 151 300C118 300 96 280 93 246Z" fill="url(#nur)"/>' + kozlar(0, 4, 1.08) + qosh(226, 220, 225) + BUR + f'<ellipse cx="151" cy="277" rx="4.500" ry="4" fill="{OGIZ}"/>', 'bola', 0)
         + gur(telefon(0, 0, 90, .95), 150, 334) + panja(108, 338, 0, .74) + panja(192, 338, 180, .74),
     'p_ikkitil': kichik(TANA + bosh(kozlar(0, -1) + qosh(227, 220, 226) + BUR + sh('M134 271Q151 276 168 271Q165 291 151 291Q137 291 134 271Z', OGIZ) + sh('M141 286Q151 278 161 286Q157 291 151 291Q145 291 141 286Z', TIL)), .84)
@@ -199,8 +204,8 @@ RASM = {
     'p_emakla': f'<ellipse cx="150" cy="338" rx="118" ry="26" fill="{YASHIL}"/>' + yoy('M228 300Q242 290 240 268', 27, 'var(--bl2)') + yoy('M228 300Q242 290 240 268', 23.5, 'var(--bl)') + gur('<path d="M-11 6C-13 -4 -12 -16 -4 -19C6 -21 13 -14 12 -2L11 6Z" class="tt"/><path d="M-11 6C-13 -4 -12 -16 -4 -19C6 -21 13 -14 12 -2L11 6" class="tc" stroke-width="2.200"/>', 240, 254, 6)
         + '<path d="M150 330C150 286 190 268 222 276C250 284 256 312 244 330Z" class="blt"/><path d="M196 276Q214 272 226 277C250 285 256 312 244 330" class="bl2" stroke-width="2.6"/>'
         + kichik(bosh(kozlar(0, 1) + qosh(228, 222, 227) + BUR + TABASSUM, 'bola', -3), .9, 118, 322) + qol('M118 302Q96 314 84 324', 74, 330, 158, .82, 28) + qol('M170 304Q180 318 188 326', 200, 331, 14, .82, 28),
-    'p_ajralish': kichik(TANA, 1) + etak() + bosh(kozlar(3, -4) + qosh(233, 226, 222) + BUR + GAMGIN + tomchi(110, 262), 'bola', 9) + qol('M150 344Q178 340 198 328', 212, 322, -22, .9, 28) + qol('M112 352Q160 362 196 352', 212, 348, -10, .9, 26),
-    'p_tantrum': TANA + bosh(yonoq(1.5, 2) + qis() + qosh(222, 226, 238, 4) + BUR + baqir()) + qol('M92 354Q78 342 76 330', 0, 0, 0, .001) + musht(74, 312, 1, 1.05) + qol('M210 354Q224 342 226 330', 0, 0, 0, .001) + musht(228, 312, -1, 1.05)
+    'p_ajralish': TANA + etak() + bosh(kozlar(3, -4) + qosh(233, 226, 222) + BUR + GAMGIN + tomchi(110, 262), 'bola', 9) + qol('M150 344Q178 340 198 328', 212, 322, -22, .9, 28) + qol('M112 352Q160 362 196 352', 212, 348, -10, .9, 26),
+    'p_tantrum': TANA + bosh(yonoq(1.5, 2) + qis() + qosh(222, 226, 238, 4) + BUR + baqir()) + yeng('M92 354Q78 342 76 330') + musht(74, 312, 1, 1.05) + yeng('M210 354Q224 342 226 330') + musht(228, 312, -1, 1.05)
         + ch('M72 184Q62 178 66 168Q58 162 62 152M230 184Q240 178 236 168Q244 162 240 152', 4.4, '#E5806E'),
     'p_yurish': kichik(TANA + bosh(kozlar(4, 4) + qosh(227, 221, 226) + BUR + TABASSUM, 'bola', 4), .92, 100) + gur(popuk(0, 0, 1), 196, 306, -6) + gur(popuk(0, 0, 1), 218, 326, 0, 1.06),
     'p_soz12': kichik(TANA + bosh(kozlar(2, -2) + qosh(226, 219, 225) + BUR + f'<ellipse cx="151" cy="277" rx="6" ry="6.500" fill="{OGIZ}"/>'), .88, 110) + pufak(224, 184, 62, 46, 1, OQ, '', True),
@@ -212,24 +217,21 @@ RASM = {
     'p_dostsizlik': TANA + bosh(kozlar(-4, 3) + qosh(234, 227, 224) + BUR + GAMGIN, 'katta', -6) + top(152, 336) + koptok_qollari,
     'p_disleksiya': kichik(TANA + bosh(kozlar(0, 4) + qosh(233, 226, 224) + BUR + ch('M139 278Q145 273 151 278Q157 283 163 278', 3, LAB), 'katta', 0), .92, 130) + kitob(322) + panja(88, 340, 0, .74) + panja(214, 340, 180, .74)
         + gur(ch('M-10 12L0 -12L10 12M-6 4H6', 5, NASTARIN2), 214, 178, 18) + gur(f'<ellipse rx="8.500" ry="10.500" fill="none" stroke="{YASHIL2}" stroke-width="5"/>', 240, 208, -12),
+    'p_tungi': kichik(TANA + bosh(uxla() + qosh(235, 227, 222, 3.4) + BUR + sh('M141 281Q141 271 151 271Q161 271 161 281Q151 285 141 281Z', OGIZ), 'katta', -6) + korpa(), .9, 120)
+        + sh('M206 196C194 196 190 184 199 178C196 166 210 158 218 165C224 154 242 157 243 169C254 170 256 187 245 190C243 198 232 200 226 195C221 200 211 200 206 196Z', TUMAN)
+        + ch('M208 183L215 174L221 185L229 173L234 184L241 176', 3.4, '#F1EAFF') + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{TUMAN}"/>' for x, y, r in ((203, 207, 4.6), (196, 217, 3))),
 }
 # Sargʻaygan teri: faqat shu rasmda teri ranglari almashadi
 CSS = {'p_sariq': 'svg{--t:#F1D38A;--t3:#F9E5B4;--t2:#D8AF60;--y:#E8925F}'}
-HARAKAT = ('.q{animation:q 5s infinite}@keyframes q{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}.tom{animation:m 2.6s infinite ease-in}'
-           '@keyframes m{0%{transform:translateY(-3px);opacity:0}20%,80%{opacity:1}100%{transform:translateY(18px);opacity:0}}@media (prefers-reduced-motion:reduce){.q,.tom{animation:none}}')
+# Koʻz pirpirashi va koʻz yoshi: alohida uslub, kam harakat sozlamasida ilova uni olib tashlaydi (ilova/src/qahramon.ts)
+HARAKAT = ('<style class="h">@keyframes q{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}@keyframes m{0%{transform:translateY(-3px);opacity:0}20%,80%{opacity:1}100%{transform:translateY(18px);opacity:0}}'
+           '.q{animation:q 5s infinite}.tom{animation:m 2.6s infinite ease-in}</style>')
 
 
-def svg(kalit):
+def yuz_svg(kalit):
+    """Tayyor SVG matni."""
     ich = RASM[kalit]
     uslub_, defs = uslub(ich)
-    uslub_ = uslub_.replace('/*k*/', CSS.get(kalit, '') + HARAKAT + '/*k*/', 1)
-    ich = re.sub(r'(\d+\.\d{3,})', lambda m: f'{float(m[1]):.2f}'.rstrip('0').rstrip('.'), uslub_ + defs + ich)
+    uslub_ = uslub_.replace('/*k*/', CSS.get(kalit, '') + '/*k*/', 1)
+    ich = re.sub(r'(\d+\.\d{3,})', lambda m: f'{float(m[1]):.2f}'.rstrip('0').rstrip('.'), uslub_ + HARAKAT + defs + ich)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 138 220 214">{ich}</svg>\n'
-
-
-if __name__ == '__main__':
-    papka = Path(sys.argv[1])
-    papka.mkdir(parents=True, exist_ok=True)
-    for k in RASM:
-        (papka / f'{k}.svg').write_text(svg(k), encoding='utf-8')
-    print(len(RASM), 'ta yuz,', round(sum(f.stat().st_size for f in papka.glob('p_*.svg')) / 1024), 'KB')

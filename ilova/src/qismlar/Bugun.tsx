@@ -20,7 +20,7 @@ import { AfsonaBatafsil, KonikmaBatafsil, MashgulotBatafsil, OdatBolagi, Yonalis
 import { OngStrelka, PleyBelgisi, QongiroqBelgisi, YonalishBelgisi } from './Belgilar'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
 import { IsmYosh } from './IsmYosh'
-import { BolaYuzi, Doiralar, KattaRasm } from './KattaRasm'
+import { Doiralar, KattaRasm, Yuz } from './KattaRasm'
 import { OyinRejimi } from './OyinRejimi'
 
 type VaraqTuri = 'nima' | 'sinab' | 'xavotir'
@@ -173,7 +173,7 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
       <header className="kapsula-tepa">
         <button type="button" className="kim" onClick={() => profilniOch()}>
           <span className="kim-yuz">
-            <BolaYuzi />
+            <Yuz />
           </span>
           <span className="kim-matn">
             <span className="kim-salom">{t(`salom.${kunQismi()}`)}</span>

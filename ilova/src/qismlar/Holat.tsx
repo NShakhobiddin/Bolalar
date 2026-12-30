@@ -25,11 +25,11 @@ export function HolatBelgisi({ rang, matn }: { rang: Rang; matn: string }) {
 }
 
 /** Javob va natija tepasida: katta shakl va ostida holat soʻzi. */
-export function KattaHolat({ rang, matn }: { rang: Rang; matn: string }) {
+export function KattaHolat({ rang, matn, qator }: { rang: Rang; matn: string; qator?: boolean }) {
   const { t } = useTil()
   return (
-    <p className="katta-holat">
-      <Shakl rang={rang} size={104} />
+    <p className={qator ? 'katta-holat holat-qatori' : 'katta-holat'}>
+      <Shakl rang={rang} size={qator ? 40 : 104} />
       <span className="yashirin">{t(`shakl.${rang}`)}: </span>
       <span>{matn}</span>
     </p>

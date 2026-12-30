@@ -1,30 +1,37 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { savolPaketiniYukla, yoshNomi, type SavolPaketi, type Soha, type Tashvish } from '../kontent'
+import { savolPaketiniYukla, yoshNomi, type SavolPaketi, type Soha, type Tashvish, type Til } from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
 import { boshqaYosh, qidir, satrlar, yoshdaKorinishi, yoshgaMos, yoshiOldin } from '../qidiruv'
-import { savolBelgisi } from '../rasmlar'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { Bolak, Manbalar, Oxiri } from './Batafsil'
 import { KitobBelgisi, QidiruvBelgisi, SavolBelgisi, YopishBelgisi } from './Belgilar'
 import { KattaHolat, Shakl } from './Holat'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
+import { Yuz } from './KattaRasm'
 import { HukmBelgisi, MetodJavobi } from './Metod'
 import { Varaqa } from './Varaqa'
 
 /** Bosh sahifada koʻrinadigan tashvishlar soni (TZ S2). */
 const KOP_SORALADI = 6
 
+type Rasmlar = typeof import('../savolRasmlari')
+
+/** Matnlar va rasm manzillari birga keladi: roʻyxat belgidan yuzga sakrab oʻzgarmasin. */
+const yukla = async (til: Til): Promise<[SavolPaketi, Rasmlar]> => Promise.all([savolPaketiniYukla(til), import('../savolRasmlari')])
+
 /**
  * «Savol» ekrani: ona tashvishini tanlaydi yoki qidiradi. Roʻyxatda har tashvish yonida shu
  * yoshdagi svetofor holati (rang, shakl, soʻz); bosilsa javob alohida oynada ochiladi.
+ * Bosh roʻyxatda (6 ta) tashvishning yuzi, «Hammasi» va qidiruvda kichik belgisi turadi.
  * Tashxis qoʻyilmaydi.
  * Mashhur metodlar («Doman», «Montessori») qidiruvda va «Hammasi» oxirida, alohida sarlavha ostida.
  */
 export function Savol() {
   const { til, t } = useTil()
   const { nuqta, kun } = useIlova()
-  const { qiymat: paket, xato, qayta } = useYuklash(() => savolPaketiniYukla(til), `savol/${til}`)
+  const { qiymat, xato, qayta } = useYuklash(() => yukla(til), `savol/${til}`)
+  const [paket, rasmlar] = qiymat ?? []
   const [sorov, setSorov] = useState('')
   const [tanlangan, setTanlangan] = useState<string | null>(null)
   const [hammasi, setHammasi] = useState(false)
@@ -34,11 +41,12 @@ export function Savol() {
   const topilganMetod = useMemo(() => (paket && sorov.trim() ? qidir(paket.metodlar, sorov, true) : []), [paket, sorov])
 
   if (xato) return <main className="sahifa"><YuklashXatosi qayta={qayta} /></main>
-  if (!paket) return <main className="sahifa"><Yuklanmoqda /></main>
+  if (!paket || !rasmlar) return <main className="sahifa"><Yuklanmoqda /></main>
 
   const qidirilmoqda = topilgan !== null
   const topilmadi = qidirilmoqda && topilgan.length === 0 && topilganMetod.length === 0
   const royxat = qidirilmoqda && !topilmadi ? topilgan : hammasi ? paket.yozuvlar : mos.slice(0, KOP_SORALADI)
+  const yuzli = !qidirilmoqda && !hammasi
   const metodlar = qidirilmoqda ? topilganMetod : hammasi ? paket.metodlar : []
   const tanlanganTashvish = tanlangan ? paket.yozuvlar.find((x) => x.id === tanlangan) : undefined
   const javob = tanlanganTashvish ? yoshdaKorinishi(tanlanganTashvish, nuqta, kun) : null
@@ -96,9 +104,9 @@ export function Savol() {
               </button>
             )}
           </div>
-          <ul className="tashvishlar">
+          <ul className={yuzli ? 'tashvishlar yuzli' : 'tashvishlar'}>
             {royxat.map((x) => (
-              <Tanlov key={x.id} yozuv={x} tanla={tanla} belgi={<TashvishBelgisi kalit={x.belgi} />}>
+              <Tanlov key={x.id} yozuv={x} tanla={tanla} belgi={<TashvishBelgisi src={rasmlar.savolBelgisi(x.belgi)} yuz={yuzli ? rasmlar.tashvishYuzi(x.id) : undefined} />}>
                 <HolatYozuvi tashvish={yoshdaKorinishi(x, nuqta, kun)} boshqa={boshqaYosh(x, nuqta)} />
               </Tanlov>
             ))}
@@ -123,7 +131,7 @@ export function Savol() {
 
       {paket.holat === 'qoralama' && <p className="eslatma-yozuv">{t('qoralama.izoh')}.</p>}
 
-      {javob && <Javob tashvish={javob} paket={paket} yosh={yoshNomi(nuqta, til)} boshqa={boshqaYosh(tanlanganTashvish!, nuqta)} yopish={() => setTanlangan(null)} />}
+      {javob && <Javob tashvish={javob} yuz={rasmlar.tashvishYuzi(javob.id)} paket={paket} yosh={yoshNomi(nuqta, til)} boshqa={boshqaYosh(tanlanganTashvish!, nuqta)} yopish={() => setTanlangan(null)} />}
       {metod && <MetodJavobi metod={metod} paket={paket} yopish={() => setTanlangan(null)} />}
     </main>
   )
@@ -166,8 +174,8 @@ function HolatYozuvi({ tashvish: x, boshqa }: { tashvish: Tashvish; boshqa: bool
   )
 }
 
-function TashvishBelgisi({ kalit }: { kalit: string }) {
-  const src = savolBelgisi(kalit)
+function TashvishBelgisi({ src, yuz }: { src?: string; yuz?: string }) {
+  if (yuz) return <Yuz src={yuz} />
   return src ? <img src={src} alt="" width={25} height={25} /> : <SavolBelgisi size={25} />
 }
 
@@ -182,15 +190,17 @@ function Satrlar({ matnlar }: { matnlar: string[] }) {
   )
 }
 
-/** Javob oynasi: katta svetofor shakli, bitta jumla, xavfli belgilar, nima qilish va qachon shifokorga. */
+/** Javob oynasi: tashvish yuzi va svetofor holati (yuzi yoʻq boʻlsa katta shakl), bitta jumla, xavfli belgilar, nima qilish va qachon shifokorga. */
 function Javob({
   tashvish: x,
+  yuz,
   paket,
   yosh,
   boshqa,
   yopish,
 }: {
   tashvish: Tashvish
+  yuz?: string
   paket: SavolPaketi
   yosh: string
   boshqa: boolean
@@ -200,7 +210,12 @@ function Javob({
   const [batafsil, setBatafsil] = useState(false)
   return (
     <Varaqa sarlavha={x.yorliq} ustYozuv={yosh} yopish={yopish} tus={boshqa ? undefined : x.rang}>
-      {boshqa ? <p className="boshqa-yosh">{t('savol.boshqa_yosh_izoh')}</p> : <KattaHolat rang={x.rang} matn={x.holat_matni} />}
+      {yuz && !boshqa && (
+        <div className="javob-yuz">
+          <Yuz src={yuz} />
+        </div>
+      )}
+      {boshqa ? <p className="boshqa-yosh">{t('savol.boshqa_yosh_izoh')}</p> : <KattaHolat rang={x.rang} matn={x.holat_matni} qator={yuz !== undefined} />}
       <section className="karta">
         <p className="javob-matn">{x.javob}</p>
       </section>

@@ -3,7 +3,7 @@
 // polapon, bitta narsa, bir-ikki uchqun, ostida soya (docs/dizayn.md).
 // Narsa kalitlari: kontent/belgilar.json. Fayl nomi: narsa-<kalit>.svg yoki <kalit>.svg.
 
-const fayllar = import.meta.glob('../../dizayn/belgilar/*.svg', {
+const fayllar = import.meta.glob(['../../dizayn/belgilar/*.svg', '!../../dizayn/belgilar/savol-*.svg'], {
   eager: true,
   query: '?url',
   import: 'default',
@@ -62,11 +62,6 @@ export function kattaRasm(kalit: string | undefined): KattaRasmTuri {
   const src = nom && !tur ? oyinFayllari[`../../dizayn/oyinlar/${nom}.svg`] : undefined
   if (nom && src) return { tur: 'qadam', nom, src, odamli: true }
   return { tur: 'sahna', sahna: narsaliSahna(tur === 'narsa' ? nom : undefined) }
-}
-
-/** «Savol» ekrani belgisi (24 x 24 chiziqli). Topilmasa umumiy belgi chiziladi. */
-export function savolBelgisi(kalit: string): string | undefined {
-  return fayl(`savol-${kalit}`)
 }
 
 export const RASM_ENI = 330

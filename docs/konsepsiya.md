@@ -41,10 +41,10 @@ Rasm: `dizayn/ekranlar/4-oyin.png`, `4-oyin-rejim.png`.
 
 ## 2. Savol
 
-Rasm: `dizayn/ekranlar/2-savol.png`, `2-javob.png`.
+Rasm: `dizayn/ekranlar/2-savol.png`, `2-savol-tungi.png`, `2-javob.png`.
 
-- Sarlavha «Nima bezovta qilyapti?», qidiruv maydoni, shu yoshda koʻp soʻraladigan 6 ta tashvish (belgi, 1–2 soʻz va svetofor holati).
-- Tashvish bosilganda javob oynasi: svetofor holati («Bu yoshda odatiy»), bitta jumla, «Nima qilay?» va «Shifokorga qachon?».
+- Sarlavha «Nima bezovta qilyapti?», qidiruv maydoni, shu yoshda koʻp soʻraladigan 6 ta tashvish (yuz, 1–2 soʻz va svetofor holati). «Hammasi» va qidiruvda yuz oʻrnida kichik belgi.
+- Tashvish bosilganda javob oynasi: yuz, svetofor holati («Bu yoshda odatiy»), bitta jumla, «Nima qilay?» va «Shifokorga qachon?».
 - Manba: `kartalar/kutubxona/muammolar.json` (`nomi`, `izoh`, `qachon_shifokorga`, `yosh`).
 - Tashvish yorliqlari onaning tilida yoziladi: bazada «Nutq kechikishi», ekranda «Gapirmaydi».
 - Mashhur metodlar (2026-12-22): ona «Doman» yoki «Zaysev» deb qidirsa, hukm va bitta jumla chiqadi. Roʻyxati «Hammasi» oxirida. Manba: `kartalar/kutubxona/metodlar.json` (`hukm`, `goya`, `qadamlar`, `dalil_izoh`, `ehtiyot`).
