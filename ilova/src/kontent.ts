@@ -140,6 +140,8 @@ export interface Tashvish {
   nomi: string
   izoh: string
   qachon_shifokorga: string
+  /** Qachon 103 yoki 112 ga qoʻngʻiroq qilinadi: `darhol` dan ham yuqorida, eng birinchi blok. */
+  tez_yordam?: string
   /** Xavfli belgilar: alohida qizil blokda chiqadi. */
   darhol?: string
   m: string[]
@@ -172,6 +174,8 @@ export interface SavolPaketi {
   til: Til
   holat: Holat
   yozuvlar: Tashvish[]
+  /** «Hammasi» boshidagi «Shoshilinch» guruhi: tashvish kalitlari, shu tartibda. */
+  shoshilinch: string[]
   metodHolati: Holat
   metodlar: Metod[]
   manbalar: Record<string, Manba>

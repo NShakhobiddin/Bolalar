@@ -38,6 +38,8 @@ Toʻrt yoʻnalish (bosh ekran) va sohalar: fon va shu fondagi belgi rangi.
 
 Svetofor: yashil #2F9E6B (doira), sariq #F0AE2C (uchburchak), qizil #D2453A (kvadrat). Doim shakl va soʻz bilan. Javob oynasining tepasi shu rangning och tusida.
 
+«103 yoki 112 ga qoʻngʻiroq qiling» boʻlagi ilovadagi yagona toʻliq qizil karta: `--qizil` 14% qoramtir, oq matn (kunduz va tunda bir xil, kontrast 5,6:1), kvadrat shakl. «Kutmasdan shifokorga» esa och qizil tusda qoladi: ikkalasi adashmasin.
+
 Metod hukmi («Savol», mashhur metodlar) svetofor emas: rangsiz yorliq, belgi (tasdiq, undov, xoch) va soʻz bilan. Svetofor ranglari va shakllari faqat bolaning holati uchun.
 
 Kontrast 2026-12-24 da ilovaning oʻzida oʻlchandi (uz va ru, kunduz va tun, hamma ekran): matn 4,5:1 dan past joy yoʻq.
@@ -61,7 +63,7 @@ Jumla uzun yoki ekran past boʻlsa, jumla kichrayadi va rasm qisqaradi; matn kes
 | Tur | Joyi | Nima |
 |---|---|---|
 | Bosh rasmlar | `dizayn/rasmlar/` (9 ta) | Quchoq (ona va bola), bagʻrida, bola yuzi, uxlayotgan chaqaloq, polaponning besh holati |
-| «Savol» yuzlari | `dizayn/yuzlar/` (48 ta) | Bitta ifoda va bitta belgi, 220x214, javob matniga zid kelmaydi (1 yoshgacha koʻrpasiz); `skriptlar/bosh_rasm/savol_yuz.py` |
+| «Savol» yuzlari | `dizayn/yuzlar/` (55 ta) | Bitta ifoda va bitta belgi, 220x214, javob matniga zid kelmaydi (1 yoshgacha koʻrpasiz); `skriptlar/bosh_rasm/savol_yuz.py` |
 | Oʻyin qadamlari | `dizayn/oyinlar/` | Harakatli, 330x290 (pastda) |
 | Narsa | `dizayn/belgilar/narsa-<kalit>.svg` | 100x100, tekis rang, kontursiz |
 

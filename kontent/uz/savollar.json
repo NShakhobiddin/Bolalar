@@ -711,6 +711,118 @@
     { "matn": "13 yoshgacha faqat orqa oʻrindiqda oʻtqazing.", "manba_maydon": "kutubxona/mashgulotlar.json: m_avtokreslo" },
     { "matn": "Yoʻldan faqat qoʻlidan ushlab oʻting.", "manba_maydon": "kutubxona/mashgulotlar.json: m_yol" }
    ]
+  },
+  "p_yiqilish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_yiqilish",
+   "tartib": 49,
+   "yorliq": "Boshini urdi",
+   "belgi": "xavfsizlik",
+   "sinonimlar": ["yiqildi", "karavotdan yiqildi", "boshi shishdi", "lat yedi", "bosh jarohati", "ударился головой", "упал"],
+   "holat_rangi": "qizil",
+   "holat_matni": "Kutmasdan shifokorga",
+   "javob": "1 yoshgacha bola boshini ursa, kutmasdan shifokorga murojaat qiling.",
+   "yosh_boyicha": [
+    { "dan": 12, "holat_rangi": "sariq", "holat_matni": "Kuzating, shifokorga murojaat qiling", "javob": "Koʻpi yengil oʻtadi. Yengil urilishdan kuchliroq boʻlsa, shifokorga murojaat qiling." }
+   ],
+   "nima_qilay": [
+    { "matn": "Shishgan joyga hoʻl matoga oʻralgan sovuq narsani 20 daqiqa bosing.", "manba_maydon": "kutubxona/muammolar.json: p_yiqilish.birinchi_yordam[0]" },
+    { "matn": "Birinchi 2 soat yonidan ketmang, yotib dam olsin.", "manba_maydon": "kutubxona/muammolar.json: p_yiqilish.birinchi_yordam[1]" },
+    { "matn": "Uxlasa boʻladi, 2 soatdan keyin uygʻotib tekshiring.", "manba_maydon": "kutubxona/muammolar.json: p_yiqilish.birinchi_yordam[2]" }
+   ]
+  },
+  "p_kuyish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_kuyish",
+   "tartib": 50,
+   "yorliq": "Kuydi",
+   "belgi": "xavfsizlik",
+   "sinonimlar": ["choy toʻkildi", "qaynoq suv", "kuyib qoldi", "issiq choy", "qoʻli kuydi", "dazmol", "ожог", "обжегся"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Darhol sovuting",
+   "javob": "Salqin oqar suvda 20 daqiqa sovuting. Pufak chiqsa yoki joyi katta boʻlsa, shifokorga koʻrsating.",
+   "nima_qilay": [
+    { "matn": "Sovutayotganda qolgan badani iliq tursin, yopishmagan kiyimni yeching.", "manba_maydon": "kutubxona/muammolar.json: p_kuyish.birinchi_yordam[1]" },
+    { "matn": "Keyin toza, yaraga yopishmaydigan mato bilan yoping.", "manba_maydon": "kutubxona/muammolar.json: p_kuyish.birinchi_yordam[2]" },
+    { "matn": "Muz, yogʻ, tish pastasi surtmang, pufakni yormang.", "manba_maydon": "kutubxona/muammolar.json: p_kuyish.birinchi_yordam[3]" }
+   ]
+  },
+  "p_zahar": {
+   "manba_maydon": "kutubxona/muammolar.json: p_zahar",
+   "tartib": 51,
+   "yorliq": "Zaharli narsa yutdi",
+   "belgi": "xavfsizlik",
+   "sinonimlar": ["dori ichib qoʻydi", "zaharlandi", "kir yuvish kukuni", "sirka ichdi", "batareya yutdi", "is tegdi", "отравление", "проглотил таблетки"],
+   "holat_rangi": "qizil",
+   "holat_matni": "103 ga qoʻngʻiroq qiling",
+   "javob": "Qolganini tupurtiring, qustirmang va kutmasdan 103 yoki 112 ga qoʻngʻiroq qiling.",
+   "nima_qilay": [
+    { "matn": "Qoʻlidagini oling, ogʻzidagi qoldiqni tupurtiring, lekin qustirmang.", "manba_maydon": "kutubxona/muammolar.json: p_zahar.birinchi_yordam[0]" },
+    { "matn": "Teriga tegsa, kiyimini yechib, iliq suvda 15 daqiqa yuving.", "manba_maydon": "kutubxona/muammolar.json: p_zahar.birinchi_yordam[1]" },
+    { "matn": "Gaz yoki tutun boʻlsa, darhol toza havoga olib chiqing.", "manba_maydon": "kutubxona/muammolar.json: p_zahar.birinchi_yordam[2]" }
+   ]
+  },
+  "p_tutqanoq": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tutqanoq",
+   "tartib": 52,
+   "yorliq": "Tutqanoq tutdi",
+   "belgi": "isitma",
+   "sinonimlar": ["tirishdi", "titradi", "koʻzi olaydi", "qaltiradi", "sudorogi", "isitmada tirishish", "судороги", "припадок"],
+   "holat_rangi": "qizil",
+   "holat_matni": "Birinchi marta boʻlsa, 103",
+   "javob": "Yonboshlatib yotqizing, vaqtga qarang. Birinchi marta yoki 5 daqiqadan uzoq boʻlsa, 103 chaqiring.",
+   "nima_qilay": [
+    { "matn": "Yerga yonboshlatib yotqizing, qattiq va oʻtkir narsalarni uzoqlashtiring.", "manba_maydon": "kutubxona/muammolar.json: p_tutqanoq.birinchi_yordam[0]" },
+    { "matn": "Ogʻziga hech narsa solmang, qoʻl-oyogʻini bosib turmang.", "manba_maydon": "kutubxona/muammolar.json: p_tutqanoq.birinchi_yordam[1]" },
+    { "matn": "Soatga qarang va yonidan ketmang.", "manba_maydon": "kutubxona/muammolar.json: p_tutqanoq.birinchi_yordam[2]" }
+   ]
+  },
+  "p_ich_ketish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ich_ketish",
+   "tartib": 53,
+   "yorliq": "Ichi ketyapti",
+   "belgi": "hojat",
+   "sinonimlar": ["ich ketish", "suyuq kelyapti", "ponos", "qorni buzildi", "suvsizlanish", "понос", "диарея"],
+   "holat_rangi": "sariq",
+   "holat_matni": "Suyuqlik bering, kuzating",
+   "javob": "Eng katta xavf suvsizlanish. Koʻproq ichiring, belgilari koʻrinsa, kutmasdan shifokorga.",
+   "nima_qilay": [
+    { "matn": "Emizishni toʻxtatmang, odatdagidan tez-tez emizing.", "manba_maydon": "kutubxona/muammolar.json: p_ich_ketish.birinchi_yordam[0]" },
+    { "matn": "ORS eritmasini dorixonadan oling, uyda tuz-shakardan tayyorlamang.", "manba_maydon": "kutubxona/muammolar.json: p_ich_ketish.birinchi_yordam[1]" },
+    { "matn": "Sharbat va gazli suv bermang, dorini shifokordan soʻrang.", "manba_maydon": "kutubxona/muammolar.json: p_ich_ketish.birinchi_yordam[2]" }
+   ]
+  },
+  "p_toshma": {
+   "manba_maydon": "kutubxona/muammolar.json: p_toshma",
+   "tartib": 54,
+   "yorliq": "Toshma toshdi",
+   "belgi": "isitma",
+   "sinonimlar": ["qizardi", "dogʻ chiqdi", "badaniga toshdi", "qizamiq", "suvchechak", "allergiya", "сыпь", "пятна"],
+   "holat_rangi": "sariq",
+   "holat_matni": "24 soat ichida shifokorga",
+   "javob": "Badanga yoyilgan toshmani shifokor koʻrsin. Isitma ham boʻlsa, kutmasdan boring.",
+   "nima_qilay": [
+    { "matn": "Dogʻni barmoq bilan bosing: oqarmasa, kutmasdan yordam oling.", "manba_maydon": "kutubxona/muammolar.json: p_toshma.birinchi_yordam[0]" },
+    { "matn": "Isitmasi boʻlsa, boshqa bolalar va homiladorlardan uzoqroq tuting.", "manba_maydon": "kutubxona/muammolar.json: p_toshma.birinchi_yordam[1]" },
+    { "matn": "Tirnogʻini kalta oling, qashlashiga yoʻl qoʻymang.", "manba_maydon": "kutubxona/muammolar.json: p_toshma.birinchi_yordam[2]" }
+   ]
+  },
+  "p_yotal": {
+   "manba_maydon": "kutubxona/muammolar.json: p_yotal",
+   "tartib": 55,
+   "yorliq": "Yoʻtalyapti",
+   "belgi": "nafas",
+   "sinonimlar": ["yoʻtal", "shamolladi", "xirillayapti", "nafasi qisyapti", "balgʻam", "tumov", "кашель", "простуда"],
+   "holat_rangi": "qizil",
+   "holat_matni": "Birinchi belgidayoq shifokorga",
+   "javob": "3 oylik va undan kichik chaqaloq yoʻtalsa, birinchi belgidayoq shifokorga murojaat qiling.",
+   "yosh_boyicha": [
+    { "dan": 4, "holat_rangi": "sariq", "holat_matni": "24 soat ichida shifokorga", "javob": "6 oygacha bola yoʻtalsa, 24 soat ichida shifokorga murojaat qiling." },
+    { "dan": 6, "holat_rangi": "sariq", "holat_matni": "Kuzating, nafasiga qarang", "javob": "Yoʻtalning koʻpi shamollashdan. Nafasi qiyinlashsa yoki tezlashsa, kutmasdan shifokorga boring." }
+   ],
+   "nima_qilay": [
+    { "matn": "Koʻproq suyuqlik bering; 1 yoshgacha ona suti yoki aralashma.", "manba_maydon": "kutubxona/muammolar.json: p_yotal.birinchi_yordam[0]" },
+    { "matn": "1 yoshgacha asal bermang, 1 yoshdan ½–1 choy qoshiq mumkin.", "manba_maydon": "kutubxona/muammolar.json: p_yotal.birinchi_yordam[1]" },
+    { "matn": "Yoʻtal dorisini shifokorsiz bermang, tamaki tutunidan uzoq tuting.", "manba_maydon": "kutubxona/muammolar.json: p_yotal.birinchi_yordam[2]" }
+   ]
   }
  }
 }

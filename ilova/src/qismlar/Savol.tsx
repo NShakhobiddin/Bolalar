@@ -25,6 +25,7 @@ const yukla = async (til: Til): Promise<[SavolPaketi, Rasmlar]> => Promise.all([
  * yoshdagi svetofor holati (rang, shakl, soʻz); bosilsa javob alohida oynada ochiladi.
  * Chapda tashvishning yuzi, metodlarda kitob belgisi.
  * Tashxis qoʻyilmaydi.
+ * «Hammasi» boshida «Shoshilinch» guruhi turadi.
  * Mashhur metodlar («Doman», «Montessori») qidiruvda va «Hammasi» oxirida, alohida sarlavha ostida.
  */
 export function Savol() {
@@ -45,7 +46,10 @@ export function Savol() {
 
   const qidirilmoqda = topilgan !== null
   const topilmadi = qidirilmoqda && topilgan.length === 0 && topilganMetod.length === 0
-  const royxat = qidirilmoqda && !topilmadi ? topilgan : hammasi ? paket.yozuvlar : mos.slice(0, KOP_SORALADI)
+  const toliq = hammasi && (!qidirilmoqda || topilmadi)
+  // «Hammasi»da avval shoshilinchlar (kontent/shoshilinch.json), keyin qolganlari.
+  const shoshilinch = toliq ? paket.shoshilinch.map((id) => paket.yozuvlar.find((x) => x.id === id)!) : []
+  const royxat = qidirilmoqda && !topilmadi ? topilgan : hammasi ? paket.yozuvlar.filter((x) => !shoshilinch.includes(x)) : mos.slice(0, KOP_SORALADI)
   const metodlar = qidirilmoqda ? topilganMetod : hammasi ? paket.metodlar : []
   const tanlanganTashvish = tanlangan ? paket.yozuvlar.find((x) => x.id === tanlangan) : undefined
   const javob = tanlanganTashvish ? yoshdaKorinishi(tanlanganTashvish, nuqta, kun) : null
@@ -54,6 +58,16 @@ export function Savol() {
     telegram.titra('tanlov')
     setTanlangan(id)
   }
+
+  const tashvishlar = (yozuvlar: Tashvish[], pastda = false) => (
+    <ul className="tashvishlar">
+      {yozuvlar.map((x, i) => (
+        <Tanlov key={x.id} yozuv={x} tanla={tanla} belgi={<Yuz src={rasmlar.tashvishYuzi(x.id)} kech={pastda || i >= KOP_SORALADI} />}>
+          <HolatYozuvi tashvish={yoshdaKorinishi(x, nuqta, kun)} boshqa={boshqaYosh(x, nuqta)} />
+        </Tanlov>
+      ))}
+    </ul>
+  )
 
   return (
     <main className="sahifa savol">
@@ -95,7 +109,7 @@ export function Savol() {
         <>
           <div className="royxat-tepa">
             <h2 className="kichik-nom">
-              {qidirilmoqda && !topilmadi ? t('savol.natijalar') : hammasi ? t('savol.hammasi') : t('savol.kop')}
+              {t(qidirilmoqda && !topilmadi ? 'savol.natijalar' : hammasi ? 'savol.shoshilinch' : 'savol.kop')}
             </h2>
             {!qidirilmoqda && (
               <button type="button" className="matn-tugma" aria-expanded={hammasi} onClick={() => setHammasi((h) => !h)}>
@@ -103,13 +117,15 @@ export function Savol() {
               </button>
             )}
           </div>
-          <ul className="tashvishlar">
-            {royxat.map((x, i) => (
-              <Tanlov key={x.id} yozuv={x} tanla={tanla} belgi={<Yuz src={rasmlar.tashvishYuzi(x.id)} kech={i >= KOP_SORALADI} />}>
-                <HolatYozuvi tashvish={yoshdaKorinishi(x, nuqta, kun)} boshqa={boshqaYosh(x, nuqta)} />
-              </Tanlov>
-            ))}
-          </ul>
+          {toliq && (
+            <>
+              {tashvishlar(shoshilinch)}
+              <div className="royxat-tepa">
+                <h2 className="kichik-nom">{t('savol.boshqalar')}</h2>
+              </div>
+            </>
+          )}
+          {tashvishlar(royxat, toliq)}
         </>
       )}
 
@@ -184,7 +200,7 @@ function Satrlar({ matnlar }: { matnlar: string[] }) {
   )
 }
 
-/** Javob oynasi: tashvish yuzi va svetofor holati, bitta jumla, xavfli belgilar, nima qilish va qachon shifokorga. */
+/** Javob oynasi: tashvish yuzi va svetofor holati, bitta jumla, tez yordam va xavfli belgilar, nima qilish va qachon shifokorga. */
 function Javob({
   tashvish: x,
   yuz,
@@ -213,14 +229,17 @@ function Javob({
       <section className="karta">
         <p className="javob-matn">{x.javob}</p>
       </section>
-      {x.darhol && (
-        <section className="karta darhol">
-          <h3 className="kichik-nom">
-            <Shakl rang="qizil" size={18} />
-            {t('savol.kutmasdan')}
-          </h3>
-          <Satrlar matnlar={satrlar(x.darhol)} />
-        </section>
+      {(['tez_yordam', 'darhol'] as const).map(
+        (maydon) =>
+          x[maydon] && (
+            <section key={maydon} className={`karta darhol ${maydon}`}>
+              <h3 className="kichik-nom">
+                <Shakl rang="qizil" size={18} />
+                {t(maydon === 'darhol' ? 'savol.kutmasdan' : 'savol.tez_yordam')}
+              </h3>
+              <Satrlar matnlar={satrlar(x[maydon])} />
+            </section>
+          ),
       )}
       {x.nima_qilay.length > 0 && (
         <Bolak nom={t('savol.nima')}>

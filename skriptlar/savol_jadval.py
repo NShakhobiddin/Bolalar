@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mutaxassislar uchun jadval: «Savol»dagi 48 javob (docs/tekshiruv/savol-javoblari.xlsx).
+"""Mutaxassislar uchun jadval: «Savol»dagi 55 javob (docs/tekshiruv/savol-javoblari.xlsx).
 
 Ishga tushirish (repozitoriy ildizidan): python3 skriptlar/savol_jadval.py
 Matnlar ilova paketidan olinadi, shu yerda faqat mutaxassisga savollar yoziladi.
@@ -63,6 +63,14 @@ AVVAL = {
     'p_xurrak': ('Pediatr, LOR', 'Uyquda nafas toʻxtashi sariq «eʼtibor bering» ostida turibdi. Qanchalik shoshilinch: shu haftami yoki keyingi koʻrikdami? «Nima qilay?» boʻsh: nima yozaylik?'),
     'p_tish': ('Pediatr', 'Hamma joyda 38,3°C qoldirildi (AAP-4), S28 da esa 38°C. Toʻgʻrimi? Isitma kartasida 6 oydan keyin 39,4°C deyilgan: onani chalgʻitmaydimi?'),
     'p_autizm': ('Pediatr, psixolog', 'Karta endi 15 oydan chiqadi (oldin 9 oydan). Toʻgʻrimi? Skrining Oʻzbekistonda qayerda qilinadi?'),
+    # Shoshilinch mavzular (2026-12-30): manbalar oʻzaro toʻgʻri kelmagan joylar
+    'p_yiqilish': ('Pediatr', '1) Uxlagan bolani uygʻotish: AAP sahifalari turlicha. Belgilar sahifasi «2 soatdan keyin uygʻoting» deydi, chaqaloqlar sahifasi (2024) «shifokor aytmasa, shart emas» deydi. Qaysi biri qolsin? 2) AAP ning bosh jarohati maqolasi 2 yoshgacha bolalar uchun yozilmagan. 1–2 yosh uchun «kuzating» yetarlimi yoki darhol koʻrsatilsinmi?'),
+    'p_kuyish': ('Pediatr', '1) Necha daqiqa sovutish: JSST va AAP belgilar sahifasi 20 daqiqa, AAP ning boshqa sahifalari 5 va 10 daqiqa deydi. JSST «aniq muddat hali bahsli» deb yozgan. 20 daqiqa toʻgʻrimi? Chaqaloq sovqotib qolmasligi uchun kamroq kerakmi? 2) Kichik yopiq pufak (12 mm gacha) uyda davolansa boʻladi, deydi AAP. Biz soddalik uchun har qanday pufakni shifokorga yubordik. Maʼqulmi?'),
+    'p_zahar': ('Pediatr', '1) AAP AQSh dagi zaharlanish markaziga qoʻngʻiroq qilishni aytadi. Oʻzbekiston uchun 103 va 112 yozdik. Alohida toksikologiya raqami bormi? 2) Batareya yutilganda AAP 1 yoshdan katta bolaga yoʻlda asal berishni aytadi (2 choy qoshiq, 10 daqiqa oraliq bilan 6 martagacha). Hozir ilova matniga qoʻymadik. Qoʻshilsinmi?'),
+    'p_tutqanoq': ('Pediatr', 'AAP ning bir sahifasi «birinchi tutqanoqda tez yordam», ikkinchisi «shifokorga, 5 daqiqadan oshsa tez yordam» deydi. Ehtiyotkorini oldik. Maʼqulmi?'),
+    'p_ich_ketish': ('Pediatr', '1) ORS: AAP yengil holatda shart emas deydi, JSST ich ketishida ORS beradi. Oʻzbekistonda qaysi mahsulot va qancha miqdor yozilsin? 2) Rux (sink) dozasini yozmadik: «shifokor aytadi» dedik. Maʼqulmi?'),
+    'p_toshma': ('Pediatr', '1) Bu matn badanga yoyilgan toshma haqida. Taglik ostidagi va chaqaloqlardagi mayda toshmalar uchun alohida mavzu kerakmi? 2) «Dogʻni barmoq bilan bosib koʻrish» onalarga tushunarlimi yoki shisha stakan usulini yozaylikmi?'),
+    'p_yotal': ('Pediatr', '1) Yoʻtal necha kundan keyin koʻrsatilsin: AAP ning bir sahifasi 10 kun, ikkinchisi 3 hafta deydi. Ehtiyotkorini (10 kun) oldik. Maʼqulmi? 2) Asal miqdori AAP dan olindi (1 yoshdan ½–1 choy qoshiq). Qolsinmi yoki faqat «1 yoshgacha asal bermang» yetarlimi?'),
 }
 KEYIN = {
     'p_jilmay': ('Pediatr', '2 oyda hali jilmaymagan har bir bolani shifokorga yuborish toʻgʻrimi? Muddatidan oldin tugʻilgan bola uchun izoh kerakmi?'),
@@ -102,23 +110,23 @@ KEYIN = {
 
 # (savol, nega soʻrayapmiz). {n} — «Kuzating, kerak boʻlsa shifokorga» yozuvi bor kartalar soni.
 UMUMIY = [
-    ('Ilovada bu mavzular yoʻq: ich ketishi, qusish, toshma, allergiya, yiqilish va bosh jarohati, kuyish, zaharlanish, tutqanoq, yoʻtal, emlash, emizish. Qaysi beshtasi eng zarur?',
+    ('Ilovada bu mavzular yoʻq: qusish, allergiya, emlash, emizish, sovqotish yoki issiq urishi, hayvon tishlashi. Qaysilari eng zarur?',
      'Ona shu soʻzlarni yozsa, «Topilmadi» chiqadi: tashvish boʻlsa, shifokorga; hushsizlik, nafas qiyinlashishi yoki tutqanoqda 103 yoki 112.'),
     ('Birinchi yordam koʻrsatmasini (tiqilib qolish, choʻkish) ilovaga qoʻshaylikmi? Qaysi rasmiy qoʻllanmadan olaylik?',
-     'Hozir oldini olish maslahati va tez yordam raqami bor. Tez yordam kelguncha nima qilish yozilmagan.'),
+     'Kuyish, zaharlanish, tutqanoq va bosh jarohatida birinchi qadamlar bor. Boʻgʻilish va choʻkishda esa faqat oldini olish va tez yordam raqami: yordam kelguncha nima qilish yozilmagan.'),
     ('Qaysi raqamni yozaylik: 103, 112 yoki ikkalasini?',
-     'Hozir matnlarda ikkalasi, qisqa yozuvda (boʻgʻilish, choʻkish) faqat 103.'),
+     'Hozir matnlarda ikkalasi, qisqa yozuvda (boʻgʻilish, choʻkish, zaharlanish, tutqanoq) faqat 103.'),
     ('Bola yoshi kartadagidan katta yoki kichik boʻlsa, nima koʻrsataylik? Rang chiqmasin, faqat «shifokor bilan gaplashing» desak boʻladimi?',
      'Yoshga mos karta topilmasa, qidiruv boshqa yoshdagisini beradi. Masalan, 2 yoshli bola uchun «ozib ketdi» deb yozilsa, yangi tugʻilgan chaqaloq kartasi chiqadi: yashil, «Dastlabki kunlarda odatiy».'),
     ('«Kuzating, kerak boʻlsa shifokorga» degan yozuv onaga yetarlicha aniqmi? Oʻrniga muddat yozaylikmi: bugun, shu hafta, keyingi koʻrikda?',
-     '48 javobdan {n} tasida shu yozuv turibdi.'),
+     '{jami} javobdan {n} tasida shu yozuv turibdi.'),
     ('Muddatidan oldin tugʻilgan bolaning yoshini qanday hisoblaylik va necha yoshgacha?',
      '«Savol» kartalarida yosh tugʻilgan kundan hisoblanadi, toʻgʻrilangan yosh haqida izoh yoʻq.'),
     ('3 yoshdan 4 yoshgacha eshitish va 2,5 yoshdan 3 yoshgacha koʻrish uchun alohida karta kerakmi?',
      'Eshitish kartalari 2 oydan 3 yoshgacha va 4 yoshdan, koʻz kartalari 2,5 yoshgacha va 3 yoshdan chiqadi. Oraliq boʻsh.'),
     ('Oʻzbekistonda onani kimga yuboraylik: oilaviy shifokor, patronaj hamshirasi, logoped, bolalar psixologi, eshitish tekshiruvi?',
      'Kartalarda koʻpincha faqat «shifokorga» deyilgan: qaysi shifokor va qayerda ekani yozilmagan.'),
-    ('Shu 48 tadan qaysi biri keraksiz? Yana nima qoʻshish kerak?', ''),
+    ('Shu {jami} tadan qaysi biri keraksiz? Yana nima qoʻshish kerak?', ''),
 ]
 
 
@@ -148,6 +156,12 @@ def bosqichli(x, maydon):
     return '\n\n'.join([f"{oy(keyin[0]['dan'])}gacha:\n{x[maydon]}", *(f"{oy(k['dan'])}dan:\n{k[maydon]}" for k in keyin)])
 
 
+def qizil_bolaklar(x):
+    """Javobdagi ikki qizil boʻlak: ona ularni «Nima qilay?»dan oldin koʻradi."""
+    satr = [f'{nom}:\n' + '\n'.join(f'• {m.strip()}' for m in x[k].split(';')) for k, nom in (('tez_yordam', '103 yoki 112'), ('darhol', 'Kutmasdan shifokorga')) if x.get(k)]
+    return '\n\n'.join(satr) or '— (yoʻq)'
+
+
 def main():
     r = subprocess.run(['node', '--input-type=module', '-e', JS], cwd=ILDIZ, capture_output=True, text=True, check=True)
     d = json.loads(r.stdout.replace('\u2060', ''))
@@ -165,10 +179,10 @@ def main():
     # ---------- Tekshiruv ----------
     ustunlar = [
         ('№', 5), ('Navbat', 9), ('Tashvish', 22), ('Kim koʻrgani maʼqul', 13), ('Qaysi yoshda chiqadi', 15), ('Rang', 12), ('Rang yonidagi yozuv', 20),
-        ('Ona koʻradigan javob', 34), ('«Nima qilay?»', 38), ('«Shifokorga qachon?»', 42), ('Manbalar', 10), ('Sizga alohida savol', 50),
+        ('Ona koʻradigan javob', 34), ('Qizil boʻlaklar: «103 yoki 112» va «Kutmasdan shifokorga»', 46), ('«Nima qilay?»', 38), ('«Shifokorga qachon?»', 42), ('Manbalar', 10), ('Sizga alohida savol', 50),
         ('Rang toʻgʻrimi?', 13), ('Notoʻgʻri boʻlsa, qaysi rang?', 14), ('Matn toʻgʻrimi?', 14), ('Izoh, tuzatilgan matn yoki manba', 50),
     ]
-    TOLDIR = 13  # birinchi toʻldiriladigan ustun (M)
+    TOLDIR = 14  # birinchi toʻldiriladigan ustun (N)
     for n, (nom, eni) in enumerate(ustunlar, 1):
         h = get_column_letter(n)
         ws.column_dimensions[h].width = eni
@@ -178,7 +192,7 @@ def main():
     ws.merge_cells('A1:G1')
     yoz(ws, 'A1', '«Savol» javoblarini tekshirish', f(size=16, bold=True, color=TUN), tik='center')
     ws.row_dimensions[1].height = 28
-    for a, b, matn, rang in [('A2', 'E2', 'Tashvish', QAYMOQ), ('F2', 'K2', 'Ilovada hozir shunday chiqadi', QAYMOQ), ('L2', 'L2', 'Biz ikkilangan joy', QAYMOQ), ('M2', 'P2', 'Siz toʻldirasiz', SARIQ)]:
+    for a, b, matn, rang in [('A2', 'E2', 'Tashvish', QAYMOQ), ('F2', 'L2', 'Ilovada hozir shunday chiqadi', QAYMOQ), ('M2', 'M2', 'Biz ikkilangan joy', QAYMOQ), ('N2', 'Q2', 'Siz toʻldirasiz', SARIQ)]:
         if a != b:
             ws.merge_cells(f'{a}:{b}')
         yoz(ws, a, matn, f(bold=True, color=TUN), rang, tik='center')
@@ -192,7 +206,7 @@ def main():
         qiymat = [
             n, 'Avval' if i in AVVAL else 'Keyin', x['yorliq'] if x['yorliq'] == x['nomi'] else f"{x['yorliq']}\n({x['nomi']})", kim, oraliq(*x['yosh'], d['nuqtalar']),
             bosqichli({**x, 'rang': RANG[x['rang']], 'yosh_boyicha': [{**k, 'rang': RANG[k['rang']]} for k in keyin]}, 'rang'),
-            bosqichli(x, 'holat_matni'), bosqichli(x, 'javob'), '\n'.join(f'• {m}' for m in x['nima_qilay']) or '— (boʻsh)', x['qachon_shifokorga'],
+            bosqichli(x, 'holat_matni'), bosqichli(x, 'javob'), qizil_bolaklar(x), '\n'.join(f'• {m}' for m in x['nima_qilay']) or '— (boʻsh)', x['qachon_shifokorga'],
             '\n'.join(x['m']), alohida, None, None, None, None,
         ]
         for k, v in enumerate(qiymat, 1):
@@ -202,17 +216,17 @@ def main():
         ws.row_dimensions[q].height = max(60, 12.75 * max(satrlar(v, ustunlar[k][1], 1.14 if k in (2, 7) else 1.05) for k, v in enumerate(qiymat)) + 6)
 
     ws.freeze_panes = 'D4'
-    ws.auto_filter.ref = f'A3:P{oxirgi}'
-    for ustun, royxat in [('M', 'Ha,Yoʻq,Sohamga kirmaydi'), ('N', 'Yashil,Sariq,Qizil,Ilovadan olinsin'), ('O', 'Ha,Tuzatish kerak,Sohamga kirmaydi')]:
+    ws.auto_filter.ref = f'A3:Q{oxirgi}'
+    for ustun, royxat in [('N', 'Ha,Yoʻq,Sohamga kirmaydi'), ('O', 'Yashil,Sariq,Qizil,Ilovadan olinsin'), ('P', 'Ha,Tuzatish kerak,Sohamga kirmaydi')]:
         dv = DataValidation(type='list', formula1=f'"{royxat}"', allow_blank=True, showErrorMessage=True, errorTitle='Roʻyxatdan tanlang', error='Izohni oxirgi ustunga yozing.')
         ws.add_data_validation(dv)
         dv.add(f'{ustun}{birinchi}:{ustun}{oxirgi}')
     # «Yoʻq» deyilib, rang tanlanmasa yoki «Tuzatish kerak» deyilib, izoh boʻlmasa, katak ajralib turadi.
     ogoh = PatternFill('solid', bgColor='FF9A8B')
-    ws.conditional_formatting.add(f'N{birinchi}:N{oxirgi}', FormulaRule(formula=[f'AND($M{birinchi}="Yoʻq",$N{birinchi}="")'], fill=ogoh))
-    ws.conditional_formatting.add(f'P{birinchi}:P{oxirgi}', FormulaRule(formula=[f'AND($O{birinchi}="Tuzatish kerak",$P{birinchi}="")'], fill=ogoh))
-    ws.merge_cells('M1:P1')
-    yoz(ws, 'M1', f'="Javob berildi: "&COUNTA(M{birinchi}:M{oxirgi})&" / "&COUNTA(C{birinchi}:C{oxirgi})', f(bold=True, color=TUN), tik='center')
+    ws.conditional_formatting.add(f'O{birinchi}:O{oxirgi}', FormulaRule(formula=[f'AND($N{birinchi}="Yoʻq",$O{birinchi}="")'], fill=ogoh))
+    ws.conditional_formatting.add(f'Q{birinchi}:Q{oxirgi}', FormulaRule(formula=[f'AND($P{birinchi}="Tuzatish kerak",$Q{birinchi}="")'], fill=ogoh))
+    ws.merge_cells('N1:Q1')
+    yoz(ws, 'N1', f'="Javob berildi: "&COUNTA(N{birinchi}:N{oxirgi})&" / "&COUNTA(C{birinchi}:C{oxirgi})', f(bold=True, color=TUN), tik='center')
     ws.page_setup.orientation, ws.page_setup.paperSize = 'landscape', 8  # A3
     ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
     ws.sheet_properties.pageSetUpPr.fitToPage = True
@@ -228,7 +242,7 @@ def main():
         yoz(um, f'{h}1', nom, f(bold=True, color=TUN if n == 4 else SIYOH_OQ), SARIQ_TOQ if n == 4 else TUN, True, 'center')
     um.row_dimensions[1].height = 24
     for q, (s, nega) in enumerate(UMUMIY, 2):
-        nega = nega.format(n=noaniq)
+        nega, s = nega.format(n=noaniq, jami=len(tartib)), s.format(jami=len(tartib))
         for h, v in zip('ABCD', [q - 1, s, nega or '—', None]):
             yoz(um, f'{h}{q}', v, f(size=11, bold=h == 'B', color=TUN if h == 'B' else MATN), SARIQ if h == 'D' else None, True, yon='center' if h == 'A' else 'left')
         um.row_dimensions[q].height = max(62, 14.5 * max(satrlar(s, 58, 1.26), satrlar(nega, 58, 1.16)) + 8)
@@ -270,7 +284,7 @@ def main():
     v = Boshlash(yq, 'Polaponim: «Savol» javoblarini tekshirish',
                  'Ona «Savol» boʻlimida tashvishini tanlasa, unga svetofor rangi, bitta jumla, «Nima qilay?» va «Shifokorga qachon?» chiqadi.', [
         'Pastdagi sariq kataklarga ismingiz, mutaxassisligingiz va sanani yozing.',
-        f'«Tekshiruv» varagʻini oching. Faqat sariq ustunlarni toʻldiring (M–P). Vaqtingiz kam boʻlsa, birinchi {len(AVVAL)} qatorni koʻring: ular xavfsizlikka oid.',
+        f'«Tekshiruv» varagʻini oching. Faqat sariq ustunlarni toʻldiring (N–Q). Vaqtingiz kam boʻlsa, birinchi {len(AVVAL)} qatorni koʻring: ular xavfsizlikka oid.',
         '«Kim koʻrgani maʼqul» ustunidan oʻz sohangizni ajratib olishingiz mumkin. Sohangizga kirmasa, «Sohamga kirmaydi» ni tanlang.',
         'Jumlani tuzatsangiz, toʻgʻri matnni oxirgi ustunga yozing. Manba bilsangiz, havolasini ham qoʻshing.',
         f'Oxirida «Umumiy savollar» varagʻidagi {len(UMUMIY)} savolga javob bering va faylni sizga yuborgan odamga qaytaring.',
@@ -293,7 +307,7 @@ def main():
         yq.row_dimensions[v.q].height = 22
         v.q += 1
     ozgaruvchan = [x['yorliq'] for x in karta.values() if x.get('yosh_boyicha')]
-    v.qator('Ikki javobning rangi yoshga qarab yashildan sariqqa oʻtadi: ' + ' va '.join(f'«{y}»' for y in ozgaruvchan) + '. Ilova tashxis qoʻymaydi.')
+    v.qator(f'{len(ozgaruvchan)} javobning rangi yoki yozuvi bola yoshiga qarab oʻzgaradi: ' + ', '.join(f'«{y}»' for y in ozgaruvchan) + '. Ilova tashxis qoʻymaydi.')
     v.q += 1
     v.qator('Manbalar haqida', SARLAVHA, 22)
     v.qator('«Manbalar» varagʻida har manba qay darajada oʻqilgani ochiq yozilgan. «AAP-1» kabi belgilar ilovada hali yoʻq, faqat sizga savol berish uchun oʻqilgan sahifalar.')

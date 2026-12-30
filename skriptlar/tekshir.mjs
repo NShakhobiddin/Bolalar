@@ -18,7 +18,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { bazaniOqi, ILDIZ, json, kartaId, KONTENT, natijaManbalari, RANGLAR, SOHALAR } from './baza.mjs'
-import { raqamlar, sozlarSoni, yozuvXatolari } from './yozuv.mjs'
+import { lotin, raqamlar, sozlarSoni, yozuvXatolari } from './yozuv.mjs'
 import {
   hukmliMetodlar,
   olchamPaketi,
@@ -113,6 +113,11 @@ export function kontentniTekshir() {
     const yuzlar = new Set(existsSync(yuzPapka) ? readdirSync(yuzPapka).map((f) => f.replace(/\.svg$/, '')) : [])
     const tashvishlar = savollarPaketi('uz').yozuvlar
     for (const { id } of tashvishlar) if (!yuzlar.has(id)) xatolar.push(`yuzlar/${id}.svg: tashvishning yuzi yoʻq`)
+    // «Shoshilinch» guruhi: bazadagi tashvishlar, takrorsiz; tez yordam belgilari yozilgan hamma tashvish shu yerda
+    const shoshilinch = json(path.join(KONTENT, 'shoshilinch.json')).savollar
+    if (new Set(shoshilinch).size !== shoshilinch.length) xatolar.push('shoshilinch.json: takrorlangan kalit')
+    for (const id of shoshilinch) if (!baza.muammolar.has(id)) xatolar.push(`shoshilinch.json: «${id}» bazada yoʻq`)
+    for (const p of baza.muammolar.values()) if (p.tez_yordam && !shoshilinch.includes(p.id)) xatolar.push(`shoshilinch.json: «${p.id}» yoʻq`)
     for (const id of yuzlar) {
       if (!tashvishlar.some((x) => x.id === id)) xatolar.push(`yuzlar/${id}.svg: bunday tashvish yoʻq`)
       const svg = readFileSync(path.join(yuzPapka, `${id}.svg`), 'utf8')
@@ -433,7 +438,7 @@ export function kontentniTekshir() {
           x(joy, 'yoʻq')
           continue
         }
-        const manbaMatni = `${p.nomi} ${p.izoh} ${p.qachon_shifokorga} ${p.darhol ?? ''}`
+        const manbaMatni = `${p.nomi} ${p.izoh} ${p.qachon_shifokorga} ${p.darhol ?? ''} ${p.tez_yordam ? `103 112 ${p.tez_yordam}` : ''} ${(p.birinchi_yordam ?? []).join(' ')}`
         if (q.manba_maydon !== `kutubxona/muammolar.json: ${id}`) x(joy, `manba_maydon «${q.manba_maydon}»`)
         if (!Number.isInteger(q.tartib)) x(joy, 'tartib butun son emas')
         else if (tartiblar.has(q.tartib)) x(joy, `tartib ${q.tartib} takrorlangan (${tartiblar.get(q.tartib)})`)
@@ -457,6 +462,11 @@ export function kontentniTekshir() {
           if (!mos) x(bjoy, `manba_maydon «${band.manba_maydon}»`)
           else if (mos[1] === 'muammolar') {
             if (mos[2] !== id) x(bjoy, `boshqa tashvishga ishora: «${mos[2]}»`)
+            // «.maydon[n]» bazada bor boʻlsin; birinchi yordam qadami oʻzbekchada soʻzma-soʻz bazadagidek.
+            const [, maydon, , n] = String(band.manba_maydon).match(/\.([a-z_]+)(\[(\d+)\])?$/) ?? []
+            const asl = maydon && maydon !== 'json' ? (n === undefined ? p[maydon] : p[maydon]?.[n]) : ''
+            if (asl === undefined) x(bjoy, `bazada «${maydon}» maydoni yoʻq`)
+            else if (til === 'uz' && maydon === 'birinchi_yordam' && lotin(asl) !== band.matn) x(bjoy, 'birinchi yordam qadami bazadagidan farq qiladi')
             bandManbasi = manbaMatni
           } else {
             const m = baza.mashgulotlar.get(mos[2])

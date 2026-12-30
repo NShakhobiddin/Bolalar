@@ -71,7 +71,8 @@ yoz(
   })),
 )
 
-// 5. Tashvishlar (48), shu tashvish yozilgan kartalardagi mashgʻulot va metodlar bilan.
+// 5. Tashvishlar (55), shu tashvish yozilgan kartalardagi mashgʻulot va metodlar bilan
+// (yetti shoshilinch mavzu hech qaysi kartada yoʻq: ular hamma yoshga bir xil).
 yoz(
   'muammolar.json',
   [...baza.muammolar.values()].map((p) => {

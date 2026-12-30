@@ -103,7 +103,8 @@ Dizayn «Birlashgan» (`docs/qarorlar.md`, 54; ranglar «Hikoya»dan, 48): tepad
 
 - **S1.** Ekranda: sarlavha «Nima bezovta qilyapti?», qidiruv, shu yoshda koʻp soʻraladigan 6 ta tashvish va «Hammasi» (yoshga mos barcha tashvishlar).
 - **S1a. Yuzlar** (egasi, 2026-12-30). Hamma roʻyxatda (bosh, «Hammasi», qidiruv) chapda tashvishning yuzi, oʻngda yorliq va svetofor holati; metodda yuz oʻrnida kitob belgisi. Bosh roʻyxatning oltalasi 390x844 da menyudan yuqorida koʻrinadi. Javob oynasida yuz tepada, holat kartasi (shakl va soʻz) uning ostida. Fayl: `dizayn/yuzlar/<tashvish id>.svg`, profildagi koʻrinishga ergashadi, kam harakat sozlamasida qimirlamaydi. Bezak uchun: maʼno yorliq va holatda. Boshqa yosh javobida yuz chiqmaydi. Uzun roʻyxatda pastdagi yuzlar surilganda yuklanadi. Tekshiruv: har tashvishning yuzi bor; 1 yoshgacha uchraydigan tashvish rasmida koʻrpa yoʻq (xavfsiz uyqu).
-- **S2.** Manba: `kutubxona/muammolar.json` (48 ta). Tashvishning yosh oraligʻi bola yosh nuqtasini qamrasa, u yoshga mos hisoblanadi. 6 ta tashvish kontentdagi `tartib` maydoni boʻyicha chiqadi.
+- **S1b. Shoshilinch** (egasi, 2026-12-30). «Hammasi» boshida «Shoshilinch» guruhi: `kontent/shoshilinch.json` dagi 8 tashvish, shu tartibda; qolganlari «Boshqa savollar» sarlavhasi ostida, takrorlanmaydi. Qidiruvda guruh yoʻq. Bazasida `tez_yordam` bor tashvishning javobida «103 yoki 112 ga qoʻngʻiroq qiling» boʻlagi bitta jumladan keyin, «Kutmasdan shifokorga» dan oldin chiqadi.
+- **S2.** Manba: `kutubxona/muammolar.json` (55 ta). Tashvishning yosh oraligʻi bola yosh nuqtasini qamrasa, u yoshga mos hisoblanadi. 6 ta tashvish kontentdagi `tartib` maydoni boʻyicha chiqadi.
 - **S3.** Har tashvish uchun qisqa kontent:
   - yorliq: ona tilida, 1–2 soʻz («Gapirmaydi»);
   - yuz: SVG (S1a);
@@ -111,8 +112,8 @@ Dizayn «Birlashgan» (`docs/qarorlar.md`, 54; ranglar «Hikoya»dan, 48): tepad
   - javob: 15 soʻzgacha;
   - «Nima qilay?»: 3 tagacha qisqa band;
   - «Shifokorga qachon?»: bazadagi `qachon_shifokorga`, maʼnosi toʻliq saqlanadi.
-- **S4.** Bazada holat rangi va «Nima qilay?» maydoni yoʻq (6.4). Ular kontentda manba bilan yoziladi. Holat rangi eng xavfli joy: pediatr birinchi navbatda shuni tekshiradi.
-- **S5. Qidiruv** qurilmaning oʻzida ishlaydi. Yorliq, sinonimlar (uz va ru) va bazadagi nom boʻyicha qidiradi. Apostrof turlari (oʻ, o', o‘) va harf katta-kichikligi farq qilmaydi. Natijada bola yoshiga mos tashvishlar oldinda turadi, qolganlari keyin (egasi, 2026-12-24): chaqaloqda «isitma» avval qizil «3 oygacha isitma»ni beradi. Topilmasa: «Topilmadi», «Tashvish boʻlsa, shifokorga murojaat qiling» va tashvishlar roʻyxati chiqadi. AI ishlatilmaydi.
+- **S4.** Bazada holat rangi yoʻq, «Nima qilay?» uchun `birinchi_yordam` faqat shoshilinch mavzularda bor (6.4). Ular kontentda manba bilan yoziladi. Holat rangi eng xavfli joy: pediatr birinchi navbatda shuni tekshiradi.
+- **S5. Qidiruv** qurilmaning oʻzida ishlaydi. Yorliq, sinonimlar (uz va ru) va bazadagi nom boʻyicha qidiradi. Soʻrov yorliq yoki sinonimning oʻzi boʻlsa, oʻsha tashvish oldinda («упал» avval yiqilish, keyin «Упало настроение»). Apostrof turlari (oʻ, o', o‘) va harf katta-kichikligi farq qilmaydi. Natijada bola yoshiga mos tashvishlar oldinda turadi, qolganlari keyin (egasi, 2026-12-24): chaqaloqda «isitma» avval qizil «3 oygacha isitma»ni beradi. Topilmasa: «Topilmadi», «Tashvish boʻlsa, shifokorga murojaat qiling» va tashvishlar roʻyxati chiqadi. AI ishlatilmaydi.
 - **S6.** Qizil holatda javob kartasi tepasida «Kutmasdan shifokorga» yozuvi turadi.
 - **S7. Mashhur metodlar** (egasi, 2026-12-22). Bazada `hukm` maydoni bor 22 metod («Doman», «Montessori», «Zaysev kubiklari» va boshqalar) qidiruvda va «Hammasi» oxirida, tashvishlardan keyin, «Mashhur metodlar» sarlavhasi ostida chiqadi. Boshlangʻich 6 ta tashvish orasiga kirmaydi.
   - Karta: hukm (belgi va soʻz: tavsiya etiladi, ehtiyotkorlik bilan, tavsiya etilmaydi), yosh oraligʻi, bitta jumla, «Nima qilay?» (bazadagi `qadamlar` va `ehtiyot`), «Batafsil» (gʻoyasi, nima maʼlum, ehtiyot, dalil darajasi, manbalar).
@@ -192,7 +193,7 @@ Egasi qarori 2026-12-11 (`docs/qarorlar.md`, 24). Rasm: `dizayn/ekranlar/4-oyin.
 | «Oʻsish» savoli (qisqa koʻnikma) | `normal_holat`, muhitsiz | 231 | 231 |
 | «Bugun sinab koʻring» jumlasi | `mashgulotlar` | 228 | 228 |
 | «Xavotir olmang» jumlasi | `afsonalar` | 38 | 38 |
-| Savol: yorliq, holat, javob, nima qilay, sinonimlar | `muammolar` | 48 ta, har biri 5 maydon | 48 x 5 |
+| Savol: yorliq, holat, javob, nima qilay, sinonimlar | `muammolar` | 55 ta, har biri 5 maydon | 55 x 5 |
 | «Oʻsish» natija matnlari | `svetofor` | 80 karta x 3 | 80 x 3 |
 | «Batafsil» uchun baza matni | mashgʻulot, afsona, muammo, karta izohlari | bor (apostrof oʻgiriladi) | taxminan 20 000 soʻz tarjima |
 | Interfeys matnlari | — | taxminan 150 | taxminan 150 |
@@ -368,7 +369,7 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 | 1 | «Bugun» prototipi | Tayyor | Bajarildi |
 | 2 | Profil va yosh | F1–F5, Y1–Y5, interfeys tillari | Sana kiritilganda toʻgʻri nuqta va chip; maʼlumot qayta ochganda saqlanib qoladi |
 | 3 | Kontent tartibi va «Bugun» toʻliq | Skriptlar, tekshiruv, 319 + 160 + 33 oʻzbekcha matn, B1–B4 | 16 nuqtaning hammasida karta ochiladi; tekshiruv xatosiz |
-| 4 | «Savol» | 48 tashvish kontenti, S1–S6 | Har yosh uchun 6 ta tashvish; qidiruv ishlaydi |
+| 4 | «Savol» | 55 tashvish kontenti, S1–S6 | Har yosh uchun 6 ta tashvish; qidiruv ishlaydi |
 | 5 | «Oʻsish» | O1–O8, natija ekrani | Qoida testlari oʻtadi; qisman javobda natija chiqmaydi |
 | 5a | «Oʻyin» (2026-12-11) | OY1–OY6, 175 oʻyin, qadamma-qadam rejim | Har oyda kamida 5 oʻyin; tekshiruv xatosiz; 360 va 390 px da sigʻadi |
 | 6 | Telegram ichida | SDK, mavzu va tungi rejim, «Orqaga», Telegram Serverless ga joylash | iOS va Androidda Telegram ichida ishlaydi |

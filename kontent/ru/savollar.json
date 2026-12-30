@@ -1496,6 +1496,252 @@
      "manba_maydon": "kutubxona/mashgulotlar.json: m_yol"
     }
    ]
+  },
+  "p_yiqilish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_yiqilish",
+   "tartib": 49,
+   "yorliq": "Ударился головой",
+   "belgi": "xavfsizlik",
+   "sinonimlar": [
+    "ударился головой",
+    "упал",
+    "упал с кровати",
+    "шишка на голове",
+    "травма головы",
+    "сотрясение"
+   ],
+   "holat_rangi": "qizil",
+   "holat_matni": "Сразу к врачу",
+   "javob": "Если ребёнок младше 1 года ударился головой, сразу обратитесь к врачу.",
+   "nima_qilay": [
+    {
+     "matn": "Приложите к шишке холод через влажную ткань на 20 минут.",
+     "manba_maydon": "kutubxona/muammolar.json: p_yiqilish.birinchi_yordam[0]"
+    },
+    {
+     "matn": "Первые 2 часа не отходите, пусть лежит и отдыхает.",
+     "manba_maydon": "kutubxona/muammolar.json: p_yiqilish.birinchi_yordam[1]"
+    },
+    {
+     "matn": "Спать можно, но через 2 часа разбудите и проверьте.",
+     "manba_maydon": "kutubxona/muammolar.json: p_yiqilish.birinchi_yordam[2]"
+    }
+   ],
+   "yosh_boyicha": [
+    {
+     "dan": 12,
+     "holat_rangi": "sariq",
+     "holat_matni": "Наблюдайте, обратитесь к врачу",
+     "javob": "Чаще всё обходится. Если удар сильнее лёгкого, обратитесь к врачу."
+    }
+   ]
+  },
+  "p_kuyish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_kuyish",
+   "tartib": 50,
+   "yorliq": "Обжёгся",
+   "belgi": "xavfsizlik",
+   "sinonimlar": [
+    "ожог",
+    "обжегся",
+    "обжёгся",
+    "пролил чай",
+    "кипяток",
+    "ошпарился",
+    "утюг",
+    "волдырь"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Сразу охлаждайте",
+   "javob": "Охлаждайте 20 минут прохладной проточной водой. Если есть пузырь или ожог большой, покажите врачу.",
+   "nima_qilay": [
+    {
+     "matn": "Остальное тело держите в тепле, неприлипшую одежду снимите.",
+     "manba_maydon": "kutubxona/muammolar.json: p_kuyish.birinchi_yordam[1]"
+    },
+    {
+     "matn": "Затем накройте чистой тканью, которая не липнет к ране.",
+     "manba_maydon": "kutubxona/muammolar.json: p_kuyish.birinchi_yordam[2]"
+    },
+    {
+     "matn": "Лёд, масло и зубную пасту нельзя, пузырь не прокалывайте.",
+     "manba_maydon": "kutubxona/muammolar.json: p_kuyish.birinchi_yordam[3]"
+    }
+   ]
+  },
+  "p_zahar": {
+   "manba_maydon": "kutubxona/muammolar.json: p_zahar",
+   "tartib": 51,
+   "yorliq": "Проглотил ядовитое",
+   "belgi": "xavfsizlik",
+   "sinonimlar": [
+    "отравление",
+    "отравился",
+    "проглотил таблетки",
+    "выпил лекарство",
+    "бытовая химия",
+    "уксус",
+    "проглотил батарейку",
+    "угарный газ"
+   ],
+   "holat_rangi": "qizil",
+   "holat_matni": "Звоните 103",
+   "javob": "Пусть выплюнет остатки, рвоту не вызывайте и сразу звоните 103 или 112.",
+   "nima_qilay": [
+    {
+     "matn": "Заберите вещество, пусть выплюнет остатки, но рвоту не вызывайте.",
+     "manba_maydon": "kutubxona/muammolar.json: p_zahar.birinchi_yordam[0]"
+    },
+    {
+     "matn": "Попало на кожу: снимите одежду, промывайте тёплой водой 15 минут.",
+     "manba_maydon": "kutubxona/muammolar.json: p_zahar.birinchi_yordam[1]"
+    },
+    {
+     "matn": "Если это газ или дым, сразу вынесите на свежий воздух.",
+     "manba_maydon": "kutubxona/muammolar.json: p_zahar.birinchi_yordam[2]"
+    }
+   ]
+  },
+  "p_tutqanoq": {
+   "manba_maydon": "kutubxona/muammolar.json: p_tutqanoq",
+   "tartib": 52,
+   "yorliq": "Начались судороги",
+   "belgi": "isitma",
+   "sinonimlar": [
+    "судороги",
+    "припадок",
+    "приступ",
+    "трясёт",
+    "закатил глаза",
+    "судороги при температуре",
+    "эпилепсия"
+   ],
+   "holat_rangi": "qizil",
+   "holat_matni": "Если впервые, звоните 103",
+   "javob": "Уложите на бок, засеките время. Впервые или дольше 5 минут — вызывайте 103.",
+   "nima_qilay": [
+    {
+     "matn": "Уложите на пол набок, уберите твёрдые и острые предметы.",
+     "manba_maydon": "kutubxona/muammolar.json: p_tutqanoq.birinchi_yordam[0]"
+    },
+    {
+     "matn": "Ничего не кладите в рот, не удерживайте руки и ноги.",
+     "manba_maydon": "kutubxona/muammolar.json: p_tutqanoq.birinchi_yordam[1]"
+    },
+    {
+     "matn": "Смотрите на часы и не отходите.",
+     "manba_maydon": "kutubxona/muammolar.json: p_tutqanoq.birinchi_yordam[2]"
+    }
+   ]
+  },
+  "p_ich_ketish": {
+   "manba_maydon": "kutubxona/muammolar.json: p_ich_ketish",
+   "tartib": 53,
+   "yorliq": "Понос",
+   "belgi": "hojat",
+   "sinonimlar": [
+    "понос",
+    "диарея",
+    "жидкий стул",
+    "расстройство желудка",
+    "обезвоживание",
+    "кишечная инфекция"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Давайте пить, наблюдайте",
+   "javob": "Главная опасность — обезвоживание. Давайте больше пить, при его признаках — сразу к врачу.",
+   "nima_qilay": [
+    {
+     "matn": "Не прекращайте кормить грудью, кормите чаще обычного.",
+     "manba_maydon": "kutubxona/muammolar.json: p_ich_ketish.birinchi_yordam[0]"
+    },
+    {
+     "matn": "Купите ОРС в аптеке, не делайте из соли и сахара.",
+     "manba_maydon": "kutubxona/muammolar.json: p_ich_ketish.birinchi_yordam[1]"
+    },
+    {
+     "matn": "Соки и газировку не давайте, о лекарствах спросите врача.",
+     "manba_maydon": "kutubxona/muammolar.json: p_ich_ketish.birinchi_yordam[2]"
+    }
+   ]
+  },
+  "p_toshma": {
+   "manba_maydon": "kutubxona/muammolar.json: p_toshma",
+   "tartib": 54,
+   "yorliq": "Появилась сыпь",
+   "belgi": "isitma",
+   "sinonimlar": [
+    "сыпь",
+    "высыпания",
+    "пятна",
+    "покраснела кожа",
+    "корь",
+    "ветрянка",
+    "аллергия"
+   ],
+   "holat_rangi": "sariq",
+   "holat_matni": "Врач в течение суток",
+   "javob": "Сыпь по всему телу пусть осмотрит врач. Если есть температура, идите сразу.",
+   "nima_qilay": [
+    {
+     "matn": "Нажмите на пятно пальцем: если не бледнеет, срочно за помощью.",
+     "manba_maydon": "kutubxona/muammolar.json: p_toshma.birinchi_yordam[0]"
+    },
+    {
+     "matn": "При температуре держите подальше от других детей и беременных.",
+     "manba_maydon": "kutubxona/muammolar.json: p_toshma.birinchi_yordam[1]"
+    },
+    {
+     "matn": "Коротко подстригите ногти, не давайте расчёсывать.",
+     "manba_maydon": "kutubxona/muammolar.json: p_toshma.birinchi_yordam[2]"
+    }
+   ]
+  },
+  "p_yotal": {
+   "manba_maydon": "kutubxona/muammolar.json: p_yotal",
+   "tartib": 55,
+   "yorliq": "Кашляет",
+   "belgi": "nafas",
+   "sinonimlar": [
+    "кашель",
+    "простуда",
+    "простыл",
+    "хрипит",
+    "тяжело дышит",
+    "мокрота",
+    "насморк"
+   ],
+   "holat_rangi": "qizil",
+   "holat_matni": "Сразу к врачу",
+   "javob": "Если кашляет ребёнок 3 месяцев или младше, обратитесь к врачу при первых признаках.",
+   "nima_qilay": [
+    {
+     "matn": "Давайте больше пить; до 1 года — грудное молоко или смесь.",
+     "manba_maydon": "kutubxona/muammolar.json: p_yotal.birinchi_yordam[0]"
+    },
+    {
+     "matn": "Мёд до 1 года нельзя, потом — ½–1 чайная ложка.",
+     "manba_maydon": "kutubxona/muammolar.json: p_yotal.birinchi_yordam[1]"
+    },
+    {
+     "matn": "Не давайте сами средства от кашля, берегите от табачного дыма.",
+     "manba_maydon": "kutubxona/muammolar.json: p_yotal.birinchi_yordam[2]"
+    }
+   ],
+   "yosh_boyicha": [
+    {
+     "dan": 4,
+     "holat_rangi": "sariq",
+     "holat_matni": "Врач в течение суток",
+     "javob": "Если кашляет ребёнок до 6 месяцев, обратитесь к врачу в течение 24 часов."
+    },
+    {
+     "dan": 6,
+     "holat_rangi": "sariq",
+     "holat_matni": "Наблюдайте, следите за дыханием",
+     "javob": "Чаще кашель от простуды. Если дышать трудно или дыхание участилось, сразу к врачу."
+    }
+   ]
   }
  }
 }

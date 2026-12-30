@@ -1501,6 +1501,25 @@ strong {
   color: var(--siyoh);
 }
 
+/* 103 yoki 112: javobdagi eng muhim boʻlak, toʻliq qizil fonda oq matn (ikkala mavzuda bir xil). */
+.tez_yordam {
+  background: color-mix(in srgb, var(--qizil) 86%, var(--ustki));
+}
+
+.tez_yordam .kichik-nom,
+.tez_yordam .satrlar li {
+  color: var(--qogoz);
+}
+
+.tez_yordam .satrlar li {
+  border-color: color-mix(in srgb, var(--qogoz) 28%, transparent);
+}
+
+.tez_yordam .shakl {
+  fill: var(--qogoz);
+  stroke: var(--qogoz);
+}
+
 .hukm-qator {
   display: flex;
   flex-wrap: wrap;

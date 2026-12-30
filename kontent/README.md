@@ -33,7 +33,8 @@ Tekshiruv: `node skriptlar/tekshir.mjs` (ilova yigʻilganda ham ishlaydi). U qam
 | `uz/olchamlar.json`, `ru/olchamlar.json` | «Oʻlchamlar» kartasidagi jumla; raqam va izohlar bazadagi `kutubxona/olchamlar.json` dan | 1 |
 | `uz/afsonalar.json` | «Xavotir olmang» jumlasi | 38 |
 | `uz/natijalar.json` | «Oʻsish» natija matnlari | 31 |
-| `uz/savollar.json` | «Savol» tashvishlari | 48 |
+| `uz/savollar.json` | «Savol» tashvishlari | 55 |
+| `shoshilinch.json` | «Savol» → «Hammasi» boshidagi «Shoshilinch» guruhi: tashvish kalitlari, tartibi bilan | 8 |
 | `uz/metodlar.json` | «Savol»dagi mashhur metodlar: bazada `hukm` maydoni bor hammasi | 22 |
 | `ru/` | Xuddi shu tuzilma, rus tilida, va `ru/baza/`: «Batafsil» matnlari tarjimasi (pastda) | |
 | `namuna_*.json` | Birinchi namunalar (tarix uchun; ilova ishlatmaydi) | 3 |
@@ -151,8 +152,8 @@ Bazadagi har xil `svetofor.<rang>.harakat` matni uchun bitta yozuv. `manba_matn`
   - `sariq`: qolgan hammasi (shubha boʻlsa ham sariq). Sariq holat matni yoki javobi shifokorga (yoki psixolog, logopedga) yoʻnaltiradi.
 - `yosh_boyicha` (ixtiyoriy): bazada bir yosh uchun odatiy, keyingisi uchun shifokorga deyilgan boʻlsa. Masalan `p_soz12`: 12 oyda yashil, `{"dan": 15, "holat_rangi": "sariq", "holat_matni": "…", "javob": "…"}`. Bola `dan` oyga yetganda rang, holat va javob (berilsa) almashadi. `dan` tashvishning yosh oraligʻi ichida boʻladi; matnlar ham bazadan.
 - `kun_boyicha` (ixtiyoriy): xuddi shunday, lekin kunda (`dan_kun`), chunki dastlabki haftalarda oy yetmaydi. Masalan `p_vazn`: 21 kundan sariq «Shifokorga koʻrsating». Faqat kartaning yosh oraligʻida ishlaydi.
-- `darhol` bu yerda yozilmaydi: bazadagi `darhol` (qachon 103 yoki 112) javobning eng tepasida toʻliq chiqadi.
-- `nima_qilay`: 3 tagacha band, har biri bazadagi maydondan (`manba_maydon` bilan). Bazada maslahat boʻlmasa, boʻsh roʻyxat.
+- `tez_yordam` va `darhol` bu yerda yozilmaydi: bazadan toʻliq chiqadi. Avval `tez_yordam` («103 yoki 112 ga qoʻngʻiroq qiling»), keyin `darhol` («Kutmasdan shifokorga»). `tez_yordam` bor har tashvish `shoshilinch.json` roʻyxatida turadi.
+- `nima_qilay`: 3 tagacha band, har biri bazadagi maydondan (`manba_maydon` bilan). Bazada `birinchi_yordam` boʻlsa, oʻzbekcha band uning qadami bilan soʻzma-soʻz bir xil. Bazada maslahat boʻlmasa, boʻsh roʻyxat.
 - «Shifokorga qachon?» matni bu yerda yozilmaydi: bazadagi `qachon_shifokorga` toʻliq chiqadi.
 
 ### Metodlar: `uz/metodlar.json`
@@ -186,7 +187,7 @@ Bazadagi har xil `svetofor.<rang>.harakat` matni uchun bitta yozuv. `manba_matn`
 | `ru/baza/kartalar.json` | `{ "<karta>": { "oraliq_izoh", "nega_muhim", "qizil_belgilar": [...] } }`; `qizil_belgilar` soni bazadagi qizil shart boʻlaklari bilan teng |
 | `ru/baza/mashgulotlar.json` | `nomi, maqsad, materiallar, qadamlar, xavfsizlik, osonroq, qiyinroq` |
 | `ru/baza/afsonalar.json` | `afsona, haqiqat` |
-| `ru/baza/muammolar.json` | `nomi, izoh, qachon_shifokorga` |
+| `ru/baza/muammolar.json` | `nomi, izoh, birinchi_yordam, tez_yordam, darhol, qachon_shifokorga` (bazada bori) |
 | `ru/baza/metodlar.json` | `nomi, goya, qadamlar, dalil_izoh, ehtiyot`, faqat hukmi bor metodlar |
 | `ru/baza/manbalar.json` | `{ "S01": "…" }`: manba nomi (inglizcha sarlavha oʻzgarmaydi) |
 | `ru/baza/olchamlar.json` | `{ "oraliq": { "matn": "…" } }`: oʻlchamlar izohlari |

@@ -1,6 +1,8 @@
 # Shoshilinch mavzular: qoralama
 
-Holati: **qoralama, tasdiqlanmagan** (2026-12-30). Bazaga ham, ilovaga ham qoʻshilmagan. Egasi tasdiqlagach qoʻshiladi, keyin pediatr tekshiradi.
+Holati: **qoralama** (2026-12-30). Egasi tasdigʻi bilan bazaga va ilovaga qoʻshildi (57-qaror), ilovada «Qoralama» belgisi bilan turibdi. Pediatr hali tekshirmagan: 13 savol «Pediatrga savol» qatorlarida va `savol-javoblari.xlsx` ning 16–22-qatorlarida.
+
+Bazaga oʻtkazganda asosiy javobdagi uch fakt baza matnida ham yozildi: «Salqin oqar suvda 20 daqiqa sovuting» (`birinchi_yordam`), «Eng katta xavf suvsizlanish, shuning uchun koʻproq ichiring» va «Yoʻtalning koʻpi shamollashdan» (`izoh`). Boshqa gap oʻzgarmadi.
 
 Yetti mavzu: yiqilish, kuyish, zaharlanish, tutqanoq, ich ketishi, toshma, yoʻtal. Har gap yonidagi kod manba sahifasini ochadi: A — Amerika pediatriya akademiyasi (AAP), J — Jahon sogʻliqni saqlash tashkiloti (JSST). Matn oʻz soʻzimiz bilan yozilgan, 164 gapning har biri sahifadagi asl jumla bilan solishtirilgan.
 
@@ -361,11 +363,11 @@ Biz qoʻshgan ikki narsa: manbadagi 911 oʻrniga **103 yoki 112** yozildi, AQSh 
 - Yoʻtal necha kundan keyin koʻrsatilsin: AAP ning bir sahifasi 10 kun, ikkinchisi 3 hafta deydi. Ehtiyotkorini (10 kun) oldik. Maʼqulmi?
 - Asal miqdori AAP dan olindi (1 yoshdan ½–1 choy qoshiq). Qolsinmi yoki faqat «1 yoshgacha asal bermang» yetarlimi?
 
-## Ilovada nima oʻzgaradi
+## Ilovada nima oʻzgardi
 
-- Javobda yangi bolak: «103 yoki 112 ga qoʻngʻiroq qiling». U «Kutmasdan shifokorga» dan yuqorida turadi. Bazada yangi maydon: `tez_yordam`.
+- Javobda yangi boʻlak: «103 yoki 112 ga qoʻngʻiroq qiling». U «Kutmasdan shifokorga» dan yuqorida turadi. Bazada yangi maydon: `tez_yordam`.
 - «Hammasi» roʻyxati boshida «Shoshilinch» guruhi: shu yetti mavzu va «Boʻgʻilish».
-- Har mavzuga bitta yuz rasmi (generatordan), ruscha tarjima, `savol-javoblari.xlsx` ga yetti qator. Tashvishlar soni 48 dan 55 ga oshadi.
+- Har mavzuga bitta yuz rasmi (generatordan), ruscha tarjima, `savol-javoblari.xlsx` ga yetti qator. Tashvishlar soni 48 dan 55 ga oshdi.
 
 ## Manbalar
 

@@ -305,7 +305,7 @@ export function hukmliMetodlar() {
   return [...bazaniOqi().metodlar.values()].filter((m) => m.hukm)
 }
 
-/** «Savol» ekrani: 48 tashvish va hukmi bor mashhur metodlar. */
+/** «Savol» ekrani: 55 tashvish va hukmi bor mashhur metodlar. */
 export function savollarPaketi(til) {
   const baza = bazaniOqi()
   const qisqa = oqi(til, 'savollar.json')
@@ -343,7 +343,7 @@ export function savollarPaketi(til) {
       // Kunlar bilan oʻlchanadigan chegara: «3 haftada ham vazniga qaytmasa» (oy nuqtasi buni bilmaydi).
       ...(q.kun_boyicha ? { kun_boyicha: q.kun_boyicha.map((b) => ({ dan: b.dan_kun, rang: b.holat_rangi, holat_matni: b.holat_matni, javob: b.javob })) } : {}),
       nima_qilay: (q.nima_qilay ?? []).map((b) => b.matn),
-      ...bazaMatni(til, 'muammolar.json', p.id, ['nomi', 'izoh', 'qachon_shifokorga', 'darhol'], p),
+      ...bazaMatni(til, 'muammolar.json', p.id, ['nomi', 'izoh', 'qachon_shifokorga', 'darhol', 'tez_yordam'], p),
       m: p.manba ?? [],
     }
   })
@@ -372,7 +372,7 @@ export function savollarPaketi(til) {
     }
   })
   metodlar.sort((a, b) => a.tartib - b.tartib)
-  return bolinmas({ til, holat: qisqa.holat, yozuvlar, metodHolati: qisqaMetod.holat, metodlar, manbalar })
+  return bolinmas({ til, holat: qisqa.holat, yozuvlar, shoshilinch: umumiyFayl('shoshilinch.json').savollar, metodHolati: qisqaMetod.holat, metodlar, manbalar })
 }
 
 /**

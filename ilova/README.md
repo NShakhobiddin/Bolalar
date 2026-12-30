@@ -41,7 +41,7 @@ Telefonda koʻrish: kompyuter va telefon bitta Wi-Fi da boʻlsa, `npm run dev` c
 
 - `virtual:polapon/kontent`: tillar, yosh nuqtalari, interfeys matnlari;
 - `virtual:polapon/yosh/<til>/<oy>`: bitta yosh nuqtasining hamma matni (har biri alohida fayl, 20–36 KB, kerak boʻlganda yuklanadi);
-- `virtual:polapon/savol/<til>`: 48 tashvish.
+- `virtual:polapon/savol/<til>`: 55 tashvish va «Shoshilinch» guruhi (`kontent/shoshilinch.json`).
 
 Kontentda xato boʻlsa (manba maydoni yoʻq, raqam bazadagidan farq qiladi, soʻz chegarasi oshgan), yigʻish toʻxtaydi.
 

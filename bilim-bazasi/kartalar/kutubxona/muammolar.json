@@ -817,5 +817,179 @@
       "S42",
       "S38"
     ]
+  },
+  {
+    "id": "p_yiqilish",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      96
+    ],
+    "nomi": "Yiqilish va bosh urilishi",
+    "izoh": "Ko'pincha faqat shish yoki ko'karish qoladi. Qonasa, toza mato bilan 10 daqiqa bosib turing. Uyg'otganda sizni tanishini, gapi va yurishi odatdagidekligini tekshiring. Birinchi 24 soat yonida katta odam bo'lsin, birinchi kecha bir xonada uxlang. Aspirin bermang: qonash xavfini oshiradi.",
+    "birinchi_yordam": [
+      "Shishgan joyga ho'l matoga o'ralgan sovuq narsani 20 daqiqa bosing.",
+      "Birinchi 2 soat yonidan ketmang, yotib dam olsin.",
+      "Uxlasa bo'ladi, 2 soatdan keyin uyg'otib tekshiring."
+    ],
+    "tez_yordam": "hushini yo'qotsa; tutqanoq tutsa; uyg'otish qiyin bo'lsa; gapi chalkash yoki tushunarsiz bo'lsa; yurishi beqaror, qo'l-oyog'i kuchsiz bo'lsa; bo'ynini odatdagidek qimirlata olmasa (bo'yniga tegmang, qimirlatmang); kuchli qon ketib, to'xtamasa",
+    "darhol": "uyg'oq, lekin sust, javobi sekin yoki o'zini odatdagidek tutmasa; 2 marta yoki undan ko'p qussa; yig'isi to'xtamasa yoki boshi qattiq og'risa; chaqaloq emmasa yoki ovqat yemasa; bo'yni og'risa; ko'ziga xira yoki ikkita ko'rinsa; bir ko'z qorachig'i ikkinchisidan katta bo'lsa; burni yoki qulog'idan qon yo suvsimon suyuqlik kelsa; shish 2,5 sm dan katta bo'lsa yoki bosh suyagi botib qolsa; balanddan yiqilsa, qattiq narsa bilan zarb yesa yoki avtohalokatda bo'lsa; yarasi ochiq qolsa yoki 10 daqiqa bossangiz ham qon to'xtamasa",
+    "qachon_shifokorga": "1 yoshgacha bo'lsa — har doim, kutmasdan; yengil urilishdan kuchliroq bo'lsa; boshi 24 soatdan uzoq og'risa",
+    "manba": [
+      "S209",
+      "S210",
+      "S211"
+    ]
+  },
+  {
+    "id": "p_kuyish",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      96
+    ],
+    "nomi": "Kuyish",
+    "izoh": "Kichik bolalar ko'proq issiq suyuqlik, jomrak suvi va bug'dan kuyadi. Kuyish katta bo'lsa, sovutaman deb tez yordamni kechiktirmang. Yopishgan kiyimni tortmang, atrofini qirqing. Kimyoviy modda tegsa, kiyimini yechib, ko'p suv bilan yuving. Bolani ko'targanda issiq choy yoki ovqat ushlamang.",
+    "birinchi_yordam": [
+      "Salqin oqar suvda 20 daqiqa sovuting.",
+      "Sovutayotganda qolgan badani iliq tursin, yopishmagan kiyimni yeching.",
+      "Keyin toza, yaraga yopishmaydigan mato bilan yoping.",
+      "Muz, yog', tish pastasi surtmang, pufakni yormang."
+    ],
+    "tez_yordam": "pufakli yoki chuqur kuyish katta joyni egallasa; yuzi kuyib, nafasi qiyinlashsa; olov yoki tutundan keyin nafasi qiyinlashsa; uyg'otish qiyin bo'lsa yoki gapi chalkashsa",
+    "darhol": "kuygan joy oqarsa, qoraysa yoki sezmasa; pufakli, shishgan joy bolaning qo'l panjasidan katta bo'lsa; yuzi, ko'zi, og'zi, qo'l yoki oyoq panjasi, bo'g'imi yoki jinsiy a'zosi kuysa; kuyish qo'l yoki oyoqni aylanib o'tsa; tokdan yoki kimyoviy moddadan kuysa; olov yoki tutundan keyin yo'talsa; qizarish yoyilsa, shishsa yoki yiringlasa; og'riq dorisidan 2 soat o'tib ham qattiq og'risa",
+    "qachon_shifokorga": "pufak chiqsa — 24 soat ichida; qizarish va og'riq bir necha soatdan oshsa; 10 kunda bitmasa",
+    "manba": [
+      "S212",
+      "S213",
+      "S214",
+      "S215"
+    ]
+  },
+  {
+    "id": "p_zahar",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      96
+    ],
+    "nomi": "Zaharlanish",
+    "izoh": "Kichik bolalar ko'proq dori va uy kimyosidan zaharlanadi. Ko'zga tegsa, qovog'ini ochib, xona haroratidagi suvni ko'zning ichki burchagiga 15 daqiqa quying. Dori va kimyoviy vositalarni o'z idishida, qulflab, bola ko'rmaydigan joyda saqlang. Ularni ichimlik idishiga quymang, dorini «konfet» demang.",
+    "birinchi_yordam": [
+      "Qo'lidagini oling, og'zidagi qoldiqni tupurtiring, lekin qustirmang.",
+      "Teriga tegsa, kiyimini yechib, iliq suvda 15 daqiqa yuving.",
+      "Gaz yoki tutun bo'lsa, darhol toza havoga olib chiqing."
+    ],
+    "tez_yordam": "hushsiz bo'lsa; nafas olmasa; tutqanoq tutsa",
+    "darhol": "tugma batareya yutsa yoki u burni, qulog'i, tomog'ida qolsa: 2 soatdayoq og'ir zarar yetishi mumkin; dori, uy kimyosi, kerosin yoki benzin, pestitsid, nikotin suyuqligidan ozgina yutsa ham",
+    "qachon_shifokorga": "zaharli narsa yutsa, hidlasa yoki badaniga tegsa — kutmasdan shifokorga yoki 103, 112 ga",
+    "manba": [
+      "S216"
+    ]
+  },
+  {
+    "id": "p_tutqanoq",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      96
+    ],
+    "nomi": "Tutqanoq",
+    "izoh": "Isitma paytidagi tutqanoq 100 boladan 3–4 tasida bo'ladi, 6 oydan 5 yoshgacha, ko'pincha 12–18 oylikda. Odatda 1–2 daqiqadan kam davom etadi. Ko'pi qisqa bo'ladi va miyaga zarar yetkazmaydi. Isitma dorisi haroratni tushiradi, lekin tutqanoqning oldini olmaydi.",
+    "birinchi_yordam": [
+      "Yerga yonboshlatib yotqizing, qattiq va o'tkir narsalarni uzoqlashtiring.",
+      "Og'ziga hech narsa solmang, qo'l-oyog'ini bosib turmang.",
+      "Soatga qarang va yonidan ketmang."
+    ],
+    "tez_yordam": "birinchi marta tutsa; 5 daqiqadan uzoq davom etsa; orada o'ziga kelmay, ketma-ket tutsa; tugagandan keyin uyg'onmasa; nafasi qiyinlashsa; tutqanoq paytida jarohat olsa yoki suvda bo'lsa; qandli diabeti yoki hayotga xavfli boshqa kasalligi bo'lsa",
+    "qachon_shifokorga": "har qanday tutqanoqdan keyin, o'zi o'tib ketsa ham",
+    "manba": [
+      "S217",
+      "S218"
+    ]
+  },
+  {
+    "id": "p_ich_ketish",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      96
+    ],
+    "nomi": "Ich ketishi",
+    "izoh": "Eng katta xavf suvsizlanish, shuning uchun ko'proq ichiring. Kuniga 3 marta va undan ko'p suyuq kelsa, bu ich ketishi. Emadigan chaqaloqning yumshoq najasi esa odatiy. Ko'pincha virusdan bo'ladi. Yengil bo'lsa, odatdagi ovqatini bering. JSST rux (sink) ham tavsiya qiladi: miqdorini shifokor aytadi.",
+    "birinchi_yordam": [
+      "Emizishni to'xtatmang, odatdagidan tez-tez emizing.",
+      "ORS eritmasini dorixonadan oling, uyda tuz-shakardan tayyorlamang.",
+      "Sharbat va gazli suv bermang, dorini shifokordan so'rang."
+    ],
+    "tez_yordam": "qimirlamay yotsa; turolmaydigan darajada holsiz bo'lsa yoki boshi aylansa; ko'zi cho'kib, siydigi va ko'z yoshi kelmay, bo'shashib qolsa; najasida ko'p qon bo'lsa yoki qon qussa",
+    "darhol": "8 soatdan uzoq siymasa; og'zi quruq bo'lsa, yig'laganda ko'z yoshi chiqmasa; chaqaloqning liqildog'i cho'ksa; icholmasa yoki juda yomon ichsa; najasida qon bo'lsa; 24 soatda 10 marta va undan ko'p suvdek ketsa; 1 oygacha chaqaloqda 24 soatda 3 marta va undan ko'p ketsa; ichganini 3 marta va undan ko'p qussa yoki qusug'i yashil bo'lsa; qorni 2 soatdan uzoq to'xtovsiz og'risa yoki shishsa; 3 oygacha isitma chiqsa yoki harorat 40°C dan oshsa",
+    "qachon_shifokorga": "24 soatda 6 marta va undan ko'p suvdek ketsa; isitma 1–2 kundan oshsa; 2 haftadan uzoq davom etsa",
+    "manba": [
+      "S219",
+      "S220",
+      "S221",
+      "S222"
+    ]
+  },
+  {
+    "id": "p_toshma",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      96
+    ],
+    "nomi": "Toshma",
+    "izoh": "Mayda pushti toshmalarning ko'pi virusdan bo'ladi va ko'pincha 48 soatda o'tadi. Qizamiqda avval isitma, yo'tal, tumov va ko'z qizarishi bo'ladi, toshma 3–5 kundan keyin yuz va bo'yindan boshlanadi. Emlanmagan kichik bolada u og'ir o'tishi mumkin.",
+    "birinchi_yordam": [
+      "Dog'ni barmoq bilan bosing: oqarmasa, kutmasdan yordam oling.",
+      "Isitmasi bo'lsa, boshqa bolalar va homiladorlardan uzoqroq tuting.",
+      "Tirnog'ini kalta oling, qashlashiga yo'l qo'ymang."
+    ],
+    "tez_yordam": "isitma bilan binafsha yoki to'q qizil dog', nuqtalar chiqsa; toshma to'satdan chiqib, tez yoyilsa; nafas olishi yoki yutinishi qiyinlashsa; qimirlamasa yoki turolmaydigan darajada holsiz bo'lsa; bo'yni qattiq qotib, boshi og'rib, isitmasi chiqsa",
+    "darhol": "binafsha yoki to'q qizil dog'lar isitmasiz chiqsa ham; uyg'oq, lekin atrofga e'tiborsiz bo'lsa; toshma bilan birga isitma chiqsa; terida katta pufaklar chiqsa yoki teri varaq-varaq ko'chsa; labida qonli qaloq paydo bo'lsa; oxirgi 3 kunda retseptli dori ichgan bo'lsa",
+    "qachon_shifokorga": "toshma badanga yoyilgan bo'lsa, boshqa belgi bo'lmasa ham — 24 soat ichida",
+    "manba": [
+      "S219",
+      "S223",
+      "S224"
+    ]
+  },
+  {
+    "id": "p_yotal",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      96
+    ],
+    "nomi": "Yo'tal",
+    "izoh": "Yo'talning ko'pi shamollashdan. Yo'tal o'pkani himoya qiladi, uni butunlay to'xtatish shart emas. Sariq yoki yashil balg'am shamollashda odatiy, antibiotik bunda yordam bermaydi. Tez nafas olish yoki ko'krak qafasi ostining ichiga tortilishi zotiljam belgisi bo'lishi mumkin.",
+    "birinchi_yordam": [
+      "Ko'proq suyuqlik bering; 1 yoshgacha ona suti yoki aralashma.",
+      "1 yoshgacha asal bermang, 1 yoshdan ½–1 choy qoshiq mumkin.",
+      "Yo'tal dorisini shifokorsiz bermang, tamaki tutunidan uzoq tuting."
+    ],
+    "tez_yordam": "har nafasga qiynalsa, gapira yoki yig'lay olmasa; yo'talmaganda ham labi yoki yuzi ko'karsa; hushidan ketsa yoki nafasi to'xtasa",
+    "darhol": "nafas olganda qovurg'a orasi ichiga tortilsa; odatdagidan ancha tez nafas olsa; nafas olganda dag'al, chiqarganda hushtakdek ovoz kelsa; yo'talganda labi yoki yuzi ko'karsa; tomog'iga mayda narsa tiqilgan bo'lishi mumkin bo'lsa; uyg'oq, lekin atrofga e'tiborsiz bo'lsa; chaqaloq emolmasa yoki icholmasa; yo'talganda qon chiqsa; 3 oygacha isitma chiqsa yoki harorat 40°C dan oshsa",
+    "qachon_shifokorga": "3 oylik va undan kichik bo'lsa — birinchi belgidayoq, 6 oygacha — 24 soat ichida; yo'tal xuruji to'xtamasa; qulog'i og'risa; isitma 3 kundan oshsa yoki 24 soat tushib, yana ko'tarilsa; kunduzgi yo'tal 10 kundan oshsa",
+    "manba": [
+      "S225",
+      "S226",
+      "S227"
+    ]
   }
 ]

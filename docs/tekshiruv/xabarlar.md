@@ -12,7 +12,7 @@ Fayllar: `savol-javoblari.xlsx`, `osish-savollari.xlsx`
 >
 > Matnlarni sunʼiy intellekt yordamida CDC, JSST va AAP manbalari asosida tayyorladik. Hali birorta mutaxassis tekshirmagan, ilovada ham «Qoralama» deb turibdi. Pediatr sifatida koʻrib bera olasizmi?
 >
-> Eng muhimi: savol-javoblari.xlsx, «Tekshiruv» varagʻidagi birinchi 15 qator. Bular xavfsizlikka oid javoblar: isitma, sariqlik, boʻgʻilish va boshqalar. Ona koʻradigan matn, manbasi va bizning savolimiz yonma-yon turibdi. Siz faqat sariq kataklarni toʻldirasiz.
+> Eng muhimi: savol-javoblari.xlsx, «Tekshiruv» varagʻidagi birinchi 22 qator. Bular xavfsizlikka oid javoblar: isitma, sariqlik, boʻgʻilish, bosh urilishi, kuyish, tutqanoq va boshqalar. Shoshilinch mavzular 16–22-qatorlarda. Ona koʻradigan matn, manbasi va bizning savolimiz yonma-yon turibdi. Siz faqat sariq kataklarni toʻldirasiz.
 >
 > Vaqtingiz boʻlsa: osish-savollari.xlsx, «Qoida» varagʻidagi 12 savol. Ilova onani qachon shifokorga yuborishi shu yerda hal boʻladi.
 >

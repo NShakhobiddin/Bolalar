@@ -88,6 +88,7 @@ export function qidir<T extends Qidiriladigan>(yozuvlar: T[], sorov: string, soz
     if (soz === 'не') return ` ${matn} `.includes(' не ')
     return sozBoshidan ? ` ${matn}`.includes(` ${soz}`) : matn.includes(soz)
   }
+  const butun = tenglashtir(sorov)
   const natija: { t: T; ball: number }[] = []
   for (const t of yozuvlar) {
     const yorliq = tenglashtir(t.yorliq)
@@ -102,6 +103,8 @@ export function qidir<T extends Qidiriladigan>(yozuvlar: T[], sorov: string, soz
         break
       }
     }
+    // Soʻrov yorliq yoki sinonimning oʻzi boʻlsa, oldinga: «упал» avval yiqilish, keyin «Упало настроение».
+    if ([t.yorliq, ...t.sinonimlar].some((x) => tenglashtir(x) === butun)) ball += 2
     if (hammasi) natija.push({ t, ball })
   }
   return natija.sort((a, b) => b.ball - a.ball || a.t.tartib - b.t.tartib).map((n) => n.t)

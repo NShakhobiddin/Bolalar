@@ -56,6 +56,19 @@ test('yosh boʻyicha rang bazadagi chegaraga mos: koʻz 2 oy, yurish 15 oy, tuva
   }
 })
 
+test('shoshilinch mavzular: rang yosh chegarasida almashadi, qidiruvda birinchi chiqadi', () => {
+  for (const [id, oy] of [['p_yiqilish', 12], ['p_yotal', 4]]) {
+    assert.equal(yoshdaKorinishi(karta('uz', id), oy - 1).rang, 'qizil', `${id}, ${oy} oydan oldin`)
+    assert.equal(yoshdaKorinishi(karta('uz', id), oy).rang, 'sariq', `${id}, ${oy} oyda`)
+  }
+  for (const [soz, id] of [['yiqildi', 'p_yiqilish'], ['kuydi', 'p_kuyish'], ['zaharlandi', 'p_zahar'], ['tutqanoq', 'p_tutqanoq'], ['ich ketish', 'p_ich_ketish'], ['toshma', 'p_toshma'], ['yoʻtal', 'p_yotal']]) {
+    for (const oy of [0, 9, 24, 60]) assert.equal(birinchi('uz', soz, oy), id, `«${soz}», ${oy} oy`)
+  }
+  for (const [soz, id] of [['упал', 'p_yiqilish'], ['ожог', 'p_kuyish'], ['отравился', 'p_zahar'], ['судороги', 'p_tutqanoq'], ['понос', 'p_ich_ketish'], ['сыпь', 'p_toshma'], ['кашель', 'p_yotal']]) {
+    for (const oy of [0, 9, 24, 60]) assert.equal(birinchi('ru', soz, oy), id, `«${soz}», ${oy} oy`)
+  }
+})
+
 test('yashil javob faqat oʻz yoshida yashil, sariq va qizil har yoshda koʻrinadi', () => {
   const vazn = karta('uz', 'p_vazn')
   assert.equal(boshqaYosh(vazn, 0), false)
@@ -66,8 +79,10 @@ test('yashil javob faqat oʻz yoshida yashil, sariq va qizil har yoshda koʻrina
 test('xavfli belgilar alohida va ikki tilda bir xil sonda', () => {
   for (const x of paket.uz) {
     const ru = karta('ru', x.id)
-    assert.equal(Boolean(x.darhol), Boolean(ru.darhol), x.id)
-    if (x.darhol) assert.equal(satrlar(x.darhol).length, satrlar(ru.darhol).length, x.id)
+    for (const maydon of ['tez_yordam', 'darhol']) {
+      assert.equal(Boolean(x[maydon]), Boolean(ru[maydon]), `${x.id}.${maydon}`)
+      if (x[maydon]) assert.equal(satrlar(x[maydon]).length, satrlar(ru[maydon]).length, `${x.id}.${maydon}`)
+    }
     assert.equal(satrlar(x.qachon_shifokorga).length, satrlar(ru.qachon_shifokorga).length, `${x.id}: «Shifokorga qachon?»`)
     assert.ok(satrlar(x.qachon_shifokorga).every((s) => s.trim().length > 3), x.id)
   }

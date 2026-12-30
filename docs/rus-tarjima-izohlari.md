@@ -19,6 +19,10 @@ Tekshiruv skripti oʻtgan: soʻz chegaralari, raqamlar (bazadagidek), « » qoʻ
 | gʻoʻldirash | 2–4 oyda «гуление», 6 oydan «лепет» | |
 | kulimsirash | «тихий смешок» (2 va 4 oy, «Почему это важно») | «улыбка» boʻlishi kerakmi |
 | tutqanoq | «судороги» | |
+| 24 soat ichida shifokorga | «Врач в течение суток» (holat, 4 soʻz) | uslub |
+| zaharli narsa yutdi | «Проглотил ядовитое» | yorliq; «Отравление» aniqroqmi |
+| qoʻl panjasi (kuyish oʻlchami) | «кисть ребёнка» | «ладонь» bilan adashtirilmasin |
+| ORS eritmasi | «ОРС» | «регидратационный раствор» deb ochib yozish kerakmi |
 | boʻyin qotishi | «скованность шеи» | tibbiy atamasi «ригидность затылочных мышц» |
 | fonologik ong | «фонематический слух» / «фонологическое восприятие» | «фонологическая осведомлённость» aniqroqmi |
 | tovushlab oʻqish | «читает по звукам» | |

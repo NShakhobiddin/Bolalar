@@ -41,11 +41,12 @@ Rasm: `dizayn/ekranlar/4-oyin.png`, `4-oyin-rejim.png`.
 
 ## 2. Savol
 
-Rasm: `dizayn/ekranlar/2-savol.png`, `2-savol-tungi.png`, `2-savol-hammasi.png`, `2-javob.png`.
+Rasm: `dizayn/ekranlar/2-savol.png`, `2-savol-tungi.png`, `2-savol-hammasi.png`, `2-javob.png`, `2-javob-shoshilinch.png`.
 
 - Sarlavha «Nima bezovta qilyapti?», qidiruv maydoni, shu yoshda koʻp soʻraladigan 6 ta tashvish (yuz, 1–2 soʻz va svetofor holati). «Hammasi» va qidiruv ham shu koʻrinishda.
+- «Hammasi» boshida «Shoshilinch» guruhi (egasi, 2026-12-30): boʻgʻilish, tutqanoq, zaharlanish, bosh urilishi, kuyish, yoʻtal, ich ketishi, toshma. Ularning javobida eng avval «103 yoki 112 ga qoʻngʻiroq qiling» turadi.
 - Tashvish bosilganda javob oynasi: yuz, svetofor holati («Bu yoshda odatiy»), bitta jumla, «Nima qilay?» va «Shifokorga qachon?».
-- Manba: `kartalar/kutubxona/muammolar.json` (`nomi`, `izoh`, `qachon_shifokorga`, `yosh`).
+- Manba: `kartalar/kutubxona/muammolar.json` (`nomi`, `izoh`, `birinchi_yordam`, `tez_yordam`, `darhol`, `qachon_shifokorga`, `yosh`).
 - Tashvish yorliqlari onaning tilida yoziladi: bazada «Nutq kechikishi», ekranda «Gapirmaydi».
 - Mashhur metodlar (2026-12-22): ona «Doman» yoki «Zaysev» deb qidirsa, hukm va bitta jumla chiqadi. Roʻyxati «Hammasi» oxirida. Manba: `kartalar/kutubxona/metodlar.json` (`hukm`, `goya`, `qadamlar`, `dalil_izoh`, `ehtiyot`).
 
