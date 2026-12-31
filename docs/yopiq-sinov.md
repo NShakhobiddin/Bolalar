@@ -8,6 +8,7 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 2. BotFather da rasmni almashtiring (`docs/bot-profil.md`, «BotFather qadamlari»).
 3. Aloqa akkaunti @nomini Claude ga yozing: ilovaga va maxfiylik siyosatiga qoʻyiladi.
 4. Bajarildi (2026-12-30): egasi ilovani iPhone da koʻrib chiqdi, kamchilik topmadi. Android hali haqiqiy telefonda koʻrilmagan: birinchi chaqiriladigan onalardan kamida uchtasi Androidda boʻlsin.
+5. Bajarildi (2026-12-31): 9:00 dagi eslatma egasining telefoniga keldi. Qolgani: `/stat` yuborib, sonlarni koʻrish.
 
 ## Kimlarni chaqirish
 

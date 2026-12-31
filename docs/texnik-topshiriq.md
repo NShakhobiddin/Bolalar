@@ -386,7 +386,7 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 | 2 | Shaxsiy maʼlumotlar qonuni: maʼlumot Telegram serverlarida turadi (CloudStorage va Serverless bazasi) | Minimal maʼlumot (7.2); yurist bilan tekshirish |
 | 3 | 3–8 yoshda kunlik karta tez-tez takrorlanadi | Chastota qarori (12-boʻlim, 5-savol), keyin kontentni koʻpaytirish |
 | 4 | Telegram Serverless yangi platforma: narxi va chegaralari hujjatda aniq emas, shartlari oʻzgarishi mumkin | Server kodi kichik va oddiy (7.3); kerak boʻlsa boshqa hostingga koʻchirish oson: frontend oddiy statik sayt, maʼlumot kam |
-| 7 | Joylangan ilova faqat egasining iPhone ida koʻrilgan (2026-12-30, kamchilik topilmadi). Android haqiqiy telefonda koʻrilmagan, eski Chromium 80–99 da sinaldi (2026-12-31) | Yopiq sinov (`docs/yopiq-sinov.md`): Android, eslatma, `/stat` |
+| 7 | Joylangan ilova faqat egasining iPhone ida koʻrilgan (2026-12-30, kamchilik topilmadi). Android haqiqiy telefonda koʻrilmagan, eski Chromium 80–99 da sinaldi (2026-12-31) | Yopiq sinov (`docs/yopiq-sinov.md`): Android, `/stat`. Eslatma iPhone ga 9:00 da keldi (2026-12-31) |
 | 5 | Rus tibbiy matnining aniqligi | Rusiyzabon mutaxassis tekshiruvi (T4) |
 | 6 | Rasmiy logo va maskot yoʻq | Vaqtinchalik oʻrinbosar; chiqarishdan oldin kerak |
 
