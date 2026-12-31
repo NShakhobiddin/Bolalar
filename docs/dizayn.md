@@ -46,6 +46,14 @@ Metod hukmi («Savol», mashhur metodlar) svetofor emas: rangsiz yorliq, belgi (
 
 Kontrast 2026-12-24 da ilovaning oʻzida oʻlchandi (uz va ru, kunduz va tun, hamma ekran): matn 4,5:1 dan past joy yoʻq.
 
+### Eski telefonlar
+
+Eng eski qoʻllanadigan brauzer: Android WebView 80 va iOS 14 (`ilova/vite.config.ts`, `target`). 2026-12-31 da haqiqiy Chromium 80, 87, 91 va 99 da koʻrildi: 87 dan boshlab koʻrinish yangi telefondagidek, 80 da oraliqlar zichroq, lekin hammasi oʻqiladi. iOS 14–15 haqiqiy telefonda sinalmagan.
+
+- Aralash rang `color-mix()` bilan yozilmaydi: tayyor qiymat `dizayn/tokens.css` ga token boʻlib qoʻshiladi (`qizil-toq`, `qizil-karta`, `ustun`, `chiziq-bosh` va boshqalar). Asosiy rang oʻzgarsa, hosilasi ham qayta hisoblanadi: ulushlar `dizayn/tokens.json` da, `hosila`.
+- `var()` bor qatorda zaxira qator ishlamaydi: brauzer qiymatni kech tekshiradi va uslubni butunlay tashlab yuboradi. Balandlik uchun `--ekran-boyi` ishlatiladi, toʻgʻridan-toʻgʻri `100dvh` emas.
+- Qoidani `ilova/sinov/eski-telefon.test.mjs` tekshiradi.
+
 ## Shakl
 
 - Kontur yoʻq. Karta fondan rangi va yumshoq soyasi (`--soya`) bilan ajraladi.

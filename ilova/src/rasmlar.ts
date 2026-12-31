@@ -38,13 +38,12 @@ export function narsaRasmi(kalit: string | undefined): string | undefined {
   return kalit ? (fayl(`narsa-${kalit}`) ?? fayl(kalit)) : undefined
 }
 
-// Oʻyin qadamlarining harakatli rasmlari: dizayn/oyinlar/<oʻyin>-<qadam>.svg.
-// `python3 -m skriptlar.oyin_rasm` yasaydi; toʻliqligini skriptlar/tekshir.mjs royxat.json boʻyicha tekshiradi.
-const oyinFayllari = import.meta.glob('../../dizayn/oyinlar/*.svg', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-}) as Record<string, string>
+let oyinFayllari: Record<string, string> = {}
+
+/** Oʻyin rasmlari manzillari: yosh va oʻyin kontenti bilan birga olinadi (kontent.ts), undan oldin kerak emas. */
+export async function oyinRasmlariniYukla(): Promise<void> {
+  oyinFayllari = (await import('./oyinRasmlari')).oyinFayllari
+}
 
 /** Oʻyin qadamining rasm kaliti (n — 0 dan): «a_burun-2». Qadam rasmi yoʻq kundalik ishda undefined. */
 export function qadamKaliti(oyin: string, n: number): string | undefined {

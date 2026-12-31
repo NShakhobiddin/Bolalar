@@ -7,7 +7,7 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 1. Bajarildi (2026-12-30): `/profil` yuborildi, bot tavsifi va buyruqlari oʻzbekcha va ruscha yangilandi.
 2. BotFather da rasmni almashtiring (`docs/bot-profil.md`, «BotFather qadamlari»).
 3. Aloqa akkaunti @nomini Claude ga yozing: ilovaga va maxfiylik siyosatiga qoʻyiladi.
-4. Bajarildi (2026-12-30): egasi ilovani oʻz telefonida koʻrib chiqdi, kamchilik topmadi. Ikkinchi turdagi telefon (iPhone yoki Android) onalar bilan sinaladi.
+4. Bajarildi (2026-12-30): egasi ilovani iPhone da koʻrib chiqdi, kamchilik topmadi. Android hali haqiqiy telefonda koʻrilmagan: birinchi chaqiriladigan onalardan kamida uchtasi Androidda boʻlsin.
 
 ## Kimlarni chaqirish
 
@@ -16,7 +16,7 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 | Nima | Nega |
 |---|---|
 | iPhone | Safari dvigateli Androiddan farq qiladi |
-| Android (arzonroq, kichik ekranli telefon ham) | Rasmlar tezligi va past ekran |
+| Android (arzonroq, kichik ekranli va 5–6 yillik telefon ham) | Rasmlar tezligi, past ekran, eski WebView |
 | Rus tilida ishlatadigan ona | Rus matnlari hali muharrirdan oʻtmagan |
 | Telegrami ruscha, oʻzi oʻzbekcha oʻqiydigan ona | Bot va ilova tili bir xil chiqishi |
 | Bolasi 6 oygacha | Yosh nuqtasi har 2 oyda almashadi (0, 2, 4, 6 oy) |

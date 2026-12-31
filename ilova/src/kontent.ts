@@ -9,6 +9,7 @@ import {
   yoshYuklagichlari,
   YOSHLAR,
 } from 'virtual:polapon/kontent'
+import { oyinRasmlariniYukla } from './rasmlar'
 
 export { TILLAR, YOSHLAR }
 
@@ -243,7 +244,7 @@ export function yoshPaketiniYukla(til: Til, oy: number): Promise<YoshPaketi> {
   if (!vada) {
     const yuklagich = yoshYuklagichlari[kalit]
     if (!yuklagich) return Promise.reject(new Error(`Kontent topilmadi: ${kalit}`))
-    vada = yuklagich().then((m) => m.default)
+    vada = Promise.all([yuklagich(), oyinRasmlariniYukla()]).then(([m]) => m.default)
     // Yuklash uzilsa, keyingi urinish qaytadan soʻrasin.
     vada.catch(() => yoshKeshi.delete(kalit))
     yoshKeshi.set(kalit, vada)
@@ -272,7 +273,7 @@ export function oyinPaketiniYukla(til: Til): Promise<OyinPaketi> {
   if (!vada) {
     const yuklagich = oyinYuklagichlari[til]
     if (!yuklagich) return Promise.reject(new Error(`Kontent topilmadi: oyin/${til}`))
-    vada = yuklagich().then((m) => m.default)
+    vada = Promise.all([yuklagich(), oyinRasmlariniYukla()]).then(([m]) => m.default)
     vada.catch(() => oyinKeshi.delete(til))
     oyinKeshi.set(til, vada)
   }

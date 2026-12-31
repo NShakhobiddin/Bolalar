@@ -7,7 +7,7 @@ import { telegram } from './telegram'
 import { tarjimaYarat, TilKonteksti, tilniTanla } from './til'
 import { bugunToshkent, keyingiMarra, kunQismi, otganKunlar, sanaMatni, sanaOqi, toliqOylar, yoshNuqtasi, yoshToliq } from './yosh'
 import { Bugun } from './qismlar/Bugun'
-import { Yuklanmoqda } from './qismlar/Holatlar'
+import { Himoya, Yuklanmoqda } from './qismlar/Holatlar'
 import { Kirish } from './qismlar/Kirish'
 import { Osish } from './qismlar/Osish'
 import { Oyin } from './qismlar/Oyin'
@@ -155,10 +155,12 @@ export function Ilova() {
   } else {
     ichi = (
       <IlovaKonteksti.Provider value={holat}>
-        {bolim === 'bugun' && <Bugun key={holat.kun} oyingaOt={() => bolimgaOt('oyin')} />}
-        {bolim === 'oyin' && <Oyin key={holat.kun} />}
-        {bolim === 'savol' && <Savol />}
-        {bolim === 'osish' && <Osish />}
+        <Himoya key={bolim}>
+          {bolim === 'bugun' && <Bugun key={holat.kun} oyingaOt={() => bolimgaOt('oyin')} />}
+          {bolim === 'oyin' && <Oyin key={holat.kun} />}
+          {bolim === 'savol' && <Savol />}
+          {bolim === 'osish' && <Osish />}
+        </Himoya>
         <PastkiMenyu
           faol={bolim}
           tanla={(b) => b !== bolim && bolimgaOt(b)}

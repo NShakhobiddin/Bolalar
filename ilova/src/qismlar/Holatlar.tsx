@@ -1,3 +1,4 @@
+import { Component, type ReactNode } from 'react'
 import { POLAPON } from '../rasmlar'
 import { useTil } from '../til'
 
@@ -30,4 +31,21 @@ export function YuklashXatosi({ qayta, tez }: { qayta(): void; tez?: boolean }) 
       {tez && <p className="holat-izoh">{t('savol.topilmadi_izoh')}</p>}
     </div>
   )
+}
+
+/** Boʻlimda kutilmagan xato chiqsa, butun ilova oq ekranga aylanmaydi: xabar chiqadi, menyu ishlayveradi. */
+export class Himoya extends Component<{ children: ReactNode }> {
+  state = { xato: false }
+  static getDerivedStateFromError() {
+    return { xato: true }
+  }
+  render() {
+    return this.state.xato ? (
+      <main className="sahifa">
+        <YuklashXatosi qayta={() => location.reload()} tez />
+      </main>
+    ) : (
+      this.props.children
+    )
+  }
 }

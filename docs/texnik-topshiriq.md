@@ -345,8 +345,8 @@ Batafsil: `ilova/README.md`, «Joylash».
 
 ## 8. Nofunksional talablar
 
-- **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir 119 KB). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari.
-- **N2. Qurilmalar.** Telegram iOS va Android asosiy, Telegram Desktop qoʻshimcha. Ekran kengligi 360–480px, balandligi (Telegram sarlavhasidan tashqari) 590px dan: asosiy tugma («Bugun»da jumla, «Batafsil» va bugungi oʻyin) birinchi koʻrinishda menyu ustida turadi.
+- **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir asosiy yigʻma 109 KB, oʻyin rasmlari manzillari 10 KB alohida boʻlakda). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari.
+- **N2. Qurilmalar.** Telegram iOS va Android asosiy, Telegram Desktop qoʻshimcha. Eng eski brauzer: Android WebView 80, iOS 14 (`docs/dizayn.md`, «Eski telefonlar»). Boʻlimda kutilmagan xato chiqsa, oq ekran oʻrniga xabar, 103/112 va menyu qoladi. Ekran kengligi 360–480px, balandligi (Telegram sarlavhasidan tashqari) 590px dan: asosiy tugma («Bugun»da jumla, «Batafsil» va bugungi oʻyin) birinchi koʻrinishda menyu ustida turadi.
 - **N3. Qulaylik.** Bosish maydoni kamida 44px. Matn kontrasti kamida 4,5:1. Svetofor shakl va soʻz bilan. Ekran oʻquvchi uchun yorliqlar. «Harakatni kamaytirish» sozlamasi hurmat qilinadi.
 - **N4. Dizayn.** Faqat `dizayn/tokens.*` ishlatiladi, `docs/dizayn.md` qoidalari amal qiladi. Chizilmagan ekran avval maket qilinadi va egasi tasdiqlaydi: kirish, profil, «Batafsil», javob kartasi holatlari, «Oʻsish» natijasi, boʻsh va xato holatlari, tungi rejim.
 - **N5. Maxfiylik.** Faqat kerakli maʼlumot yigʻiladi (7.2). Maxfiylik siyosati oʻzbek va rus tilida boʻladi.
@@ -386,7 +386,7 @@ Har bosqich oxirida egasi telefonda koʻradi va «ha» deydi.
 | 2 | Shaxsiy maʼlumotlar qonuni: maʼlumot Telegram serverlarida turadi (CloudStorage va Serverless bazasi) | Minimal maʼlumot (7.2); yurist bilan tekshirish |
 | 3 | 3–8 yoshda kunlik karta tez-tez takrorlanadi | Chastota qarori (12-boʻlim, 5-savol), keyin kontentni koʻpaytirish |
 | 4 | Telegram Serverless yangi platforma: narxi va chegaralari hujjatda aniq emas, shartlari oʻzgarishi mumkin | Server kodi kichik va oddiy (7.3); kerak boʻlsa boshqa hostingga koʻchirish oson: frontend oddiy statik sayt, maʼlumot kam |
-| 7 | Joylangan ilova faqat egasining telefonida koʻrilgan (2026-12-30, kamchilik topilmadi) | Yopiq sinov (`docs/yopiq-sinov.md`): iOS va Android, eslatma, `/stat` |
+| 7 | Joylangan ilova faqat egasining iPhone ida koʻrilgan (2026-12-30, kamchilik topilmadi). Android haqiqiy telefonda koʻrilmagan, eski Chromium 80–99 da sinaldi (2026-12-31) | Yopiq sinov (`docs/yopiq-sinov.md`): Android, eslatma, `/stat` |
 | 5 | Rus tibbiy matnining aniqligi | Rusiyzabon mutaxassis tekshiruvi (T4) |
 | 6 | Rasmiy logo va maskot yoʻq | Vaqtinchalik oʻrinbosar; chiqarishdan oldin kerak |
 

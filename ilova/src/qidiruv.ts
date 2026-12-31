@@ -17,7 +17,7 @@ export function tenglashtir(matn: string): string {
  * yozuv rang, holat va javobni almashtiradi (masalan, 12 oyda odatiy, 15 oyda shifokorga).
  */
 export function yoshdaKorinishi(t: Tashvish, oy: number, kun = 0): Tashvish {
-  const oxirgi = (r: Tashvish['yosh_boyicha'], n: number) => r?.filter((b) => b.dan <= n).at(-1)
+  const oxirgi = (r: Tashvish['yosh_boyicha'], n: number) => r?.filter((b) => b.dan <= n).pop()
   const mos = (oy <= t.yosh[1] && oxirgi(t.kun_boyicha, kun)) || oxirgi(t.yosh_boyicha, oy)
   if (!mos) return t
   return { ...t, rang: mos.rang, holat_matni: mos.holat_matni, javob: mos.javob ?? t.javob }

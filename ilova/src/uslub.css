@@ -8,6 +8,17 @@
   box-sizing: border-box;
 }
 
+/* dvh ni tushunmaydigan eski WebView da vh qoladi. Oʻzgaruvchi kerak: var() bor qatorda zaxira qator ishlamaydi. */
+:root {
+  --ekran-boyi: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --ekran-boyi: 100dvh;
+  }
+}
+
 html,
 body,
 #ildiz {
@@ -97,8 +108,7 @@ strong {
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
+  height: var(--ekran-boyi);
   max-width: 480px;
   margin: 0 auto;
   overflow: hidden;
@@ -640,7 +650,7 @@ strong {
   margin: 0 -6px;
   overflow: hidden;
   border-radius: 34px;
-  background: linear-gradient(var(--osmon-tepa), color-mix(in srgb, var(--osmon-past) 60%, var(--osmon-tepa)));
+  background: linear-gradient(var(--osmon-tepa), var(--osmon-past) 166.67%);
 }
 
 /* Bosishlar boʻsh joydan ortidagi rasmga oʻtadi: uni barmoq bilan surish mumkin. */
@@ -648,8 +658,7 @@ strong {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: min(496px, calc(100vh - var(--tepa) - var(--past) - 348px));
-  min-height: min(496px, calc(100dvh - var(--tepa) - var(--past) - 348px));
+  min-height: min(496px, calc(var(--ekran-boyi) - var(--tepa) - var(--past) - 348px));
   padding: 22px 14px 18px;
   pointer-events: none;
 }
@@ -929,7 +938,7 @@ strong {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--qogoz) 75%, transparent);
+  background: var(--qogoz-parda);
 }
 
 .yonalish-nom {
@@ -1338,7 +1347,7 @@ strong {
   flex: 1;
   height: 5px;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--siyoh) 16%, transparent);
+  background: var(--chiziq-bosh);
 }
 
 .chiziq.toliq {
@@ -1462,7 +1471,7 @@ strong {
   left: 0;
   z-index: 5;
   padding: 14px 24px calc(14px + var(--past));
-  background: linear-gradient(transparent, color-mix(in srgb, var(--sahifa) 88%, transparent) 70%);
+  background: linear-gradient(transparent, var(--sahifa-parda) 70%);
   pointer-events: none;
 }
 
@@ -1686,7 +1695,7 @@ strong {
 
 /* Xavfli belgilar: kvadrat shakl, soʻz va qizil tus birga. */
 .darhol {
-  background: color-mix(in srgb, var(--qizil) 16%, var(--karta));
+  background: var(--qizil-karta);
 }
 
 .darhol .kichik-nom {
@@ -1699,7 +1708,7 @@ strong {
 
 /* 103 yoki 112: javobdagi eng muhim boʻlak, toʻliq qizil fonda oq matn (ikkala mavzuda bir xil). */
 .tez_yordam {
-  background: color-mix(in srgb, var(--qizil) 86%, var(--ustki));
+  background: var(--qizil-toq);
 }
 
 .tez_yordam .kichik-nom,
@@ -1708,7 +1717,7 @@ strong {
 }
 
 .tez_yordam .satrlar li {
-  border-color: color-mix(in srgb, var(--qogoz) 28%, transparent);
+  border-color: var(--qogoz-chiziq);
 }
 
 .tez_yordam .shakl {
@@ -1803,7 +1812,7 @@ strong {
   height: var(--boyi);
   padding-bottom: 10px;
   border-radius: 25px 25px 0 0;
-  background: color-mix(in srgb, var(--nastarin) 58%, var(--karta));
+  background: var(--ustun);
 }
 
 .ustun-hozir .ustun-tana {
@@ -1812,7 +1821,7 @@ strong {
 }
 
 .ustun-oldinda .ustun-tana {
-  background: color-mix(in srgb, var(--nastarin) 30%, var(--karta));
+  background: var(--ustun-och);
 }
 
 .ustun[aria-pressed='true']:not(.ustun-hozir) .ustun-tana {
@@ -1856,8 +1865,7 @@ strong {
 }
 
 .savol-rasm {
-  height: min(158px, calc(100vh - var(--tepa) - var(--past) - 704px));
-  height: min(158px, calc(100dvh - var(--tepa) - var(--past) - 704px));
+  height: min(158px, calc(var(--ekran-boyi) - var(--tepa) - var(--past) - 704px));
   overflow: hidden;
   border-radius: 22px;
   background: linear-gradient(var(--osmon-tepa), var(--osmon-past));
@@ -2450,16 +2458,17 @@ strong {
   animation: kotaril 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Svetofor tusi: rang ekrandan ancha yuqorida boshlanadi, koʻrinadigan qismida 24–30% qoladi. */
 .tus-yashil {
-  background: linear-gradient(color-mix(in srgb, var(--yashil) 26%, var(--sahifa)), var(--sahifa) 420px);
+  background: linear-gradient(var(--yashil) -1195px, var(--sahifa) 420px);
 }
 
 .tus-sariq {
-  background: linear-gradient(color-mix(in srgb, var(--sariq) 30%, var(--sahifa)), var(--sahifa) 420px);
+  background: linear-gradient(var(--sariq) -980px, var(--sahifa) 420px);
 }
 
 .tus-qizil {
-  background: linear-gradient(color-mix(in srgb, var(--qizil) 24%, var(--sahifa)), var(--sahifa) 420px);
+  background: linear-gradient(var(--qizil) -1330px, var(--sahifa) 420px);
 }
 
 .varaqa-tepa {

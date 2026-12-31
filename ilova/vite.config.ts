@@ -13,6 +13,8 @@ export default defineConfig({
   base: './',
   server: { fs: { allow: [repoIldizi] } },
   build: {
+    // Eski Android WebView va iOS 14 ham ochsin (docs/dizayn.md, «Eski telefonlar»).
+    target: ['chrome80', 'safari14'],
     // SVG belgilar JS ichiga tiqilmaydi: alohida fayl boʻlib, keraklisi yuklanadi.
     assetsInlineLimit: 0,
   },
