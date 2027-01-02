@@ -9,6 +9,7 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 3. Aloqa akkaunti @nomini Claude ga yozing: ilovaga va maxfiylik siyosatiga qoʻyiladi.
 4. Bajarildi (2026-12-30): egasi ilovani iPhone da koʻrib chiqdi, kamchilik topmadi. Android hali haqiqiy telefonda koʻrilmagan: birinchi chaqiriladigan onalardan kamida uchtasi Androidda boʻlsin.
 5. Bajarildi (2026-12-31): 9:00 dagi eslatma egasining telefoniga keldi. Qolgani: `/stat` yuborib, sonlarni koʻrish.
+6. Bajarildi (2027-01-02): taklif xabari onalarga yuborildi (egasi).
 
 ## Kimlarni chaqirish
 
@@ -57,6 +58,56 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 | 4 | «Savol»dan oʻzini qiziqtirgan narsani qidirsin | Nimani topa olmadi, yuzlar tanlashga yordam berdimi, «Hammasi»ni payqadimi |
 | 5 | «Oʻsish» savollariga javob bersin | Savollar tushunarlimi, natija choʻchitmadimi |
 | 7 | Pastdagi savollarga javob bersin | Umumiy taassurot |
+
+## Kun boʻyicha xabarlar
+
+Kun har ona ilovani birinchi ochgan kundan hisoblanadi. Uchta xabar yetadi, ortiqcha yozilmaydi: ona oʻzi ochadimi, shu ham natija.
+
+### 3-kun
+
+> Assalomu alaykum! Ilova yaxshi ochilyaptimi?
+>
+> Bugun «Oʻyin» boʻlimini oching va bolangiz bilan bittasini oʻynab koʻring. Nima qilish kerakligi rasmlardan tushunarli boʻldimi? Bir ogʻiz yozsangiz yetadi.
+
+> Здравствуйте! Приложение хорошо открывается?
+>
+> Сегодня откройте раздел «Игра» и попробуйте одну игру с ребёнком. Понятно ли по картинкам, что делать? Достаточно пары слов.
+
+### 5-kun
+
+> Assalomu alaykum! Bugun ikki narsani soʻrayman:
+>
+> 1. «Savol» boʻlimidan oʻzingizni qiziqtirgan narsani qidiring. Topildimi?
+> 2. «Oʻsish» boʻlimidagi savollarga javob bering. Tushunarsiz savol bormi?
+>
+> Topilmagan yoki gʻalati joyini ekran rasmi bilan yuborsangiz, rahmat!
+
+> Здравствуйте! Сегодня две просьбы:
+>
+> 1. Найдите в разделе «Вопрос» то, что вас волнует. Нашлось?
+> 2. Ответьте на вопросы в разделе «Рост». Есть ли непонятные?
+>
+> Если чего-то нет или что-то странно, пришлите, пожалуйста, снимок экрана. Спасибо!
+
+### 7-kun
+
+> Bir hafta oʻtdi, katta rahmat! Oxirgi olti savol, qisqa javob yetadi:
+>
+> 1. Qayerda toʻxtab qoldingiz yoki nima qilishni bilmadingiz?
+> 2. Qaysi jumla tushunarsiz yoki gʻalati eshitildi?
+> 3. Bola bilan oʻyin oʻynadingizmi? Nima qiyin boʻldi?
+> 4. Nimani qidirib, topa olmadingiz?
+> 5. Eslatma soat 9:00 da keladi. Sizga qaysi vaqt qulay?
+> 6. Biror narsa sizni xavotirga soldimi?
+
+> Прошла неделя, большое спасибо! Последние шесть вопросов, можно коротко:
+>
+> 1. Где вы остановились или не поняли, что делать?
+> 2. Какая фраза показалась непонятной или странной?
+> 3. Играли ли вы с ребёнком? Что было трудно?
+> 4. Что вы искали и не нашли?
+> 5. Напоминание приходит в 9:00. Какое время вам удобно?
+> 6. Встревожило ли вас что-нибудь?
 
 ## Oxirida beriladigan savollar
 
