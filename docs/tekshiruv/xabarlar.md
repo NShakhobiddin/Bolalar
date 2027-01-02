@@ -2,6 +2,18 @@
 
 Telegramda yuborishga tayyor. `[…]` oʻrniga ismlarni yozing va har xabarga koʻrsatilgan fayllarni qoʻshing. Har mutaxassis oʻz nusxasini toʻldiradi. Sonlar jadvallardan olingan (2026-12-28).
 
+## Holati
+
+| Kimga | Yuborildi | Javob |
+|---|---|---|
+| Pediatr | 2027-01-02 (egasi) | kutilmoqda |
+| Bolalar psixologi | | |
+| Logoped | | |
+
+- 2027-01-02 da uchala jadval qayta yasalib solishtirildi: ilovadagi matn bilan farq yoʻq.
+- Javob kelguncha «Savol» javoblari va «Oʻsish» savollari matni oʻzgartirilmaydi. Shoshilinch tuzatish kerak boʻlsa, oʻzgargan qator shu yerga yoziladi va mutaxassisga aytiladi.
+- Toʻldirilgan fayl repozitoriyga qoʻyilmaydi: unda mutaxassisning ismi yoki izohi boʻlishi mumkin, repozitoriy esa ochiq. Tuzatishlar roʻyxati egasiga koʻrsatiladi, tasdiqlangach baza, oʻzbekcha va ruscha matn birga oʻzgaradi.
+
 ## 1. Pediatr
 
 Fayllar: `savol-javoblari.xlsx`, `osish-savollari.xlsx`

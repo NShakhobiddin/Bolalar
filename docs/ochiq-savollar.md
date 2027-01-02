@@ -29,7 +29,7 @@ Asosiy roʻyxat endi texnik topshiriqda: `docs/texnik-topshiriq.md`, 12-boʻlim 
 |---|---|---|
 | 3 | Nom: Polaponim, bot: @polaponim_bot. Qolgani: tovar belgisi boʻshligini tekshirish | Egasi, TZ 12.9 |
 | 4 | Logo tayyor (`dizayn/logo/`). Qolgani: rasmiy maskot; belgi hozir vaqtinchalik polapon rasmidan chizilgan | Egasi, TZ 12.8 |
-| 8 | Mutaxassislar: pediatr, bolalar psixologi, logoped, rusiyzabon muharrir. Yuborishga tayyor xabarlar: `docs/tekshiruv/xabarlar.md` | TZ 12.12 |
+| 8 | Mutaxassislar: pediatr, bolalar psixologi, logoped, rusiyzabon muharrir. Xabarlar va holati: `docs/tekshiruv/xabarlar.md`. Pediatrga yuborildi (egasi, 2027-01-02), javob kutilmoqda | TZ 12.12 |
 | 12 | Haqiqiy telefonda va Telegram ichida sinash. Bot joylandi va Main Mini App sozlandi, ilova Telegramda ochildi (2026-12-10): https://app9185021642.tgcloud.ai/. `/admin`, `/url` va «Xato haqida xabar» ishladi (egasi tasdiqladi, 2026-12-28). Ekranlar koʻrib chiqildi, `/profil` ishladi (egasi, 2026-12-30), 9:00 dagi eslatma keldi (egasi, 2026-12-31). Qolgani: `/stat`, haqiqiy Android telefon (egasi iPhone da koʻrdi) | TZ 10, 6-bosqich |
 | 32 | Yopiq sinov: kimlarni chaqirish va qachon boshlash. Taklif xabari (uz, ru), haftalik reja va savollar tayyor: `docs/yopiq-sinov.md` | Egasi, TZ 10, 9-bosqich |
 | 18 | BotFather qadamlari. Bot, Serverless, CLI tokeni va Mini App manzili tayyor; tavsif va buyruqlar `/profil` bilan qoʻyildi (egasi, 2026-12-30). Qolgani: tavsif rasmini almashtirish (`docs/bot-profil.md`) | Egasi |
