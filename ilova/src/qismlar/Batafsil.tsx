@@ -230,7 +230,11 @@ export function MashgulotBatafsil({
   )
 }
 
-export function AfsonaBatafsil({ paket, id, soha, yopish }: Umumiy & { id: string; soha: Soha }) {
+/** Afsona bugungi sohadan boshqasidan ham olinishi mumkin: u turgan hamma karta qaraladi. */
+export const afsonaQoralama = (paket: YoshPaketi, id: string) =>
+  Object.values(paket.sohalar).some((s) => s.holat === 'qoralama' && s.afsonalar.includes(id))
+
+export function AfsonaBatafsil({ paket, id, yopish }: Umumiy & { id: string }) {
   const { t } = useTil()
   const a = paket.afsonalar[id]
   return (
@@ -247,7 +251,7 @@ export function AfsonaBatafsil({ paket, id, soha, yopish }: Umumiy & { id: strin
         </Bolak>
       )}
       <Manbalar manbalar={paket.manbalar} idlar={a.m} />
-      <Oxiri joy={`afsona: ${id}`} qoralama={paket.sohalar[soha].holat === 'qoralama'} />
+      <Oxiri joy={`afsona: ${id}`} qoralama={afsonaQoralama(paket, id)} />
     </Varaqa>
   )
 }

@@ -122,6 +122,7 @@ export function Ilova() {
     const oylar = Math.max(0, toliqOylar(tugilgan, bugun))
     return {
       profil,
+      tugilgan,
       oylar,
       nuqta: yoshNuqtasi(oylar, YOSH_NUQTALARI),
       kun: Math.max(0, otganKunlar(tugilgan, bugun)),

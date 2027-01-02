@@ -74,6 +74,11 @@ function oyQosh(s: Sana, n: number): Sana {
   return { y, m, d: Math.min(s.d, oydagiKunlar(y, m)) }
 }
 
+/** Bola `n` oylik boʻladigan kun: tugʻilgandan beri oʻtgan kunlarda (Y2 bilan bir xil). */
+export function oyBoshi(tugilgan: Sana, n: number): number {
+  return otganKunlar(tugilgan, oyQosh(tugilgan, n))
+}
+
 export interface Marra {
   /** Navbatdagi marra, oyda: 2 yoshgacha har oy, keyin har tugʻilgan kun. */
   oy: number

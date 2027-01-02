@@ -25,7 +25,7 @@ function qisqaNarsa(nom: string): string {
  */
 export function Oyin() {
   const { til, t } = useTil()
-  const { oylar, nuqta, kun, xabarBer } = useIlova()
+  const { tugilgan, nuqta, kun, xabarBer } = useIlova()
   const oyinlar = useYuklash(() => oyinPaketiniYukla(til), `oyin/${til}`)
   // «Bugun» ekranidagi mashgʻulot shu kuni bu yerda birinchi boʻlib chiqmasin.
   const yosh = useYuklash(() => yoshPaketiniYukla(til, nuqta), `${til}/${nuqta}`)
@@ -44,8 +44,8 @@ export function Oyin() {
         chetla = undefined
       }
     }
-    return kunlikOyinlar(oyinlar.qiymat, oylar, kun, chetla)
-  }, [oyinlar.qiymat, yosh.qiymat, yoshTayyor, oylar, kun])
+    return kunlikOyinlar(oyinlar.qiymat, tugilgan, kun, chetla)
+  }, [oyinlar.qiymat, yosh.qiymat, yoshTayyor, tugilgan, kun])
 
   const oyin = navbat && navbat.length > 0 ? navbat[tartib % navbat.length] : null
 

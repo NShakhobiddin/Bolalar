@@ -3,13 +3,14 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { Jins } from './kontent'
 import type { Profil } from './saqlash'
-import type { Marra } from './yosh'
+import type { Marra, Sana } from './yosh'
 
 /** Profil shu blokda ochiladi (qoʻngʻiroq tugmasi eslatmaga olib boradi). */
 export type ProfilJoyi = 'eslatma'
 
 export interface IlovaHolati {
   profil: Profil
+  tugilgan: Sana
   /** Bolaning toʻliq oylari. */
   oylar: number
   /** Yosh nuqtasi (oyda): kontent shu nuqta boʻyicha olinadi. */

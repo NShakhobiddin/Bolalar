@@ -93,34 +93,61 @@ test('Marra: qolgan kun doim musbat, keyingi marraga aniq kunida oʻtadi', () =>
 
 // ---------- Kunlik karta va oʻyin ----------
 
-test('B1: har yosh va kunda karta bor, sohalar navbat bilan, formula TZ dagidek', () => {
-  for (const til of ['uz', 'ru']) {
-    for (const oy of kontent.YOSH_NUQTALARI) {
-      const p = yoshPaketi(til, oy)
-      const bor = ['tana', 'aql', 'qalb', 'jamiyat', 'muhit'].filter((s) => p.sohalar[s].konikmalar.length > 0)
-      for (let d = 0; d < 800; d++) {
-        const t = tanlash.bugungiTanlov(p, d)
-        const k = Math.floor(d / bor.length)
-        const s = p.sohalar[bor[d % bor.length]]
-        assert.equal(t.soha, bor[d % bor.length])
-        assert.equal(t.konikma, k % s.konikmalar.length)
-        assert.ok(s.konikmalar[t.konikma].matn && p.mashgulotlar[t.mashgulot]?.matn && p.afsonalar[t.afsona]?.matn, `${til} ${oy} oy, ${d}-kun`)
-      }
+/** Roʻyxatda bir xil band orasidagi eng qisqa masofa (kunlarda). */
+function engQisqa(royxat) {
+  const oxirgi = new Map()
+  let eng = Infinity
+  royxat.forEach((x, i) => {
+    if (oxirgi.has(x)) eng = Math.min(eng, i - oxirgi.get(x))
+    oxirgi.set(x, i)
+  })
+  return eng
+}
+
+test('B1, B2: har yosh va kunda karta bor; uch varaq ham tez takrorlanmaydi', () => {
+  for (const oy of kontent.YOSH_NUQTALARI) {
+    const [p, ru] = ['uz', 'ru'].map((til) => yoshPaketi(til, oy))
+    const bor = ['tana', 'aql', 'qalb', 'jamiyat', 'muhit'].filter((s) => p.sohalar[s].konikmalar.length > 0)
+    const kunlar = Array.from({ length: 150 }, (_, i) => tanlash.bugungiTanlov(p, 1000 + i))
+    for (const [i, t] of kunlar.entries()) {
+      const s = p.sohalar[t.soha]
+      assert.ok(s.konikmalar[t.konikma].matn && s.mashgulotlar.includes(t.mashgulot) && p.afsonalar[t.afsona]?.matn, `${oy} oy, ${i}-kun`)
     }
+    assert.deepEqual(tanlash.bugungiTanlov(ru, 1007), kunlar[7], 'ikki tilda bir xil karta')
+    assert.deepEqual(tanlash.bugungiTanlov(p, 1007.9), kunlar[7], 'kun ichida oʻzgarmaydi')
+    assert.deepEqual(new Set(kunlar.map((t) => t.soha)), new Set(bor), `${oy} oy: hamma soha chiqadi`)
+    const jami = bor.reduce((n, s) => n + p.sohalar[s].konikmalar.length, 0)
+    assert.equal(new Set(kunlar.map((t) => t.soha + t.konikma)).size, jami, `${oy} oy: hamma koʻnikma chiqadi`)
+    assert.ok(engQisqa(kunlar.map((t) => t.soha + t.konikma)) >= 10, `${oy} oy: koʻnikma`)
+    assert.ok(engQisqa(kunlar.map((t) => t.mashgulot)) >= 7, `${oy} oy: mashgʻulot`)
+    assert.ok(engQisqa(kunlar.map((t) => t.afsona)) >= 7, `${oy} oy: afsona ${engQisqa(kunlar.map((t) => t.afsona))}`)
   }
 })
 
 test('Oʻyin: yoshga mos, takrorsiz; «Bugun»da chiqqani oxirida; hammasi navbati bilan keladi', () => {
   const p = oyinPaketi('uz')
-  for (let oy = 0; oy <= 71; oy++) {
-    const bugun = tanlash.kunlikOyinlar(p, oy, 100)
-    assert.ok(bugun.length >= 5, `${oy} oy: ${bugun.length} oʻyin`)
-    assert.ok(bugun.every((o) => o.yosh[0] <= oy && oy <= o.yosh[1]))
-    assert.equal(new Set(bugun.map((o) => o.id)).size, bugun.length)
-    assert.equal(tanlash.kunlikOyinlar(p, oy, 100, bugun[0].id).at(-1).id, bugun[0].id)
-    const birinchilar = new Set(bugun.map((_, i) => tanlash.kunlikOyinlar(p, oy, 100 + i)[0].id))
-    assert.equal(birinchilar.size, bugun.length)
+  for (const t of ['2020-06-15', '2024-02-29', '2025-01-31']) {
+    const tugilgan = sana(t)
+    const birinchilar = []
+    for (let d = 0; d < yosh.oyBoshi(tugilgan, 72); d += 1) {
+      const oy = yosh.toliqOylar(tugilgan, kunQosh(tugilgan, d))
+      const r = tanlash.kunlikOyinlar(p, tugilgan, d)
+      birinchilar.push(r[0].id)
+      if (d % 9) continue
+      assert.ok(r.length >= 5, `${oy} oy: ${r.length} oʻyin`)
+      assert.ok(r.every((o) => o.yosh[0] <= oy && oy <= o.yosh[1]), `${t}, ${d}-kun`)
+      assert.equal(r.length, p.oyinlar.filter((o) => o.yosh[0] <= oy && oy <= o.yosh[1]).length)
+      assert.equal(new Set(r.map((o) => o.id)).size, r.length)
+      const boshqa = tanlash.kunlikOyinlar(p, tugilgan, d, r[0].id)
+      assert.equal(boshqa.at(-1).id, r[0].id)
+      assert.notEqual(boshqa[0].id, tanlash.kunlikOyinlar(p, tugilgan, d + 1)[0].id, `${t}, ${d}-kun: ertaga ham shu oʻyin`)
+      assert.equal(new Set(boshqa.map((o) => o.id)).size, r.length)
+    }
+    assert.ok(engQisqa(birinchilar) >= 5, `${t}: ${engQisqa(birinchilar)}`)
+    const bir_yil = new Set(birinchilar.slice(yosh.oyBoshi(tugilgan, 48), yosh.oyBoshi(tugilgan, 60)))
+    for (const o of p.oyinlar) if (o.yosh[0] <= 48 && o.yosh[1] >= 59) assert.ok(bir_yil.has(o.id), `${o.id} bir yilda chiqmadi`)
   }
+  assert.ok(tanlash.kunlikOyinlar(p, sana('2017-01-10'), 3650).length >= 5, '6 yoshdan oshgan bola')
 })
 
 // ---------- «Oʻsish» natijasi ----------

@@ -16,7 +16,7 @@ import { bugungiOdat, bugungiTanlov, kunlikOyinlar } from '../tanlash'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { kunQismi } from '../yosh'
-import { AfsonaBatafsil, KonikmaBatafsil, MashgulotBatafsil, OdatBolagi, YonalishVaraqasi } from './Batafsil'
+import { AfsonaBatafsil, afsonaQoralama, KonikmaBatafsil, MashgulotBatafsil, OdatBolagi, YonalishVaraqasi } from './Batafsil'
 import { OngStrelka, PleyBelgisi, QongiroqBelgisi, YonalishBelgisi } from './Belgilar'
 import { Yuklanmoqda, YuklashXatosi } from './Holatlar'
 import { IsmYosh } from './IsmYosh'
@@ -67,7 +67,7 @@ function bosqichniTop(paket: YoshPaketi): { soha: Soha; indeks: number; k: Konik
  */
 export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
   const { til, t } = useTil()
-  const { nuqta, oylar, kun, marra, xabarBer, profilniOch } = useIlova()
+  const { nuqta, tugilgan, kun, marra, xabarBer, profilniOch } = useIlova()
   const { qiymat: paket, xato, qayta } = useYuklash(() => yoshPaketiniYukla(til, nuqta), `${til}/${nuqta}`)
   const oyinlar = useYuklash(() => oyinPaketiniYukla(til), `oyin/${til}`)
   const tanlov = useMemo(() => (paket ? bugungiTanlov(paket, kun) : null), [paket, kun])
@@ -75,8 +75,8 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
   const [oyna, setOyna] = useState<Oyna | null>(null)
   const odat = useMemo(() => (paket && tanlov ? bugungiOdat(paket, kun, tanlov.mashgulot) : null), [paket, tanlov, kun])
   const oyin = useMemo(
-    () => (oyinlar.qiymat && tanlov ? kunlikOyinlar(oyinlar.qiymat, oylar, kun, tanlov.mashgulot)[0] : undefined),
-    [oyinlar.qiymat, tanlov, oylar, kun],
+    () => (oyinlar.qiymat && tanlov ? kunlikOyinlar(oyinlar.qiymat, tugilgan, kun, tanlov.mashgulot)[0] : undefined),
+    [oyinlar.qiymat, tanlov, tugilgan, kun],
   )
   const lenta = useRef<HTMLDivElement>(null)
   const tugmalar = useRef<HTMLDivElement>(null)
@@ -123,7 +123,7 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
   if (!paket || !tanlov) return <main className="sahifa"><Yuklanmoqda /></main>
 
   const soni = varaqlar.length
-  const qoralama = paket.sohalar[tanlov.soha].holat === 'qoralama'
+  const qoralama = paket.sohalar[tanlov.soha].holat === 'qoralama' || afsonaQoralama(paket, tanlov.afsona)
   // «Termometrni tayyor tuting» kabi kundalik ish oʻyin emas: unda faqat «Batafsil».
   const oyinmi = qadamKaliti(tanlov.mashgulot, 0) != null
 
@@ -333,7 +333,7 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
         <MashgulotBatafsil paket={paket} id={odat.mashgulot} soha={tanlov.soha} yopish={() => setOyna({ tur: 'sinab' })} />
       )}
       {oyna?.tur === 'xavotir' && (
-        <AfsonaBatafsil paket={paket} id={tanlov.afsona} soha={tanlov.soha} yopish={yopish} />
+        <AfsonaBatafsil paket={paket} id={tanlov.afsona} yopish={yopish} />
       )}
     </main>
   )
