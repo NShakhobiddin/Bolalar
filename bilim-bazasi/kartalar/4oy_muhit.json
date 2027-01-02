@@ -300,6 +300,45 @@
         "S103"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_suv",
+      "afsona": "Issiq kunda chaqaloqqa suv berish kerak",
+      "haqiqat": "6 oygacha bolaga suv berilmaydi, issiq kunda ham. Ona sutining 80 foizidan ko'pi suv. Suv ich ketishiga olib kelishi mumkin, bola ham kamroq emib qoladi. Chanqagandek bo'lsa, qo'shimcha emizing",
+      "manba": [
+        "S228"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_asal",
+      "afsona": "Chaqaloqqa ozgina asal yalatish foydali",
+      "haqiqat": "1 yoshgacha (12 oygacha) bolaga asal berilmaydi. Asalda botulizm mikrobining sporasi bo'lishi mumkin: kasallik kam uchraydi, lekin tez davolanmasa, hayotga xavfli. Chaqaloq botulizmi ko'proq 6 oygacha uchraydi. Emizikli ona asal yesa bo'ladi",
+      "manba": [
+        "S195"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_qalin",
+      "afsona": "Chaqaloqni uyda ham qalin o'rab, qalpoqcha kiydirish kerak",
+      "haqiqat": "Shu xonada o'zingiz kiygandan bir qavat ko'p kiyim yetadi. Tug'ruqxonadan kelgach, uyda qalpoqcha kiydirilmaydi. Qizib ketish uyquda to'satdan o'lim xavfini oshirishi mumkin. Belgilari: terlash, ko'kragi issiq, terisi qizargan. 24 °C dan issiqda bir qavat kiyim yetadi; chala tug'ilgan bolaga yana bir qavat kerak bo'lishi mumkin",
+      "manba": [
+        "S06",
+        "S236"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_surma",
+      "afsona": "Surma chaqaloq ko'zini o'tkir qiladi",
+      "haqiqat": "Afg'onistondan olingan 10 ta surmaning 7 tasida 35–83 foiz qo'rg'oshin chiqqan. Nyu-Yorkda ona va uning 4 bolasi qonida qo'rg'oshin ko'paygan, topilgan yagona ehtimoliy manba surma bo'lgan. Bola qonida qo'rg'oshinning xavfsiz darajasi yo'q: oz miqdori ham rivojlanish kechikishi va o'rganishdagi qiyinchilik bilan bog'liq",
+      "manba": [
+        "S239",
+        "S240",
+        "S167"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -431,6 +470,36 @@
       "id": "S207",
       "nomi": "AAP HealthyChildren: kahrabo marjon xavfi",
       "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Amber-Teething-Necklaces.aspx"
+    },
+    {
+      "id": "S167",
+      "nomi": "CDC: About Childhood Lead Poisoning Prevention",
+      "url": "https://www.cdc.gov/lead-prevention/about/index.html"
+    },
+    {
+      "id": "S195",
+      "nomi": "AAP HealthyChildren: botulizm",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/infections/Pages/Botulism.aspx"
+    },
+    {
+      "id": "S228",
+      "nomi": "WHO: emizish haqida savol-javob",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/breastfeeding"
+    },
+    {
+      "id": "S236",
+      "nomi": "AAP HealthyChildren: chaqaloqni kiyintirish",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Dressing-Your-Newborn.aspx"
+    },
+    {
+      "id": "S239",
+      "nomi": "McMichael va Stoff, Eur J Pediatr 2018: Afg'oniston surmasi",
+      "url": "https://doi.org/10.1007/s00431-017-3056-z"
+    },
+    {
+      "id": "S240",
+      "nomi": "Hore va hamk., MMWR (CDC) 2024: surma va qo'rg'oshin",
+      "url": "https://doi.org/10.15585/mmwr.mm7330a2"
     }
   ],
   "meta": {

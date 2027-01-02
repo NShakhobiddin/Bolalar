@@ -274,6 +274,15 @@
         "S01"
       ],
       "dalil": "B"
+    },
+    {
+      "id": "f_gapirish",
+      "afsona": "Chaqaloq hali tushunmaydi, u bilan gaplashishdan foyda yo'q",
+      "haqiqat": "Bola so'zlarni tushunishidan ancha oldin nutq muhimligini sezadi. 1 oylikda sizni ovozingizdan taniydi, boshqa xonada bo'lsangiz ham. Jilmayib, gugulab javob berganda suhbat ikki tomonlama ekanini bilib oladi",
+      "manba": [
+        "S237"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -405,6 +414,11 @@
       "id": "S193",
       "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
       "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S237",
+      "nomi": "AAP HealthyChildren: eshitish va birinchi tovushlar",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Hearing-and-Making-Sounds.aspx"
     }
   ],
   "meta": {

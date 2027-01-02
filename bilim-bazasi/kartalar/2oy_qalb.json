@@ -250,6 +250,25 @@
         "S01"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_yigi",
+      "afsona": "Yig'lasa darrov bormang, o'rganib qoladi",
+      "haqiqat": "Dastlabki oylarda yig'iga tez javob berish eng yaxshi yo'l: e'tibordan bola erkalanmaydi, umuman kamroq yig'laydi. Yangi tug'ilgan bolaning kuniga 1–4 soat yig'lashi odatiy. Charchasangiz, bolani xavfsiz joyga yotqizib, yaqinlaringizdan yordam so'rang. Silkitmang. Hech tinchlanmasa, haroratini o'lchang: 38 °C va undan yuqori bo'lsa, shifokorga murojaat qiling",
+      "manba": [
+        "S238"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_ota",
+      "afsona": "Chaqaloqqa faqat ona kerak, ota keyin shug'ullanadi",
+      "haqiqat": "24 ishdan 22 tasida otaning ishtiroki bola rivojlanishiga yaxshi ta'sir qilgan; asosiysi, bola bilan bevosita va muntazam shug'ullanish. 192 ota kuzatilgan: 3 oylik bolasi bilan muloqotda sust va o'zini tortgan otalarning farzandlari 2 yoshda fikrlash sinovida pastroq ball olgan. Bular kuzatuv tadqiqotlari, sababni isbotlamaydi",
+      "manba": [
+        "S241",
+        "S242"
+      ],
+      "dalil": "B"
     }
   ],
   "metodlar": [
@@ -395,6 +414,21 @@
       "id": "S193",
       "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
       "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S238",
+      "nomi": "AAP HealthyChildren: chaqaloq yig'isiga javob berish",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Responding-to-Your-Babys-Cries.aspx"
+    },
+    {
+      "id": "S241",
+      "nomi": "Sarkadi va hamk., Acta Paediatr 2008: otaning ishtiroki (tizimli sharh)",
+      "url": "https://doi.org/10.1111/j.1651-2227.2007.00572.x"
+    },
+    {
+      "id": "S242",
+      "nomi": "Sethna va hamk., Infant Ment Health J 2017: ota va 3 oylik bola muloqoti",
+      "url": "https://doi.org/10.1002/imhj.21642"
     }
   ],
   "meta": {

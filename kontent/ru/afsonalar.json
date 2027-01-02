@@ -171,6 +171,54 @@
    "manba_maydon": "kutubxona/afsonalar.json: f_elektron_oyinchoq",
    "matn": "В исследовании с электронными игрушками родители говорили меньше. Выбирайте книгу или простую игрушку.",
    "rasm": "kubik"
+  },
+  "f_suv": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_suv",
+   "matn": "До 6 месяцев не давайте воду даже в жару. Грудного молока достаточно, кормите чаще."
+  },
+  "f_sut_kam": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_sut_kam",
+   "matn": "8–12 кормлений в сутки — норма. Минимум 6 мокрых подгузников — один из признаков, что молока хватает."
+  },
+  "f_erta_ovqat": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_erta_ovqat",
+   "matn": "Начинайте прикорм с 6 месяцев. Если раньше, рост, наоборот, может замедлиться."
+  },
+  "f_asal": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_asal",
+   "matn": "До 1 года не давайте мёд: из-за него возможен ботулизм — болезнь, опасная для жизни."
+  },
+  "f_yorgak": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_yorgak",
+   "matn": "Не пеленайте с вытянутыми ножками: возможен вывих бедра. Ножки в пелёнке должны свободно двигаться."
+  },
+  "f_tanga": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tanga",
+   "matn": "Не кладите на пупок монету или пластырь: пользы нет, возможна сыпь. Грыжа обычно проходит сама."
+  },
+  "f_kokrak": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kokrak",
+   "matn": "Набухшая грудь у новорождённого — обычное явление. Не сдавливайте и не массируйте: возможна тяжёлая инфекция."
+  },
+  "f_qalin": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_qalin",
+   "matn": "Достаточно одеть на один слой теплее, чем себя. Дома шапочка не нужна: перегрев опасен."
+  },
+  "f_surma": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_surma",
+   "matn": "Не подводите малышу глаза сурьмой: во многих образцах нашли свинец, он может вредить развитию."
+  },
+  "f_gapirish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_gapirish",
+   "matn": "Малыш не понимает слов, но учится, слушая вас. Говорите с ним, когда кормите и одеваете."
+  },
+  "f_yigi": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_yigi",
+   "matn": "В первые месяцы быстро откликайтесь на плач: малыш не избалуется, а плакать будет меньше."
+  },
+  "f_ota": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_ota",
+   "matn": "Пусть папа с рождения носит малыша и говорит с ним: это связано с хорошим развитием."
   }
  }
 }

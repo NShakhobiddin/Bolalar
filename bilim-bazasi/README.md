@@ -30,9 +30,10 @@
 - 2026-12-17: tadqiqotning 7-bo'limi (xavfsizlik) bo'yicha `a_saralash`, `a_dokon`, `t_bogbon` ga xavfsizlik qatori qo'shildi (S14, S43).
 - 56 ta metod: mashhur kitoblar, pediatrlar va dalillangan ota-ona dasturlari, har biri A/B/C dalil darajasi bilan. 22 tasida `hukm` bor: `tavsiya_etiladi` (5), `ehtiyotkorlik` (14: mashg'ulot olinadi, va'da olinmaydi), `tavsiya_etilmaydi` (3). Hukm tadqiqot hisobotida baholangan metodlargagina qo'yilgan; qolgan 34 tasida yo'q. `dalil` metodning yaxshiligini emas, xulosa qanchalik mustahkam dalilga tayanishini bildiradi: masalan, Doman usuli A darajali dalil bilan tavsiya etilmaydi.
 - 2026-12-30: 7 ta shoshilinch mavzu (egasi tasdig'i bilan): `p_yiqilish`, `p_kuyish`, `p_zahar`, `p_tutqanoq`, `p_ich_ketish`, `p_toshma`, `p_yotal`. Yangi ixtiyoriy maydonlar: `tez_yordam` (qachon 103 yoki 112) va `birinchi_yordam` (uydagi qadamlar). Ular hamma yoshga (0–96 oy) bir xil, shuning uchun yosh kartalariga nusxalanmagan. Manbalar S209–S227. Matn va 13 ochiq savol: `docs/tekshiruv/shoshilinch-mavzular.md`. Endi 55 ta muammo, 227 ta manba.
-- 55 ta muammo (30 tasi yangi) va 38 ta afsona (18 tasi v0.3 da, 5 tasi 2026-12-22 da qo'shilgan).
+- 2027-01-02: 0–6 oy uchun 12 ta yangi afsona (egasi tasdig'i bilan): `f_suv`, `f_sut_kam`, `f_erta_ovqat`, `f_asal`, `f_yorgak`, `f_tanga`, `f_kokrak`, `f_qalin`, `f_surma`, `f_gapirish`, `f_yigi`, `f_ota`. 22 ta kartaga biriktirildi (0–18 oy). Manbalar S228–S242, S06, S167, S195. Matn va mutaxassisga 8 savol: `docs/tekshiruv/bilib-qoying-0-6-oy.md`. Endi 50 ta afsona, 242 ta manba.
+- 55 ta muammo (30 tasi yangi) va 50 ta afsona (18 tasi v0.3 da, 5 tasi 2026-12-22 da, 12 tasi 2027-01-02 da qo'shilgan).
 - O'zbekiston davlat talablari (2018) bo'yicha bog'cha dasturi maqsadlari — kartada alohida bo'lim.
-- 227 ta manba (S01–S227; S08 va S114 eskirgan, ishlatilmaydi); ilmiy maqolalar DOI havolasi bilan.
+- 242 ta manba (S01–S242; S08 va S114 eskirgan, ishlatilmaydi); ilmiy maqolalar DOI havolasi bilan.
 - `Dalillar_sharhi_v0.3.md` — har bir bo'lim qaysi dalilga tayanishi, bahsli joylar va mutaxassis tekshiradigan joylar.
 
 ## Tuzilma
@@ -45,11 +46,11 @@
 | `kartalar/kutubxona/mashgulotlar.json` | 228 ta o'yin va mashg'ulot: yosh oralig'i, qit'alar, qadamlar, xavfsizlik |
 | `kartalar/kutubxona/metodlar.json` | 56 ta metod: g'oya, qadamlar, dalil darajasi va izohi, ehtiyot, hukm (ixtiyoriy) |
 | `kartalar/kutubxona/muammolar.json` | 55 ta muammo: izoh, «qachon shifokorga», ayrimlarida `birinchi_yordam`, `tez_yordam`, `darhol` |
-| `kartalar/kutubxona/afsonalar.json` | 38 ta afsona va dalil |
+| `kartalar/kutubxona/afsonalar.json` | 50 ta afsona va dalil |
 | `kartalar/kutubxona/ozbekiston_dasturi.json` | Davlat talablari (2018): 3–4, 4–5, 5–6, 6–7 yosh guruhlari |
-| `kartalar/kutubxona/manbalar.json` | 227 ta manba: havola, foydalanish sharti, holat |
+| `kartalar/kutubxona/manbalar.json` | 242 ta manba: havola, foydalanish sharti, holat |
 | `kartalar/kutubxona/olchamlar.json` | Vazn, bo'y, bosh aylanasi: 0–13 hafta va 0–107 oy, qiz va o'g'il, [−2 SD, mediana, +2 SD]; izohlar |
-| `Bola_rivojlanishi_bilim_bazasi_0-8.xlsx` | Hammasi jadval ko'rinishida (oflayn nusxa, 2026-12-22 holati: keyingi tuzatish va 7 shoshilinch mavzu kirmagan; aniq matn doim JSON da) |
+| `Bola_rivojlanishi_bilim_bazasi_0-8.xlsx` | Hammasi jadval ko'rinishida (oflayn nusxa, 2026-12-22 holati: keyingi tuzatish, 7 shoshilinch mavzu va 0–6 oylik 12 afsona kirmagan; aniq matn doim JSON da) |
 | `Dalillar_sharhi_v0.3.md` | Dalillar sharhi |
 
 ## Karta qanday yig'ilgan

@@ -276,6 +276,34 @@
         "S207"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_asal",
+      "afsona": "Chaqaloqqa ozgina asal yalatish foydali",
+      "haqiqat": "1 yoshgacha (12 oygacha) bolaga asal berilmaydi. Asalda botulizm mikrobining sporasi bo'lishi mumkin: kasallik kam uchraydi, lekin tez davolanmasa, hayotga xavfli. Chaqaloq botulizmi ko'proq 6 oygacha uchraydi. Emizikli ona asal yesa bo'ladi",
+      "manba": [
+        "S195"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_tanga",
+      "afsona": "Kindigi bo'rtib chiqsa, ustiga tanga bog'lash kerak",
+      "haqiqat": "Tanga va plastir kindik churrasiga yordam bermaydi, teriga toshma toshirishi mumkin. Kindik churrasi og'ir kasallik emas, odatda 12–18 oy ichida o'zi bitadi. 3–5 yoshgacha bitmasa, operatsiya kerak bo'lishi mumkin",
+      "manba": [
+        "S234"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_qalin",
+      "afsona": "Chaqaloqni uyda ham qalin o'rab, qalpoqcha kiydirish kerak",
+      "haqiqat": "Shu xonada o'zingiz kiygandan bir qavat ko'p kiyim yetadi. Tug'ruqxonadan kelgach, uyda qalpoqcha kiydirilmaydi. Qizib ketish uyquda to'satdan o'lim xavfini oshirishi mumkin. Belgilari: terlash, ko'kragi issiq, terisi qizargan. 24 °C dan issiqda bir qavat kiyim yetadi; chala tug'ilgan bolaga yana bir qavat kerak bo'lishi mumkin",
+      "manba": [
+        "S06",
+        "S236"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -349,6 +377,11 @@
       "url": "https://www.who.int/publications/i/item/9789241550536"
     },
     {
+      "id": "S06",
+      "nomi": "AAP xavfsiz uyqu tavsiyalari (2022)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx"
+    },
+    {
       "id": "S07",
       "nomi": "WHO qo'shimcha ovqatlantirish qo'llanmasi (2023)",
       "url": "https://www.who.int/publications/i/item/9789240081864"
@@ -412,6 +445,16 @@
       "id": "S207",
       "nomi": "AAP HealthyChildren: kahrabo marjon xavfi",
       "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Amber-Teething-Necklaces.aspx"
+    },
+    {
+      "id": "S234",
+      "nomi": "AAP HealthyChildren: kindik parvarishi",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Umbilical-Cord-Care.aspx"
+    },
+    {
+      "id": "S236",
+      "nomi": "AAP HealthyChildren: chaqaloqni kiyintirish",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Dressing-Your-Newborn.aspx"
     }
   ],
   "meta": {

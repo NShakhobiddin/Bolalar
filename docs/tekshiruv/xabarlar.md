@@ -12,6 +12,7 @@ Telegramda yuborishga tayyor. `[…]` oʻrniga ismlarni yozing va har xabarga ko
 
 - 2027-01-02 da uchala jadval qayta yasalib solishtirildi: ilovadagi matn bilan farq yoʻq.
 - Javob kelguncha «Savol» javoblari va «Oʻsish» savollari matni oʻzgartirilmaydi. Shoshilinch tuzatish kerak boʻlsa, oʻzgargan qator shu yerga yoziladi va mutaxassisga aytiladi.
+- 2027-01-02 da yuborilgan jadvalda 0–6 oylik 12 ta yangi «Bilib qoʻying» jumlasi yoʻq. Ular boʻyicha xabar 5-boʻlimda, birinchi javob kelgach yuborilsa, yuk boʻlmaydi.
 - Toʻldirilgan fayl repozitoriyga qoʻyilmaydi: unda mutaxassisning ismi yoki izohi boʻlishi mumkin, repozitoriy esa ochiq. Tuzatishlar roʻyxati egasiga koʻrsatiladi, tasdiqlangach baza, oʻzbekcha va ruscha matn birga oʻzgaradi.
 
 ## 1. Pediatr
@@ -71,3 +72,25 @@ Fayllar: `osish-savollari.xlsx`, `savol-javoblari.xlsx`
 ## 4. Javob kelmasa
 
 > Assalomu alaykum, [ism]! Jadvalni ochishga vaqt topildimi? Hammasi shart emas, birinchi qatorlarning oʻzi ham katta yordam. Tushunarsiz joyi boʻlsa, shu yerda soʻrang.
+
+## 5. Yangi jumlalar boʻyicha (0–6 oy)
+
+Fayl shart emas, javobni shu chatga yozsa boʻladi. Jumlalar va manbalari: `bilib-qoying-0-6-oy.md`.
+
+Pediatrga:
+
+> Assalomu alaykum, [ism]! Chaqaloqlar uchun yana 12 ta qisqa maslahat qoʻshdik, asosiy manbalari JSST va AAP. Yettitasi boʻyicha savolimiz bor, har biriga bir soʻz bilan javob bersangiz ham yetadi:
+>
+> 1. «6 oygacha suv bermang, issiqda ham.» Sunʼiy aralashma ichadigan bolaga issiqda suv kerakmi?
+> 2. «Kamida 6 ta hoʻl taglik — sut yetayotganining bir belgisi.» Onaga qulay oʻlchovmi, latta taglikda sanash qiyin emasmi?
+> 3. «Ovqatni 6 oydan boshlang.» JSST «6 oy», AAP «taxminan 6 oy» deydi. JSST ni oldik, toʻgʻrimi?
+> 4. «Yoʻrgak ichida oyogʻi erkin qimirlasin.» Beshik haqida ham yozish kerakmi, nima deb?
+> 5. «Kindikka tanga yoki plastir qoʻymang.» Kindik churrasida qaysi belgida kutmasdan shifokorga borish kerak?
+> 6. «Uyda qalpoqcha kerak emas: qizib ketishi xavfli.» Qishda xonasi sovuq uylarga ham toʻgʻri keladimi?
+> 7. «Chaqaloq koʻziga surma surtmang.» Oʻzbekistonda sotiladigan surma tarkibi haqida maʼlumot bormi?
+>
+> Oldindan rahmat!
+
+Bolalar psixologiga (2-boʻlimdagi xabarga qoʻshsa boʻladi):
+
+> Yana bitta savol: «Ota ham boshidan koʻtarsin, gaplashsin: bunday muloqot bolaning yaxshi rivojlanishi bilan bogʻliq.» Otasi yonida boʻlmagan oilaga ogʻir botmaydimi? «Ota yoki yaqin kishi» desak-chi?

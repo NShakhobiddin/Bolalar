@@ -105,7 +105,19 @@
   "f_barmoq": "a_chapak-2",
   "f_imo": "a_imo-2",
   "f_massaj": "q_silash-2",
-  "f_elektron_oyinchoq": "a_kitob2-1"
+  "f_elektron_oyinchoq": "a_kitob2-1",
+  "f_suv": "bosh:bilib-suv",
+  "f_sut_kam": "j_parvarish-1",
+  "f_erta_ovqat": "j_parvarish-2",
+  "f_asal": "bosh:bilib-asal",
+  "f_yorgak": "t_erkin-3",
+  "f_tanga": "bosh:bilib-tanga",
+  "f_kokrak": "j_parvarish-3",
+  "f_qalin": "bosh:bilib-qalpoq",
+  "f_surma": "bosh:bilib-surma",
+  "f_gapirish": "a_alla-1",
+  "f_yigi": "bosh:bilib-yigi",
+  "f_ota": "bosh:bilib-ota"
  },
  "mashgulotlar": {
   "t_ovqat0": "bosh:bagrida",

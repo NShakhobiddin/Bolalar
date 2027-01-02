@@ -171,6 +171,54 @@
    "manba_maydon": "kutubxona/afsonalar.json: f_elektron_oyinchoq",
    "matn": "Tadqiqotda elektron oʻyinchoq bilan ota-ona kamroq gapirgan. Kitob yoki oddiy oʻyinchoq tanlang.",
    "rasm": "kubik"
+  },
+  "f_suv": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_suv",
+   "matn": "6 oygacha suv bermang, issiqda ham. Ona sutida suv yetarli, tez-tez emizing."
+  },
+  "f_sut_kam": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_sut_kam",
+   "matn": "Sutkada 8–12 marta emish odatiy. Kamida 6 ta hoʻl taglik — sut yetayotganining bir belgisi."
+  },
+  "f_erta_ovqat": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_erta_ovqat",
+   "matn": "Ovqatni 6 oydan boshlang. Erta berilsa, aksincha, oʻsishi sekinlashishi mumkin."
+  },
+  "f_asal": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_asal",
+   "matn": "1 yoshgacha asal bermang: undan botulizm boʻlishi mumkin, bu hayotga xavfli kasallik."
+  },
+  "f_yorgak": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_yorgak",
+   "matn": "Oyogʻini tekis tortib oʻramang: son boʻgʻimi chiqishi mumkin. Yoʻrgak ichida oyogʻi erkin qimirlasin."
+  },
+  "f_tanga": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tanga",
+   "matn": "Kindikka tanga yoki plastir qoʻymang: foydasi yoʻq, toshma chiqishi mumkin. Churra koʻpincha oʻzi bitadi."
+  },
+  "f_kokrak": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kokrak",
+   "matn": "Chaqaloq koʻkragining shishishi odatiy. Siqmang va uqalamang: ogʻir infeksiya tushishi mumkin."
+  },
+  "f_qalin": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_qalin",
+   "matn": "Oʻzingizdan bir qavat koʻp kiydirish kifoya. Uyda qalpoqcha kerak emas: qizib ketishi xavfli."
+  },
+  "f_surma": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_surma",
+   "matn": "Chaqaloq koʻziga surma surtmang: koʻp surmada qoʻrgʻoshin topilgan, u rivojlanishga zarar yetkazishi mumkin."
+  },
+  "f_gapirish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_gapirish",
+   "matn": "Chaqaloq soʻzni tushunmasa ham, ovozingizdan oʻrganadi. Emizganda, kiyintirganda u bilan gaplashing."
+  },
+  "f_yigi": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_yigi",
+   "matn": "Dastlabki oylarda yigʻisiga tez javob bering: bola erkalanmaydi, aksincha, kamroq yigʻlaydi."
+  },
+  "f_ota": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_ota",
+   "matn": "Ota ham boshidan koʻtarsin, gaplashsin: bunday muloqot bolaning yaxshi rivojlanishi bilan bogʻliq."
   }
  }
 }

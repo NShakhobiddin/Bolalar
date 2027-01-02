@@ -1,8 +1,8 @@
-"""Bosh ekran, polapon va «Savol» yuzlari rasmlarini yasaydi: dizayn/rasmlar/*.svg, dizayn/yuzlar/*.svg.
+"""Bosh ekran, «Bilib qoʻying», polapon va «Savol» yuzlari rasmlarini yasaydi: dizayn/rasmlar/*.svg, dizayn/yuzlar/*.svg.
 
     python3 -m skriptlar.bosh_rasm
 
-Odamli rasmlarda (quchoq, bola, bagrida, uyqu, yuzlar) oʻyin rasmlaridagidek `/*k*/…/**/` koʻrinish boʻlagi bor:
+Odamli rasmlarda (quchoq, bola, bagrida, uyqu, bilib-*, yuzlar) oʻyin rasmlaridagidek `/*k*/…/**/` koʻrinish boʻlagi bor:
 ilova uni profilda tanlangan soch, koʻylak, bola jinsi va kiyimiga almashtiradi.
 """
 import re
@@ -10,6 +10,7 @@ from pathlib import Path
 
 from ..oyin_rasm.korinish import uslub
 from .bagrida import bagrida
+from .bilib import RASMLAR as BILIB, bilib_svg
 from .polapon import polapon, tik, tuxumda
 from .quchoq import portret, quchoq
 from .savol_yuz import RASM as YUZLAR, yuz_svg
@@ -38,6 +39,8 @@ yoz('polapon-tuxum', 220, 214, tuxumda('u'))
 for holat in ('quchoq', 'burun', 'yurish'):
     yoz(f'polapon-{holat}', 220, 214, polapon(holat[0], holat))
 (PAPKA / 'uyqu.svg').write_text(chalqancha(), encoding='utf-8')
+for nom in BILIB:
+    (PAPKA / f'bilib-{nom}.svg').write_text(bilib_svg(nom), encoding='utf-8')
 for eski in YUZ_PAPKA.glob('*.svg'):
     eski.unlink()
 for tashvish in YUZLAR:

@@ -1,8 +1,8 @@
-# 0–6 oy uchun yangi «Bilib qoʻying» jumlalari: qoralama
+# 0–6 oy uchun yangi «Bilib qoʻying» jumlalari
 
-Holati: **qoralama** (2027-01-02). Egasi koʻradi; tasdiqlanmaguncha baza, `kontent/` va ilova oʻzgarmaydi. Pediatr tekshirmagan.
+Holati: **qoralama** (2027-01-02). Egasi tasdigʻi bilan bazaga va ilovaga qoʻshildi (61-qaror), ilovada «Qoralama» belgisi bilan turibdi. Pediatr hali tekshirmagan: 8 savol ochiq, yuborishga tayyor xabar `docs/tekshiruv/xabarlar.md` da.
 
-12 jumla. Nega kerak: 0–2 oylik bolaga hozir bor-yoʻgʻi 7 ta jumla bor, ona bitta jumlani 60 kunda 9 martagacha koʻradi. Matnlar rasmiy sahifa va tadqiqotlardan oʻz soʻzimiz bilan yozildi, har gap asl jumla bilan solishtirildi. «[J1]» kabi kod manbani ochadi: J — JSST, A — Amerika pediatriya akademiyasi (AAP), T — tadqiqot. Mavzularni biz tanladik: bu gaplar onalar orasida qanchalik koʻp uchrashi soʻrab chiqilmagan.
+12 jumla. Nega kerak edi: 0–2 oylik bolaga bor-yoʻgʻi 7 ta jumla bor edi, ona bitta jumlani 60 kunda 9 martagacha koʻrardi. Matnlar rasmiy sahifa va tadqiqotlardan oʻz soʻzimiz bilan yozildi, har gap asl jumla bilan solishtirildi. «[J1]» kabi kod manbani ochadi: J — JSST, A — Amerika pediatriya akademiyasi (AAP), T — tadqiqot. Mavzularni biz tanladik: bu gaplar onalar orasida qanchalik koʻp uchrashi soʻrab chiqilmagan.
 
 | № | Xato gap | Ilovadagi jumla | Yosh |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Holati: **qoralama** (2027-01-02). Egasi koʻradi; tasdiqlanmaguncha baza, `kont
 
 ## Ilova qoidasi bilan sinov
 
-Kunlik tanlov qoidasi (60-qaror) haqiqiy kontentga shu jumlalar qoʻshilgan holda hisoblandi.
+Kunlik tanlov qoidasi (60-qaror) qoʻshilishdan oldin va keyin hisoblandi.
 
 | Yosh | Jumlalar soni | 14 kunda kamida necha xil | Bitta jumla eng koʻpi bilan |
 |---|---|---|---|
@@ -208,9 +208,12 @@ Psixologga savol: Otasi yonida boʻlmagan oilaga ogʻir botmaydimi? «Ota yoki y
 - **Ogʻiz suti va kindikka spirt surtish.** Faqat dastlabki kunlar va haftalarga tegishli, 0–2 oylik kartada esa ikki oy davomida chiqadi.
 - **Sariqlik va quyosh, silkitmaslik, chaqaloqning 20–30 sm dan koʻrishi.** Ilovada allaqachon bor.
 
-## Tasdiqdan keyin
+## Nima qoʻshildi
 
-Baza (`afsonalar.json`, `manbalar.json`), oʻzbekcha va ruscha matn, har jumlaga katta rasm, pediatr jadvaliga savollar, sinov va joylash birga qilinadi. Ilovada «Qoralama» belgisi turadi.
+- Baza: 12 afsona, manbalar S228–S242 (S06, S167, S195 oldindan bor edi), 22 karta (0–18 oy).
+- Oʻzbekcha va ruscha matn; ruschasini rusiyzabon mutaxassis koʻradi (`docs/rus-tarjima-izohlari.md`).
+- Har jumlaga katta rasm. Yettitasi yangi: suv, asal, surma, tanga, qalpoqcha, ota, yigʻi (`dizayn/rasmlar/bilib-*.svg`); qolgan beshtasi oʻyin va parvarish qadamlaridan.
+- «Batafsil»da xato gap, haqiqat, dalil darajasi va manba havolalari.
 
 ## Manbalar
 

@@ -646,5 +646,210 @@
       "S172"
     ],
     "dalil": "B"
+  },
+  {
+    "id": "f_suv",
+    "qitalar": [
+      "tana",
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      4
+    ],
+    "afsona": "Issiq kunda chaqaloqqa suv berish kerak",
+    "haqiqat": "6 oygacha bolaga suv berilmaydi, issiq kunda ham. Ona sutining 80 foizidan ko'pi suv. Suv ich ketishiga olib kelishi mumkin, bola ham kamroq emib qoladi. Chanqagandek bo'lsa, qo'shimcha emizing",
+    "manba": [
+      "S228"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_sut_kam",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      0,
+      4
+    ],
+    "afsona": "Tez-tez emsa, demak sut yetmayapti",
+    "haqiqat": "Dastlabki 6 oyda ko'pchilik bola sutkada 8–12 marta emadi. Sut yetayotganining belgilari: sutkada kamida 6 ta ho'l bir martalik taglik (yuviladigani kamida 8 ta), najasi yumshoq va ko'p, vazni me'yorda o'syapti. 6 ta ho'l taglik 5–7 kunlikdan kutiladi, undan oldin kamroq bo'ladi. Ho'l taglik 6 tadan kam bo'lsa, bu suvsizlanish belgisi bo'lishi mumkin: shifokorga murojaat qiling",
+    "manba": [
+      "S228",
+      "S230",
+      "S231"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_erta_ovqat",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      0,
+      4
+    ],
+    "afsona": "Bo'tqani ertaroq bersak, tezroq o'sadi",
+    "haqiqat": "Qo'shimcha ovqat 6 oylikda oz-ozdan boshlanadi. 6 oydan oldin berilsa ham, kechiktirilsa ham o'sish sekinlashishi mumkin. Shifokor aytmagan bo'lsa, bo'tqani sut shishachasiga solib bermang: bola tiqilib qolishi mumkin",
+    "manba": [
+      "S229",
+      "S232"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_asal",
+    "qitalar": [
+      "tana",
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      9
+    ],
+    "afsona": "Chaqaloqqa ozgina asal yalatish foydali",
+    "haqiqat": "1 yoshgacha (12 oygacha) bolaga asal berilmaydi. Asalda botulizm mikrobining sporasi bo'lishi mumkin: kasallik kam uchraydi, lekin tez davolanmasa, hayotga xavfli. Chaqaloq botulizmi ko'proq 6 oygacha uchraydi. Emizikli ona asal yesa bo'ladi",
+    "manba": [
+      "S195"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_yorgak",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      0,
+      2
+    ],
+    "afsona": "Oyog'i to'g'ri bo'lishi uchun qattiq yo'rgaklash kerak",
+    "haqiqat": "Oyoqni to'g'rilab, qattiq o'rash son bo'g'imi chiqishiga yoki noto'g'ri shakllanishiga olib kelishi mumkin. Oyoqlari bukilib, yon tomonga ochila olsin. Ko'kragi bilan yo'rgak orasiga 2–3 barmoq sig'sin. Yo'rgakda faqat chalqancha yotqiziladi; ag'darilishga urinsa, yo'rgaklash to'xtatiladi",
+    "manba": [
+      "S233"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_tanga",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      0,
+      9
+    ],
+    "afsona": "Kindigi bo'rtib chiqsa, ustiga tanga bog'lash kerak",
+    "haqiqat": "Tanga va plastir kindik churrasiga yordam bermaydi, teriga toshma toshirishi mumkin. Kindik churrasi og'ir kasallik emas, odatda 12–18 oy ichida o'zi bitadi. 3–5 yoshgacha bitmasa, operatsiya kerak bo'lishi mumkin",
+    "manba": [
+      "S234"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_kokrak",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      0,
+      2
+    ],
+    "afsona": "Chaqaloqning ko'kragini siqib, sutini chiqarish kerak",
+    "haqiqat": "Birinchi haftada ko'p chaqaloqning ko'kragi shishadi, o'g'il bolada ham, qizda ham. Ko'pincha 2–4 haftada qaytadi, emizikli bolada ba'zan 6 oygacha turadi. Hech qachon siqmang va uqalamang: og'ir infeksiyaga sabab bo'lishi mumkin. Qizarsa yoki tekkanda og'risa, shifokorga murojaat qiling",
+    "manba": [
+      "S235"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_qalin",
+    "qitalar": [
+      "muhit",
+      "tana"
+    ],
+    "yosh": [
+      0,
+      9
+    ],
+    "afsona": "Chaqaloqni uyda ham qalin o'rab, qalpoqcha kiydirish kerak",
+    "haqiqat": "Shu xonada o'zingiz kiygandan bir qavat ko'p kiyim yetadi. Tug'ruqxonadan kelgach, uyda qalpoqcha kiydirilmaydi. Qizib ketish uyquda to'satdan o'lim xavfini oshirishi mumkin. Belgilari: terlash, ko'kragi issiq, terisi qizargan. 24 °C dan issiqda bir qavat kiyim yetadi; chala tug'ilgan bolaga yana bir qavat kerak bo'lishi mumkin",
+    "manba": [
+      "S06",
+      "S236"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_surma",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      0,
+      18
+    ],
+    "afsona": "Surma chaqaloq ko'zini o'tkir qiladi",
+    "haqiqat": "Afg'onistondan olingan 10 ta surmaning 7 tasida 35–83 foiz qo'rg'oshin chiqqan. Nyu-Yorkda ona va uning 4 bolasi qonida qo'rg'oshin ko'paygan, topilgan yagona ehtimoliy manba surma bo'lgan. Bola qonida qo'rg'oshinning xavfsiz darajasi yo'q: oz miqdori ham rivojlanish kechikishi va o'rganishdagi qiyinchilik bilan bog'liq",
+    "manba": [
+      "S239",
+      "S240",
+      "S167"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_gapirish",
+    "qitalar": [
+      "jamiyat",
+      "aql"
+    ],
+    "yosh": [
+      0,
+      4
+    ],
+    "afsona": "Chaqaloq hali tushunmaydi, u bilan gaplashishdan foyda yo'q",
+    "haqiqat": "Bola so'zlarni tushunishidan ancha oldin nutq muhimligini sezadi. 1 oylikda sizni ovozingizdan taniydi, boshqa xonada bo'lsangiz ham. Jilmayib, gugulab javob berganda suhbat ikki tomonlama ekanini bilib oladi",
+    "manba": [
+      "S237"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_yigi",
+    "qitalar": [
+      "jamiyat",
+      "qalb"
+    ],
+    "yosh": [
+      0,
+      2
+    ],
+    "afsona": "Yig'lasa darrov bormang, o'rganib qoladi",
+    "haqiqat": "Dastlabki oylarda yig'iga tez javob berish eng yaxshi yo'l: e'tibordan bola erkalanmaydi, umuman kamroq yig'laydi. Yangi tug'ilgan bolaning kuniga 1–4 soat yig'lashi odatiy. Charchasangiz, bolani xavfsiz joyga yotqizib, yaqinlaringizdan yordam so'rang. Silkitmang. Hech tinchlanmasa, haroratini o'lchang: 38 °C va undan yuqori bo'lsa, shifokorga murojaat qiling",
+    "manba": [
+      "S238"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_ota",
+    "qitalar": [
+      "jamiyat",
+      "qalb"
+    ],
+    "yosh": [
+      0,
+      4
+    ],
+    "afsona": "Chaqaloqqa faqat ona kerak, ota keyin shug'ullanadi",
+    "haqiqat": "24 ishdan 22 tasida otaning ishtiroki bola rivojlanishiga yaxshi ta'sir qilgan; asosiysi, bola bilan bevosita va muntazam shug'ullanish. 192 ota kuzatilgan: 3 oylik bolasi bilan muloqotda sust va o'zini tortgan otalarning farzandlari 2 yoshda fikrlash sinovida pastroq ball olgan. Bular kuzatuv tadqiqotlari, sababni isbotlamaydi",
+    "manba": [
+      "S241",
+      "S242"
+    ],
+    "dalil": "B"
   }
 ]

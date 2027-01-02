@@ -84,7 +84,7 @@ Montessori B darajasida: qur'a bilan qabul qilingan maktablarda ijobiy natijalar
 
 ## Afsonalar
 
-Bazadagi 38 afsonadan 18 tasi v0.3 da, 5 tasi 2026-12-22 da qo'shildi. Ularning har biri meta-tahlil yoki rasmiy tavsiyaga tayanadi:
+Bazadagi 50 afsonadan 18 tasi v0.3 da, 5 tasi 2026-12-22 da, 12 tasi 2027-01-02 da qo'shildi. Ularning har biri meta-tahlil yoki rasmiy tavsiyaga tayanadi:
 
 - Mozart effekti: meta-tahlilda tasdiqlanmagan [Pietschnig 2010](https://doi.org/10.1016/j.intell.2010.03.001) (to'liq o'qilmagan).
 - O'rganish uslublari: moslab o'qitishni qo'llovchi to'g'ri tuzilgan tajriba yo'q [Pashler 2008](https://doi.org/10.1111/j.1539-6053.2009.01038.x) (to'liq o'qilmagan).
@@ -102,6 +102,13 @@ Bazadagi 38 afsonadan 18 tasi v0.3 da, 5 tasi 2026-12-22 da qo'shildi. Ularning 
 - Chaqaloq imo tili: nutqqa ustunlik topilmagan, 40 chaqaloq [Kirk 2013](https://doi.org/10.1111/j.1467-8624.2012.01874.x) (annotatsiya o'qildi). Kichik namuna.
 - Chaqaloq massaji: 34 tadqiqotning 20 tasida xatolik xavfi yuqori; xavfi past oilalar uchun qo'llashga asos yetarli emas [Bennett 2013](https://doi.org/10.1002/14651858.CD005038.pub3) (annotatsiya o'qildi). Bo'yga ta'siri sezgirlik tahlilida ham saqlangan, yirik motorika bo'yicha natija ikki tadqiqotdan: pediatr ko'rsin.
 - Elektron o'yinchoq: ota-ona kamroq gapirgan, 26 juftlik [Sosa 2016](https://doi.org/10.1001/jamapediatrics.2015.3753) (annotatsiya o'qildi); raqamli «o'yinchoqlar» foydasiga dalil yetishmaydi [Healey 2019](https://doi.org/10.1542/peds.2018-3348) (annotatsiya o'qildi).
+
+0–6 oy uchun 12 afsona (2027-01-02). Rasmiy sahifalarning shu mavzudagi bo'limlari o'qildi:
+
+- Suv, tez-tez emish, erta ovqat: WHO ning emizish (S228) va ovqatlanish (S229) sahifalari, taglik soni AAP da ham (S230, S231). Ovqat boshlash vaqti: WHO «6 oy», AAP «taxminan 6 oy» deydi; WHO olindi, pediatr ko'rsin.
+- Asal, yo'rgak, kindikka tanga, ko'krakni siqish, qalin kiyim, gapirish, yig'i: AAP oilalar sahifalari (S195, S233–S238, S06).
+- Surma: Afg'onistondan olingan 10 namunaning 7 tasida 35–83% qo'rg'oshin [McMichael 2018](https://doi.org/10.1007/s00431-017-3056-z) (annotatsiya o'qildi); Nyu-Yorkdagi oila holati [Hore 2024](https://doi.org/10.15585/mmwr.mm7330a2) (to'liq o'qildi). O'zbekistondagi surma bo'yicha tadqiqot topilmadi (PubMed, 2027-01-02).
+- Ota ishtiroki: 24 ishdan 22 tasida ijobiy bog'liqlik [Sarkadi 2008](https://doi.org/10.1111/j.1651-2227.2007.00572.x) (annotatsiya o'qildi); 192 ota kuzatuvi [Sethna 2017](https://doi.org/10.1002/imhj.21642) (annotatsiya o'qildi). Kuzatuv tadqiqotlari, sababni isbotlamaydi, shuning uchun B.
 
 ## Salomatlik va xavfsizlik
 

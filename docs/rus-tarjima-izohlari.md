@@ -42,6 +42,10 @@ Tekshiruv skripti oʻtgan: soʻz chegaralari, raqamlar (bazadagidek), « » qoʻ
 | avtokreslo | «против хода движения», «с внутренними ремнями», «бустер», «штатный ремень» | |
 | hovuz | «бассейн» (tashvishda), «пруд (хауз)» (mashgʻulotda) | bir xil qilish kerakmi |
 | oziq tishlar | «коренные зубы» | |
+| surma | «сурьма» (koʻzga) | «сурьма (кайал)» deb ochib yozish kerakmi; kimyoviy element bilan adashtirilmasin |
+| yoʻrgaklash | «пеленание», «пелёнка» | |
+| kindikka tanga | «монета на пупок» | rusiyzabon onaga ham tanish odatmi |
+| koʻkragi shishishi (chaqaloqda) | «набухшая грудь» | tibbiy atamasi «половой криз» yozilmadi |
 | ichki kiyimga najas | «кал на белье» (энкопрез) | |
 
 ## Moslashtirilgan misollar (tarjima emas)

@@ -246,6 +246,16 @@
         "S01"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_ota",
+      "afsona": "Chaqaloqqa faqat ona kerak, ota keyin shug'ullanadi",
+      "haqiqat": "24 ishdan 22 tasida otaning ishtiroki bola rivojlanishiga yaxshi ta'sir qilgan; asosiysi, bola bilan bevosita va muntazam shug'ullanish. 192 ota kuzatilgan: 3 oylik bolasi bilan muloqotda sust va o'zini tortgan otalarning farzandlari 2 yoshda fikrlash sinovida pastroq ball olgan. Bular kuzatuv tadqiqotlari, sababni isbotlamaydi",
+      "manba": [
+        "S241",
+        "S242"
+      ],
+      "dalil": "B"
     }
   ],
   "metodlar": [
@@ -386,6 +396,16 @@
       "id": "S193",
       "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
       "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S241",
+      "nomi": "Sarkadi va hamk., Acta Paediatr 2008: otaning ishtiroki (tizimli sharh)",
+      "url": "https://doi.org/10.1111/j.1651-2227.2007.00572.x"
+    },
+    {
+      "id": "S242",
+      "nomi": "Sethna va hamk., Infant Ment Health J 2017: ota va 3 oylik bola muloqoti",
+      "url": "https://doi.org/10.1002/imhj.21642"
     }
   ],
   "meta": {
