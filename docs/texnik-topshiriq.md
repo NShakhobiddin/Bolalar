@@ -194,7 +194,7 @@ Egasi qarori 2026-12-11 (`docs/qarorlar.md`, 24). Rasm: `dizayn/ekranlar/4-oyin.
 | «Nima boʻlyapti» jumlasi | `normal_holat` | 319 | 319 |
 | «Oʻsish» savoli (qisqa koʻnikma) | `normal_holat`, muhitsiz | 231 | 231 |
 | «Bugun sinab koʻring» jumlasi | `mashgulotlar` | 228 | 228 |
-| «Bilib qoʻying» jumlasi | `afsonalar` | 50 | 50 |
+| «Bilib qoʻying» jumlasi | `afsonalar` | 65 | 65 |
 | Savol: yorliq, holat, javob, nima qilay, sinonimlar | `muammolar` | 55 ta, har biri 5 maydon | 55 x 5 |
 | «Oʻsish» natija matnlari | `svetofor` | 80 karta x 3 | 80 x 3 |
 | «Batafsil» uchun baza matni | mashgʻulot, afsona, muammo, karta izohlari | bor (apostrof oʻgiriladi) | taxminan 20 000 soʻz tarjima |
@@ -231,7 +231,7 @@ Jami taxminan 1 200 ta oʻzbekcha qisqa matn (319 + 231 + 160 + 33 + 240 + 240) 
 | 6 | Muhit bandlari koʻnikma emas, tavsiya | «Oʻsish»da savol boʻlmaydi (O2) |
 | 7 | 72–96 oy svetofor sharti noaniq («koʻpchiligi») | O6, mutaxassis chegara belgilaydi |
 | 8 | `tavsiya_kitob`: 13 kartada «Ilk kitobim (Polapon)» seriyasi, nomi «tanlanadi» | Keyingi versiya |
-| 9 | Afsona 50 ta (2027-01-02 da 0–6 oyga 12 ta qoʻshildi), 6 oydan katta yoshda hali kam | 6–9 oyda bitta jumla 90 kunda 8 martagacha qaytadi; katta yoshlarga koʻpaytirish keyingi kontent ishi |
+| 9 | Afsona 65 ta (2027-01-02 da 0–6 oyga 12 ta, 6 oy – 2 yoshga 15 ta qoʻshildi), 3 yoshdan keyin kam | 6 oydan 3 yoshgacha 14 kunda takror yoʻq; 3–6 yoshda har boʻlakda 14–17 ta, bitta jumla 60 kunda 6 martagacha qaytadi. Koʻpaytirish keyingi kontent ishi |
 | 10 | 80 kartaning hammasi `qoralama`, tekshiruvchi va sana boʻsh | X1 va 6.3 |
 
 Ijobiy tomoni: 80 kartaning hammasi sxemaga toʻliq mos keladi. Alohida fayllar `kartalar_hammasi.json` bilan bir xil. Har kartada kamida bitta mashgʻulot va bitta afsona bor.

@@ -304,6 +304,46 @@
         "S236"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_spirt",
+      "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+      "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+      "manba": [
+        "S257",
+        "S256"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_gosht",
+      "afsona": "Go'sht og'irlik qiladi, sho'rvaning suvi yetadi",
+      "haqiqat": "JSST: 6–23 oylik bola har kuni go'sht, baliq yoki tuxum yeyishi kerak. Go'sht va baliqdagi temir yaxshi so'riladi, sabzavotdagi temirning so'rilishiga ham yordam beradi. Oz miqdori kifoya. Har kuni bo'lmasa, haftasiga bir necha marta ham foydali. Jigar arzon va temirga boy. Suyuq ovqatdan bola o'ziga yetadigan miqdorda yeya olmaydi. Go'shtni qiymalab, ezib, tuxumni yaxshi pishirib bering",
+      "manba": [
+        "S07",
+        "S243"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_emizish",
+      "afsona": "Olti oydan keyin ona suti suvga aylanadi",
+      "haqiqat": "6–12 oyda bolaga kerak quvvatning yarmi yoki ko'prog'i, 12–24 oyda uchdan biri ona sutidan kelishi mumkin. 6 oydan qo'shimcha ovqat ham shart: ona sutining o'zi yetmay qoladi. JSST ikki yoshgacha va undan keyin ham, ona va bola xohlaganicha emizishni tavsiya qiladi. Kasal paytida ham ona suti muhim quvvat manbai",
+      "manba": [
+        "S229",
+        "S228"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_suttishi",
+      "afsona": "Sut tishi baribir tushadi, tozalash shart emas",
+      "haqiqat": "Tish chiqishi bilan unda kariyes boshlanishi mumkin. Sut tishi erta tushsa, yonidagilar suriladi va doimiy tish noto'g'ri chiqishi mumkin. Shishacha bilan uxlatmang: sutdagi shakar tishda qolib ketadi. 3 yoshdan no'xatdek pasta ishlatiladi. 1 yoshgacha tish shifokoriga bir ko'rsating",
+      "manba": [
+        "S259",
+        "S260"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -447,6 +487,16 @@
       "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Amber-Teething-Necklaces.aspx"
     },
     {
+      "id": "S228",
+      "nomi": "WHO: emizish haqida savol-javob",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/breastfeeding"
+    },
+    {
+      "id": "S229",
+      "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+    },
+    {
       "id": "S234",
       "nomi": "AAP HealthyChildren: kindik parvarishi",
       "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Umbilical-Cord-Care.aspx"
@@ -455,6 +505,31 @@
       "id": "S236",
       "nomi": "AAP HealthyChildren: chaqaloqni kiyintirish",
       "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Dressing-Your-Newborn.aspx"
+    },
+    {
+      "id": "S243",
+      "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+      "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+    },
+    {
+      "id": "S256",
+      "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+      "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+    },
+    {
+      "id": "S257",
+      "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+    },
+    {
+      "id": "S259",
+      "nomi": "AAP HealthyChildren: sut tishlarini nega asrash kerak",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/How-to-Prevent-Tooth-Decay-in-Your-Baby.aspx"
+    },
+    {
+      "id": "S260",
+      "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
     }
   ],
   "meta": {

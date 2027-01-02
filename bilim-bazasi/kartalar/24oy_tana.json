@@ -289,6 +289,26 @@
         "S138"
       ],
       "dalil": "B"
+    },
+    {
+      "id": "f_spirt",
+      "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+      "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+      "manba": [
+        "S257",
+        "S256"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_suttishi",
+      "afsona": "Sut tishi baribir tushadi, tozalash shart emas",
+      "haqiqat": "Tish chiqishi bilan unda kariyes boshlanishi mumkin. Sut tishi erta tushsa, yonidagilar suriladi va doimiy tish noto'g'ri chiqishi mumkin. Shishacha bilan uxlatmang: sutdagi shakar tishda qolib ketadi. 3 yoshdan no'xatdek pasta ishlatiladi. 1 yoshgacha tish shifokoriga bir ko'rsating",
+      "manba": [
+        "S259",
+        "S260"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -426,6 +446,26 @@
       "id": "S43",
       "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
       "url": "https://doi.org/10.1542/peds.2021-052227"
+    },
+    {
+      "id": "S256",
+      "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+      "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+    },
+    {
+      "id": "S257",
+      "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+    },
+    {
+      "id": "S259",
+      "nomi": "AAP HealthyChildren: sut tishlarini nega asrash kerak",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/How-to-Prevent-Tooth-Decay-in-Your-Baby.aspx"
+    },
+    {
+      "id": "S260",
+      "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
     }
   ],
   "meta": {

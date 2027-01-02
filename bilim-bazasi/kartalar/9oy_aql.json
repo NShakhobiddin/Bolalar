@@ -304,6 +304,39 @@
         "S01"
       ],
       "dalil": "B"
+    },
+    {
+      "id": "f_tashlash",
+      "afsona": "Narsani ataylab tashlayapti, qaysar bo'lib ketadi",
+      "haqiqat": "Tashlab, dumalatib, silkitib, bola narsalar o'zini qanday tutishini bilib oladi. Eng qiziq o'yinchoq ko'pincha uydagi buyum: yog'och qoshiq, plastik idish. Hali hamma narsani og'ziga soladi: xavflisini olib qo'ying. 1 yoshdan nimani tashlash mumkinligini ko'rsating: to'pni tashlaymiz, mashinani emas",
+      "manba": [
+        "S248",
+        "S247"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_kitob",
+      "afsona": "Kitobga hali erta, baribir tushunmaydi",
+      "haqiqat": "AAP tug'ilgandan boshlab birga kitob ko'rishni maslahat beradi. Oxirigacha o'qish shart emas: qaysi sahifani xohlasa, o'shani ko'ring. Kitobni og'ziga solishi tabiiy: qalin kartonli kitob oling. Birga o'qish yaqinlikni mustahkamlaydi va nutqqa asos bo'ladi. 1 yoshgacha nutqqa foydasi hali kam o'rganilgan: kichik sinovda faqat har kuni o'qilgan bolalarning nutq bali yuqoriroq chiqqan",
+      "manba": [
+        "S252",
+        "S253",
+        "S107",
+        "S263"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_korsatish",
+      "afsona": "Qo'li bilan ko'rsatsa bermang, aytishga majbur bo'lsin",
+      "haqiqat": "Bola so'zni o'rganguncha istagini ko'rsatib, intilib, imo bilan bildiradi. Ko'rsatish ham, ovoz ham, yakka so'z ham gapirishga olib boradigan qadam. Xato aytsa, kulmang: so'zni to'g'ri aytib, javob bering. Kuzatuvda 10 onaning hammasi bolasining imosini so'z bilan aytib bergan: bu bolaga ayni vaqtida namuna bo'ladi",
+      "manba": [
+        "S254",
+        "S255",
+        "S264"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -449,6 +482,46 @@
       "id": "S193",
       "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
       "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S247",
+      "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+    },
+    {
+      "id": "S248",
+      "nomi": "AAP HealthyChildren: 8–12 oylik bolaning fikrlashi (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx"
+    },
+    {
+      "id": "S252",
+      "nomi": "AAP HealthyChildren: chaqaloq bilan kitob ko'rish (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/how-to-share-books-with-your-baby.aspx"
+    },
+    {
+      "id": "S253",
+      "nomi": "AAP HealthyChildren: erta savodxonlik bosqichlari",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-of-Early-Literacy.aspx"
+    },
+    {
+      "id": "S254",
+      "nomi": "AAP HealthyChildren: 8–12 oylik bolaning nutqi (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Language-Development-8-to-12-Months.aspx"
+    },
+    {
+      "id": "S255",
+      "nomi": "AAP HealthyChildren: 1 yoshli bolaning nutqi (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Language-Development-1-Year-Olds.aspx"
+    },
+    {
+      "id": "S263",
+      "nomi": "Franks va hamk., J Am Board Fam Med 2022: chaqaloqqa kitob o'qish",
+      "url": "https://doi.org/10.3122/jabfm.2022.220064R2"
+    },
+    {
+      "id": "S264",
+      "nomi": "Goldin-Meadow va hamk., Dev Sci 2007: bola imosi va onaning javobi",
+      "url": "https://doi.org/10.1111/j.1467-7687.2007.00636.x"
     }
   ],
   "meta": {

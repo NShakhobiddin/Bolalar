@@ -84,7 +84,7 @@ Montessori B darajasida: qur'a bilan qabul qilingan maktablarda ijobiy natijalar
 
 ## Afsonalar
 
-Bazadagi 50 afsonadan 18 tasi v0.3 da, 5 tasi 2026-12-22 da, 12 tasi 2027-01-02 da qo'shildi. Ularning har biri meta-tahlil yoki rasmiy tavsiyaga tayanadi:
+Bazadagi 65 afsonadan 18 tasi v0.3 da, 5 tasi 2026-12-22 da, 27 tasi 2027-01-02 da qo'shildi. Ular meta-tahlil yoki rasmiy tavsiyaga tayanadi, istisno: `f_ota` va `f_janjal` (B, kuzatuvlar), `f_boji` (C, umumiy maslahatdan chiqarilgan):
 
 - Mozart effekti: meta-tahlilda tasdiqlanmagan [Pietschnig 2010](https://doi.org/10.1016/j.intell.2010.03.001) (to'liq o'qilmagan).
 - O'rganish uslublari: moslab o'qitishni qo'llovchi to'g'ri tuzilgan tajriba yo'q [Pashler 2008](https://doi.org/10.1111/j.1539-6053.2009.01038.x) (to'liq o'qilmagan).
@@ -109,6 +109,18 @@ Bazadagi 50 afsonadan 18 tasi v0.3 da, 5 tasi 2026-12-22 da, 12 tasi 2027-01-02 
 - Asal, yo'rgak, kindikka tanga, ko'krakni siqish, qalin kiyim, gapirish, yig'i: AAP oilalar sahifalari (S195, S233–S238, S06).
 - Surma: Afg'onistondan olingan 10 namunaning 7 tasida 35–83% qo'rg'oshin [McMichael 2018](https://doi.org/10.1007/s00431-017-3056-z) (annotatsiya o'qildi); Nyu-Yorkdagi oila holati [Hore 2024](https://doi.org/10.15585/mmwr.mm7330a2) (to'liq o'qildi). O'zbekistondagi surma bo'yicha tadqiqot topilmadi (PubMed, 2027-01-02).
 - Ota ishtiroki: 24 ishdan 22 tasida ijobiy bog'liqlik [Sarkadi 2008](https://doi.org/10.1111/j.1651-2227.2007.00572.x) (annotatsiya o'qildi); 192 ota kuzatuvi [Sethna 2017](https://doi.org/10.1002/imhj.21642) (annotatsiya o'qildi). Kuzatuv tadqiqotlari, sababni isbotlamaydi, shuning uchun B.
+
+6 oy – 2 yosh uchun 15 afsona (2027-01-02). Rasmiy sahifa va qo'llanmalarning shu mavzudagi bo'limlari o'qildi:
+
+- Xayrlashuv, begonadan yotsirash, bo'lishish, tishlash, narsa tashlash, ko'rsatib so'rash: AAP oilalar sahifalari (S245–S251, S254, S255). Bildirmay ketish zararini o'lchagan tadqiqot topilmadi; «qaytarib tishlamang» urmaslik va jazolamaslik maslahatidan chiqarilgan.
+- Janjal: 6–12 oylik 20 bolada uxlab yotganda fMRI, kichik kuzatuv, sababni isbotlamaydi [Graham 2013](https://doi.org/10.1177/0956797612458803) (annotatsiya, qatnashchilar va cheklovlar o'qildi), shuning uchun B.
+- Bo'ji bilan qo'rqitish: alohida tadqiqot topilmadi. Po'pisa o'rniga o'rgatish (S249) va bolalar qo'rquvi haqidagi [Kanada pediatrlar jamiyati, 2001](https://doi.org/10.1093/pch/6.3.165) maslahati (to'liq o'qildi), shuning uchun C.
+- Kitob: AAP tug'ilgandan boshlab birga o'qishni maslahat beradi (S107, S252). Bir yoshgacha nutqqa foydasi kam o'rganilgan: kichik sinovda guruhlar farq qilmagan, har kuni o'qilganlarda ball yuqoriroq [Franks 2022](https://doi.org/10.3122/jabfm.2022.220064R2) (annotatsiya o'qildi).
+- Imoga so'z bilan javob: 10 ona va bola kuzatuvi [Goldin-Meadow 2007](https://doi.org/10.1111/j.1467-7687.2007.00636.x) (annotatsiya o'qildi).
+- Spirt: AAP (S256, S257). Ikki sahifa ho'l latta haqida farq qiladi, shuning uchun u matnga kirmadi. Sirka haqida ishonchli manba topilmadi.
+- Choy, go'sht, majburlamaslik, emizish: WHO 2023 (S07), WHO Yevropa (S243, S244), WHO sahifalari (S228, S229). Choy va temir raqamlari kattalarda o'lchangan. WHO Yevropa hujjatlari eski (2000–2003), pediatr ko'rsin.
+- Sut tishi: AAP (S259, S260).
+- Kirmadi: bir yoshgacha sigir suti. AAP taxminan 12 oygacha bermaydi, WHO 2023 emizilmaydigan 6–11 oylik bolaga hayvon suti mumkin deydi; pediatr hal qilsin.
 
 ## Salomatlik va xavfsizlik
 

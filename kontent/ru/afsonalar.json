@@ -219,6 +219,66 @@
   "f_ota": {
    "manba_maydon": "kutubxona/afsonalar.json: f_ota",
    "matn": "Пусть папа с рождения носит малыша и говорит с ним: это связано с хорошим развитием."
+  },
+  "f_xayrlash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_xayrlash",
+   "matn": "Не уходите тайком: обнимитесь на прощание, скажите, что вернётесь. Плач обычно стихает за несколько минут."
+  },
+  "f_janjal": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_janjal",
+   "matn": "Даже не понимая слов, малыш чувствует злой голос. Не ссорьтесь при нём."
+  },
+  "f_boji": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_boji",
+   "matn": "Не пугайте бабайкой или доктором: спокойно покажите, что нужно делать."
+  },
+  "f_begona": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_begona",
+   "matn": "Бояться чужих в этом возрасте обычно, это не избалованность: не торопите, дайте время привыкнуть."
+  },
+  "f_bolishish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_bolishish",
+   "matn": "Не делиться игрушкой в этом возрасте обычно: понемногу учите играть по очереди."
+  },
+  "f_tishlash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tishlash",
+   "matn": "Если малыш кусается, не кусайте в ответ: сразу остановите и спокойно скажите: «Не кусаемся»."
+  },
+  "f_tashlash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tashlash",
+   "matn": "Снова и снова бросать вещи — не упрямство: так малыш изучает мир."
+  },
+  "f_kitob": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kitob",
+   "matn": "Для книг не рано: посадите малыша на колени, показывайте картинки и называйте их."
+  },
+  "f_korsatish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_korsatish",
+   "matn": "Если просит, показывая пальцем, не тяните: «Нужен мяч? Вот мяч», — назовите вещь вслух."
+  },
+  "f_spirt": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_spirt",
+   "matn": "Не растирайте ребёнка спиртом при температуре: это может привести к коме."
+  },
+  "f_choy": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_choy",
+   "matn": "До двух лет не давайте чай: он уменьшает усвоение железа из еды."
+  },
+  "f_gosht": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_gosht",
+   "matn": "С шести месяцев каждый день давайте размятое мясо, рыбу или яйцо: одного бульона мало."
+  },
+  "f_majburlash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_majburlash",
+   "matn": "Не кормите насильно: что есть, решаете вы, а сколько — ребёнок."
+  },
+  "f_emizish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_emizish",
+   "matn": "Грудное молоко даёт энергию и после шести месяцев: кормить можно до двух лет и дольше."
+  },
+  "f_suttishi": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_suttishi",
+   "matn": "С первого зуба чистите дважды в день: хватит фтористой пасты с рисовое зёрнышко."
   }
  }
 }

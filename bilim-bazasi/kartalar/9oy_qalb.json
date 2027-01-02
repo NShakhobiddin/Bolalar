@@ -207,6 +207,28 @@
         "S01"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_xayrlash",
+      "afsona": "Yig'lamasin deb, bildirmay chiqib ketgan ma'qul",
+      "haqiqat": "Ayriliqdan qo'rqish ko'pincha 10–18 oyda eng kuchli bo'ladi, ikki yoshga yaqin pasayadi. Xayrlashishni cho'zmang: u qancha cho'zilsa, xavotir ham shuncha cho'ziladi. Bola och, charchagan yoki kasal bo'lsa, ayriliq og'irroq o'tadi. Qaytishingizni bolaga tushunarli qilib ayting: «Uxlab tursang, kelaman». Qaytganda quvonib kutib oling. CDC ham aldab, bildirmay ketmaslikni maslahat beradi",
+      "manba": [
+        "S245",
+        "S246",
+        "S247",
+        "S01"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_janjal",
+      "afsona": "Bola hali kichkina, oldida janjallashsak ham tushunmaydi",
+      "haqiqat": "Tadqiqotda 6–12 oylik bolalar uxlab yotganda miyasi tasvirga olingan. Uyida janjal ko'proq bo'lgan bolaning miyasi juda jahldor ovozga kuchliroq javob bergan. Bu kichik kuzatuv (20 bola), janjal zararini isbotlamaydi. 8–9 oylik bola yuzingizdagi hissiyotni o'qiy oladi. Bolani xafa qiladigan voqealardan uzoqroq tuting",
+      "manba": [
+        "S262",
+        "S248"
+      ],
+      "dalil": "B"
     }
   ],
   "metodlar": [
@@ -309,6 +331,31 @@
       "id": "S193",
       "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
       "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+    },
+    {
+      "id": "S245",
+      "nomi": "AAP HealthyChildren: 9 oylik bolaning his-tuyg'usi va muloqoti (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-8-12-Months.aspx"
+    },
+    {
+      "id": "S246",
+      "nomi": "AAP HealthyChildren: ayriliq xavotirini yengillashtirish",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx"
+    },
+    {
+      "id": "S247",
+      "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+    },
+    {
+      "id": "S248",
+      "nomi": "AAP HealthyChildren: 8–12 oylik bolaning fikrlashi (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx"
+    },
+    {
+      "id": "S262",
+      "nomi": "Graham va hamk., Psychol Sci 2013: uydagi janjal va chaqaloq miyasi",
+      "url": "https://doi.org/10.1177/0956797612458803"
     }
   ],
   "meta": {

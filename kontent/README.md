@@ -32,7 +32,7 @@ Tekshiruv: `node skriptlar/tekshir.mjs` (ilova yigʻilganda ham ishlaydi). U qam
 | `odatlar.json` | Kundalik odatlar: har biri bazadagi mashgʻulot(lar)ga bogʻlangan; «Bugun» Batafsil ichida chiqadi | 9 |
 | `uz/odatlar.json`, `ru/odatlar.json` | Odat nomi (3 soʻzgacha) | 9 |
 | `uz/olchamlar.json`, `ru/olchamlar.json` | «Oʻlchamlar» kartasidagi jumla; raqam va izohlar bazadagi `kutubxona/olchamlar.json` dan | 1 |
-| `uz/afsonalar.json` | «Bilib qoʻying» jumlasi | 50 |
+| `uz/afsonalar.json` | «Bilib qoʻying» jumlasi | 65 |
 | `uz/natijalar.json` | «Oʻsish» natija matnlari | 31 |
 | `uz/savollar.json` | «Savol» tashvishlari | 55 |
 | `shoshilinch.json` | «Savol» → «Hammasi» boshidagi «Shoshilinch» guruhi: tashvish kalitlari, tartibi bilan | 8 |

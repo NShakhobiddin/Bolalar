@@ -336,6 +336,29 @@
         "S167"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_choy",
+      "afsona": "Bir qultum choy bolaga zarar qilmaydi",
+      "haqiqat": "JSST Yevropa: qora, ko'k, o'tli choy va qahva 24 oygacha berilmaydi. Keyin ham ovqat bilan birga bermang. Kattalarda choy temir so'rilishini uchdan bir qismga kamaytirgan, bir sinovda 62 foizga. Chaqaloqlarda bu o'lchanmagan. Shirin choy tishga zarar, ishtahani ham bo'g'adi. O'rniga suv yoki ona suti bering",
+      "manba": [
+        "S243",
+        "S244"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_majburlash",
+      "afsona": "Tarelkasini bo'shatmasa, och qoladi",
+      "haqiqat": "JSST 6–23 oylik bolani ochlik va to'qlik belgisiga qarab ovqatlantirishni tavsiya qiladi. Yig'lasa yoki yuzini o'girsa, yedirmang. Majburlash ovqatni janjalga aylantiradi, bola ovqatni rad eta boshlaydi. Muloyim undash yaxshiroq. Ovqatni mukofot ham, jazo ham qilmang",
+      "manba": [
+        "S07",
+        "S229",
+        "S232",
+        "S243",
+        "S258"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -514,6 +537,36 @@
       "id": "S240",
       "nomi": "Hore va hamk., MMWR (CDC) 2024: surma va qo'rg'oshin",
       "url": "https://doi.org/10.15585/mmwr.mm7330a2"
+    },
+    {
+      "id": "S07",
+      "nomi": "WHO qo'shimcha ovqatlantirish qo'llanmasi (2023)",
+      "url": "https://www.who.int/publications/i/item/9789240081864"
+    },
+    {
+      "id": "S229",
+      "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+    },
+    {
+      "id": "S232",
+      "nomi": "AAP HealthyChildren: qo'shimcha ovqatni boshlash",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+    },
+    {
+      "id": "S243",
+      "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+      "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+    },
+    {
+      "id": "S244",
+      "nomi": "WHO Yevropa: qo'shimcha ovqat va temir tanqisligi kamqonligi (maslahatchilar yig'ilishi)",
+      "url": "https://iris.who.int/server/api/core/bitstreams/5067cf5a-aaf3-462e-afed-873478e8d89a/content"
+    },
+    {
+      "id": "S258",
+      "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
     }
   ],
   "meta": {

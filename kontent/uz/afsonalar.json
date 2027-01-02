@@ -219,6 +219,66 @@
   "f_ota": {
    "manba_maydon": "kutubxona/afsonalar.json: f_ota",
    "matn": "Ota ham boshidan koʻtarsin, gaplashsin: bunday muloqot bolaning yaxshi rivojlanishi bilan bogʻliq."
+  },
+  "f_xayrlash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_xayrlash",
+   "matn": "Bildirmay ketmang: quchoqlab xayrlashing, qaytishingizni ayting. Yigʻisi odatda bir necha daqiqada tinadi."
+  },
+  "f_janjal": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_janjal",
+   "matn": "Bola soʻzni tushunmasa ham, jahldor ovozni sezadi. Janjalni uning oldida qilmang."
+  },
+  "f_boji": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_boji",
+   "matn": "Boʻji yoki doʻxtir bilan qoʻrqitmang: nima qilish kerakligini xotirjam koʻrsating."
+  },
+  "f_begona": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_begona",
+   "matn": "Begonadan yotsirash odatiy, erkalik emas: shoshirmang, koʻnikishiga vaqt bering."
+  },
+  "f_bolishish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_bolishish",
+   "matn": "Oʻyinchogʻini bermasligi bu yoshda odatiy: navbat bilan oʻynashni sekin-sekin oʻrgating."
+  },
+  "f_tishlash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tishlash",
+   "matn": "Bola tishlasa, qaytarib tishlamang: darrov toʻxtating va xotirjam «tishlamaymiz» deng."
+  },
+  "f_tashlash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tashlash",
+   "matn": "Narsani qayta-qayta tashlashi qaysarlik emas: bola dunyoni shunday sinab koʻradi."
+  },
+  "f_kitob": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kitob",
+   "matn": "Kitobga erta emas: tizzangizga olib, rasmini koʻrsating va nomini ayting."
+  },
+  "f_korsatish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_korsatish",
+   "matn": "Koʻrsatib soʻrasa, kuttirmang: «Toʻp kerakmi? Mana, toʻp» deb nomini aytib bering."
+  },
+  "f_spirt": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_spirt",
+   "matn": "Isitmada bolaga spirt surtmang: u komaga olib kelishi mumkin."
+  },
+  "f_choy": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_choy",
+   "matn": "Ikki yoshgacha choy bermang: u ovqatdagi temirning soʻrilishini kamaytiradi."
+  },
+  "f_gosht": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_gosht",
+   "matn": "Olti oydan goʻsht, baliq yoki tuxumni yumshoq qilib har kuni bering: shoʻrva suvi yetmaydi."
+  },
+  "f_majburlash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_majburlash",
+   "matn": "Majburlab yedirmang: nima yeyishini siz, qancha yeyishini bola hal qiladi."
+  },
+  "f_emizish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_emizish",
+   "matn": "Ona suti olti oydan keyin ham quvvat beradi: ikki yoshgacha va undan keyin emizsa boʻladi."
+  },
+  "f_suttishi": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_suttishi",
+   "matn": "Birinchi tishdan boshlab kuniga ikki marta tozalang: guruch donasidek ftorli pasta yetadi."
   }
  }
 }

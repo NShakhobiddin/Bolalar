@@ -46,6 +46,10 @@ Tekshiruv skripti oʻtgan: soʻz chegaralari, raqamlar (bazadagidek), « » qoʻ
 | yoʻrgaklash | «пеленание», «пелёнка» | |
 | kindikka tanga | «монета на пупок» | rusiyzabon onaga ham tanish odatmi |
 | koʻkragi shishishi (chaqaloqda) | «набухшая грудь» | tibbiy atamasi «половой криз» yozilmadi |
+| boʻji | «бабайка» | «бука» yoki «Баба-яга» tanishroqmi |
+| begonadan yotsirash | «бояться чужих» | |
+| guruch donasidek pasta | «паста с рисовое зёрнышко» | |
+| koʻrsatib soʻrash | «просит, показывая пальцем» | |
 | ichki kiyimga najas | «кал на белье» (энкопрез) | |
 
 ## Moslashtirilgan misollar (tarjima emas)

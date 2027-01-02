@@ -254,6 +254,16 @@
         "S68"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_tishlash",
+      "afsona": "Tishlagan bolani qaytarib tishlasa, og'riqni bilib, qo'yadi",
+      "haqiqat": "Bu yoshda bola jahlini tiya olmaydi: urishi yoki tishlashi mumkin. 3 yoshgacha bola jazo nimaligini tushunmaydi. Chegara qo'yish jazodan yaxshiroq. Bolani urish tajovuzni ko'pincha kamaytirmaydi, oshiradi. O'z jahlingizni xotirjam bildirsangiz, bola ham shunday o'rganadi. Bir necha haftadan beri odatdagidan tajovuzkor bo'lsa va o'zingiz uddalay olmasangiz, shifokorga murojaat qiling",
+      "manba": [
+        "S249",
+        "S251"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -366,6 +376,16 @@
       "id": "S197",
       "nomi": "AAP HealthyChildren: chaqaloq uchun suv xavfsizligi va kuyishning oldini olish",
       "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"
+    },
+    {
+      "id": "S249",
+      "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+    },
+    {
+      "id": "S251",
+      "nomi": "AAP HealthyChildren: bolani tarbiyalashning eng yaxshi yo'li",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx"
     }
   ],
   "meta": {

@@ -257,6 +257,26 @@
         "S01"
       ],
       "dalil": "B"
+    },
+    {
+      "id": "f_bolishish",
+      "afsona": "O'yinchog'ini bermasa, qizg'anchiq bo'lib o'sadi",
+      "haqiqat": "1 yoshli bola hamma narsani o'ziniki deb biladi. Navbat va bo'lishishni ko'rsata boshlang, lekin o'zlashtirishiga ancha vaqt ketadi. 2 yoshda ham o'ziga qiziq narsani bermasligi mumkin: tengdoshlari ham shunday. Boshqaning hissini ayting: «U yig'layapti, chunki mashinasini olding»",
+      "manba": [
+        "S247",
+        "S250"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_tishlash",
+      "afsona": "Tishlagan bolani qaytarib tishlasa, og'riqni bilib, qo'yadi",
+      "haqiqat": "Bu yoshda bola jahlini tiya olmaydi: urishi yoki tishlashi mumkin. 3 yoshgacha bola jazo nimaligini tushunmaydi. Chegara qo'yish jazodan yaxshiroq. Bolani urish tajovuzni ko'pincha kamaytirmaydi, oshiradi. O'z jahlingizni xotirjam bildirsangiz, bola ham shunday o'rganadi. Bir necha haftadan beri odatdagidan tajovuzkor bo'lsa va o'zingiz uddalay olmasangiz, shifokorga murojaat qiling",
+      "manba": [
+        "S249",
+        "S251"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -374,6 +394,26 @@
       "id": "S43",
       "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
       "url": "https://doi.org/10.1542/peds.2021-052227"
+    },
+    {
+      "id": "S247",
+      "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+    },
+    {
+      "id": "S249",
+      "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+    },
+    {
+      "id": "S250",
+      "nomi": "AAP HealthyChildren: 2 yoshli bolaning muloqoti",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Social-Development-2-Year-Olds.aspx"
+    },
+    {
+      "id": "S251",
+      "nomi": "AAP HealthyChildren: bolani tarbiyalashning eng yaxshi yo'li",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx"
     }
   ],
   "meta": {

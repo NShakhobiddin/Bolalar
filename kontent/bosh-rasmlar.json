@@ -117,7 +117,22 @@
   "f_surma": "bosh:bilib-surma",
   "f_gapirish": "a_alla-1",
   "f_yigi": "bosh:bilib-yigi",
-  "f_ota": "bosh:bilib-ota"
+  "f_ota": "bosh:bilib-ota",
+  "f_xayrlash": "a_chapak-1",
+  "f_janjal": "bosh:bilib-janjal",
+  "f_boji": "bosh:bilib-boji",
+  "f_begona": "bosh:bilib-begona",
+  "f_bolishish": "j_bolishish-3",
+  "f_tishlash": "q_mehr-1",
+  "f_tashlash": "a_tushir-2",
+  "f_kitob": "a_rasmkitob-2",
+  "f_korsatish": "bosh:bilib-korsatish",
+  "f_spirt": "bosh:bilib-spirt",
+  "f_choy": "bosh:bilib-choy",
+  "f_gosht": "bosh:bilib-gosht",
+  "f_majburlash": "bosh:bilib-majburlash",
+  "f_emizish": "bosh:bilib-emizish",
+  "f_suttishi": "bosh:bilib-suttishi"
  },
  "mashgulotlar": {
   "t_ovqat0": "bosh:bagrida",

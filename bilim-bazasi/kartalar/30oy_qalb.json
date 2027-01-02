@@ -241,6 +241,16 @@
         "S99"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_boji",
+      "afsona": "Bo'jidan qo'rqitsak, gapga kiradi",
+      "haqiqat": "Po'pisadan ko'ra («To'xta, bo'lmasa…») nima qilish kerakligini o'rgatish foydaliroq. 3–5 yoshli bola ko'pincha xayoliy narsalardan qo'rqadi: rostni o'yindan ajratishi qiyin. Bola uchun qo'rquvi haqiqiy: uni tan oling, quchoqlang, qo'lidan ushlang. Shifokorga borishdan oldin u yerda nima bo'lishini aytib bering: bu qo'rquvni kamaytiradi",
+      "manba": [
+        "S249",
+        "S261"
+      ],
+      "dalil": "C"
     }
   ],
   "metodlar": [
@@ -346,6 +356,16 @@
       "id": "S115",
       "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
       "url": "https://doi.org/10.1037/0022-3514.75.1.33"
+    },
+    {
+      "id": "S249",
+      "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+    },
+    {
+      "id": "S261",
+      "nomi": "Kanada pediatrlar jamiyati, Paediatr Child Health 2001: bolalar qo'rquvi",
+      "url": "https://doi.org/10.1093/pch/6.3.165"
     }
   ],
   "meta": {

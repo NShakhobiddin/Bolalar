@@ -321,6 +321,16 @@
         "S138"
       ],
       "dalil": "B"
+    },
+    {
+      "id": "f_spirt",
+      "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+      "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+      "manba": [
+        "S257",
+        "S256"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -514,6 +524,16 @@
       "id": "S199",
       "nomi": "AAP HealthyChildren: suzish darslari",
       "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Swim-Lessons.aspx"
+    },
+    {
+      "id": "S256",
+      "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+      "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+    },
+    {
+      "id": "S257",
+      "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
     }
   ],
   "meta": {

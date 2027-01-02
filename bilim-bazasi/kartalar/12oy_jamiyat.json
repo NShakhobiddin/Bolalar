@@ -244,6 +244,67 @@
         "S01"
       ],
       "dalil": "B"
+    },
+    {
+      "id": "f_xayrlash",
+      "afsona": "Yig'lamasin deb, bildirmay chiqib ketgan ma'qul",
+      "haqiqat": "Ayriliqdan qo'rqish ko'pincha 10–18 oyda eng kuchli bo'ladi, ikki yoshga yaqin pasayadi. Xayrlashishni cho'zmang: u qancha cho'zilsa, xavotir ham shuncha cho'ziladi. Bola och, charchagan yoki kasal bo'lsa, ayriliq og'irroq o'tadi. Qaytishingizni bolaga tushunarli qilib ayting: «Uxlab tursang, kelaman». Qaytganda quvonib kutib oling. CDC ham aldab, bildirmay ketmaslikni maslahat beradi",
+      "manba": [
+        "S245",
+        "S246",
+        "S247",
+        "S01"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_janjal",
+      "afsona": "Bola hali kichkina, oldida janjallashsak ham tushunmaydi",
+      "haqiqat": "Tadqiqotda 6–12 oylik bolalar uxlab yotganda miyasi tasvirga olingan. Uyida janjal ko'proq bo'lgan bolaning miyasi juda jahldor ovozga kuchliroq javob bergan. Bu kichik kuzatuv (20 bola), janjal zararini isbotlamaydi. 8–9 oylik bola yuzingizdagi hissiyotni o'qiy oladi. Bolani xafa qiladigan voqealardan uzoqroq tuting",
+      "manba": [
+        "S262",
+        "S248"
+      ],
+      "dalil": "B"
+    },
+    {
+      "id": "f_boji",
+      "afsona": "Bo'jidan qo'rqitsak, gapga kiradi",
+      "haqiqat": "Po'pisadan ko'ra («To'xta, bo'lmasa…») nima qilish kerakligini o'rgatish foydaliroq. 3–5 yoshli bola ko'pincha xayoliy narsalardan qo'rqadi: rostni o'yindan ajratishi qiyin. Bola uchun qo'rquvi haqiqiy: uni tan oling, quchoqlang, qo'lidan ushlang. Shifokorga borishdan oldin u yerda nima bo'lishini aytib bering: bu qo'rquvni kamaytiradi",
+      "manba": [
+        "S249",
+        "S261"
+      ],
+      "dalil": "C"
+    },
+    {
+      "id": "f_begona",
+      "afsona": "Begonadan yig'lasa, odamovi bo'lib qolgan",
+      "haqiqat": "9 oy atrofida bola tanish va notanishni yaxshiroq ajratadi: yuzini yashirishi, yopishib olishi yoki yig'lashi mumkin. Shoshib yaqinlashsa, qarindosh yoki tanish enagadan ham yotsirashi mumkin. Tayyor bo'lmaguncha, muloqotga majburlamang. Bu o'zingizga bog'lanishi kuchayganining ham belgisi",
+      "manba": [
+        "S245"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_bolishish",
+      "afsona": "O'yinchog'ini bermasa, qizg'anchiq bo'lib o'sadi",
+      "haqiqat": "1 yoshli bola hamma narsani o'ziniki deb biladi. Navbat va bo'lishishni ko'rsata boshlang, lekin o'zlashtirishiga ancha vaqt ketadi. 2 yoshda ham o'ziga qiziq narsani bermasligi mumkin: tengdoshlari ham shunday. Boshqaning hissini ayting: «U yig'layapti, chunki mashinasini olding»",
+      "manba": [
+        "S247",
+        "S250"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_tishlash",
+      "afsona": "Tishlagan bolani qaytarib tishlasa, og'riqni bilib, qo'yadi",
+      "haqiqat": "Bu yoshda bola jahlini tiya olmaydi: urishi yoki tishlashi mumkin. 3 yoshgacha bola jazo nimaligini tushunmaydi. Chegara qo'yish jazodan yaxshiroq. Bolani urish tajovuzni ko'pincha kamaytirmaydi, oshiradi. O'z jahlingizni xotirjam bildirsangiz, bola ham shunday o'rganadi. Bir necha haftadan beri odatdagidan tajovuzkor bo'lsa va o'zingiz uddalay olmasangiz, shifokorga murojaat qiling",
+      "manba": [
+        "S249",
+        "S251"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -362,6 +423,51 @@
       "id": "S43",
       "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
       "url": "https://doi.org/10.1542/peds.2021-052227"
+    },
+    {
+      "id": "S245",
+      "nomi": "AAP HealthyChildren: 9 oylik bolaning his-tuyg'usi va muloqoti (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-8-12-Months.aspx"
+    },
+    {
+      "id": "S246",
+      "nomi": "AAP HealthyChildren: ayriliq xavotirini yengillashtirish",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx"
+    },
+    {
+      "id": "S247",
+      "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+    },
+    {
+      "id": "S248",
+      "nomi": "AAP HealthyChildren: 8–12 oylik bolaning fikrlashi (2024)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx"
+    },
+    {
+      "id": "S249",
+      "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+    },
+    {
+      "id": "S250",
+      "nomi": "AAP HealthyChildren: 2 yoshli bolaning muloqoti",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Social-Development-2-Year-Olds.aspx"
+    },
+    {
+      "id": "S251",
+      "nomi": "AAP HealthyChildren: bolani tarbiyalashning eng yaxshi yo'li",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx"
+    },
+    {
+      "id": "S261",
+      "nomi": "Kanada pediatrlar jamiyati, Paediatr Child Health 2001: bolalar qo'rquvi",
+      "url": "https://doi.org/10.1093/pch/6.3.165"
+    },
+    {
+      "id": "S262",
+      "nomi": "Graham va hamk., Psychol Sci 2013: uydagi janjal va chaqaloq miyasi",
+      "url": "https://doi.org/10.1177/0956797612458803"
     }
   ],
   "meta": {

@@ -7230,6 +7230,46 @@
           "S236"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_spirt",
+        "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+        "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+        "manba": [
+          "S257",
+          "S256"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_gosht",
+        "afsona": "Go'sht og'irlik qiladi, sho'rvaning suvi yetadi",
+        "haqiqat": "JSST: 6–23 oylik bola har kuni go'sht, baliq yoki tuxum yeyishi kerak. Go'sht va baliqdagi temir yaxshi so'riladi, sabzavotdagi temirning so'rilishiga ham yordam beradi. Oz miqdori kifoya. Har kuni bo'lmasa, haftasiga bir necha marta ham foydali. Jigar arzon va temirga boy. Suyuq ovqatdan bola o'ziga yetadigan miqdorda yeya olmaydi. Go'shtni qiymalab, ezib, tuxumni yaxshi pishirib bering",
+        "manba": [
+          "S07",
+          "S243"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_emizish",
+        "afsona": "Olti oydan keyin ona suti suvga aylanadi",
+        "haqiqat": "6–12 oyda bolaga kerak quvvatning yarmi yoki ko'prog'i, 12–24 oyda uchdan biri ona sutidan kelishi mumkin. 6 oydan qo'shimcha ovqat ham shart: ona sutining o'zi yetmay qoladi. JSST ikki yoshgacha va undan keyin ham, ona va bola xohlaganicha emizishni tavsiya qiladi. Kasal paytida ham ona suti muhim quvvat manbai",
+        "manba": [
+          "S229",
+          "S228"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_suttishi",
+        "afsona": "Sut tishi baribir tushadi, tozalash shart emas",
+        "haqiqat": "Tish chiqishi bilan unda kariyes boshlanishi mumkin. Sut tishi erta tushsa, yonidagilar suriladi va doimiy tish noto'g'ri chiqishi mumkin. Shishacha bilan uxlatmang: sutdagi shakar tishda qolib ketadi. 3 yoshdan no'xatdek pasta ishlatiladi. 1 yoshgacha tish shifokoriga bir ko'rsating",
+        "manba": [
+          "S259",
+          "S260"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -7373,6 +7413,16 @@
         "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Amber-Teething-Necklaces.aspx"
       },
       {
+        "id": "S228",
+        "nomi": "WHO: emizish haqida savol-javob",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/breastfeeding"
+      },
+      {
+        "id": "S229",
+        "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+      },
+      {
         "id": "S234",
         "nomi": "AAP HealthyChildren: kindik parvarishi",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Umbilical-Cord-Care.aspx"
@@ -7381,6 +7431,31 @@
         "id": "S236",
         "nomi": "AAP HealthyChildren: chaqaloqni kiyintirish",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Dressing-Your-Newborn.aspx"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S256",
+        "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+      },
+      {
+        "id": "S257",
+        "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+      },
+      {
+        "id": "S259",
+        "nomi": "AAP HealthyChildren: sut tishlarini nega asrash kerak",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/How-to-Prevent-Tooth-Decay-in-Your-Baby.aspx"
+      },
+      {
+        "id": "S260",
+        "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
       }
     ],
     "meta": {
@@ -7677,6 +7752,28 @@
           "S102"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_tashlash",
+        "afsona": "Narsani ataylab tashlayapti, qaysar bo'lib ketadi",
+        "haqiqat": "Tashlab, dumalatib, silkitib, bola narsalar o'zini qanday tutishini bilib oladi. Eng qiziq o'yinchoq ko'pincha uydagi buyum: yog'och qoshiq, plastik idish. Hali hamma narsani og'ziga soladi: xavflisini olib qo'ying. 1 yoshdan nimani tashlash mumkinligini ko'rsating: to'pni tashlaymiz, mashinani emas",
+        "manba": [
+          "S248",
+          "S247"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_kitob",
+        "afsona": "Kitobga hali erta, baribir tushunmaydi",
+        "haqiqat": "AAP tug'ilgandan boshlab birga kitob ko'rishni maslahat beradi. Oxirigacha o'qish shart emas: qaysi sahifani xohlasa, o'shani ko'ring. Kitobni og'ziga solishi tabiiy: qalin kartonli kitob oling. Birga o'qish yaqinlikni mustahkamlaydi va nutqqa asos bo'ladi. 1 yoshgacha nutqqa foydasi hali kam o'rganilgan: kichik sinovda faqat har kuni o'qilgan bolalarning nutq bali yuqoriroq chiqqan",
+        "manba": [
+          "S252",
+          "S253",
+          "S107",
+          "S263"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -7807,6 +7904,31 @@
         "id": "S193",
         "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+      },
+      {
+        "id": "S247",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S248",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning fikrlashi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S252",
+        "nomi": "AAP HealthyChildren: chaqaloq bilan kitob ko'rish (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/how-to-share-books-with-your-baby.aspx"
+      },
+      {
+        "id": "S253",
+        "nomi": "AAP HealthyChildren: erta savodxonlik bosqichlari",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-of-Early-Literacy.aspx"
+      },
+      {
+        "id": "S263",
+        "nomi": "Franks va hamk., J Am Board Fam Med 2022: chaqaloqqa kitob o'qish",
+        "url": "https://doi.org/10.3122/jabfm.2022.220064R2"
       }
     ],
     "meta": {
@@ -8071,6 +8193,16 @@
           "S01"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_janjal",
+        "afsona": "Bola hali kichkina, oldida janjallashsak ham tushunmaydi",
+        "haqiqat": "Tadqiqotda 6–12 oylik bolalar uxlab yotganda miyasi tasvirga olingan. Uyida janjal ko'proq bo'lgan bolaning miyasi juda jahldor ovozga kuchliroq javob bergan. Bu kichik kuzatuv (20 bola), janjal zararini isbotlamaydi. 8–9 oylik bola yuzingizdagi hissiyotni o'qiy oladi. Bolani xafa qiladigan voqealardan uzoqroq tuting",
+        "manba": [
+          "S262",
+          "S248"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -8188,6 +8320,16 @@
         "id": "S193",
         "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+      },
+      {
+        "id": "S248",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning fikrlashi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S262",
+        "nomi": "Graham va hamk., Psychol Sci 2013: uydagi janjal va chaqaloq miyasi",
+        "url": "https://doi.org/10.1177/0956797612458803"
       }
     ],
     "meta": {
@@ -8422,6 +8564,25 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_janjal",
+        "afsona": "Bola hali kichkina, oldida janjallashsak ham tushunmaydi",
+        "haqiqat": "Tadqiqotda 6–12 oylik bolalar uxlab yotganda miyasi tasvirga olingan. Uyida janjal ko'proq bo'lgan bolaning miyasi juda jahldor ovozga kuchliroq javob bergan. Bu kichik kuzatuv (20 bola), janjal zararini isbotlamaydi. 8–9 oylik bola yuzingizdagi hissiyotni o'qiy oladi. Bolani xafa qiladigan voqealardan uzoqroq tuting",
+        "manba": [
+          "S262",
+          "S248"
+        ],
+        "dalil": "B"
+      },
+      {
+        "id": "f_begona",
+        "afsona": "Begonadan yig'lasa, odamovi bo'lib qolgan",
+        "haqiqat": "9 oy atrofida bola tanish va notanishni yaxshiroq ajratadi: yuzini yashirishi, yopishib olishi yoki yig'lashi mumkin. Shoshib yaqinlashsa, qarindosh yoki tanish enagadan ham yotsirashi mumkin. Tayyor bo'lmaguncha, muloqotga majburlamang. Bu o'zingizga bog'lanishi kuchayganining ham belgisi",
+        "manba": [
+          "S245"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -8540,6 +8701,21 @@
         "id": "S193",
         "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+      },
+      {
+        "id": "S245",
+        "nomi": "AAP HealthyChildren: 9 oylik bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-8-12-Months.aspx"
+      },
+      {
+        "id": "S248",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning fikrlashi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S262",
+        "nomi": "Graham va hamk., Psychol Sci 2013: uydagi janjal va chaqaloq miyasi",
+        "url": "https://doi.org/10.1177/0956797612458803"
       }
     ],
     "meta": {
@@ -8916,6 +9092,29 @@
           "S167"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_choy",
+        "afsona": "Bir qultum choy bolaga zarar qilmaydi",
+        "haqiqat": "JSST Yevropa: qora, ko'k, o'tli choy va qahva 24 oygacha berilmaydi. Keyin ham ovqat bilan birga bermang. Kattalarda choy temir so'rilishini uchdan bir qismga kamaytirgan, bir sinovda 62 foizga. Chaqaloqlarda bu o'lchanmagan. Shirin choy tishga zarar, ishtahani ham bo'g'adi. O'rniga suv yoki ona suti bering",
+        "manba": [
+          "S243",
+          "S244"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_majburlash",
+        "afsona": "Tarelkasini bo'shatmasa, och qoladi",
+        "haqiqat": "JSST 6–23 oylik bolani ochlik va to'qlik belgisiga qarab ovqatlantirishni tavsiya qiladi. Yig'lasa yoki yuzini o'girsa, yedirmang. Majburlash ovqatni janjalga aylantiradi, bola ovqatni rad eta boshlaydi. Muloyim undash yaxshiroq. Ovqatni mukofot ham, jazo ham qilmang",
+        "manba": [
+          "S07",
+          "S229",
+          "S232",
+          "S243",
+          "S258"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -9082,6 +9281,31 @@
         "id": "S240",
         "nomi": "Hore va hamk., MMWR (CDC) 2024: surma va qo'rg'oshin",
         "url": "https://doi.org/10.15585/mmwr.mm7330a2"
+      },
+      {
+        "id": "S229",
+        "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+      },
+      {
+        "id": "S232",
+        "nomi": "AAP HealthyChildren: qo'shimcha ovqatni boshlash",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S244",
+        "nomi": "WHO Yevropa: qo'shimcha ovqat va temir tanqisligi kamqonligi (maslahatchilar yig'ilishi)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/5067cf5a-aaf3-462e-afed-873478e8d89a/content"
+      },
+      {
+        "id": "S258",
+        "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
       }
     ],
     "meta": {
@@ -9403,6 +9627,46 @@
           "S236"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_spirt",
+        "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+        "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+        "manba": [
+          "S257",
+          "S256"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_gosht",
+        "afsona": "Go'sht og'irlik qiladi, sho'rvaning suvi yetadi",
+        "haqiqat": "JSST: 6–23 oylik bola har kuni go'sht, baliq yoki tuxum yeyishi kerak. Go'sht va baliqdagi temir yaxshi so'riladi, sabzavotdagi temirning so'rilishiga ham yordam beradi. Oz miqdori kifoya. Har kuni bo'lmasa, haftasiga bir necha marta ham foydali. Jigar arzon va temirga boy. Suyuq ovqatdan bola o'ziga yetadigan miqdorda yeya olmaydi. Go'shtni qiymalab, ezib, tuxumni yaxshi pishirib bering",
+        "manba": [
+          "S07",
+          "S243"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_emizish",
+        "afsona": "Olti oydan keyin ona suti suvga aylanadi",
+        "haqiqat": "6–12 oyda bolaga kerak quvvatning yarmi yoki ko'prog'i, 12–24 oyda uchdan biri ona sutidan kelishi mumkin. 6 oydan qo'shimcha ovqat ham shart: ona sutining o'zi yetmay qoladi. JSST ikki yoshgacha va undan keyin ham, ona va bola xohlaganicha emizishni tavsiya qiladi. Kasal paytida ham ona suti muhim quvvat manbai",
+        "manba": [
+          "S229",
+          "S228"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_suttishi",
+        "afsona": "Sut tishi baribir tushadi, tozalash shart emas",
+        "haqiqat": "Tish chiqishi bilan unda kariyes boshlanishi mumkin. Sut tishi erta tushsa, yonidagilar suriladi va doimiy tish noto'g'ri chiqishi mumkin. Shishacha bilan uxlatmang: sutdagi shakar tishda qolib ketadi. 3 yoshdan no'xatdek pasta ishlatiladi. 1 yoshgacha tish shifokoriga bir ko'rsating",
+        "manba": [
+          "S259",
+          "S260"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -9546,6 +9810,16 @@
         "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Baby-Walkers-A-Dangerous-Choice.aspx"
       },
       {
+        "id": "S228",
+        "nomi": "WHO: emizish haqida savol-javob",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/breastfeeding"
+      },
+      {
+        "id": "S229",
+        "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+      },
+      {
         "id": "S234",
         "nomi": "AAP HealthyChildren: kindik parvarishi",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Umbilical-Cord-Care.aspx"
@@ -9554,6 +9828,31 @@
         "id": "S236",
         "nomi": "AAP HealthyChildren: chaqaloqni kiyintirish",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Dressing-Your-Newborn.aspx"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S256",
+        "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+      },
+      {
+        "id": "S257",
+        "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+      },
+      {
+        "id": "S259",
+        "nomi": "AAP HealthyChildren: sut tishlarini nega asrash kerak",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/How-to-Prevent-Tooth-Decay-in-Your-Baby.aspx"
+      },
+      {
+        "id": "S260",
+        "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
       }
     ],
     "meta": {
@@ -9874,6 +10173,39 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_tashlash",
+        "afsona": "Narsani ataylab tashlayapti, qaysar bo'lib ketadi",
+        "haqiqat": "Tashlab, dumalatib, silkitib, bola narsalar o'zini qanday tutishini bilib oladi. Eng qiziq o'yinchoq ko'pincha uydagi buyum: yog'och qoshiq, plastik idish. Hali hamma narsani og'ziga soladi: xavflisini olib qo'ying. 1 yoshdan nimani tashlash mumkinligini ko'rsating: to'pni tashlaymiz, mashinani emas",
+        "manba": [
+          "S248",
+          "S247"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_kitob",
+        "afsona": "Kitobga hali erta, baribir tushunmaydi",
+        "haqiqat": "AAP tug'ilgandan boshlab birga kitob ko'rishni maslahat beradi. Oxirigacha o'qish shart emas: qaysi sahifani xohlasa, o'shani ko'ring. Kitobni og'ziga solishi tabiiy: qalin kartonli kitob oling. Birga o'qish yaqinlikni mustahkamlaydi va nutqqa asos bo'ladi. 1 yoshgacha nutqqa foydasi hali kam o'rganilgan: kichik sinovda faqat har kuni o'qilgan bolalarning nutq bali yuqoriroq chiqqan",
+        "manba": [
+          "S252",
+          "S253",
+          "S107",
+          "S263"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_korsatish",
+        "afsona": "Qo'li bilan ko'rsatsa bermang, aytishga majbur bo'lsin",
+        "haqiqat": "Bola so'zni o'rganguncha istagini ko'rsatib, intilib, imo bilan bildiradi. Ko'rsatish ham, ovoz ham, yakka so'z ham gapirishga olib boradigan qadam. Xato aytsa, kulmang: so'zni to'g'ri aytib, javob bering. Kuzatuvda 10 onaning hammasi bolasining imosini so'z bilan aytib bergan: bu bolaga ayni vaqtida namuna bo'ladi",
+        "manba": [
+          "S254",
+          "S255",
+          "S264"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -10019,6 +10351,46 @@
         "id": "S193",
         "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+      },
+      {
+        "id": "S247",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S248",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning fikrlashi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S252",
+        "nomi": "AAP HealthyChildren: chaqaloq bilan kitob ko'rish (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/how-to-share-books-with-your-baby.aspx"
+      },
+      {
+        "id": "S253",
+        "nomi": "AAP HealthyChildren: erta savodxonlik bosqichlari",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-of-Early-Literacy.aspx"
+      },
+      {
+        "id": "S254",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning nutqi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Language-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S255",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning nutqi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Language-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S263",
+        "nomi": "Franks va hamk., J Am Board Fam Med 2022: chaqaloqqa kitob o'qish",
+        "url": "https://doi.org/10.3122/jabfm.2022.220064R2"
+      },
+      {
+        "id": "S264",
+        "nomi": "Goldin-Meadow va hamk., Dev Sci 2007: bola imosi va onaning javobi",
+        "url": "https://doi.org/10.1111/j.1467-7687.2007.00636.x"
       }
     ],
     "meta": {
@@ -10242,6 +10614,28 @@
           "S01"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_xayrlash",
+        "afsona": "Yig'lamasin deb, bildirmay chiqib ketgan ma'qul",
+        "haqiqat": "Ayriliqdan qo'rqish ko'pincha 10–18 oyda eng kuchli bo'ladi, ikki yoshga yaqin pasayadi. Xayrlashishni cho'zmang: u qancha cho'zilsa, xavotir ham shuncha cho'ziladi. Bola och, charchagan yoki kasal bo'lsa, ayriliq og'irroq o'tadi. Qaytishingizni bolaga tushunarli qilib ayting: «Uxlab tursang, kelaman». Qaytganda quvonib kutib oling. CDC ham aldab, bildirmay ketmaslikni maslahat beradi",
+        "manba": [
+          "S245",
+          "S246",
+          "S247",
+          "S01"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_janjal",
+        "afsona": "Bola hali kichkina, oldida janjallashsak ham tushunmaydi",
+        "haqiqat": "Tadqiqotda 6–12 oylik bolalar uxlab yotganda miyasi tasvirga olingan. Uyida janjal ko'proq bo'lgan bolaning miyasi juda jahldor ovozga kuchliroq javob bergan. Bu kichik kuzatuv (20 bola), janjal zararini isbotlamaydi. 8–9 oylik bola yuzingizdagi hissiyotni o'qiy oladi. Bolani xafa qiladigan voqealardan uzoqroq tuting",
+        "manba": [
+          "S262",
+          "S248"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -10344,6 +10738,31 @@
         "id": "S193",
         "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+      },
+      {
+        "id": "S245",
+        "nomi": "AAP HealthyChildren: 9 oylik bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-8-12-Months.aspx"
+      },
+      {
+        "id": "S246",
+        "nomi": "AAP HealthyChildren: ayriliq xavotirini yengillashtirish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx"
+      },
+      {
+        "id": "S247",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S248",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning fikrlashi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S262",
+        "nomi": "Graham va hamk., Psychol Sci 2013: uydagi janjal va chaqaloq miyasi",
+        "url": "https://doi.org/10.1177/0956797612458803"
       }
     ],
     "meta": {
@@ -10589,6 +11008,25 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_janjal",
+        "afsona": "Bola hali kichkina, oldida janjallashsak ham tushunmaydi",
+        "haqiqat": "Tadqiqotda 6–12 oylik bolalar uxlab yotganda miyasi tasvirga olingan. Uyida janjal ko'proq bo'lgan bolaning miyasi juda jahldor ovozga kuchliroq javob bergan. Bu kichik kuzatuv (20 bola), janjal zararini isbotlamaydi. 8–9 oylik bola yuzingizdagi hissiyotni o'qiy oladi. Bolani xafa qiladigan voqealardan uzoqroq tuting",
+        "manba": [
+          "S262",
+          "S248"
+        ],
+        "dalil": "B"
+      },
+      {
+        "id": "f_begona",
+        "afsona": "Begonadan yig'lasa, odamovi bo'lib qolgan",
+        "haqiqat": "9 oy atrofida bola tanish va notanishni yaxshiroq ajratadi: yuzini yashirishi, yopishib olishi yoki yig'lashi mumkin. Shoshib yaqinlashsa, qarindosh yoki tanish enagadan ham yotsirashi mumkin. Tayyor bo'lmaguncha, muloqotga majburlamang. Bu o'zingizga bog'lanishi kuchayganining ham belgisi",
+        "manba": [
+          "S245"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -10702,6 +11140,21 @@
         "id": "S193",
         "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+      },
+      {
+        "id": "S245",
+        "nomi": "AAP HealthyChildren: 9 oylik bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-8-12-Months.aspx"
+      },
+      {
+        "id": "S248",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning fikrlashi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S262",
+        "nomi": "Graham va hamk., Psychol Sci 2013: uydagi janjal va chaqaloq miyasi",
+        "url": "https://doi.org/10.1177/0956797612458803"
       }
     ],
     "meta": {
@@ -11087,6 +11540,29 @@
           "S167"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_choy",
+        "afsona": "Bir qultum choy bolaga zarar qilmaydi",
+        "haqiqat": "JSST Yevropa: qora, ko'k, o'tli choy va qahva 24 oygacha berilmaydi. Keyin ham ovqat bilan birga bermang. Kattalarda choy temir so'rilishini uchdan bir qismga kamaytirgan, bir sinovda 62 foizga. Chaqaloqlarda bu o'lchanmagan. Shirin choy tishga zarar, ishtahani ham bo'g'adi. O'rniga suv yoki ona suti bering",
+        "manba": [
+          "S243",
+          "S244"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_majburlash",
+        "afsona": "Tarelkasini bo'shatmasa, och qoladi",
+        "haqiqat": "JSST 6–23 oylik bolani ochlik va to'qlik belgisiga qarab ovqatlantirishni tavsiya qiladi. Yig'lasa yoki yuzini o'girsa, yedirmang. Majburlash ovqatni janjalga aylantiradi, bola ovqatni rad eta boshlaydi. Muloyim undash yaxshiroq. Ovqatni mukofot ham, jazo ham qilmang",
+        "manba": [
+          "S07",
+          "S229",
+          "S232",
+          "S243",
+          "S258"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -11273,6 +11749,31 @@
         "id": "S240",
         "nomi": "Hore va hamk., MMWR (CDC) 2024: surma va qo'rg'oshin",
         "url": "https://doi.org/10.15585/mmwr.mm7330a2"
+      },
+      {
+        "id": "S229",
+        "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+      },
+      {
+        "id": "S232",
+        "nomi": "AAP HealthyChildren: qo'shimcha ovqatni boshlash",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S244",
+        "nomi": "WHO Yevropa: qo'shimcha ovqat va temir tanqisligi kamqonligi (maslahatchilar yig'ilishi)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/5067cf5a-aaf3-462e-afed-873478e8d89a/content"
+      },
+      {
+        "id": "S258",
+        "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
       }
     ],
     "meta": {
@@ -11571,6 +12072,46 @@
           "S138"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_spirt",
+        "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+        "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+        "manba": [
+          "S257",
+          "S256"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_gosht",
+        "afsona": "Go'sht og'irlik qiladi, sho'rvaning suvi yetadi",
+        "haqiqat": "JSST: 6–23 oylik bola har kuni go'sht, baliq yoki tuxum yeyishi kerak. Go'sht va baliqdagi temir yaxshi so'riladi, sabzavotdagi temirning so'rilishiga ham yordam beradi. Oz miqdori kifoya. Har kuni bo'lmasa, haftasiga bir necha marta ham foydali. Jigar arzon va temirga boy. Suyuq ovqatdan bola o'ziga yetadigan miqdorda yeya olmaydi. Go'shtni qiymalab, ezib, tuxumni yaxshi pishirib bering",
+        "manba": [
+          "S07",
+          "S243"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_emizish",
+        "afsona": "Olti oydan keyin ona suti suvga aylanadi",
+        "haqiqat": "6–12 oyda bolaga kerak quvvatning yarmi yoki ko'prog'i, 12–24 oyda uchdan biri ona sutidan kelishi mumkin. 6 oydan qo'shimcha ovqat ham shart: ona sutining o'zi yetmay qoladi. JSST ikki yoshgacha va undan keyin ham, ona va bola xohlaganicha emizishni tavsiya qiladi. Kasal paytida ham ona suti muhim quvvat manbai",
+        "manba": [
+          "S229",
+          "S228"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_suttishi",
+        "afsona": "Sut tishi baribir tushadi, tozalash shart emas",
+        "haqiqat": "Tish chiqishi bilan unda kariyes boshlanishi mumkin. Sut tishi erta tushsa, yonidagilar suriladi va doimiy tish noto'g'ri chiqishi mumkin. Shishacha bilan uxlatmang: sutdagi shakar tishda qolib ketadi. 3 yoshdan no'xatdek pasta ishlatiladi. 1 yoshgacha tish shifokoriga bir ko'rsating",
+        "manba": [
+          "S259",
+          "S260"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -11713,6 +12254,46 @@
         "id": "S43",
         "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2021-052227"
+      },
+      {
+        "id": "S07",
+        "nomi": "WHO qo'shimcha ovqatlantirish qo'llanmasi (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240081864"
+      },
+      {
+        "id": "S228",
+        "nomi": "WHO: emizish haqida savol-javob",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/breastfeeding"
+      },
+      {
+        "id": "S229",
+        "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S256",
+        "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+      },
+      {
+        "id": "S257",
+        "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+      },
+      {
+        "id": "S259",
+        "nomi": "AAP HealthyChildren: sut tishlarini nega asrash kerak",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/How-to-Prevent-Tooth-Decay-in-Your-Baby.aspx"
+      },
+      {
+        "id": "S260",
+        "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
       }
     ],
     "meta": {
@@ -12047,6 +12628,39 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_tashlash",
+        "afsona": "Narsani ataylab tashlayapti, qaysar bo'lib ketadi",
+        "haqiqat": "Tashlab, dumalatib, silkitib, bola narsalar o'zini qanday tutishini bilib oladi. Eng qiziq o'yinchoq ko'pincha uydagi buyum: yog'och qoshiq, plastik idish. Hali hamma narsani og'ziga soladi: xavflisini olib qo'ying. 1 yoshdan nimani tashlash mumkinligini ko'rsating: to'pni tashlaymiz, mashinani emas",
+        "manba": [
+          "S248",
+          "S247"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_kitob",
+        "afsona": "Kitobga hali erta, baribir tushunmaydi",
+        "haqiqat": "AAP tug'ilgandan boshlab birga kitob ko'rishni maslahat beradi. Oxirigacha o'qish shart emas: qaysi sahifani xohlasa, o'shani ko'ring. Kitobni og'ziga solishi tabiiy: qalin kartonli kitob oling. Birga o'qish yaqinlikni mustahkamlaydi va nutqqa asos bo'ladi. 1 yoshgacha nutqqa foydasi hali kam o'rganilgan: kichik sinovda faqat har kuni o'qilgan bolalarning nutq bali yuqoriroq chiqqan",
+        "manba": [
+          "S252",
+          "S253",
+          "S107",
+          "S263"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_korsatish",
+        "afsona": "Qo'li bilan ko'rsatsa bermang, aytishga majbur bo'lsin",
+        "haqiqat": "Bola so'zni o'rganguncha istagini ko'rsatib, intilib, imo bilan bildiradi. Ko'rsatish ham, ovoz ham, yakka so'z ham gapirishga olib boradigan qadam. Xato aytsa, kulmang: so'zni to'g'ri aytib, javob bering. Kuzatuvda 10 onaning hammasi bolasining imosini so'z bilan aytib bergan: bu bolaga ayni vaqtida namuna bo'ladi",
+        "manba": [
+          "S254",
+          "S255",
+          "S264"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -12188,6 +12802,51 @@
         "id": "S43",
         "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2021-052227"
+      },
+      {
+        "id": "S107",
+        "nomi": "AAP Literacy Promotion (2014; 2024 yangilangan)",
+        "url": "https://doi.org/10.1542/peds.2024-069090"
+      },
+      {
+        "id": "S247",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S248",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning fikrlashi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S252",
+        "nomi": "AAP HealthyChildren: chaqaloq bilan kitob ko'rish (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/how-to-share-books-with-your-baby.aspx"
+      },
+      {
+        "id": "S253",
+        "nomi": "AAP HealthyChildren: erta savodxonlik bosqichlari",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-of-Early-Literacy.aspx"
+      },
+      {
+        "id": "S254",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning nutqi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Language-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S255",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning nutqi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Language-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S263",
+        "nomi": "Franks va hamk., J Am Board Fam Med 2022: chaqaloqqa kitob o'qish",
+        "url": "https://doi.org/10.3122/jabfm.2022.220064R2"
+      },
+      {
+        "id": "S264",
+        "nomi": "Goldin-Meadow va hamk., Dev Sci 2007: bola imosi va onaning javobi",
+        "url": "https://doi.org/10.1111/j.1467-7687.2007.00636.x"
       }
     ],
     "meta": {
@@ -12754,6 +13413,67 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_xayrlash",
+        "afsona": "Yig'lamasin deb, bildirmay chiqib ketgan ma'qul",
+        "haqiqat": "Ayriliqdan qo'rqish ko'pincha 10–18 oyda eng kuchli bo'ladi, ikki yoshga yaqin pasayadi. Xayrlashishni cho'zmang: u qancha cho'zilsa, xavotir ham shuncha cho'ziladi. Bola och, charchagan yoki kasal bo'lsa, ayriliq og'irroq o'tadi. Qaytishingizni bolaga tushunarli qilib ayting: «Uxlab tursang, kelaman». Qaytganda quvonib kutib oling. CDC ham aldab, bildirmay ketmaslikni maslahat beradi",
+        "manba": [
+          "S245",
+          "S246",
+          "S247",
+          "S01"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_janjal",
+        "afsona": "Bola hali kichkina, oldida janjallashsak ham tushunmaydi",
+        "haqiqat": "Tadqiqotda 6–12 oylik bolalar uxlab yotganda miyasi tasvirga olingan. Uyida janjal ko'proq bo'lgan bolaning miyasi juda jahldor ovozga kuchliroq javob bergan. Bu kichik kuzatuv (20 bola), janjal zararini isbotlamaydi. 8–9 oylik bola yuzingizdagi hissiyotni o'qiy oladi. Bolani xafa qiladigan voqealardan uzoqroq tuting",
+        "manba": [
+          "S262",
+          "S248"
+        ],
+        "dalil": "B"
+      },
+      {
+        "id": "f_boji",
+        "afsona": "Bo'jidan qo'rqitsak, gapga kiradi",
+        "haqiqat": "Po'pisadan ko'ra («To'xta, bo'lmasa…») nima qilish kerakligini o'rgatish foydaliroq. 3–5 yoshli bola ko'pincha xayoliy narsalardan qo'rqadi: rostni o'yindan ajratishi qiyin. Bola uchun qo'rquvi haqiqiy: uni tan oling, quchoqlang, qo'lidan ushlang. Shifokorga borishdan oldin u yerda nima bo'lishini aytib bering: bu qo'rquvni kamaytiradi",
+        "manba": [
+          "S249",
+          "S261"
+        ],
+        "dalil": "C"
+      },
+      {
+        "id": "f_begona",
+        "afsona": "Begonadan yig'lasa, odamovi bo'lib qolgan",
+        "haqiqat": "9 oy atrofida bola tanish va notanishni yaxshiroq ajratadi: yuzini yashirishi, yopishib olishi yoki yig'lashi mumkin. Shoshib yaqinlashsa, qarindosh yoki tanish enagadan ham yotsirashi mumkin. Tayyor bo'lmaguncha, muloqotga majburlamang. Bu o'zingizga bog'lanishi kuchayganining ham belgisi",
+        "manba": [
+          "S245"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_bolishish",
+        "afsona": "O'yinchog'ini bermasa, qizg'anchiq bo'lib o'sadi",
+        "haqiqat": "1 yoshli bola hamma narsani o'ziniki deb biladi. Navbat va bo'lishishni ko'rsata boshlang, lekin o'zlashtirishiga ancha vaqt ketadi. 2 yoshda ham o'ziga qiziq narsani bermasligi mumkin: tengdoshlari ham shunday. Boshqaning hissini ayting: «U yig'layapti, chunki mashinasini olding»",
+        "manba": [
+          "S247",
+          "S250"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_tishlash",
+        "afsona": "Tishlagan bolani qaytarib tishlasa, og'riqni bilib, qo'yadi",
+        "haqiqat": "Bu yoshda bola jahlini tiya olmaydi: urishi yoki tishlashi mumkin. 3 yoshgacha bola jazo nimaligini tushunmaydi. Chegara qo'yish jazodan yaxshiroq. Bolani urish tajovuzni ko'pincha kamaytirmaydi, oshiradi. O'z jahlingizni xotirjam bildirsangiz, bola ham shunday o'rganadi. Bir necha haftadan beri odatdagidan tajovuzkor bo'lsa va o'zingiz uddalay olmasangiz, shifokorga murojaat qiling",
+        "manba": [
+          "S249",
+          "S251"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -12872,6 +13592,51 @@
         "id": "S43",
         "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2021-052227"
+      },
+      {
+        "id": "S245",
+        "nomi": "AAP HealthyChildren: 9 oylik bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-8-12-Months.aspx"
+      },
+      {
+        "id": "S246",
+        "nomi": "AAP HealthyChildren: ayriliq xavotirini yengillashtirish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx"
+      },
+      {
+        "id": "S247",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S248",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning fikrlashi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S249",
+        "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+      },
+      {
+        "id": "S250",
+        "nomi": "AAP HealthyChildren: 2 yoshli bolaning muloqoti",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Social-Development-2-Year-Olds.aspx"
+      },
+      {
+        "id": "S251",
+        "nomi": "AAP HealthyChildren: bolani tarbiyalashning eng yaxshi yo'li",
+        "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx"
+      },
+      {
+        "id": "S261",
+        "nomi": "Kanada pediatrlar jamiyati, Paediatr Child Health 2001: bolalar qo'rquvi",
+        "url": "https://doi.org/10.1093/pch/6.3.165"
+      },
+      {
+        "id": "S262",
+        "nomi": "Graham va hamk., Psychol Sci 2013: uydagi janjal va chaqaloq miyasi",
+        "url": "https://doi.org/10.1177/0956797612458803"
       }
     ],
     "meta": {
@@ -13243,6 +14008,29 @@
           "S167"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_choy",
+        "afsona": "Bir qultum choy bolaga zarar qilmaydi",
+        "haqiqat": "JSST Yevropa: qora, ko'k, o'tli choy va qahva 24 oygacha berilmaydi. Keyin ham ovqat bilan birga bermang. Kattalarda choy temir so'rilishini uchdan bir qismga kamaytirgan, bir sinovda 62 foizga. Chaqaloqlarda bu o'lchanmagan. Shirin choy tishga zarar, ishtahani ham bo'g'adi. O'rniga suv yoki ona suti bering",
+        "manba": [
+          "S243",
+          "S244"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_majburlash",
+        "afsona": "Tarelkasini bo'shatmasa, och qoladi",
+        "haqiqat": "JSST 6–23 oylik bolani ochlik va to'qlik belgisiga qarab ovqatlantirishni tavsiya qiladi. Yig'lasa yoki yuzini o'girsa, yedirmang. Majburlash ovqatni janjalga aylantiradi, bola ovqatni rad eta boshlaydi. Muloyim undash yaxshiroq. Ovqatni mukofot ham, jazo ham qilmang",
+        "manba": [
+          "S07",
+          "S229",
+          "S232",
+          "S243",
+          "S258"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -13419,6 +14207,36 @@
         "id": "S240",
         "nomi": "Hore va hamk., MMWR (CDC) 2024: surma va qo'rg'oshin",
         "url": "https://doi.org/10.15585/mmwr.mm7330a2"
+      },
+      {
+        "id": "S07",
+        "nomi": "WHO qo'shimcha ovqatlantirish qo'llanmasi (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240081864"
+      },
+      {
+        "id": "S229",
+        "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+      },
+      {
+        "id": "S232",
+        "nomi": "AAP HealthyChildren: qo'shimcha ovqatni boshlash",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S244",
+        "nomi": "WHO Yevropa: qo'shimcha ovqat va temir tanqisligi kamqonligi (maslahatchilar yig'ilishi)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/5067cf5a-aaf3-462e-afed-873478e8d89a/content"
+      },
+      {
+        "id": "S258",
+        "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
       }
     ],
     "meta": {
@@ -13699,6 +14517,36 @@
           "S138"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_spirt",
+        "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+        "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+        "manba": [
+          "S257",
+          "S256"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_gosht",
+        "afsona": "Go'sht og'irlik qiladi, sho'rvaning suvi yetadi",
+        "haqiqat": "JSST: 6–23 oylik bola har kuni go'sht, baliq yoki tuxum yeyishi kerak. Go'sht va baliqdagi temir yaxshi so'riladi, sabzavotdagi temirning so'rilishiga ham yordam beradi. Oz miqdori kifoya. Har kuni bo'lmasa, haftasiga bir necha marta ham foydali. Jigar arzon va temirga boy. Suyuq ovqatdan bola o'ziga yetadigan miqdorda yeya olmaydi. Go'shtni qiymalab, ezib, tuxumni yaxshi pishirib bering",
+        "manba": [
+          "S07",
+          "S243"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_suttishi",
+        "afsona": "Sut tishi baribir tushadi, tozalash shart emas",
+        "haqiqat": "Tish chiqishi bilan unda kariyes boshlanishi mumkin. Sut tishi erta tushsa, yonidagilar suriladi va doimiy tish noto'g'ri chiqishi mumkin. Shishacha bilan uxlatmang: sutdagi shakar tishda qolib ketadi. 3 yoshdan no'xatdek pasta ishlatiladi. 1 yoshgacha tish shifokoriga bir ko'rsating",
+        "manba": [
+          "S259",
+          "S260"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -13832,6 +14680,36 @@
         "id": "S43",
         "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2021-052227"
+      },
+      {
+        "id": "S07",
+        "nomi": "WHO qo'shimcha ovqatlantirish qo'llanmasi (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240081864"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S256",
+        "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+      },
+      {
+        "id": "S257",
+        "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+      },
+      {
+        "id": "S259",
+        "nomi": "AAP HealthyChildren: sut tishlarini nega asrash kerak",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/How-to-Prevent-Tooth-Decay-in-Your-Baby.aspx"
+      },
+      {
+        "id": "S260",
+        "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
       }
     ],
     "meta": {
@@ -14169,6 +15047,29 @@
           "S17"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_kitob",
+        "afsona": "Kitobga hali erta, baribir tushunmaydi",
+        "haqiqat": "AAP tug'ilgandan boshlab birga kitob ko'rishni maslahat beradi. Oxirigacha o'qish shart emas: qaysi sahifani xohlasa, o'shani ko'ring. Kitobni og'ziga solishi tabiiy: qalin kartonli kitob oling. Birga o'qish yaqinlikni mustahkamlaydi va nutqqa asos bo'ladi. 1 yoshgacha nutqqa foydasi hali kam o'rganilgan: kichik sinovda faqat har kuni o'qilgan bolalarning nutq bali yuqoriroq chiqqan",
+        "manba": [
+          "S252",
+          "S253",
+          "S107",
+          "S263"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_korsatish",
+        "afsona": "Qo'li bilan ko'rsatsa bermang, aytishga majbur bo'lsin",
+        "haqiqat": "Bola so'zni o'rganguncha istagini ko'rsatib, intilib, imo bilan bildiradi. Ko'rsatish ham, ovoz ham, yakka so'z ham gapirishga olib boradigan qadam. Xato aytsa, kulmang: so'zni to'g'ri aytib, javob bering. Kuzatuvda 10 onaning hammasi bolasining imosini so'z bilan aytib bergan: bu bolaga ayni vaqtida namuna bo'ladi",
+        "manba": [
+          "S254",
+          "S255",
+          "S264"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -14306,6 +15207,41 @@
         "id": "S43",
         "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2021-052227"
+      },
+      {
+        "id": "S107",
+        "nomi": "AAP Literacy Promotion (2014; 2024 yangilangan)",
+        "url": "https://doi.org/10.1542/peds.2024-069090"
+      },
+      {
+        "id": "S252",
+        "nomi": "AAP HealthyChildren: chaqaloq bilan kitob ko'rish (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/how-to-share-books-with-your-baby.aspx"
+      },
+      {
+        "id": "S253",
+        "nomi": "AAP HealthyChildren: erta savodxonlik bosqichlari",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-of-Early-Literacy.aspx"
+      },
+      {
+        "id": "S254",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning nutqi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Language-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S255",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning nutqi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Language-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S263",
+        "nomi": "Franks va hamk., J Am Board Fam Med 2022: chaqaloqqa kitob o'qish",
+        "url": "https://doi.org/10.3122/jabfm.2022.220064R2"
+      },
+      {
+        "id": "S264",
+        "nomi": "Goldin-Meadow va hamk., Dev Sci 2007: bola imosi va onaning javobi",
+        "url": "https://doi.org/10.1111/j.1467-7687.2007.00636.x"
       }
     ],
     "meta": {
@@ -14557,6 +15493,28 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_xayrlash",
+        "afsona": "Yig'lamasin deb, bildirmay chiqib ketgan ma'qul",
+        "haqiqat": "Ayriliqdan qo'rqish ko'pincha 10–18 oyda eng kuchli bo'ladi, ikki yoshga yaqin pasayadi. Xayrlashishni cho'zmang: u qancha cho'zilsa, xavotir ham shuncha cho'ziladi. Bola och, charchagan yoki kasal bo'lsa, ayriliq og'irroq o'tadi. Qaytishingizni bolaga tushunarli qilib ayting: «Uxlab tursang, kelaman». Qaytganda quvonib kutib oling. CDC ham aldab, bildirmay ketmaslikni maslahat beradi",
+        "manba": [
+          "S245",
+          "S246",
+          "S247",
+          "S01"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_boji",
+        "afsona": "Bo'jidan qo'rqitsak, gapga kiradi",
+        "haqiqat": "Po'pisadan ko'ra («To'xta, bo'lmasa…») nima qilish kerakligini o'rgatish foydaliroq. 3–5 yoshli bola ko'pincha xayoliy narsalardan qo'rqadi: rostni o'yindan ajratishi qiyin. Bola uchun qo'rquvi haqiqiy: uni tan oling, quchoqlang, qo'lidan ushlang. Shifokorga borishdan oldin u yerda nima bo'lishini aytib bering: bu qo'rquvni kamaytiradi",
+        "manba": [
+          "S249",
+          "S261"
+        ],
+        "dalil": "C"
       }
     ],
     "metodlar": [
@@ -14676,6 +15634,31 @@
         "id": "S193",
         "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+      },
+      {
+        "id": "S245",
+        "nomi": "AAP HealthyChildren: 9 oylik bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-8-12-Months.aspx"
+      },
+      {
+        "id": "S246",
+        "nomi": "AAP HealthyChildren: ayriliq xavotirini yengillashtirish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx"
+      },
+      {
+        "id": "S247",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S249",
+        "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+      },
+      {
+        "id": "S261",
+        "nomi": "Kanada pediatrlar jamiyati, Paediatr Child Health 2001: bolalar qo'rquvi",
+        "url": "https://doi.org/10.1093/pch/6.3.165"
       }
     ],
     "meta": {
@@ -14949,6 +15932,26 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_bolishish",
+        "afsona": "O'yinchog'ini bermasa, qizg'anchiq bo'lib o'sadi",
+        "haqiqat": "1 yoshli bola hamma narsani o'ziniki deb biladi. Navbat va bo'lishishni ko'rsata boshlang, lekin o'zlashtirishiga ancha vaqt ketadi. 2 yoshda ham o'ziga qiziq narsani bermasligi mumkin: tengdoshlari ham shunday. Boshqaning hissini ayting: «U yig'layapti, chunki mashinasini olding»",
+        "manba": [
+          "S247",
+          "S250"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_tishlash",
+        "afsona": "Tishlagan bolani qaytarib tishlasa, og'riqni bilib, qo'yadi",
+        "haqiqat": "Bu yoshda bola jahlini tiya olmaydi: urishi yoki tishlashi mumkin. 3 yoshgacha bola jazo nimaligini tushunmaydi. Chegara qo'yish jazodan yaxshiroq. Bolani urish tajovuzni ko'pincha kamaytirmaydi, oshiradi. O'z jahlingizni xotirjam bildirsangiz, bola ham shunday o'rganadi. Bir necha haftadan beri odatdagidan tajovuzkor bo'lsa va o'zingiz uddalay olmasangiz, shifokorga murojaat qiling",
+        "manba": [
+          "S249",
+          "S251"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -15066,6 +16069,26 @@
         "id": "S43",
         "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2021-052227"
+      },
+      {
+        "id": "S247",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S249",
+        "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+      },
+      {
+        "id": "S250",
+        "nomi": "AAP HealthyChildren: 2 yoshli bolaning muloqoti",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Social-Development-2-Year-Olds.aspx"
+      },
+      {
+        "id": "S251",
+        "nomi": "AAP HealthyChildren: bolani tarbiyalashning eng yaxshi yo'li",
+        "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx"
       }
     ],
     "meta": {
@@ -15438,6 +16461,29 @@
           "S167"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_choy",
+        "afsona": "Bir qultum choy bolaga zarar qilmaydi",
+        "haqiqat": "JSST Yevropa: qora, ko'k, o'tli choy va qahva 24 oygacha berilmaydi. Keyin ham ovqat bilan birga bermang. Kattalarda choy temir so'rilishini uchdan bir qismga kamaytirgan, bir sinovda 62 foizga. Chaqaloqlarda bu o'lchanmagan. Shirin choy tishga zarar, ishtahani ham bo'g'adi. O'rniga suv yoki ona suti bering",
+        "manba": [
+          "S243",
+          "S244"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_majburlash",
+        "afsona": "Tarelkasini bo'shatmasa, och qoladi",
+        "haqiqat": "JSST 6–23 oylik bolani ochlik va to'qlik belgisiga qarab ovqatlantirishni tavsiya qiladi. Yig'lasa yoki yuzini o'girsa, yedirmang. Majburlash ovqatni janjalga aylantiradi, bola ovqatni rad eta boshlaydi. Muloyim undash yaxshiroq. Ovqatni mukofot ham, jazo ham qilmang",
+        "manba": [
+          "S07",
+          "S229",
+          "S232",
+          "S243",
+          "S258"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -15616,6 +16662,36 @@
         "id": "S240",
         "nomi": "Hore va hamk., MMWR (CDC) 2024: surma va qo'rg'oshin",
         "url": "https://doi.org/10.15585/mmwr.mm7330a2"
+      },
+      {
+        "id": "S07",
+        "nomi": "WHO qo'shimcha ovqatlantirish qo'llanmasi (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240081864"
+      },
+      {
+        "id": "S229",
+        "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+      },
+      {
+        "id": "S232",
+        "nomi": "AAP HealthyChildren: qo'shimcha ovqatni boshlash",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S244",
+        "nomi": "WHO Yevropa: qo'shimcha ovqat va temir tanqisligi kamqonligi (maslahatchilar yig'ilishi)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/5067cf5a-aaf3-462e-afed-873478e8d89a/content"
+      },
+      {
+        "id": "S258",
+        "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
       }
     ],
     "meta": {
@@ -15915,6 +16991,36 @@
           "S138"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_spirt",
+        "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+        "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+        "manba": [
+          "S257",
+          "S256"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_gosht",
+        "afsona": "Go'sht og'irlik qiladi, sho'rvaning suvi yetadi",
+        "haqiqat": "JSST: 6–23 oylik bola har kuni go'sht, baliq yoki tuxum yeyishi kerak. Go'sht va baliqdagi temir yaxshi so'riladi, sabzavotdagi temirning so'rilishiga ham yordam beradi. Oz miqdori kifoya. Har kuni bo'lmasa, haftasiga bir necha marta ham foydali. Jigar arzon va temirga boy. Suyuq ovqatdan bola o'ziga yetadigan miqdorda yeya olmaydi. Go'shtni qiymalab, ezib, tuxumni yaxshi pishirib bering",
+        "manba": [
+          "S07",
+          "S243"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_suttishi",
+        "afsona": "Sut tishi baribir tushadi, tozalash shart emas",
+        "haqiqat": "Tish chiqishi bilan unda kariyes boshlanishi mumkin. Sut tishi erta tushsa, yonidagilar suriladi va doimiy tish noto'g'ri chiqishi mumkin. Shishacha bilan uxlatmang: sutdagi shakar tishda qolib ketadi. 3 yoshdan no'xatdek pasta ishlatiladi. 1 yoshgacha tish shifokoriga bir ko'rsating",
+        "manba": [
+          "S259",
+          "S260"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -16047,6 +17153,36 @@
         "id": "S43",
         "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2021-052227"
+      },
+      {
+        "id": "S07",
+        "nomi": "WHO qo'shimcha ovqatlantirish qo'llanmasi (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240081864"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S256",
+        "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+      },
+      {
+        "id": "S257",
+        "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+      },
+      {
+        "id": "S259",
+        "nomi": "AAP HealthyChildren: sut tishlarini nega asrash kerak",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/How-to-Prevent-Tooth-Decay-in-Your-Baby.aspx"
+      },
+      {
+        "id": "S260",
+        "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
       }
     ],
     "meta": {
@@ -16365,6 +17501,29 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_kitob",
+        "afsona": "Kitobga hali erta, baribir tushunmaydi",
+        "haqiqat": "AAP tug'ilgandan boshlab birga kitob ko'rishni maslahat beradi. Oxirigacha o'qish shart emas: qaysi sahifani xohlasa, o'shani ko'ring. Kitobni og'ziga solishi tabiiy: qalin kartonli kitob oling. Birga o'qish yaqinlikni mustahkamlaydi va nutqqa asos bo'ladi. 1 yoshgacha nutqqa foydasi hali kam o'rganilgan: kichik sinovda faqat har kuni o'qilgan bolalarning nutq bali yuqoriroq chiqqan",
+        "manba": [
+          "S252",
+          "S253",
+          "S107",
+          "S263"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_korsatish",
+        "afsona": "Qo'li bilan ko'rsatsa bermang, aytishga majbur bo'lsin",
+        "haqiqat": "Bola so'zni o'rganguncha istagini ko'rsatib, intilib, imo bilan bildiradi. Ko'rsatish ham, ovoz ham, yakka so'z ham gapirishga olib boradigan qadam. Xato aytsa, kulmang: so'zni to'g'ri aytib, javob bering. Kuzatuvda 10 onaning hammasi bolasining imosini so'z bilan aytib bergan: bu bolaga ayni vaqtida namuna bo'ladi",
+        "manba": [
+          "S254",
+          "S255",
+          "S264"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -16488,6 +17647,11 @@
         "url": "https://doi.org/10.1016/j.jpeds.2007.04.071"
       },
       {
+        "id": "S107",
+        "nomi": "AAP Literacy Promotion (2014; 2024 yangilangan)",
+        "url": "https://doi.org/10.1542/peds.2024-069090"
+      },
+      {
         "id": "S115",
         "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
         "url": "https://doi.org/10.1037/0022-3514.75.1.33"
@@ -16506,6 +17670,36 @@
         "id": "S193",
         "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+      },
+      {
+        "id": "S252",
+        "nomi": "AAP HealthyChildren: chaqaloq bilan kitob ko'rish (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/how-to-share-books-with-your-baby.aspx"
+      },
+      {
+        "id": "S253",
+        "nomi": "AAP HealthyChildren: erta savodxonlik bosqichlari",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Developmental-Milestones-of-Early-Literacy.aspx"
+      },
+      {
+        "id": "S254",
+        "nomi": "AAP HealthyChildren: 8–12 oylik bolaning nutqi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Language-Development-8-to-12-Months.aspx"
+      },
+      {
+        "id": "S255",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning nutqi (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Language-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S263",
+        "nomi": "Franks va hamk., J Am Board Fam Med 2022: chaqaloqqa kitob o'qish",
+        "url": "https://doi.org/10.3122/jabfm.2022.220064R2"
+      },
+      {
+        "id": "S264",
+        "nomi": "Goldin-Meadow va hamk., Dev Sci 2007: bola imosi va onaning javobi",
+        "url": "https://doi.org/10.1111/j.1467-7687.2007.00636.x"
       }
     ],
     "meta": {
@@ -16765,6 +17959,28 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_xayrlash",
+        "afsona": "Yig'lamasin deb, bildirmay chiqib ketgan ma'qul",
+        "haqiqat": "Ayriliqdan qo'rqish ko'pincha 10–18 oyda eng kuchli bo'ladi, ikki yoshga yaqin pasayadi. Xayrlashishni cho'zmang: u qancha cho'zilsa, xavotir ham shuncha cho'ziladi. Bola och, charchagan yoki kasal bo'lsa, ayriliq og'irroq o'tadi. Qaytishingizni bolaga tushunarli qilib ayting: «Uxlab tursang, kelaman». Qaytganda quvonib kutib oling. CDC ham aldab, bildirmay ketmaslikni maslahat beradi",
+        "manba": [
+          "S245",
+          "S246",
+          "S247",
+          "S01"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_boji",
+        "afsona": "Bo'jidan qo'rqitsak, gapga kiradi",
+        "haqiqat": "Po'pisadan ko'ra («To'xta, bo'lmasa…») nima qilish kerakligini o'rgatish foydaliroq. 3–5 yoshli bola ko'pincha xayoliy narsalardan qo'rqadi: rostni o'yindan ajratishi qiyin. Bola uchun qo'rquvi haqiqiy: uni tan oling, quchoqlang, qo'lidan ushlang. Shifokorga borishdan oldin u yerda nima bo'lishini aytib bering: bu qo'rquvni kamaytiradi",
+        "manba": [
+          "S249",
+          "S261"
+        ],
+        "dalil": "C"
       }
     ],
     "metodlar": [
@@ -16884,6 +18100,31 @@
         "id": "S193",
         "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+      },
+      {
+        "id": "S245",
+        "nomi": "AAP HealthyChildren: 9 oylik bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-8-12-Months.aspx"
+      },
+      {
+        "id": "S246",
+        "nomi": "AAP HealthyChildren: ayriliq xavotirini yengillashtirish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx"
+      },
+      {
+        "id": "S247",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S249",
+        "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+      },
+      {
+        "id": "S261",
+        "nomi": "Kanada pediatrlar jamiyati, Paediatr Child Health 2001: bolalar qo'rquvi",
+        "url": "https://doi.org/10.1093/pch/6.3.165"
       }
     ],
     "meta": {
@@ -17184,6 +18425,26 @@
           "S68"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_bolishish",
+        "afsona": "O'yinchog'ini bermasa, qizg'anchiq bo'lib o'sadi",
+        "haqiqat": "1 yoshli bola hamma narsani o'ziniki deb biladi. Navbat va bo'lishishni ko'rsata boshlang, lekin o'zlashtirishiga ancha vaqt ketadi. 2 yoshda ham o'ziga qiziq narsani bermasligi mumkin: tengdoshlari ham shunday. Boshqaning hissini ayting: «U yig'layapti, chunki mashinasini olding»",
+        "manba": [
+          "S247",
+          "S250"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_tishlash",
+        "afsona": "Tishlagan bolani qaytarib tishlasa, og'riqni bilib, qo'yadi",
+        "haqiqat": "Bu yoshda bola jahlini tiya olmaydi: urishi yoki tishlashi mumkin. 3 yoshgacha bola jazo nimaligini tushunmaydi. Chegara qo'yish jazodan yaxshiroq. Bolani urish tajovuzni ko'pincha kamaytirmaydi, oshiradi. O'z jahlingizni xotirjam bildirsangiz, bola ham shunday o'rganadi. Bir necha haftadan beri odatdagidan tajovuzkor bo'lsa va o'zingiz uddalay olmasangiz, shifokorga murojaat qiling",
+        "manba": [
+          "S249",
+          "S251"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -17296,6 +18557,26 @@
         "id": "S43",
         "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2021-052227"
+      },
+      {
+        "id": "S247",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S249",
+        "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+      },
+      {
+        "id": "S250",
+        "nomi": "AAP HealthyChildren: 2 yoshli bolaning muloqoti",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Social-Development-2-Year-Olds.aspx"
+      },
+      {
+        "id": "S251",
+        "nomi": "AAP HealthyChildren: bolani tarbiyalashning eng yaxshi yo'li",
+        "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx"
       }
     ],
     "meta": {
@@ -17648,6 +18929,29 @@
           "S167"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_choy",
+        "afsona": "Bir qultum choy bolaga zarar qilmaydi",
+        "haqiqat": "JSST Yevropa: qora, ko'k, o'tli choy va qahva 24 oygacha berilmaydi. Keyin ham ovqat bilan birga bermang. Kattalarda choy temir so'rilishini uchdan bir qismga kamaytirgan, bir sinovda 62 foizga. Chaqaloqlarda bu o'lchanmagan. Shirin choy tishga zarar, ishtahani ham bo'g'adi. O'rniga suv yoki ona suti bering",
+        "manba": [
+          "S243",
+          "S244"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_majburlash",
+        "afsona": "Tarelkasini bo'shatmasa, och qoladi",
+        "haqiqat": "JSST 6–23 oylik bolani ochlik va to'qlik belgisiga qarab ovqatlantirishni tavsiya qiladi. Yig'lasa yoki yuzini o'girsa, yedirmang. Majburlash ovqatni janjalga aylantiradi, bola ovqatni rad eta boshlaydi. Muloyim undash yaxshiroq. Ovqatni mukofot ham, jazo ham qilmang",
+        "manba": [
+          "S07",
+          "S229",
+          "S232",
+          "S243",
+          "S258"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -17826,6 +19130,36 @@
         "id": "S240",
         "nomi": "Hore va hamk., MMWR (CDC) 2024: surma va qo'rg'oshin",
         "url": "https://doi.org/10.15585/mmwr.mm7330a2"
+      },
+      {
+        "id": "S07",
+        "nomi": "WHO qo'shimcha ovqatlantirish qo'llanmasi (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240081864"
+      },
+      {
+        "id": "S229",
+        "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+      },
+      {
+        "id": "S232",
+        "nomi": "AAP HealthyChildren: qo'shimcha ovqatni boshlash",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S244",
+        "nomi": "WHO Yevropa: qo'shimcha ovqat va temir tanqisligi kamqonligi (maslahatchilar yig'ilishi)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/5067cf5a-aaf3-462e-afed-873478e8d89a/content"
+      },
+      {
+        "id": "S258",
+        "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
       }
     ],
     "meta": {
@@ -18130,6 +19464,26 @@
           "S138"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_spirt",
+        "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+        "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+        "manba": [
+          "S257",
+          "S256"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_suttishi",
+        "afsona": "Sut tishi baribir tushadi, tozalash shart emas",
+        "haqiqat": "Tish chiqishi bilan unda kariyes boshlanishi mumkin. Sut tishi erta tushsa, yonidagilar suriladi va doimiy tish noto'g'ri chiqishi mumkin. Shishacha bilan uxlatmang: sutdagi shakar tishda qolib ketadi. 3 yoshdan no'xatdek pasta ishlatiladi. 1 yoshgacha tish shifokoriga bir ko'rsating",
+        "manba": [
+          "S259",
+          "S260"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -18267,6 +19621,26 @@
         "id": "S43",
         "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2021-052227"
+      },
+      {
+        "id": "S256",
+        "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+      },
+      {
+        "id": "S257",
+        "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+      },
+      {
+        "id": "S259",
+        "nomi": "AAP HealthyChildren: sut tishlarini nega asrash kerak",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/How-to-Prevent-Tooth-Decay-in-Your-Baby.aspx"
+      },
+      {
+        "id": "S260",
+        "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
       }
     ],
     "meta": {
@@ -19008,6 +20382,28 @@
           "S99"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_xayrlash",
+        "afsona": "Yig'lamasin deb, bildirmay chiqib ketgan ma'qul",
+        "haqiqat": "Ayriliqdan qo'rqish ko'pincha 10–18 oyda eng kuchli bo'ladi, ikki yoshga yaqin pasayadi. Xayrlashishni cho'zmang: u qancha cho'zilsa, xavotir ham shuncha cho'ziladi. Bola och, charchagan yoki kasal bo'lsa, ayriliq og'irroq o'tadi. Qaytishingizni bolaga tushunarli qilib ayting: «Uxlab tursang, kelaman». Qaytganda quvonib kutib oling. CDC ham aldab, bildirmay ketmaslikni maslahat beradi",
+        "manba": [
+          "S245",
+          "S246",
+          "S247",
+          "S01"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_boji",
+        "afsona": "Bo'jidan qo'rqitsak, gapga kiradi",
+        "haqiqat": "Po'pisadan ko'ra («To'xta, bo'lmasa…») nima qilish kerakligini o'rgatish foydaliroq. 3–5 yoshli bola ko'pincha xayoliy narsalardan qo'rqadi: rostni o'yindan ajratishi qiyin. Bola uchun qo'rquvi haqiqiy: uni tan oling, quchoqlang, qo'lidan ushlang. Shifokorga borishdan oldin u yerda nima bo'lishini aytib bering: bu qo'rquvni kamaytiradi",
+        "manba": [
+          "S249",
+          "S261"
+        ],
+        "dalil": "C"
       }
     ],
     "metodlar": [
@@ -19124,6 +20520,31 @@
         "id": "S193",
         "nomi": "AAP HealthyChildren: muddatidan oldin tug'ilgan bola uchun tuzatilgan yosh",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+      },
+      {
+        "id": "S245",
+        "nomi": "AAP HealthyChildren: 9 oylik bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-8-12-Months.aspx"
+      },
+      {
+        "id": "S246",
+        "nomi": "AAP HealthyChildren: ayriliq xavotirini yengillashtirish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx"
+      },
+      {
+        "id": "S247",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S249",
+        "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+      },
+      {
+        "id": "S261",
+        "nomi": "Kanada pediatrlar jamiyati, Paediatr Child Health 2001: bolalar qo'rquvi",
+        "url": "https://doi.org/10.1093/pch/6.3.165"
       }
     ],
     "meta": {
@@ -19388,6 +20809,26 @@
           "S68"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_bolishish",
+        "afsona": "O'yinchog'ini bermasa, qizg'anchiq bo'lib o'sadi",
+        "haqiqat": "1 yoshli bola hamma narsani o'ziniki deb biladi. Navbat va bo'lishishni ko'rsata boshlang, lekin o'zlashtirishiga ancha vaqt ketadi. 2 yoshda ham o'ziga qiziq narsani bermasligi mumkin: tengdoshlari ham shunday. Boshqaning hissini ayting: «U yig'layapti, chunki mashinasini olding»",
+        "manba": [
+          "S247",
+          "S250"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_tishlash",
+        "afsona": "Tishlagan bolani qaytarib tishlasa, og'riqni bilib, qo'yadi",
+        "haqiqat": "Bu yoshda bola jahlini tiya olmaydi: urishi yoki tishlashi mumkin. 3 yoshgacha bola jazo nimaligini tushunmaydi. Chegara qo'yish jazodan yaxshiroq. Bolani urish tajovuzni ko'pincha kamaytirmaydi, oshiradi. O'z jahlingizni xotirjam bildirsangiz, bola ham shunday o'rganadi. Bir necha haftadan beri odatdagidan tajovuzkor bo'lsa va o'zingiz uddalay olmasangiz, shifokorga murojaat qiling",
+        "manba": [
+          "S249",
+          "S251"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -19509,6 +20950,26 @@
         "id": "S197",
         "nomi": "AAP HealthyChildren: chaqaloq uchun suv xavfsizligi va kuyishning oldini olish",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"
+      },
+      {
+        "id": "S247",
+        "nomi": "AAP HealthyChildren: 1 yoshli bolaning his-tuyg'usi va muloqoti (2024)",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Emotional-Development-1-Year-Olds.aspx"
+      },
+      {
+        "id": "S249",
+        "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+      },
+      {
+        "id": "S250",
+        "nomi": "AAP HealthyChildren: 2 yoshli bolaning muloqoti",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Social-Development-2-Year-Olds.aspx"
+      },
+      {
+        "id": "S251",
+        "nomi": "AAP HealthyChildren: bolani tarbiyalashning eng yaxshi yo'li",
+        "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx"
       }
     ],
     "meta": {
@@ -19881,6 +21342,19 @@
           "S172"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_majburlash",
+        "afsona": "Tarelkasini bo'shatmasa, och qoladi",
+        "haqiqat": "JSST 6–23 oylik bolani ochlik va to'qlik belgisiga qarab ovqatlantirishni tavsiya qiladi. Yig'lasa yoki yuzini o'girsa, yedirmang. Majburlash ovqatni janjalga aylantiradi, bola ovqatni rad eta boshlaydi. Muloyim undash yaxshiroq. Ovqatni mukofot ham, jazo ham qilmang",
+        "manba": [
+          "S07",
+          "S229",
+          "S232",
+          "S243",
+          "S258"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -20069,6 +21543,31 @@
         "id": "S196",
         "nomi": "AAP HealthyChildren: suv xavfsizligi va kichik bolalar",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Water-Safety-And-Young-Children.aspx"
+      },
+      {
+        "id": "S07",
+        "nomi": "WHO qo'shimcha ovqatlantirish qo'llanmasi (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240081864"
+      },
+      {
+        "id": "S229",
+        "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+      },
+      {
+        "id": "S232",
+        "nomi": "AAP HealthyChildren: qo'shimcha ovqatni boshlash",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S258",
+        "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
       }
     ],
     "meta": {
@@ -20362,6 +21861,26 @@
           "S138"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_spirt",
+        "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+        "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+        "manba": [
+          "S257",
+          "S256"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_suttishi",
+        "afsona": "Sut tishi baribir tushadi, tozalash shart emas",
+        "haqiqat": "Tish chiqishi bilan unda kariyes boshlanishi mumkin. Sut tishi erta tushsa, yonidagilar suriladi va doimiy tish noto'g'ri chiqishi mumkin. Shishacha bilan uxlatmang: sutdagi shakar tishda qolib ketadi. 3 yoshdan no'xatdek pasta ishlatiladi. 1 yoshgacha tish shifokoriga bir ko'rsating",
+        "manba": [
+          "S259",
+          "S260"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -20504,6 +22023,26 @@
         "id": "S43",
         "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2021-052227"
+      },
+      {
+        "id": "S256",
+        "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+      },
+      {
+        "id": "S257",
+        "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+      },
+      {
+        "id": "S259",
+        "nomi": "AAP HealthyChildren: sut tishlarini nega asrash kerak",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/How-to-Prevent-Tooth-Decay-in-Your-Baby.aspx"
+      },
+      {
+        "id": "S260",
+        "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
       }
     ],
     "meta": {
@@ -21216,6 +22755,16 @@
           "S99"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_boji",
+        "afsona": "Bo'jidan qo'rqitsak, gapga kiradi",
+        "haqiqat": "Po'pisadan ko'ra («To'xta, bo'lmasa…») nima qilish kerakligini o'rgatish foydaliroq. 3–5 yoshli bola ko'pincha xayoliy narsalardan qo'rqadi: rostni o'yindan ajratishi qiyin. Bola uchun qo'rquvi haqiqiy: uni tan oling, quchoqlang, qo'lidan ushlang. Shifokorga borishdan oldin u yerda nima bo'lishini aytib bering: bu qo'rquvni kamaytiradi",
+        "manba": [
+          "S249",
+          "S261"
+        ],
+        "dalil": "C"
       }
     ],
     "metodlar": [
@@ -21321,6 +22870,16 @@
         "id": "S115",
         "nomi": "Mueller va Dweck 1998; Kamins va Dweck 1999; Brummelman va hamk. 2014 — maqtov turlari",
         "url": "https://doi.org/10.1037/0022-3514.75.1.33"
+      },
+      {
+        "id": "S249",
+        "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+      },
+      {
+        "id": "S261",
+        "nomi": "Kanada pediatrlar jamiyati, Paediatr Child Health 2001: bolalar qo'rquvi",
+        "url": "https://doi.org/10.1093/pch/6.3.165"
       }
     ],
     "meta": {
@@ -21591,6 +23150,16 @@
           "S68"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_tishlash",
+        "afsona": "Tishlagan bolani qaytarib tishlasa, og'riqni bilib, qo'yadi",
+        "haqiqat": "Bu yoshda bola jahlini tiya olmaydi: urishi yoki tishlashi mumkin. 3 yoshgacha bola jazo nimaligini tushunmaydi. Chegara qo'yish jazodan yaxshiroq. Bolani urish tajovuzni ko'pincha kamaytirmaydi, oshiradi. O'z jahlingizni xotirjam bildirsangiz, bola ham shunday o'rganadi. Bir necha haftadan beri odatdagidan tajovuzkor bo'lsa va o'zingiz uddalay olmasangiz, shifokorga murojaat qiling",
+        "manba": [
+          "S249",
+          "S251"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -21703,6 +23272,16 @@
         "id": "S197",
         "nomi": "AAP HealthyChildren: chaqaloq uchun suv xavfsizligi va kuyishning oldini olish",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"
+      },
+      {
+        "id": "S249",
+        "nomi": "AAP HealthyChildren: kichik bolada tajovuzkor xulqning oldini olish",
+        "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Aggressive-Behavior.aspx"
+      },
+      {
+        "id": "S251",
+        "nomi": "AAP HealthyChildren: bolani tarbiyalashning eng yaxshi yo'li",
+        "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx"
       }
     ],
     "meta": {
@@ -22060,6 +23639,19 @@
           "S103"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_majburlash",
+        "afsona": "Tarelkasini bo'shatmasa, och qoladi",
+        "haqiqat": "JSST 6–23 oylik bolani ochlik va to'qlik belgisiga qarab ovqatlantirishni tavsiya qiladi. Yig'lasa yoki yuzini o'girsa, yedirmang. Majburlash ovqatni janjalga aylantiradi, bola ovqatni rad eta boshlaydi. Muloyim undash yaxshiroq. Ovqatni mukofot ham, jazo ham qilmang",
+        "manba": [
+          "S07",
+          "S229",
+          "S232",
+          "S243",
+          "S258"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -22224,6 +23816,31 @@
         "id": "S196",
         "nomi": "AAP HealthyChildren: suv xavfsizligi va kichik bolalar",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Water-Safety-And-Young-Children.aspx"
+      },
+      {
+        "id": "S07",
+        "nomi": "WHO qo'shimcha ovqatlantirish qo'llanmasi (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240081864"
+      },
+      {
+        "id": "S229",
+        "nomi": "WHO: chaqaloq va kichik bola ovqatlanishi",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+      },
+      {
+        "id": "S232",
+        "nomi": "AAP HealthyChildren: qo'shimcha ovqatni boshlash",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+      },
+      {
+        "id": "S243",
+        "nomi": "WHO Yevropa: chaqaloq va kichik bola ovqatlanishi (2000, 2003 nashri)",
+        "url": "https://iris.who.int/server/api/core/bitstreams/4b0fe9d1-212d-4ca8-9531-05f8e773e72c/content"
+      },
+      {
+        "id": "S258",
+        "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
       }
     ],
     "meta": {
@@ -22544,6 +24161,16 @@
           "S138"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_spirt",
+        "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+        "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+        "manba": [
+          "S257",
+          "S256"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -22707,6 +24334,16 @@
         "id": "S191",
         "nomi": "AAP HealthyChildren: bo'g'ilishning oldini olish",
         "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx"
+      },
+      {
+        "id": "S256",
+        "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+      },
+      {
+        "id": "S257",
+        "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
       }
     ],
     "meta": {
@@ -25052,6 +26689,16 @@
           "S138"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_spirt",
+        "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+        "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+        "manba": [
+          "S257",
+          "S256"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -25245,6 +26892,16 @@
         "id": "S199",
         "nomi": "AAP HealthyChildren: suzish darslari",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Swim-Lessons.aspx"
+      },
+      {
+        "id": "S256",
+        "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
+      },
+      {
+        "id": "S257",
+        "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
       }
     ],
     "meta": {

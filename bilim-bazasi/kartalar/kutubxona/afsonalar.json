@@ -851,5 +851,270 @@
       "S242"
     ],
     "dalil": "B"
+  },
+  {
+    "id": "f_xayrlash",
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "yosh": [
+      9,
+      24
+    ],
+    "afsona": "Yig'lamasin deb, bildirmay chiqib ketgan ma'qul",
+    "haqiqat": "Ayriliqdan qo'rqish ko'pincha 10–18 oyda eng kuchli bo'ladi, ikki yoshga yaqin pasayadi. Xayrlashishni cho'zmang: u qancha cho'zilsa, xavotir ham shuncha cho'ziladi. Bola och, charchagan yoki kasal bo'lsa, ayriliq og'irroq o'tadi. Qaytishingizni bolaga tushunarli qilib ayting: «Uxlab tursang, kelaman». Qaytganda quvonib kutib oling. CDC ham aldab, bildirmay ketmaslikni maslahat beradi",
+    "manba": [
+      "S245",
+      "S246",
+      "S247",
+      "S01"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_janjal",
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "yosh": [
+      6,
+      12
+    ],
+    "afsona": "Bola hali kichkina, oldida janjallashsak ham tushunmaydi",
+    "haqiqat": "Tadqiqotda 6–12 oylik bolalar uxlab yotganda miyasi tasvirga olingan. Uyida janjal ko'proq bo'lgan bolaning miyasi juda jahldor ovozga kuchliroq javob bergan. Bu kichik kuzatuv (20 bola), janjal zararini isbotlamaydi. 8–9 oylik bola yuzingizdagi hissiyotni o'qiy oladi. Bolani xafa qiladigan voqealardan uzoqroq tuting",
+    "manba": [
+      "S262",
+      "S248"
+    ],
+    "dalil": "B"
+  },
+  {
+    "id": "f_boji",
+    "qitalar": [
+      "qalb",
+      "jamiyat"
+    ],
+    "yosh": [
+      12,
+      30
+    ],
+    "afsona": "Bo'jidan qo'rqitsak, gapga kiradi",
+    "haqiqat": "Po'pisadan ko'ra («To'xta, bo'lmasa…») nima qilish kerakligini o'rgatish foydaliroq. 3–5 yoshli bola ko'pincha xayoliy narsalardan qo'rqadi: rostni o'yindan ajratishi qiyin. Bola uchun qo'rquvi haqiqiy: uni tan oling, quchoqlang, qo'lidan ushlang. Shifokorga borishdan oldin u yerda nima bo'lishini aytib bering: bu qo'rquvni kamaytiradi",
+    "manba": [
+      "S249",
+      "S261"
+    ],
+    "dalil": "C"
+  },
+  {
+    "id": "f_begona",
+    "qitalar": [
+      "jamiyat"
+    ],
+    "yosh": [
+      6,
+      12
+    ],
+    "afsona": "Begonadan yig'lasa, odamovi bo'lib qolgan",
+    "haqiqat": "9 oy atrofida bola tanish va notanishni yaxshiroq ajratadi: yuzini yashirishi, yopishib olishi yoki yig'lashi mumkin. Shoshib yaqinlashsa, qarindosh yoki tanish enagadan ham yotsirashi mumkin. Tayyor bo'lmaguncha, muloqotga majburlamang. Bu o'zingizga bog'lanishi kuchayganining ham belgisi",
+    "manba": [
+      "S245"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_bolishish",
+    "qitalar": [
+      "jamiyat"
+    ],
+    "yosh": [
+      12,
+      24
+    ],
+    "afsona": "O'yinchog'ini bermasa, qizg'anchiq bo'lib o'sadi",
+    "haqiqat": "1 yoshli bola hamma narsani o'ziniki deb biladi. Navbat va bo'lishishni ko'rsata boshlang, lekin o'zlashtirishiga ancha vaqt ketadi. 2 yoshda ham o'ziga qiziq narsani bermasligi mumkin: tengdoshlari ham shunday. Boshqaning hissini ayting: «U yig'layapti, chunki mashinasini olding»",
+    "manba": [
+      "S247",
+      "S250"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_tishlash",
+    "qitalar": [
+      "jamiyat"
+    ],
+    "yosh": [
+      12,
+      30
+    ],
+    "afsona": "Tishlagan bolani qaytarib tishlasa, og'riqni bilib, qo'yadi",
+    "haqiqat": "Bu yoshda bola jahlini tiya olmaydi: urishi yoki tishlashi mumkin. 3 yoshgacha bola jazo nimaligini tushunmaydi. Chegara qo'yish jazodan yaxshiroq. Bolani urish tajovuzni ko'pincha kamaytirmaydi, oshiradi. O'z jahlingizni xotirjam bildirsangiz, bola ham shunday o'rganadi. Bir necha haftadan beri odatdagidan tajovuzkor bo'lsa va o'zingiz uddalay olmasangiz, shifokorga murojaat qiling",
+    "manba": [
+      "S249",
+      "S251"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_tashlash",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      6,
+      12
+    ],
+    "afsona": "Narsani ataylab tashlayapti, qaysar bo'lib ketadi",
+    "haqiqat": "Tashlab, dumalatib, silkitib, bola narsalar o'zini qanday tutishini bilib oladi. Eng qiziq o'yinchoq ko'pincha uydagi buyum: yog'och qoshiq, plastik idish. Hali hamma narsani og'ziga soladi: xavflisini olib qo'ying. 1 yoshdan nimani tashlash mumkinligini ko'rsating: to'pni tashlaymiz, mashinani emas",
+    "manba": [
+      "S248",
+      "S247"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_kitob",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      6,
+      18
+    ],
+    "afsona": "Kitobga hali erta, baribir tushunmaydi",
+    "haqiqat": "AAP tug'ilgandan boshlab birga kitob ko'rishni maslahat beradi. Oxirigacha o'qish shart emas: qaysi sahifani xohlasa, o'shani ko'ring. Kitobni og'ziga solishi tabiiy: qalin kartonli kitob oling. Birga o'qish yaqinlikni mustahkamlaydi va nutqqa asos bo'ladi. 1 yoshgacha nutqqa foydasi hali kam o'rganilgan: kichik sinovda faqat har kuni o'qilgan bolalarning nutq bali yuqoriroq chiqqan",
+    "manba": [
+      "S252",
+      "S253",
+      "S107",
+      "S263"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_korsatish",
+    "qitalar": [
+      "aql"
+    ],
+    "yosh": [
+      9,
+      18
+    ],
+    "afsona": "Qo'li bilan ko'rsatsa bermang, aytishga majbur bo'lsin",
+    "haqiqat": "Bola so'zni o'rganguncha istagini ko'rsatib, intilib, imo bilan bildiradi. Ko'rsatish ham, ovoz ham, yakka so'z ham gapirishga olib boradigan qadam. Xato aytsa, kulmang: so'zni to'g'ri aytib, javob bering. Kuzatuvda 10 onaning hammasi bolasining imosini so'z bilan aytib bergan: bu bolaga ayni vaqtida namuna bo'ladi",
+    "manba": [
+      "S254",
+      "S255",
+      "S264"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_spirt",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      6,
+      48
+    ],
+    "afsona": "Badaniga spirt surtsa, isitmasi tushadi",
+    "haqiqat": "Spirtli vanna va muz qo'yish tavsiya etilmaydi: ular zarar qilishi mumkin. Bir qavat yengil kiyim yetadi. Qaltirasa, ustini yoping. Ko'proq ichiring: suyuqlik tanaga issiqni chiqarishga yordam beradi",
+    "manba": [
+      "S257",
+      "S256"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_choy",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      6,
+      18
+    ],
+    "afsona": "Bir qultum choy bolaga zarar qilmaydi",
+    "haqiqat": "JSST Yevropa: qora, ko'k, o'tli choy va qahva 24 oygacha berilmaydi. Keyin ham ovqat bilan birga bermang. Kattalarda choy temir so'rilishini uchdan bir qismga kamaytirgan, bir sinovda 62 foizga. Chaqaloqlarda bu o'lchanmagan. Shirin choy tishga zarar, ishtahani ham bo'g'adi. O'rniga suv yoki ona suti bering",
+    "manba": [
+      "S243",
+      "S244"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_gosht",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      6,
+      18
+    ],
+    "afsona": "Go'sht og'irlik qiladi, sho'rvaning suvi yetadi",
+    "haqiqat": "JSST: 6–23 oylik bola har kuni go'sht, baliq yoki tuxum yeyishi kerak. Go'sht va baliqdagi temir yaxshi so'riladi, sabzavotdagi temirning so'rilishiga ham yordam beradi. Oz miqdori kifoya. Har kuni bo'lmasa, haftasiga bir necha marta ham foydali. Jigar arzon va temirga boy. Suyuq ovqatdan bola o'ziga yetadigan miqdorda yeya olmaydi. Go'shtni qiymalab, ezib, tuxumni yaxshi pishirib bering",
+    "manba": [
+      "S07",
+      "S243"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_majburlash",
+    "qitalar": [
+      "muhit"
+    ],
+    "yosh": [
+      6,
+      30
+    ],
+    "afsona": "Tarelkasini bo'shatmasa, och qoladi",
+    "haqiqat": "JSST 6–23 oylik bolani ochlik va to'qlik belgisiga qarab ovqatlantirishni tavsiya qiladi. Yig'lasa yoki yuzini o'girsa, yedirmang. Majburlash ovqatni janjalga aylantiradi, bola ovqatni rad eta boshlaydi. Muloyim undash yaxshiroq. Ovqatni mukofot ham, jazo ham qilmang",
+    "manba": [
+      "S07",
+      "S229",
+      "S232",
+      "S243",
+      "S258"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_emizish",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      6,
+      12
+    ],
+    "afsona": "Olti oydan keyin ona suti suvga aylanadi",
+    "haqiqat": "6–12 oyda bolaga kerak quvvatning yarmi yoki ko'prog'i, 12–24 oyda uchdan biri ona sutidan kelishi mumkin. 6 oydan qo'shimcha ovqat ham shart: ona sutining o'zi yetmay qoladi. JSST ikki yoshgacha va undan keyin ham, ona va bola xohlaganicha emizishni tavsiya qiladi. Kasal paytida ham ona suti muhim quvvat manbai",
+    "manba": [
+      "S229",
+      "S228"
+    ],
+    "dalil": "A"
+  },
+  {
+    "id": "f_suttishi",
+    "qitalar": [
+      "tana"
+    ],
+    "yosh": [
+      6,
+      30
+    ],
+    "afsona": "Sut tishi baribir tushadi, tozalash shart emas",
+    "haqiqat": "Tish chiqishi bilan unda kariyes boshlanishi mumkin. Sut tishi erta tushsa, yonidagilar suriladi va doimiy tish noto'g'ri chiqishi mumkin. Shishacha bilan uxlatmang: sutdagi shakar tishda qolib ketadi. 3 yoshdan no'xatdek pasta ishlatiladi. 1 yoshgacha tish shifokoriga bir ko'rsating",
+    "manba": [
+      "S259",
+      "S260"
+    ],
+    "dalil": "A"
   }
 ]

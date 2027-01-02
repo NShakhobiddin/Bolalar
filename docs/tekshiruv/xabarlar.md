@@ -12,7 +12,7 @@ Telegramda yuborishga tayyor. `[…]` oʻrniga ismlarni yozing va har xabarga ko
 
 - 2027-01-02 da uchala jadval qayta yasalib solishtirildi: ilovadagi matn bilan farq yoʻq.
 - Javob kelguncha «Savol» javoblari va «Oʻsish» savollari matni oʻzgartirilmaydi. Shoshilinch tuzatish kerak boʻlsa, oʻzgargan qator shu yerga yoziladi va mutaxassisga aytiladi.
-- 2027-01-02 da yuborilgan jadvalda 0–6 oylik 12 ta yangi «Bilib qoʻying» jumlasi yoʻq. Ular boʻyicha xabar 5-boʻlimda, birinchi javob kelgach yuborilsa, yuk boʻlmaydi.
+- 2027-01-02 da yuborilgan jadvalda 0–6 oylik 12 ta yangi «Bilib qoʻying» jumlasi yoʻq. Ular boʻyicha xabar 5-boʻlimda, birinchi javob kelgach yuborilsa, yuk boʻlmaydi. 6 oy – 2 yosh uchun 15 ta yangi jumla ham jadvalda yoʻq: xabari 6-boʻlimda, 5-boʻlimga javob kelgach yuboriladi.
 - Toʻldirilgan fayl repozitoriyga qoʻyilmaydi: unda mutaxassisning ismi yoki izohi boʻlishi mumkin, repozitoriy esa ochiq. Tuzatishlar roʻyxati egasiga koʻrsatiladi, tasdiqlangach baza, oʻzbekcha va ruscha matn birga oʻzgaradi.
 
 ## 1. Pediatr
@@ -94,3 +94,37 @@ Pediatrga:
 Bolalar psixologiga (2-boʻlimdagi xabarga qoʻshsa boʻladi):
 
 > Yana bitta savol: «Ota ham boshidan koʻtarsin, gaplashsin: bunday muloqot bolaning yaxshi rivojlanishi bilan bogʻliq.» Otasi yonida boʻlmagan oilaga ogʻir botmaydimi? «Ota yoki yaqin kishi» desak-chi?
+
+## 6. Yangi jumlalar boʻyicha (6 oy – 2 yosh)
+
+Fayl shart emas, javobni shu chatga yozsa boʻladi. Jumlalar va manbalari: `bilib-qoying-6-24-oy.md`.
+
+Pediatrga:
+
+> Assalomu alaykum, [ism]! 6 oydan 2 yoshgacha boʻlgan bolalar uchun ham qisqa maslahatlar qoʻshdik, asosiy manbalari JSST va AAP. Yetti savolimiz bor, bir soʻz bilan javob bersangiz ham yetadi:
+>
+> 1. «Isitmada bolaga spirt surtmang: u komaga olib kelishi mumkin.» Aroq va sirka haqida ham yozaylikmi? Sirka haqida ishonchli manba topmadik.
+> 2. «Ikki yoshgacha choy bermang: u ovqatdagi temirning soʻrilishini kamaytiradi.» Manba 2003-yilgi. Oʻzbekistonda yangiroq tavsiya bormi?
+> 3. «Olti oydan goʻsht, baliq yoki tuxumni yumshoq qilib har kuni bering: shoʻrva suvi yetmaydi.» Jigarni haftasiga necha marta bersa boʻladi? Allergiya haqida ogohlantirish kerakmi?
+> 4. «Majburlab yedirmang: nima yeyishini siz, qancha yeyishini bola hal qiladi.» Vazni kam bolaga ham toʻgʻri keladimi?
+> 5. «Ona suti olti oydan keyin ham quvvat beradi: ikki yoshgacha va undan keyin emizsa boʻladi.» Emiza olmagan onaga ogʻir botmaydimi? Dori ichayotgan onaga nima deb qoʻshamiz?
+> 6. «Birinchi tishdan boshlab kuniga ikki marta tozalang: guruch donasidek ftorli pasta yetadi.» Oʻzbekistonda 3 yoshgacha tavsiya boshqacha emasmi?
+> 7. Bu hali ilovada yoʻq: bir yoshgacha sigir suti. AAP 12 oygacha bermaydi, JSST (2023) emizilmaydigan 6–11 oylik bolaga hayvon suti mumkin deydi. Qaysi birini yozaylik?
+>
+> Oldindan rahmat!
+
+Bolalar psixologiga (2-boʻlimdagi xabarga qoʻshsa boʻladi):
+
+> Yana toʻrtta savol:
+>
+> 1. «Bildirmay ketmang: quchoqlab xayrlashing, qaytishingizni ayting.» Rasmiy maslahat shunday, lekin bildirmay ketish zararini oʻlchagan tadqiqot topmadik. Haddan tashqari qatʼiy emasmi?
+> 2. «Bola soʻzni tushunmasa ham, jahldor ovozni sezadi. Janjalni uning oldida qilmang.» Onani aybdor qilib qoʻymaydimi? Zoʻravonlikka duch kelgan ona uchun shu yerda yordam manzili kerakmi?
+> 3. «Boʻji yoki doʻxtir bilan qoʻrqitmang: nima qilish kerakligini xotirjam koʻrsating.» Boʻji haqida alohida tadqiqot topmadik, poʻpisa haqidagi maslahatdan oldik. Toʻgʻrimi?
+> 4. «Bola tishlasa, qaytarib tishlamang: darrov toʻxtating va xotirjam «tishlamaymiz» deng.» Manbada «urmang, jazolamang» deyilgan, tishlash haqida soʻzma-soʻz yoʻq. Toʻgʻri chiqardikmi?
+
+Logopedga (3-boʻlimdagi xabarga qoʻshsa boʻladi):
+
+> Yana ikkita savol:
+>
+> 1. «Koʻrsatib soʻrasa, kuttirmang: «Toʻp kerakmi? Mana, toʻp» deb nomini aytib bering.» Nutqi kechikayotgan bolaga ham toʻgʻri keladimi?
+> 2. «Kitobga erta emas: tizzangizga olib, rasmini koʻrsating va nomini ayting.» Ilovada «kartochka bilan oʻqishga oʻrgatmang» degan jumla ham bor. Ikkalasi bir-biriga zid tuyulmaydimi?

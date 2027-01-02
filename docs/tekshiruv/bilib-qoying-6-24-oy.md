@@ -1,11 +1,11 @@
 # 6 oy – 2 yosh uchun yangi «Bilib qoʻying» jumlalari
 
-Holati: **qoralama, ilovaga qoʻshilmagan** (2027-01-02). Egasi koʻrib chiqadi, tasdiqlagach bazaga va ilovaga qoʻshiladi. Mutaxassis hali tekshirmagan.
+Holati: **qoralama** (2027-01-02). Egasi tasdigʻi bilan bazaga va ilovaga qoʻshildi (62-qaror), ilovada «Qoralama» belgisi bilan turibdi. Mutaxassis hali tekshirmagan: 13 savol ochiq, yuborishga tayyor xabar `docs/tekshiruv/xabarlar.md`, 6-boʻlim.
 
-15 jumla. Nega kerak:
+15 jumla. Nega kerak edi:
 
-- Ilovaning asosiy yoshi 0–3, lekin 6 oydan 2 yoshgacha «fikrlash», «his-tuygʻu» va «muloqot» yoʻnalishlarida 2–4 tadan jumla bor. 15 tadan 9 tasi shularga.
-- 6–24 oy uchun ilovada goʻsht, choy, olti oydan keyin emizish va birinchi tishni tozalash haqida maslahat yoʻq. Qolgan 6 tasi ovqat, tish va isitma haqida.
+- Ilovaning asosiy yoshi 0–3, lekin 6 oydan 2 yoshgacha «fikrlash», «his-tuygʻu» va «muloqot» yoʻnalishlarida 2–4 tadan jumla bor edi. 15 tadan 9 tasi shularga.
+- 6–24 oy uchun ilovada goʻsht, choy, olti oydan keyin emizish va birinchi tishni tozalash haqida maslahat yoʻq edi. Qolgan 6 tasi ovqat, tish va isitma haqida.
 
 Matnlar rasmiy sahifa va tadqiqotlardan oʻz soʻzimiz bilan yozildi, har gap asl jumla bilan solishtirildi. «[J1]» kabi kod manbani ochadi: J — JSST, A — Amerika pediatriya akademiyasi (AAP), C — CDC, K — Kanada pediatrlar jamiyati, T — tadqiqot. Mavzularni biz tanladik: bu gaplar onalar orasida qanchalik koʻp uchrashi soʻrab chiqilmagan.
 
@@ -29,7 +29,7 @@ Matnlar rasmiy sahifa va tadqiqotlardan oʻz soʻzimiz bilan yozildi, har gap as
 
 ## Ilova qoidasi bilan sinov
 
-Ilovaning haqiqiy tanlov qoidasi (60-qaror) bilan hisoblandi: hozir → qoʻshilgandan keyin. Har yosh boʻlagida koʻpi bilan 180 kun olindi.
+Ilovaning haqiqiy tanlov qoidasi (60-qaror) bilan hisoblandi: avval → endi. Qoʻshilgandan keyin qayta oʻlchandi, natija bir xil. Har yosh boʻlagida koʻpi bilan 180 kun olindi.
 
 | Yosh | Jumlalar soni | 14 kunda kamida necha xil | Bitta jumla 60 kunda eng koʻpi bilan |
 |---|---|---|---|
@@ -276,12 +276,11 @@ Pediatrga savol: Oʻzbekistonda 3 yoshgacha ftorli pasta boʻyicha tavsiya boshq
 - **Antibiotik.** Yashil balgʻam haqida «Savol»dagi yoʻtal javobida bor. Shamollash haqida alohida jumla keyingi qoralamaga qoldi.
 - **Beshik va emlash.** Avvalgi qaror kuchda: beshik pediatr bilan kelishilgach, emlash Oʻzbekiston taqvimi bilan alohida mavzu boʻladi.
 
-## Tasdiqlansa, nima qilinadi
+## Bazada va ilovada
 
-- Baza: 15 afsona, yangi manbalar, 6–48 oylik kartalar.
-- Oʻzbekcha va ruscha matn, «Batafsil» va manba havolalari.
-- Har jumlaga katta rasm: oldin borlaridan, yetmaganini generatordan.
-- Mutaxassisga savollar: psixologga 4 ta, logopedga 2 ta, pediatrga 6 ta. Ular `xabarlar.md` ga qoʻshiladi, yuborilgan jadval oʻzgarmaydi.
+- Baza: 15 afsona, 34 karta (6–48 oy), yangi manbalar S243–S264; S01, S07, S107, S228, S229 va S232 avvaldan bor edi.
+- 2- va 3-jumlaning dalil darajasi pastroq: `f_janjal` B (bitta kichik kuzatuv), `f_boji` C (umumiy maslahatdan chiqarilgan).
+- Rasm: 5 jumlaga oʻyin qadami, 10 tasiga yangi rasm (`bilib-*`).
 
 ## Manbalar
 
