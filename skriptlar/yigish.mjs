@@ -135,6 +135,7 @@ function bolinmas(qiymat, kalit) {
       .replace(/ — /g, `${UZILMAS}— `)
       .replace(/(\d) (?=(?:sm|kg|см|кг|мл|ml)(?![\p{L}]))/gu, `$1${UZILMAS}`)
       .replace(/Противоположност/g, 'Противо\u00adположност')
+      .replace(/переворачивать/g, 'перевора\u00adчивать')
   }
   if (Array.isArray(qiymat)) return qiymat.map((q) => bolinmas(q))
   if (qiymat && typeof qiymat === 'object') return Object.fromEntries(Object.entries(qiymat).map(([k, q]) => [k, bolinmas(q, k)]))

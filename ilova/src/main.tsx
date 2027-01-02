@@ -8,6 +8,9 @@ import '@fontsource/inter-tight/500.css'
 import '@fontsource/inter-tight/600.css'
 import './uslub.css'
 import { Ilova } from './Ilova'
+import { shriftniOlcha } from './shrift'
+
+shriftniOlcha()
 
 createRoot(document.getElementById('ildiz')!).render(
   <StrictMode>

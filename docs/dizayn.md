@@ -54,6 +54,15 @@ Eng eski qoʻllanadigan brauzer: Android WebView 80 va iOS 14 (`ilova/vite.confi
 - `var()` bor qatorda zaxira qator ishlamaydi: brauzer qiymatni kech tekshiradi va uslubni butunlay tashlab yuboradi. Balandlik uchun `--ekran-boyi` ishlatiladi, toʻgʻridan-toʻgʻri `100dvh` emas.
 - Qoidani `ilova/sinov/eski-telefon.test.mjs` tekshiradi.
 
+### Katta shrift
+
+Android WebView matnni telefon sozlamasidagi shrift oʻlchamiga koʻpaytiradi (`font-size` va px dagi `line-height`), px dagi qutilarni esa yoʻq. iPhone da bunday emas. Telegram buni oʻchirib qoʻygan-qoʻymagani tasdiqlanmagan, shuning uchun ilova tayyor turadi (2027-01-02):
+
+- `ilova/src/shrift.ts` ochilishda necha marta kattalashganini oʻlchaydi: `--yirik` (1–2) va 1,15 dan boshlab `yirik` sinfi. Oddiy shriftda ekran oʻzgarmaydi.
+- Qoidalar `uslub.css` oxirida, «Katta shrift». Sarlavhalar kamroq kattalashadi, joy matn va tugmaga qoladi. Yonma-yon qatorlar (menyu, sana gʻildiragi, oʻlchamlar jadvali) 1,5 dan keyin kattalashmaydi.
+- Yangi matnli qutiga qattiq `height` berma: `min-height` ishlat yoki `calc(… * var(--yirik))`. `em` ga ishonma: WebView uni kattalashtirmasligi mumkin.
+- Tekshirish: CSS dagi `font-size` va `line-height` px qiymatlarini 1,15, 1,3 va 1,5 ga koʻpaytirib, 360 va 390px da hamma ekranni aylan.
+
 ## Shakl
 
 - Kontur yoʻq. Karta fondan rangi va yumshoq soyasi (`--soya`) bilan ajraladi.

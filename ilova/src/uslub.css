@@ -11,6 +11,8 @@
 /* dvh ni tushunmaydigan eski WebView da vh qoladi. Oʻzgaruvchi kerak: var() bor qatorda zaxira qator ishlamaydi. */
 :root {
   --ekran-boyi: 100vh;
+  /* Telefon sozlamasidagi shrift necha marta katta: src/shrift.ts oʻlchaydi. */
+  --yirik: 1;
 }
 
 @supports (height: 100dvh) {
@@ -268,13 +270,15 @@ strong {
   gap: 10px;
 }
 
+/* Yozuvi sigʻmagan tugma keyingi qatorga tushadi. */
 .uch-tugma {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .uch-tugma .tanlov-tugma {
+  flex: 1 1 28%;
   padding-inline: 6px;
 }
 
@@ -540,7 +544,7 @@ strong {
   flex-direction: column;
   justify-content: flex-end;
   min-width: 0;
-  height: 42px;
+  height: calc(42px * var(--yirik));
   overflow: hidden;
 }
 
@@ -787,6 +791,9 @@ strong {
   font-weight: 600;
   line-height: 20px;
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 
 .lenta {
@@ -1579,6 +1586,10 @@ strong {
   padding: 0 4px;
 }
 
+.royxat-tepa .matn-tugma {
+  flex: none;
+}
+
 .royxat-tepa .kichik-nom {
   color: var(--kulrang);
   font-size: 16px;
@@ -2328,10 +2339,10 @@ strong {
 /* Sana gʻildiragi (Gildirak.tsx): uch ustun, beshta qator koʻrinadi, oʻrtadagisi tanlangan.
    Kun va yil ustuni toʻrt raqamga yetarli, oy qolgan joyni oladi («сентябрь» 360px da sigʻadi). */
 .sana-gildirak {
-  --qator: 40px;
+  --qator: calc(40px * min(1.5, var(--yirik)));
   position: relative;
   display: grid;
-  grid-template-columns: 3em minmax(0, 1fr) 4.4em;
+  grid-template-columns: 48px minmax(0, 1fr) max(70px, calc(50px * min(1.5, var(--yirik))));
   gap: 4px;
   height: calc(var(--qator) * 5);
   padding: 0 8px;
@@ -3112,6 +3123,133 @@ strong {
 
 .xabar.korinadi {
   opacity: 1;
+}
+
+/* ---------- Katta shrift (Android sozlamasi 1,15 dan boshlab, src/shrift.ts) ---------- */
+
+.shrift-namuna {
+  position: absolute;
+  visibility: hidden;
+  width: 1px;
+  font-size: 100px;
+  line-height: 1;
+}
+
+.shrift-namuna::before {
+  content: 'A';
+}
+
+/* Sarlavhalar allaqachon yirik: ular kamroq kattalashadi, joy matn va tugmaga qoladi. */
+.yirik .sarlavha {
+  font-size: 27px;
+}
+
+.yirik .jumla {
+  font-size: 26px;
+  line-height: 30px;
+}
+
+.yirik .jumla-orta {
+  font-size: 23px;
+  line-height: 27px;
+}
+
+.yirik .jumla-uzun {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.yirik .plitalar {
+  width: 170px;
+}
+
+.yirik .plita {
+  padding-inline: 12px;
+}
+
+.yirik .plita-oyin .plita-son {
+  min-height: 42px;
+}
+
+.yirik .plita-matn {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.yirik .lenta .katta-rasm {
+  left: 172px;
+}
+
+.yirik .lenta .katta-quchoq {
+  left: 100px;
+}
+
+.yirik .oyin-nomi {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.yirik .oyin-nomi-uzun {
+  font-size: 21px;
+  line-height: 25px;
+}
+
+.yirik .kapsula-nom {
+  white-space: normal;
+}
+
+/* Yonma-yon turadigan qatorlar (menyu, sana, jadval) 1,5 dan keyin kattalashmaydi. */
+.yirik .menyu-band {
+  font-size: calc(18px / max(1.5, var(--yirik)));
+}
+
+.yirik .gildirak li {
+  font-size: calc(25.5px / max(1.5, var(--yirik)));
+}
+
+.yirik .gildirak li.markazda {
+  font-size: calc(30px / max(1.5, var(--yirik)));
+}
+
+.yirik .bosqich {
+  padding-right: 128px;
+}
+
+.yirik .bosqich-rasm {
+  width: 104px;
+}
+
+.yirik .ustunlar {
+  height: 166px;
+}
+
+.yirik .ustun-tana {
+  height: calc(58px + (var(--boyi) - 60px) * 0.45);
+  padding-bottom: 6px;
+}
+
+.yirik .ustun-birlik {
+  font-size: 11px;
+  letter-spacing: -0.03em;
+}
+
+.yirik .olcham-jadval th,
+.yirik .olcham-jadval td {
+  padding-inline: 2px;
+  letter-spacing: -0.03em;
+}
+
+.yirik .olcham-jadval thead th {
+  font-size: calc(18px / max(1.5, var(--yirik)));
+}
+
+.yirik .olcham-jadval tbody th {
+  padding-left: 11px;
+  font-size: calc(18px / max(1.5, var(--yirik)));
+}
+
+.yirik .olcham-jadval tbody td {
+  font-size: calc(22.5px / max(1.5, var(--yirik)));
 }
 
 @media (prefers-reduced-motion: reduce) {

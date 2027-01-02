@@ -347,9 +347,9 @@ Batafsil: `ilova/README.md`, «Joylash».
 
 ## 8. Nofunksional talablar
 
-- **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir asosiy yigʻma 109 KB, oʻyin rasmlari manzillari 10 KB alohida boʻlakda). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari.
+- **N1. Tezlik.** JavaScript 120 KB gacha (gzip; hozir asosiy yigʻma 112 KB, oʻyin rasmlari manzillari 10 KB alohida boʻlakda). Rasmlar SVG. Shrift ilova ichidan, faqat lotin va kirill toʻplamlari. Oʻlchandi (2027-01-02, 9 oylik bola, «Bugun» jumlasi chiqquncha): oddiy mobil internet (1,6 Mbit/s, protsessor 4 marta sekin) 1,8 s, ikkinchi ochilish 0,7 s; juda sekin (400 kbit/s, 6 marta sekin) 5,7–6,2 s, ikkinchi ochilish 1,6 s.
 - **N2. Qurilmalar.** Telegram iOS va Android asosiy, Telegram Desktop qoʻshimcha. Eng eski brauzer: Android WebView 80, iOS 14 (`docs/dizayn.md`, «Eski telefonlar»). Boʻlimda kutilmagan xato chiqsa, oq ekran oʻrniga xabar, 103/112 va menyu qoladi. Ekran kengligi 360–480px, balandligi (Telegram sarlavhasidan tashqari) 590px dan: asosiy tugma («Bugun»da jumla, «Batafsil» va bugungi oʻyin) birinchi koʻrinishda menyu ustida turadi.
-- **N3. Qulaylik.** Bosish maydoni kamida 44px. Matn kontrasti kamida 4,5:1. Svetofor shakl va soʻz bilan. Ekran oʻquvchi uchun yorliqlar. «Harakatni kamaytirish» sozlamasi hurmat qilinadi.
+- **N3. Qulaylik.** Bosish maydoni kamida 44px. Matn kontrasti kamida 4,5:1. Svetofor shakl va soʻz bilan. Ekran oʻquvchi uchun yorliqlar. «Harakatni kamaytirish» sozlamasi hurmat qilinadi. Android sozlamasidagi katta shriftda (1,5 gacha) matn kesilmaydi, hamma tugma ishlaydi (`docs/dizayn.md`, «Katta shrift»).
 - **N4. Dizayn.** Faqat `dizayn/tokens.*` ishlatiladi, `docs/dizayn.md` qoidalari amal qiladi. Chizilmagan ekran avval maket qilinadi va egasi tasdiqlaydi: kirish, profil, «Batafsil», javob kartasi holatlari, «Oʻsish» natijasi, boʻsh va xato holatlari, tungi rejim.
 - **N5. Maxfiylik.** Faqat kerakli maʼlumot yigʻiladi (7.2). Maxfiylik siyosati oʻzbek va rus tilida boʻladi.
 - **N6. Ishonchlilik.** Kontent xatosi oq ekran emas, tushunarli xabar chiqaradi. «Qayta urinish» ikkinchi marta ham yordam bermasa va aloqa bor boʻlsa, ilova oʻzini yangilaydi (Safari yuklanmagan faylni eslab qoladi, yangi versiyada eski fayl yoʻqoladi).
