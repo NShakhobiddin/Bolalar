@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { oyinPaketiniYukla, yoshPaketiniYukla } from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
 import { qadamRasmi } from '../rasmlar'
-import { bugungiTanlov, kunlikOyinlar } from '../tanlash'
+import { bugungiTanlovlar, kunlikOyinlar } from '../tanlash'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { MashgulotVaraqasi } from './Batafsil'
@@ -36,15 +36,15 @@ export function Oyin() {
   const yoshTayyor = yosh.qiymat !== null || yosh.xato
   const navbat = useMemo(() => {
     if (!oyinlar.qiymat || !yoshTayyor) return null
-    let chetla: string | undefined
+    let bugunda: string[] = []
     if (yosh.qiymat) {
       try {
-        chetla = bugungiTanlov(yosh.qiymat, kun).mashgulot
+        bugunda = bugungiTanlovlar(yosh.qiymat, kun).map((x) => x.mashgulot)
       } catch {
-        chetla = undefined
+        bugunda = []
       }
     }
-    return kunlikOyinlar(oyinlar.qiymat, tugilgan, kun, chetla)
+    return kunlikOyinlar(oyinlar.qiymat, tugilgan, kun, bugunda)
   }, [oyinlar.qiymat, yosh.qiymat, yoshTayyor, tugilgan, kun])
 
   const oyin = navbat && navbat.length > 0 ? navbat[tartib % navbat.length] : null

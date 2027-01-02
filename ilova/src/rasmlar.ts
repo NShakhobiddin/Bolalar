@@ -32,7 +32,6 @@ export const POLAPON_YURAK = boshFayli('polapon-quchoq')
 export const TUXUM = boshFayli('polapon-tuxum')
 export const BOLA = boshFayli('bola')
 export const QUCHOQ = 'bosh:quchoq'
-export const BAGRIDA = 'bosh:bagrida'
 
 export function narsaRasmi(kalit: string | undefined): string | undefined {
   return kalit ? (fayl(`narsa-${kalit}`) ?? fayl(kalit)) : undefined

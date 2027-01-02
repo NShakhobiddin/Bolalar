@@ -11,8 +11,8 @@ import {
   type YoshPaketi,
 } from '../kontent'
 import { useIlova, useYuklash } from '../kontekst'
-import { BAGRIDA, POLAPON, qadamKaliti, QUCHOQ } from '../rasmlar'
-import { bugungiOdat, bugungiTanlov, kunlikOyinlar } from '../tanlash'
+import { POLAPON, qadamKaliti } from '../rasmlar'
+import { bugungiOdat, bugungiTanlovlar, kunlikOyinlar, ortaQadam } from '../tanlash'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { kunQismi } from '../yosh'
@@ -70,13 +70,14 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
   const { nuqta, tugilgan, kun, marra, xabarBer, profilniOch } = useIlova()
   const { qiymat: paket, xato, qayta } = useYuklash(() => yoshPaketiniYukla(til, nuqta), `${til}/${nuqta}`)
   const oyinlar = useYuklash(() => oyinPaketiniYukla(til), `oyin/${til}`)
-  const tanlov = useMemo(() => (paket ? bugungiTanlov(paket, kun) : null), [paket, kun])
+  const tanlovlar = useMemo(() => (paket ? bugungiTanlovlar(paket, kun) : null), [paket, kun])
+  const tanlov = tanlovlar && tanlovlar[tanlovlar.length - 1]
   const [faol, setFaol] = useState(0)
   const [oyna, setOyna] = useState<Oyna | null>(null)
   const odat = useMemo(() => (paket && tanlov ? bugungiOdat(paket, kun, tanlov.mashgulot) : null), [paket, tanlov, kun])
   const oyin = useMemo(
-    () => (oyinlar.qiymat && tanlov ? kunlikOyinlar(oyinlar.qiymat, tugilgan, kun, tanlov.mashgulot)[0] : undefined),
-    [oyinlar.qiymat, tanlov, tugilgan, kun],
+    () => (oyinlar.qiymat && tanlovlar ? kunlikOyinlar(oyinlar.qiymat, tugilgan, kun, tanlovlar.map((x) => x.mashgulot))[0] : undefined),
+    [oyinlar.qiymat, tanlovlar, tugilgan, kun],
   )
   const lenta = useRef<HTMLDivElement>(null)
   const tugmalar = useRef<HTMLDivElement>(null)
@@ -98,15 +99,13 @@ export function Bugun({ oyingaOt }: { oyingaOt(): void }) {
         tur: 'sinab',
         nom: t('bugun.q_sinab'),
         matn: mashgulot.matn,
-        // Oʻyinda oʻrta qadam (eng koʻrinarli lahza), kundalik ishda kontent/bosh-rasmlar.json.
-        rasm: qadamKaliti(tanlov.mashgulot, Math.floor(mashgulot.qadamlar.length / 2)) ?? mashgulot.bosh,
+        rasm: qadamKaliti(tanlov.mashgulot, ortaQadam(mashgulot)) ?? mashgulot.bosh,
       },
       {
         tur: 'xavotir',
         nom: t('bugun.q_bilib'),
         matn: afsona.matn,
-        // Bir kunda ikki varaqda bitta quchoq rasmi turmasin.
-        rasm: afsona.bosh === QUCHOQ && k.bosh === QUCHOQ ? BAGRIDA : afsona.bosh,
+        rasm: afsona.bosh,
       },
     ]
   }, [paket, tanlov, t])

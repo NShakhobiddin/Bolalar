@@ -5,6 +5,7 @@
 import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'vite'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { oyinPaketi, yoshPaketi } from '../../skriptlar/yigish.mjs'
 
@@ -124,6 +125,48 @@ test('B1, B2: har yosh va kunda karta bor; uch varaq ham tez takrorlanmaydi', ()
   }
 })
 
+test('B1, B4: bir kunda uch varaqda uch xil rasm; hamma mashgʻulot va «Bilib qoʻying» navbatga tushadi', () => {
+  const qadamlar = JSON.parse(readFileSync(new URL('../../dizayn/oyinlar/royxat.json', import.meta.url)))
+  const N = kontent.YOSH_NUQTALARI.filter((n) => n <= 60)
+  N.forEach((oy, i) => {
+    const p = yoshPaketi('uz', oy)
+    const [dan, gacha] = [oy, N[i + 1] ?? 72].map((n) => Math.round(n * 30.4375))
+    const kunlar = tanlash.bugungiTanlovlar(p, gacha).slice(dan, gacha)
+    assert.equal(kunlar.length, gacha - dan)
+    assert.deepEqual(kunlar[20], tanlash.bugungiTanlov(p, dan + 20))
+    const rasmlar = kunlar.map((t) => {
+      const m = p.mashgulotlar[t.mashgulot]
+      const qadam = qadamlar[t.mashgulot]?.[tanlash.ortaQadam(m)]
+      return [p.sohalar[t.soha].konikmalar[t.konikma].bosh, qadam ?? m.bosh, p.afsonalar[t.afsona].bosh]
+    })
+    rasmlar.forEach((r, d) => {
+      assert.ok(r.every(Boolean) && new Set(r).size === 3, `${oy} oy, ${d}-kun: ${r}`)
+      if (d > 0) r.forEach((x, v) => assert.notEqual(x, rasmlar[d - 1][v], `${oy} oy, ${d}-kun, ${v + 1}-varaq: kechagi rasm`))
+    })
+    for (const s of new Set(kunlar.map((t) => t.soha))) {
+      for (const x of p.sohalar[s].mashgulotlar) assert.ok(kunlar.some((t) => t.mashgulot === x), `${oy} oy: ${x} chiqmadi`)
+      for (const x of p.sohalar[s].afsonalar) assert.ok(kunlar.some((t) => t.afsona === x), `${oy} oy: ${x} chiqmadi`)
+    }
+  })
+})
+
+test('Oʻyin: «Bugun»dagisi oʻrniga chiqqani ham ertasiga qaytmaydi', () => {
+  const p = oyinPaketi('uz')
+  const N = kontent.YOSH_NUQTALARI
+  const tarix = new Map(N.filter((n) => n <= 12).map((n) => [n, tanlash.bugungiTanlovlar(yoshPaketi('uz', n), 460).map((t) => t.mashgulot)]))
+  for (const t of ['2026-01-10', '2025-03-31', '2025-11-17', '2026-06-05', '2025-08-23', '2024-02-29']) {
+    const tugilgan = sana(t)
+    const birinchilar = []
+    for (let d = 0; d < yosh.oyBoshi(tugilgan, 15); d++) {
+      const bugunda = tarix.get(yosh.yoshNuqtasi(yosh.toliqOylar(tugilgan, kunQosh(tugilgan, d)), N))
+      const r = tanlash.kunlikOyinlar(p, tugilgan, d, bugunda)
+      assert.notEqual(r[0].id, bugunda[d], `${t}, ${d}-kun: «Bugun»da ham shu`)
+      birinchilar.push(r[0].id)
+    }
+    assert.ok(engQisqa(birinchilar) >= 4, `${t}: ${engQisqa(birinchilar)} kunda qaytdi`)
+  }
+})
+
 test('Oʻyin: yoshga mos, takrorsiz; «Bugun»da chiqqani oxirida; hammasi navbati bilan keladi', () => {
   const p = oyinPaketi('uz')
   for (const t of ['2020-06-15', '2024-02-29', '2025-01-31']) {
@@ -138,7 +181,9 @@ test('Oʻyin: yoshga mos, takrorsiz; «Bugun»da chiqqani oxirida; hammasi navba
       assert.ok(r.every((o) => o.yosh[0] <= oy && oy <= o.yosh[1]), `${t}, ${d}-kun`)
       assert.equal(r.length, p.oyinlar.filter((o) => o.yosh[0] <= oy && oy <= o.yosh[1]).length)
       assert.equal(new Set(r.map((o) => o.id)).size, r.length)
-      const boshqa = tanlash.kunlikOyinlar(p, tugilgan, d, r[0].id)
+      const bugunda = []
+      bugunda[d] = r[0].id
+      const boshqa = tanlash.kunlikOyinlar(p, tugilgan, d, bugunda)
       assert.equal(boshqa.at(-1).id, r[0].id)
       assert.notEqual(boshqa[0].id, tanlash.kunlikOyinlar(p, tugilgan, d + 1)[0].id, `${t}, ${d}-kun: ertaga ham shu oʻyin`)
       assert.equal(new Set(boshqa.map((o) => o.id)).size, r.length)
