@@ -279,6 +279,78 @@
   "f_suttishi": {
    "manba_maydon": "kutubxona/afsonalar.json: f_suttishi",
    "matn": "С первого зуба чистите дважды в день: хватит фтористой пасты с рисовое зёрнышко."
+  },
+  "f_xayoliy_dost": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_xayoliy_dost",
+   "matn": "Воображаемый друг — чаще всего обычное дело: с ним ребёнок упражняется в общении."
+  },
+  "f_qorongi": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_qorongi",
+   "matn": "Бояться темноты — обычное дело: не смейтесь, не заставляйте терпеть, скажите, что вы рядом."
+  },
+  "f_tashlab": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tashlab",
+   "matn": "Не пугайте словами «Я тебя оставлю»: ребёнок может поверить и долго бояться."
+  },
+  "f_vahima": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_vahima",
+   "matn": "Кричит во сне — не будите: следите, чтобы не ударился, и спокойно побудьте рядом."
+  },
+  "f_yigi_ogil": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_yigi_ogil",
+   "matn": "Мальчику тоже можно плакать: не запрещайте, назовите его чувство словами."
+  },
+  "f_kichrayish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kichrayish",
+   "matn": "После рождения малыша старший может «стать маленьким»: это обычно. Не ругайте, выделите ему время."
+  },
+  "f_kattasan": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kattasan",
+   "matn": "Не просите уступать всегда старшего: пусть будет очередь, выслушивайте обоих."
+  },
+  "f_quchoq": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_quchoq",
+   "matn": "Не заставляйте обниматься: хватит «здравствуйте». Пусть может сказать «нет» о своём теле."
+  },
+  "f_maktabga": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_maktabga",
+   "matn": "Готовность к школе — не только буквы: в игре учите слушать, ждать и договариваться."
+  },
+  "f_barmoq_sanash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_barmoq_sanash",
+   "matn": "В 5–6 лет не запрещайте считать на пальцах: это помогает научиться складывать."
+  },
+  "f_oyin": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_oyin",
+   "matn": "Игра — тоже учёба: в ней ребёнок учится планировать, договариваться и сдерживать себя."
+  },
+  "f_nega": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_nega",
+   "matn": "На «почему?» отвечайте коротко и честно. Не знаете — скажите: «Найдём ответ вместе»."
+  },
+  "f_antibiotik": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_antibiotik",
+   "matn": "Простуду вызывает вирус, антибиотик на него не действует: давайте, только если назначил врач."
+  },
+  "f_kreslo": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kreslo",
+   "matn": "Пока рост меньше примерно 145 см, одного ремня мало: нужно автокресло, потом бустер."
+  },
+  "f_chokish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_chokish",
+   "matn": "Тонут молча и быстро: у воды ребёнок должен быть на расстоянии вашей руки."
+  },
+  "f_shirin_mukofot": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_shirin_mukofot",
+   "matn": "Не делайте сладкое наградой: потом ребёнок будет ждать его за каждый хороший поступок."
+  },
+  "f_tish_ozi": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tish_ozi",
+   "matn": "До 7–8 лет помогайте чистить зубы: сначала вы, потом пусть закончит сам."
+  },
+  "f_uyqu_vaqti": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_uyqu_vaqti",
+   "matn": "Укладывайте каждый день в одно время: в 3–5 лет нужно 10–13 часов сна в сутки."
   }
  }
 }

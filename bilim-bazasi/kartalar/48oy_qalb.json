@@ -302,6 +302,38 @@
         "S58"
       ],
       "dalil": "B"
+    },
+    {
+      "id": "f_xayoliy_dost",
+      "afsona": "Ko'rinmas do'sti bilan gaplashsa, demak kasal",
+      "haqiqat": "Bu bolaning yolg'izligi yoki haqiqiy do'sti yo'qligini bildirmaydi. Kuzatuvda 7 yoshgacha bolalarning 65 foizida qachondir xayoliy do'st bo'lgan. Ustidan kulmang. O'yinga chaqirsa, qo'shiling, lekin o'yinni o'zi boshqarsin. Odatda vaqt o'tib, o'zi yo'qoladi. Shifokor bilan gaplashing: xayoliy do'sti hech «ketmasa», qo'rqitsa yoki zo'ravonlikka undasa; bolaning muloqoti, gapi, diqqati yoki ozodaligi birdan o'zgarsa",
+      "manba": [
+        "S265",
+        "S284",
+        "S266"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_qorongi",
+      "afsona": "Qorong'idan qo'rqsa, qo'rqoq bo'lib o'sadi",
+      "haqiqat": "Qorong'ida yolg'iz qolishdan qo'rqish bolalarda ko'p uchraydi. Ko'p qo'rquv yengil bo'ladi, qo'llab-quvvatlansa, o'zi o'tib ketadi. Ayniqsa tengdoshlari oldida kulmang yoki kamsitmang. «Botir bo'l» deb majburlamang: qo'rquvni yengishga vaqt kerak. Yomon tush ko'rsa, xohlasa chiroqni yoqib qo'ying, soyadan qo'rqsa, uni yo'qoting. Qo'rqinchli film va videolardan saqlang. Qo'rquv uzoq davom etib, kundalik hayotiga xalaqit bersa, bolalar psixologiga boring",
+      "manba": [
+        "S202",
+        "S55"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_yigi_ogil",
+      "afsona": "O'g'il bola yig'lamaydi",
+      "haqiqat": "YUNISEF «o'g'il bola yig'lamaydi» demaslikni, yig'lash mumkinligini aytishni maslahat beradi. 166 tadqiqot tahlilida o'g'il va qiz bolalarning hissiyot bildirishidagi farq juda kichik chiqqan. Hissini tushunganingizni ayting: «Xafa bo'lding, o'yinchog'ing sindi». Hissi mumkin, urishi mumkin emas: buni ham ochiq ayting",
+      "manba": [
+        "S283",
+        "S285",
+        "S267"
+      ],
+      "dalil": "B"
     }
   ],
   "metodlar": [
@@ -458,6 +490,41 @@
       "id": "S202",
       "nomi": "AAP HealthyChildren: bolalar qo'rquvi va xavotiri",
       "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Understanding-Childhood-Fears-and-Anxieties.aspx"
+    },
+    {
+      "id": "S55",
+      "nomi": "AAP HealthyChildren: Nightmares, Night Terrors & Sleepwalking; Petit va hamk., JAMA Pediatr 2015",
+      "url": "https://doi.org/10.1001/jamapediatrics.2015.127"
+    },
+    {
+      "id": "S265",
+      "nomi": "AAP HealthyChildren: bolaning xayoliy do'sti bor, xavotirlanaymi? (2021)",
+      "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/invisible-friend-should-i-be-concerned.aspx"
+    },
+    {
+      "id": "S266",
+      "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning his-tuyg'usi",
+      "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Emotional-Development-in-Preschoolers.aspx"
+    },
+    {
+      "id": "S267",
+      "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning muloqoti",
+      "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Social-Development-in-Preschoolers.aspx"
+    },
+    {
+      "id": "S283",
+      "nomi": "UNICEF Tailand: ijobiy va qattiqqo'l tarbiya",
+      "url": "https://www.unicef.org/thailand/stories/positive-parenting-vs-strict-parenting"
+    },
+    {
+      "id": "S284",
+      "nomi": "Taylor va hamk., Dev Psychol 2004: xayoliy do'stlar",
+      "url": "https://doi.org/10.1037/0012-1649.40.6.1173"
+    },
+    {
+      "id": "S285",
+      "nomi": "Chaplin va Aldao, Psychol Bull 2013: o'g'il va qiz bolalarda hissiyot (meta-tahlil)",
+      "url": "https://doi.org/10.1037/a0030737"
     }
   ],
   "meta": {

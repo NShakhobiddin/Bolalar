@@ -331,6 +331,50 @@
         "S256"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_vahima",
+      "afsona": "Uyqusida chinqirsa, silkitib uyg'otish kerak",
+      "haqiqat": "Bu tungi vahima bo'lishi mumkin: kichik va maktabgacha yoshda, ko'pincha tunning boshida uchraydi. Bola aslida uxlab yotadi: sizni tanimasligi, itarishi, terlashi, tez nafas olishi mumkin. Ertalab eslamaydi. O'rnidan turib ketsa, ohista ushlab qoling. Ko'pi qisqa bo'ladi, keyin o'zi tinch uxlaydi. Yomon tush boshqa: ko'pincha tunning ikkinchi yarmida bo'ladi, bola uyg'onib yig'laydi. Uni quchoqlab yupating. Shifokorga: tez-tez takrorlansa, 30 daqiqadan uzoq davom etsa, tanasi tortishsa, qotib qolsa yoki so'lagi oqsa",
+      "manba": [
+        "S55"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_antibiotik",
+      "afsona": "Shamollasa, antibiotik bersa, tez tuzaladi",
+      "haqiqat": "Burnidan sariq yoki yashil suyuqlik kelishi ham har doim bakteriya degani emas. Keraksiz antibiotikning nojo'ya ta'siri bor, mikrobni ham ko'niktiradi: keyin kerak bo'lganda dori yaxshi ishlamaydi. Shamollash odatda 7–10 kunda sekin o'tadi. Ko'proq dam olsin va suyuqlik ichsin. Shifokorga: qulog'i og'risa, juda uyquchan bo'lsa, burun oqishi 10–14 kundan yoki kunduzgi yo'tal 10 kundan oshsa. Nafas olishi qiynalsa yoki labi ko'karsa, kutmang: tez yordam, 103 yoki 112",
+      "manba": [
+        "S274",
+        "S282",
+        "S226",
+        "S225"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_tish_ozi",
+      "afsona": "Katta bo'ldi, tishini o'zi yuvsin",
+      "haqiqat": "3–6 yoshda no'xatdek ftorli pasta yetadi. Taxminan 6 yoshgacha pastani o'zingiz surting, 7–8 yoshgacha yuvishiga yordam bering. Kuniga kamida ikki marta: nonushtadan keyin va uyqudan oldin. Pastani tupursin, lekin og'zini chaymasin. O'zi yuvadigan bo'lgach ham, 10 yoshgacha qarab turing. AQShda 2–5 yoshli deyarli har to'rtinchi bolaning sut tishida kariyes bor",
+      "manba": [
+        "S277",
+        "S278",
+        "S203"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_uyqu_vaqti",
+      "afsona": "Charchasa, o'zi uxlaydi, vaqti muhim emas",
+      "haqiqat": "3–5 yoshda sutkada 10–13 soat: bunga kunduzgi uyqu ham kiradi. Uyqudan kamida 1 soat oldin ekranlarni o'chiring. Tartib bir xil bo'lsin: tish yuvish, kitob, uyqu. Uyg'onish vaqti ham dam olish kuni o'zgarmasin. Uyqu yetmasa, bola jizzaki bo'lishi, diqqati tarqashi mumkin. Britaniyadagi 10 mingdan ortiq bola kuzatuvida uxlash vaqti tartibsiz bolalarda xulq qiyinchiligi ko'proq bo'lgan, tartibga tushgach, kamaygan. Bu bog'liqlik, sababi isbotlanmagan",
+      "manba": [
+        "S04",
+        "S05",
+        "S279",
+        "S290"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -411,6 +455,11 @@
       "url": "https://www.who.int/publications/i/item/9789241550536"
     },
     {
+      "id": "S05",
+      "nomi": "AASM: bolalar uyqu davomiyligi konsensusi (2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308"
+    },
+    {
       "id": "S14",
       "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
       "url": "https://www.healthychildren.org"
@@ -454,6 +503,11 @@
       "id": "S48",
       "nomi": "Bright Futures/AAP: profilaktik ko'riklar jadvali (Periodicity Schedule, 2025)",
       "url": "https://downloads.aap.org/AAP/PDF/periodicity_schedule.pdf"
+    },
+    {
+      "id": "S55",
+      "nomi": "AAP HealthyChildren: Nightmares, Night Terrors & Sleepwalking; Petit va hamk., JAMA Pediatr 2015",
+      "url": "https://doi.org/10.1001/jamapediatrics.2015.127"
     },
     {
       "id": "S57",
@@ -526,6 +580,21 @@
       "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Swim-Lessons.aspx"
     },
     {
+      "id": "S203",
+      "nomi": "AAP HealthyChildren: tish parvarishi",
+      "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Brushing-Up-on-Oral-Health-Never-Too-Early-to-Start.aspx"
+    },
+    {
+      "id": "S225",
+      "nomi": "AAP HealthyChildren: yo'tal belgilari",
+      "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Cough"
+    },
+    {
+      "id": "S226",
+      "nomi": "AAP HealthyChildren: bolalarda shamollash",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Children-and-Colds.aspx"
+    },
+    {
       "id": "S256",
       "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
       "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
@@ -534,6 +603,36 @@
       "id": "S257",
       "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
       "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+    },
+    {
+      "id": "S274",
+      "nomi": "AAP HealthyChildren: antibiotik qachon kerak, qachon kerak emas (2022)",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Antibiotics-for-a-Sore-Throat-Cough-or-Runny-Nose.aspx"
+    },
+    {
+      "id": "S277",
+      "nomi": "AAP HealthyChildren: tish yuvishni osonlashtirish",
+      "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/How-do-I-get-my-preschooler-to-let-me-brush-her-teeth.aspx"
+    },
+    {
+      "id": "S278",
+      "nomi": "AAP HealthyChildren: bolada kariyesning oldini olish (2025)",
+      "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Teething-and-Dental-Hygiene.aspx"
+    },
+    {
+      "id": "S279",
+      "nomi": "AAP HealthyChildren: bolaga necha soat uyqu kerak (2026)",
+      "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/healthy-sleep-habits-how-many-hours-does-your-child-need.aspx"
+    },
+    {
+      "id": "S282",
+      "nomi": "WHO: antibiotikka chidamli mikroblar (faktlar varaqasi)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
+    },
+    {
+      "id": "S290",
+      "nomi": "Kelly va hamk., Pediatrics 2013: uxlash vaqti va xulq",
+      "url": "https://doi.org/10.1542/peds.2013-1906"
     }
   ],
   "meta": {

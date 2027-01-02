@@ -314,6 +314,18 @@
         "S260"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_antibiotik",
+      "afsona": "Shamollasa, antibiotik bersa, tez tuzaladi",
+      "haqiqat": "Burnidan sariq yoki yashil suyuqlik kelishi ham har doim bakteriya degani emas. Keraksiz antibiotikning nojo'ya ta'siri bor, mikrobni ham ko'niktiradi: keyin kerak bo'lganda dori yaxshi ishlamaydi. Shamollash odatda 7–10 kunda sekin o'tadi. Ko'proq dam olsin va suyuqlik ichsin. Shifokorga: qulog'i og'risa, juda uyquchan bo'lsa, burun oqishi 10–14 kundan yoki kunduzgi yo'tal 10 kundan oshsa. Nafas olishi qiynalsa yoki labi ko'karsa, kutmang: tez yordam, 103 yoki 112",
+      "manba": [
+        "S274",
+        "S282",
+        "S226",
+        "S225"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -476,6 +488,26 @@
       "id": "S260",
       "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
       "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
+    },
+    {
+      "id": "S225",
+      "nomi": "AAP HealthyChildren: yo'tal belgilari",
+      "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Cough"
+    },
+    {
+      "id": "S226",
+      "nomi": "AAP HealthyChildren: bolalarda shamollash",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Children-and-Colds.aspx"
+    },
+    {
+      "id": "S274",
+      "nomi": "AAP HealthyChildren: antibiotik qachon kerak, qachon kerak emas (2022)",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Antibiotics-for-a-Sore-Throat-Cough-or-Runny-Nose.aspx"
+    },
+    {
+      "id": "S282",
+      "nomi": "WHO: antibiotikka chidamli mikroblar (faktlar varaqasi)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
     }
   ],
   "meta": {

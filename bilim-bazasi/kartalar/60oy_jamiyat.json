@@ -311,6 +311,26 @@
         "S68"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_kattasan",
+      "afsona": "Sen kattasan, yon ber",
+      "haqiqat": "Kattasi «tushunadi» deb doim kichigiga moslashish unda xafalik tug'dirishi mumkin. Mashg'ulotni navbat bilan tanlashsin: bugun biri, ertaga ikkinchisi. Oddiy tortishuvni avval o'zlari hal qilib ko'rsin. Hal qilolmasa, xotirjam va betaraf aralashing, qaror qilishdan oldin ikkalasini tinglang. Uyda hammaga aniq qoida bo'lsin: urish yo'q, yaxshi gapiramiz",
+      "manba": [
+        "S269"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_quchoq",
+      "afsona": "Xohlamasa ham, mehmonni quchoqlab ko'rishsin",
+      "haqiqat": "Buvisi yoki bobosiga ham «hozir quchoqlagim yo'q» desa bo'ladi. Hurmatni boshqa yo'l bilan ko'rsatishni o'rgating. Cho'milish kiyimi yopadigan joylar shaxsiy: ruxsatsiz hech kim qaramaydi va tegmaydi. Yuvintirish va shifokor ko'rigi boshqa. Tana a'zolarini o'z nomi bilan ayting. Kimdir tegsa yoki «hech kimga aytma» desa, sizga aytsin. Ishonishingizni va urishmasligingizni ayting. 24 sinovda bunday saboqlar maktab bolalarining bilimini oshirgan, xavotirini ko'paytirmagan",
+      "manba": [
+        "S204",
+        "S270",
+        "S286"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -475,6 +495,26 @@
       "id": "S197",
       "nomi": "AAP HealthyChildren: chaqaloq uchun suv xavfsizligi va kuyishning oldini olish",
       "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"
+    },
+    {
+      "id": "S204",
+      "nomi": "AAP HealthyChildren: yosh bolaning tanasi va shaxsiy chegaralar haqida",
+      "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Sexual-Behaviors-Young-Children.aspx"
+    },
+    {
+      "id": "S269",
+      "nomi": "AAP HealthyChildren: aka-uka va opa-singil munosabati (2021)",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/sibling-synergy.aspx"
+    },
+    {
+      "id": "S270",
+      "nomi": "AAP HealthyChildren: bolani jinsiy zo'ravonlikdan asrash (2023)",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Sexual-Abuse.aspx"
+    },
+    {
+      "id": "S286",
+      "nomi": "Walsh va hamk., Cochrane 2015: maktabda tana xavfsizligi saboqlari",
+      "url": "https://doi.org/10.1002/14651858.CD004380.pub3"
     }
   ],
   "meta": {

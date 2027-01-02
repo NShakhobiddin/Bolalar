@@ -72,14 +72,14 @@ Jumla uzun yoki ekran past boʻlsa, jumla kichrayadi va rasm qisqaradi; matn kes
 
 | Tur | Joyi | Nima |
 |---|---|---|
-| Bosh rasmlar | `dizayn/rasmlar/` (26 ta) | Quchoq (ona va bola), bagʻrida, bola yuzi, uxlayotgan chaqaloq, polaponning besh holati, «Bilib qoʻying» uchun 17 rasm (`bilib-*`) |
+| Bosh rasmlar | `dizayn/rasmlar/` (40 ta) | Quchoq (ona va bola), bagʻrida, bola yuzi, uxlayotgan chaqaloq, polaponning besh holati, «Bilib qoʻying» uchun 31 rasm (`bilib-*`) |
 | «Savol» yuzlari | `dizayn/yuzlar/` (55 ta) | Bitta ifoda va bitta belgi, 220x214, javob matniga zid kelmaydi (1 yoshgacha koʻrpasiz); `skriptlar/bosh_rasm/savol_yuz.py` |
 | Oʻyin qadamlari | `dizayn/oyinlar/` | Harakatli, 330x290 (pastda) |
 | Narsa | `dizayn/belgilar/narsa-<kalit>.svg` | 100x100, tekis rang, kontursiz |
 
 - Bosh rasmlar generatordan: `python3 -m skriptlar.bosh_rasm`. Qoʻlda tahrirlanmaydi.
 - Odamli bosh rasmlar (`quchoq`, `bagrida`, `bola`, `uyqu`, `bilib-*`) ham profilda tanlangan koʻrinishda chiqadi (egasi, 2026-12-28), sarlavhadagi bola yuzi ham. Polapon rasmlari oʻzgarmaydi.
-- `bilib-*`: oʻyin qadamlarida mosi boʻlmagan «Bilib qoʻying» jumlalariga (`skriptlar/bosh_rasm/bilib.py`), harakatli, koʻrinishga moslashadi. Narsa taqiqlansa, bola yonida oq doirada shu narsa, ustida qizil halqa va qiya chiziq: faqat rang emas, shakl ham. Narsa kerak boʻlsa (ovqat, tish choʻtkasi), yashil halqa va «ptichka».
+- `bilib-*`: oʻyin qadamlarida mosi boʻlmagan «Bilib qoʻying» jumlalariga (`skriptlar/bosh_rasm/bilib.py`, 2–6 yosh: `bilib_katta.py`), harakatli, koʻrinishga moslashadi. Narsa taqiqlansa, bola yonida oq doirada shu narsa, ustida qizil halqa va qiya chiziq: faqat rang emas, shakl ham. Narsa kerak boʻlsa (ovqat, tish choʻtkasi, uyqu soati), yashil halqa va «ptichka». Xavfli holat koʻrsatilmaydi: choʻkish jumlasida ona bolaning qoʻlidan ushlab turibdi.
 - `uyqu`: chaqaloq chalqancha, tekis joyda yotadi. Yostiq, oʻyinchoq va soch banti chizilmaydi.
 - «Bugun»ning qaysi jumlasida qaysi rasm chiqishi: `kontent/bosh-rasmlar.json`. Rasm jumlaga zid boʻlmasin.
 - Ortida ikki och doira (`--halqa`); oʻyin qadami rasmida doira yoʻq, uning oʻz foni bor. Yuzlar varaq ostiga kirmasin: past ekranda ham tekshiriladi.

@@ -50,6 +50,10 @@ Tekshiruv skripti oʻtgan: soʻz chegaralari, raqamlar (bazadagidek), « » qoʻ
 | begonadan yotsirash | «бояться чужих» | |
 | guruch donasidek pasta | «паста с рисовое зёрнышко» | |
 | koʻrsatib soʻrash | «просит, показывая пальцем» | |
+| «kichkina boʻlib olish» | «стать маленьким» | «вести себя как маленький» tabiiyroqmi |
+| buster | «бустер» | |
+| tungi vahima | «ночной страх», jumlada «кричит во сне» | bazadagi atama bilan bir xil |
+| «Kattasan, yon ber» | «Ты старший, уступи» | |
 | ichki kiyimga najas | «кал на белье» (энкопрез) | |
 
 ## Moslashtirilgan misollar (tarjima emas)

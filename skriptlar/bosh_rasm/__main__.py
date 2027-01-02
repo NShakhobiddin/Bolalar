@@ -11,6 +11,7 @@ from pathlib import Path
 from ..oyin_rasm.korinish import uslub
 from .bagrida import bagrida
 from .bilib import RASMLAR as BILIB, bilib_svg
+from .bilib_katta import RASMLAR as BILIB_KATTA
 from .polapon import polapon, tik, tuxumda
 from .quchoq import portret, quchoq
 from .savol_yuz import RASM as YUZLAR, yuz_svg
@@ -39,6 +40,7 @@ yoz('polapon-tuxum', 220, 214, tuxumda('u'))
 for holat in ('quchoq', 'burun', 'yurish'):
     yoz(f'polapon-{holat}', 220, 214, polapon(holat[0], holat))
 (PAPKA / 'uyqu.svg').write_text(chalqancha(), encoding='utf-8')
+BILIB.update(BILIB_KATTA)
 for nom in BILIB:
     (PAPKA / f'bilib-{nom}.svg').write_text(bilib_svg(nom), encoding='utf-8')
 for eski in YUZ_PAPKA.glob('*.svg'):

@@ -369,6 +369,26 @@
         "S258"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_chokish",
+      "afsona": "Cho'ksa, baqiradi, eshitaman",
+      "haqiqat": "Kichik bola 2–5 sm suvda ham cho'kishi mumkin. AQShda 4 yoshgacha cho'kishlarning 69 foizi bola suvda bo'lishi kutilmagan paytda yuz bergan. Hovuz, quduq va ariqqa yo'lni yoping. Chelak va tog'orani ishlatib bo'lgach, darrov bo'shating. 6 yoshgacha vannada yolg'iz qoldirmang. Yosh aka-opasiga ham topshirmang. Shishiriladigan yengcha va doira cho'kishdan saqlamaydi. Suv yonida telefonga qaramang. JSST: cho'kish 1–4 yoshda o'limning to'rtinchi sababi",
+      "manba": [
+        "S196",
+        "S280"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_shirin_mukofot",
+      "afsona": "Ovqatini tugatsa, konfet beraman",
+      "haqiqat": "Ovqat mukofot ham, jazo ham emas: bunday «pora» keyinchalik muammoni ko'paytiradi. Qisqa muddatga ish beradi, lekin bola shirinlik kutishga o'rganib qoladi. Butunlay taqiqlash ham shart emas: taqiq ishtahasini oshirishi mumkin. Ahyon-ahyonda bo'laveradi. Nima va qachon yeyishni siz tanlaysiz, qancha yeyishni bola",
+      "manba": [
+        "S258",
+        "S276"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -582,6 +602,16 @@
       "id": "S258",
       "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
       "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
+    },
+    {
+      "id": "S276",
+      "nomi": "AAP HealthyChildren: shakarni kamaytirish yo'llari (2022)",
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/How-to-Tame-Your-Childs-Sweet-Tooth.aspx"
+    },
+    {
+      "id": "S280",
+      "nomi": "WHO: cho'kish (faktlar varaqasi)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/drowning"
     }
   ],
   "meta": {

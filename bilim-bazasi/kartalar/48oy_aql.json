@@ -366,6 +366,35 @@
         "S01"
       ],
       "dalil": "B"
+    },
+    {
+      "id": "f_maktabga",
+      "afsona": "Harf va sonni bilsa, maktabga tayyor",
+      "haqiqat": "AAP: muloqot, hissiyot va xulq ko'nikmalari ham maktabda shuncha muhim. Muhim ko'nikmalar: o'zini tiyish, ko'rsatmaga amal qilish, hissini aytish, gapirish va tinglash. Harf tovushi, son va shakllar ham shu ro'yxatda bor. Harf va sonni shoshirib o'rgatishning ustunligi yo'q. Bosim bo'lsa, keyin o'qishga qarshilik qilishi mumkin",
+      "manba": [
+        "S271",
+        "S272"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_oyin",
+      "afsona": "O'ynaganicha dars qilsin",
+      "haqiqat": "Tadqiqotlarda o'yin rejalash, boshqalar bilan chiqishish va hissini boshqarishga yordam bergan. Til va hisobga ham foydasi bor. Bog'cha oldidan xavotirlangan 3–4 yoshli bolalar 15 daqiqa o'ynagach, ertak tinglaganlarga qaraganda ko'proq yengil tortgan. Xayoliy o'yinga vaqt va joy bering, qoidasini o'zi tuzsin. Ozgina zerikish ham foydali: ijodga yo'l ochadi",
+      "manba": [
+        "S273"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_nega",
+      "afsona": "Nega-nega deyavermasin, javob bermasam, o'zi to'xtaydi",
+      "haqiqat": "Oddiy va qisqa javobni bola diqqat bilan tinglaydi, uzun tushuntirishdan chalg'iydi. «Bilmayman» desa bo'ladi: birga kitobdan qarang. Javobni o'ylab topmang. Savolni jiddiy qabul qilish qiziqishini oziqlantiradi va aniq fikrlashga o'rgatadi. 3–5 yoshli 42 bola qatnashgan tajribada sababi aytilsa, bola davomini so'ragan, aytilmasa, o'sha savolni takrorlagan",
+      "manba": [
+        "S272",
+        "S288"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -534,6 +563,26 @@
       "id": "S169",
       "nomi": "Harvard Center on the Developing Child: Brain Architecture",
       "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
+    },
+    {
+      "id": "S271",
+      "nomi": "AAP HealthyChildren: bolangiz maktabga tayyormi? (2019)",
+      "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Is-Your-Child-Ready-for-School.aspx"
+    },
+    {
+      "id": "S272",
+      "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning fikrlashi",
+      "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Cognitive-Development-In-Preschool-Children.aspx"
+    },
+    {
+      "id": "S273",
+      "nomi": "AAP HealthyChildren: o'yinning kuchi (2023)",
+      "url": "https://www.healthychildren.org/English/family-life/power-of-play/Pages/the-power-of-play-how-fun-and-games-help-children-thrive.aspx"
+    },
+    {
+      "id": "S288",
+      "nomi": "Frazier va hamk., Child Dev 2009: bolalarning «nega» savollari",
+      "url": "https://doi.org/10.1111/j.1467-8624.2009.01356.x"
     }
   ],
   "meta": {

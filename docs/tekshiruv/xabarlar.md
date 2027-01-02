@@ -12,7 +12,7 @@ Telegramda yuborishga tayyor. `[…]` oʻrniga ismlarni yozing va har xabarga ko
 
 - 2027-01-02 da uchala jadval qayta yasalib solishtirildi: ilovadagi matn bilan farq yoʻq.
 - Javob kelguncha «Savol» javoblari va «Oʻsish» savollari matni oʻzgartirilmaydi. Shoshilinch tuzatish kerak boʻlsa, oʻzgargan qator shu yerga yoziladi va mutaxassisga aytiladi.
-- 2027-01-02 da yuborilgan jadvalda 0–6 oylik 12 ta yangi «Bilib qoʻying» jumlasi yoʻq. Ular boʻyicha xabar 5-boʻlimda, birinchi javob kelgach yuborilsa, yuk boʻlmaydi. 6 oy – 2 yosh uchun 15 ta yangi jumla ham jadvalda yoʻq: xabari 6-boʻlimda, 5-boʻlimga javob kelgach yuboriladi.
+- 2027-01-02 da yuborilgan jadvalda 0–6 oylik 12 ta yangi «Bilib qoʻying» jumlasi yoʻq. Ular boʻyicha xabar 5-boʻlimda, birinchi javob kelgach yuborilsa, yuk boʻlmaydi. 6 oy – 2 yosh uchun 15 ta yangi jumla ham jadvalda yoʻq: xabari 6-boʻlimda, 5-boʻlimga javob kelgach yuboriladi. 3–6 yosh uchun 18 ta jumla xabari 7-boʻlimda, u 6-boʻlimdan keyin.
 - Toʻldirilgan fayl repozitoriyga qoʻyilmaydi: unda mutaxassisning ismi yoki izohi boʻlishi mumkin, repozitoriy esa ochiq. Tuzatishlar roʻyxati egasiga koʻrsatiladi, tasdiqlangach baza, oʻzbekcha va ruscha matn birga oʻzgaradi.
 
 ## 1. Pediatr
@@ -128,3 +128,28 @@ Logopedga (3-boʻlimdagi xabarga qoʻshsa boʻladi):
 >
 > 1. «Koʻrsatib soʻrasa, kuttirmang: «Toʻp kerakmi? Mana, toʻp» deb nomini aytib bering.» Nutqi kechikayotgan bolaga ham toʻgʻri keladimi?
 > 2. «Kitobga erta emas: tizzangizga olib, rasmini koʻrsating va nomini ayting.» Ilovada «kartochka bilan oʻqishga oʻrgatmang» degan jumla ham bor. Ikkalasi bir-biriga zid tuyulmaydimi?
+
+## 7. Yangi jumlalar boʻyicha (3–6 yosh)
+
+Fayl shart emas, javobni shu chatga yozsa boʻladi. Jumlalar va manbalari: `bilib-qoying-3-6-yosh.md`.
+
+Pediatrga:
+
+> Assalomu alaykum, [ism]! 3–6 yoshli bolalar uchun ham qisqa maslahatlar qoʻshdik, asosiy manbalari AAP va JSST. Toʻrtta savolimiz bor, bir soʻz bilan javob bersangiz ham yetadi:
+>
+> 1. «Uyqusida chinqirsa, uygʻotmang: urilib olmasin, xotirjam yonida turing.» AAP ning hozirgi sahifasi «uygʻotmang»ni faqat uyquda yurish haqida aytadi. Tungi vahimada ham shunday qolsinmi?
+> 2. «Shamollashni virus chaqiradi, antibiotik unga kor qilmaydi: faqat shifokor yozsa bering.» Batafsilda shifokorga borish chegaralari bor: qulogʻi ogʻrisa, juda uyquchan boʻlsa, burun oqishi 10–14 kundan yoki kunduzgi yoʻtal 10 kundan oshsa. Toʻgʻrimi?
+> 3. «Boʻyi taxminan 145 sm boʻlguncha kamarning oʻzi yetmaydi: avtokreslo, keyin buster kerak.» Avtokreslo olish imkoni yoʻq oilaga nima deylik?
+> 4. «7–8 yoshgacha yordam kerak: tishini avval siz yuving, keyin oʻzi tugatsin.» Oʻzbekistonda bolalar pastasidagi ftor miqdori boʻyicha alohida tavsiya bormi?
+>
+> Oldindan rahmat!
+
+Bolalar psixologiga (2-boʻlimdagi xabarga qoʻshsa boʻladi):
+
+> Yana beshta savol:
+>
+> 1. ««Tashlab ketaman» deb qoʻrqitmang: bola bunga ishonib, uzoq qoʻrqib yurishi mumkin.» Maslahat AAP dan, lekin zararini oʻlchagan tadqiqot topmadik. Onani aybdor qilib qoʻymaydimi?
+> 2. «Oʻgʻil bola ham yigʻlasa boʻladi: taqiqlamang, hissini soʻz bilan ayting.» Yigʻini taqiqlashning uzoq muddatli zararini isbotlagan tadqiqot topmadik, Batafsilda buni aytmaymiz. Shu yetarlimi?
+> 3. «Quchoqlashga majburlamang: salom bersa yetadi. Tanasi haqida «yoʻq» deya olsin.» Ohangi toʻgʻrimi? Xavfli holatda ona murojaat qiladigan ishonch telefoni shu yerda kerakmi?
+> 4. «Maktabga tayyorlik faqat harf emas: tinglashni, kutishni, kelishishni ham oʻynab oʻrgating.» Qaysi koʻnikmani birinchi aytish toʻgʻri?
+> 5. «5–6 yoshda barmoq bilan sanashni taqiqlamang: bu qoʻshishni oʻrganishga yordam beradi.» Bu bitta guruh tadqiqoti. 5 yoshga berish toʻgʻrimi yoki 6 yoshdan boshlaylikmi?

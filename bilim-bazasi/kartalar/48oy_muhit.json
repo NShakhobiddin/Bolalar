@@ -419,6 +419,37 @@
         "S103"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_kreslo",
+      "afsona": "Katta bo'ldi, kamarning o'zi yetadi",
+      "haqiqat": "Oddiy kamar odatda bo'yi 145 sm ga yetganda, 8–12 yoshda to'g'ri tushadi. Avval o'z kamari bor kreslo. Uning vazn yoki bo'y chegarasi tugagach, buster. Kamar to'g'ri tushsin: pasti son ustidan, tepasi ko'krak va yelka o'rtasidan, bo'yinga tegmasin. 13 yoshgacha orqa o'rindiqda o'tirsin. AQShdagi 3616 avariya tahlilida busterdagi 4–7 yoshli bolalarda jarohat ehtimoli faqat kamar taqqanlarga qaraganda 59 foiz past chiqqan. Yo'l jarohati 5–29 yoshda o'limning birinchi sababi",
+      "manba": [
+        "S275",
+        "S289",
+        "S281"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_chokish",
+      "afsona": "Cho'ksa, baqiradi, eshitaman",
+      "haqiqat": "Kichik bola 2–5 sm suvda ham cho'kishi mumkin. AQShda 4 yoshgacha cho'kishlarning 69 foizi bola suvda bo'lishi kutilmagan paytda yuz bergan. Hovuz, quduq va ariqqa yo'lni yoping. Chelak va tog'orani ishlatib bo'lgach, darrov bo'shating. 6 yoshgacha vannada yolg'iz qoldirmang. Yosh aka-opasiga ham topshirmang. Shishiriladigan yengcha va doira cho'kishdan saqlamaydi. Suv yonida telefonga qaramang. JSST: cho'kish 1–4 yoshda o'limning to'rtinchi sababi",
+      "manba": [
+        "S196",
+        "S280"
+      ],
+      "dalil": "A"
+    },
+    {
+      "id": "f_shirin_mukofot",
+      "afsona": "Ovqatini tugatsa, konfet beraman",
+      "haqiqat": "Ovqat mukofot ham, jazo ham emas: bunday «pora» keyinchalik muammoni ko'paytiradi. Qisqa muddatga ish beradi, lekin bola shirinlik kutishga o'rganib qoladi. Butunlay taqiqlash ham shart emas: taqiq ishtahasini oshirishi mumkin. Ahyon-ahyonda bo'laveradi. Nima va qachon yeyishni siz tanlaysiz, qancha yeyishni bola",
+      "manba": [
+        "S258",
+        "S276"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -617,6 +648,36 @@
       "id": "S196",
       "nomi": "AAP HealthyChildren: suv xavfsizligi va kichik bolalar",
       "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Water-Safety-And-Young-Children.aspx"
+    },
+    {
+      "id": "S258",
+      "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
+    },
+    {
+      "id": "S275",
+      "nomi": "AAP HealthyChildren: katta bolalar uchun buster",
+      "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Booster-Seats-for-School-Aged-Children.aspx"
+    },
+    {
+      "id": "S276",
+      "nomi": "AAP HealthyChildren: shakarni kamaytirish yo'llari (2022)",
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/How-to-Tame-Your-Childs-Sweet-Tooth.aspx"
+    },
+    {
+      "id": "S280",
+      "nomi": "WHO: cho'kish (faktlar varaqasi)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/drowning"
+    },
+    {
+      "id": "S281",
+      "nomi": "WHO: yo'l-transport jarohatlari (faktlar varaqasi)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries"
+    },
+    {
+      "id": "S289",
+      "nomi": "Durbin va hamk., JAMA 2003: buster va jarohat xavfi",
+      "url": "https://doi.org/10.1001/jama.289.21.2835"
     }
   ],
   "meta": {

@@ -121,11 +121,21 @@ function manbaNomi(til, id, mb) {
 
 /**
  * Raqamlar oraligʻi («1–2», «8,2–17,6») satr oxirida tire bilan boʻlinmasin: tiredan keyin
- * koʻrinmas «soʻz bogʻlovchi» (U+2060) qoʻyiladi. Manba matnlarga tegilmaydi, faqat paketga.
+ * koʻrinmas «soʻz bogʻlovchi» (U+2060) qoʻyiladi. Uzun tire satr boshida, oʻlchov birligi esa sonidan
+ * ajralib qolmasin: oraga uzilmas boʻshliq. Kichik kartaga sigʻmaydigan yagona soʻzga yumshoq defis.
+ * Manba matnlarga tegilmaydi, faqat paketga.
  */
 const BOGLOVCHI = '\u2060'
+const UZILMAS = '\u00a0'
 function bolinmas(qiymat, kalit) {
-  if (typeof qiymat === 'string') return kalit === 'url' ? qiymat : qiymat.replace(/(\d)–(?=\d)/g, `$1–${BOGLOVCHI}`)
+  if (typeof qiymat === 'string') {
+    if (kalit === 'url') return qiymat
+    return qiymat
+      .replace(/(\d)–(?=\d)/g, `$1–${BOGLOVCHI}`)
+      .replace(/ — /g, `${UZILMAS}— `)
+      .replace(/(\d) (?=(?:sm|kg|см|кг|мл|ml)(?![\p{L}]))/gu, `$1${UZILMAS}`)
+      .replace(/Противоположност/g, 'Противо\u00adположност')
+  }
   if (Array.isArray(qiymat)) return qiymat.map((q) => bolinmas(q))
   if (qiymat && typeof qiymat === 'object') return Object.fromEntries(Object.entries(qiymat).map(([k, q]) => [k, bolinmas(q, k)]))
   return qiymat

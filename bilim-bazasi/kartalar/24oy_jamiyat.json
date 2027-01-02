@@ -268,6 +268,15 @@
         "S251"
       ],
       "dalil": "A"
+    },
+    {
+      "id": "f_kichrayish",
+      "afsona": "Ukasi tug'ilgach, ataylab kichkina bo'lib olyapti",
+      "haqiqat": "Hojatni o'tkazib yuborishi yoki butilka so'rashi mumkin. U mehringiz hali o'zida ekanini bilmoqchi. «Katta bo'lding-ku» deyish o'rniga kerakli e'tiborni bering. Katta boladek ish tutsa, maqtang. Birga kitob o'qing, o'ynang. Chaqaloqni emizayotganda yoningizga o'tqazing. Kichik yordamga chaqiring: shunda o'zini chetda sezmaydi. Hojatga yoki katta karavotga o'rgatishni chaqaloqdan oldin tugating yoki keyinroqqa qoldiring",
+      "manba": [
+        "S268"
+      ],
+      "dalil": "A"
     }
   ],
   "metodlar": [
@@ -409,6 +418,11 @@
       "id": "S251",
       "nomi": "AAP HealthyChildren: bolani tarbiyalashning eng yaxshi yo'li",
       "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx"
+    },
+    {
+      "id": "S268",
+      "nomi": "AAP HealthyChildren: katta farzandni chaqaloqqa tayyorlash (2020)",
+      "url": "https://www.healthychildren.org/English/ages-stages/prenatal/Pages/Preparing-Your-Family-for-a-New-Baby.aspx"
     }
   ],
   "meta": {

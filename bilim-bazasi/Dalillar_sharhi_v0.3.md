@@ -84,7 +84,7 @@ Montessori B darajasida: qur'a bilan qabul qilingan maktablarda ijobiy natijalar
 
 ## Afsonalar
 
-Bazadagi 65 afsonadan 18 tasi v0.3 da, 5 tasi 2026-12-22 da, 27 tasi 2027-01-02 da qo'shildi. Ular meta-tahlil yoki rasmiy tavsiyaga tayanadi, istisno: `f_ota` va `f_janjal` (B, kuzatuvlar), `f_boji` (C, umumiy maslahatdan chiqarilgan):
+Bazadagi 83 afsonadan 18 tasi v0.3 da, 5 tasi 2026-12-22 da, 45 tasi 2027-01-02 da qo'shildi. Ular meta-tahlil yoki rasmiy tavsiyaga tayanadi, istisno: `f_ota` va `f_janjal` (B, kuzatuvlar), `f_tashlab` va `f_yigi_ogil` (B, maslahat bor, zararini o'lchagan tadqiqot yo'q), `f_barmoq_sanash` (B, bitta guruh tadqiqoti), `f_boji` (C, umumiy maslahatdan chiqarilgan):
 
 - Mozart effekti: meta-tahlilda tasdiqlanmagan [Pietschnig 2010](https://doi.org/10.1016/j.intell.2010.03.001) (to'liq o'qilmagan).
 - O'rganish uslublari: moslab o'qitishni qo'llovchi to'g'ri tuzilgan tajriba yo'q [Pashler 2008](https://doi.org/10.1111/j.1539-6053.2009.01038.x) (to'liq o'qilmagan).
@@ -121,6 +121,20 @@ Bazadagi 65 afsonadan 18 tasi v0.3 da, 5 tasi 2026-12-22 da, 27 tasi 2027-01-02 
 - Choy, go'sht, majburlamaslik, emizish: WHO 2023 (S07), WHO Yevropa (S243, S244), WHO sahifalari (S228, S229). Choy va temir raqamlari kattalarda o'lchangan. WHO Yevropa hujjatlari eski (2000–2003), pediatr ko'rsin.
 - Sut tishi: AAP (S259, S260).
 - Kirmadi: bir yoshgacha sigir suti. AAP taxminan 12 oygacha bermaydi, WHO 2023 emizilmaydigan 6–11 oylik bolaga hayvon suti mumkin deydi; pediatr hal qilsin.
+
+3–6 yosh uchun 18 afsona (2027-01-02). Rasmiy sahifalarning shu mavzudagi bo'limlari o'qildi, maqolalar PubMed dan:
+
+- Xayoliy do'st: AAP (S265, S266). 7 yoshgacha bolalarning 65 foizida qachondir bo'lgan [Taylor 2004](https://doi.org/10.1037/0012-1649.40.6.1173) (annotatsiya o'qildi).
+- Qorong'i va tungi vahima: AAP (S202, S55). «Uyg'otmang» maslahati bazadagi javobdan; AAP ning hozirgi sahifasi buni faqat uyquda yurish haqida aytadi, pediatr ko'rsin.
+- «Tashlab ketaman»: AAP buni hazil qilib ham aytmaslikni maslahat beradi (S266). Zararini o'lchagan tadqiqot topilmadi, shuning uchun B.
+- O'g'il bolaning yig'isi: UNICEF maslahati (S283) va 166 tadqiqot tahlili: his bildirishdagi farq juda kichik [Chaplin 2013](https://doi.org/10.1037/a0030737) (annotatsiya o'qildi). Yig'ini taqiqlash zararini isbotlamaydi, shuning uchun B.
+- Chaqaloqdan keyin kichrayish, aka-uka, tana chegarasi: AAP (S268, S269, S204, S270). Tana xavfsizligi saboqlari, 24 sinov [Walsh 2015](https://doi.org/10.1002/14651858.CD004380.pub3) (annotatsiya o'qildi).
+- Maktab, o'yin, «nega?»: AAP (S271–S273). «Nega» savoli: 42 bola [Frazier 2009](https://doi.org/10.1111/j.1467-8624.2009.01356.x) (annotatsiya o'qildi).
+- Barmoq bilan sanash: 5–6 yoshli 328 bola [Poletti 2025](https://doi.org/10.1111/cdev.14146) (to'liq matndan natija va cheklovlar o'qildi). Bitta guruh tadqiqoti, shuning uchun B.
+- Antibiotik: AAP (S274, S226) va WHO (S282).
+- Kreslo va cho'kish: AAP (S275, S196), WHO (S280, S281). Buster: 3616 avariya [Durbin 2003](https://doi.org/10.1001/jama.289.21.2835) (annotatsiya o'qildi).
+- Shirinlik, tish, uyqu: AAP (S258, S276–S279, S203), WHO (S04, S05). Tartibsiz uxlash vaqti va xulq [Kelly 2013](https://doi.org/10.1542/peds.2013-1906) (annotatsiya o'qildi): bog'liqlik, sababi isbotlanmagan.
+- Kirmadi: tish g'ijirlatish va gijja (tadqiqotlar zid), sovuqda shamollash (to'g'ridan-to'g'ri tekshirgan manba topilmadi).
 
 ## Salomatlik va xavfsizlik
 

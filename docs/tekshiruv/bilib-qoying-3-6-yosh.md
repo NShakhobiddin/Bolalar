@@ -1,8 +1,8 @@
 # 3–6 yosh uchun yangi «Bilib qoʻying» jumlalari
 
-Holati: **qoralama, egasi tasdigʻini kutadi** (2027-01-02). Bazaga va ilovaga hali qoʻshilmagan. Mutaxassis tekshirmagan: 9 savol ochiq.
+Holati: **qoralama** (2027-01-02). Egasi tasdigʻi bilan bazaga va ilovaga qoʻshildi (63-qaror), ilovada «Qoralama» belgisi bilan turibdi. Mutaxassis hali tekshirmagan: 9 savol ochiq, yuborishga tayyor xabar `docs/tekshiruv/xabarlar.md`, 7-boʻlim.
 
-18 jumla. Nega kerak: 3–6 yoshda har yosh boʻlagida 14–17 tadan jumla bor, kichik yoshlarda 21 dan 31 gacha. Shuning uchun 3 yoshdan keyin jumlalar tez-tez qaytadi.
+18 jumla. Nega kerak edi: 3–6 yoshda har yosh boʻlagida 14–17 tadan jumla bor edi, kichik yoshlarda 21 dan 31 gacha. Shuning uchun 3 yoshdan keyin jumlalar tez-tez qaytardi.
 
 Matnlar rasmiy sahifa va tadqiqotlardan oʻz soʻzimiz bilan yozildi, har gap asl jumla bilan solishtirildi. «[A1]» kabi kod manbani ochadi: A — Amerika pediatriya akademiyasi (AAP), J — JSST, Y — YUNISEF, T — PubMed dagi tadqiqot. Mavzularni biz tanladik: bu gaplar onalar orasida qanchalik koʻp uchrashi soʻrab chiqilmagan.
 
@@ -29,7 +29,7 @@ Matnlar rasmiy sahifa va tadqiqotlardan oʻz soʻzimiz bilan yozildi, har gap as
 
 ## Ilova qoidasi bilan sinov
 
-Ilovaning haqiqiy tanlov qoidasi (60-qaror) bilan, jumlalar qoʻshilgandek qilib hisoblandi: hozir → qoʻshilsa. Har yosh boʻlagida koʻpi bilan 180 kun olindi.
+Ilovaning haqiqiy tanlov qoidasi (60-qaror) bilan hisoblandi: avval → endi. Qoʻshilgandan keyin qayta oʻlchandi, natija bir xil. Har yosh boʻlagida koʻpi bilan 180 kun olindi.
 
 | Yosh | Jumlalar soni | 14 kunda kamida necha xil | Bitta jumla 60 kunda eng koʻpi bilan |
 |---|---|---|---|
@@ -242,6 +242,7 @@ Pediatrga savol: Oʻzbekistonda ona antibiotikni retseptsiz olishi mumkin. Jumla
 
 Batafsil:
 
+- Oddiy kamar odatda boʻyi 145 sm ga yetganda, 8–12 yoshda toʻgʻri tushadi. [A15]
 - Avval oʻz kamari bor kreslo. Uning vazn yoki boʻy chegarasi tugagach, buster. [A15]
 - Kamar toʻgʻri tushsin: pasti son ustidan, tepasi koʻkrak va yelka oʻrtasidan, boʻyinga tegmasin. [A15]
 - 13 yoshgacha orqa oʻrindiqda oʻtirsin. [A15]
@@ -286,7 +287,7 @@ Batafsil:
 
 Batafsil:
 
-- 3–6 yoshda noʻxatdek ftorli pasta yetadi. Taxminan 6 yoshgacha pastani oʻzingiz surting. [A20], [A21]
+- 3–6 yoshda noʻxatdek ftorli pasta yetadi. Taxminan 6 yoshgacha pastani oʻzingiz surting, 7–8 yoshgacha yuvishiga yordam bering. [A20], [A21]
 - Kuniga kamida ikki marta: nonushtadan keyin va uyqudan oldin. [A22]
 - Pastani tupursin, lekin ogʻzini chaymasin. [A22]
 - Oʻzi yuvadigan boʻlgach ham, 10 yoshgacha qarab turing. [A22]
@@ -302,7 +303,7 @@ Pediatrga savol: Oʻzbekistonda bolalar pastasidagi ftor miqdori boʻyicha alohi
 
 Batafsil:
 
-- 10–13 soatga kunduzgi uyqu ham kiradi. [J4]
+- 3–5 yoshda sutkada 10–13 soat: bunga kunduzgi uyqu ham kiradi. [J4]
 - Uyqudan kamida 1 soat oldin ekranlarni oʻchiring. [A23]
 - Tartib bir xil boʻlsin: tish yuvish, kitob, uyqu. Uygʻonish vaqti ham dam olish kuni oʻzgarmasin. [A23]
 - Uyqu yetmasa, bola jizzaki boʻlishi, diqqati tarqashi mumkin. [A23]
@@ -315,12 +316,12 @@ Batafsil:
 - **Ekran vaqti chegarasi.** 26-savol hali ochiq.
 - **Emlash va beshik.** Avvalgi qaror kuchda: alohida mavzu boʻladi.
 
-## Tasdiqdan keyin
+## Bazada va ilovada
 
-- Bazaga 18 afsona va yangi manbalar qoʻshiladi. Yonida «bazada S…» deb yozilgan manbalar qayta qoʻshilmaydi.
-- Oʻzbekcha va ruscha qisqa matn yoziladi, har jumlaga katta rasm tanlanadi yoki generatorda chiziladi.
-- Mutaxassis savollari `docs/tekshiruv/xabarlar.md` ga oʻtadi.
-- Ilovada «Qoralama» belgisi bilan turadi.
+- Baza: 18 afsona, 28 karta (12–60 oy), yangi manbalar S265–S290. Yonida «bazada S…» deb yozilgan manbalar avvaldan bor edi.
+- Dalil darajasi pastroq (B): `f_tashlab` va `f_yigi_ogil` (maslahat bor, zararini oʻlchagan tadqiqot yoʻq), `f_barmoq_sanash` (bitta guruh tadqiqoti).
+- Rasm: 4 jumlaga oʻyin qadami, 14 tasiga yangi rasm (`bilib-*`).
+- Jumladagi har raqam Batafsilda ham bor: 145 sm, 7–8 yosh, 3–5 yosh.
 
 ## Manbalar
 

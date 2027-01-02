@@ -14031,6 +14031,16 @@
           "S258"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_chokish",
+        "afsona": "Cho'ksa, baqiradi, eshitaman",
+        "haqiqat": "Kichik bola 2–5 sm suvda ham cho'kishi mumkin. AQShda 4 yoshgacha cho'kishlarning 69 foizi bola suvda bo'lishi kutilmagan paytda yuz bergan. Hovuz, quduq va ariqqa yo'lni yoping. Chelak va tog'orani ishlatib bo'lgach, darrov bo'shating. 6 yoshgacha vannada yolg'iz qoldirmang. Yosh aka-opasiga ham topshirmang. Shishiriladigan yengcha va doira cho'kishdan saqlamaydi. Suv yonida telefonga qaramang. JSST: cho'kish 1–4 yoshda o'limning to'rtinchi sababi",
+        "manba": [
+          "S196",
+          "S280"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -14237,6 +14247,11 @@
         "id": "S258",
         "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
         "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
+      },
+      {
+        "id": "S280",
+        "nomi": "WHO: cho'kish (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/drowning"
       }
     ],
     "meta": {
@@ -14547,6 +14562,18 @@
           "S260"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_antibiotik",
+        "afsona": "Shamollasa, antibiotik bersa, tez tuzaladi",
+        "haqiqat": "Burnidan sariq yoki yashil suyuqlik kelishi ham har doim bakteriya degani emas. Keraksiz antibiotikning nojo'ya ta'siri bor, mikrobni ham ko'niktiradi: keyin kerak bo'lganda dori yaxshi ishlamaydi. Shamollash odatda 7–10 kunda sekin o'tadi. Ko'proq dam olsin va suyuqlik ichsin. Shifokorga: qulog'i og'risa, juda uyquchan bo'lsa, burun oqishi 10–14 kundan yoki kunduzgi yo'tal 10 kundan oshsa. Nafas olishi qiynalsa yoki labi ko'karsa, kutmang: tez yordam, 103 yoki 112",
+        "manba": [
+          "S274",
+          "S282",
+          "S226",
+          "S225"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -14710,6 +14737,26 @@
         "id": "S260",
         "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
+      },
+      {
+        "id": "S225",
+        "nomi": "AAP HealthyChildren: yo'tal belgilari",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Cough"
+      },
+      {
+        "id": "S226",
+        "nomi": "AAP HealthyChildren: bolalarda shamollash",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Children-and-Colds.aspx"
+      },
+      {
+        "id": "S274",
+        "nomi": "AAP HealthyChildren: antibiotik qachon kerak, qachon kerak emas (2022)",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Antibiotics-for-a-Sore-Throat-Cough-or-Runny-Nose.aspx"
+      },
+      {
+        "id": "S282",
+        "nomi": "WHO: antibiotikka chidamli mikroblar (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
       }
     ],
     "meta": {
@@ -16484,6 +16531,16 @@
           "S258"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_chokish",
+        "afsona": "Cho'ksa, baqiradi, eshitaman",
+        "haqiqat": "Kichik bola 2–5 sm suvda ham cho'kishi mumkin. AQShda 4 yoshgacha cho'kishlarning 69 foizi bola suvda bo'lishi kutilmagan paytda yuz bergan. Hovuz, quduq va ariqqa yo'lni yoping. Chelak va tog'orani ishlatib bo'lgach, darrov bo'shating. 6 yoshgacha vannada yolg'iz qoldirmang. Yosh aka-opasiga ham topshirmang. Shishiriladigan yengcha va doira cho'kishdan saqlamaydi. Suv yonida telefonga qaramang. JSST: cho'kish 1–4 yoshda o'limning to'rtinchi sababi",
+        "manba": [
+          "S196",
+          "S280"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -16692,6 +16749,11 @@
         "id": "S258",
         "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
         "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
+      },
+      {
+        "id": "S280",
+        "nomi": "WHO: cho'kish (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/drowning"
       }
     ],
     "meta": {
@@ -17021,6 +17083,18 @@
           "S260"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_antibiotik",
+        "afsona": "Shamollasa, antibiotik bersa, tez tuzaladi",
+        "haqiqat": "Burnidan sariq yoki yashil suyuqlik kelishi ham har doim bakteriya degani emas. Keraksiz antibiotikning nojo'ya ta'siri bor, mikrobni ham ko'niktiradi: keyin kerak bo'lganda dori yaxshi ishlamaydi. Shamollash odatda 7–10 kunda sekin o'tadi. Ko'proq dam olsin va suyuqlik ichsin. Shifokorga: qulog'i og'risa, juda uyquchan bo'lsa, burun oqishi 10–14 kundan yoki kunduzgi yo'tal 10 kundan oshsa. Nafas olishi qiynalsa yoki labi ko'karsa, kutmang: tez yordam, 103 yoki 112",
+        "manba": [
+          "S274",
+          "S282",
+          "S226",
+          "S225"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -17183,6 +17257,26 @@
         "id": "S260",
         "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
+      },
+      {
+        "id": "S225",
+        "nomi": "AAP HealthyChildren: yo'tal belgilari",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Cough"
+      },
+      {
+        "id": "S226",
+        "nomi": "AAP HealthyChildren: bolalarda shamollash",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Children-and-Colds.aspx"
+      },
+      {
+        "id": "S274",
+        "nomi": "AAP HealthyChildren: antibiotik qachon kerak, qachon kerak emas (2022)",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Antibiotics-for-a-Sore-Throat-Cough-or-Runny-Nose.aspx"
+      },
+      {
+        "id": "S282",
+        "nomi": "WHO: antibiotikka chidamli mikroblar (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
       }
     ],
     "meta": {
@@ -18952,6 +19046,16 @@
           "S258"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_chokish",
+        "afsona": "Cho'ksa, baqiradi, eshitaman",
+        "haqiqat": "Kichik bola 2–5 sm suvda ham cho'kishi mumkin. AQShda 4 yoshgacha cho'kishlarning 69 foizi bola suvda bo'lishi kutilmagan paytda yuz bergan. Hovuz, quduq va ariqqa yo'lni yoping. Chelak va tog'orani ishlatib bo'lgach, darrov bo'shating. 6 yoshgacha vannada yolg'iz qoldirmang. Yosh aka-opasiga ham topshirmang. Shishiriladigan yengcha va doira cho'kishdan saqlamaydi. Suv yonida telefonga qaramang. JSST: cho'kish 1–4 yoshda o'limning to'rtinchi sababi",
+        "manba": [
+          "S196",
+          "S280"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -19160,6 +19264,11 @@
         "id": "S258",
         "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
         "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
+      },
+      {
+        "id": "S280",
+        "nomi": "WHO: cho'kish (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/drowning"
       }
     ],
     "meta": {
@@ -19484,6 +19593,27 @@
           "S260"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_vahima",
+        "afsona": "Uyqusida chinqirsa, silkitib uyg'otish kerak",
+        "haqiqat": "Bu tungi vahima bo'lishi mumkin: kichik va maktabgacha yoshda, ko'pincha tunning boshida uchraydi. Bola aslida uxlab yotadi: sizni tanimasligi, itarishi, terlashi, tez nafas olishi mumkin. Ertalab eslamaydi. O'rnidan turib ketsa, ohista ushlab qoling. Ko'pi qisqa bo'ladi, keyin o'zi tinch uxlaydi. Yomon tush boshqa: ko'pincha tunning ikkinchi yarmida bo'ladi, bola uyg'onib yig'laydi. Uni quchoqlab yupating. Shifokorga: tez-tez takrorlansa, 30 daqiqadan uzoq davom etsa, tanasi tortishsa, qotib qolsa yoki so'lagi oqsa",
+        "manba": [
+          "S55"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_antibiotik",
+        "afsona": "Shamollasa, antibiotik bersa, tez tuzaladi",
+        "haqiqat": "Burnidan sariq yoki yashil suyuqlik kelishi ham har doim bakteriya degani emas. Keraksiz antibiotikning nojo'ya ta'siri bor, mikrobni ham ko'niktiradi: keyin kerak bo'lganda dori yaxshi ishlamaydi. Shamollash odatda 7–10 kunda sekin o'tadi. Ko'proq dam olsin va suyuqlik ichsin. Shifokorga: qulog'i og'risa, juda uyquchan bo'lsa, burun oqishi 10–14 kundan yoki kunduzgi yo'tal 10 kundan oshsa. Nafas olishi qiynalsa yoki labi ko'karsa, kutmang: tez yordam, 103 yoki 112",
+        "manba": [
+          "S274",
+          "S282",
+          "S226",
+          "S225"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -19641,6 +19771,26 @@
         "id": "S260",
         "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
+      },
+      {
+        "id": "S225",
+        "nomi": "AAP HealthyChildren: yo'tal belgilari",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Cough"
+      },
+      {
+        "id": "S226",
+        "nomi": "AAP HealthyChildren: bolalarda shamollash",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Children-and-Colds.aspx"
+      },
+      {
+        "id": "S274",
+        "nomi": "AAP HealthyChildren: antibiotik qachon kerak, qachon kerak emas (2022)",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Antibiotics-for-a-Sore-Throat-Cough-or-Runny-Nose.aspx"
+      },
+      {
+        "id": "S282",
+        "nomi": "WHO: antibiotikka chidamli mikroblar (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
       }
     ],
     "meta": {
@@ -20404,6 +20554,17 @@
           "S261"
         ],
         "dalil": "C"
+      },
+      {
+        "id": "f_yigi_ogil",
+        "afsona": "O'g'il bola yig'lamaydi",
+        "haqiqat": "YUNISEF «o'g'il bola yig'lamaydi» demaslikni, yig'lash mumkinligini aytishni maslahat beradi. 166 tadqiqot tahlilida o'g'il va qiz bolalarning hissiyot bildirishidagi farq juda kichik chiqqan. Hissini tushunganingizni ayting: «Xafa bo'lding, o'yinchog'ing sindi». Hissi mumkin, urishi mumkin emas: buni ham ochiq ayting",
+        "manba": [
+          "S283",
+          "S285",
+          "S267"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -20545,6 +20706,21 @@
         "id": "S261",
         "nomi": "Kanada pediatrlar jamiyati, Paediatr Child Health 2001: bolalar qo'rquvi",
         "url": "https://doi.org/10.1093/pch/6.3.165"
+      },
+      {
+        "id": "S267",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning muloqoti",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Social-Development-in-Preschoolers.aspx"
+      },
+      {
+        "id": "S283",
+        "nomi": "UNICEF Tailand: ijobiy va qattiqqo'l tarbiya",
+        "url": "https://www.unicef.org/thailand/stories/positive-parenting-vs-strict-parenting"
+      },
+      {
+        "id": "S285",
+        "nomi": "Chaplin va Aldao, Psychol Bull 2013: o'g'il va qiz bolalarda hissiyot (meta-tahlil)",
+        "url": "https://doi.org/10.1037/a0030737"
       }
     ],
     "meta": {
@@ -20829,6 +21005,15 @@
           "S251"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_kichrayish",
+        "afsona": "Ukasi tug'ilgach, ataylab kichkina bo'lib olyapti",
+        "haqiqat": "Hojatni o'tkazib yuborishi yoki butilka so'rashi mumkin. U mehringiz hali o'zida ekanini bilmoqchi. «Katta bo'lding-ku» deyish o'rniga kerakli e'tiborni bering. Katta boladek ish tutsa, maqtang. Birga kitob o'qing, o'ynang. Chaqaloqni emizayotganda yoningizga o'tqazing. Kichik yordamga chaqiring: shunda o'zini chetda sezmaydi. Hojatga yoki katta karavotga o'rgatishni chaqaloqdan oldin tugating yoki keyinroqqa qoldiring",
+        "manba": [
+          "S268"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -20970,6 +21155,11 @@
         "id": "S251",
         "nomi": "AAP HealthyChildren: bolani tarbiyalashning eng yaxshi yo'li",
         "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx"
+      },
+      {
+        "id": "S268",
+        "nomi": "AAP HealthyChildren: katta farzandni chaqaloqqa tayyorlash (2020)",
+        "url": "https://www.healthychildren.org/English/ages-stages/prenatal/Pages/Preparing-Your-Family-for-a-New-Baby.aspx"
       }
     ],
     "meta": {
@@ -21355,6 +21545,26 @@
           "S258"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_chokish",
+        "afsona": "Cho'ksa, baqiradi, eshitaman",
+        "haqiqat": "Kichik bola 2–5 sm suvda ham cho'kishi mumkin. AQShda 4 yoshgacha cho'kishlarning 69 foizi bola suvda bo'lishi kutilmagan paytda yuz bergan. Hovuz, quduq va ariqqa yo'lni yoping. Chelak va tog'orani ishlatib bo'lgach, darrov bo'shating. 6 yoshgacha vannada yolg'iz qoldirmang. Yosh aka-opasiga ham topshirmang. Shishiriladigan yengcha va doira cho'kishdan saqlamaydi. Suv yonida telefonga qaramang. JSST: cho'kish 1–4 yoshda o'limning to'rtinchi sababi",
+        "manba": [
+          "S196",
+          "S280"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_shirin_mukofot",
+        "afsona": "Ovqatini tugatsa, konfet beraman",
+        "haqiqat": "Ovqat mukofot ham, jazo ham emas: bunday «pora» keyinchalik muammoni ko'paytiradi. Qisqa muddatga ish beradi, lekin bola shirinlik kutishga o'rganib qoladi. Butunlay taqiqlash ham shart emas: taqiq ishtahasini oshirishi mumkin. Ahyon-ahyonda bo'laveradi. Nima va qachon yeyishni siz tanlaysiz, qancha yeyishni bola",
+        "manba": [
+          "S258",
+          "S276"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -21568,6 +21778,16 @@
         "id": "S258",
         "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
         "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
+      },
+      {
+        "id": "S276",
+        "nomi": "AAP HealthyChildren: shakarni kamaytirish yo'llari (2022)",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/How-to-Tame-Your-Childs-Sweet-Tooth.aspx"
+      },
+      {
+        "id": "S280",
+        "nomi": "WHO: cho'kish (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/drowning"
       }
     ],
     "meta": {
@@ -21881,6 +22101,27 @@
           "S260"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_vahima",
+        "afsona": "Uyqusida chinqirsa, silkitib uyg'otish kerak",
+        "haqiqat": "Bu tungi vahima bo'lishi mumkin: kichik va maktabgacha yoshda, ko'pincha tunning boshida uchraydi. Bola aslida uxlab yotadi: sizni tanimasligi, itarishi, terlashi, tez nafas olishi mumkin. Ertalab eslamaydi. O'rnidan turib ketsa, ohista ushlab qoling. Ko'pi qisqa bo'ladi, keyin o'zi tinch uxlaydi. Yomon tush boshqa: ko'pincha tunning ikkinchi yarmida bo'ladi, bola uyg'onib yig'laydi. Uni quchoqlab yupating. Shifokorga: tez-tez takrorlansa, 30 daqiqadan uzoq davom etsa, tanasi tortishsa, qotib qolsa yoki so'lagi oqsa",
+        "manba": [
+          "S55"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_antibiotik",
+        "afsona": "Shamollasa, antibiotik bersa, tez tuzaladi",
+        "haqiqat": "Burnidan sariq yoki yashil suyuqlik kelishi ham har doim bakteriya degani emas. Keraksiz antibiotikning nojo'ya ta'siri bor, mikrobni ham ko'niktiradi: keyin kerak bo'lganda dori yaxshi ishlamaydi. Shamollash odatda 7–10 kunda sekin o'tadi. Ko'proq dam olsin va suyuqlik ichsin. Shifokorga: qulog'i og'risa, juda uyquchan bo'lsa, burun oqishi 10–14 kundan yoki kunduzgi yo'tal 10 kundan oshsa. Nafas olishi qiynalsa yoki labi ko'karsa, kutmang: tez yordam, 103 yoki 112",
+        "manba": [
+          "S274",
+          "S282",
+          "S226",
+          "S225"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -22043,6 +22284,26 @@
         "id": "S260",
         "nomi": "AAP HealthyChildren: birinchi tish haqida 7 narsa",
         "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"
+      },
+      {
+        "id": "S225",
+        "nomi": "AAP HealthyChildren: yo'tal belgilari",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Cough"
+      },
+      {
+        "id": "S226",
+        "nomi": "AAP HealthyChildren: bolalarda shamollash",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Children-and-Colds.aspx"
+      },
+      {
+        "id": "S274",
+        "nomi": "AAP HealthyChildren: antibiotik qachon kerak, qachon kerak emas (2022)",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Antibiotics-for-a-Sore-Throat-Cough-or-Runny-Nose.aspx"
+      },
+      {
+        "id": "S282",
+        "nomi": "WHO: antibiotikka chidamli mikroblar (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
       }
     ],
     "meta": {
@@ -22765,6 +23026,17 @@
           "S261"
         ],
         "dalil": "C"
+      },
+      {
+        "id": "f_yigi_ogil",
+        "afsona": "O'g'il bola yig'lamaydi",
+        "haqiqat": "YUNISEF «o'g'il bola yig'lamaydi» demaslikni, yig'lash mumkinligini aytishni maslahat beradi. 166 tadqiqot tahlilida o'g'il va qiz bolalarning hissiyot bildirishidagi farq juda kichik chiqqan. Hissini tushunganingizni ayting: «Xafa bo'lding, o'yinchog'ing sindi». Hissi mumkin, urishi mumkin emas: buni ham ochiq ayting",
+        "manba": [
+          "S283",
+          "S285",
+          "S267"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -22880,6 +23152,21 @@
         "id": "S261",
         "nomi": "Kanada pediatrlar jamiyati, Paediatr Child Health 2001: bolalar qo'rquvi",
         "url": "https://doi.org/10.1093/pch/6.3.165"
+      },
+      {
+        "id": "S267",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning muloqoti",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Social-Development-in-Preschoolers.aspx"
+      },
+      {
+        "id": "S283",
+        "nomi": "UNICEF Tailand: ijobiy va qattiqqo'l tarbiya",
+        "url": "https://www.unicef.org/thailand/stories/positive-parenting-vs-strict-parenting"
+      },
+      {
+        "id": "S285",
+        "nomi": "Chaplin va Aldao, Psychol Bull 2013: o'g'il va qiz bolalarda hissiyot (meta-tahlil)",
+        "url": "https://doi.org/10.1037/a0030737"
       }
     ],
     "meta": {
@@ -23160,6 +23447,15 @@
           "S251"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_kichrayish",
+        "afsona": "Ukasi tug'ilgach, ataylab kichkina bo'lib olyapti",
+        "haqiqat": "Hojatni o'tkazib yuborishi yoki butilka so'rashi mumkin. U mehringiz hali o'zida ekanini bilmoqchi. «Katta bo'lding-ku» deyish o'rniga kerakli e'tiborni bering. Katta boladek ish tutsa, maqtang. Birga kitob o'qing, o'ynang. Chaqaloqni emizayotganda yoningizga o'tqazing. Kichik yordamga chaqiring: shunda o'zini chetda sezmaydi. Hojatga yoki katta karavotga o'rgatishni chaqaloqdan oldin tugating yoki keyinroqqa qoldiring",
+        "manba": [
+          "S268"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -23282,6 +23578,11 @@
         "id": "S251",
         "nomi": "AAP HealthyChildren: bolani tarbiyalashning eng yaxshi yo'li",
         "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Disciplining-Your-Child.aspx"
+      },
+      {
+        "id": "S268",
+        "nomi": "AAP HealthyChildren: katta farzandni chaqaloqqa tayyorlash (2020)",
+        "url": "https://www.healthychildren.org/English/ages-stages/prenatal/Pages/Preparing-Your-Family-for-a-New-Baby.aspx"
       }
     ],
     "meta": {
@@ -23652,6 +23953,26 @@
           "S258"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_chokish",
+        "afsona": "Cho'ksa, baqiradi, eshitaman",
+        "haqiqat": "Kichik bola 2–5 sm suvda ham cho'kishi mumkin. AQShda 4 yoshgacha cho'kishlarning 69 foizi bola suvda bo'lishi kutilmagan paytda yuz bergan. Hovuz, quduq va ariqqa yo'lni yoping. Chelak va tog'orani ishlatib bo'lgach, darrov bo'shating. 6 yoshgacha vannada yolg'iz qoldirmang. Yosh aka-opasiga ham topshirmang. Shishiriladigan yengcha va doira cho'kishdan saqlamaydi. Suv yonida telefonga qaramang. JSST: cho'kish 1–4 yoshda o'limning to'rtinchi sababi",
+        "manba": [
+          "S196",
+          "S280"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_shirin_mukofot",
+        "afsona": "Ovqatini tugatsa, konfet beraman",
+        "haqiqat": "Ovqat mukofot ham, jazo ham emas: bunday «pora» keyinchalik muammoni ko'paytiradi. Qisqa muddatga ish beradi, lekin bola shirinlik kutishga o'rganib qoladi. Butunlay taqiqlash ham shart emas: taqiq ishtahasini oshirishi mumkin. Ahyon-ahyonda bo'laveradi. Nima va qachon yeyishni siz tanlaysiz, qancha yeyishni bola",
+        "manba": [
+          "S258",
+          "S276"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -23841,6 +24162,16 @@
         "id": "S258",
         "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
         "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
+      },
+      {
+        "id": "S276",
+        "nomi": "AAP HealthyChildren: shakarni kamaytirish yo'llari (2022)",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/How-to-Tame-Your-Childs-Sweet-Tooth.aspx"
+      },
+      {
+        "id": "S280",
+        "nomi": "WHO: cho'kish (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/drowning"
       }
     ],
     "meta": {
@@ -24171,6 +24502,50 @@
           "S256"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_vahima",
+        "afsona": "Uyqusida chinqirsa, silkitib uyg'otish kerak",
+        "haqiqat": "Bu tungi vahima bo'lishi mumkin: kichik va maktabgacha yoshda, ko'pincha tunning boshida uchraydi. Bola aslida uxlab yotadi: sizni tanimasligi, itarishi, terlashi, tez nafas olishi mumkin. Ertalab eslamaydi. O'rnidan turib ketsa, ohista ushlab qoling. Ko'pi qisqa bo'ladi, keyin o'zi tinch uxlaydi. Yomon tush boshqa: ko'pincha tunning ikkinchi yarmida bo'ladi, bola uyg'onib yig'laydi. Uni quchoqlab yupating. Shifokorga: tez-tez takrorlansa, 30 daqiqadan uzoq davom etsa, tanasi tortishsa, qotib qolsa yoki so'lagi oqsa",
+        "manba": [
+          "S55"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_antibiotik",
+        "afsona": "Shamollasa, antibiotik bersa, tez tuzaladi",
+        "haqiqat": "Burnidan sariq yoki yashil suyuqlik kelishi ham har doim bakteriya degani emas. Keraksiz antibiotikning nojo'ya ta'siri bor, mikrobni ham ko'niktiradi: keyin kerak bo'lganda dori yaxshi ishlamaydi. Shamollash odatda 7–10 kunda sekin o'tadi. Ko'proq dam olsin va suyuqlik ichsin. Shifokorga: qulog'i og'risa, juda uyquchan bo'lsa, burun oqishi 10–14 kundan yoki kunduzgi yo'tal 10 kundan oshsa. Nafas olishi qiynalsa yoki labi ko'karsa, kutmang: tez yordam, 103 yoki 112",
+        "manba": [
+          "S274",
+          "S282",
+          "S226",
+          "S225"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_tish_ozi",
+        "afsona": "Katta bo'ldi, tishini o'zi yuvsin",
+        "haqiqat": "3–6 yoshda no'xatdek ftorli pasta yetadi. Taxminan 6 yoshgacha pastani o'zingiz surting, 7–8 yoshgacha yuvishiga yordam bering. Kuniga kamida ikki marta: nonushtadan keyin va uyqudan oldin. Pastani tupursin, lekin og'zini chaymasin. O'zi yuvadigan bo'lgach ham, 10 yoshgacha qarab turing. AQShda 2–5 yoshli deyarli har to'rtinchi bolaning sut tishida kariyes bor",
+        "manba": [
+          "S277",
+          "S278",
+          "S203"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_uyqu_vaqti",
+        "afsona": "Charchasa, o'zi uxlaydi, vaqti muhim emas",
+        "haqiqat": "3–5 yoshda sutkada 10–13 soat: bunga kunduzgi uyqu ham kiradi. Uyqudan kamida 1 soat oldin ekranlarni o'chiring. Tartib bir xil bo'lsin: tish yuvish, kitob, uyqu. Uyg'onish vaqti ham dam olish kuni o'zgarmasin. Uyqu yetmasa, bola jizzaki bo'lishi, diqqati tarqashi mumkin. Britaniyadagi 10 mingdan ortiq bola kuzatuvida uxlash vaqti tartibsiz bolalarda xulq qiyinchiligi ko'proq bo'lgan, tartibga tushgach, kamaygan. Bu bog'liqlik, sababi isbotlanmagan",
+        "manba": [
+          "S04",
+          "S05",
+          "S279",
+          "S290"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -24344,6 +24719,61 @@
         "id": "S257",
         "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
         "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+      },
+      {
+        "id": "S05",
+        "nomi": "AASM: bolalar uyqu davomiyligi konsensusi (2016)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308"
+      },
+      {
+        "id": "S55",
+        "nomi": "AAP HealthyChildren: Nightmares, Night Terrors & Sleepwalking; Petit va hamk., JAMA Pediatr 2015",
+        "url": "https://doi.org/10.1001/jamapediatrics.2015.127"
+      },
+      {
+        "id": "S203",
+        "nomi": "AAP HealthyChildren: tish parvarishi",
+        "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Brushing-Up-on-Oral-Health-Never-Too-Early-to-Start.aspx"
+      },
+      {
+        "id": "S225",
+        "nomi": "AAP HealthyChildren: yo'tal belgilari",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Cough"
+      },
+      {
+        "id": "S226",
+        "nomi": "AAP HealthyChildren: bolalarda shamollash",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Children-and-Colds.aspx"
+      },
+      {
+        "id": "S274",
+        "nomi": "AAP HealthyChildren: antibiotik qachon kerak, qachon kerak emas (2022)",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Antibiotics-for-a-Sore-Throat-Cough-or-Runny-Nose.aspx"
+      },
+      {
+        "id": "S277",
+        "nomi": "AAP HealthyChildren: tish yuvishni osonlashtirish",
+        "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/How-do-I-get-my-preschooler-to-let-me-brush-her-teeth.aspx"
+      },
+      {
+        "id": "S278",
+        "nomi": "AAP HealthyChildren: bolada kariyesning oldini olish (2025)",
+        "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Teething-and-Dental-Hygiene.aspx"
+      },
+      {
+        "id": "S279",
+        "nomi": "AAP HealthyChildren: bolaga necha soat uyqu kerak (2026)",
+        "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/healthy-sleep-habits-how-many-hours-does-your-child-need.aspx"
+      },
+      {
+        "id": "S282",
+        "nomi": "WHO: antibiotikka chidamli mikroblar (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
+      },
+      {
+        "id": "S290",
+        "nomi": "Kelly va hamk., Pediatrics 2013: uxlash vaqti va xulq",
+        "url": "https://doi.org/10.1542/peds.2013-1906"
       }
     ],
     "meta": {
@@ -24715,6 +25145,25 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_oyin",
+        "afsona": "O'ynaganicha dars qilsin",
+        "haqiqat": "Tadqiqotlarda o'yin rejalash, boshqalar bilan chiqishish va hissini boshqarishga yordam bergan. Til va hisobga ham foydasi bor. Bog'cha oldidan xavotirlangan 3–4 yoshli bolalar 15 daqiqa o'ynagach, ertak tinglaganlarga qaraganda ko'proq yengil tortgan. Xayoliy o'yinga vaqt va joy bering, qoidasini o'zi tuzsin. Ozgina zerikish ham foydali: ijodga yo'l ochadi",
+        "manba": [
+          "S273"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_nega",
+        "afsona": "Nega-nega deyavermasin, javob bermasam, o'zi to'xtaydi",
+        "haqiqat": "Oddiy va qisqa javobni bola diqqat bilan tinglaydi, uzun tushuntirishdan chalg'iydi. «Bilmayman» desa bo'ladi: birga kitobdan qarang. Javobni o'ylab topmang. Savolni jiddiy qabul qilish qiziqishini oziqlantiradi va aniq fikrlashga o'rgatadi. 3–5 yoshli 42 bola qatnashgan tajribada sababi aytilsa, bola davomini so'ragan, aytilmasa, o'sha savolni takrorlagan",
+        "manba": [
+          "S272",
+          "S288"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -24880,6 +25329,21 @@
         "id": "S197",
         "nomi": "AAP HealthyChildren: chaqaloq uchun suv xavfsizligi va kuyishning oldini olish",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"
+      },
+      {
+        "id": "S272",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning fikrlashi",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Cognitive-Development-In-Preschool-Children.aspx"
+      },
+      {
+        "id": "S273",
+        "nomi": "AAP HealthyChildren: o'yinning kuchi (2023)",
+        "url": "https://www.healthychildren.org/English/family-life/power-of-play/Pages/the-power-of-play-how-fun-and-games-help-children-thrive.aspx"
+      },
+      {
+        "id": "S288",
+        "nomi": "Frazier va hamk., Child Dev 2009: bolalarning «nega» savollari",
+        "url": "https://doi.org/10.1111/j.1467-8624.2009.01356.x"
       }
     ],
     "meta": {
@@ -25173,6 +25637,47 @@
           "S15"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_xayoliy_dost",
+        "afsona": "Ko'rinmas do'sti bilan gaplashsa, demak kasal",
+        "haqiqat": "Bu bolaning yolg'izligi yoki haqiqiy do'sti yo'qligini bildirmaydi. Kuzatuvda 7 yoshgacha bolalarning 65 foizida qachondir xayoliy do'st bo'lgan. Ustidan kulmang. O'yinga chaqirsa, qo'shiling, lekin o'yinni o'zi boshqarsin. Odatda vaqt o'tib, o'zi yo'qoladi. Shifokor bilan gaplashing: xayoliy do'sti hech «ketmasa», qo'rqitsa yoki zo'ravonlikka undasa; bolaning muloqoti, gapi, diqqati yoki ozodaligi birdan o'zgarsa",
+        "manba": [
+          "S265",
+          "S284",
+          "S266"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_qorongi",
+        "afsona": "Qorong'idan qo'rqsa, qo'rqoq bo'lib o'sadi",
+        "haqiqat": "Qorong'ida yolg'iz qolishdan qo'rqish bolalarda ko'p uchraydi. Ko'p qo'rquv yengil bo'ladi, qo'llab-quvvatlansa, o'zi o'tib ketadi. Ayniqsa tengdoshlari oldida kulmang yoki kamsitmang. «Botir bo'l» deb majburlamang: qo'rquvni yengishga vaqt kerak. Yomon tush ko'rsa, xohlasa chiroqni yoqib qo'ying, soyadan qo'rqsa, uni yo'qoting. Qo'rqinchli film va videolardan saqlang. Qo'rquv uzoq davom etib, kundalik hayotiga xalaqit bersa, bolalar psixologiga boring",
+        "manba": [
+          "S202",
+          "S55"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_tashlab",
+        "afsona": "«Tashlab ketaman» desam, tezroq yuradi",
+        "haqiqat": "AAP bunday gapni hazil qilib ham aytmaslikni maslahat beradi. Bola ishonib, kun bo'yi yoki undan ham uzoq qo'rqib yurishi mumkin. 3 yoshda xayol bilan haqiqatni ajratish hali qiyin, 4 yoshda buni o'rgana boshlaydi. O'rniga tanlov bering, ikki-uchtadan oshirmang: «O'zing yurasanmi yoki qo'limdan ushlaysanmi?»",
+        "manba": [
+          "S266"
+        ],
+        "dalil": "B"
+      },
+      {
+        "id": "f_yigi_ogil",
+        "afsona": "O'g'il bola yig'lamaydi",
+        "haqiqat": "YUNISEF «o'g'il bola yig'lamaydi» demaslikni, yig'lash mumkinligini aytishni maslahat beradi. 166 tadqiqot tahlilida o'g'il va qiz bolalarning hissiyot bildirishidagi farq juda kichik chiqqan. Hissini tushunganingizni ayting: «Xafa bo'lding, o'yinchog'ing sindi». Hissi mumkin, urishi mumkin emas: buni ham ochiq ayting",
+        "manba": [
+          "S283",
+          "S285",
+          "S267"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -25335,6 +25840,41 @@
         "id": "S198",
         "nomi": "AAP HealthyChildren: o'yin maydonchasidagi xavfsizlik",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Safety-on-the-Playground.aspx"
+      },
+      {
+        "id": "S55",
+        "nomi": "AAP HealthyChildren: Nightmares, Night Terrors & Sleepwalking; Petit va hamk., JAMA Pediatr 2015",
+        "url": "https://doi.org/10.1001/jamapediatrics.2015.127"
+      },
+      {
+        "id": "S265",
+        "nomi": "AAP HealthyChildren: bolaning xayoliy do'sti bor, xavotirlanaymi? (2021)",
+        "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/invisible-friend-should-i-be-concerned.aspx"
+      },
+      {
+        "id": "S266",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning his-tuyg'usi",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Emotional-Development-in-Preschoolers.aspx"
+      },
+      {
+        "id": "S267",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning muloqoti",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Social-Development-in-Preschoolers.aspx"
+      },
+      {
+        "id": "S283",
+        "nomi": "UNICEF Tailand: ijobiy va qattiqqo'l tarbiya",
+        "url": "https://www.unicef.org/thailand/stories/positive-parenting-vs-strict-parenting"
+      },
+      {
+        "id": "S284",
+        "nomi": "Taylor va hamk., Dev Psychol 2004: xayoliy do'stlar",
+        "url": "https://doi.org/10.1037/0012-1649.40.6.1173"
+      },
+      {
+        "id": "S285",
+        "nomi": "Chaplin va Aldao, Psychol Bull 2013: o'g'il va qiz bolalarda hissiyot (meta-tahlil)",
+        "url": "https://doi.org/10.1037/a0030737"
       }
     ],
     "meta": {
@@ -25639,6 +26179,35 @@
           "S02"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_kichrayish",
+        "afsona": "Ukasi tug'ilgach, ataylab kichkina bo'lib olyapti",
+        "haqiqat": "Hojatni o'tkazib yuborishi yoki butilka so'rashi mumkin. U mehringiz hali o'zida ekanini bilmoqchi. «Katta bo'lding-ku» deyish o'rniga kerakli e'tiborni bering. Katta boladek ish tutsa, maqtang. Birga kitob o'qing, o'ynang. Chaqaloqni emizayotganda yoningizga o'tqazing. Kichik yordamga chaqiring: shunda o'zini chetda sezmaydi. Hojatga yoki katta karavotga o'rgatishni chaqaloqdan oldin tugating yoki keyinroqqa qoldiring",
+        "manba": [
+          "S268"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_kattasan",
+        "afsona": "Sen kattasan, yon ber",
+        "haqiqat": "Kattasi «tushunadi» deb doim kichigiga moslashish unda xafalik tug'dirishi mumkin. Mashg'ulotni navbat bilan tanlashsin: bugun biri, ertaga ikkinchisi. Oddiy tortishuvni avval o'zlari hal qilib ko'rsin. Hal qilolmasa, xotirjam va betaraf aralashing, qaror qilishdan oldin ikkalasini tinglang. Uyda hammaga aniq qoida bo'lsin: urish yo'q, yaxshi gapiramiz",
+        "manba": [
+          "S269"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_quchoq",
+        "afsona": "Xohlamasa ham, mehmonni quchoqlab ko'rishsin",
+        "haqiqat": "Buvisi yoki bobosiga ham «hozir quchoqlagim yo'q» desa bo'ladi. Hurmatni boshqa yo'l bilan ko'rsatishni o'rgating. Cho'milish kiyimi yopadigan joylar shaxsiy: ruxsatsiz hech kim qaramaydi va tegmaydi. Yuvintirish va shifokor ko'rigi boshqa. Tana a'zolarini o'z nomi bilan ayting. Kimdir tegsa yoki «hech kimga aytma» desa, sizga aytsin. Ishonishingizni va urishmasligingizni ayting. 24 sinovda bunday saboqlar maktab bolalarining bilimini oshirgan, xavotirini ko'paytirmagan",
+        "manba": [
+          "S204",
+          "S270",
+          "S286"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -25763,6 +26332,31 @@
         "id": "S197",
         "nomi": "AAP HealthyChildren: chaqaloq uchun suv xavfsizligi va kuyishning oldini olish",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"
+      },
+      {
+        "id": "S204",
+        "nomi": "AAP HealthyChildren: yosh bolaning tanasi va shaxsiy chegaralar haqida",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Sexual-Behaviors-Young-Children.aspx"
+      },
+      {
+        "id": "S268",
+        "nomi": "AAP HealthyChildren: katta farzandni chaqaloqqa tayyorlash (2020)",
+        "url": "https://www.healthychildren.org/English/ages-stages/prenatal/Pages/Preparing-Your-Family-for-a-New-Baby.aspx"
+      },
+      {
+        "id": "S269",
+        "nomi": "AAP HealthyChildren: aka-uka va opa-singil munosabati (2021)",
+        "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/sibling-synergy.aspx"
+      },
+      {
+        "id": "S270",
+        "nomi": "AAP HealthyChildren: bolani jinsiy zo'ravonlikdan asrash (2023)",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Sexual-Abuse.aspx"
+      },
+      {
+        "id": "S286",
+        "nomi": "Walsh va hamk., Cochrane 2015: maktabda tana xavfsizligi saboqlari",
+        "url": "https://doi.org/10.1002/14651858.CD004380.pub3"
       }
     ],
     "meta": {
@@ -26164,6 +26758,37 @@
           "S103"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_kreslo",
+        "afsona": "Katta bo'ldi, kamarning o'zi yetadi",
+        "haqiqat": "Oddiy kamar odatda bo'yi 145 sm ga yetganda, 8–12 yoshda to'g'ri tushadi. Avval o'z kamari bor kreslo. Uning vazn yoki bo'y chegarasi tugagach, buster. Kamar to'g'ri tushsin: pasti son ustidan, tepasi ko'krak va yelka o'rtasidan, bo'yinga tegmasin. 13 yoshgacha orqa o'rindiqda o'tirsin. AQShdagi 3616 avariya tahlilida busterdagi 4–7 yoshli bolalarda jarohat ehtimoli faqat kamar taqqanlarga qaraganda 59 foiz past chiqqan. Yo'l jarohati 5–29 yoshda o'limning birinchi sababi",
+        "manba": [
+          "S275",
+          "S289",
+          "S281"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_chokish",
+        "afsona": "Cho'ksa, baqiradi, eshitaman",
+        "haqiqat": "Kichik bola 2–5 sm suvda ham cho'kishi mumkin. AQShda 4 yoshgacha cho'kishlarning 69 foizi bola suvda bo'lishi kutilmagan paytda yuz bergan. Hovuz, quduq va ariqqa yo'lni yoping. Chelak va tog'orani ishlatib bo'lgach, darrov bo'shating. 6 yoshgacha vannada yolg'iz qoldirmang. Yosh aka-opasiga ham topshirmang. Shishiriladigan yengcha va doira cho'kishdan saqlamaydi. Suv yonida telefonga qaramang. JSST: cho'kish 1–4 yoshda o'limning to'rtinchi sababi",
+        "manba": [
+          "S196",
+          "S280"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_shirin_mukofot",
+        "afsona": "Ovqatini tugatsa, konfet beraman",
+        "haqiqat": "Ovqat mukofot ham, jazo ham emas: bunday «pora» keyinchalik muammoni ko'paytiradi. Qisqa muddatga ish beradi, lekin bola shirinlik kutishga o'rganib qoladi. Butunlay taqiqlash ham shart emas: taqiq ishtahasini oshirishi mumkin. Ahyon-ahyonda bo'laveradi. Nima va qachon yeyishni siz tanlaysiz, qancha yeyishni bola",
+        "manba": [
+          "S258",
+          "S276"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -26353,6 +26978,36 @@
         "id": "S196",
         "nomi": "AAP HealthyChildren: suv xavfsizligi va kichik bolalar",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Water-Safety-And-Young-Children.aspx"
+      },
+      {
+        "id": "S258",
+        "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
+      },
+      {
+        "id": "S275",
+        "nomi": "AAP HealthyChildren: katta bolalar uchun buster",
+        "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Booster-Seats-for-School-Aged-Children.aspx"
+      },
+      {
+        "id": "S276",
+        "nomi": "AAP HealthyChildren: shakarni kamaytirish yo'llari (2022)",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/How-to-Tame-Your-Childs-Sweet-Tooth.aspx"
+      },
+      {
+        "id": "S280",
+        "nomi": "WHO: cho'kish (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/drowning"
+      },
+      {
+        "id": "S281",
+        "nomi": "WHO: yo'l-transport jarohatlari (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries"
+      },
+      {
+        "id": "S289",
+        "nomi": "Durbin va hamk., JAMA 2003: buster va jarohat xavfi",
+        "url": "https://doi.org/10.1001/jama.289.21.2835"
       }
     ],
     "meta": {
@@ -26699,6 +27354,50 @@
           "S256"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_vahima",
+        "afsona": "Uyqusida chinqirsa, silkitib uyg'otish kerak",
+        "haqiqat": "Bu tungi vahima bo'lishi mumkin: kichik va maktabgacha yoshda, ko'pincha tunning boshida uchraydi. Bola aslida uxlab yotadi: sizni tanimasligi, itarishi, terlashi, tez nafas olishi mumkin. Ertalab eslamaydi. O'rnidan turib ketsa, ohista ushlab qoling. Ko'pi qisqa bo'ladi, keyin o'zi tinch uxlaydi. Yomon tush boshqa: ko'pincha tunning ikkinchi yarmida bo'ladi, bola uyg'onib yig'laydi. Uni quchoqlab yupating. Shifokorga: tez-tez takrorlansa, 30 daqiqadan uzoq davom etsa, tanasi tortishsa, qotib qolsa yoki so'lagi oqsa",
+        "manba": [
+          "S55"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_antibiotik",
+        "afsona": "Shamollasa, antibiotik bersa, tez tuzaladi",
+        "haqiqat": "Burnidan sariq yoki yashil suyuqlik kelishi ham har doim bakteriya degani emas. Keraksiz antibiotikning nojo'ya ta'siri bor, mikrobni ham ko'niktiradi: keyin kerak bo'lganda dori yaxshi ishlamaydi. Shamollash odatda 7–10 kunda sekin o'tadi. Ko'proq dam olsin va suyuqlik ichsin. Shifokorga: qulog'i og'risa, juda uyquchan bo'lsa, burun oqishi 10–14 kundan yoki kunduzgi yo'tal 10 kundan oshsa. Nafas olishi qiynalsa yoki labi ko'karsa, kutmang: tez yordam, 103 yoki 112",
+        "manba": [
+          "S274",
+          "S282",
+          "S226",
+          "S225"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_tish_ozi",
+        "afsona": "Katta bo'ldi, tishini o'zi yuvsin",
+        "haqiqat": "3–6 yoshda no'xatdek ftorli pasta yetadi. Taxminan 6 yoshgacha pastani o'zingiz surting, 7–8 yoshgacha yuvishiga yordam bering. Kuniga kamida ikki marta: nonushtadan keyin va uyqudan oldin. Pastani tupursin, lekin og'zini chaymasin. O'zi yuvadigan bo'lgach ham, 10 yoshgacha qarab turing. AQShda 2–5 yoshli deyarli har to'rtinchi bolaning sut tishida kariyes bor",
+        "manba": [
+          "S277",
+          "S278",
+          "S203"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_uyqu_vaqti",
+        "afsona": "Charchasa, o'zi uxlaydi, vaqti muhim emas",
+        "haqiqat": "3–5 yoshda sutkada 10–13 soat: bunga kunduzgi uyqu ham kiradi. Uyqudan kamida 1 soat oldin ekranlarni o'chiring. Tartib bir xil bo'lsin: tish yuvish, kitob, uyqu. Uyg'onish vaqti ham dam olish kuni o'zgarmasin. Uyqu yetmasa, bola jizzaki bo'lishi, diqqati tarqashi mumkin. Britaniyadagi 10 mingdan ortiq bola kuzatuvida uxlash vaqti tartibsiz bolalarda xulq qiyinchiligi ko'proq bo'lgan, tartibga tushgach, kamaygan. Bu bog'liqlik, sababi isbotlanmagan",
+        "manba": [
+          "S04",
+          "S05",
+          "S279",
+          "S290"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -26779,6 +27478,11 @@
         "url": "https://www.who.int/publications/i/item/9789241550536"
       },
       {
+        "id": "S05",
+        "nomi": "AASM: bolalar uyqu davomiyligi konsensusi (2016)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308"
+      },
+      {
         "id": "S14",
         "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
         "url": "https://www.healthychildren.org"
@@ -26822,6 +27526,11 @@
         "id": "S48",
         "nomi": "Bright Futures/AAP: profilaktik ko'riklar jadvali (Periodicity Schedule, 2025)",
         "url": "https://downloads.aap.org/AAP/PDF/periodicity_schedule.pdf"
+      },
+      {
+        "id": "S55",
+        "nomi": "AAP HealthyChildren: Nightmares, Night Terrors & Sleepwalking; Petit va hamk., JAMA Pediatr 2015",
+        "url": "https://doi.org/10.1001/jamapediatrics.2015.127"
       },
       {
         "id": "S57",
@@ -26894,6 +27603,21 @@
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Swim-Lessons.aspx"
       },
       {
+        "id": "S203",
+        "nomi": "AAP HealthyChildren: tish parvarishi",
+        "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Brushing-Up-on-Oral-Health-Never-Too-Early-to-Start.aspx"
+      },
+      {
+        "id": "S225",
+        "nomi": "AAP HealthyChildren: yo'tal belgilari",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Cough"
+      },
+      {
+        "id": "S226",
+        "nomi": "AAP HealthyChildren: bolalarda shamollash",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Children-and-Colds.aspx"
+      },
+      {
         "id": "S256",
         "nomi": "AAP HealthyChildren: isitma belgilari va parvarishi",
         "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fever"
@@ -26902,6 +27626,36 @@
         "id": "S257",
         "nomi": "AAP HealthyChildren: isitmadan qo'rqmaslik",
         "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-Without-Fear.aspx"
+      },
+      {
+        "id": "S274",
+        "nomi": "AAP HealthyChildren: antibiotik qachon kerak, qachon kerak emas (2022)",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Antibiotics-for-a-Sore-Throat-Cough-or-Runny-Nose.aspx"
+      },
+      {
+        "id": "S277",
+        "nomi": "AAP HealthyChildren: tish yuvishni osonlashtirish",
+        "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/How-do-I-get-my-preschooler-to-let-me-brush-her-teeth.aspx"
+      },
+      {
+        "id": "S278",
+        "nomi": "AAP HealthyChildren: bolada kariyesning oldini olish (2025)",
+        "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Teething-and-Dental-Hygiene.aspx"
+      },
+      {
+        "id": "S279",
+        "nomi": "AAP HealthyChildren: bolaga necha soat uyqu kerak (2026)",
+        "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/healthy-sleep-habits-how-many-hours-does-your-child-need.aspx"
+      },
+      {
+        "id": "S282",
+        "nomi": "WHO: antibiotikka chidamli mikroblar (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
+      },
+      {
+        "id": "S290",
+        "nomi": "Kelly va hamk., Pediatrics 2013: uxlash vaqti va xulq",
+        "url": "https://doi.org/10.1542/peds.2013-1906"
       }
     ],
     "meta": {
@@ -27284,6 +28038,35 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_maktabga",
+        "afsona": "Harf va sonni bilsa, maktabga tayyor",
+        "haqiqat": "AAP: muloqot, hissiyot va xulq ko'nikmalari ham maktabda shuncha muhim. Muhim ko'nikmalar: o'zini tiyish, ko'rsatmaga amal qilish, hissini aytish, gapirish va tinglash. Harf tovushi, son va shakllar ham shu ro'yxatda bor. Harf va sonni shoshirib o'rgatishning ustunligi yo'q. Bosim bo'lsa, keyin o'qishga qarshilik qilishi mumkin",
+        "manba": [
+          "S271",
+          "S272"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_oyin",
+        "afsona": "O'ynaganicha dars qilsin",
+        "haqiqat": "Tadqiqotlarda o'yin rejalash, boshqalar bilan chiqishish va hissini boshqarishga yordam bergan. Til va hisobga ham foydasi bor. Bog'cha oldidan xavotirlangan 3–4 yoshli bolalar 15 daqiqa o'ynagach, ertak tinglaganlarga qaraganda ko'proq yengil tortgan. Xayoliy o'yinga vaqt va joy bering, qoidasini o'zi tuzsin. Ozgina zerikish ham foydali: ijodga yo'l ochadi",
+        "manba": [
+          "S273"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_nega",
+        "afsona": "Nega-nega deyavermasin, javob bermasam, o'zi to'xtaydi",
+        "haqiqat": "Oddiy va qisqa javobni bola diqqat bilan tinglaydi, uzun tushuntirishdan chalg'iydi. «Bilmayman» desa bo'ladi: birga kitobdan qarang. Javobni o'ylab topmang. Savolni jiddiy qabul qilish qiziqishini oziqlantiradi va aniq fikrlashga o'rgatadi. 3–5 yoshli 42 bola qatnashgan tajribada sababi aytilsa, bola davomini so'ragan, aytilmasa, o'sha savolni takrorlagan",
+        "manba": [
+          "S272",
+          "S288"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -27452,6 +28235,26 @@
         "id": "S169",
         "nomi": "Harvard Center on the Developing Child: Brain Architecture",
         "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
+      },
+      {
+        "id": "S271",
+        "nomi": "AAP HealthyChildren: bolangiz maktabga tayyormi? (2019)",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Is-Your-Child-Ready-for-School.aspx"
+      },
+      {
+        "id": "S272",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning fikrlashi",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Cognitive-Development-In-Preschool-Children.aspx"
+      },
+      {
+        "id": "S273",
+        "nomi": "AAP HealthyChildren: o'yinning kuchi (2023)",
+        "url": "https://www.healthychildren.org/English/family-life/power-of-play/Pages/the-power-of-play-how-fun-and-games-help-children-thrive.aspx"
+      },
+      {
+        "id": "S288",
+        "nomi": "Frazier va hamk., Child Dev 2009: bolalarning «nega» savollari",
+        "url": "https://doi.org/10.1111/j.1467-8624.2009.01356.x"
       }
     ],
     "meta": {
@@ -27770,6 +28573,38 @@
           "S58"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_xayoliy_dost",
+        "afsona": "Ko'rinmas do'sti bilan gaplashsa, demak kasal",
+        "haqiqat": "Bu bolaning yolg'izligi yoki haqiqiy do'sti yo'qligini bildirmaydi. Kuzatuvda 7 yoshgacha bolalarning 65 foizida qachondir xayoliy do'st bo'lgan. Ustidan kulmang. O'yinga chaqirsa, qo'shiling, lekin o'yinni o'zi boshqarsin. Odatda vaqt o'tib, o'zi yo'qoladi. Shifokor bilan gaplashing: xayoliy do'sti hech «ketmasa», qo'rqitsa yoki zo'ravonlikka undasa; bolaning muloqoti, gapi, diqqati yoki ozodaligi birdan o'zgarsa",
+        "manba": [
+          "S265",
+          "S284",
+          "S266"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_qorongi",
+        "afsona": "Qorong'idan qo'rqsa, qo'rqoq bo'lib o'sadi",
+        "haqiqat": "Qorong'ida yolg'iz qolishdan qo'rqish bolalarda ko'p uchraydi. Ko'p qo'rquv yengil bo'ladi, qo'llab-quvvatlansa, o'zi o'tib ketadi. Ayniqsa tengdoshlari oldida kulmang yoki kamsitmang. «Botir bo'l» deb majburlamang: qo'rquvni yengishga vaqt kerak. Yomon tush ko'rsa, xohlasa chiroqni yoqib qo'ying, soyadan qo'rqsa, uni yo'qoting. Qo'rqinchli film va videolardan saqlang. Qo'rquv uzoq davom etib, kundalik hayotiga xalaqit bersa, bolalar psixologiga boring",
+        "manba": [
+          "S202",
+          "S55"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_yigi_ogil",
+        "afsona": "O'g'il bola yig'lamaydi",
+        "haqiqat": "YUNISEF «o'g'il bola yig'lamaydi» demaslikni, yig'lash mumkinligini aytishni maslahat beradi. 166 tadqiqot tahlilida o'g'il va qiz bolalarning hissiyot bildirishidagi farq juda kichik chiqqan. Hissini tushunganingizni ayting: «Xafa bo'lding, o'yinchog'ing sindi». Hissi mumkin, urishi mumkin emas: buni ham ochiq ayting",
+        "manba": [
+          "S283",
+          "S285",
+          "S267"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -27926,6 +28761,41 @@
         "id": "S202",
         "nomi": "AAP HealthyChildren: bolalar qo'rquvi va xavotiri",
         "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Understanding-Childhood-Fears-and-Anxieties.aspx"
+      },
+      {
+        "id": "S55",
+        "nomi": "AAP HealthyChildren: Nightmares, Night Terrors & Sleepwalking; Petit va hamk., JAMA Pediatr 2015",
+        "url": "https://doi.org/10.1001/jamapediatrics.2015.127"
+      },
+      {
+        "id": "S265",
+        "nomi": "AAP HealthyChildren: bolaning xayoliy do'sti bor, xavotirlanaymi? (2021)",
+        "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/invisible-friend-should-i-be-concerned.aspx"
+      },
+      {
+        "id": "S266",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning his-tuyg'usi",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Emotional-Development-in-Preschoolers.aspx"
+      },
+      {
+        "id": "S267",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning muloqoti",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Social-Development-in-Preschoolers.aspx"
+      },
+      {
+        "id": "S283",
+        "nomi": "UNICEF Tailand: ijobiy va qattiqqo'l tarbiya",
+        "url": "https://www.unicef.org/thailand/stories/positive-parenting-vs-strict-parenting"
+      },
+      {
+        "id": "S284",
+        "nomi": "Taylor va hamk., Dev Psychol 2004: xayoliy do'stlar",
+        "url": "https://doi.org/10.1037/0012-1649.40.6.1173"
+      },
+      {
+        "id": "S285",
+        "nomi": "Chaplin va Aldao, Psychol Bull 2013: o'g'il va qiz bolalarda hissiyot (meta-tahlil)",
+        "url": "https://doi.org/10.1037/a0030737"
       }
     ],
     "meta": {
@@ -28248,6 +29118,44 @@
           "S02"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_tashlab",
+        "afsona": "«Tashlab ketaman» desam, tezroq yuradi",
+        "haqiqat": "AAP bunday gapni hazil qilib ham aytmaslikni maslahat beradi. Bola ishonib, kun bo'yi yoki undan ham uzoq qo'rqib yurishi mumkin. 3 yoshda xayol bilan haqiqatni ajratish hali qiyin, 4 yoshda buni o'rgana boshlaydi. O'rniga tanlov bering, ikki-uchtadan oshirmang: «O'zing yurasanmi yoki qo'limdan ushlaysanmi?»",
+        "manba": [
+          "S266"
+        ],
+        "dalil": "B"
+      },
+      {
+        "id": "f_kichrayish",
+        "afsona": "Ukasi tug'ilgach, ataylab kichkina bo'lib olyapti",
+        "haqiqat": "Hojatni o'tkazib yuborishi yoki butilka so'rashi mumkin. U mehringiz hali o'zida ekanini bilmoqchi. «Katta bo'lding-ku» deyish o'rniga kerakli e'tiborni bering. Katta boladek ish tutsa, maqtang. Birga kitob o'qing, o'ynang. Chaqaloqni emizayotganda yoningizga o'tqazing. Kichik yordamga chaqiring: shunda o'zini chetda sezmaydi. Hojatga yoki katta karavotga o'rgatishni chaqaloqdan oldin tugating yoki keyinroqqa qoldiring",
+        "manba": [
+          "S268"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_kattasan",
+        "afsona": "Sen kattasan, yon ber",
+        "haqiqat": "Kattasi «tushunadi» deb doim kichigiga moslashish unda xafalik tug'dirishi mumkin. Mashg'ulotni navbat bilan tanlashsin: bugun biri, ertaga ikkinchisi. Oddiy tortishuvni avval o'zlari hal qilib ko'rsin. Hal qilolmasa, xotirjam va betaraf aralashing, qaror qilishdan oldin ikkalasini tinglang. Uyda hammaga aniq qoida bo'lsin: urish yo'q, yaxshi gapiramiz",
+        "manba": [
+          "S269"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_quchoq",
+        "afsona": "Xohlamasa ham, mehmonni quchoqlab ko'rishsin",
+        "haqiqat": "Buvisi yoki bobosiga ham «hozir quchoqlagim yo'q» desa bo'ladi. Hurmatni boshqa yo'l bilan ko'rsatishni o'rgating. Cho'milish kiyimi yopadigan joylar shaxsiy: ruxsatsiz hech kim qaramaydi va tegmaydi. Yuvintirish va shifokor ko'rigi boshqa. Tana a'zolarini o'z nomi bilan ayting. Kimdir tegsa yoki «hech kimga aytma» desa, sizga aytsin. Ishonishingizni va urishmasligingizni ayting. 24 sinovda bunday saboqlar maktab bolalarining bilimini oshirgan, xavotirini ko'paytirmagan",
+        "manba": [
+          "S204",
+          "S270",
+          "S286"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -28389,6 +29297,36 @@
         "id": "S117",
         "nomi": "Ollendick, Greene va hamk., J Clin Child Adolesc Psychol 2016: CPS va PMT RCT",
         "url": "https://doi.org/10.1080/15374416.2015.1004681"
+      },
+      {
+        "id": "S204",
+        "nomi": "AAP HealthyChildren: yosh bolaning tanasi va shaxsiy chegaralar haqida",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Sexual-Behaviors-Young-Children.aspx"
+      },
+      {
+        "id": "S266",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning his-tuyg'usi",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Emotional-Development-in-Preschoolers.aspx"
+      },
+      {
+        "id": "S268",
+        "nomi": "AAP HealthyChildren: katta farzandni chaqaloqqa tayyorlash (2020)",
+        "url": "https://www.healthychildren.org/English/ages-stages/prenatal/Pages/Preparing-Your-Family-for-a-New-Baby.aspx"
+      },
+      {
+        "id": "S269",
+        "nomi": "AAP HealthyChildren: aka-uka va opa-singil munosabati (2021)",
+        "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/sibling-synergy.aspx"
+      },
+      {
+        "id": "S270",
+        "nomi": "AAP HealthyChildren: bolani jinsiy zo'ravonlikdan asrash (2023)",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Sexual-Abuse.aspx"
+      },
+      {
+        "id": "S286",
+        "nomi": "Walsh va hamk., Cochrane 2015: maktabda tana xavfsizligi saboqlari",
+        "url": "https://doi.org/10.1002/14651858.CD004380.pub3"
       }
     ],
     "meta": {
@@ -28824,6 +29762,37 @@
           "S103"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_kreslo",
+        "afsona": "Katta bo'ldi, kamarning o'zi yetadi",
+        "haqiqat": "Oddiy kamar odatda bo'yi 145 sm ga yetganda, 8–12 yoshda to'g'ri tushadi. Avval o'z kamari bor kreslo. Uning vazn yoki bo'y chegarasi tugagach, buster. Kamar to'g'ri tushsin: pasti son ustidan, tepasi ko'krak va yelka o'rtasidan, bo'yinga tegmasin. 13 yoshgacha orqa o'rindiqda o'tirsin. AQShdagi 3616 avariya tahlilida busterdagi 4–7 yoshli bolalarda jarohat ehtimoli faqat kamar taqqanlarga qaraganda 59 foiz past chiqqan. Yo'l jarohati 5–29 yoshda o'limning birinchi sababi",
+        "manba": [
+          "S275",
+          "S289",
+          "S281"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_chokish",
+        "afsona": "Cho'ksa, baqiradi, eshitaman",
+        "haqiqat": "Kichik bola 2–5 sm suvda ham cho'kishi mumkin. AQShda 4 yoshgacha cho'kishlarning 69 foizi bola suvda bo'lishi kutilmagan paytda yuz bergan. Hovuz, quduq va ariqqa yo'lni yoping. Chelak va tog'orani ishlatib bo'lgach, darrov bo'shating. 6 yoshgacha vannada yolg'iz qoldirmang. Yosh aka-opasiga ham topshirmang. Shishiriladigan yengcha va doira cho'kishdan saqlamaydi. Suv yonida telefonga qaramang. JSST: cho'kish 1–4 yoshda o'limning to'rtinchi sababi",
+        "manba": [
+          "S196",
+          "S280"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_shirin_mukofot",
+        "afsona": "Ovqatini tugatsa, konfet beraman",
+        "haqiqat": "Ovqat mukofot ham, jazo ham emas: bunday «pora» keyinchalik muammoni ko'paytiradi. Qisqa muddatga ish beradi, lekin bola shirinlik kutishga o'rganib qoladi. Butunlay taqiqlash ham shart emas: taqiq ishtahasini oshirishi mumkin. Ahyon-ahyonda bo'laveradi. Nima va qachon yeyishni siz tanlaysiz, qancha yeyishni bola",
+        "manba": [
+          "S258",
+          "S276"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -29022,6 +29991,36 @@
         "id": "S196",
         "nomi": "AAP HealthyChildren: suv xavfsizligi va kichik bolalar",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Water-Safety-And-Young-Children.aspx"
+      },
+      {
+        "id": "S258",
+        "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
+      },
+      {
+        "id": "S275",
+        "nomi": "AAP HealthyChildren: katta bolalar uchun buster",
+        "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Booster-Seats-for-School-Aged-Children.aspx"
+      },
+      {
+        "id": "S276",
+        "nomi": "AAP HealthyChildren: shakarni kamaytirish yo'llari (2022)",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/How-to-Tame-Your-Childs-Sweet-Tooth.aspx"
+      },
+      {
+        "id": "S280",
+        "nomi": "WHO: cho'kish (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/drowning"
+      },
+      {
+        "id": "S281",
+        "nomi": "WHO: yo'l-transport jarohatlari (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries"
+      },
+      {
+        "id": "S289",
+        "nomi": "Durbin va hamk., JAMA 2003: buster va jarohat xavfi",
+        "url": "https://doi.org/10.1001/jama.289.21.2835"
       }
     ],
     "meta": {
@@ -29341,6 +30340,50 @@
           "S99"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_vahima",
+        "afsona": "Uyqusida chinqirsa, silkitib uyg'otish kerak",
+        "haqiqat": "Bu tungi vahima bo'lishi mumkin: kichik va maktabgacha yoshda, ko'pincha tunning boshida uchraydi. Bola aslida uxlab yotadi: sizni tanimasligi, itarishi, terlashi, tez nafas olishi mumkin. Ertalab eslamaydi. O'rnidan turib ketsa, ohista ushlab qoling. Ko'pi qisqa bo'ladi, keyin o'zi tinch uxlaydi. Yomon tush boshqa: ko'pincha tunning ikkinchi yarmida bo'ladi, bola uyg'onib yig'laydi. Uni quchoqlab yupating. Shifokorga: tez-tez takrorlansa, 30 daqiqadan uzoq davom etsa, tanasi tortishsa, qotib qolsa yoki so'lagi oqsa",
+        "manba": [
+          "S55"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_antibiotik",
+        "afsona": "Shamollasa, antibiotik bersa, tez tuzaladi",
+        "haqiqat": "Burnidan sariq yoki yashil suyuqlik kelishi ham har doim bakteriya degani emas. Keraksiz antibiotikning nojo'ya ta'siri bor, mikrobni ham ko'niktiradi: keyin kerak bo'lganda dori yaxshi ishlamaydi. Shamollash odatda 7–10 kunda sekin o'tadi. Ko'proq dam olsin va suyuqlik ichsin. Shifokorga: qulog'i og'risa, juda uyquchan bo'lsa, burun oqishi 10–14 kundan yoki kunduzgi yo'tal 10 kundan oshsa. Nafas olishi qiynalsa yoki labi ko'karsa, kutmang: tez yordam, 103 yoki 112",
+        "manba": [
+          "S274",
+          "S282",
+          "S226",
+          "S225"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_tish_ozi",
+        "afsona": "Katta bo'ldi, tishini o'zi yuvsin",
+        "haqiqat": "3–6 yoshda no'xatdek ftorli pasta yetadi. Taxminan 6 yoshgacha pastani o'zingiz surting, 7–8 yoshgacha yuvishiga yordam bering. Kuniga kamida ikki marta: nonushtadan keyin va uyqudan oldin. Pastani tupursin, lekin og'zini chaymasin. O'zi yuvadigan bo'lgach ham, 10 yoshgacha qarab turing. AQShda 2–5 yoshli deyarli har to'rtinchi bolaning sut tishida kariyes bor",
+        "manba": [
+          "S277",
+          "S278",
+          "S203"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_uyqu_vaqti",
+        "afsona": "Charchasa, o'zi uxlaydi, vaqti muhim emas",
+        "haqiqat": "3–5 yoshda sutkada 10–13 soat: bunga kunduzgi uyqu ham kiradi. Uyqudan kamida 1 soat oldin ekranlarni o'chiring. Tartib bir xil bo'lsin: tish yuvish, kitob, uyqu. Uyg'onish vaqti ham dam olish kuni o'zgarmasin. Uyqu yetmasa, bola jizzaki bo'lishi, diqqati tarqashi mumkin. Britaniyadagi 10 mingdan ortiq bola kuzatuvida uxlash vaqti tartibsiz bolalarda xulq qiyinchiligi ko'proq bo'lgan, tartibga tushgach, kamaygan. Bu bog'liqlik, sababi isbotlanmagan",
+        "manba": [
+          "S04",
+          "S05",
+          "S279",
+          "S290"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -29503,6 +30546,61 @@
         "id": "S43",
         "nomi": "AAP: Prevention of Drowning (2021; 2026 yangilangan)",
         "url": "https://doi.org/10.1542/peds.2021-052227"
+      },
+      {
+        "id": "S05",
+        "nomi": "AASM: bolalar uyqu davomiyligi konsensusi (2016)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308"
+      },
+      {
+        "id": "S55",
+        "nomi": "AAP HealthyChildren: Nightmares, Night Terrors & Sleepwalking; Petit va hamk., JAMA Pediatr 2015",
+        "url": "https://doi.org/10.1001/jamapediatrics.2015.127"
+      },
+      {
+        "id": "S203",
+        "nomi": "AAP HealthyChildren: tish parvarishi",
+        "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Brushing-Up-on-Oral-Health-Never-Too-Early-to-Start.aspx"
+      },
+      {
+        "id": "S225",
+        "nomi": "AAP HealthyChildren: yo'tal belgilari",
+        "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Cough"
+      },
+      {
+        "id": "S226",
+        "nomi": "AAP HealthyChildren: bolalarda shamollash",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/ear-nose-throat/Pages/Children-and-Colds.aspx"
+      },
+      {
+        "id": "S274",
+        "nomi": "AAP HealthyChildren: antibiotik qachon kerak, qachon kerak emas (2022)",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Antibiotics-for-a-Sore-Throat-Cough-or-Runny-Nose.aspx"
+      },
+      {
+        "id": "S277",
+        "nomi": "AAP HealthyChildren: tish yuvishni osonlashtirish",
+        "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/How-do-I-get-my-preschooler-to-let-me-brush-her-teeth.aspx"
+      },
+      {
+        "id": "S278",
+        "nomi": "AAP HealthyChildren: bolada kariyesning oldini olish (2025)",
+        "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Teething-and-Dental-Hygiene.aspx"
+      },
+      {
+        "id": "S279",
+        "nomi": "AAP HealthyChildren: bolaga necha soat uyqu kerak (2026)",
+        "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/healthy-sleep-habits-how-many-hours-does-your-child-need.aspx"
+      },
+      {
+        "id": "S282",
+        "nomi": "WHO: antibiotikka chidamli mikroblar (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
+      },
+      {
+        "id": "S290",
+        "nomi": "Kelly va hamk., Pediatrics 2013: uxlash vaqti va xulq",
+        "url": "https://doi.org/10.1542/peds.2013-1906"
       }
     ],
     "meta": {
@@ -29919,6 +31017,34 @@
           "S01"
         ],
         "dalil": "B"
+      },
+      {
+        "id": "f_maktabga",
+        "afsona": "Harf va sonni bilsa, maktabga tayyor",
+        "haqiqat": "AAP: muloqot, hissiyot va xulq ko'nikmalari ham maktabda shuncha muhim. Muhim ko'nikmalar: o'zini tiyish, ko'rsatmaga amal qilish, hissini aytish, gapirish va tinglash. Harf tovushi, son va shakllar ham shu ro'yxatda bor. Harf va sonni shoshirib o'rgatishning ustunligi yo'q. Bosim bo'lsa, keyin o'qishga qarshilik qilishi mumkin",
+        "manba": [
+          "S271",
+          "S272"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_barmoq_sanash",
+        "afsona": "Barmoq bilan sanasa, hisobni o'rganmay qoladi",
+        "haqiqat": "Fransiyada 5–6 yoshli 328 bola qatnashgan. Barmoq bilan sanamaydigan bolalarga shu o'rgatilgach, to'g'ri javob 37 foizdan 77 foizga chiqqan. O'rgatilmagan guruhda o'sish kichik: 40 foizdan 48 foizga. Natija yana ikki kichik sinovda takrorlangan. Har to'rt boladan biriga bu usul o'tmagan. Bola hali son ma'nosini tushunmasa, shoshilmang",
+        "manba": [
+          "S287"
+        ],
+        "dalil": "B"
+      },
+      {
+        "id": "f_oyin",
+        "afsona": "O'ynaganicha dars qilsin",
+        "haqiqat": "Tadqiqotlarda o'yin rejalash, boshqalar bilan chiqishish va hissini boshqarishga yordam bergan. Til va hisobga ham foydasi bor. Bog'cha oldidan xavotirlangan 3–4 yoshli bolalar 15 daqiqa o'ynagach, ertak tinglaganlarga qaraganda ko'proq yengil tortgan. Xayoliy o'yinga vaqt va joy bering, qoidasini o'zi tuzsin. Ozgina zerikish ham foydali: ijodga yo'l ochadi",
+        "manba": [
+          "S273"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -30096,6 +31222,26 @@
         "id": "S169",
         "nomi": "Harvard Center on the Developing Child: Brain Architecture",
         "url": "https://developingchild.harvard.edu/key-concept/brain-architecture/"
+      },
+      {
+        "id": "S271",
+        "nomi": "AAP HealthyChildren: bolangiz maktabga tayyormi? (2019)",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Is-Your-Child-Ready-for-School.aspx"
+      },
+      {
+        "id": "S272",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning fikrlashi",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Cognitive-Development-In-Preschool-Children.aspx"
+      },
+      {
+        "id": "S273",
+        "nomi": "AAP HealthyChildren: o'yinning kuchi (2023)",
+        "url": "https://www.healthychildren.org/English/family-life/power-of-play/Pages/the-power-of-play-how-fun-and-games-help-children-thrive.aspx"
+      },
+      {
+        "id": "S287",
+        "nomi": "Poletti va hamk., Child Dev 2025: barmoq bilan sanashni o'rgatish",
+        "url": "https://doi.org/10.1111/cdev.14146"
       }
     ],
     "meta": {
@@ -30414,6 +31560,38 @@
           "S49"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_xayoliy_dost",
+        "afsona": "Ko'rinmas do'sti bilan gaplashsa, demak kasal",
+        "haqiqat": "Bu bolaning yolg'izligi yoki haqiqiy do'sti yo'qligini bildirmaydi. Kuzatuvda 7 yoshgacha bolalarning 65 foizida qachondir xayoliy do'st bo'lgan. Ustidan kulmang. O'yinga chaqirsa, qo'shiling, lekin o'yinni o'zi boshqarsin. Odatda vaqt o'tib, o'zi yo'qoladi. Shifokor bilan gaplashing: xayoliy do'sti hech «ketmasa», qo'rqitsa yoki zo'ravonlikka undasa; bolaning muloqoti, gapi, diqqati yoki ozodaligi birdan o'zgarsa",
+        "manba": [
+          "S265",
+          "S284",
+          "S266"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_qorongi",
+        "afsona": "Qorong'idan qo'rqsa, qo'rqoq bo'lib o'sadi",
+        "haqiqat": "Qorong'ida yolg'iz qolishdan qo'rqish bolalarda ko'p uchraydi. Ko'p qo'rquv yengil bo'ladi, qo'llab-quvvatlansa, o'zi o'tib ketadi. Ayniqsa tengdoshlari oldida kulmang yoki kamsitmang. «Botir bo'l» deb majburlamang: qo'rquvni yengishga vaqt kerak. Yomon tush ko'rsa, xohlasa chiroqni yoqib qo'ying, soyadan qo'rqsa, uni yo'qoting. Qo'rqinchli film va videolardan saqlang. Qo'rquv uzoq davom etib, kundalik hayotiga xalaqit bersa, bolalar psixologiga boring",
+        "manba": [
+          "S202",
+          "S55"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_yigi_ogil",
+        "afsona": "O'g'il bola yig'lamaydi",
+        "haqiqat": "YUNISEF «o'g'il bola yig'lamaydi» demaslikni, yig'lash mumkinligini aytishni maslahat beradi. 166 tadqiqot tahlilida o'g'il va qiz bolalarning hissiyot bildirishidagi farq juda kichik chiqqan. Hissini tushunganingizni ayting: «Xafa bo'lding, o'yinchog'ing sindi». Hissi mumkin, urishi mumkin emas: buni ham ochiq ayting",
+        "manba": [
+          "S283",
+          "S285",
+          "S267"
+        ],
+        "dalil": "B"
       }
     ],
     "metodlar": [
@@ -30596,6 +31774,46 @@
         "id": "S14",
         "nomi": "AAP HealthyChildren.org — reflekslar, kolika, tish, hojatxona, jahl chiqishi, bo'g'ilish",
         "url": "https://www.healthychildren.org"
+      },
+      {
+        "id": "S55",
+        "nomi": "AAP HealthyChildren: Nightmares, Night Terrors & Sleepwalking; Petit va hamk., JAMA Pediatr 2015",
+        "url": "https://doi.org/10.1001/jamapediatrics.2015.127"
+      },
+      {
+        "id": "S202",
+        "nomi": "AAP HealthyChildren: bolalar qo'rquvi va xavotiri",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Understanding-Childhood-Fears-and-Anxieties.aspx"
+      },
+      {
+        "id": "S265",
+        "nomi": "AAP HealthyChildren: bolaning xayoliy do'sti bor, xavotirlanaymi? (2021)",
+        "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/invisible-friend-should-i-be-concerned.aspx"
+      },
+      {
+        "id": "S266",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning his-tuyg'usi",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Emotional-Development-in-Preschoolers.aspx"
+      },
+      {
+        "id": "S267",
+        "nomi": "AAP HealthyChildren: maktabgacha yoshdagi bolaning muloqoti",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Social-Development-in-Preschoolers.aspx"
+      },
+      {
+        "id": "S283",
+        "nomi": "UNICEF Tailand: ijobiy va qattiqqo'l tarbiya",
+        "url": "https://www.unicef.org/thailand/stories/positive-parenting-vs-strict-parenting"
+      },
+      {
+        "id": "S284",
+        "nomi": "Taylor va hamk., Dev Psychol 2004: xayoliy do'stlar",
+        "url": "https://doi.org/10.1037/0012-1649.40.6.1173"
+      },
+      {
+        "id": "S285",
+        "nomi": "Chaplin va Aldao, Psychol Bull 2013: o'g'il va qiz bolalarda hissiyot (meta-tahlil)",
+        "url": "https://doi.org/10.1037/a0030737"
       }
     ],
     "meta": {
@@ -30923,6 +32141,26 @@
           "S68"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_kattasan",
+        "afsona": "Sen kattasan, yon ber",
+        "haqiqat": "Kattasi «tushunadi» deb doim kichigiga moslashish unda xafalik tug'dirishi mumkin. Mashg'ulotni navbat bilan tanlashsin: bugun biri, ertaga ikkinchisi. Oddiy tortishuvni avval o'zlari hal qilib ko'rsin. Hal qilolmasa, xotirjam va betaraf aralashing, qaror qilishdan oldin ikkalasini tinglang. Uyda hammaga aniq qoida bo'lsin: urish yo'q, yaxshi gapiramiz",
+        "manba": [
+          "S269"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_quchoq",
+        "afsona": "Xohlamasa ham, mehmonni quchoqlab ko'rishsin",
+        "haqiqat": "Buvisi yoki bobosiga ham «hozir quchoqlagim yo'q» desa bo'ladi. Hurmatni boshqa yo'l bilan ko'rsatishni o'rgating. Cho'milish kiyimi yopadigan joylar shaxsiy: ruxsatsiz hech kim qaramaydi va tegmaydi. Yuvintirish va shifokor ko'rigi boshqa. Tana a'zolarini o'z nomi bilan ayting. Kimdir tegsa yoki «hech kimga aytma» desa, sizga aytsin. Ishonishingizni va urishmasligingizni ayting. 24 sinovda bunday saboqlar maktab bolalarining bilimini oshirgan, xavotirini ko'paytirmagan",
+        "manba": [
+          "S204",
+          "S270",
+          "S286"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -31087,6 +32325,26 @@
         "id": "S197",
         "nomi": "AAP HealthyChildren: chaqaloq uchun suv xavfsizligi va kuyishning oldini olish",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Infant-Water-Safety.aspx"
+      },
+      {
+        "id": "S204",
+        "nomi": "AAP HealthyChildren: yosh bolaning tanasi va shaxsiy chegaralar haqida",
+        "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Sexual-Behaviors-Young-Children.aspx"
+      },
+      {
+        "id": "S269",
+        "nomi": "AAP HealthyChildren: aka-uka va opa-singil munosabati (2021)",
+        "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/sibling-synergy.aspx"
+      },
+      {
+        "id": "S270",
+        "nomi": "AAP HealthyChildren: bolani jinsiy zo'ravonlikdan asrash (2023)",
+        "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Sexual-Abuse.aspx"
+      },
+      {
+        "id": "S286",
+        "nomi": "Walsh va hamk., Cochrane 2015: maktabda tana xavfsizligi saboqlari",
+        "url": "https://doi.org/10.1002/14651858.CD004380.pub3"
       }
     ],
     "meta": {
@@ -31514,6 +32772,37 @@
           "S01"
         ],
         "dalil": "A"
+      },
+      {
+        "id": "f_kreslo",
+        "afsona": "Katta bo'ldi, kamarning o'zi yetadi",
+        "haqiqat": "Oddiy kamar odatda bo'yi 145 sm ga yetganda, 8–12 yoshda to'g'ri tushadi. Avval o'z kamari bor kreslo. Uning vazn yoki bo'y chegarasi tugagach, buster. Kamar to'g'ri tushsin: pasti son ustidan, tepasi ko'krak va yelka o'rtasidan, bo'yinga tegmasin. 13 yoshgacha orqa o'rindiqda o'tirsin. AQShdagi 3616 avariya tahlilida busterdagi 4–7 yoshli bolalarda jarohat ehtimoli faqat kamar taqqanlarga qaraganda 59 foiz past chiqqan. Yo'l jarohati 5–29 yoshda o'limning birinchi sababi",
+        "manba": [
+          "S275",
+          "S289",
+          "S281"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_chokish",
+        "afsona": "Cho'ksa, baqiradi, eshitaman",
+        "haqiqat": "Kichik bola 2–5 sm suvda ham cho'kishi mumkin. AQShda 4 yoshgacha cho'kishlarning 69 foizi bola suvda bo'lishi kutilmagan paytda yuz bergan. Hovuz, quduq va ariqqa yo'lni yoping. Chelak va tog'orani ishlatib bo'lgach, darrov bo'shating. 6 yoshgacha vannada yolg'iz qoldirmang. Yosh aka-opasiga ham topshirmang. Shishiriladigan yengcha va doira cho'kishdan saqlamaydi. Suv yonida telefonga qaramang. JSST: cho'kish 1–4 yoshda o'limning to'rtinchi sababi",
+        "manba": [
+          "S196",
+          "S280"
+        ],
+        "dalil": "A"
+      },
+      {
+        "id": "f_shirin_mukofot",
+        "afsona": "Ovqatini tugatsa, konfet beraman",
+        "haqiqat": "Ovqat mukofot ham, jazo ham emas: bunday «pora» keyinchalik muammoni ko'paytiradi. Qisqa muddatga ish beradi, lekin bola shirinlik kutishga o'rganib qoladi. Butunlay taqiqlash ham shart emas: taqiq ishtahasini oshirishi mumkin. Ahyon-ahyonda bo'laveradi. Nima va qachon yeyishni siz tanlaysiz, qancha yeyishni bola",
+        "manba": [
+          "S258",
+          "S276"
+        ],
+        "dalil": "A"
       }
     ],
     "metodlar": [
@@ -31693,6 +32982,36 @@
         "id": "S196",
         "nomi": "AAP HealthyChildren: suv xavfsizligi va kichik bolalar",
         "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Water-Safety-And-Young-Children.aspx"
+      },
+      {
+        "id": "S258",
+        "nomi": "AAP HealthyChildren: ovqat ustidagi janjallar",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Tips-for-Preventing-Food-Hassles.aspx"
+      },
+      {
+        "id": "S275",
+        "nomi": "AAP HealthyChildren: katta bolalar uchun buster",
+        "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Booster-Seats-for-School-Aged-Children.aspx"
+      },
+      {
+        "id": "S276",
+        "nomi": "AAP HealthyChildren: shakarni kamaytirish yo'llari (2022)",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/How-to-Tame-Your-Childs-Sweet-Tooth.aspx"
+      },
+      {
+        "id": "S280",
+        "nomi": "WHO: cho'kish (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/drowning"
+      },
+      {
+        "id": "S281",
+        "nomi": "WHO: yo'l-transport jarohatlari (faktlar varaqasi)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries"
+      },
+      {
+        "id": "S289",
+        "nomi": "Durbin va hamk., JAMA 2003: buster va jarohat xavfi",
+        "url": "https://doi.org/10.1001/jama.289.21.2835"
       }
     ],
     "meta": {

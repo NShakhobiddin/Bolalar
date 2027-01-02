@@ -279,6 +279,78 @@
   "f_suttishi": {
    "manba_maydon": "kutubxona/afsonalar.json: f_suttishi",
    "matn": "Birinchi tishdan boshlab kuniga ikki marta tozalang: guruch donasidek ftorli pasta yetadi."
+  },
+  "f_xayoliy_dost": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_xayoliy_dost",
+   "matn": "Xayoliy doʻst koʻpincha odatiy hol: bola u bilan muloqotni mashq qiladi."
+  },
+  "f_qorongi": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_qorongi",
+   "matn": "Qorongʻidan qoʻrqish odatiy: ustidan kulmang, majburlamang, yonida ekaningizni ayting."
+  },
+  "f_tashlab": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tashlab",
+   "matn": "«Tashlab ketaman» deb qoʻrqitmang: bola bunga ishonib, uzoq qoʻrqib yurishi mumkin."
+  },
+  "f_vahima": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_vahima",
+   "matn": "Uyqusida chinqirsa, uygʻotmang: urilib olmasin, xotirjam yonida turing."
+  },
+  "f_yigi_ogil": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_yigi_ogil",
+   "matn": "Oʻgʻil bola ham yigʻlasa boʻladi: taqiqlamang, hissini soʻz bilan ayting."
+  },
+  "f_kichrayish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kichrayish",
+   "matn": "Chaqaloq tugʻilgach, «kichkina boʻlib olishi» odatiy: koyimang, unga alohida vaqt ajrating."
+  },
+  "f_kattasan": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kattasan",
+   "matn": "Doim kattasidan yon berishni soʻramang: navbat qiling, ikkalasini ham tinglang."
+  },
+  "f_quchoq": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_quchoq",
+   "matn": "Quchoqlashga majburlamang: salom bersa yetadi. Tanasi haqida «yoʻq» deya olsin."
+  },
+  "f_maktabga": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_maktabga",
+   "matn": "Maktabga tayyorlik faqat harf emas: tinglashni, kutishni, kelishishni ham oʻynab oʻrgating."
+  },
+  "f_barmoq_sanash": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_barmoq_sanash",
+   "matn": "5–6 yoshda barmoq bilan sanashni taqiqlamang: bu qoʻshishni oʻrganishga yordam beradi."
+  },
+  "f_oyin": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_oyin",
+   "matn": "Oʻyin ham dars: bola unda rejalashni, kelishishni va oʻzini tiyishni oʻrganadi."
+  },
+  "f_nega": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_nega",
+   "matn": "«Nega?»siga qisqa va rost javob bering. Bilmasangiz, «Birga topamiz» deng."
+  },
+  "f_antibiotik": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_antibiotik",
+   "matn": "Shamollashni virus chaqiradi, antibiotik unga kor qilmaydi: faqat shifokor yozsa bering."
+  },
+  "f_kreslo": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_kreslo",
+   "matn": "Boʻyi taxminan 145 sm boʻlguncha kamarning oʻzi yetmaydi: avtokreslo, keyin buster kerak."
+  },
+  "f_chokish": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_chokish",
+   "matn": "Choʻkish jim va tez boʻladi: suv yonida bola qoʻlingiz yetadigan joyda boʻlsin."
+  },
+  "f_shirin_mukofot": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_shirin_mukofot",
+   "matn": "Shirinlikni mukofot qilmang: bola keyin har yaxshi ishiga shirinlik kutadi."
+  },
+  "f_tish_ozi": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_tish_ozi",
+   "matn": "7–8 yoshgacha yordam kerak: tishini avval siz yuving, keyin oʻzi tugatsin."
+  },
+  "f_uyqu_vaqti": {
+   "manba_maydon": "kutubxona/afsonalar.json: f_uyqu_vaqti",
+   "matn": "Har kuni bir vaqtda uxlating: 3–5 yoshda sutkada 10–13 soat uyqu kerak."
   }
  }
 }
