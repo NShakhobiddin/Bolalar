@@ -12,6 +12,7 @@ import {
   yoshYozuvi,
 } from '../yosh'
 import { Gildirak } from './Gildirak'
+import { Tasdiq } from './Tasdiq'
 
 export interface BolaMalumoti {
   ism: string
@@ -44,6 +45,7 @@ export function BolaShakli({ boshlangich, tugmaMatni, saqla, children }: Props) 
   const [oy, setOy] = useState(boshi.m)
   const [yil, setYil] = useState(boshi.y)
   const [urindi, setUrindi] = useState(false)
+  const [bugunmi, setBugunmi] = useState(false)
 
   // Gʻildirak aylantirilganda Telegram ilovani yopib yubormasin.
   useEffect(() => {
@@ -77,6 +79,12 @@ export function BolaShakli({ boshlangich, tugmaMatni, saqla, children }: Props) 
     e.preventDefault()
     setUrindi(true)
     if (sabab) return
+    // Gʻildirakka tegilmagan boʻlishi mumkin: unda katta bolaga chaqaloq maslahati chiqardi.
+    if (sanaMatni(sana) === sanaMatni(bugun) && boshlangich?.tugilgan !== sanaMatni(sana)) setBugunmi(true)
+    else tayyor()
+  }
+
+  function tayyor() {
     saqla({ ism: ism.trim().slice(0, ISM_UZUNLIGI), tugilgan: sanaMatni(sana) })
   }
 
@@ -122,6 +130,17 @@ export function BolaShakli({ boshlangich, tugmaMatni, saqla, children }: Props) 
         {tugmaMatni}
       </button>
       {children}
+      {bugunmi && (
+        <Tasdiq
+          matn={t('bola.bugun_savol')}
+          ha={t('bola.bugun_ha')}
+          yoq={t('bola.bugun_yoq')}
+          javob={(ha) => {
+            setBugunmi(false)
+            if (ha) tayyor()
+          }}
+        />
+      )}
     </form>
   )
 }

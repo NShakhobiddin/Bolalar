@@ -92,7 +92,9 @@ Tavsif, qisqa tavsif va buyruqlar BotFather da qoʻyilmaydi: @polaponim_bot ga `
 
 ## Aloqa akkaunti (onalar yozadi)
 
-Egasi qarori (2026-12-29): onalar uchun alohida Telegram akkaunt ochiladi. Manzil ochilgach shu yerga yoziladi: `____`.
+Egasi qarori (2026-12-29): onalar uchun alohida Telegram akkaunt ochiladi. Akkaunt ochildi (egasi, 2027-01-02), @nomi kutilmoqda: `____`.
+
+Manzil va ishlab chiquvchi nomi ikki joyda turadi, sinov ularning bir xilligini tekshiradi: `kontent/aloqa.json` (ilova profilidagi «Bizga yozish») va `ilova/tgcloud/lib/matnlar.js`, `ALOQA` (botning yordam xabari). Boʻsh tursa, ikkalasida ham hech narsa chiqmaydi.
 
 Telegram qoidasi (telegram.org/faq, 2026-12-29): har akkauntga alohida mobil raqam kerak; username lotin harfi, raqam va pastki chiziqdan iborat va hammaga koʻrinadi; raqamni kim koʻrishi Settings → Privacy and Security → Phone Number da, ikki bosqichli himoya shu boʻlimda yoqiladi. Raqam, kod va parol repozitoriyga yoki chatga yozilmaydi.
 

@@ -4,7 +4,7 @@
 import { db } from 'sdk'
 import { eq } from 'sdk/db'
 import { obunachilar } from '../schema.js'
-import { ASOSIY_TIL, m, tilniTanla, YOQILGAN_TILLAR, TIL_NOMLARI } from '../lib/matnlar.js'
+import { ALOQA, ASOSIY_TIL, m, tilniTanla, YOQILGAN_TILLAR, TIL_NOMLARI } from '../lib/matnlar.js'
 import { obunachiniOl, obunachiniQosh, eslatmaniQoy } from '../lib/obunachi.js'
 import { profilniQoy } from '../lib/profil.js'
 import {
@@ -74,7 +74,8 @@ async function tilSavoli(tgId, til) {
 }
 
 async function yordam(tgId, til) {
-  return yubor(tgId, m(til, 'yordam'), [[await ochishTugmasi(til)]])
+  const matn = m(til, 'yordam') + (ALOQA ? `\n\n${m(til, 'yordam_aloqa', { akkaunt: ALOQA })}` : '')
+  return yubor(tgId, matn, [[await ochishTugmasi(til)]])
 }
 
 async function admin(tgId, til) {

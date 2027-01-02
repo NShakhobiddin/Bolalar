@@ -23,6 +23,7 @@ Tekshiruv: `node skriptlar/tekshir.mjs` (ilova yigʻilganda ham ishlaydi). U qam
 | `bosh-rasmlar.json` | «Bugun»ning katta rasmlari: har koʻnikma, afsona va oʻyin boʻlmagan mashgʻulotga bittadan | — |
 | `yonalishlar.json` | Toʻrt yoʻnalish: bazadagi `soha` belgisi qaysi yoʻnalishga kirishi | 4 |
 | `uz/bosqichlar.json`, `ru/bosqichlar.json` | Yosh bosqichi nomi, har biri bazadagi bitta koʻnikmadan (`manba_maydon`) | 13 |
+| `aloqa.json` | Onalar yozadigan akkaunt va ishlab chiquvchi nomi (profildagi «Bizga yozish»). Hozir boʻsh: egasi @nomini berishi kerak | 1 |
 | `uz/interfeys.json` | Tugma, sarlavha va xabarlar | — |
 | `uz/konikmalar/<oy>oy.json` | Koʻnikma va tavsiyalar: «Nima boʻlyapti» jumlasi va «Oʻsish» savoli | 319 |
 | `uz/mashgulotlar.json` | «Bugun sinab koʻring» va «Oʻyin» jumlasi | 228 |

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import aloqa from '../../../kontent/aloqa.json'
 import { TILLAR } from '../kontent'
 import { useIlova, type ProfilJoyi } from '../kontekst'
 import { saqlash, type Profil as ProfilTuri } from '../saqlash'
 import { telegram } from '../telegram'
 import { useTil } from '../til'
 import { BolaShakli } from './BolaShakli'
-import { QalqonBelgisi, QongiroqBelgisi, SavatBelgisi, TilBelgisi, XatBelgisi } from './Belgilar'
+import { QalqonBelgisi, QongiroqBelgisi, SavatBelgisi, SuhbatBelgisi, TilBelgisi, XatBelgisi } from './Belgilar'
 import { Logo } from './Logo'
 import { Qahramonlar } from './Qahramonlar'
 import { Varaqa } from './Varaqa'
@@ -145,6 +146,11 @@ export function Profil({ joy, yopish, yangila, ochirildi }: Props) {
       </section>
 
       <div className="amal-royxat">
+        {aloqa.akkaunt && (
+          <button type="button" className="amal-qator" onClick={() => telegram.suhbatniOch(aloqa.akkaunt)}>
+            <SuhbatBelgisi /> {t('profil.aloqa')}
+          </button>
+        )}
         <button type="button" className="amal-qator" onClick={() => xatoHaqida('profil')}>
           <XatBelgisi /> {t('profil.xato')}
         </button>
@@ -155,6 +161,7 @@ export function Profil({ joy, yopish, yangila, ochirildi }: Props) {
 
       <div className="haqida">
         <Logo />
+        {aloqa.dasturchi && <p className="versiya">{t('profil.dasturchi', { nom: aloqa.dasturchi })}</p>}
         <p className="versiya">{t('profil.versiya', { v: VERSIYA })}</p>
       </div>
     </Varaqa>

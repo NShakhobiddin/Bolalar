@@ -26,6 +26,7 @@ interface TgWebApp {
   onEvent(hodisa: string, ishlovchi: () => void): void
   offEvent(hodisa: string, ishlovchi: () => void): void
   openLink(url: string): void
+  openTelegramLink?(url: string): void
   enableVerticalSwipes?(): void
   disableVerticalSwipes?(): void
   requestWriteAccess?(qayta?: (ruxsat: boolean) => void): void
@@ -74,6 +75,8 @@ function urin(ish: () => void): void {
     if (import.meta.env.DEV) console.warn('Telegram:', xato)
   }
 }
+
+const orqalar: (() => void)[] = []
 
 export const telegram = {
   ichida,
@@ -146,18 +149,23 @@ export const telegram = {
     urin(() => (yoq ? tg!.enableVerticalSwipes?.() : tg!.disableVerticalSwipes?.()))
   },
 
-  /** Telegram sarlavhasidagi «Orqaga» tugmasi. Qaytgan funksiya tugmani yashiradi. */
+  /** Telegram sarlavhasidagi «Orqaga» tugmasi. Oxirgi ulangani ishlaydi; u uzilsa, oldingisi qaytadi yoki tugma yashirinadi. */
   orqaga(ishlovchi: () => void): () => void {
     if (!kamida('6.1')) return () => {}
-    urin(() => {
-      tg!.BackButton.onClick(ishlovchi)
+    const ol = () => urin(() => orqalar.length && tg!.BackButton.offClick(orqalar[orqalar.length - 1]))
+    const qoy = () => urin(() => {
+      if (!orqalar.length) return tg!.BackButton.hide()
+      tg!.BackButton.onClick(orqalar[orqalar.length - 1])
       tg!.BackButton.show()
     })
-    return () =>
-      urin(() => {
-        tg!.BackButton.offClick(ishlovchi)
-        tg!.BackButton.hide()
-      })
+    ol()
+    orqalar.push(ishlovchi)
+    qoy()
+    return () => {
+      ol()
+      orqalar.splice(orqalar.lastIndexOf(ishlovchi), 1)
+      qoy()
+    }
   },
 
   /** Yengil titrash: varaq almashganda va tanlov oʻzgarganda. */
@@ -173,6 +181,13 @@ export const telegram = {
   havolaniOch(url: string): void {
     if (ichida) urin(() => tg!.openLink(url))
     else window.open(url, '_blank', 'noopener')
+  },
+
+  /** Telegram akkaunti bilan suhbat: ilova yopilmaydi (Bot API 7.0 dan). */
+  suhbatniOch(akkaunt: string): void {
+    const url = `https://t.me/${akkaunt}`
+    if (ichida && tg!.openTelegramLink) urin(() => tg!.openTelegramLink!(url))
+    else this.havolaniOch(url)
   },
 
   /** Bot xabar yubora olishi uchun ruxsat (eslatma yoqilganda). */

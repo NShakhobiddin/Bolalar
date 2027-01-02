@@ -6,17 +6,25 @@ interface Props {
   matn: string
   /** Tasdiqlash tugmasidagi yozuv: «Ha, oʻchirish». */
   ha: string
+  /** Rad etish tugmasi; berilmasa «Bekor qilish». Berilsa, asosiy (qora) tugma shu boʻladi: toʻgʻri yoʻl rad etish. */
+  yoq?: string
   javob(tasdiqlandi: boolean): void
 }
 
 /**
- * Qaytarib boʻlmaydigan amal oldidan soʻrov. Brauzerning `confirm` oynasi oʻrniga:
+ * Qaytarib boʻlmaydigan amal yoki shubhali sana oldidan soʻrov. Brauzerning `confirm` oynasi oʻrniga:
  * u Telegram ichida va baʼzi brauzerlarda ochilmaydi.
  */
-export function Tasdiq({ matn, ha, javob }: Props) {
+export function Tasdiq({ matn, ha, yoq, javob }: Props) {
   const { t } = useTil()
   const bekor = useRef<HTMLButtonElement>(null)
   useOyna(() => javob(false), bekor)
+
+  const haTugma = (
+    <button type="button" className={yoq ? 'oddiy-tugma' : 'asosiy-tugma'} onClick={() => javob(true)}>
+      {ha}
+    </button>
+  )
 
   return (
     <div
@@ -30,12 +38,11 @@ export function Tasdiq({ matn, ha, javob }: Props) {
           {matn}
         </p>
         <div className="tasdiq-tugmalar">
-          <button type="button" className="oddiy-tugma" onClick={() => javob(false)} ref={bekor}>
-            {t('umumiy.bekor')}
+          {yoq && haTugma}
+          <button type="button" className={yoq ? 'asosiy-tugma' : 'oddiy-tugma'} onClick={() => javob(false)} ref={bekor}>
+            {yoq ?? t('umumiy.bekor')}
           </button>
-          <button type="button" className="asosiy-tugma" onClick={() => javob(true)}>
-            {ha}
-          </button>
+          {!yoq && haTugma}
         </div>
       </div>
     </div>

@@ -6,7 +6,7 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 
 1. Bajarildi (2026-12-30): `/profil` yuborildi, bot tavsifi va buyruqlari oʻzbekcha va ruscha yangilandi.
 2. BotFather da rasmni almashtiring (`docs/bot-profil.md`, «BotFather qadamlari»).
-3. Aloqa akkaunti @nomini Claude ga yozing: ilovaga va maxfiylik siyosatiga qoʻyiladi.
+3. Aloqa akkaunti ochildi (egasi, 2027-01-02). @nomi va ishlab chiquvchi nomini Claude ga yozing: ilovaga, botga va maxfiylik siyosatiga qoʻyiladi (joyi tayyor).
 4. Bajarildi (2026-12-30): egasi ilovani iPhone da koʻrib chiqdi, kamchilik topmadi. Android hali haqiqiy telefonda koʻrilmagan: birinchi chaqiriladigan onalardan kamida uchtasi Androidda boʻlsin.
 5. Bajarildi (2026-12-31): 9:00 dagi eslatma egasining telefoniga keldi. Qolgani: `/stat` yuborib, sonlarni koʻrish.
 6. Bajarildi (2027-01-02): taklif xabari onalarga yuborildi (egasi).
@@ -52,7 +52,7 @@ Maqsad: ilovani hammaga ochishdan oldin bir necha ona oʻz telefonida ishlatib k
 
 | Kun | Onadan soʻraladi | Biz nimani bilamiz |
 |---|---|---|
-| 1 | Ochsin, tilni va bola sanasini kiritsin, eslatmani yoqsin | Kirish tushunarlimi, qayerda toʻxtab qoladi. Sana bugungi kunda turadi: gʻildirakni aylantirmasdan «Boshlash»ni bosib yubormadimi (tepada «yangi tugʻilgan» chiqadi) |
+| 1 | Ochsin, tilni va bola sanasini kiritsin, eslatmani yoqsin | Kirish tushunarlimi, qayerda toʻxtab qoladi. Sana bugungi kunda turadi: gʻildirakni aylantirmasdan «Boshlash»ni bosmadimi. 2027-01-02 dan ilova soʻraydi: «Bolangiz bugun tugʻildimi?». Undan oldin kirgan onada tepada «yangi tugʻilgan» chiqsa, sanani profilda tuzatsin |
 | 2 | Hech narsa soʻralmaydi | Eslatma 9:00 da keldimi, oʻzi ochdimi |
 | 3 | «Oʻyin»dan bittasini bola bilan oʻynab koʻrsin | Qadam kartalari va «Oʻynaymiz» farqi tushunarlimi, rasmlardan nima qilish bilinadimi |
 | 4 | «Savol»dan oʻzini qiziqtirgan narsani qidirsin | Nimani topa olmadi, yuzlar tanlashga yordam berdimi, «Hammasi»ni payqadimi |

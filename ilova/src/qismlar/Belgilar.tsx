@@ -157,6 +157,15 @@ export function XatBelgisi(p: Props) {
   )
 }
 
+export function SuhbatBelgisi(p: Props) {
+  return (
+    <Chiziq {...p}>
+      <path d="M5 5 H19 A1.5 1.5 0 0 1 20.5 6.5 V14.5 A1.5 1.5 0 0 1 19 16 H11 L7 19.5 V16 H5 A1.5 1.5 0 0 1 3.5 14.5 V6.5 A1.5 1.5 0 0 1 5 5 Z" />
+      <path d="M8 9 H16 M8 12 H13" />
+    </Chiziq>
+  )
+}
+
 export function SavatBelgisi(p: Props) {
   return (
     <Chiziq {...p}>

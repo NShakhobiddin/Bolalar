@@ -8,6 +8,9 @@ export const YOQILGAN_TILLAR = ['uz', 'ru']
 /** Til aniqlanmaganda va botning umumiy menyu tugmasida. */
 export const ASOSIY_TIL = 'uz'
 
+/** Onalar yozadigan akkaunt, @ siz. Ilovadagisi bilan bir xil: kontent/aloqa.json. */
+export const ALOQA = ''
+
 const MATNLAR = {
   uz: {
     salom:
@@ -25,6 +28,7 @@ const MATNLAR = {
     til_bitta: 'Hozircha faqat oʻzbek tili bor. Rus tili tayyorlanmoqda.',
     yordam:
       'Ilovani ochish uchun tugmani bosing.\n\n/start — boshlash\n/stop — eslatmani oʻchirish\n/til — tilni tanlash',
+    yordam_aloqa: 'Savol yoki taklif boʻlsa, yozing: @{akkaunt}',
     admin_boldi: 'Siz admin boʻldingiz. Ilovadagi xato xabarlari shu chatga keladi.',
     admin_bor: 'Admin allaqachon belgilangan.',
     admin_siz: 'Siz adminsiz.',
@@ -53,6 +57,7 @@ const MATNLAR = {
     til_bitta: 'Пока доступен только узбекский язык. Русский готовится.',
     yordam:
       'Чтобы открыть приложение, нажмите кнопку.\n\n/start — начать\n/stop — отключить напоминание\n/til — выбрать язык',
+    yordam_aloqa: 'Вопросы и предложения: @{akkaunt}',
     admin_boldi: 'Вы администратор. Сообщения об ошибках из приложения будут приходить в этот чат.',
     admin_bor: 'Администратор уже назначен.',
     admin_siz: 'Вы администратор.',

@@ -16,6 +16,7 @@ import ochirishEp from '../tgcloud/endpoints/ochirish.js'
 import tilEp from '../tgcloud/endpoints/til.js'
 import eslatmaVazifa from '../tgcloud/tasks/eslatma.js'
 import { obunachiniOl } from '../tgcloud/lib/obunachi.js'
+import { ALOQA } from '../tgcloud/lib/matnlar.js'
 import { PROFIL } from '../tgcloud/lib/profil.js'
 import { toshkentSanasi } from '../tgcloud/lib/sozlama.js'
 import { obunachilar } from '../tgcloud/schema.js'
@@ -330,4 +331,11 @@ test('Toshkent sanasi UTC+5 boʻyicha', () => {
   // 2026-12-09 20:00 UTC = 2026-12-10 01:00 Toshkent
   assert.equal(toshkentSanasi(Date.UTC(2026, 11, 9, 20) / 1000), '2026-12-10')
   assert.equal(toshkentSanasi(Date.UTC(2026, 11, 9, 18, 59) / 1000), '2026-12-09')
+})
+
+test('aloqa akkaunti ilova va botda bir xil, ishlab chiquvchi nomi bilan birga', () => {
+  const { akkaunt, dasturchi } = JSON.parse(readFileSync(new URL('../../kontent/aloqa.json', import.meta.url), 'utf8'))
+  assert.equal(ALOQA, akkaunt)
+  assert.match(akkaunt, /^$|^[A-Za-z][A-Za-z0-9_]{4,31}$/, '@ siz yoziladi')
+  assert.equal(Boolean(akkaunt), Boolean(dasturchi), 'ikkalasi birga toʻldiriladi')
 })
